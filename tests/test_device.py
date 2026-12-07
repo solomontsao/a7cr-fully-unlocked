@@ -362,6 +362,7 @@ class DeviceTests(unittest.TestCase):
             hardware.write(D.DAT4, b"\x00\x02")
         self.assertEqual(calls, [15, 16, 15])
 
+    @unittest.skipIf(sys.platform == "win32", "POSIX sudo ownership is not a Windows ACL check")
     def test_backup_file_permissions_and_sudo_owner(self):
         path = self.root / "private.bin"
         from types import SimpleNamespace

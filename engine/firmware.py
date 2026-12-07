@@ -240,8 +240,15 @@ def inspect_dat(path: Path, assets: Path) -> dict:
             result["kind"] = _signature(signed, signature, assets)
             result["signature_valid"] = True
             result.update(_decrypt_validate(stream, parts))
-            _require(_identity(before) == _identity(os.fstat(stream.fileno()))
-                     == _identity(path.stat()), "固件在验证期间发生变化，请重新选择文件")
+            # Compare snapshots obtained through the same handle-based API.
+            # On Windows CPython 3.12, path.stat().st_ctime can report birthtime
+            # while fstat().st_ctime reports ChangeTime. Reopening also binds the
+            # current pathname to a real file ID instead of trusting cached path
+            # metadata. Keep every original dev/inode/size/mtime/ctime check.
+            with path.open("rb") as current_path:
+                _require(_identity(before) == _identity(os.fstat(stream.fileno()))
+                         == _identity(os.fstat(current_path.fileno())),
+                         "固件在验证期间发生变化，请重新选择文件")
         result.update(ok=True, checksums_valid=True,
                       message="A7CR DAT 结构、签名与全部加密块校验通过；未代表真机安装验收")
     except (OSError, ValueError, IndexError, struct.error) as exc:

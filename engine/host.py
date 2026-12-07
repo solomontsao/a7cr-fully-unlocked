@@ -5,6 +5,7 @@ import hashlib
 import plistlib
 import re
 import subprocess
+import sys
 
 
 def nodes(value):
@@ -51,5 +52,8 @@ def parse_registry(raw: bytes) -> dict:
 
 
 def identify() -> dict:
+    if sys.platform == "win32":
+        from windows_host import identify as windows_identify
+        return windows_identify()
     raw = subprocess.check_output(["/usr/sbin/ioreg", "-p", "IOService", "-l", "-a", "-r", "-c", "IOUSBHostDevice"], timeout=30)
     return parse_registry(raw)

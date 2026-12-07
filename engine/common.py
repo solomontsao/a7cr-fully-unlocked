@@ -5,10 +5,10 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
-import pwd
+import sys
 from pathlib import Path
 
-VERSION = "1.0.0-rc1"
+VERSION = "1.1.0-rc1"
 SCHEMA = "a7cr-studio/1"
 AUTHORIZATION = "A7CR_INTERNAL_SERVICE"
 
@@ -32,15 +32,17 @@ def save_json(path: Path, data: dict) -> None:
         stream.write("\n")
         stream.flush()
         os.fsync(stream.fileno())
-    os.chmod(path, 0o600)
-    if os.geteuid() == 0 and os.environ.get("SUDO_UID", "").isdigit():
-        uid = int(os.environ["SUDO_UID"])
-        if uid > 0:
-            os.chown(path, uid, pwd.getpwuid(uid).pw_gid)
+    from platform_ops import private_owner
+    private_owner(path)
 
 
 def assert_regular(path: Path) -> Path:
     path = Path(path).absolute()
-    if path.is_symlink() or not path.is_file():
+    from platform_ops import assert_no_links, is_reparse
+    if sys.platform == "win32":
+        assert_no_links(path)
+    elif is_reparse(path):
+        raise ValueError("请选择本机上的普通文件，不能使用符号链接。")
+    if not path.is_file():
         raise ValueError("请选择本机上的普通文件，不能使用符号链接。")
     return path

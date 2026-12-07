@@ -16,6 +16,11 @@ import sys
 import time
 from datetime import datetime, timezone
 
+try:
+    from . import platform_ops
+except ImportError:
+    import platform_ops
+
 SIZE = 25_100_288
 SECTOR = 4096
 WRITE_CHUNK = 64 * 1024
@@ -147,13 +152,7 @@ def write_plan(current: bytes, target: bytes) -> list[tuple[int, bytes, bytes]]:
 
 
 def _private_owner(path: Path, *, directory=False) -> None:
-    os.chmod(path, 0o700 if directory else 0o600)
-    if os.geteuid() == 0 and os.environ.get("SUDO_UID", "").isdigit():
-        import pwd
-        uid = int(os.environ["SUDO_UID"])
-        if uid > 0:
-            owner = pwd.getpwuid(uid)
-            os.chown(path, uid, owner.pw_gid, follow_symlinks=False)
+    platform_ops.private_owner(path, directory)
 
 
 def _durable(path: Path, data: bytes) -> None:
@@ -241,7 +240,7 @@ class _Hardware:
         sys.path.insert(0, str(transport))
         import read_backup
         self.module = read_backup
-        self.reader = read_backup.Reader(record=record, mac_capture=True)
+        self.reader = read_backup.Reader(record=record, mac_capture=sys.platform == "darwin")
         self.record, self.workers, self.evidence = record, workers, evidence
         self.sequence = 0
         self.mounted = False
@@ -408,8 +407,8 @@ def operate(action: str, workdir: Path, assets: Path, authorize: str | None = No
         raise ValueError("未知设备操作。")
     if action in WRITE_ACTIONS and authorize != action:
         raise ValueError("缺少与本次写入操作相符的授权。")
-    if backend_factory is None and (sys.platform != "darwin" or os.geteuid() != 0):
-        raise PermissionError("设备操作必须由 macOS 前台 Terminal 管理员任务启动。")
+    if backend_factory is None and (sys.platform not in ("darwin", "win32") or not platform_ops.is_admin()):
+        raise PermissionError("设备操作必须由前台 Terminal 或 Windows UAC 管理员任务启动。")
     if (backend_factory is None or expected_usb_serial_sha256 is not None) and not re.fullmatch(
             r"[0-9a-f]{64}", expected_usb_serial_sha256 or ""):
         raise ValueError("请先在应用中识别相机；缺少本次任务绑定的 USB 序列号。")

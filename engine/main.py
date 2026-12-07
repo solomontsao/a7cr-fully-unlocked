@@ -1,13 +1,11 @@
-"""CLI for the native macOS application. JSON stdout; progress only on stderr."""
+"""CLI for the native macOS and Windows applications. JSON stdout; progress only on stderr."""
 from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager, redirect_stdout
-import fcntl
 import json
 import os
 from pathlib import Path
-import stat
 import sys
 import traceback
 
@@ -25,7 +23,7 @@ PINNED = {
     "workers/updater_write.so": "e5458ce2101dd0438502921c9e5c6e341647e1568ebfd14effbb5263086f87ea",
     "official-files.json": "a360357e05e65c6b46f7e7ddd84c797111ba6d3f8879104b2fbcd5b1b5fcba7e",
 }
-DEVICE_ACTIONS = ("backup", "pin", "repair-pin", "restore-updater", "prepare-restore", "verify-device", "verify-factory")
+DEVICE_ACTIONS = ("backup", "pin", "repair-pin", "restore-updater", "prepare-restore", "verify-device", "verify-factory", "prepare-driver")
 OFFICIAL_201 = "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128"
 
 
@@ -50,32 +48,27 @@ def selfcheck() -> dict:
 
 @contextmanager
 def device_job(workdir: Path):
-    if os.geteuid() != 0:
-        raise PermissionError("设备操作需要由 App 打开前台终端并完成管理员授权。")
-    workdir = Path(workdir).absolute()
-    if not workdir.is_dir() or any(p.is_symlink() for p in [workdir, *workdir.parents]):
-        raise ValueError("任务目录必须已经创建且不含符号链接。")
-    sudo_uid = int(os.environ.get("SUDO_UID", "0"))
-    if workdir.stat().st_uid not in (0, sudo_uid):
-        raise ValueError("任务目录所有者与管理员请求不符。")
-    lock_path = "/private/var/tmp/a7cr-studio-device.lock"
-    fd = os.open(lock_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
-    try:
-        st = os.fstat(fd)
-        if not stat.S_ISREG(st.st_mode) or st.st_uid != 0 or st.st_nlink != 1:
-            raise ValueError("设备锁文件不可信。")
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise ValueError("另一项相机维护任务正在运行，请等待其结束。") from None
-        # The persistent marker intentionally survives errors and process death.
+    from platform_ops import assert_no_links, device_lock, is_admin, seal_directory_acl
+    if not is_admin():
+        raise PermissionError("设备操作需要前台 Terminal 或 Windows UAC 管理员授权。")
+    workdir = assert_no_links(workdir)
+    if not workdir.is_dir():
+        raise ValueError("任务目录必须已经创建。")
+    if sys.platform == "darwin":
+        sudo_uid = int(os.environ.get("SUDO_UID", "0"))
+        if workdir.stat().st_uid not in (0, sudo_uid):
+            raise ValueError("任务目录所有者与管理员请求不符。")
+    seal_directory_acl(workdir)
+    with device_lock():
+        # Exclusive creation intentionally survives errors and process death.
         save_json(workdir / "device-attempt.json", {"started": utc_now(), "pid": os.getpid(), "replay_allowed": False})
         yield
-    finally:
-        os.close(fd)
 
 
 def dispatch(args) -> dict:
+    if args.command == "driver-status":
+        from windows_host import driver_status
+        return driver_status()
     if args.command == "identify":
         from host import identify
         return identify()
@@ -104,6 +97,12 @@ def dispatch(args) -> dict:
                 raise ValueError("安装研究 updater 需要选择研究公钥签名的自定义 DAT。")
             if args.command == "prepare-restore" and report.get("sha256") != OFFICIAL_201:
                 raise ValueError("恢复只接受已核验的 Sony 原厂 A7CR 2.01 DAT。")
+        if args.command == "prepare-driver":
+            if sys.platform != "win32":
+                raise ValueError("服务驱动准备仅用于 Windows。")
+            from windows_usb import prepare_service_driver
+            with device_job(Path(args.workdir)):
+                return prepare_service_driver(Path(args.workdir), args.expected_serial_sha)
         from device import operate
         with device_job(Path(args.workdir)):
             return operate(args.command, Path(args.workdir) / "device", ASSETS,
@@ -113,8 +112,11 @@ def dispatch(args) -> dict:
 
 
 def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description="A7CR Firmware Studio internal service helper")
-    parser.add_argument("command", choices=("selfcheck", "identify", "inspect-dat", "stage-card", *DEVICE_ACTIONS))
+    parser.add_argument("command", choices=("selfcheck", "identify", "driver-status", "inspect-dat", "stage-card", *DEVICE_ACTIONS))
     parser.add_argument("--file")
     parser.add_argument("--volume")
     parser.add_argument("--workdir")

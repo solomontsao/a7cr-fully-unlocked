@@ -9,20 +9,34 @@ from pathlib import Path
 import plistlib
 import shutil
 import subprocess
+import sys
 import uuid
 
 from common import assert_regular, digest_file, save_json, utc_now
 
 
 def disk_info(volume: Path) -> dict:
+    if sys.platform == "win32":
+        from windows_host import disk_info as windows_disk_info
+        return windows_disk_info(volume)
     return plistlib.loads(subprocess.check_output(["/usr/sbin/diskutil", "info", "-plist", str(volume)], timeout=30))
 
 
 def validate_volume(volume: Path, info: dict) -> dict:
     volume = Path(volume).absolute()
-    if volume.is_symlink() or volume.parent != Path("/Volumes") or not volume.is_dir():
+    from platform_ops import assert_no_links
+    assert_no_links(volume)
+    if sys.platform == "win32":
+        import re
+        if not re.fullmatch(r"[A-Za-z]:\\", str(volume)) or not volume.is_dir():
+            raise ValueError("请选择独立读卡器的盘符根目录。")
+    elif volume.parent != Path("/Volumes") or not volume.is_dir():
         raise ValueError("请选择 /Volumes 中独立读卡器的存储卡根目录。")
-    if info.get("MountPoint") != str(volume) or info.get("Internal") is not False:
+    same_mount = info.get("MountPoint") == str(volume)
+    if sys.platform == "win32":
+        import ntpath
+        same_mount = ntpath.normcase(ntpath.normpath(str(info.get("MountPoint", "")))) == ntpath.normcase(ntpath.normpath(str(volume)))
+    if not same_mount or info.get("Internal") is not False:
         raise ValueError("目标不是已确认的外部存储卡挂载点。")
     if info.get("Writable") is not True or info.get("ReadOnlyVolume") is True or info.get("ReadOnlyMedia") is True:
         raise ValueError("目标存储卡不可写。")
@@ -36,13 +50,17 @@ def validate_volume(volume: Path, info: dict) -> dict:
     if not info.get("DeviceIdentifier") or not info.get("ParentWholeDisk"):
         raise ValueError("存储卡设备身份不完整。")
     tree = str(info.get("DeviceTreePath", "")).upper()
-    if "ILCE" in tree:
+    if "ILCE" in tree or "VID_054C" in tree or "VEN_SONY" in tree:
         raise ValueError("请从相机取出存储卡，使用独立读卡器。")
     return {k: info.get(k) for k in ("DeviceIdentifier", "ParentWholeDisk", "VolumeUUID", "DiskUUID", "MountPoint", "FilesystemType")}
 
 
 def exclusive_rename(source: Path, target: Path) -> None:
-    """Darwin atomic rename without replacement; fail if a file appeared."""
+    """Native atomic rename without replacement; fail if a file appeared."""
+    if sys.platform == "win32":
+        # Windows os.rename maps to MoveFileExW without REPLACE_EXISTING.
+        os.rename(source, target)
+        return
     libc = ctypes.CDLL(None, use_errno=True)
     rename = libc.renamex_np
     rename.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
@@ -60,7 +78,8 @@ def copy_verified(source: Path, volume: Path, report: dict, *, info_for=disk_inf
         raise ValueError("固件未通过完整校验。")
     identity = validate_volume(volume, info_for(volume))
     target = volume / "BODYDATA.DAT"
-    if target.is_symlink():
+    from platform_ops import is_reparse
+    if is_reparse(target):
         raise ValueError("目标 BODYDATA.DAT 是符号链接。")
     if source.resolve() == target.resolve():
         raise ValueError("固件源必须位于本机，不能直接使用目标卡中的 BODYDATA.DAT。")

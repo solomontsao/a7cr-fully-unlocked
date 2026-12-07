@@ -128,12 +128,17 @@ def test_concurrent_destination_not_overwritten(transfer):
 
 def test_target_symlink_rejected(transfer, tmp_path):
     source, volume, _, run = transfer
-    (volume / "BODYDATA.DAT").symlink_to(source)
+    try:
+        (volume / "BODYDATA.DAT").symlink_to(source)
+    except OSError as error:
+        if sys.platform == "win32" and getattr(error, "winerror", None) == 1314:
+            pytest.skip("Windows 当前非提升用户没有符号链接特权；原生 junction 拒绝另行验证")
+        raise
     with pytest.raises(ValueError, match="符号链接"):
         run()
 
 
-def test_darwin_exclusive_rename_is_atomic(tmp_path):
+def test_native_exclusive_rename_is_atomic(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
     a.write_bytes(b"source")
     b.write_bytes(b"existing")

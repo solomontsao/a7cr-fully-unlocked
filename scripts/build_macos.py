@@ -12,6 +12,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'engine'))
+from common import VERSION
 
 
 def run(*args):
@@ -56,7 +58,7 @@ def build(args):
         shutil.copyfile(ROOT / "AppIcon.icns", resources / "AppIcon.icns")
     info = {"CFBundleIdentifier": "local.a7cr.firmwarestudio.service", "CFBundleName": "A7CR Firmware Studio",
             "CFBundleDisplayName": "A7CR Firmware Studio", "CFBundleExecutable": "A7CR Firmware Studio",
-            "CFBundlePackageType": "APPL", "CFBundleShortVersionString": "1.0.0", "CFBundleVersion": "2026120701",
+            "CFBundlePackageType": "APPL", "CFBundleShortVersionString": VERSION.split('-')[0], "CFBundleVersion": "2026120801",
             "LSMinimumSystemVersion": "14.0", "LSApplicationCategoryType": "public.app-category.utilities",
             "NSHighResolutionCapable": True, "CFBundleIconFile": "AppIcon",
             "NSHumanReadableCopyright": "Internal service evaluation; third-party licenses in Resources/licenses."}
@@ -77,7 +79,7 @@ def build(args):
         (stage / "Applications").symlink_to("/Applications")
         if (ROOT / "docs/使用说明.txt").exists():
             shutil.copyfile(ROOT / "docs/使用说明.txt", stage / "使用说明.txt")
-        dmg = destination / "A7CR-Firmware-Studio-1.0.0-rc1-macOS-arm64.dmg"
+        dmg = destination / f"A7CR-Firmware-Studio-{VERSION}-macOS-arm64.dmg"
         run("/usr/bin/hdiutil", "create", "-volname", "A7CR Firmware Studio", "-srcfolder", stage, "-format", "UDZO", "-ov", dmg)
         run("/usr/bin/hdiutil", "verify", dmg)
         (destination / "SHA256SUMS.txt").write_text(f"{sha(dmg)}  {dmg.name}\n", encoding="utf-8")

@@ -1,0 +1,13 @@
+# Windows release toolchain, including the resolved transitive dependencies.
+-r requirements-build.txt
+altgraph==0.17.5
+colorama==0.4.6
+importlib_resources==7.1.0
+iniconfig==2.3.1
+packaging==26.4
+pefile==2024.8.26
+pluggy==1.7.0
+pygments==2.21.0
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+setuptools==84.2.1

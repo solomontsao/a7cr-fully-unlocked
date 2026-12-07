@@ -7,7 +7,6 @@ It never uploads a plugin, writes/deletes camera files or saves settings.
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import io
 import json
@@ -43,11 +42,8 @@ def sha(raw):
 
 
 def private_owner(path, directory=False):
-    os.chmod(path, 0o700 if directory else 0o600)
-    if os.geteuid() == 0 and os.environ.get("SUDO_UID", "").isdigit() and os.environ.get("SUDO_GID", "").isdigit():
-        uid, gid = int(os.environ["SUDO_UID"]), int(os.environ["SUDO_GID"])
-        if uid > 0:
-            os.chown(path, uid, gid)
+    from platform_ops import private_owner as host_private_owner
+    host_private_owner(path, directory)
 
 
 def usb_modules():
@@ -145,6 +141,9 @@ class Reader:
                         usb.util.dispose_resources(device)
                 if len(services) > 1:
                     raise ValueError("Ambiguous service devices; no authentication retry")
+                if sys.platform == "win32" and chosen is None:
+                    import windows_usb
+                    windows_usb.check_service_driver(self.windows_normal)
                 if chosen is not None:
                     if self.location and (chosen.bus, tuple(chosen.port_numbers or ())) != self.location:
                         usb.util.dispose_resources(chosen)
@@ -196,6 +195,14 @@ class Reader:
             if normal is not None:
                 usb.util.dispose_resources(normal)
             raise ValueError("Normal USB body binding changed before authentication")
+        if sys.platform == "win32":
+            import windows_usb
+            try:
+                self.location, self.windows_normal = windows_usb.capture(usb, normal, self.identity, self.record)
+            except BaseException:
+                self.healthy = False
+                usb.util.dispose_resources(normal)
+                raise
         if self.mac_capture:
             import mac_usb
             self.location, self.normal_detached = mac_usb.capture(usb, normal, self.identity, self.record)
@@ -215,6 +222,13 @@ class Reader:
             usb.util.dispose_resources(normal)
         self.record("normal_authentication_returned")
         self.device = self.wait_for_service(usb, backend)
+        if sys.platform == "win32":
+            try:
+                windows_usb.claim_service(usb, self.device, self.windows_normal)
+            except BaseException:
+                self.healthy = False
+                usb.util.dispose_resources(self.device)
+                raise
         self.backend = Bounded(self.device)
         self.backend.reset()
         if self.mac_capture:
@@ -387,10 +401,10 @@ def main():
     backup.add_argument("--firmware-version", required=True)
     backup.add_argument("--mac-capture", action="store_true", help="With administrator permission, unmount verified camera volumes and temporarily capture only its USB interface")
     args = parser.parse_args()
-    lock_path = ROOT / "private/device.lock"
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with lock_path.open("a") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    from platform_ops import device_lock, is_admin
+    if args.command == "backup" and not is_admin():
+        raise PermissionError("Backup needs explicit administrator authorization")
+    with device_lock():
         if args.command == "identify":
             if args.mac_status:
                 import mac_usb
@@ -400,7 +414,7 @@ def main():
             else:
                 print(json.dumps(descriptor_inventory() if args.inventory else normal_identity(), indent=2))
         else:
-            if args.mac_capture and os.geteuid() != 0:
+            if args.mac_capture and not is_admin():
                 raise PermissionError("--mac-capture requires administrator authorization; use sudo in your terminal")
             os.umask(0o077)
             run_backup(args.workspace, args.backup_copy, args.firmware_version, args.mac_capture)

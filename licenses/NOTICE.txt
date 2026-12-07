@@ -1,4 +1,4 @@
-A7CR Firmware Studio 1.0.0-rc1 — source and asset notices
+A7CR Firmware Studio 1.1.0-rc1 — source and asset notices
 
 The native frontend and integration modules in this delivery were authored for
 the user's internal service evaluation. Source, tests and build scripts are
@@ -23,6 +23,10 @@ Python, PyInstaller, PyUSB, libusb, libusb-package, NumPy and PyCryptodome retai
 their original licenses. Relevant bundled distributions and this directory
 contain their notices. Preserved fwtool/PySquashfsImage/squashfs source material
 retains the GPL/LGPL notices included here; it is not the new application license.
+
+The Windows frontend uses the Tcl/Tk runtime bundled with CPython. Python,
+Tcl/Tk and the NSIS installer engine licenses are copied into the Windows
+distribution's licenses directory from the actual build toolchain.
 
 Sony updater images and the official Sony 2.01 DAT are firmware-derived or
 official vendor data and retain their original rights. Their inclusion here is

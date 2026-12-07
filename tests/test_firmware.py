@@ -140,6 +140,45 @@ class FirmwareTests(unittest.TestCase):
         self.assertFalse(result['ok']);self.assertFalse(result['checksums_valid'])
         self.assertIn('发生变化',result['message'])
 
+    def test_path_stat_timestamp_semantics_do_not_cause_false_rejection(self):
+        self.path.write_bytes(fixture(self.research))
+        actual = Path.stat
+        target = self.path
+        def mixed_api(path, **kwargs):
+            result = actual(path, **kwargs)
+            if path == target:
+                # Simulate Windows path.stat returning birthtime as ctime while
+                # fstat returns ChangeTime; all other identity fields agree.
+                from types import SimpleNamespace
+                values = {name: getattr(result, name) for name in dir(result) if name.startswith('st_')}
+                values['st_ctime_ns'] = result.st_ctime_ns - 1_000_000
+                values['st_ctime'] = values['st_ctime_ns'] / 1e9
+                return SimpleNamespace(**values)
+            return result
+        with patch.object(Path, 'stat', mixed_api):
+            result = inspect_dat(self.path, self.root)
+        self.assertTrue(result['ok'], result)
+
+    def test_reopened_path_file_identity_mismatch_refused(self):
+        from types import SimpleNamespace
+        self.path.write_bytes(fixture(self.research))
+        actual = firmware.os.fstat
+        original_fd = None
+        def changed(fd):
+            nonlocal original_fd
+            result = actual(fd)
+            if original_fd is None:
+                original_fd = fd
+            if fd != original_fd:
+                return SimpleNamespace(st_dev=result.st_dev, st_ino=result.st_ino+1,
+                    st_size=result.st_size, st_mtime_ns=result.st_mtime_ns,
+                    st_ctime_ns=result.st_ctime_ns)
+            return result
+        with patch.object(firmware.os, 'fstat', side_effect=changed):
+            result = inspect_dat(self.path, self.root)
+        self.assertFalse(result['ok'])
+        self.assertIn('发生变化', result['message'])
+
     def test_replaced_input_path_refused(self):
         self.path.write_bytes(fixture(self.research))
         original=firmware._decrypt_validate
