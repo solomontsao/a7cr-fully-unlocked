@@ -111,7 +111,7 @@ def build(args):
         shutil.copytree(ROOT / name, app / name)
     python_root = Path(sys.base_prefix)
     for source, target in [(python_root / 'LICENSE.txt', 'Python-Windows.txt'),
-                           (python_root / 'tcl/tcl8.6/license.terms', 'Tcl.txt'),
+                           (ROOT / 'licenses/Tcl.txt', 'Tcl.txt'),
                            (python_root / 'tcl/tk8.6/license.terms', 'Tk.txt')]:
         if not source.is_file():
             raise RuntimeError(f'Required runtime license missing: {source}')

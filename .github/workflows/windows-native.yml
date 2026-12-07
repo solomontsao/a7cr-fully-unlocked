@@ -53,18 +53,8 @@ jobs:
           path: ${{ runner.temp }}/a7cr-windows/validation
           retention-days: 14
           if-no-files-found: warn
-      - name: Upload distributable packages
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-packages-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/a7cr-windows/*.exe
-            ${{ runner.temp }}/a7cr-windows/*.zip
-            ${{ runner.temp }}/a7cr-windows/*.txt
-          compression-level: 0
-          retention-days: 3
       - name: Publish a new Windows release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: (github.event_name == 'workflow_dispatch' && inputs.publish) || (github.ref == 'refs/heads/windows-native' && contains(github.event.head_commit.message, '[publish-windows-rc1]'))
         shell: pwsh
         run: |
           $tag='v1.1.0-rc1'

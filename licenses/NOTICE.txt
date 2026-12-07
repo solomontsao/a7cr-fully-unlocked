@@ -26,7 +26,9 @@ retains the GPL/LGPL notices included here; it is not the new application licens
 
 The Windows frontend uses the Tcl/Tk runtime bundled with CPython. Python,
 Tcl/Tk and the NSIS installer engine licenses are copied into the Windows
-distribution's licenses directory from the actual build toolchain.
+distribution's licenses directory. Python/Tk and NSIS notices are copied from
+the actual build toolchain. Tcl.txt is the Tcl 8.6.14 upstream license:
+https://github.com/tcltk/tcl/blob/core-8-6-14/license.terms
 
 Sony updater images and the official Sony 2.01 DAT are firmware-derived or
 official vendor data and retain their original rights. Their inclusion here is
