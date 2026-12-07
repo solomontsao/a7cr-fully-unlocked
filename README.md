@@ -5,6 +5,8 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及原生 macOS �
 
 **[下载 macOS App 与研究成果](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1)** · [详细使用说明](docs/USAGE.zh-CN.txt) · [交叉验证报告](docs/VALIDATION.zh-CN.txt)
 
+在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**。它会按本机平台选择安装、构建和验证流程；Windows 路径包含尚需完成的原生移植工作，当前没有已验收的 Windows 安装包。
+
 ## 安装
 
 适用于 **Apple Silicon Mac、macOS 14 或更新版本**。DMG 约 1.2 GB，包含运行时、USB 库、两种 updater、验证公钥和 Sony 原始 2.01 固件；无需安装 Python 或 Homebrew。
