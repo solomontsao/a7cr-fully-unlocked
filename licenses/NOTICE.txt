@@ -1,0 +1,31 @@
+A7CR Firmware Studio 1.0.0-rc1 — source and asset notices
+
+The native frontend and integration modules in this delivery were authored for
+the user's internal service evaluation. Source, tests and build scripts are
+included in the accompanying source archive.
+
+Reference design (current upstream commit inspected):
+https://github.com/QAQLeonard/a7c2-tools/tree/af4228d38fb7aa0577d13b38fd986622dff9f009
+The A7C2 model/partition/firmware constants were not substituted for A7CR data.
+The upstream notice is retained in a7c2-tools.txt.
+
+Provided A7CR assets and transport:
+7cr Mac research package; 05-TOOLS.zip Windows research package; the user's
+A7CR SD study and previously built A7CR Firmware Studio reference assets.
+Original worker C sources accompany the source archive. Workers are preserved
+byte-for-byte; the host protocol parser was corrected against their actual ABI.
+
+The macOS USB media ownership code credits MDHan/a7c2-fl23-macos commit
+dd697995c85ddf32ca9ce19b870d048769fadc91. It is distributed with the supplied
+A7CR code. Sony-PMCA-RE and a7cr-creative-look-tools notices are retained.
+
+Python, PyInstaller, PyUSB, libusb, libusb-package, NumPy and PyCryptodome retain
+their original licenses. Relevant bundled distributions and this directory
+contain their notices. Preserved fwtool/PySquashfsImage/squashfs source material
+retains the GPL/LGPL notices included here; it is not the new application license.
+
+Sony updater images and the official Sony 2.01 DAT are firmware-derived or
+official vendor data and retain their original rights. Their inclusion here is
+for the user's requested local internal evaluation. No claim of Sony or Apple
+certification, endorsement or release approval is made. No research private
+signing key, camera-specific backup or personal image is bundled in the app.

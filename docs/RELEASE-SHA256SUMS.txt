@@ -1,0 +1,5 @@
+9277ffa7872abdcb047e85b99169b86eb613dd6de104e04083d239314f2e338c  A7CR-Firmware-Studio-1.0.0-rc1-macOS-arm64.dmg
+8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9  A7CR-Firmware-Studio-1.0.0-rc1-source.zip
+1225a7b6d3111425d6f4ae191e6cd283d9414a755649a9f223fdbd36b61d04bb  A7CR-Firmware-Studio-1.0.0-rc1-validation.zip
+97dc5e4a37bbf9b8c1c7a73cadab690b15b7ed27f7c9b2b0a7b2e80188269b8c  USAGE.zh-CN.txt
+65a51bb5d02e195edeb4d58989bf6c99fef1e089b13ed586a7193e738c3feb64  VALIDATION.zh-CN.txt

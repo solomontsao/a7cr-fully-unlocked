@@ -1,0 +1,17 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+build/
+dist/
+*.app/
+*.dmg
+*.DAT
+*.dat
+*-priv.pem
+*private-key*
+AppIcon.icns
+assets/nflasha1.factory.bin
+assets/nflasha1.pin.bin
