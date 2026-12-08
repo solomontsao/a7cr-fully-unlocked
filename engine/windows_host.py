@@ -14,11 +14,15 @@ def powershell_json(script, timeout=30):
     if sys.platform != "win32":
         raise OSError("Windows host API requested on another platform")
     import base64
-    command = "[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false); $ErrorActionPreference='Stop'; " + script
+    command = "[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false); $ProgressPreference='SilentlyContinue'; $ErrorActionPreference='Stop'; " + script
+    # A Python process launched by pwsh 7 inherits its Core-only modules before
+    # Windows PowerShell's Desktop modules. Let powershell.exe build its own
+    # compatible search path, without changing the user's environment.
+    environment = {key: value for key, value in os.environ.items() if key.casefold() != "psmodulepath"}
     executable = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     completed = subprocess.run([str(executable), "-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand",
         base64.b64encode(command.encode("utf-16-le")).decode("ascii")], stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        stderr=subprocess.PIPE, timeout=timeout, env=environment, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if completed.returncode:
         raise OSError("Windows 设备查询失败：" + completed.stderr.decode("utf-8", "replace").strip()[:2000])
     text = completed.stdout.decode("utf-8-sig").strip()

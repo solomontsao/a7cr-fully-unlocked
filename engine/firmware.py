@@ -53,6 +53,19 @@ def _identity(st) -> tuple:
     return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
 
 
+
+def _recheck_content(stream, size: int, expected_sha256: str) -> None:
+    """Re-read a fresh handle, independent of buffered data and cached times."""
+    digest = hashlib.sha256()
+    stream.seek(0)
+    remaining = size
+    while remaining:
+        chunk = _read(stream, min(BATCH, remaining))
+        digest.update(chunk)
+        remaining -= len(chunk)
+    _require(stream.read(1) == b"" and digest.hexdigest() == expected_sha256,
+             "固件在验证期间发生变化，请重新选择文件")
+
 def _bcd(value: int) -> int:
     _require(value >> 4 <= 9 and value & 15 <= 9, "版本号不是有效 BCD 编码")
     return 10 * (value >> 4) + (value & 15)
@@ -218,15 +231,17 @@ def _decrypt_validate(stream, parts: dict) -> dict:
 def inspect_dat(path: Path, assets: Path) -> dict:
     """Validate DAT with bounded memory (about 40 MB + Python/numpy runtime).
 
-    Both public keys must be packaged in assets. The entire input is read
-    twice, with no plaintext file written. Invalid inputs return ok=False.
+    Both public keys must be packaged in assets. Signature hashing, block
+    validation and a final SHA-256 re-read use bounded streaming passes, with
+    no plaintext file written. Invalid inputs return ok=False.
     """
     path, assets = Path(path), Path(assets)
     result = {"ok": False, "kind": None, "model": None, "version": None,
               "path": str(path), "sha256": None, "bytes": None,
               "signature_valid": False, "checksums_valid": False,
               "validation_scope": ["container_crc32", "rsa_pkcs1_v1_5_sha256",
-                                   "fdat_block_sums", "fdat_header_crc32", "region_extents"],
+                                   "fdat_block_sums", "fdat_header_crc32", "region_extents",
+                                   "final_file_sha256"],
               "hardware_verified": False, "message": "尚未验证"}
     try:
         with path.open("rb") as stream:
@@ -245,7 +260,13 @@ def inspect_dat(path: Path, assets: Path) -> dict:
             # while fstat().st_ctime reports ChangeTime. Reopening also binds the
             # current pathname to a real file ID instead of trusting cached path
             # metadata. Keep every original dev/inode/size/mtime/ctime check.
-            with path.open("rb") as current_path:
+            with path.open("rb", buffering=0) as current_path:
+                _require(_identity(before) == _identity(os.fstat(stream.fileno()))
+                         == _identity(os.fstat(current_path.fileno())),
+                         "固件在验证期间发生变化，请重新选择文件")
+                # NTFS metadata can lag a concurrent in-place write. Verify
+                # actual bytes through the new unbuffered handle as well.
+                _recheck_content(current_path, before.st_size, digest)
                 _require(_identity(before) == _identity(os.fstat(stream.fileno()))
                          == _identity(os.fstat(current_path.fileno())),
                          "固件在验证期间发生变化，请重新选择文件")

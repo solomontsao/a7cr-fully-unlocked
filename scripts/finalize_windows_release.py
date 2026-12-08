@@ -26,7 +26,7 @@ def main(args):
                 'application_signed': False, 'source_tree': {}}
     excluded = {'.git', '.venv', 'build', 'dist', '__pycache__', '.pytest_cache', '.DS_Store'}
     source_dirs = {'.github', 'assets', 'docs', 'engine', 'licenses', 'scripts', 'tests', 'ui', 'worker-source'}
-    source_files = {'.gitignore', 'README.md', 'AppIcon.icns', 'requirements-build.txt', 'requirements-windows-build.txt'}
+    source_files = {'.gitattributes', '.gitignore', 'README.md', 'AppIcon.icns', 'requirements-build.txt', 'requirements-windows-build.txt'}
     source = release / (PREFIX + '-source.zip')
     with zipfile.ZipFile(source, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(ROOT.rglob('*')):

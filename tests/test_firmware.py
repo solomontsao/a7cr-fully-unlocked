@@ -140,6 +140,41 @@ class FirmwareTests(unittest.TestCase):
         self.assertFalse(result['ok']);self.assertFalse(result['checksums_valid'])
         self.assertIn('发生变化',result['message'])
 
+    def test_content_change_refused_when_ntfs_metadata_is_unchanged(self):
+        self.path.write_bytes(fixture(self.research))
+        with self.path.open('rb') as handle:
+            frozen = firmware.os.fstat(handle.fileno())
+        original = firmware._decrypt_validate
+        def changed(stream, parts):
+            result = original(stream, parts)
+            with self.path.open('r+b', buffering=0) as writer:
+                writer.seek(0)
+                writer.write(b'changed!')
+            return result
+        # Simulate the real NTFS case: every metadata field still looks equal
+        # even though another writer has changed the bytes after validation.
+        with patch.object(firmware, '_decrypt_validate', side_effect=changed), \
+                patch.object(firmware.os, 'fstat', return_value=frozen):
+            result = inspect_dat(self.path, self.root)
+        self.assertFalse(result['ok'])
+        self.assertFalse(result['checksums_valid'])
+        self.assertIn('发生变化', result['message'])
+
+    def test_final_digest_recheck_is_streaming_and_checks_length(self):
+        import io
+        class Bounded(io.BytesIO):
+            def read(self, size=-1):
+                self_case.assertGreater(size, 0)
+                self_case.assertLessEqual(size, firmware.BATCH)
+                return super().read(size)
+        self_case = self
+        data = b'A' * (firmware.BATCH * 2 + 123)
+        digest = hashlib.sha256(data).hexdigest()
+        firmware._recheck_content(Bounded(data), len(data), digest)
+        for content in (data+b'x', data[:-1], b'B'+data[1:]):
+            with self.subTest(length=len(content)), self.assertRaises(firmware.FirmwareError):
+                firmware._recheck_content(Bounded(content), len(data), digest)
+
     def test_path_stat_timestamp_semantics_do_not_cause_false_rejection(self):
         self.path.write_bytes(fixture(self.research))
         actual = Path.stat

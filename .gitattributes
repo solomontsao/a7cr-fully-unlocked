@@ -1,0 +1,10 @@
+# Preserve LF in source and exact bytes in all hashed runtime assets.
+* text=auto eol=lf
+assets/** -text
+*.bin -text
+*.so -text
+*.ico -text
+*.icns -text
+*.png -text
+*.zip -text
+*.DAT -text

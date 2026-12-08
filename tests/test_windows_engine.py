@@ -244,3 +244,45 @@ def test_native_junction_in_job_path_is_rejected(tmp_path):
         assert target.is_dir()
     finally:
         link.rmdir()
+
+
+@pytest.mark.parametrize("variable", ["PSModulePath", "PSMODULEPATH", "psmodulepath"])
+def test_powershell_child_does_not_inherit_core_module_paths(monkeypatch, variable):
+    """A pwsh→Python→powershell.exe launch needs its own Desktop search path."""
+    monkeypatch.setattr(wh, 'sys', SimpleNamespace(platform='win32'))
+    monkeypatch.setenv(variable, r'C:\Program Files\PowerShell\7\Modules')
+    parent = dict(os.environ)
+    observed = {}
+    def run(command, **kwargs):
+        observed.update(kwargs)
+        assert not any(key.casefold() == 'psmodulepath' for key in kwargs['env'])
+        assert all(kwargs['env'].get(key) == value for key, value in parent.items()
+                   if key.casefold() != 'psmodulepath')
+        return SimpleNamespace(returncode=0, stdout=b'{"ok":true}', stderr=b'')
+    monkeypatch.setattr(wh.subprocess, 'run', run)
+    assert wh.powershell_json('@{ok=$true} | ConvertTo-Json') == {'ok':True}
+    assert dict(os.environ) == parent
+
+
+@pytest.mark.skipif(sys.platform != 'win32', reason='Real Windows PowerShell module loading requires Windows')
+def test_native_powershell_ignores_incompatible_inherited_modules(tmp_path, monkeypatch):
+    """Get-Acl must load the real Desktop module, not an inherited Core module."""
+    modules = tmp_path/'CoreModules'
+    module = modules/'Microsoft.PowerShell.Security'
+    module.mkdir(parents=True)
+    (module/'Microsoft.PowerShell.Security.psd1').write_text(
+        "@{ModuleVersion='99.0.0'; RootModule='Microsoft.PowerShell.Security.psm1'; "
+        "PowerShellVersion='7.0'; FunctionsToExport=@('Get-Acl')}\n", encoding='utf-8')
+    (module/'Microsoft.PowerShell.Security.psm1').write_text(
+        "function Get-Acl { throw 'Incompatible inherited module loaded' }; Export-ModuleMember -Function Get-Acl\n",
+        encoding='utf-8')
+    original = os.environ.get('PSModulePath', '')
+    monkeypatch.setenv('PSModulePath', str(modules)+';'+original)
+    quoted = str(tmp_path).replace("'", "''")
+    result = wh.powershell_json(
+        "$a=Get-Acl -LiteralPath '"+quoted+"'; "
+        "[PSCustomObject]@{ok=($null -ne $a); module=(Get-Module Microsoft.PowerShell.Security).ModuleBase; "
+        "edition=$PSEdition} | ConvertTo-Json -Compress")
+    assert result['ok'] is True and result['edition'] == 'Desktop'
+    assert str(modules).casefold() not in result['module'].casefold()
+    assert os.environ['PSModulePath'].startswith(str(modules)+';')

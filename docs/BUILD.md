@@ -72,5 +72,10 @@ Firmware flashing is initiated on the camera after card preparation. Two updater
 backups stored on one computer are reported as two copies on the same storage
 device. Per-device identity and calibration are not replaced with generic images.
 
-See `docs/使用说明.txt`, the delivered audit report, and `licenses/` for scope and
+See `docs/USAGE.zh-CN.txt`, `docs/WINDOWS.zh-CN.md`, the delivered audit report, and `licenses/` for scope and
 provenance. The research private signing key is not distributed.
+
+## 跨平台检出注意事项
+
+仓库的 `.gitattributes` 固定源码换行，并要求 `assets/` 保持逐字节原样。不要对已固定 SHA-256 的 JSON、PEM、updater 或 worker 自动转换换行；Windows 的 `core.autocrlf` 也不应改写这些资产。完整 source ZIP 同样带有该属性文件。
+
