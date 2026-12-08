@@ -25,7 +25,8 @@ jobs:
           python-version: '3.12.10'
           architecture: arm64
       - name: Install locked native build dependencies
-        run: python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
       - name: Build and verify actual App and DMG
         run: python scripts/build_bin_studio.py --output "$RUNNER_TEMP/bin-studio-macos"
       - name: Preserve diagnostics
@@ -60,7 +61,8 @@ jobs:
           python-version: '3.12.10'
           architecture: x64
       - name: Install locked native build dependencies
-        run: python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
       - name: Fetch hash-pinned NSIS compiler
         run: python scripts/fetch_bin_studio_inputs.py --output "$env:RUNNER_TEMP/bin-studio-nsis"
       - name: Build and verify actual EXE, portable ZIP, installer and uninstaller
