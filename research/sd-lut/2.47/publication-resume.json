@@ -1,0 +1,58 @@
+{
+  "schema": "a7cr-owned-draft-resume/1",
+  "release_id": 473873510,
+  "tag": "firmware-v2.47",
+  "source_commit": "92161468d8bebf25de7dc60fdfa9ddd49667613a",
+  "original_run_id": 48082624790,
+  "reason": "All eight attachments uploaded; publication stopped because the tag lookup excludes drafts.",
+  "assets": [
+    {
+      "name": "A7CR-2.47-research.zip",
+      "bytes": 648645,
+      "digest": "sha256:519ccab25a308f168ab7fb3f991c6726815381ef529c3a180b07bdb214c61b11",
+      "state": "uploaded"
+    },
+    {
+      "name": "A7CR-2.47-SD-companion.zip",
+      "bytes": 21340,
+      "digest": "sha256:4643438f266f867324a6fc028334e60ce02b3f45a92b0f34d7ca601dc0168f93",
+      "state": "uploaded"
+    },
+    {
+      "name": "A7CR6.BIN",
+      "bytes": 83802,
+      "digest": "sha256:731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+      "state": "uploaded"
+    },
+    {
+      "name": "BODYDATA.DAT",
+      "bytes": 1140252120,
+      "digest": "sha256:4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+      "state": "uploaded"
+    },
+    {
+      "name": "FIRMWARE-USAGE.zh-CN.md",
+      "bytes": 13524,
+      "digest": "sha256:ec65da935d666be60ed4ea19917491028dae594ab1367b6102723892dc343415",
+      "state": "uploaded"
+    },
+    {
+      "name": "PUBLICATION.json",
+      "bytes": 3379,
+      "digest": "sha256:9aded088dfd08556cfa1d5a3dfa21a86f839a8b10c559d7b592a94d821530fbd",
+      "state": "uploaded"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 591,
+      "digest": "sha256:58e1d8df66b90490680d7a4d7882776c4c6f86c244ad7864626c0dd0c2ce318e",
+      "state": "uploaded"
+    },
+    {
+      "name": "VALIDATION.zip",
+      "bytes": 356668,
+      "digest": "sha256:104e47eaa66f43f563cd1d21af6cf8d99ca26927b3a7d2771268c1b698dad558",
+      "state": "uploaded"
+    }
+  ]
+}

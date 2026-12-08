@@ -20,6 +20,46 @@ REPO = 'solomontsao/a7cr-fully-unlocked'
 def api(path, *args):
     return json.loads(subprocess.check_output(['gh','api',path,*args]))
 
+def find_release(tag):
+    # The tags endpoint excludes drafts, including a successfully uploaded draft.
+    for page in range(1,101):
+        releases=api(f'repos/{REPO}/releases?per_page=100&page={page}')
+        matches=[r for r in releases if r['tag_name']==tag]
+        assert len(matches)<=1, 'Ambiguous release tag'
+        if matches:return matches[0]
+        if len(releases)<100:return None
+    raise ValueError('Release inventory exceeds bounded lookup')
+
+def asset_inventory(release):
+    rows=release['assets']
+    assert len({a['name'] for a in rows})==len(rows), 'Duplicate attachment names'
+    return {a['name']:(a['size'],a['digest'],a['state']) for a in rows}
+
+def publish_draft(release,expected):
+    assert asset_inventory(release)==expected, 'Draft attachments differ from verified payloads'
+    if release['draft']:
+        api(f"repos/{REPO}/releases/{release['id']}",'--method','PATCH',
+            '-F','draft=false','-F','prerelease=true','-f','make_latest=false')
+    published=api(f"repos/{REPO}/releases/{release['id']}")
+    assert published['draft'] is False and published['prerelease'] is True
+    assert published['tag_name']==release['tag_name'] and asset_inventory(published)==expected
+    return published
+
+def resume_known_draft(release,manifest,module,output,commit,run_id):
+    # Only the recorded draft from this task is resumable; do not overwrite tags/assets.
+    assert release['id']==manifest['release_id'] and release['tag_name']==manifest['tag']
+    tag=manifest['tag'];source=manifest['source_commit']
+    assert api(f'repos/{REPO}/git/ref/tags/{tag}')['object']['sha']==source
+    expected={a['name']:(a['bytes'],a['digest'],a['state']) for a in manifest['assets']}
+    assert expected['BODYDATA.DAT']==(module.TARGET_SIZE,'sha256:'+module.TARGET_SHA,'uploaded')
+    assert expected['A7CR6.BIN']==(83802,'sha256:731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7','uploaded')
+    published=publish_draft(release,expected)
+    result={'source_commit':source,'run_id':manifest['original_run_id'],'resumed_by_commit':commit,
+        'resumed_in_run':run_id,'html_url':published['html_url'],
+        'assets':[{k:a[k] for k in ('name','size','digest','browser_download_url')} for a in published['assets']]}
+    (output/'published-assets.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({'ok':True,'resumed':True,'tag':tag,'source_commit':source,'assets':expected},indent=2))
+
 def zip_files(target, entries):
     with zipfile.ZipFile(target, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path, name in sorted(entries, key=lambda item:item[1]):
@@ -49,6 +89,12 @@ def main(output,version,preflight):
         assert result['tests']['tests']>0 and result['tests']['failures']==result['tests']['errors']==0
         assert result['camera_io'] is False and result['hardware_acceptance']=='pending'
         native[runner] = {k:result[k] for k in ('os','release','architecture','python','source_commit','tests','runtime_build')}
+    existing=find_release(TAG)
+    if existing:
+        manifest_path=ROOT/('research/sd-lut/'+version+'/publication-resume.json')
+        assert manifest_path.is_file(), 'Unrecorded existing release; preserve it and stop'
+        resume_known_draft(existing,json.loads(manifest_path.read_text()),module,output,commit,run_id)
+        return
     source_dat = preflight/('firmware-'+version)/'BODYDATA.DAT'
     assert source_dat.stat().st_size == module.TARGET_SIZE and digest(source_dat) == module.TARGET_SHA
     shutil.copyfile(source_dat,release/'BODYDATA.DAT')
@@ -81,7 +127,7 @@ def main(output,version,preflight):
                'engine/firmware.py','requirements-sd-lut.txt']
     files = [name for name in tracked if name and (name.startswith(('research/sd-lut/','tools/sd_lut/','docs/','engine/vendor/','licenses/'))
         or name in include or name.startswith('scripts/') and ('sd_' in name or 'firmware_24' in name)
-        or name in ['tests/test_sd_lut.py','tests/test_sd_runtime.py','tests/test_firmware.py'])]
+        or name in ['tests/test_sd_lut.py','tests/test_sd_runtime.py','tests/test_sd_publication.py','tests/test_firmware.py'])]
     assert set(include)<=set(files)
     zip_files(release/('A7CR-'+version+'-research.zip'),[(ROOT/name,name) for name in files])
     receipt['assets'] = [{'name':p.name,'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(release.iterdir())]
@@ -94,13 +140,9 @@ def main(output,version,preflight):
     subprocess.run(['gh','release','create',TAG,*map(str,files),'--repo',REPO,'--verify-tag','--draft','--prerelease','--latest=false',
                     '--title',('A7CR 2.48 — BIN-driven labels, icons and tables' if version=='2.48' else 'A7CR 2.47 — original research archive (known icon mismatch)'),
                     '--notes-file','docs/RELEASE-FIRMWARE-'+version+'.zh-CN.md'],check=True)
-    published = api(f'repos/{REPO}/releases/tags/{TAG}')
-    actual = {a['name']:(a['size'],a['digest'],a['state']) for a in published['assets']}
-    assert published['draft'] is True and actual==expected, 'Draft assets differ from verified files'
-    subprocess.run(['gh','release','edit',TAG,'--repo',REPO,'--draft=false','--prerelease','--latest=false'],check=True)
-    published = api(f'repos/{REPO}/releases/tags/{TAG}')
-    assert published['draft'] is False and published['prerelease'] is True
-    assert {a['name']:(a['size'],a['digest'],a['state']) for a in published['assets']}==expected
+    uploaded=find_release(TAG)
+    assert uploaded is not None and uploaded['draft'] is True, 'Uploaded draft missing'
+    published=publish_draft(uploaded,expected)
     assert api(f'repos/{REPO}/git/ref/tags/{TAG}')['object']['sha']==commit
     (output/'published-assets.json').write_text(json.dumps({'source_commit':commit,'run_id':run_id,
         'html_url':published['html_url'],'assets':[{k:a[k] for k in ('name','size','digest','browser_download_url')} for a in published['assets']]},indent=2)+'\n')
