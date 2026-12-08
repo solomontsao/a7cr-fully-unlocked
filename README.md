@@ -6,6 +6,8 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **[下载 macOS / Windows 1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4)** · **[下载自定义固件 2.30](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)**
 
+已发布并核对全部 10 项附件：[Mac DMG](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg) · [Windows 安装版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe) · [Windows 便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip) · [SHA256SUMS](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/SHA256SUMS.txt)。完整大小和摘要见 [公开附件清单](docs/validation/rc4/published-assets.json)。
+
 [逐项定位与修复说明](docs/RC4-FIELD-REPORT.zh-CN.md) · [本版软件验收](docs/RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动安装](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
 ## 报告核对结果

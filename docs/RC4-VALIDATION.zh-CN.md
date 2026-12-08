@@ -1,8 +1,8 @@
 # 1.1.0-rc4：Mac / Windows 软件验收范围与证据索引
 
-## 最终候选的实际原生结果
+## 已发布版本的实际原生结果
 
-经三位智能体独立审查，以下候选通过软件发布验收：源码 **5597eb186095e1cebbdc67838d828fa598219599**，[原生构建 run 48046949260](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)。macOS job 147410451803 与 Windows job 147410452174 均为 success，且使用同一源码。候选 tag 与二进制将绑定此提交；本段及审查回执属于构建后文档。
+经三位智能体独立审查，以下候选通过软件发布验收：源码 **5597eb186095e1cebbdc67838d828fa598219599**，[原生构建 run 48046949260](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)。macOS job 147410451803 与 Windows job 147410452174 均为 success，且使用同一源码。已核验 v1.1.0-rc4 tag 与二进制均绑定此提交；本段及审查回执属于构建后文档。
 
 | 项目 | macOS | Windows |
 |---|---|---|
@@ -14,7 +14,7 @@
 
 两个原生包的官方 DAT 均通过签名、1,113,527 个加密块，以及 file_stability 的前后五项身份和最终新句柄完整 SHA/EOF 检查；两次原始摘要均为 6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128，读取长度均为 1,140,252,120 字节。首轮 Mac 失败在本轮未复现；这不反推首轮根因，也没有移除任何检查。
 
-两平台 174 项源树摘要完全相同，对应 171 个 Git 文件与 3 项固定资产。独立下载的 validation 外层 ZIP SHA/CRC 与其 76 / 86 个文件已逐字节核对。发布器继续对两份完整 distribution 下载、源码 ZIP、全部载荷和 Release 上传结果作核验。
+两平台 174 项源树摘要完全相同，对应 171 个 Git 文件与 3 项固定资产。独立下载的 validation 外层 ZIP SHA/CRC 与其 76 / 86 个文件已逐字节核对。发布器已对两份完整 distribution 下载、源码 ZIP、全部载荷和 Release 上传结果完成核验。
 
 - [机器可读原生结果](validation/rc4/native-results.json)
 - [共享引擎审查回执](validation/rc4/final-engine-agent-review.json)
@@ -41,7 +41,7 @@ rc3 已修复成功空读 boot_id、Windows UAC 后旧 jobs ACL 失去普通用�
 
 新增回归位于 [test_field_report.py](../tests/test_field_report.py)和 [test_windows_engine.py](../tests/test_windows_engine.py)。原有 boot_id 协议错误、严格 updater 识别、Windows 权限、任务互斥和跨平台测试继续执行，不以新增用例代替既有检查。
 
-本机完整源码测试已在 macOS arm64 / CPython 3.12.15 执行：287 项通过、12 项跳过、105 项子测试通过，用时 34.95 秒。这是本地源码测试结果，不是 Windows 原生结果，也不代表本版两平台冻结程序和安装包检查已经结束。
+首轮诊断增强前的本地完整源码测试在 macOS arm64 / CPython 3.12.15 执行：287 项通过、12 项跳过、105 项子测试通过，用时 34.95 秒。这是本地源码测试结果，不是 Windows 原生结果，也不代表本版两平台冻结程序和安装包检查已经结束。
 
 ## 两平台构建时的验收要求
 
@@ -93,3 +93,24 @@ Windows 真实受限 token/API 和冻结 helper 检查可以验证本机 ACL 行
 另新增三项稳定性回归，验证复读前/后 ctime 变化仍拒绝、仅 atime 变化仍接受；既有内容变化、短读、尾随数据用例补充了精确诊断断言。
 
 这些诊断适用于 Mac 和 Windows。若遇到同类失败，保留完整任务结果中的 `file_stability` 与原文件，不因首轮 SHA 正确而忽略最后检查；后续重新选择稳定文件应作为一次新的只读校验。最终发布必须由包含该诊断的同一源码重新通过两平台原生构建，首轮 Windows 成功不能代替最终结果。
+
+## 已完成发布与公开下载回核
+
+[v1.1.0-rc4 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4) 已公开发布为 Pre-release，Release ID 473629362。发布来自审批提交 `2ee7e0d7a3526c0d5f8009a90f5bd95623063831`，经 [发布 run 48048680935](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48048680935) 成功执行。实际 tag 指向 `5597eb186095e1cebbdc67838d828fa598219599`；不把审批或后续文档提交当作二进制源码。
+
+发布器下载并核对两份不可变 distribution artifact 的 SHA，检查全部载荷、两个 source ZIP 的174项内容、实际JUnit及平台结果，再创建新tag并核对GitHub实际上传大小/摘要。所有10个附件均为uploaded，且与发布回执相符。
+
+本机随后从公开Release资产接口重新下载两份validation、两份使用说明及SHA256SUMS，共5项。每项实际大小/SHA匹配API；验证包76/86个文件与已审阅CI证据逐字节相同，使用说明与构建源码一致，清单精确覆盖其余9个附件。大体积程序包与完整源码ZIP的实际载荷验证由上述发布workflow完成，本机没有再次下载它们。机器可读结果见 [published-assets.json](validation/rc4/published-assets.json)。
+
+| 附件 | 原始字节数 | SHA-256 |
+|---|---:|---|
+| [A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe) | 1199357684 | `b802bf3a4208a75d2c7af683286b5b9e6375a3150a8ae199c894fd84e40d28d7` |
+| [A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip) | 1206911505 | `be706e2d5fde4853e01a747f05f95a2f283f317cf0133da81f591792fc5771a5` |
+| [A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip) | 38189752 | `3dd39559e3064a56579ff33eaf814ef900604e78e1de2ab54702d933e5b83119` |
+| [A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip) | 127781 | `ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87` |
+| [A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip) | 38189752 | `46098bf85983570ab83645f86cb03637ddb173f36977e8c17df4e763e0767e0a` |
+| [A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip) | 62174 | `678b510234f80f3c9838e8cea20033eb3c493ff292040dd14fe44fc58b2e827f` |
+| [A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg) | 1206653832 | `0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d` |
+| [MACOS-USAGE.zh-CN.txt](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/MACOS-USAGE.zh-CN.txt) | 9543 | `22eb365c3fff3185119ab21cc41d4e6a6dbc4c425e7ca53a1a586992e92a906d` |
+| [SHA256SUMS.txt](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/SHA256SUMS.txt) | 1020 | `a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178` |
+| [WINDOWS-USAGE.zh-CN.txt](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/WINDOWS-USAGE.zh-CN.txt) | 23118 | `08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b` |

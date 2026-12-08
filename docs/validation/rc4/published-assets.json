@@ -1,0 +1,113 @@
+{
+  "schema": "a7cr-studio/published-release/1",
+  "version": "1.1.0-rc4",
+  "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+  "build_run_id": 48046949260,
+  "publication_run_id": 48048680935,
+  "approval_commit": "2ee7e0d7a3526c0d5f8009a90f5bd95623063831",
+  "release_id": 473629362,
+  "release_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4",
+  "prerelease": true,
+  "tag_verified": true,
+  "release_api_metadata_verified": true,
+  "assets": [
+    {
+      "id": 850134603,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip",
+      "bytes": 38189752,
+      "sha256": "46098bf85983570ab83645f86cb03637ddb173f36977e8c17df4e763e0767e0a",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134603"
+    },
+    {
+      "id": 850134664,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip",
+      "bytes": 62174,
+      "sha256": "678b510234f80f3c9838e8cea20033eb3c493ff292040dd14fe44fc58b2e827f",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134664"
+    },
+    {
+      "id": 850134687,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg",
+      "bytes": 1206653832,
+      "sha256": "0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134687"
+    },
+    {
+      "id": 850134611,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip",
+      "bytes": 1206911505,
+      "sha256": "be706e2d5fde4853e01a747f05f95a2f283f317cf0133da81f591792fc5771a5",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134611"
+    },
+    {
+      "id": 850134606,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe",
+      "bytes": 1199357684,
+      "sha256": "b802bf3a4208a75d2c7af683286b5b9e6375a3150a8ae199c894fd84e40d28d7",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134606"
+    },
+    {
+      "id": 850134619,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip",
+      "bytes": 38189752,
+      "sha256": "3dd39559e3064a56579ff33eaf814ef900604e78e1de2ab54702d933e5b83119",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134619"
+    },
+    {
+      "id": 850134608,
+      "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip",
+      "bytes": 127781,
+      "sha256": "ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134608"
+    },
+    {
+      "id": 850134746,
+      "name": "MACOS-USAGE.zh-CN.txt",
+      "bytes": 9543,
+      "sha256": "22eb365c3fff3185119ab21cc41d4e6a6dbc4c425e7ca53a1a586992e92a906d",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/MACOS-USAGE.zh-CN.txt",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134746"
+    },
+    {
+      "id": 850134750,
+      "name": "SHA256SUMS.txt",
+      "bytes": 1020,
+      "sha256": "a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/SHA256SUMS.txt",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134750"
+    },
+    {
+      "id": 850134786,
+      "name": "WINDOWS-USAGE.zh-CN.txt",
+      "bytes": 23118,
+      "sha256": "08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b",
+      "download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/WINDOWS-USAGE.zh-CN.txt",
+      "api_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/releases/assets/850134786"
+    }
+  ],
+  "hardware_acceptance": "pending",
+  "public_download_verification": {
+    "downloaded_files": [
+      "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip",
+      "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip",
+      "MACOS-USAGE.zh-CN.txt",
+      "SHA256SUMS.txt",
+      "WINDOWS-USAGE.zh-CN.txt"
+    ],
+    "all_bytes_and_sha256_match_release_api": true,
+    "checksum_manifest_matches_all_9_payloads": true,
+    "published_validation_members_identical_to_reviewed_ci": {
+      "windows": 86,
+      "macos": 76
+    },
+    "published_usage_bytes_match_build_sources": true,
+    "large_binary_and_source_archives_verified_by_publication_workflow": 48048680935
+  }
+}

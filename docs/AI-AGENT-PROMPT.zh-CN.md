@@ -19,7 +19,7 @@
 
 两平台版本均为v1.1.0-rc4。读取并保存实际tag commit，与本版validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。各平台本版实际测试数量和环境以同版验证附件为准，不能套用旧版或其他环境的结果。
 
-本版固定tag/source_commit：5597eb186095e1cebbdc67838d828fa598219599
+已核验v1.1.0-rc4 tag指向 / source_commit：5597eb186095e1cebbdc67838d828fa598219599
 对应原生CI：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260
 Mac发布前原生结果：macOS15.8.2 arm64/CPython3.12.10，290passed、12skipped、105subtests passed；Windows：Server2022 AMD64/CPython3.12.10，301passed、1skipped、105subtests passed。两平台各2条vendor警告、174项相同source provenance；本机复现仍需实际运行，不照抄通过结论。真实UAC/sudo及本版相机验收未执行。
 
@@ -40,6 +40,21 @@ A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip
 WINDOWS-USAGE.zh-CN.txt
 
 共同校验清单：SHA256SUMS.txt。
+
+以下是发布后经Release API和发布工作流核对的固定附件清单（SHA-256、原始字节数、文件名）：
+b802bf3a4208a75d2c7af683286b5b9e6375a3150a8ae199c894fd84e40d28d7  1199357684  A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe
+be706e2d5fde4853e01a747f05f95a2f283f317cf0133da81f591792fc5771a5  1206911505  A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip
+3dd39559e3064a56579ff33eaf814ef900604e78e1de2ab54702d933e5b83119  38189752  A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip
+ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87  127781  A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip
+46098bf85983570ab83645f86cb03637ddb173f36977e8c17df4e763e0767e0a  38189752  A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip
+678b510234f80f3c9838e8cea20033eb3c493ff292040dd14fe44fc58b2e827f  62174  A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip
+0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d  1206653832  A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg
+22eb365c3fff3185119ab21cc41d4e6a6dbc4c425e7ca53a1a586992e92a906d  9543  MACOS-USAGE.zh-CN.txt
+a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178  1020  SHA256SUMS.txt
+08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b  23118  WINDOWS-USAGE.zh-CN.txt
+下载后必须核验实际字节；两份source ZIP的ZIP元数据可不同，174项源内容应相同。SHA256SUMS自身摘要来自Release API，清单内仅列其余9项附件。
+发布工作流：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48048680935
+
 
 
 通过GitHub Releases API /repos/solomontsao/a7cr-fully-unlocked/releases/tags/v1.1.0-rc4 取得并保存正式非draft记录，每项name/size/digest/browser_download_url必须齐全。下载后先按API sha256 digest和字节数核验原始文件，再按同版SHA256SUMS.txt交叉核验，不套用rc1/rc2哈希。缺文件、无digest、下载是HTML、字节数或哈希不符时停止执行该文件并核对正式来源。完整source ZIP包含构建大资产，GitHub自动生成的Source code ZIP不包含它们。
