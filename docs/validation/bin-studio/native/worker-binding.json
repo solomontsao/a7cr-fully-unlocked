@@ -1,0 +1,48 @@
+{
+  "schema": "a7cr-bin-studio-native-worker-binding-v1",
+  "source_commit": "be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+  "build_run_id": 48160202614,
+  "artifacts": {
+    "macos": {
+      "id": 16213948628,
+      "name": "bin-studio-macos-be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+      "digest": "sha256:4b8af8e362ab9bed66812b8283e193bd5811401d1aa225e2366da868432598e7"
+    },
+    "windows": {
+      "id": 16217200586,
+      "name": "bin-studio-windows-be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+      "digest": "sha256:997632c33c7849585854bcd1afdd478e5d55b2e8a09ef2efed4b30bc22baa34b"
+    }
+  },
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "native_exports": [
+    {
+      "producer": "macOS frozen",
+      "validation_path": "package/frozen/中文 self-test output/A7CR6.BIN",
+      "bytes": 136026,
+      "sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c"
+    },
+    {
+      "producer": "Windows portable frozen",
+      "validation_path": "package/frozen/中文 self-test output/A7CR6.BIN",
+      "bytes": 136026,
+      "sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c"
+    },
+    {
+      "producer": "Windows installed frozen",
+      "validation_path": "installer/installed-frozen/中文 self-test output/A7CR6.BIN",
+      "bytes": 136026,
+      "sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c"
+    }
+  ],
+  "source_worker_replay": {
+    "path": "docs/validation/bin-studio/source-worker-replay.json",
+    "sha256": "2f7b2c76f69a7b372e258ec3f3b55173d63c649d803b5a4e89d5b7add70e8edb",
+    "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "result_ok": true,
+    "model_runs": 4
+  },
+  "scope": "Native package BINs are byte-identical to the previously executed 2.51 ARM64 worker input. No new physical camera operation or hardware acceptance is claimed."
+}
