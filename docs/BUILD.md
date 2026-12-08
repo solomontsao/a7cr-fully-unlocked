@@ -1,6 +1,6 @@
 # A7CR Firmware Studio · macOS and Windows source builds
 
-Desktop applications for internal A7CR service evaluation. Use the source tag for the intended release: macOS `v1.0.0-rc1`, Windows `v1.1.0-rc1`.
+Desktop applications for internal A7CR service evaluation. Use the source tag for the intended release: macOS `v1.0.0-rc1`, Windows `v1.1.0-rc2`.
 The app imports research-signed custom DAT firmware, installs or repairs the
 reviewed A7CR updater, prepares a verified update card, and provides the original
 updater plus Sony 2.01 DAT for the staged factory restoration workflow.
@@ -17,7 +17,7 @@ The Git repository omits two large updater images and the original Mac icon. Dow
 python scripts/restore_release_assets.py --source-archive /absolute/path/A7CR-Firmware-Studio-1.0.0-rc1-source.zip
 ```
 
-This exact original ZIP remains the common asset source for Windows 1.1.0-rc1. The complete Windows source archive already contains these assets; restoring them is unnecessary if they are present and valid. The build also needs the genuine Sony A7CR 2.01 DAT with the hash shown below.
+This exact original ZIP remains the common asset source for Windows 1.1.0-rc2. The complete Windows source archive already contains these assets; restoring them is unnecessary if they are present and valid. The build also needs the genuine Sony A7CR 2.01 DAT with the hash shown below.
 
 ## Windows x64
 

@@ -61,6 +61,32 @@ def version(raw: bytes) -> str:
     return f"{raw[1]}.{raw[0]:02x}"
 
 
+def _boot_id_fields(raw: bytes | None) -> dict:
+    """Parse optional diagnostics only; this is not proof of a cold restart.
+
+    A successful file-service response can be empty for a procfs pseudo-file.
+    Transport errors are deliberately not handled here or at the read call.
+    """
+    boot_id = None
+    if raw is None:
+        reason = "missing"
+    else:
+        try:
+            value = raw.decode("ascii").strip()
+        except UnicodeDecodeError:
+            reason = "non_ascii"
+        else:
+            if not value:
+                reason = "empty"
+            elif not re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", value):
+                reason = "invalid_uuid"
+            else:
+                boot_id, reason = value, None
+    return dict(source_boot_id=boot_id,
+                source_boot_id_status="available" if boot_id is not None else "unavailable",
+                source_boot_id_reason=reason)
+
+
 def classify(raw: bytes) -> str:
     if len(raw) != SIZE:
         raise ValueError("更新器分区大小不符，停止操作。")
@@ -486,12 +512,9 @@ def operate(action: str, workdir: Path, assets: Path, authorize: str | None = No
                 raise ValueError("当前机身与应用确认的 USB 序列号不同；未读取分区或写入。")
             before_dat4 = camera.read(DAT4)
             current_version = version(before_dat4)
-            boot_raw = camera.read(BOOT)
-            boot_id = boot_raw.decode("ascii").strip()
-            if not re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", boot_id):
-                raise ValueError("相机启动标识格式不符。")
+            boot_fields = _boot_id_fields(camera.read(BOOT, optional=True))
             save("READING_UPDATER", identity=identity, version=current_version,
-                 dat4_before=before_dat4.hex(), source_boot_id=boot_id)
+                 dat4_before=before_dat4.hex(), **boot_fields)
             current = camera.read_partition()
             kind = classify(current)
             save("BACKING_UP", updater_before_sha256=sha(current), updater_kind=kind)

@@ -1,0 +1,93 @@
+{
+  "scope": "offline simulated Senser responses through production file adapter; no USB or camera access",
+  "baseline_commit": "0fb9511b2b85b236627764bb8a7bd29c8a0424b5",
+  "baseline_device_py_sha256": "d7fe0e80f95b77a19d21bbb970fe740aa74def14f9633d764f89db47fa2a4c9d",
+  "fixed_device_py_sha256": "31877fef17d6cbb7be84d65819fa31ae401433731d93c9e70c2d986bf56f39be",
+  "host": "macOS",
+  "results": [
+    {
+      "engine": "rc1",
+      "reported_boot_file_bytes": 0,
+      "ok": false,
+      "phase": "NEEDS_REVIEW_NO_REPLAY",
+      "error": "相机启动标识格式不符。",
+      "version": null,
+      "partition_reads": 0,
+      "boot_commands": [
+        15,
+        17
+      ],
+      "backup_copies": 0,
+      "updater_sha256": null,
+      "source_boot_id": null,
+      "source_boot_id_status": null,
+      "source_boot_id_reason": null,
+      "updater_write_calls": 0,
+      "version_write_calls": 0,
+      "hardware_acceptance": false
+    },
+    {
+      "engine": "rc1",
+      "reported_boot_file_bytes": 37,
+      "ok": true,
+      "phase": "READBACK_COMPLETE",
+      "error": null,
+      "version": "2.01",
+      "partition_reads": 1,
+      "boot_commands": [
+        15,
+        17
+      ],
+      "backup_copies": 2,
+      "updater_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+      "source_boot_id": "12345678-abcd-4321-abcd-123456789abc",
+      "source_boot_id_status": null,
+      "source_boot_id_reason": null,
+      "updater_write_calls": 0,
+      "version_write_calls": 0,
+      "hardware_acceptance": false
+    },
+    {
+      "engine": "fixed",
+      "reported_boot_file_bytes": 0,
+      "ok": true,
+      "phase": "READBACK_COMPLETE",
+      "error": null,
+      "version": "2.01",
+      "partition_reads": 1,
+      "boot_commands": [
+        15,
+        17
+      ],
+      "backup_copies": 2,
+      "updater_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+      "source_boot_id": null,
+      "source_boot_id_status": "unavailable",
+      "source_boot_id_reason": "empty",
+      "updater_write_calls": 0,
+      "version_write_calls": 0,
+      "hardware_acceptance": false
+    },
+    {
+      "engine": "fixed",
+      "reported_boot_file_bytes": 37,
+      "ok": true,
+      "phase": "READBACK_COMPLETE",
+      "error": null,
+      "version": "2.01",
+      "partition_reads": 1,
+      "boot_commands": [
+        15,
+        17
+      ],
+      "backup_copies": 2,
+      "updater_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+      "source_boot_id": "12345678-abcd-4321-abcd-123456789abc",
+      "source_boot_id_status": "available",
+      "source_boot_id_reason": null,
+      "updater_write_calls": 0,
+      "version_write_calls": 0,
+      "hardware_acceptance": false
+    }
+  ]
+}

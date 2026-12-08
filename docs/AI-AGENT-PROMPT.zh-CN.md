@@ -2,7 +2,7 @@
 
 复制下面整个代码块，交给能访问本地终端和 GitHub 的 AI agent。提示词会按当前电脑选择 macOS 或 Windows 路线，完成应用安装、源码复现、软件测试与打包。
 
-本版已按实际发布的 **Windows 原生 x64 v1.1.0-rc1** 更新，固定源码提交、附件哈希、安装验收与归档命令；macOS 继续使用 **v1.0.0-rc1**。公开资源可直接下载，私有资源使用目标电脑已有的 GitHub 登录。不要在提示词中填写令牌或管理员密码。
+本版面向 **Windows 原生 x64 v1.1.0-rc2**，包含 boot_id 可选诊断修复、安装验收与归档命令；macOS 历史基线仍为 **v1.0.0-rc1**，该旧安装包不包含 boot_id 修复。公开资源可直接下载，私有资源使用目标电脑已有的 GitHub 登录。不要在提示词中填写令牌或管理员密码。
 
 2026-12-08 补充：已发布独立自定义固件 **2.30**，下载与验签信息已加入下方提示词；它不改变两个平台的 App 构建基线，也不替代内置 Sony 2.01 恢复输入。具体版本内容见 [2.30 使用说明](FIRMWARE-2.30.zh-CN.md)。
 
@@ -30,11 +30,11 @@ macOS：
 - 发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1
 
 Windows：
-- 版本：v1.1.0-rc1。
+- 版本：v1.1.0-rc2。
 - 平台：Windows x64；Windows 11 ARM64 的运行记录属于 x64 兼容层，不是 ARM64 原生构建。
-- 固定源码提交：6dd6fcd424c1e0827f7aca4dd9e6a42c9cb98f92
-- 发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc1
-- 已通过的独立构建：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/47952400811
+- 源码提交：读取 v1.1.0-rc2 tag 的实际 commit 并保存，与同版 validation/provenance.json 的 source_commit 核对。
+- 发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2
+- 构建验收：以本版 validation ZIP 的实际环境、测试、冻结程序与安装记录为准；rc1 的历史通过记录不能替代 rc2。
 
 先保存本提示词，再在独立 checkout 中检出本机对应 tag，核对 tag 的实际 commit。使用 Windows validation ZIP 时，还要核对 provenance.json 的 source_commit 等于上述 Windows 提交。不要用 Release 元数据的 target_commitish 字段代替实际 tag 核验；它可能只是分支名。
 
@@ -48,34 +48,19 @@ A7C2 只作为 updater、USB 服务身份、WinUSB、卡升级及分阶段恢复
 
 三、下载清单和固定 SHA-256
 
-Windows v1.1.0-rc1 的附件基址：
-https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc1/
+Windows v1.1.0-rc2 的附件基址：
+https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc2/
 
 按此基址和完整文件名下载；软件任选安装程序或便携包，源码复现另取 source、validation、说明和校验清单：
 
-A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-Setup.exe
-字节数：1199241305
-SHA-256：6d49b54204a5e87117e08f554700e1358c83ad037110ffb5e2643e866c617c31
-
-A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-portable.zip
-字节数：1206787094
-SHA-256：50ba3d6b1ecf1e29ed151925c7a781f68d97df8a0915de864d8f669cc9dfdefb
-
-A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-source.zip
-字节数：37197972
-SHA-256：37748dcd7042663e7b5df9728360826421c532e3e2271ce0211e35df4f37b0ca
-
-A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-validation.zip
-字节数：109082
-SHA-256：e284c5a0a3334158ff20a369e5684993c2b957946c90b603b130071df2404fc5
-
+A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-Setup.exe
+A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-portable.zip
+A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-source.zip
+A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-validation.zip
 WINDOWS-USAGE.zh-CN.txt
-字节数：19810
-SHA-256：c0e4a4c025a8dc354f8709f7f1cec9633842a8c3b5087e62901f5a1a216f424a
-
 SHA256SUMS.txt
-字节数：580
-SHA-256：7f8a4fd64c40e2d97f8159cf0c0911e57ec2989b86f17a9b193dc82d306948ba
+
+这些附件由同一次通过验收的 rc2 CI 生成。通过 GitHub Releases API /repos/solomontsao/a7cr-fully-unlocked/releases/tags/v1.1.0-rc2 取得每项文件名、size、digest、browser_download_url；确认非 draft，逐个核对下载字节数与 sha256 digest，同时按同版 SHA256SUMS.txt 核验。保存原始 Release 元数据与清单；不能套用 rc1 的大小或哈希。缺少附件、无 digest、下载不完整或不符时停止执行该文件并核对正式发布来源。发布后的 main 文档可补充固定清单，source ZIP 中的说明不可能包含自身归档的最终哈希。
 
 macOS v1.0.0-rc1 的附件基址：
 https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.0.0-rc1/
@@ -106,7 +91,7 @@ Mac 同时取得该 Release 的 SHA256SUMS.txt、USAGE.zh-CN.txt、VALIDATION.zh
 
 1. GitHub 自动生成的 Source code.zip 不等于上述完整 source 附件。Git 仓库省略了两个大型 updater 镜像和原始 Mac 图标。
 2. 完整 Windows source ZIP 已包含所需大资产。解压后在 A7CR-Firmware-Studio-source 根目录工作，用同版 validation/provenance.json 的 source_tree 核对归档内源码；Mac 原始 source ZIP 使用根目录 SOURCE-MANIFEST.json。
-3. 若从 Git 检出代码，使用该 checkout 中的 scripts/restore_release_assets.py 恢复缺少的三个资产。它只接受上文固定哈希的 v1.0.0-rc1 source ZIP，不接受 Windows v1.1.0-rc1 source ZIP。不要把 Windows 归档传给这个脚本。
+3. 若从 Git 检出代码，使用该 checkout 中的 scripts/restore_release_assets.py 恢复缺少的三个资产。它只接受上文固定哈希的 v1.0.0-rc1 source ZIP，不接受 Windows v1.1.0-rc2 source ZIP。不要把 Windows 归档传给这个脚本。
 4. 原始 Mac source ZIP 本身已经包含资产，但不包含后来加入的 restore_release_assets.py；直接从这个完整 ZIP 重建时无需恢复步骤。需要 Git 提交上下文时，检出对应 tag 后再用 checkout 内的恢复脚本。
 5. 构建所需 Sony 原始 2.01 DAT 不在 source ZIP 中，优先从已校验的平台软件包取得：
    - Windows：完整解压便携包后的 A7CR Firmware Studio/firmware/BODYDATA-2.01.DAT，或已核验安装目录的 firmware/BODYDATA-2.01.DAT。
@@ -144,7 +129,7 @@ Mac 同时取得该 Release 的 SHA256SUMS.txt、USAGE.zh-CN.txt、VALIDATION.zh
 先阅读：
 - docs/WINDOWS.zh-CN.md
 - docs/BUILD.md
-- docs/RELEASE-WINDOWS-1.1.0-rc1.md
+- docs/RELEASE-WINDOWS-1.1.0-rc2.md
 - docs/WINDOWS-VALIDATION.zh-CN.md
 - 同一 Release 的 validation ZIP
 
@@ -206,7 +191,7 @@ finalize_windows_release.py 要求 validation/result.json、validation/frozen-en
 八、Windows 驱动路线：连接相机并明确要求真机验收后执行
 
 详细说明：
-https://github.com/solomontsao/a7cr-fully-unlocked/blob/v1.1.0-rc1/docs/WINDOWS.zh-CN.md
+https://github.com/solomontsao/a7cr-fully-unlocked/blob/v1.1.0-rc2/docs/WINDOWS.zh-CN.md
 Zadig 官方网站：
 https://zadig.akeo.ie/
 
@@ -229,11 +214,14 @@ https://zadig.akeo.ie/
 - 保留 NTFS 的一致句柄身份比较和验证结束时的完整流式 SHA-256 复读；不能只依赖可能滞后的时间戳判断文件未变化。
 - 保留 powershell.exe 子进程对继承 PSModulePath 的隔离，避免 PowerShell 7 模块污染 Windows PowerShell；不更改用户全局环境或系统执行策略。
 - Windows 设备执行不能假定首次服务身份已有驱动。使用单独驱动准备流程，不通过去掉身份约束、超时重试或静默重复认证让任务“通过”。
+- boot_id 只作诊断。保留 rc2 对明确缺失、空、非 ASCII、畸形 UUID 的 unavailable/null/reason 记录；有效 UUID 可记录。USB 超时、错误状态、短包等真实通信错误必须仍失败停止，不得通过宽泛捕获异常使任务继续，也不能把 boot_id 可用或不可用当作已冷启动。
 - 平台适配或依赖失败时记录实际错误，修复后跑相关测试；不得通过跳过失败断言、替换成功报告或隐藏日志完成交付。
 
 十、发布基线证据与本次验收
 
-Windows v1.1.0-rc1 的最终 CI 基线是 Windows Server 2022 10.0.20348 AMD64、CPython 3.12.10 AMD64：
+rc2 的本次基线应从对应 validation ZIP 读取，包含 boot_id 空响应及关键拒绝条件的回归。复现时记录本机实际结果，不用历史数字作为自动成功判断。
+
+以下是历史 Windows v1.1.0-rc1 的最终 CI 基线： Windows Server 2022 10.0.20348 AMD64、CPython 3.12.10 AMD64：
 - 115 passed、1 skipped、83 subtests passed；跳过项是 POSIX sudo 文件所有者测试。
 - 日志另外记录 2 个上游 vendor 正则表达式转义 SyntaxWarning，不能把它们隐藏成“零警告”。
 - 132 个应用/运行库 PE 文件逐个确认为 AMD64；NSIS 安装器自身可以采用兼容的 32 位启动程序。
@@ -254,6 +242,8 @@ installer/result.json、provenance.json 和软件任务日志。
 实际 UAC 交互若单独验收，只执行明确指定的离线 selfcheck，记录真实提升/取消/失败和对应 EXE 哈希；没有交互条件时明确记录未执行。普通进程成功、模拟 ShellExecute 或历史 UAC 结果都不能代替本次真实交互。
 
 十一、以后进行真机验收时
+
+若从遇到 boot_id 错误的 rc1 更新，完整解压 rc2 到新目录（安装版先卸载旧版），保留旧任务日志和备份，不混用旧 EXE/运行库。确认旧任务结束后，第一次真机复验只执行新的“读取并备份”，核对 READBACK_COMPLETE、两份 25,100,288 字节备份及匹配哈希；是否继续写入取决于当次授权和实际状态。详情：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/WINDOWS-BOOT-ID-FIX.zh-CN.md
 
 取得当次明确要求后，重新核对当前机身确为 ILCE-7CR、实时版本/updater 状态、电量、连接模式与唯一目标身份；不从历史日志推断当前状态。
 

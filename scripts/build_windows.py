@@ -19,7 +19,9 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.1.0-rc1'
+sys.path.insert(0, str(ROOT / 'engine'))
+from common import VERSION
+
 PREFIX = f'A7CR-Firmware-Studio-{VERSION}-Windows-x64'
 OFFICIAL_SHA = '6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128'
 SOURCE_ASSET_SHA = {

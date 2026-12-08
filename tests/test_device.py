@@ -1,8 +1,10 @@
 """Offline transaction faults and native-worker wire-contract tests; no USB."""
 from pathlib import Path
+import json
 import struct
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -15,10 +17,15 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 class FakeCamera:
     camera_io = False
 
-    def __init__(self, original, dat4=b"\x01\x02", failure=None):
+    def __init__(self, original, dat4=b"\x01\x02", failure=None, boot_raw=b""):
         self.data = original
         self.dat4 = dat4
         self.failure = failure
+        # Successful ordinary file reads can return no bytes for procfs.
+        # Use that real-world edge case throughout the transaction tests,
+        # instead of always inventing an available kernel UUID.
+        self.boot_raw = boot_raw
+        self.file_reads = []
         self.identity = dict(model="ILCE-7CR", usb_serial_sha256="a" * 64,
                              physical_port=[1, [2, 3]], service_serial_sha256="b" * 64)
         self.reads = 0
@@ -42,10 +49,11 @@ class FakeCamera:
         self.healthy = False
 
     def read(self, path, optional=False):
+        self.file_reads.append((path, optional))
         if path == D.DAT4:
             return self.dat4
         if path == D.BOOT:
-            return b"12345678-abcd-4321-abcd-123456789abc\n"
+            return self.boot_raw
         if path in self.files:
             return self.files[path]
         if optional:
@@ -78,6 +86,51 @@ class FakeCamera:
             raise ValueError("full image changed")
         self.data = self.data[:offset] + after + self.data[offset + len(after):]
         return dict(offset=offset, length=len(after), readback_verified=True)
+
+
+class SizedBootFileCamera(FakeCamera):
+    """Exercise the production file adapter with simulated Senser replies.
+
+    The underlying pseudo-file has content but its reported file size can be
+    zero. Only the wire/device side is simulated: select/read/missing/error
+    handling still runs through _Hardware.read and _Hardware.command.
+    """
+    def __init__(self, original, *, contents=b"12345678-abcd-4321-abcd-123456789abc\n",
+                 reported_size=0, missing_code=None, read_response=None):
+        super().__init__(original)
+        self.boot_calls = []
+        self.boot_hardware = D._Hardware.__new__(D._Hardware)
+
+        def send(label, function, packet, payload):
+            self.packet_type = packet
+            code = struct.unpack_from("<H", payload, 2)[0]
+            self.boot_calls.append(code)
+            if code == missing_code:
+                return 0, struct.pack("<I", D.MISSING)
+            if code == 15:
+                return 0, bytes(4)
+            if code == 17:
+                if isinstance(read_response, BaseException):
+                    # Reader.call marks failed transfers unhealthy before
+                    # propagating their exception; preserve that contract.
+                    self.boot_hardware.reader.healthy = False
+                    raise read_response
+                if read_response is not None:
+                    return read_response
+                return 0, bytes(4) + contents[:reported_size]
+            raise AssertionError(code)
+
+        self.boot_hardware.reader = SimpleNamespace(
+            healthy=True, channel=SimpleNamespace(sendSenserPacket=None), call=send)
+
+    def read(self, path, optional=False):
+        if path != D.BOOT:
+            return super().read(path, optional)
+        self.file_reads.append((path, optional))
+        try:
+            return self.boot_hardware.read(path, optional=optional)
+        finally:
+            self.healthy = self.boot_hardware.reader.healthy
 
 
 class DeviceTests(unittest.TestCase):
@@ -196,6 +249,105 @@ class DeviceTests(unittest.TestCase):
         for name in ("updater-before.bin", "updater-before-copy.bin"):
             self.assertEqual((self.root / "operation" / name).read_bytes(), self.pin)
         self.assertFalse(camera.writes)
+
+    def test_valid_boot_diagnostic_is_preserved_without_claiming_restart(self):
+        identifier = "12345678-abcd-4321-abcd-123456789abc"
+        camera = FakeCamera(self.factory, boot_raw=(identifier + "\n").encode("ascii"))
+        result = self.run_action("verify-device", camera)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["source_boot_id"], identifier)
+        self.assertEqual(result["source_boot_id_status"], "available")
+        self.assertIsNone(result["source_boot_id_reason"])
+        self.assertFalse(result["updater_boot_verified"])
+        self.assertFalse(result["hardware_acceptance"])
+        self.assertFalse(camera.writes)
+        self.assertFalse(camera.version_writes)
+
+    def test_unavailable_boot_diagnostics_allow_exact_readonly_backup(self):
+        cases = [(None, "missing"), (b"", "empty"), (b" \r\n", "empty"),
+                 (b"\xff\xfe", "non_ascii"), (b"not-a-uuid", "invalid_uuid"),
+                 (b"12345678-abcd-4321-abcd-123456789abc\0", "invalid_uuid")]
+        for index, (raw, reason) in enumerate(cases):
+            with self.subTest(reason=reason, raw=raw):
+                camera = FakeCamera(self.factory, boot_raw=raw)
+                root = self.root / str(index)
+                result = D.operate("backup", root, ASSETS, backend_factory=camera)
+                self.assertTrue(result["ok"], result)
+                self.assertEqual(result["phase"], "READBACK_COMPLETE")
+                self.assertIsNone(result["source_boot_id"])
+                self.assertEqual(result["source_boot_id_status"], "unavailable")
+                self.assertEqual(result["source_boot_id_reason"], reason)
+                self.assertEqual(result["updater_before_sha256"], D.FACTORY_SHA)
+                for name in ("updater-before.bin", "updater-before-copy.bin"):
+                    self.assertEqual((root / name).read_bytes(), self.factory)
+                persisted = json.loads((root / "transaction.json").read_text(encoding="utf-8"))
+                self.assertIsNone(persisted["source_boot_id"])
+                self.assertEqual(persisted["source_boot_id_reason"], reason)
+                self.assertFalse(result["write_attempted"])
+                self.assertFalse(result["updater_boot_verified"])
+                self.assertFalse(result["hardware_acceptance"])
+                self.assertFalse(camera.writes)
+                self.assertFalse(camera.version_writes)
+
+    def test_zero_size_procfs_reply_through_real_file_adapter_does_not_block_backup(self):
+        camera = SizedBootFileCamera(self.factory)
+        result = self.run_action("backup", camera)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(camera.boot_calls, [15, 17])
+        self.assertEqual(camera.packet_type, 0x40)
+        self.assertIn((D.BOOT, True), camera.file_reads)
+        self.assertEqual(result["source_boot_id_reason"], "empty")
+        self.assertIsNone(result["source_boot_id"])
+        self.assertTrue(result["backup_verified"])
+        self.assertEqual(result["updater_before_sha256"], D.FACTORY_SHA)
+        for name in ("updater-before.bin", "updater-before-copy.bin"):
+            self.assertEqual((self.root / "operation" / name).read_bytes(), self.factory)
+        self.assertFalse(camera.writes)
+        self.assertFalse(camera.version_writes)
+
+    def test_missing_boot_file_response_is_optional_at_select_and_read(self):
+        for code in (15, 17):
+            with self.subTest(missing_at=code):
+                camera = SizedBootFileCamera(self.factory, missing_code=code)
+                result = D.operate("backup", self.root / str(code), ASSETS, backend_factory=camera)
+                self.assertTrue(result["ok"], result)
+                self.assertEqual(result["source_boot_id_reason"], "missing")
+                self.assertTrue(camera.exited_healthy)
+                self.assertEqual(camera.boot_calls, [15] if code == 15 else [15, 17])
+                self.assertFalse(camera.writes)
+                self.assertFalse(camera.version_writes)
+
+    def test_boot_file_transport_failures_stop_before_backup_or_write(self):
+        faults = [(1, bytes(4)), (0, b"\0"), (0, struct.pack("<I", 0x10000001)),
+                  TimeoutError("simulated USB timeout"), OSError("simulated USB disconnect")]
+        for action in ("backup", "pin"):
+            for index, fault in enumerate(faults):
+                with self.subTest(action=action, fault=fault):
+                    camera = SizedBootFileCamera(self.factory, read_response=fault)
+                    root = self.root / (action + str(index))
+                    result = D.operate(action, root, ASSETS, authorize=action,
+                        firmware=self.research() if action == "pin" else None, backend_factory=camera)
+                    self.assertFalse(result["ok"], result)
+                    self.assertEqual(result["phase"], "NEEDS_REVIEW_NO_REPLAY")
+                    self.assertEqual(camera.boot_calls, [15, 17])
+                    self.assertEqual(camera.reads, 0)
+                    self.assertFalse(camera.exited_healthy)
+                    self.assertFalse(result["write_attempted"])
+                    self.assertNotIn("source_boot_id_status", result)
+                    self.assertFalse((root / "updater-before.bin").exists())
+                    self.assertFalse(camera.writes)
+                    self.assertFalse(camera.version_writes)
+
+    def test_invalid_required_version_still_fails_before_boot_diagnostic(self):
+        for index, raw in enumerate((b"", b"\x01", b"\x1a\x02", b"\x01\x02\0")):
+            with self.subTest(dat4=raw):
+                camera = FakeCamera(self.factory, dat4=raw)
+                result = D.operate("backup", self.root / str(index), ASSETS, backend_factory=camera)
+                self.assertFalse(result["ok"], result)
+                self.assertEqual(camera.file_reads, [(D.DAT4, False)])
+                self.assertEqual(camera.reads, 0)
+                self.assertFalse(camera.writes)
+                self.assertFalse(camera.version_writes)
 
     def test_pin_happy_full_readback_and_not_hardware_acceptance(self):
         camera = FakeCamera(self.factory)

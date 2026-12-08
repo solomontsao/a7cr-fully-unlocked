@@ -5,10 +5,14 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = 'A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64'
+sys.path.insert(0, str(ROOT / 'engine'))
+from common import VERSION
+
+PREFIX = f'A7CR-Firmware-Studio-{VERSION}-Windows-x64'
 
 
 def digest(path):

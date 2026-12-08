@@ -1,4 +1,4 @@
-# A7CR Firmware Studio 1.1.0-rc1 · Windows 使用说明
+# A7CR Firmware Studio 1.1.0-rc2 · Windows 使用说明
 
 本版本为 Sony **ILCE-7CR** 的 Windows 桌面维护工具，包含固件离线校验、updater 安装与修正、原厂 updater 恢复、Sony 2.01 升级卡准备及分阶段核验。应用接收已经签名的研究 DAT，不生成任意自定义补丁，也不包含研究私钥。
 
@@ -6,7 +6,11 @@
 
 ## 1. 安装与不连接相机的检查
 
-从 [本项目 Releases](https://github.com/solomontsao/a7cr-fully-unlocked/releases) 下载 **1.1.0-rc1 Windows-x64** 的 `Setup.exe` 或便携 ZIP、校验和、使用说明和验证记录。交付的是 x64 应用；ARM64 Windows 通过 x64 兼容层运行的结果会单列，不称为 ARM64 原生构建。现有 macOS DMG 不能用于 Windows。
+rc2 修复 rc1 在成功读取版本标记后、因 boot_id 空内容触发“相机启动标识格式不符”而停止的错误。该字段仅作诊断；USB 通信失败及关键安全校验仍会停止。原因、日志字段与第一次备份复验见 [boot_id 修复说明](WINDOWS-BOOT-ID-FIX.zh-CN.md)。
+
+从 rc1 更新时，推荐把 rc2 便携包完整解压到新目录。若使用安装版，先用原卸载程序卸载旧版本，再安装到新的空目录；保留并另存任务备份，不能只替换主 EXE、混用运行库或绕过非空目录保护。
+
+从 [本项目 Releases](https://github.com/solomontsao/a7cr-fully-unlocked/releases) 下载 **1.1.0-rc2 Windows-x64** 的 `Setup.exe` 或便携 ZIP、校验和、使用说明和验证记录。交付的是 x64 应用；ARM64 Windows 通过 x64 兼容层运行的结果会单列，不称为 ARM64 原生构建。现有 macOS DMG 不能用于 Windows。
 
 1. 使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '下载文件的实际路径'`，将结果与同一 Release 的 `SHA256SUMS.txt` 比较。
 2. 安装包按向导安装。使用便携 ZIP 时，先完整解压到本机可写目录，再启动其中的 `A7CR Firmware Studio.exe`；不要在 ZIP 预览窗口里直接运行，也不要只复制主 EXE 而遗漏引擎、运行库或资源目录。
@@ -120,6 +124,7 @@ Windows 制卡会核对卷、物理分区、磁盘及设备身份，拒绝系统
 
 | 现象 | 检查与下一步 |
 |---|---|
+| rc1 提示“相机启动标识格式不符” | 使用完整 rc2 包；新任务先读取并备份，按 [修复说明](WINDOWS-BOOT-ID-FIX.zh-CN.md)核对结果；boot_id 不可用不等于通信异常被忽略 |
 | 软件自检失败 | 检查完整解压、隔离/缺失文件及 Release 哈希；恢复同一版本完整包后再验证 |
 | Zadig 看不到相机 | 确认显示所有设备、数据线、大容量存储模式和设备管理器；检查是否被虚拟机捕获 |
 | 普通相机已识别，服务连接失败 | 分别检查正常身份与 `0336` 的 WinUSB 绑定；保存日志，按独立驱动准备流程处理 |
@@ -144,7 +149,7 @@ Windows 制卡会核对卷、物理分区、磁盘及设备身份，拒绝系统
 ```powershell
 py -3.12 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements-windows-build.txt
-& .\.venv\Scripts\python.exe scripts\restore_release_assets.py --source-archive '<完整 rc1 source ZIP 路径>'
+& .\.venv\Scripts\python.exe scripts\restore_release_assets.py --source-archive '<Mac v1.0.0-rc1 完整 source ZIP 路径>'
 & .\.venv\Scripts\python.exe -m pytest -q tests
 & .\.venv\Scripts\python.exe scripts\build_windows.py --official-dat '<Sony 2.01 DAT 路径>' --output '<新的空输出目录>' --makensis '<NSIS 的 makensis.exe 路径>'
 ```

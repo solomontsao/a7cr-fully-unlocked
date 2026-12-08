@@ -54,10 +54,10 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
       - name: Publish a new Windows release
-        if: (github.event_name == 'workflow_dispatch' && inputs.publish) || (github.ref == 'refs/heads/windows-native' && contains(github.event.head_commit.message, '[publish-windows-rc1]'))
+        if: success() && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.ref == 'refs/heads/windows-native' && contains(github.event.head_commit.message, '[publish-windows-rc2]')))
         shell: pwsh
         run: |
-          $tag='v1.1.0-rc1'
+          $tag='v1.1.0-rc2'
           $files=@(Get-ChildItem "$env:RUNNER_TEMP/a7cr-windows" -File | Where-Object { $_.Extension -in '.exe','.zip','.txt' } | ForEach-Object { $_.FullName })
-          gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title 'A7CR Firmware Studio 1.1.0-rc1 — Windows' --notes-file docs/RELEASE-WINDOWS-1.1.0-rc1.md
+          gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title 'A7CR Firmware Studio 1.1.0-rc2 — Windows' --notes-file docs/RELEASE-WINDOWS-1.1.0-rc2.md
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

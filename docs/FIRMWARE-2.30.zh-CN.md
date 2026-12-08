@@ -2,7 +2,7 @@
 
 发布日期：2026-12-08。用户称本版为“2.3”；DAT 固件头的两位版本为 **2.30**，本文、下载页和验收记录统一使用 **2.30**。
 
-本版是用户提供的 **GR3X Positive/Negative cube 研究签名固件**，适用于 **Sony ILCE-7CR、region 0**。它单独发布为 `firmware-v2.30`，与 Firmware Studio 的 macOS `v1.0.0-rc1`、Windows `v1.1.0-rc1` 软件版本分别编号。现有 App 通过“选择 DAT 文件”导入本文件；本次没有重打包或替换两个平台的安装包。
+本版是用户提供的 **GR3X Positive/Negative cube 研究签名固件**，适用于 **Sony ILCE-7CR、region 0**。它单独发布为 `firmware-v2.30`，与 Firmware Studio 的 macOS `v1.0.0-rc1`、Windows `v1.1.0-rc2` 软件版本分别编号。现有 App 通过“选择 DAT 文件”导入本文件。后续 Windows rc2 软件修复不改变本固件 DAT；原始离线校验仍使用当时的引擎 1.1.0-rc1。Windows 用户请使用 rc2，见 [boot_id 修复说明](WINDOWS-BOOT-ID-FIX.zh-CN.md)。
 
 **[下载固件与随包说明](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)** · **[直接下载 BODYDATA.DAT](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.30/BODYDATA.DAT)**
 
@@ -55,7 +55,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\BODYDATA.DAT
 
 核对结果与第 1 节一致；PowerShell 输出的大写哈希与小写哈希含义相同。大小应为 `1140252120`。下载成 `BODYDATA (1).DAT` 等名称时先识别并校验正确文件；升级卡根目录最终文件名必须是 **`BODYDATA.DAT`**。
 
-1. 安装 [macOS v1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1) 或 [Windows x64 v1.1.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc1)，先运行“软件自检”。Mac 版要求 Apple Silicon、macOS 14+。
+1. 安装 [macOS v1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1) 或 [Windows x64 v1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2)，先运行“软件自检”。Mac 版要求 Apple Silicon、macOS 14+。
 2. 在“固件与升级卡”选择本版 DAT，执行“校验所选固件”。
 3. 确认报告为 ILCE-7CR、region 0、research、2.30，签名和全部块校验通过，SHA-256 与上表一致。
 4. 不连接相机也能完成以上步骤。安装包内 `BODYDATA-2.01.DAT` 是原厂恢复输入，不应被本文件替换；App 构建也继续使用 Sony 原始 2.01。

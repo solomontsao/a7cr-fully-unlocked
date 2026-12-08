@@ -16,6 +16,11 @@ BODYDATA.DAT 大小 1,140,252,120 字节，SHA-256：
 在现有 App 选择该 DAT 后重新校验。它是独立研究固件，不替换本 App 内置 Sony 2.01。
 本次仅完成文件离线检查，Ricoh Negative / Positive 等功能及真机更新待验收。
 
+2026-12-08 兼容性说明：boot_id
+Windows 1.1.0-rc2 已修复成功读取 boot_id 返回空内容时的硬失败，并进入共享引擎源码。
+本文对应的历史 Mac 1.0.0-rc1 安装包未包含该修复；不能把 main 源码更新等同旧包已更新。
+说明：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/WINDOWS-BOOT-ID-FIX.zh-CN.md
+
 本次交付状态
 软件经过源代码交叉审阅、协议离线测试、真实固件验签与打包检查。
 依照用户选择，本轮没有连接相机执行新 App 的 USB 接管、刷写或冷启动。
