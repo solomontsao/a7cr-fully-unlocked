@@ -45,6 +45,8 @@
 
 源码回归覆盖有效 UUID、空读、缺失、畸形内容以及通信错误，另行检查关键身份/版本/updater 校验仍能拒绝错误输入。发布流程在 Windows x64 runner 上执行完整测试、实际冻结 EXE 检查、官方 DAT 校验、安装/卸载及文件哈希验收，全部成功后才生成 Release。实际结果与构建提交见 rc2 的 validation ZIP；不要把旧 rc1 的测试数字当作本次通过结果。
 
+2026-12-08 发布验收已完成：[原生 CI](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48028565529) 为 **126 passed、1 skipped、105 subtests passed**，保留 2 项既有警告；安装后 **1,158 个文件**逐一核验，实际安装／卸载通过。固定提交、附件 SHA-256 与检查范围见 [rc2 验收记录](WINDOWS-RC2-VALIDATION.zh-CN.md)。
+
 本次重新打包的是 **Windows x64 1.1.0-rc2**。修复也进入共享引擎源码；历史 **macOS 1.0.0-rc1 安装包不包含本次改动**，不能仅因 main 已更新就视为旧包已经修复。固件 2.30 的 DAT 与本次软件版本分别编号。
 
 本次未进行相机 USB、updater 写入、存储卡复制或冷启动验收。用户截图中的 rc1 问题报告、离线回归、Windows 软件验收和后续真机结果分别记录。

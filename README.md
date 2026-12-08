@@ -63,7 +63,7 @@ DMG SHA-256：
 
 **原厂恢复：** 恢复原厂 updater → 冷启动后核验 → 选择“使用内置原厂 2.01” → 准备原厂恢复（更新版本标记设为 2.00）→ 准备官方升级卡 → 相机菜单执行 2.01 更新 → 冷启动 → 重新读取及核验原厂程序文件 → 完成拍摄、对焦、视频、回放等验收。
 
-设备操作使用可见 Terminal 请求管理员授权，密码不会交给 App。每次任务只执行一次；重新打开应用只读取已有结果，不重放命令。记录默认保存在 `~/Library/Application Support/A7CR Firmware Studio/jobs`。两份本机备份通常在同一磁盘，应另存一份到其他介质。
+macOS 设备操作使用可见 Terminal 请求管理员授权，记录保存在 `~/Library/Application Support/A7CR Firmware Studio/jobs`；Windows 使用可见 Task Runner 按需请求 UAC，记录保存在 `%LOCALAPPDATA%\A7CR Firmware Studio\jobs`。密码不会交给 App。每次任务只执行一次；重新打开应用只读取已有结果，不重放命令。两份本机备份通常在同一磁盘，应另存一份到其他介质。
 
 ## 支持条件与验证状态
 
@@ -77,11 +77,13 @@ macOS 1.0.0-rc1 基线验证包括 **63 tests + 80 subtests**、12 项 Terminal 
 
 代码签名完整性、DMG 校验、挂载后 138 个文件／链接比对通过。上述结果均不代表新 App 已完成真机升级和恢复验收。详细证据见 Release 的 validation ZIP。
 
+Windows **1.1.0-rc2** 已通过原生 x64 CI：126 项测试、105 项子测试通过，1 项平台条件跳过；安装后 1,158 个文件核验及实际卸载通过。详情与固定附件哈希见 [rc2 验收记录](docs/WINDOWS-RC2-VALIDATION.zh-CN.md)。真机读取、升级与完整恢复仍待验收。
+
 ## 源码与重建
 
 仓库提供 Swift/AppKit 前端、Python 引擎、测试、原始 worker C 源码与第三方声明。体积较大的 updater 镜像及图标保存在 Release 的完整 source ZIP 中。
 
-Windows 重建见 [Windows 使用说明第 9 节](docs/WINDOWS.zh-CN.md#9-从源码重建) 和 [构建说明](docs/BUILD.md)。GitHub Actions 在 Windows x64 runner 中构建并执行软件验收，发布资产附带对应源码与证据。
+Windows 重建见 [Windows 使用说明第 9 节](docs/WINDOWS.zh-CN.md#9-从源码重建-windows-包) 和 [构建说明](docs/BUILD.md)。GitHub Actions 在 Windows x64 runner 中构建并执行软件验收，发布资产附带对应源码与证据。
 
 复现 macOS 1.0.0-rc1 时检出 `v1.0.0-rc1`，准备 Xcode Command Line Tools 与 Python 3.12，下载对应 source ZIP 后执行：
 

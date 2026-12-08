@@ -32,9 +32,9 @@ macOS：
 Windows：
 - 版本：v1.1.0-rc2。
 - 平台：Windows x64；Windows 11 ARM64 的运行记录属于 x64 兼容层，不是 ARM64 原生构建。
-- 源码提交：读取 v1.1.0-rc2 tag 的实际 commit 并保存，与同版 validation/provenance.json 的 source_commit 核对。
+- 固定源码提交：6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793；核对 tag 的实际 commit 与同版 validation/provenance.json 的 source_commit。
 - 发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2
-- 构建验收：以本版 validation ZIP 的实际环境、测试、冻结程序与安装记录为准；rc1 的历史通过记录不能替代 rc2。
+- 原生构建与发布验收：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48028565529（全部成功）。以同版 validation ZIP 的实际环境、测试、冻结程序与安装记录为准。
 
 先保存本提示词，再在独立 checkout 中检出本机对应 tag，核对 tag 的实际 commit。使用 Windows validation ZIP 时，还要核对 provenance.json 的 source_commit 等于上述 Windows 提交。不要用 Release 元数据的 target_commitish 字段代替实际 tag 核验；它可能只是分支名。
 
@@ -54,11 +54,28 @@ https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc2/
 按此基址和完整文件名下载；软件任选安装程序或便携包，源码复现另取 source、validation、说明和校验清单：
 
 A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-Setup.exe
+大小：1199262325 字节
+SHA-256：0da74bf764741219b68fbe4de357c991346b138acde418529d6eb841d049b8ba
+
 A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-portable.zip
+大小：1206812031 字节
+SHA-256：aedaa28016f316211367214970c4764ca1b9e3e03a18e2542565ee187e3bafb9
+
 A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-source.zip
+大小：37226616 字节
+SHA-256：6219e5d99c75a3a2019c7138c8d1aa0c3894d5539978e764df7d472ed20a8bfb
+
 A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-validation.zip
+大小：109957 字节
+SHA-256：4b563871696f300aaa3851feb731f6fe63c7a513c4b3fd807dae68cb20a0fcaa
+
 WINDOWS-USAGE.zh-CN.txt
+大小：21216 字节
+SHA-256：69e8e8e725623911a1e9c2b0a760879754128e9b23adf85c67201ed5b3109f3b
+
 SHA256SUMS.txt
+大小：580 字节
+SHA-256：06b8525b74522f842d31e1561491e67aa630d61414f3bb055609356b5b227889
 
 这些附件由同一次通过验收的 rc2 CI 生成。通过 GitHub Releases API /repos/solomontsao/a7cr-fully-unlocked/releases/tags/v1.1.0-rc2 取得每项文件名、size、digest、browser_download_url；确认非 draft，逐个核对下载字节数与 sha256 digest，同时按同版 SHA256SUMS.txt 核验。保存原始 Release 元数据与清单；不能套用 rc1 的大小或哈希。缺少附件、无 digest、下载不完整或不符时停止执行该文件并核对正式发布来源。发布后的 main 文档可补充固定清单，source ZIP 中的说明不可能包含自身归档的最终哈希。
 
@@ -157,7 +174,7 @@ ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8
    $OfficialDat = '<已核验的BODYDATA-2.01.DAT绝对路径>'
    $NsisCompiler = '<已核验的nsis-3.13\makensis.exe绝对路径>'
    $ReleaseOut = '<全新的构建输出目录绝对路径>'
-   $SourceCommit = '<已核对tag与provenance的一致源码提交；修改后填实际新提交>'
+   $SourceCommit = '6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793'
    $env:PYTHONUTF8 = '1'
    $env:PYTHONIOENCODING = 'utf-8'
 
@@ -178,7 +195,7 @@ ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8
    & .\.venv\Scripts\python.exe scripts\finalize_windows_release.py --release-dir $ReleaseOut --commit $SourceCommit
    if ($LASTEXITCODE -ne 0) { throw '发布归档生成失败' }
 
-$SourceCommit 必须替换为本版 tag 与 provenance 核验一致的实际提交。若修改过源码，先记录可追溯的新提交和改动，再填实际构建提交；不得把任意字符串或原始提交当作修改后源码的证明。完整 source ZIP 没有 Git 元数据时，先核对归档哈希和 provenance 的逐文件清单；改动后建立可追溯的新源码记录。
+$SourceCommit 上述值只适用于未修改的 rc2 固定基线，并须与 tag、provenance 核验一致。若修改过源码，先记录可追溯的新提交和改动，再填实际构建提交；不得把任意字符串或原始提交当作修改后源码的证明。完整 source ZIP 没有 Git 元数据时，先核对归档哈希和 provenance 的逐文件清单；改动后建立可追溯的新源码记录。
 
 build_windows.py 已执行全套源码测试、PyInstaller 构建、实际 Windows PE 架构检查、冻结引擎自检、真实原厂 DAT 校验、缺失 DAT 拒绝和 GUI/Task Runner 集成检查，随后生成便携包与 NSIS 安装程序。不必在无新改动时重复同一套已通过检查。
 
@@ -219,14 +236,17 @@ https://zadig.akeo.ie/
 
 十、发布基线证据与本次验收
 
-rc2 的本次基线应从对应 validation ZIP 读取，包含 boot_id 空响应及关键拒绝条件的回归。复现时记录本机实际结果，不用历史数字作为自动成功判断。
+以下是 Windows v1.1.0-rc2 的实际发布基线（不是本机自动通过结果）：
+- 源码提交：6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793；构建记录：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48028565529。
+- Windows Server 2022 10.0.20348 AMD64、CPython 3.12.10 AMD64。
+- 126 passed、1 skipped、105 subtests passed；耗时 45.87 秒。唯一跳过项为 POSIX sudo 文件所有者测试，Windows ACL 相关测试另行执行。
+- 2 个既有上游 vendor 正则转义 SyntaxWarning 保留在原始日志中，不能描述为零警告。
+- 132 个应用/运行库 PE 文件逐个确认为 AMD64；NSIS 安装器自身可采用兼容的 32 位启动程序。
+- 安装后逐一核验 1,158 个清单文件，包含此前被递归排除遗漏的 docs/firmware/2.30/validation.json。安装、安装后引擎自检、拒绝非空目录、卸载、用户文件/合成备份保留和注册表清理均通过。
+- 5 项冻结程序检查通过：Task Runner 自检回执、重复请求拒绝且原记录不变、错误请求 SHA-256 拒绝、未知命令拒绝、GUI 无机身确认时设备维护操作禁用。
+- 本次没有执行真实 UAC 交互、相机服务认证或固件写入。硬件验收仍为 pending。
 
-以下是历史 Windows v1.1.0-rc1 的最终 CI 基线： Windows Server 2022 10.0.20348 AMD64、CPython 3.12.10 AMD64：
-- 115 passed、1 skipped、83 subtests passed；跳过项是 POSIX sudo 文件所有者测试。
-- 日志另外记录 2 个上游 vendor 正则表达式转义 SyntaxWarning，不能把它们隐藏成“零警告”。
-- 132 个应用/运行库 PE 文件逐个确认为 AMD64；NSIS 安装器自身可以采用兼容的 32 位启动程序。
-- 安装后逐一核验 1,153 个清单文件，安装、拒绝非空目录、卸载、用户文件/合成备份保留及注册表清理通过。
-- 5 项冻结程序检查通过：Task Runner 自检回执、重复请求拒绝且原记录不变、错误请求 SHA-256 拒绝、未知命令拒绝、GUI 无机身确认时设备操作禁用。
+完整结果见 docs/WINDOWS-RC2-VALIDATION.zh-CN.md（发布后 main 的汇总）及该 Release 的 validation ZIP；tag/source ZIP 固定在发布时源码，不包含发布后的文档补充。复现时记录本机实际结果，不用这些数字作为自动成功判断。旧 rc1 记录只能作为历史参考。
 
 本地 Windows 11 ARM64 上的 x64 兼容运行、高 DPI 和真实 UAC 补充证据见 docs/WINDOWS-VALIDATION.zh-CN.md。报告中的 release03/release04 是本地构建批次，不能当作最终 CI 二进制；真实 UAC 自检仅对应 release03 中记录的 EXE 哈希，不代表最终发布包已经在本机完成同一次真实授权。
 

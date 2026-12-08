@@ -1,6 +1,6 @@
 # Windows 1.1.0-rc1 本地离线验收记录
 
-> 本文保留早期 Windows rc1 的本地 VM、UAC 和高 DPI 历史记录。Windows **1.1.0-rc2** 的 boot_id 修复及复验见 [修复说明](WINDOWS-BOOT-ID-FIX.zh-CN.md)，该版本原生构建与测试以 [rc2 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2) 的 validation ZIP 为准；下列旧二进制结果不自动适用于 rc2。
+> 本文保留早期 Windows rc1 的本地 VM、UAC 和高 DPI 历史记录。Windows **1.1.0-rc2** 的 boot_id 修复及复验见 [修复说明](WINDOWS-BOOT-ID-FIX.zh-CN.md)，新版本实际原生验收另见 [rc2 验收记录](WINDOWS-RC2-VALIDATION.zh-CN.md)，原始证据以 [rc2 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2) 的 validation ZIP 为准；下列旧二进制结果不自动适用于 rc2。
 
 本报告记录 2026-12-08 在 **Parallels 中的 Windows 11 ARM64 虚拟机**上完成的软件验证。运行的是 **AMD64/x64 Python 与 x64 应用，使用 Windows 的 x64 兼容层**；这不是 ARM64 原生构建，也不代表实体 x64 电脑或相机 USB 连接已经验收。
 
