@@ -1,4 +1,4 @@
-name: Hold A7CR firmware 2.49 publication
+name: Annotate A7CR capacity fix releases
 on:
   push:
     branches: [release-firmware-249]
@@ -8,30 +8,46 @@ concurrency:
   group: firmware-249-publication
   cancel-in-progress: true
 jobs:
-  annotate-capacity-limit:
+  annotate-published-capacity-fix:
     runs-on: ubuntu-22.04
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Preserve 2.49 artifacts and annotate known capacity limitation
+      - name: Link published 2.50 acceptance without changing artifacts
         shell: bash
         run: |
           python3 - <<'PY'
           import json, subprocess
-          endpoint = 'repos/solomontsao/a7cr-fully-unlocked/releases/473997792'
-          release = json.loads(subprocess.check_output(['gh','api',endpoint]))
-          assert release['id'] == 473997792 and release['tag_name'] == 'firmware-v2.49'
-          tag = json.loads(subprocess.check_output(['gh','api','repos/solomontsao/a7cr-fully-unlocked/git/ref/tags/firmware-v2.49']))
-          assert tag['object']['sha'] == 'e59c92ca5d956373990bbe3316286de0ea3527ef'
+          repo = 'repos/solomontsao/a7cr-fully-unlocked'
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',repo+path]))
+          def assets(r):
+              return {(a['id'],a['name'],a['size'],a['digest'],a['state']) for a in r['assets']}
+          def update(r, body, sha):
+              assert r['draft'] is False and r['prerelease'] is True
+              assert api('/git/ref/tags/'+r['tag_name'])['object']['sha'] == sha
+              subprocess.run(['gh','api',repo+'/releases/'+str(r['id']),'--method','PATCH','--input','-'],input=json.dumps({'body':body}).encode(),check=True,stdout=subprocess.DEVNULL)
+              after = api('/releases/'+str(r['id']))
+              assert after['body'] == body and after['draft'] is False and after['prerelease'] is True
+              assert after['tag_name'] == r['tag_name'] and assets(after) == assets(r)
+              assert api('/git/ref/tags/'+r['tag_name'])['object']['sha'] == sha
+              print('Updated release body only:',r['tag_name'],'; all tags and assets preserved.')
+          old = api('/releases/473997792')
+          new = api('/releases/474057737')
+          assert old['tag_name'] == 'firmware-v2.49' and new['tag_name'] == 'firmware-v2.50'
+          assert len(old['assets']) == len(new['assets']) == 8
+          assert new['draft'] is False
           marker = '<!-- a7cr-249-capacity-followup -->'
-          notice = marker + '\n**已知容量限制（2026-12-09）：** 收到更换自定义 BIN 后冷启动加载被阻断的反馈。独立静态审计确认本版全量换 BIN 需要 58,072 个 1 KiB 空闲块，原镜像仅剩 1,618 块余量，少量额外占用即可触发容量拒绝。正在实现保留事务恢复能力、降低备份占用的 2.50 修复版。当前附件作为历史研究预发布保留，暂不推荐新增安装；不要通过删除日志、备份或放松容量校验绕过。实际触发 BIN 与本次启动日志仍待核对，不能认定所有第二次冷启动都失败。\n\n---\n\n'
-          if marker not in (release.get('body') or ''):
-              payload = json.dumps({'body': notice + (release.get('body') or ''), 'prerelease': True}).encode()
-              subprocess.run(['gh','api',endpoint,'--method','PATCH','--input','-'],input=payload,check=True,stdout=subprocess.DEVNULL)
-          updated = json.loads(subprocess.check_output(['gh','api',endpoint]))
-          assert marker in updated['body'] and updated['prerelease'] is True
-          assert {(a['id'],a['name'],a['size'],a['digest']) for a in updated['assets']} == {(a['id'],a['name'],a['size'],a['digest']) for a in release['assets']}
-          print('Annotated the known capacity limitation; existing tag and all release assets preserved.')
+          body = old.get('body') or ''
+          assert body.startswith(marker) and '\n\n---\n\n' in body
+          original = body.split('\n\n---\n\n',1)[1]
+          notice = marker + '\n**已知容量限制，2.50 修复版已发布（2026-12-09）：** 本版完整换 BIN 事务需要 58,072 个 1 KiB 空闲块，默认镜像仅余 1,618 块余量。新的 [2.50 研究预发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50) 将同一完整资源案例的门槛降为 29,579 块，保留暂存回读、事务恢复与挂载恢复。已完成 Mac arm64、Windows x64、Linux 离线门禁和多智能体交叉验收；[完整验收记录](https://github.com/solomontsao/a7cr-fully-unlocked/blob/7f869e3a2d9e9fb8ea154263033649dd608274de/docs/FIRMWARE-2.50-VALIDATION.zh-CN.md)。本版 tag 与附件作为历史证据原样保留，新安装请参考 2.50。不要通过删除日志、备份或放松容量校验绕过。相机冷启动、拍摄及完整恢复待连接设备后验收；用户原故障 BIN 与当次日志尚待核对，不能认定所有第二次冷启动都失败。\n\n---\n\n'
+          update(old,notice+original,'e59c92ca5d956373990bbe3316286de0ea3527ef')
+          marker250 = '<!-- a7cr-250-final-acceptance -->'
+          body250 = new.get('body') or ''
+          assert marker250 not in body250
+          append = '\n\n---\n\n' + marker250 + '\n[三平台最终验收记录与全部附件摘要](https://github.com/solomontsao/a7cr-fully-unlocked/blob/7f869e3a2d9e9fb8ea154263033649dd608274de/docs/FIRMWARE-2.50-VALIDATION.zh-CN.md) 已补充到主分支。固件受测提交与 tag 仍为 278d6f982a983ee7c09e8c7c0bb1b75fdf110081；后续文档提交没有改动本 Release 的任何附件。Mac / Windows / Linux 各 380 项测试及 26 项子测试通过，另有 6 项真实 ext2 原语和 33 项真实资源模型案例（含 5 项跨版本日志恢复）。Windows 模拟依赖首次机会异常的原始 stderr 与源码定位说明完整保留。真机验收仍待完成。\n'
+          update(new,body250+append,'278d6f982a983ee7c09e8c7c0bb1b75fdf110081')
           PY
