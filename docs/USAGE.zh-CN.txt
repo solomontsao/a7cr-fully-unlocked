@@ -1,5 +1,5 @@
-A7CR Firmware Studio 1.0.0-rc1
-macOS Apple Silicon 内部验收候选版 · 2026-12-07
+A7CR Firmware Studio 1.1.0-rc3
+macOS Apple Silicon 内部验收候选版 · 2026-12-08
 
 适用范围
 macOS 14 或更新版本，Apple Silicon Mac，Sony ILCE-7CR。
@@ -16,10 +16,16 @@ BODYDATA.DAT 大小 1,140,252,120 字节，SHA-256：
 在现有 App 选择该 DAT 后重新校验。它是独立研究固件，不替换本 App 内置 Sony 2.01。
 本次仅完成文件离线检查，Ricoh Negative / Positive 等功能及真机更新待验收。
 
-2026-12-08 兼容性说明：boot_id
-Windows 1.1.0-rc2 已修复成功读取 boot_id 返回空内容时的硬失败，并进入共享引擎源码。
-本文对应的历史 Mac 1.0.0-rc1 安装包未包含该修复；不能把 main 源码更新等同旧包已更新。
-说明：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/WINDOWS-BOOT-ID-FIX.zh-CN.md
+1.1.0-rc3 跨平台修复
+本次 Mac 与 Windows 均重新构建，包含 boot_id 空内容兼容；日志标为 unavailable，
+真实 USB 错误仍停止。旧 Mac 1.0.0-rc1 安装包没有这些修复，须安装本次完整新包。
+DAT2/DAT3 的四个有效 FAT 创建/写入时间字允许不同；仅这 8 个固定字节位置可变，
+其他全部分区字节必须规范化后精确匹配已审阅镜像。日期、属性、分配和文件内容不豁免。
+日志分开记录原始 SHA、规范化 SHA 和实际差异偏移；备份保留原始字节，目标保留当前时间字，
+写前及写后仍比较原始完整分区。不得把参考 SHA 当作时间戳兼容备份的原始 SHA。
+Windows 的旧 jobs ACL 修复仅属于 Windows 本机目录维护；Mac 没有使用 Windows ACL。
+问题、更新及复验说明：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/RC3-FIXES.zh-CN.md
+发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3
 
 本次交付状态
 软件经过源代码交叉审阅、协议离线测试、真实固件验签与打包检查。
@@ -27,7 +33,7 @@ Windows 1.1.0-rc2 已修复成功读取 boot_id 返回空内容时的硬失败�
 因此该版本用于内部验收，尚不代表真机升级及原厂恢复已验收。
 
 安装
-1. 打开 DMG，把 A7CR Firmware Studio.app 拖入 Applications。
+1. 核验本版 SHA256SUMS.txt，关闭旧 App 并保留日志/备份，再打开 rc3 DMG，把完整 A7CR Firmware Studio.app 放入 Applications。
 2. 推出 DMG 后从 Applications 启动。
 3. 本包使用本地 ad-hoc 签名，没有 Apple Developer ID 公证。若 macOS 拦截，
    在系统设置“隐私与安全性”中对本应用选择“仍要打开”。不需要关闭系统保护。
@@ -92,6 +98,8 @@ updater 修正
 每次任务保存 request.json、engine.log、result.json、exit-code.txt；
 设备子目录另存 transaction.json、两份 updater 备份、版本标记与原始协议证据。
 两份本机备份通常位于同一块磁盘，请按维修流程另存一份到其他介质。
+首次换用 rc3 时，先软件自检并确认版本，再在相机条件就绪后创建新的读取备份任务。
+核对两份25,100,288字节备份及相同的原始SHA；有时间字兼容时另看规范化SHA，不改写原备份。
 每个任务只允许执行一次。重新打开应用会观察已有结果，不会重新发送相机命令。
 出现失败或结果不明时保留该目录，确认 Terminal 是否仍在运行，避免重复点击写入。
 “开始新会话”仅清除前端的观察状态，不会替你重试、回滚或认定上次任务成功。

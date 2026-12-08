@@ -8,7 +8,7 @@ import os
 import sys
 from pathlib import Path
 
-VERSION = "1.1.0-rc2"
+VERSION = "1.1.0-rc3"
 SCHEMA = "a7cr-studio/1"
 AUTHORIZATION = "A7CR_INTERNAL_SERVICE"
 

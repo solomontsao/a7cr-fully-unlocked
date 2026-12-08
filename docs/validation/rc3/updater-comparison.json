@@ -1,0 +1,1747 @@
+{
+  "schema": "a7cr-updater-fat-times-regression/1",
+  "camera_io": false,
+  "hardware_acceptance": false,
+  "input_origin": "synthetic_changes_to_reviewed_images",
+  "user_reported_diff_offsets_received": false,
+  "platform": "macOS-15.4.1-arm64-arm-64bit",
+  "baseline_commit": "5f39a2abfdf15b8d20a75db1e220b2fce2ad290e",
+  "baseline_device_sha256": "31877fef17d6cbb7be84d65819fa31ae401433731d93c9e70c2d986bf56f39be",
+  "current_sources": {
+    "engine/device.py": "300032a862803aba9d91f7441e1d5d22e18eab69441baf84de4600225acf3710",
+    "engine/updater_image.py": "a9ab792fa7051debaf53fd73318a1501e82e3c8157a9280f747791d420c30c53",
+    "tests/test_updater_image.py": "718c877976815edffd0528432df17df0f6214c9bc48bd16547d9ad88a62a52ce"
+  },
+  "legacy_fixture_delta_sha256": "e42407dcc8b88c3faa8b80108c92535fb940ff8314b4950a8318cdabc0be91fd",
+  "cases": [
+    {
+      "name": "factory_four_low_bytes",
+      "input_sha256": "1f0e0d89235ae6f427219dbd21ba969f42af9cd37e986d5205db39d2c7622506",
+      "current_identity": {
+        "kind": "factory",
+        "match": "dat2_dat3_fat_times",
+        "raw_sha256": "1f0e0d89235ae6f427219dbd21ba969f42af9cd37e986d5205db39d2c7622506",
+        "canonical_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+        "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+        "timestamp_changes": [
+          {
+            "offset": 33454,
+            "offset_hex": "0x82ae",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "46"
+          },
+          {
+            "offset": 33462,
+            "offset_hex": "0x82b6",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "46"
+          },
+          {
+            "offset": 33518,
+            "offset_hex": "0x82ee",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "46"
+          },
+          {
+            "offset": 33526,
+            "offset_hex": "0x82f6",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "46"
+          }
+        ]
+      },
+      "results": {
+        "baseline": {
+          "ok": false,
+          "phase": "NEEDS_REVIEW_NO_REPLAY",
+          "updater_kind_before": "unknown",
+          "original_backup_sha256": [
+            "1f0e0d89235ae6f427219dbd21ba969f42af9cd37e986d5205db39d2c7622506",
+            "1f0e0d89235ae6f427219dbd21ba969f42af9cd37e986d5205db39d2c7622506"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": null,
+          "hardware_acceptance": false,
+          "no_changes": null
+        },
+        "current": {
+          "ok": true,
+          "phase": "AWAITING_COLD_RESTART",
+          "updater_kind_before": "factory",
+          "original_backup_sha256": [
+            "1f0e0d89235ae6f427219dbd21ba969f42af9cd37e986d5205db39d2c7622506",
+            "1f0e0d89235ae6f427219dbd21ba969f42af9cd37e986d5205db39d2c7622506"
+          ],
+          "updater_write_bytes": 9351168,
+          "updater_windows": [
+            [
+              81920,
+              4096
+            ],
+            [
+              258048,
+              65536
+            ],
+            [
+              323584,
+              65536
+            ],
+            [
+              389120,
+              65536
+            ],
+            [
+              454656,
+              65536
+            ],
+            [
+              520192,
+              65536
+            ],
+            [
+              585728,
+              65536
+            ],
+            [
+              651264,
+              65536
+            ],
+            [
+              716800,
+              65536
+            ],
+            [
+              782336,
+              65536
+            ],
+            [
+              847872,
+              65536
+            ],
+            [
+              913408,
+              65536
+            ],
+            [
+              978944,
+              65536
+            ],
+            [
+              1044480,
+              65536
+            ],
+            [
+              1110016,
+              65536
+            ],
+            [
+              1175552,
+              65536
+            ],
+            [
+              1241088,
+              65536
+            ],
+            [
+              1306624,
+              65536
+            ],
+            [
+              1372160,
+              65536
+            ],
+            [
+              1437696,
+              65536
+            ],
+            [
+              1503232,
+              65536
+            ],
+            [
+              1568768,
+              65536
+            ],
+            [
+              1634304,
+              65536
+            ],
+            [
+              1699840,
+              65536
+            ],
+            [
+              1765376,
+              65536
+            ],
+            [
+              1830912,
+              65536
+            ],
+            [
+              1896448,
+              65536
+            ],
+            [
+              1961984,
+              65536
+            ],
+            [
+              2027520,
+              65536
+            ],
+            [
+              2093056,
+              65536
+            ],
+            [
+              2158592,
+              65536
+            ],
+            [
+              2224128,
+              65536
+            ],
+            [
+              2289664,
+              65536
+            ],
+            [
+              2355200,
+              65536
+            ],
+            [
+              2420736,
+              65536
+            ],
+            [
+              2486272,
+              65536
+            ],
+            [
+              2551808,
+              65536
+            ],
+            [
+              2617344,
+              65536
+            ],
+            [
+              2682880,
+              65536
+            ],
+            [
+              2748416,
+              65536
+            ],
+            [
+              2813952,
+              65536
+            ],
+            [
+              2879488,
+              65536
+            ],
+            [
+              2945024,
+              65536
+            ],
+            [
+              3010560,
+              65536
+            ],
+            [
+              3076096,
+              65536
+            ],
+            [
+              3141632,
+              65536
+            ],
+            [
+              3207168,
+              65536
+            ],
+            [
+              3272704,
+              65536
+            ],
+            [
+              3338240,
+              65536
+            ],
+            [
+              3403776,
+              65536
+            ],
+            [
+              3469312,
+              65536
+            ],
+            [
+              3534848,
+              65536
+            ],
+            [
+              3600384,
+              65536
+            ],
+            [
+              3665920,
+              65536
+            ],
+            [
+              3731456,
+              65536
+            ],
+            [
+              3796992,
+              65536
+            ],
+            [
+              3862528,
+              65536
+            ],
+            [
+              3928064,
+              65536
+            ],
+            [
+              3993600,
+              65536
+            ],
+            [
+              4059136,
+              65536
+            ],
+            [
+              4124672,
+              65536
+            ],
+            [
+              4190208,
+              65536
+            ],
+            [
+              4255744,
+              65536
+            ],
+            [
+              4321280,
+              65536
+            ],
+            [
+              4386816,
+              65536
+            ],
+            [
+              4452352,
+              65536
+            ],
+            [
+              4517888,
+              65536
+            ],
+            [
+              4583424,
+              65536
+            ],
+            [
+              4648960,
+              65536
+            ],
+            [
+              4714496,
+              65536
+            ],
+            [
+              4780032,
+              65536
+            ],
+            [
+              4845568,
+              65536
+            ],
+            [
+              4911104,
+              65536
+            ],
+            [
+              4976640,
+              65536
+            ],
+            [
+              5042176,
+              65536
+            ],
+            [
+              5107712,
+              65536
+            ],
+            [
+              5173248,
+              65536
+            ],
+            [
+              5238784,
+              65536
+            ],
+            [
+              5304320,
+              65536
+            ],
+            [
+              5369856,
+              65536
+            ],
+            [
+              5435392,
+              65536
+            ],
+            [
+              5500928,
+              65536
+            ],
+            [
+              5566464,
+              65536
+            ],
+            [
+              5632000,
+              65536
+            ],
+            [
+              5697536,
+              65536
+            ],
+            [
+              5763072,
+              65536
+            ],
+            [
+              5828608,
+              65536
+            ],
+            [
+              5894144,
+              65536
+            ],
+            [
+              5959680,
+              65536
+            ],
+            [
+              6025216,
+              65536
+            ],
+            [
+              6090752,
+              65536
+            ],
+            [
+              6156288,
+              65536
+            ],
+            [
+              6221824,
+              65536
+            ],
+            [
+              6287360,
+              65536
+            ],
+            [
+              6352896,
+              65536
+            ],
+            [
+              6418432,
+              65536
+            ],
+            [
+              6483968,
+              65536
+            ],
+            [
+              6549504,
+              65536
+            ],
+            [
+              6615040,
+              65536
+            ],
+            [
+              6680576,
+              65536
+            ],
+            [
+              6746112,
+              65536
+            ],
+            [
+              6811648,
+              65536
+            ],
+            [
+              6877184,
+              65536
+            ],
+            [
+              6942720,
+              65536
+            ],
+            [
+              7008256,
+              65536
+            ],
+            [
+              7073792,
+              65536
+            ],
+            [
+              7139328,
+              65536
+            ],
+            [
+              7204864,
+              65536
+            ],
+            [
+              7270400,
+              65536
+            ],
+            [
+              7335936,
+              65536
+            ],
+            [
+              7401472,
+              65536
+            ],
+            [
+              7467008,
+              65536
+            ],
+            [
+              7532544,
+              65536
+            ],
+            [
+              7598080,
+              65536
+            ],
+            [
+              7663616,
+              65536
+            ],
+            [
+              7729152,
+              65536
+            ],
+            [
+              7794688,
+              65536
+            ],
+            [
+              7860224,
+              65536
+            ],
+            [
+              7925760,
+              65536
+            ],
+            [
+              7991296,
+              65536
+            ],
+            [
+              8056832,
+              65536
+            ],
+            [
+              8122368,
+              65536
+            ],
+            [
+              8187904,
+              65536
+            ],
+            [
+              8253440,
+              65536
+            ],
+            [
+              8318976,
+              65536
+            ],
+            [
+              8384512,
+              65536
+            ],
+            [
+              8450048,
+              65536
+            ],
+            [
+              8515584,
+              65536
+            ],
+            [
+              8581120,
+              65536
+            ],
+            [
+              8646656,
+              65536
+            ],
+            [
+              8712192,
+              65536
+            ],
+            [
+              8777728,
+              65536
+            ],
+            [
+              8843264,
+              65536
+            ],
+            [
+              8908800,
+              65536
+            ],
+            [
+              8974336,
+              65536
+            ],
+            [
+              9039872,
+              65536
+            ],
+            [
+              9105408,
+              65536
+            ],
+            [
+              9170944,
+              65536
+            ],
+            [
+              9236480,
+              65536
+            ],
+            [
+              9302016,
+              65536
+            ],
+            [
+              9367552,
+              65536
+            ],
+            [
+              9433088,
+              65536
+            ],
+            [
+              9498624,
+              65536
+            ],
+            [
+              9564160,
+              36864
+            ],
+            [
+              16252928,
+              4096
+            ]
+          ],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": "9cf38fa2e7afd140abc8fd19be67b9abbfbcffd61bfb56c9d90626376442d0d4",
+          "hardware_acceptance": false,
+          "no_changes": false
+        }
+      }
+    },
+    {
+      "name": "factory_two_write_time_words",
+      "input_sha256": "80cc81cf1a94b60aa53bb7f12585c1aa7b2800a88cda0b717805ad7834141998",
+      "current_identity": {
+        "kind": "factory",
+        "match": "dat2_dat3_fat_times",
+        "raw_sha256": "80cc81cf1a94b60aa53bb7f12585c1aa7b2800a88cda0b717805ad7834141998",
+        "canonical_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+        "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+        "timestamp_changes": [
+          {
+            "offset": 33462,
+            "offset_hex": "0x82b6",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "34"
+          },
+          {
+            "offset": 33463,
+            "offset_hex": "0x82b7",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "12"
+          },
+          {
+            "offset": 33526,
+            "offset_hex": "0x82f6",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "34"
+          },
+          {
+            "offset": 33527,
+            "offset_hex": "0x82f7",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "12"
+          }
+        ]
+      },
+      "results": {
+        "baseline": {
+          "ok": false,
+          "phase": "NEEDS_REVIEW_NO_REPLAY",
+          "updater_kind_before": "unknown",
+          "original_backup_sha256": [
+            "80cc81cf1a94b60aa53bb7f12585c1aa7b2800a88cda0b717805ad7834141998",
+            "80cc81cf1a94b60aa53bb7f12585c1aa7b2800a88cda0b717805ad7834141998"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": null,
+          "hardware_acceptance": false,
+          "no_changes": null
+        },
+        "current": {
+          "ok": true,
+          "phase": "AWAITING_COLD_RESTART",
+          "updater_kind_before": "factory",
+          "original_backup_sha256": [
+            "80cc81cf1a94b60aa53bb7f12585c1aa7b2800a88cda0b717805ad7834141998",
+            "80cc81cf1a94b60aa53bb7f12585c1aa7b2800a88cda0b717805ad7834141998"
+          ],
+          "updater_write_bytes": 9351168,
+          "updater_windows": [
+            [
+              81920,
+              4096
+            ],
+            [
+              258048,
+              65536
+            ],
+            [
+              323584,
+              65536
+            ],
+            [
+              389120,
+              65536
+            ],
+            [
+              454656,
+              65536
+            ],
+            [
+              520192,
+              65536
+            ],
+            [
+              585728,
+              65536
+            ],
+            [
+              651264,
+              65536
+            ],
+            [
+              716800,
+              65536
+            ],
+            [
+              782336,
+              65536
+            ],
+            [
+              847872,
+              65536
+            ],
+            [
+              913408,
+              65536
+            ],
+            [
+              978944,
+              65536
+            ],
+            [
+              1044480,
+              65536
+            ],
+            [
+              1110016,
+              65536
+            ],
+            [
+              1175552,
+              65536
+            ],
+            [
+              1241088,
+              65536
+            ],
+            [
+              1306624,
+              65536
+            ],
+            [
+              1372160,
+              65536
+            ],
+            [
+              1437696,
+              65536
+            ],
+            [
+              1503232,
+              65536
+            ],
+            [
+              1568768,
+              65536
+            ],
+            [
+              1634304,
+              65536
+            ],
+            [
+              1699840,
+              65536
+            ],
+            [
+              1765376,
+              65536
+            ],
+            [
+              1830912,
+              65536
+            ],
+            [
+              1896448,
+              65536
+            ],
+            [
+              1961984,
+              65536
+            ],
+            [
+              2027520,
+              65536
+            ],
+            [
+              2093056,
+              65536
+            ],
+            [
+              2158592,
+              65536
+            ],
+            [
+              2224128,
+              65536
+            ],
+            [
+              2289664,
+              65536
+            ],
+            [
+              2355200,
+              65536
+            ],
+            [
+              2420736,
+              65536
+            ],
+            [
+              2486272,
+              65536
+            ],
+            [
+              2551808,
+              65536
+            ],
+            [
+              2617344,
+              65536
+            ],
+            [
+              2682880,
+              65536
+            ],
+            [
+              2748416,
+              65536
+            ],
+            [
+              2813952,
+              65536
+            ],
+            [
+              2879488,
+              65536
+            ],
+            [
+              2945024,
+              65536
+            ],
+            [
+              3010560,
+              65536
+            ],
+            [
+              3076096,
+              65536
+            ],
+            [
+              3141632,
+              65536
+            ],
+            [
+              3207168,
+              65536
+            ],
+            [
+              3272704,
+              65536
+            ],
+            [
+              3338240,
+              65536
+            ],
+            [
+              3403776,
+              65536
+            ],
+            [
+              3469312,
+              65536
+            ],
+            [
+              3534848,
+              65536
+            ],
+            [
+              3600384,
+              65536
+            ],
+            [
+              3665920,
+              65536
+            ],
+            [
+              3731456,
+              65536
+            ],
+            [
+              3796992,
+              65536
+            ],
+            [
+              3862528,
+              65536
+            ],
+            [
+              3928064,
+              65536
+            ],
+            [
+              3993600,
+              65536
+            ],
+            [
+              4059136,
+              65536
+            ],
+            [
+              4124672,
+              65536
+            ],
+            [
+              4190208,
+              65536
+            ],
+            [
+              4255744,
+              65536
+            ],
+            [
+              4321280,
+              65536
+            ],
+            [
+              4386816,
+              65536
+            ],
+            [
+              4452352,
+              65536
+            ],
+            [
+              4517888,
+              65536
+            ],
+            [
+              4583424,
+              65536
+            ],
+            [
+              4648960,
+              65536
+            ],
+            [
+              4714496,
+              65536
+            ],
+            [
+              4780032,
+              65536
+            ],
+            [
+              4845568,
+              65536
+            ],
+            [
+              4911104,
+              65536
+            ],
+            [
+              4976640,
+              65536
+            ],
+            [
+              5042176,
+              65536
+            ],
+            [
+              5107712,
+              65536
+            ],
+            [
+              5173248,
+              65536
+            ],
+            [
+              5238784,
+              65536
+            ],
+            [
+              5304320,
+              65536
+            ],
+            [
+              5369856,
+              65536
+            ],
+            [
+              5435392,
+              65536
+            ],
+            [
+              5500928,
+              65536
+            ],
+            [
+              5566464,
+              65536
+            ],
+            [
+              5632000,
+              65536
+            ],
+            [
+              5697536,
+              65536
+            ],
+            [
+              5763072,
+              65536
+            ],
+            [
+              5828608,
+              65536
+            ],
+            [
+              5894144,
+              65536
+            ],
+            [
+              5959680,
+              65536
+            ],
+            [
+              6025216,
+              65536
+            ],
+            [
+              6090752,
+              65536
+            ],
+            [
+              6156288,
+              65536
+            ],
+            [
+              6221824,
+              65536
+            ],
+            [
+              6287360,
+              65536
+            ],
+            [
+              6352896,
+              65536
+            ],
+            [
+              6418432,
+              65536
+            ],
+            [
+              6483968,
+              65536
+            ],
+            [
+              6549504,
+              65536
+            ],
+            [
+              6615040,
+              65536
+            ],
+            [
+              6680576,
+              65536
+            ],
+            [
+              6746112,
+              65536
+            ],
+            [
+              6811648,
+              65536
+            ],
+            [
+              6877184,
+              65536
+            ],
+            [
+              6942720,
+              65536
+            ],
+            [
+              7008256,
+              65536
+            ],
+            [
+              7073792,
+              65536
+            ],
+            [
+              7139328,
+              65536
+            ],
+            [
+              7204864,
+              65536
+            ],
+            [
+              7270400,
+              65536
+            ],
+            [
+              7335936,
+              65536
+            ],
+            [
+              7401472,
+              65536
+            ],
+            [
+              7467008,
+              65536
+            ],
+            [
+              7532544,
+              65536
+            ],
+            [
+              7598080,
+              65536
+            ],
+            [
+              7663616,
+              65536
+            ],
+            [
+              7729152,
+              65536
+            ],
+            [
+              7794688,
+              65536
+            ],
+            [
+              7860224,
+              65536
+            ],
+            [
+              7925760,
+              65536
+            ],
+            [
+              7991296,
+              65536
+            ],
+            [
+              8056832,
+              65536
+            ],
+            [
+              8122368,
+              65536
+            ],
+            [
+              8187904,
+              65536
+            ],
+            [
+              8253440,
+              65536
+            ],
+            [
+              8318976,
+              65536
+            ],
+            [
+              8384512,
+              65536
+            ],
+            [
+              8450048,
+              65536
+            ],
+            [
+              8515584,
+              65536
+            ],
+            [
+              8581120,
+              65536
+            ],
+            [
+              8646656,
+              65536
+            ],
+            [
+              8712192,
+              65536
+            ],
+            [
+              8777728,
+              65536
+            ],
+            [
+              8843264,
+              65536
+            ],
+            [
+              8908800,
+              65536
+            ],
+            [
+              8974336,
+              65536
+            ],
+            [
+              9039872,
+              65536
+            ],
+            [
+              9105408,
+              65536
+            ],
+            [
+              9170944,
+              65536
+            ],
+            [
+              9236480,
+              65536
+            ],
+            [
+              9302016,
+              65536
+            ],
+            [
+              9367552,
+              65536
+            ],
+            [
+              9433088,
+              65536
+            ],
+            [
+              9498624,
+              65536
+            ],
+            [
+              9564160,
+              36864
+            ],
+            [
+              16252928,
+              4096
+            ]
+          ],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": "e651dbbc23959b2fc56889e77ac1b5862f9289cac2e936c850bc635d8dccb439",
+          "hardware_acceptance": false,
+          "no_changes": false
+        }
+      }
+    },
+    {
+      "name": "pin_all_time_words",
+      "input_sha256": "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2",
+      "current_identity": {
+        "kind": "pin",
+        "match": "dat2_dat3_fat_times",
+        "raw_sha256": "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2",
+        "canonical_sha256": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+        "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+        "timestamp_changes": [
+          {
+            "offset": 33454,
+            "offset_hex": "0x82ae",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33455,
+            "offset_hex": "0x82af",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33462,
+            "offset_hex": "0x82b6",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33463,
+            "offset_hex": "0x82b7",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33518,
+            "offset_hex": "0x82ee",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33519,
+            "offset_hex": "0x82ef",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33526,
+            "offset_hex": "0x82f6",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33527,
+            "offset_hex": "0x82f7",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "20"
+          }
+        ]
+      },
+      "results": {
+        "baseline": {
+          "ok": false,
+          "phase": "NEEDS_REVIEW_NO_REPLAY",
+          "updater_kind_before": "unknown",
+          "original_backup_sha256": [
+            "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2",
+            "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": null,
+          "hardware_acceptance": false,
+          "no_changes": null
+        },
+        "current": {
+          "ok": true,
+          "phase": "AWAITING_COLD_RESTART",
+          "updater_kind_before": "pin",
+          "original_backup_sha256": [
+            "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2",
+            "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2",
+          "hardware_acceptance": false,
+          "no_changes": true
+        }
+      }
+    },
+    {
+      "name": "legacy_all_time_words",
+      "input_sha256": "a473193036e4bf25d10c40c03767129e01d42e177a066aed3d7f96222a7e23f8",
+      "current_identity": {
+        "kind": "legacy-stub",
+        "match": "dat2_dat3_fat_times",
+        "raw_sha256": "a473193036e4bf25d10c40c03767129e01d42e177a066aed3d7f96222a7e23f8",
+        "canonical_sha256": "93ccb9950cffef2da396f0a79802d6f13e702389bacfe97efd91b9db25fa936a",
+        "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+        "timestamp_changes": [
+          {
+            "offset": 33454,
+            "offset_hex": "0x82ae",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33455,
+            "offset_hex": "0x82af",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33462,
+            "offset_hex": "0x82b6",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33463,
+            "offset_hex": "0x82b7",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33518,
+            "offset_hex": "0x82ee",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33519,
+            "offset_hex": "0x82ef",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33526,
+            "offset_hex": "0x82f6",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33527,
+            "offset_hex": "0x82f7",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "20"
+          }
+        ]
+      },
+      "results": {
+        "baseline": {
+          "ok": false,
+          "phase": "NEEDS_REVIEW_NO_REPLAY",
+          "updater_kind_before": "unknown",
+          "original_backup_sha256": [
+            "a473193036e4bf25d10c40c03767129e01d42e177a066aed3d7f96222a7e23f8",
+            "a473193036e4bf25d10c40c03767129e01d42e177a066aed3d7f96222a7e23f8"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": null,
+          "hardware_acceptance": false,
+          "no_changes": null
+        },
+        "current": {
+          "ok": true,
+          "phase": "AWAITING_COLD_RESTART",
+          "updater_kind_before": "legacy-stub",
+          "original_backup_sha256": [
+            "a473193036e4bf25d10c40c03767129e01d42e177a066aed3d7f96222a7e23f8",
+            "a473193036e4bf25d10c40c03767129e01d42e177a066aed3d7f96222a7e23f8"
+          ],
+          "updater_write_bytes": 880640,
+          "updater_windows": [
+            [
+              81920,
+              4096
+            ],
+            [
+              8728576,
+              65536
+            ],
+            [
+              8794112,
+              65536
+            ],
+            [
+              8859648,
+              65536
+            ],
+            [
+              8925184,
+              65536
+            ],
+            [
+              8990720,
+              65536
+            ],
+            [
+              9056256,
+              65536
+            ],
+            [
+              9121792,
+              65536
+            ],
+            [
+              9187328,
+              65536
+            ],
+            [
+              9252864,
+              65536
+            ],
+            [
+              9318400,
+              65536
+            ],
+            [
+              9383936,
+              65536
+            ],
+            [
+              9449472,
+              65536
+            ],
+            [
+              9515008,
+              65536
+            ],
+            [
+              9580544,
+              20480
+            ],
+            [
+              16252928,
+              4096
+            ]
+          ],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": "cbaa76353f1b444f89990f1a83568172bde612331b036b5466571c3fac06fbd2",
+          "hardware_acceptance": false,
+          "no_changes": false
+        }
+      }
+    },
+    {
+      "name": "additional_payload_byte",
+      "input_sha256": "e3d3a3e842ef501557d50816c7bda57436f377d237b8cff065ad35393debc4ac",
+      "current_identity": {
+        "kind": "unknown",
+        "match": "unknown",
+        "raw_sha256": "e3d3a3e842ef501557d50816c7bda57436f377d237b8cff065ad35393debc4ac",
+        "canonical_sha256": "feec483df7bdcec8438ae4df27e1e32407da8dc56aaafbc9e658766b8111af88",
+        "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+        "timestamp_changes": [
+          {
+            "offset": 33454,
+            "offset_hex": "0x82ae",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33455,
+            "offset_hex": "0x82af",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33462,
+            "offset_hex": "0x82b6",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33463,
+            "offset_hex": "0x82b7",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33518,
+            "offset_hex": "0x82ee",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33519,
+            "offset_hex": "0x82ef",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "00",
+            "observed": "20"
+          },
+          {
+            "offset": 33526,
+            "offset_hex": "0x82f6",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "e5"
+          },
+          {
+            "offset": 33527,
+            "offset_hex": "0x82f7",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "00",
+            "observed": "20"
+          }
+        ],
+        "rejection_reason": "non_timestamp_difference"
+      },
+      "results": {
+        "baseline": {
+          "ok": false,
+          "phase": "NEEDS_REVIEW_NO_REPLAY",
+          "updater_kind_before": "unknown",
+          "original_backup_sha256": [
+            "e3d3a3e842ef501557d50816c7bda57436f377d237b8cff065ad35393debc4ac",
+            "e3d3a3e842ef501557d50816c7bda57436f377d237b8cff065ad35393debc4ac"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": null,
+          "hardware_acceptance": false,
+          "no_changes": null
+        },
+        "current": {
+          "ok": false,
+          "phase": "NEEDS_REVIEW_NO_REPLAY",
+          "updater_kind_before": "unknown",
+          "original_backup_sha256": [
+            "e3d3a3e842ef501557d50816c7bda57436f377d237b8cff065ad35393debc4ac",
+            "e3d3a3e842ef501557d50816c7bda57436f377d237b8cff065ad35393debc4ac"
+          ],
+          "updater_write_bytes": 0,
+          "updater_windows": [],
+          "version_write_bytes": 0,
+          "source_boot_id_status": "unavailable",
+          "source_boot_id_reason": "empty",
+          "updater_after_sha256": null,
+          "hardware_acceptance": false,
+          "no_changes": null
+        }
+      }
+    }
+  ]
+}

@@ -55,7 +55,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\BODYDATA.DAT
 
 核对结果与第 1 节一致；PowerShell 输出的大写哈希与小写哈希含义相同。大小应为 `1140252120`。下载成 `BODYDATA (1).DAT` 等名称时先识别并校验正确文件；升级卡根目录最终文件名必须是 **`BODYDATA.DAT`**。
 
-1. 安装 [macOS v1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1) 或 [Windows x64 v1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2)，先运行“软件自检”。Mac 版要求 Apple Silicon、macOS 14+。
+1. 安装 [macOS v1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1) 或 [Windows x64 v1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)，先运行“软件自检”。Mac 版要求 Apple Silicon、macOS 14+。
 2. 在“固件与升级卡”选择本版 DAT，执行“校验所选固件”。
 3. 确认报告为 ILCE-7CR、region 0、research、2.30，签名和全部块校验通过，SHA-256 与上表一致。
 4. 不连接相机也能完成以上步骤。安装包内 `BODYDATA-2.01.DAT` 是原厂恢复输入，不应被本文件替换；App 构建也继续使用 Sony 原始 2.01。

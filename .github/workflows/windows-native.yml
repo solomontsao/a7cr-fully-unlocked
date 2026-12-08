@@ -3,11 +3,6 @@ on:
   push:
     branches: [windows-native]
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish a new Windows prerelease after all checks succeed
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,7 +13,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     permissions:
-      contents: write
+      contents: read
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -54,11 +49,3 @@ jobs:
           path: ${{ runner.temp }}/a7cr-windows/validation
           retention-days: 14
           if-no-files-found: warn
-      - name: Publish a new Windows release
-        if: success() && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.ref == 'refs/heads/windows-native' && contains(github.event.head_commit.message, '[publish-windows-rc2]')))
-        shell: pwsh
-        run: |
-          $tag='v1.1.0-rc2'
-          $files=@(Get-ChildItem "$env:RUNNER_TEMP/a7cr-windows" -File | Where-Object { $_.Extension -in '.exe','.zip','.txt' } | ForEach-Object { $_.FullName })
-          gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title 'A7CR Firmware Studio 1.1.0-rc2 — Windows' --notes-file docs/RELEASE-WINDOWS-1.1.0-rc2.md
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }

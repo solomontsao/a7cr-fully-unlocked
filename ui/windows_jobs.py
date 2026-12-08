@@ -20,12 +20,14 @@ import sys
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from platform_ops import seal_directory_acl
+from platform_ops import seal_directory_acl, device_lock
+import windows_permissions as permissions
 
 DEVICE_ACTIONS = frozenset(("backup", "pin", "repair-pin", "restore-updater", "prepare-restore",
                             "verify-device", "verify-factory", "prepare-driver"))
 WRITE_ACTIONS = frozenset(("pin", "repair-pin", "restore-updater", "prepare-restore", "prepare-driver"))
-ACTIONS = DEVICE_ACTIONS | {"selfcheck", "identify", "driver-status", "inspect-dat", "stage-card"}
+HOST_ACTIONS = frozenset({"repair-jobs-acl"})
+ACTIONS = DEVICE_ACTIONS | HOST_ACTIONS | {"selfcheck", "identify", "driver-status", "inspect-dat", "stage-card"}
 AUTHORIZATION = "A7CR_INTERNAL_SERVICE"
 SCHEMA = "a7cr-studio/windows-job/1"
 
@@ -39,6 +41,8 @@ def app_directory() -> Path:
 
 
 def default_jobs_directory() -> Path:
+    if os.name == "nt":
+        return permissions.local_appdata() / permissions.APP_FOLDER / "jobs"
     local = os.environ.get("LOCALAPPDATA")
     if not local:
         if os.name == "nt":
@@ -73,7 +77,7 @@ def write_once(path: Path, data: dict | str) -> None:
 
 
 def validate_request(value: dict) -> dict:
-    allowed = {"schema", "id", "created", "command", "file", "volume", "serial_sha256", "authorized"}
+    allowed = {"schema", "id", "created", "command", "file", "volume", "serial_sha256", "authorized", "initiator"}
     if not isinstance(value, dict) or set(value) - allowed or value.get("schema") != SCHEMA:
         raise ValueError("任务请求格式不正确。")
     action = value.get("command")
@@ -81,8 +85,17 @@ def validate_request(value: dict) -> dict:
         raise ValueError("未知任务或任务编号。")
     if type(value.get("authorized")) is not bool:
         raise ValueError("任务授权字段无效。")
-    if action in WRITE_ACTIONS and not value["authorized"]:
+    if action in WRITE_ACTIONS | HOST_ACTIONS and not value["authorized"]:
         raise ValueError("缺少本次明确操作授权。")
+    if action in HOST_ACTIONS:
+        binding = value.get("initiator")
+        if (not isinstance(binding, dict) or set(binding) != {"pid", "created"}
+                or type(binding["pid"]) is not int or not 0 < binding["pid"] <= 0xffffffff
+                or type(binding["created"]) is not int or binding["created"] <= 0
+                or any(value.get(key) is not None for key in ("file", "volume", "serial_sha256"))):
+            raise ValueError("本机权限修复请求格式不正确；不能指定路径或用户 SID。")
+    elif "initiator" in value:
+        raise ValueError("设备或软件任务不能携带权限修复参数。")
     serial = value.get("serial_sha256")
     if action in DEVICE_ACTIONS and (not isinstance(serial, str) or not re.fullmatch(r"[0-9a-f]{64}", serial)):
         raise ValueError("请先识别当前 A7CR，再创建设备任务。")
@@ -99,22 +112,63 @@ def validate_request(value: dict) -> dict:
 
 def create_job(root: Path, command: str, *, file: str | None = None, volume: str | None = None,
                serial_sha256: str | None = None, authorized: bool = False) -> tuple[Path, str]:
+    if command in HOST_ACTIONS:
+        raise ValueError("权限修复必须使用独立的本机修复入口。")
     request = validate_request({"schema": SCHEMA, "id": uuid.uuid4().hex, "created": now(), "command": command,
                                 "file": file, "volume": volume, "serial_sha256": serial_sha256, "authorized": authorized})
+    return _create_request(root, request)
+
+
+def _create_request(root: Path, request: dict) -> tuple[Path, str]:
     root = assert_plain_path(root)
     root.mkdir(parents=True, exist_ok=True)
     assert_plain_path(root)
-    seal_directory_acl(root)
+    seal_directory_acl(root, creator=True)
     job = root / request["id"]
     job.mkdir()
-    seal_directory_acl(job)
+    seal_directory_acl(job, creator=True)
     path = job / "request.json"
     write_once(path, request)
+    if os.name == "nt":
+        permissions.seal_created_request(path)
     return path, hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def create_acl_repair_job() -> tuple[Path, str]:
+    """Create a local-only request outside the possibly inaccessible jobs tree."""
+    if os.name != "nt":
+        raise OSError("Windows 权限修复只能在 Windows 上执行。")
+    request = validate_request({"schema": SCHEMA, "id": uuid.uuid4().hex, "created": now(),
+        "command": "repair-jobs-acl", "authorized": True, "file": None, "volume": None,
+        "serial_sha256": None, "initiator": permissions.current_process_binding()})
+    return _create_request(default_jobs_directory().parent / permissions.REPAIR_FOLDER, request)
+
+
+def repair_local_jobs(request_path: Path, request: dict) -> dict:
+    """Resolve identity from the request owner and live process, never JSON SID/path."""
+    validate_request(request)
+    if request["command"] != "repair-jobs-acl":
+        raise ValueError("不是本机任务权限修复请求。")
+    owner = permissions.path_owner_sid(request_path)
+    if permissions.path_owner_sid(request_path.parent) != owner:
+        raise ValueError("权限修复请求与目录所有者不一致。")
+    with permissions.initiating_user(request["initiator"], owner) as (sid, appdata):
+        expected = appdata / permissions.APP_FOLDER / permissions.REPAIR_FOLDER / request["id"] / "request.json"
+        if request_path != expected:
+            raise ValueError("权限修复请求不在发起用户的独立修复目录。")
+        if permissions.path_owner_sid(request_path) != sid or permissions.path_owner_sid(request_path.parent) != sid:
+            raise ValueError("权限修复请求所有者与发起进程用户不一致。")
+        target = appdata / permissions.APP_FOLDER / "jobs"
+        with device_lock():
+            details = permissions.repair_jobs_tree(target, sid)
+    return {"ok": True, "command": "repair-jobs-acl",
+            "message": "本机任务目录权限已修复，原日志与备份内容保持不变；没有重放任何设备任务。", "details": details}
 
 
 def engine_command(request: dict, workdir: Path) -> list[str]:
     validate_request(request)
+    if request["command"] in HOST_ACTIONS:
+        raise ValueError("本机权限修复不会启动固件引擎。")
     if getattr(sys, "frozen", False):
         engine = app_directory() / "A7CR Engine.exe"
         assert_plain_path(engine, regular=True)
@@ -170,14 +224,21 @@ def run_job(request_path: Path, expected_sha256: str, *, runner=subprocess.run) 
     request = validate_request(json.loads(raw.decode("utf-8")))
     if request_path.name != "request.json" or job.name != request["id"]:
         raise ValueError("任务目录与请求编号不一致。")
-    if request["command"] in DEVICE_ACTIONS:
+    if request["command"] in DEVICE_ACTIONS | HOST_ACTIONS:
         if os.name != "nt" or not ctypes.windll.shell32.IsUserAnAdmin():
-            raise PermissionError("设备任务必须通过本次 UAC 管理员授权启动。")
+            raise PermissionError("此任务必须通过本次 UAC 管理员授权启动。")
     # Exclusive create is intentionally outside the execution exception handler:
     # replay must never replace the original result, log or exit code.
     write_once(job / "runner-attempt.json", {"utc": now(), "pid": os.getpid(), "replay_allowed": False})
     code = 1
     try:
+        if request["command"] in HOST_ACTIONS:
+            print("正在修复本机任务目录权限；不会访问 USB 或重放设备任务。", flush=True)
+            result = repair_local_jobs(request_path, request)
+            write_once(job / "result.json", result)
+            write_once(job / "exit-code.txt", "0\n")
+            print(result["message"], flush=True)
+            return 0
         print("A7CR 一次性任务：", request["command"], flush=True)
         print("工作记录：", job, flush=True)
         print("任务期间请保持相机连接；此窗口不会自动重试。", flush=True)
@@ -197,6 +258,9 @@ def run_job(request_path: Path, expected_sha256: str, *, runner=subprocess.run) 
         code = 0 if result["ok"] and process.returncode == 0 else 1
     except Exception as error:
         result = failure_result(str(error), command=request["command"])
+        if request["command"] in HOST_ACTIONS:
+            result["details"].update(camera_io=False, device_commands_executed=0, replayed_jobs=0,
+                                     device_result="not_requested")
     write_once(job / "result.json", result)
     write_once(job / "exit-code.txt", str(code) + "\n")
     print(result["message"] if "message" in result else "任务已结束。", flush=True)

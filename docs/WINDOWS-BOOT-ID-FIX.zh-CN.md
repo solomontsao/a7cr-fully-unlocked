@@ -1,5 +1,7 @@
 # Windows 1.1.0-rc2：boot_id 空读修复与复验
 
+> 本文保留 Windows rc2 的历史行为与验收。当前 Mac / Windows 统一版本为 rc3，新增权限与 FAT 时间字兼容，最新步骤见 [rc3 修复说明](RC3-FIXES.zh-CN.md)。
+
 ## 问题与修复范围
 
 用户报告 Windows 1.1.0-rc1 已进入服务模式并读取 2.01 版本标记后，任务报“相机启动标识格式不符”。源码检查发现，设备流程随后通过 Sony 普通文件服务读取 `/proc/sys/kernel/random/boot_id`，并强制要求返回 UUID；如果文件服务成功返回空内容，程序就在读取 updater 分区前终止。

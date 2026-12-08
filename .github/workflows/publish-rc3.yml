@@ -1,0 +1,24 @@
+name: Publish reviewed Mac and Windows rc3 artifacts
+on:
+  push:
+    branches: [publish-rc3]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-rc3
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, '[publish-cross-platform-rc3]')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Recheck reviewed artifact provenance and publish
+        run: python scripts/publish_verified_release.py --approval docs/validation/rc3/release-approval.json --output "$RUNNER_TEMP/a7cr-publish"

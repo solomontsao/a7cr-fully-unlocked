@@ -1,11 +1,11 @@
 # A7CR Fully Unlocked · Firmware Studio
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
-macOS 发布基线为 **1.0.0-rc1**，Windows 原生桌面版为 **1.1.0-rc2**。两者均为候选版；真机 USB 接管、驱动配合、卡升级、冷启动和完整恢复验收留待连接相机后执行。
+macOS Apple Silicon 与 Windows 原生 x64 本次统一为 **1.1.0-rc3** 候选版，包含三项问题修复；真机 USB 接管、驱动配合、卡升级、冷启动和完整恢复验收留待连接相机后执行。
 
 **[下载自定义固件 2.30](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)** · **[2.30 版本及使用说明](docs/FIRMWARE-2.30.zh-CN.md)**
 
-**[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1)**
+**[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)**
 
 [Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [Windows 软件验收记录](docs/WINDOWS-VALIDATION.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [原始交叉验证报告](docs/VALIDATION.zh-CN.txt)
 
@@ -19,7 +19,7 @@ macOS 发布基线为 **1.0.0-rc1**，Windows 原生桌面版为 **1.1.0-rc2**�
 
 ## Windows 安装
 
-**1.1.0-rc2 修复了读取版本后因 boot_id 返回空内容而中断的问题。** 日志中的启动标识现在允许明确缺失或无效，USB 通信异常及核心身份、版本、updater 校验仍会失败停止。rc1 用户请完整解压新版便携包到新目录，或先卸载旧安装版再安装。详细原因、升级与首次备份复验见 [boot_id 修复说明](docs/WINDOWS-BOOT-ID-FIX.zh-CN.md)。
+**rc3 修复 boot_id 空读、UAC 后旧 jobs ACL 锁死，以及 DAT2/DAT3 固定 FAT 时间字导致的原厂镜像误拒绝。** Windows 新增“说明与记录 → 修复旧任务目录权限”，只处理本机日志权限，不连接相机或重放任务。升级、日志字段及精确兼容范围见 [三项修复说明](docs/RC3-FIXES.zh-CN.md)。
 
 Windows 版是 x64 应用，提供 `Setup.exe` 与便携 ZIP；两者均包含运行时、USB 库、两种 updater、验证公钥及 Sony 原始 2.01 DAT，无需另装 Python。下载后先核对同一 Release 的 `SHA256SUMS.txt`，安装或完整解压，再运行 `A7CR Firmware Studio.exe` 的“软件自检”。
 
@@ -27,15 +27,15 @@ Windows 版是 x64 应用，提供 `Setup.exe` 与便携 ZIP；两者均包含�
 
 Windows GUI 正常以普通用户运行，设备维护任务单独通过可见 UAC 启动。每次任务记录保存在 `%LOCALAPPDATA%\A7CR Firmware Studio\jobs`，失败后不会自动重放。安装器拒绝覆盖非空目录，卸载保留任务备份和用户新增文件。当前候选版未进行 Authenticode 签名。
 
-Windows 软件验证覆盖真实 Windows 进程、任务互斥与 ACL、冻结后的引擎/界面/任务程序、官方 DAT、安装与卸载。具体 OS、架构、通过和跳过项目见同一 Release 的 validation ZIP 与 [Windows 发布说明](docs/RELEASE-WINDOWS-1.1.0-rc2.md)。这些结果不替代相机验收。
+Windows 软件验证覆盖真实 Windows 进程、任务互斥与 ACL、冻结后的引擎/界面/任务程序、官方 DAT、安装与卸载。具体 OS、架构、通过和跳过项目见同一 Release 的 validation ZIP 与 [Windows 发布说明](docs/RELEASE-1.1.0-rc3.zh-CN.md)。这些结果不替代相机验收。
 
 ## macOS 安装
 
-历史 v1.0.0-rc1 安装包未包含上述 boot_id 修复；本次修复已进入共享源码，重新发布的安装包为 Windows rc2。旧 Mac 包遇到相同错误时应保留日志，不将其视为已修复。
+本次重新构建 macOS **1.1.0-rc3**，包含共享 boot_id 与 FAT 时间字兼容修复。旧 Mac 1.0.0-rc1 包保持历史原件，须下载完整新 DMG 才能获得修复。Mac 使用 Terminal/sudo 与 POSIX 所有权路径，不使用 Windows ACL 修复入口。
 
 适用于 **Apple Silicon Mac、macOS 14 或更新版本**。DMG 约 1.2 GB，包含运行时、USB 库、两种 updater、验证公钥和 Sony 原始 2.01 固件；无需安装 Python 或 Homebrew。
 
-1. 从上方 Release 下载 `A7CR-Firmware-Studio-1.0.0-rc1-macOS-arm64.dmg`。
+1. 从上方 Release 下载 `A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64.dmg`。
 2. 打开 DMG，将 `A7CR Firmware Studio.app` 拖入“应用程序”，推出 DMG 后启动。
 3. 本版本使用 ad-hoc 签名，尚未 Apple 公证。若系统拦截，在“系统设置 → 隐私与安全性”中对本应用选择“仍要打开”；无需关闭系统保护。
 4. 先运行“软件自检”。不连接相机也能校验固件。
@@ -68,7 +68,7 @@ macOS 设备操作使用可见 Terminal 请求管理员授权，记录保存在 
 ## 支持条件与验证状态
 
 - 安装／修正研究 updater 要求实时版本标记 **2.01**；安装时所选研究 DAT 必须属于 A7CR、region 0，且版本严格高于当前版本。
-- 当前只接受已审阅的精确 updater 镜像。未知构建会备份后停止；没有为未经实测的 FAT 时间戳变化放宽校验。
+- updater 接受原始整镜像精确匹配，或仅 DAT2/DAT3 四个有效 FAT 时间字不同、其余全部字节仍规范化匹配已审阅镜像。原始备份、写前比较、写后整分区回读不归一化；其他变化会备份后停止。
 - App 导入已有自定义 DAT。本版本不提供任意固件补丁或创意外观编辑器。
 - “版本标记已修改”“updater 已回读”“升级卡已复制”“官方文件匹配”和“整机验收通过”分别记录，不能相互替代。
 - 原厂文件参考不覆盖所有分区、rootfs、WBI、全部设置或校准数据；机身专属数据不被通用镜像替换。
@@ -77,7 +77,9 @@ macOS 1.0.0-rc1 基线验证包括 **63 tests + 80 subtests**、12 项 Terminal 
 
 代码签名完整性、DMG 校验、挂载后 138 个文件／链接比对通过。上述结果均不代表新 App 已完成真机升级和恢复验收。详细证据见 Release 的 validation ZIP。
 
-Windows **1.1.0-rc2** 已通过原生 x64 CI：126 项测试、105 项子测试通过，1 项平台条件跳过；安装后 1,158 个文件核验及实际卸载通过。详情与固定附件哈希见 [rc2 验收记录](docs/WINDOWS-RC2-VALIDATION.zh-CN.md)。真机读取、升级与完整恢复仍待验收。
+历史 Windows **1.1.0-rc2** 已通过原生 x64 CI：126 项测试、105 项子测试通过，1 项平台条件跳过；安装后 1,158 个文件核验及实际卸载通过。详情与固定附件哈希见 [rc2 验收记录](docs/WINDOWS-RC2-VALIDATION.zh-CN.md)。真机读取、升级与完整恢复仍待验收。
+
+rc3 的两平台构建结果随同版 validation ZIP 提供，发布流程先保留候选附件，再经多智能体核对通过的原生构建与来源后统一发布。旧版本的测试数字不能作为 rc3 自动通过的依据。
 
 ## 源码与重建
 
@@ -85,7 +87,7 @@ Windows **1.1.0-rc2** 已通过原生 x64 CI：126 项测试、105 项子测试�
 
 Windows 重建见 [Windows 使用说明第 9 节](docs/WINDOWS.zh-CN.md#9-从源码重建-windows-包) 和 [构建说明](docs/BUILD.md)。GitHub Actions 在 Windows x64 runner 中构建并执行软件验收，发布资产附带对应源码与证据。
 
-复现 macOS 1.0.0-rc1 时检出 `v1.0.0-rc1`，准备 Xcode Command Line Tools 与 Python 3.12，下载对应 source ZIP 后执行：
+复现本次 macOS 1.1.0-rc3 时检出 `v1.1.0-rc3`，准备 Xcode Command Line Tools 与 Python 3.12，下载对应 source ZIP 后执行：
 
 ```sh
 python3.12 -m venv .venv

@@ -18,16 +18,16 @@ from datetime import datetime, timezone
 
 try:
     from . import platform_ops
+    from .updater_image import (SIZE, FACTORY_SHA, PIN_SHA, LEGACY_SHA, classify,
+                                identify as identify_updater, target_preserving_times)
 except ImportError:
     import platform_ops
+    from updater_image import (SIZE, FACTORY_SHA, PIN_SHA, LEGACY_SHA, classify,
+                               identify as identify_updater, target_preserving_times)
 
-SIZE = 25_100_288
 SECTOR = 4096
 WRITE_CHUNK = 64 * 1024
 READ_CHUNK = 8 * 1024 * 1024
-FACTORY_SHA = "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01"
-PIN_SHA = "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3"
-LEGACY_SHA = "93ccb9950cffef2da396f0a79802d6f13e702389bacfe97efd91b9db25fa936a"
 OFFICIAL_DAT_SHA = "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128"
 REFERENCE_SHA = "a360357e05e65c6b46f7e7ddd84c797111ba6d3f8879104b2fbcd5b1b5fcba7e"
 WORKERS = {
@@ -85,12 +85,6 @@ def _boot_id_fields(raw: bytes | None) -> dict:
     return dict(source_boot_id=boot_id,
                 source_boot_id_status="available" if boot_id is not None else "unavailable",
                 source_boot_id_reason=reason)
-
-
-def classify(raw: bytes) -> str:
-    if len(raw) != SIZE:
-        raise ValueError("更新器分区大小不符，停止操作。")
-    return {FACTORY_SHA: "factory", PIN_SHA: "pin", LEGACY_SHA: "legacy-stub"}.get(sha(raw), "unknown")
 
 
 def validate_dump_result(raw: bytes, offset: int, length: int) -> dict:
@@ -516,8 +510,10 @@ def operate(action: str, workdir: Path, assets: Path, authorize: str | None = No
             save("READING_UPDATER", identity=identity, version=current_version,
                  dat4_before=before_dat4.hex(), **boot_fields)
             current = camera.read_partition()
-            kind = classify(current)
-            save("BACKING_UP", updater_before_sha256=sha(current), updater_kind=kind)
+            updater_identity = identify_updater(current)
+            kind = updater_identity["kind"]
+            save("BACKING_UP", updater_before_sha256=sha(current), updater_kind=kind,
+                 updater_before_identity=updater_identity)
             _durable(root / "updater-before.bin", current)
             _durable(root / "updater-before-copy.bin", current)
             _durable(root / "dat4-before.bin", before_dat4)
@@ -566,9 +562,10 @@ def operate(action: str, workdir: Path, assets: Path, authorize: str | None = No
                     raise ValueError("当前 updater 不属于已审阅的原厂、pin 或允许的旧版本；已备份，未写入。")
                 if action in ("pin", "repair-pin") and current_version != "2.01":
                     raise ValueError("安装或修正 pin 目前仅支持实时版本标记 2.01；已备份，未写入。")
-                target = factory if action == "restore-updater" else pin
+                target = target_preserving_times(current, factory if action == "restore-updater" else pin)
                 rows = write_plan(current, target)
                 save("PLANNED", target_sha256=sha(target), changed_windows=len(rows),
+                    target_identity=identify_updater(target),
                     windows=[dict(offset=at, bytes=len(old)) for at, old, new in rows])
                 if rows:
                     if camera.read(DAT4) != before_dat4 or camera.read_partition() != current:
@@ -586,7 +583,7 @@ def operate(action: str, workdir: Path, assets: Path, authorize: str | None = No
                     actual = current
                 _durable(root / "updater-after.bin", actual)
                 save("AWAITING_COLD_RESTART", ok=True, write_outcome="readback_verified", updater_after_sha256=sha(actual),
-                    updater_kind=classify(actual), reload_required=True,
+                    updater_kind=classify(actual), updater_after_identity=identify_updater(actual), reload_required=True,
                     original_updater_restored=action == "restore-updater", no_changes=not rows,
                     message="完整 updater 已核对。读写结束后按应用提示断电重开，再执行读回检查；原厂机身固件恢复仍需官方卡刷。")
         save(normal_usb_returned=True)

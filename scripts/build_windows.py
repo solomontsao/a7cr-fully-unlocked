@@ -200,6 +200,8 @@ def build(args):
         raise RuntimeError('Packaged GUI smoke test failed')
     command([sys.executable, ROOT / 'scripts/verify_windows_package.py', '--app-dir', app,
              '--output', evidence / 'frozen-entrypoints'], evidence, 'packaged-entrypoints')
+    command([sys.executable, ROOT / 'scripts/verify_windows_permissions.py', '--app-dir', app,
+             '--output', evidence / 'windows-permissions'], evidence, 'packaged-permissions', timeout=600)
     manifest = {p.relative_to(app).as_posix(): {'bytes': p.stat().st_size, 'sha256': digest(p)}
                 for p in sorted(app.rglob('*')) if p.is_file()}
     save(app / 'PACKAGE-MANIFEST.json', manifest)

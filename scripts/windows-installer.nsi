@@ -12,16 +12,16 @@ Unicode true
 !ifndef OUTPUT_FILE
   !error "OUTPUT_FILE is required"
 !endif
-Name "A7CR Firmware Studio 1.1.0-rc2"
+Name "A7CR Firmware Studio 1.1.0-rc3"
 OutFile "${OUTPUT_FILE}"
 InstallDir "$LOCALAPPDATA\Programs\A7CR Firmware Studio"
 InstallDirRegKey HKCU "Software\A7CRFirmwareStudio" "InstallDir"
 RequestExecutionLevel user
 SetCompressor lzma
-VIProductVersion "1.1.0.2"
+VIProductVersion "1.1.0.3"
 VIAddVersionKey "ProductName" "A7CR Firmware Studio"
 VIAddVersionKey "FileDescription" "A7CR Firmware Studio installer"
-VIAddVersionKey "FileVersion" "1.1.0-rc2"
+VIAddVersionKey "FileVersion" "1.1.0-rc3"
 VIAddVersionKey "LegalCopyright" "Third-party notices accompany this application"
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
@@ -74,7 +74,7 @@ Section "Application"
   CreateShortcut "$SMPROGRAMS\A7CR Firmware Studio\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\A7CRFirmwareStudio" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRFirmwareStudio" "DisplayName" "A7CR Firmware Studio"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRFirmwareStudio" "DisplayVersion" "1.1.0-rc2"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRFirmwareStudio" "DisplayVersion" "1.1.0-rc3"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRFirmwareStudio" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRFirmwareStudio" "InstallLocation" "$INSTDIR"
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRFirmwareStudio" "NoModify" 1

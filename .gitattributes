@@ -8,3 +8,4 @@ assets/** -text
 *.png -text
 *.zip -text
 *.DAT -text
+tests/fixtures/*.zlib -text

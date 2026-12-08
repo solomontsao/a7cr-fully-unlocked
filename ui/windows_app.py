@@ -18,8 +18,8 @@ import webbrowser
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "engine"))
 from common import VERSION
-from windows_jobs import (DEVICE_ACTIONS, WRITE_ACTIONS, app_directory, create_job, default_jobs_directory,
-                          execute_job, failure_result, read_result)
+from windows_jobs import (DEVICE_ACTIONS, WRITE_ACTIONS, HOST_ACTIONS, app_directory, create_job,
+                          create_acl_repair_job, default_jobs_directory, execute_job, failure_result, read_result)
 
 OFFICIAL_201 = "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128"
 LABELS = {
@@ -29,6 +29,7 @@ LABELS = {
     "restore-updater": "恢复原厂 updater", "prepare-restore": "准备原厂 2.01 恢复",
     "verify-device": "回读核验 updater", "verify-factory": "核验原厂程序文件",
     "stage-card": "准备升级卡",
+    "repair-jobs-acl": "修复旧任务目录权限",
 }
 
 
@@ -36,7 +37,7 @@ def eligible(command: str, *, busy: bool, checked: bool, identity: dict | None, 
              firmware_path: str, volume: str) -> bool:
     if busy:
         return False
-    if command in {"selfcheck", "identify", "driver-status"}:
+    if command in {"selfcheck", "identify", "driver-status"} | HOST_ACTIONS:
         return True
     if not checked:
         return False
@@ -316,6 +317,8 @@ class Studio:
         self.button(actions, "打开 Windows 使用说明", self.open_manual)
         self.button(actions, "打开任务记录目录", self.open_jobs)
         self.button(actions, "查看最近任务结果", self.show_last_result)
+        self.action(actions, "repair-jobs-acl")
+        self.label(panel, "旧版提权后若任务目录提示“拒绝访问”，可单独修复本机目录权限。该操作请求一次 UAC，仅恢复发起用户对原日志与备份的访问，不连接相机、不重放旧任务。")
         self.label(panel, "安装包未进行商业代码签名。UAC 用于每次显式设备维护，不会让整个桌面界面常驻管理员权限。")
 
         footer = ttk.Frame(main)
@@ -407,6 +410,9 @@ class Studio:
             self.refresh()
 
     def confirm(self, command: str) -> bool:
+        if command in HOST_ACTIONS:
+            return messagebox.askokcancel("修复本机任务目录权限", "将通过一次可见 UAC 修复当前用户的任务目录：\n" + str(self.jobs)
+                + "\n\n请先确认所有旧任务窗口已结束。本操作保留日志、备份和一次性执行标记，不连接相机，不重放任务。修复后请先查看旧结果，再创建新任务。\n\n现在修复？")
         if command in DEVICE_ACTIONS:
             if not self.power_confirmed.get():
                 messagebox.showerror("需要确认当前供电", "请在“连接与驱动”页确认当前电量至少 75% 和稳定连接。")
@@ -430,13 +436,17 @@ class Studio:
         if not self.confirm(command):
             return
         try:
-            path, digest = create_job(self.jobs, command,
-                file=self.firmware_path.get() if command in {"inspect-dat", "stage-card", "pin", "prepare-restore"} else None,
-                volume=self.volume.get() if command == "stage-card" else None,
-                serial_sha256=self.identity.get("usb_serial_sha256") if command in DEVICE_ACTIONS else None,
-                authorized=command in WRITE_ACTIONS)
+            if command in HOST_ACTIONS:
+                path, digest = create_acl_repair_job()
+            else:
+                path, digest = create_job(self.jobs, command,
+                    file=self.firmware_path.get() if command in {"inspect-dat", "stage-card", "pin", "prepare-restore"} else None,
+                    volume=self.volume.get() if command == "stage-card" else None,
+                    serial_sha256=self.identity.get("usb_serial_sha256") if command in DEVICE_ACTIONS else None,
+                    authorized=command in WRITE_ACTIONS)
         except Exception as error:
-            messagebox.showerror("任务未启动", str(error))
+            suffix = "\n\n若旧任务目录拒绝访问，请到“说明与记录”使用“修复旧任务目录权限”；不要删除日志或备份。" if isinstance(error, PermissionError) else ""
+            messagebox.showerror("任务未启动", str(error) + suffix)
             return
         self.busy = True
         self.active_job = self.last_job = path.parent
@@ -449,10 +459,10 @@ class Studio:
         self.append("开始 " + LABELS[command] + "；任务 " + path.parent.name)
         def worker():
             try:
-                result, code = execute_job(path, digest, command in DEVICE_ACTIONS)
+                result, code = execute_job(path, digest, command in DEVICE_ACTIONS | HOST_ACTIONS)
             except BaseException as error:
                 result, code = failure_result("任务执行器异常：" + str(error), command=command), 1
-                result["details"]["task_state_unknown"] = command in DEVICE_ACTIONS
+                result["details"]["task_state_unknown"] = command in DEVICE_ACTIONS | HOST_ACTIONS
             self.completed.put((command, result, code))
         threading.Thread(target=worker, name="A7CR-job", daemon=False).start()
 
@@ -498,24 +508,36 @@ class Studio:
                     self.power_confirmed.set(False)
                     if command == "prepare-driver" and result.get("ok"):
                         self.status.set("服务模式已准备：按说明为 054C:0336 绑定 WinUSB，然后完全断电、回到大容量存储并重新识别。")
+                elif command in HOST_ACTIONS:
+                    self.identity = None
+                    self.power_confirmed.set(False)
+                    if result.get("ok") and code == 0:
+                        self.append("原记录可在任务目录查看；后续操作须重新识别相机，并创建全新任务。")
                 self.refresh()
         except queue.Empty:
             pass
         self.root.after(300, self.poll)
 
     def recover_notice(self):
-        if not self.jobs.is_dir():
-            return
-        candidates = sorted((p for p in self.jobs.iterdir() if p.is_dir() and not p.is_symlink()), key=lambda p: p.stat().st_mtime, reverse=True)
-        if candidates:
-            self.last_job = candidates[0]
-            self.append("发现已有任务记录：" + str(self.last_job) + "。不会自动重放任务。")
-            if not (self.last_job / "exit-code.txt").is_file():
-                self.status.set("最近任务缺少完整结束记录。请先检查任务窗口、日志和相机状态；不会自动重试。")
+        try:
+            if not self.jobs.is_dir():
+                return
+            candidates = sorted((p for p in self.jobs.iterdir() if p.is_dir() and not p.is_symlink()), key=lambda p: p.stat().st_mtime, reverse=True)
+            if candidates:
+                self.last_job = candidates[0]
+                self.append("发现已有任务记录：" + str(self.last_job) + "。不会自动重放任务。")
+                if not (self.last_job / "exit-code.txt").is_file():
+                    self.status.set("最近任务缺少完整结束记录。请先检查任务窗口、日志和相机状态；不会自动重试。")
+        except OSError as error:
+            self.append("读取旧任务目录失败：" + str(error))
+            self.status.set("旧任务目录无法读取。请到“说明与记录”使用“修复旧任务目录权限”；原日志与备份保持原样。")
 
     def open_jobs(self):
-        self.jobs.mkdir(parents=True, exist_ok=True)
-        open_local(self.jobs)
+        try:
+            self.jobs.mkdir(parents=True, exist_ok=True)
+            open_local(self.jobs)
+        except OSError as error:
+            messagebox.showerror("任务目录无法打开", str(error) + "\n请使用“修复旧任务目录权限”，不要删除原日志和备份。")
 
     def show_last_result(self):
         if self.last_job is None:

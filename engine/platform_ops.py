@@ -109,43 +109,9 @@ def device_lock():
         os.close(fd)
 
 
-def seal_directory_acl(path):
-    """Protect a Windows job root, preserving its original owner after UAC."""
+def seal_directory_acl(path, *, creator=False):
+    """Pin the creating user, then preserve that user when the helper elevates."""
     if sys.platform != "win32":
         return
-    from ctypes import wintypes
-    path = assert_no_links(path)
-    adv = ctypes.WinDLL("advapi32", use_last_error=True)
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    pointer = ctypes.c_void_p
-    adv.GetNamedSecurityInfoW.argtypes = (wintypes.LPWSTR, wintypes.DWORD, wintypes.DWORD,
-        ctypes.POINTER(pointer), ctypes.POINTER(pointer), ctypes.POINTER(pointer), ctypes.POINTER(pointer), ctypes.POINTER(pointer))
-    adv.GetNamedSecurityInfoW.restype = wintypes.DWORD
-    adv.ConvertSidToStringSidW.argtypes = (pointer, ctypes.POINTER(wintypes.LPWSTR))
-    adv.ConvertSidToStringSidW.restype = wintypes.BOOL
-    adv.ConvertStringSecurityDescriptorToSecurityDescriptorW.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, ctypes.POINTER(pointer), ctypes.POINTER(wintypes.DWORD))
-    adv.ConvertStringSecurityDescriptorToSecurityDescriptorW.restype = wintypes.BOOL
-    adv.SetFileSecurityW.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, pointer)
-    adv.SetFileSecurityW.restype = wintypes.BOOL
-    kernel.LocalFree.argtypes = (pointer,)
-    kernel.LocalFree.restype = pointer
-    owner, descriptor, converted = pointer(), pointer(), pointer()
-    owner_text = wintypes.LPWSTR()
-    try:
-        status = adv.GetNamedSecurityInfoW(str(path), 1, 1, ctypes.byref(owner), None, None, None, ctypes.byref(descriptor))
-        if status:
-            raise ctypes.WinError(status)
-        if not adv.ConvertSidToStringSidW(owner, ctypes.byref(owner_text)):
-            raise ctypes.WinError(ctypes.get_last_error())
-        sddl = "D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FA;;;" + owner_text.value + ")"
-        if not adv.ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl, 1, ctypes.byref(converted), None):
-            raise ctypes.WinError(ctypes.get_last_error())
-        if not adv.SetFileSecurityW(str(path), 0x80000004, converted):
-            raise ctypes.WinError(ctypes.get_last_error())
-    finally:
-        if owner_text:
-            kernel.LocalFree(ctypes.cast(owner_text, pointer))
-        if descriptor:
-            kernel.LocalFree(descriptor)
-        if converted:
-            kernel.LocalFree(converted)
+    from windows_permissions import seal_directory
+    seal_directory(path, creator=creator)

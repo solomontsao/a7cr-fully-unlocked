@@ -167,6 +167,7 @@ def test_task_marker_persists_after_exception_and_prevents_replay(tmp_path, monk
     if sys.platform != 'win32':
         monkeypatch.setenv('SUDO_UID', str(os.getuid()))
     path = tmp_path.resolve()
+    ops.seal_directory_acl(path, creator=True)
     with pytest.raises(RuntimeError, match='device error'):
         with cli.device_job(path):
             raise RuntimeError('device error')
@@ -208,12 +209,17 @@ def test_native_global_mutex_blocks_other_process():
 
 @pytest.mark.skipif(sys.platform != 'win32', reason='Native Windows DACL check requires Windows')
 def test_native_private_directory_acl(tmp_path):
-    ops.seal_directory_acl(tmp_path)
+    ops.seal_directory_acl(tmp_path, creator=True)
     quoted = str(tmp_path).replace("'", "''")
     result = wh.powershell_json("$a=Get-Acl -LiteralPath '"+quoted+"'; [PSCustomObject]@{protected=$a.AreAccessRulesProtected; inherited=@($a.Access | Where-Object {$_.IsInherited}).Count; sids=@($a.Access | ForEach-Object {$_.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value})} | ConvertTo-Json -Compress")
     assert result['protected'] is True and result['inherited'] == 0
     assert 'S-1-5-18' in result['sids'] and 'S-1-5-32-544' in result['sids']
     assert 'S-1-1-0' not in result['sids'] and 'S-1-5-32-545' not in result['sids']
+    import windows_permissions
+    assert windows_permissions.current_user_sid() in result['sids']
+    assert windows_permissions.path_owner_sid(tmp_path) == windows_permissions.current_user_sid()
+    ops.seal_directory_acl(tmp_path)
+    assert windows_permissions.path_owner_sid(tmp_path) == windows_permissions.current_user_sid()
     common.save_json(tmp_path/'child.json', {'ok':True})
 
 

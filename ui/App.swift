@@ -4,7 +4,7 @@ import CryptoKit
 import Darwin
 import UniformTypeIdentifiers
 
-private let appVersion = "1.1.0-rc2"
+private let appVersion = "1.1.0-rc3"
 private let authorization = "A7CR_INTERNAL_SERVICE"
 
 private func shellQuote(_ text: String) -> String {

@@ -1,12 +1,12 @@
 VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1,1,0,2), prodvers=(1,1,0,2), mask=0x3f,
+  ffi=FixedFileInfo(filevers=(1,1,0,3), prodvers=(1,1,0,3), mask=0x3f,
     flags=0x2, OS=0x40004, fileType=0x1, subtype=0, date=(0,0)),
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('CompanyName', 'A7CR research project'),
     StringStruct('FileDescription', 'A7CR Firmware Studio'),
-    StringStruct('FileVersion', '1.1.0-rc2'),
+    StringStruct('FileVersion', '1.1.0-rc3'),
     StringStruct('ProductName', 'A7CR Firmware Studio'),
-    StringStruct('ProductVersion', '1.1.0-rc2'),
+    StringStruct('ProductVersion', '1.1.0-rc3'),
     StringStruct('LegalCopyright', 'Third-party notices accompany this application')
   ])]), VarFileInfo([VarStruct('Translation', [1033, 1200])])]
 )
