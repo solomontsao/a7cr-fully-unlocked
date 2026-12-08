@@ -78,6 +78,19 @@ coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name={name!r})
     return target
 
 
+def write_portable_docs(destination):
+    """Create identical UTF-8/LF guides on both build hosts."""
+    docs = Path(destination); docs.mkdir(parents=True, exist_ok=False)
+    for name in DOCS:
+        text = (ROOT / 'docs' / name).read_text(encoding='utf-8')
+        require('TODO' not in text, 'Unfinished usage document: ' + name)
+        portable = re.sub(r'\]\(([^)]+)\)', lambda m: '](' + urljoin(
+            f'https://github.com/{REPOSITORY}/blob/{TAG}/docs/', m[1]) + ')', text)
+        (docs / name).write_text(portable, encoding='utf-8', newline='\n')
+        (docs / name.replace('.md','.txt')).write_text(portable, encoding='utf-8-sig', newline='\n')
+    return docs
+
+
 def build(args):
     is_mac = sys.platform == 'darwin'
     require(is_mac or sys.platform == 'win32', 'Use native macOS or Windows to build this release')
@@ -101,14 +114,7 @@ def build(args):
         nsis_license = Path(args.makensis).parent / 'COPYING'
         require(nsis_license.is_file(), 'Pinned NSIS license is missing')
         shutil.copyfile(nsis_license, resources / 'licenses/NSIS.txt')
-    docs = resources / 'docs'; docs.mkdir()
-    for name in DOCS:
-        text = (ROOT / 'docs' / name).read_text(encoding='utf-8')
-        require('TODO' not in text, 'Unfinished usage document: ' + name)
-        portable = re.sub(r'\]\(([^)]+)\)', lambda m: '](' + urljoin(
-            f'https://github.com/{REPOSITORY}/blob/{TAG}/docs/', m[1]) + ')', text)
-        (docs / name).write_text(portable, encoding='utf-8')
-        (docs / name.replace('.md','.txt')).write_text(portable, encoding='utf-8-sig')
+    docs = write_portable_docs(resources / 'docs')
     label = 'macOS-arm64' if is_mac else 'Windows-x64'
     info = {'app_version': VERSION, 'source_commit': commit, 'source_dirty': dirty, 'platform': label,
             'python': platform.python_version(), 'camera_io': False}

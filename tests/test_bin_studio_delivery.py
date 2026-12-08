@@ -177,3 +177,34 @@ def test_windows_identity_module_error_propagates(tmp_path,monkeypatch):
     monkeypatch.setattr(package,'command',module_error)
     with pytest.raises(RuntimeError,match='module import failed'):
         package.windows_identity(executable,tmp_path/'evidence','application')
+
+
+def test_portable_guides_have_identical_utf8_lf_bytes_on_both_host_defaults(tmp_path,monkeypatch):
+    import build_bin_studio as builder
+    source=tmp_path/'source';(source/'docs').mkdir(parents=True)
+    text='使用说明\n第一行\n[关联说明](OTHER.zh-CN.md)\n\n最后一行\n'
+    # Use raw bytes for source fixtures so only the actual bundling writes are
+    # affected by the simulated platform default below.
+    for name in builder.DOCS:(source/'docs'/name).write_bytes(text.encode('utf-8'))
+    monkeypatch.setattr(builder,'ROOT',source)
+    original=Path.write_text
+    outputs=[]
+    for host_default in ('\n','\r\n'):
+        def platform_write(path,data,encoding=None,errors=None,newline=None):
+            return original(path,data,encoding=encoding,errors=errors,
+                            newline=host_default if newline is None else newline)
+        monkeypatch.setattr(Path,'write_text',platform_write)
+        destination=tmp_path/('lf-host' if host_default=='\n' else 'crlf-host')
+        result=builder.write_portable_docs(destination)
+        assert result==destination
+        expected=text.replace('OTHER.zh-CN.md',
+            'https://github.com/solomontsao/a7cr-fully-unlocked/blob/bin-studio-v1.0.0-rc1/docs/OTHER.zh-CN.md').encode('utf-8')
+        content={}
+        for name in builder.DOCS:
+            md=(result/name).read_bytes();txt=(result/name.replace('.md','.txt')).read_bytes()
+            assert md==expected
+            assert txt==b'\xef\xbb\xbf'+expected
+            assert b'\r' not in md and b'\r' not in txt
+            content[name]=md;content[name+'.txt']=txt
+        outputs.append(content)
+    assert outputs[0]==outputs[1]
