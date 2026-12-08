@@ -25,10 +25,14 @@ def main(args):
     evidence = {'source_commit': args.commit, 'hardware_acceptance': 'pending', 'camera_io': False,
                 'application_signed': False, 'source_tree': {}}
     excluded = {'.git', '.venv', 'build', 'dist', '__pycache__', '.pytest_cache', '.DS_Store'}
+    source_dirs = {'.github', 'assets', 'docs', 'engine', 'licenses', 'scripts', 'tests', 'ui', 'worker-source'}
+    source_files = {'.gitignore', 'README.md', 'AppIcon.icns', 'requirements-build.txt', 'requirements-windows-build.txt'}
     source = release / (PREFIX + '-source.zip')
     with zipfile.ZipFile(source, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(ROOT.rglob('*')):
             relative = path.relative_to(ROOT)
+            if path.is_relative_to(release) or (relative.parts[0] not in source_dirs and relative.as_posix() not in source_files):
+                continue
             if not path.is_file() or path.is_symlink() or any(part in excluded or part.startswith('._') for part in relative.parts):
                 continue
             if path.suffix.lower() in ('.dat', '.pyc', '.pyo') or 'private' in path.name.lower() or path.name.endswith('-priv.pem'):

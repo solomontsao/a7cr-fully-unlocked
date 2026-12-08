@@ -146,12 +146,16 @@ def test_firmware_gates_and_busy_gate():
     assert all(not eligible(command, **state) for command in jobs.ACTIONS)
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="Windows links need optional privileges; Windows junction behavior is covered by platform tests")
 def test_job_root_symlink_rejected(tmp_path):
     real = tmp_path / "real"
     real.mkdir()
     link = tmp_path / "linked"
-    link.symlink_to(real, target_is_directory=True)
+    try:
+        link.symlink_to(real, target_is_directory=True)
+    except OSError as error:
+        if sys.platform == "win32" and getattr(error, "winerror", None) == 1314:
+            pytest.skip("Current Windows token lacks symbolic-link creation privilege (WinError 1314)")
+        raise
     with pytest.raises(ValueError, match="路径"):
         jobs.create_job(link / "jobs", "selfcheck")
 

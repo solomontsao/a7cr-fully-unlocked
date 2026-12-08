@@ -141,7 +141,7 @@ Windows 制卡会核对卷、物理分区、磁盘及设备身份，拒绝系统
 
 ```powershell
 py -3.12 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+& .\.venv\Scripts\python.exe -m pip install -r requirements-windows-build.txt
 & .\.venv\Scripts\python.exe scripts\restore_release_assets.py --source-archive '<完整 rc1 source ZIP 路径>'
 & .\.venv\Scripts\python.exe -m pytest -q tests
 & .\.venv\Scripts\python.exe scripts\build_windows.py --official-dat '<Sony 2.01 DAT 路径>' --output '<新的空输出目录>' --makensis '<NSIS 的 makensis.exe 路径>'

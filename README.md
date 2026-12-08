@@ -1,13 +1,25 @@
 # A7CR Fully Unlocked · Firmware Studio
 
-Sony **ILCE-7CR** updater 与自定义固件升级研究，以及原生 macOS 内部维修测试应用。
-当前交付为 **A7CR Firmware Studio 1.0.0-rc1**：软件与离线验证已完成，新 App 的真机 USB 接管、卡升级、冷启动和完整恢复验收待执行。
+Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
+macOS 发布基线为 **1.0.0-rc1**，Windows 原生桌面版为 **1.1.0-rc1**。两者均为候选版；真机 USB 接管、驱动配合、卡升级、冷启动和完整恢复验收留待连接相机后执行。
 
-**[下载 macOS App 与研究成果](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1)** · [详细使用说明](docs/USAGE.zh-CN.txt) · [交叉验证报告](docs/VALIDATION.zh-CN.txt)
+**[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc1)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1)**
 
-在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**。它会按本机平台选择安装、构建和验证流程；Windows 路径包含尚需完成的原生移植工作，当前没有已验收的 Windows 安装包。
+[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [原始交叉验证报告](docs/VALIDATION.zh-CN.txt)
 
-## 安装
+在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**，按本机平台选择对应 Release、源码与验证流程。
+
+## Windows 安装
+
+Windows 版是 x64 应用，提供 `Setup.exe` 与便携 ZIP；两者均包含运行时、USB 库、两种 updater、验证公钥及 Sony 原始 2.01 DAT，无需另装 Python。下载后先核对同一 Release 的 `SHA256SUMS.txt`，安装或完整解压，再运行 `A7CR Firmware Studio.exe` 的“软件自检”。
+
+普通 A7CR 身份与临时服务身份 `054C:0336` **分别需要 WinUSB**。工具提供只读“驱动诊断”和独立的“准备服务模式驱动”流程；首次连接时按 [Windows 驱动说明](docs/WINDOWS.zh-CN.md)选择实际设备和接口，通过 Zadig 安装。安装程序不会给其他设备自动替换驱动。
+
+Windows GUI 正常以普通用户运行，设备维护任务单独通过可见 UAC 启动。每次任务记录保存在 `%LOCALAPPDATA%\A7CR Firmware Studio\jobs`，失败后不会自动重放。安装器拒绝覆盖非空目录，卸载保留任务备份和用户新增文件。当前候选版未进行 Authenticode 签名。
+
+Windows 软件验证覆盖真实 Windows 进程、任务互斥与 ACL、冻结后的引擎/界面/任务程序、官方 DAT、安装与卸载。具体 OS、架构、通过和跳过项目见同一 Release 的 validation ZIP 与 [Windows 发布说明](docs/RELEASE-WINDOWS-1.1.0-rc1.md)。这些结果不替代相机验收。
+
+## macOS 安装
 
 适用于 **Apple Silicon Mac、macOS 14 或更新版本**。DMG 约 1.2 GB，包含运行时、USB 库、两种 updater、验证公钥和 Sony 原始 2.01 固件；无需安装 Python 或 Homebrew。
 
@@ -49,7 +61,7 @@ DMG SHA-256：
 - “版本标记已修改”“updater 已回读”“升级卡已复制”“官方文件匹配”和“整机验收通过”分别记录，不能相互替代。
 - 原厂文件参考不覆盖所有分区、rootfs、WBI、全部设置或校准数据；机身专属数据不被通用镜像替换。
 
-本轮验证包括 **63 tests + 80 subtests**、12 项 Terminal 协议检查、最终包内引擎 10 项验收；实际 AArch64 写入／读取 worker 的离线模拟分别通过 6 项／3 项。官方参考中的 1,050 个文件已从实际 Sony 2.01 DAT 独立全量核对，零差异。
+macOS 1.0.0-rc1 基线验证包括 **63 tests + 80 subtests**、12 项 Terminal 协议检查、最终包内引擎 10 项验收；实际 AArch64 写入／读取 worker 的离线模拟分别通过 6 项／3 项。官方参考中的 1,050 个文件已从实际 Sony 2.01 DAT 独立全量核对，零差异。
 
 代码签名完整性、DMG 校验、挂载后 138 个文件／链接比对通过。上述结果均不代表新 App 已完成真机升级和恢复验收。详细证据见 Release 的 validation ZIP。
 
@@ -57,7 +69,9 @@ DMG SHA-256：
 
 仓库提供 Swift/AppKit 前端、Python 引擎、测试、原始 worker C 源码与第三方声明。体积较大的 updater 镜像及图标保存在 Release 的完整 source ZIP 中。
 
-在 macOS Apple Silicon 上，准备 Xcode Command Line Tools 与 Python 3.12，下载对应 source ZIP 后执行：
+Windows 重建见 [Windows 使用说明第 9 节](docs/WINDOWS.zh-CN.md#9-从源码重建) 和 [构建说明](docs/BUILD.md)。GitHub Actions 在 Windows x64 runner 中构建并执行软件验收，发布资产附带对应源码与证据。
+
+复现 macOS 1.0.0-rc1 时检出 `v1.0.0-rc1`，准备 Xcode Command Line Tools 与 Python 3.12，下载对应 source ZIP 后执行：
 
 ```sh
 python3.12 -m venv .venv

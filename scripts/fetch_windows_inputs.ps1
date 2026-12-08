@@ -21,12 +21,16 @@ if (-not (Test-Path $seven)) { throw '7-Zip with DMG/APFS support is required' }
 $partitions=Join-Path $Destination 'dmg-partitions'
 & $seven x (Join-Path $Destination $dmg) "-o$partitions" -y
 if ($LASTEXITCODE) { throw 'DMG extraction failed' }
-$apfs=@(Get-ChildItem -LiteralPath $partitions -Recurse -File | Where-Object { $_.Name -match 'APFS|\.apfs$' })
-if ($apfs.Count -ne 1) { throw 'Expected exactly one APFS partition in the verified DMG' }
-$files=Join-Path $Destination 'dmg-files'
-& $seven x $apfs[0].FullName "-o$files" -r '*BODYDATA-2.01.DAT' -y
-if ($LASTEXITCODE) { throw 'APFS extraction failed' }
-$dat=@(Get-ChildItem -LiteralPath $files -Recurse -File -Filter 'BODYDATA-2.01.DAT')
+$dat=@(Get-ChildItem -LiteralPath $partitions -Recurse -File -Filter 'BODYDATA-2.01.DAT')
+# Newer 7-Zip versions transparently traverse DMG -> APFS in one extraction.
+if ($dat.Count -eq 0) {
+  $apfs=@(Get-ChildItem -LiteralPath $partitions -Recurse -File | Where-Object { $_.Name -match 'APFS|\.apfs$' })
+  if ($apfs.Count -ne 1) { throw 'Expected one APFS partition or an already extracted official DAT' }
+  $files=Join-Path $Destination 'dmg-files'
+  & $seven x $apfs[0].FullName "-o$files" -r '*BODYDATA-2.01.DAT' -y
+  if ($LASTEXITCODE) { throw 'APFS extraction failed' }
+  $dat=@(Get-ChildItem -LiteralPath $files -Recurse -File -Filter 'BODYDATA-2.01.DAT')
+}
 if ($dat.Count -ne 1) { throw 'Expected exactly one official DAT in the verified Mac package' }
 RequireHash $dat[0].FullName '6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128'
 Copy-Item -LiteralPath $dat[0].FullName -Destination (Join-Path $Destination 'BODYDATA-2.01.DAT')

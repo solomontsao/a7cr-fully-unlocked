@@ -85,11 +85,19 @@ def verify(app: Path, output: Path) -> dict:
         (output / (name + ".stderr.txt")).write_bytes(stderr)
         row["stdout_file"] = name + ".stdout.txt"
         row["stderr_file"] = name + ".stderr.txt"
-        row["stdout"] = stdout.decode("utf-8", "replace")
-        row["stderr"] = stderr.decode("utf-8", "replace")
+        try:
+            row["stdout"] = stdout.decode("utf-8", "strict")
+            row["stderr"] = stderr.decode("utf-8", "strict")
+            row["utf8_valid"] = "\ufffd" not in row["stdout"] and "\ufffd" not in row["stderr"]
+        except UnicodeDecodeError as error:
+            row["stdout"] = stdout.decode("utf-8", "replace")
+            row["stderr"] = stderr.decode("utf-8", "replace")
+            row["utf8_valid"] = False
+            row["encoding_error"] = str(error)
         report["processes"].append(row)
         save(output / (name + ".process.json"), row)
         require(row["expected_returncode_matched"], name + " returned an unexpected exit code; inspect saved process output")
+        require(row["utf8_valid"], name + " output is not valid UTF-8 or contains replacement characters")
         return row
 
     def check(name: str, function):
@@ -183,6 +191,13 @@ def verify(app: Path, output: Path) -> dict:
                     "GUI device-action map is incomplete or enables a device action")
             require(actions.get("selfcheck", {}).get("enabled") is True, "Offline software check is unavailable")
             require(len(result.get("tabs", [])) == 4, "GUI did not construct the expected four pages")
+            require(result.get("scrollable_page_count") == 4 and result.get("log_accessible") is True,
+                    "Scrollable pages or the log window are unavailable")
+            layout = result.get("layout", [])
+            require({row.get("size") for row in layout} == {"default", "minimum"}, "GUI did not exercise default and minimum sizes")
+            require(all(all(row.get(key) is True for key in ("all_controls_reachable", "power_confirmation_reachable",
+                        "status_visible", "progress_visible", "log_button_visible")) for row in layout),
+                    "GUI controls, confirmation or status are clipped at an exercised size")
             return result
 
         check("gui_starts_offline_with_device_actions_disabled", gui_smoke)
