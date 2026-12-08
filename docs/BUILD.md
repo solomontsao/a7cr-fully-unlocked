@@ -35,6 +35,8 @@ Replace the example paths. Build output must be empty and each evidence director
 
 The build runs the test suite, freezes three EXEs with one shared runtime, inspects host PE architectures, verifies the original DAT with the actual packaged engine, exercises GUI and Task Runner entrypoints, and builds a portable ZIP plus installer. The separate installer test verifies every installed file, rejection of a non-empty destination, the installed engine, uninstall, and preservation of user-created files and synthetic job backups. These scripts never access a camera or write an update card.
 
+The NSIS installer and uninstaller use exact generated file lists. Only the root `firmware/BODYDATA-2.01.DAT` switches compression off; nested directories or files named `firmware` remain included and are verified against the same package manifest.
+
 Finalization requires the package, frozen-entrypoint and installer checks to pass before creating source/validation archives and final checksums. Inspect `validation/environment.json`, `tests.stdout.txt`, `pytest.xml`, `host-binaries.json`, `frozen-entrypoints/result.json`, `installer/result.json` and `provenance.json` for the actual environment, evidence and source commit. Windows binaries have no Authenticode signature.
 
 `.github/workflows/windows-native.yml` uses a Windows x64 runner and pinned action commits. `scripts/fetch_windows_inputs.ps1` obtains verified existing Release inputs through the runner's GitHub authorization and extracts the DAT using 7-Zip's DMG/APFS support. Normal `windows-native` pushes verify software; an explicit publish workflow input or release commit marker publishes a new prerelease after the checks, without replacing an existing tag/release.

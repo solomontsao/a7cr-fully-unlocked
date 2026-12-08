@@ -3,8 +3,11 @@ Unicode true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 
-!ifndef SOURCE_DIR
-  !error "SOURCE_DIR is required"
+!ifndef INSTALL_MANIFEST
+  !error "INSTALL_MANIFEST is required"
+!endif
+!ifndef DELETE_MANIFEST
+  !error "DELETE_MANIFEST is required"
 !endif
 !ifndef OUTPUT_FILE
   !error "OUTPUT_FILE is required"
@@ -60,13 +63,9 @@ Section "Application"
   ; Check the FINAL directory after the Directory page or silent /D override.
   Call RequireEmptyInstallDirectory
   SetShellVarContext current
-  SetOutPath "$INSTDIR"
-  File /r /x "firmware" "${SOURCE_DIR}\*.*"
-  ; The encrypted DAT is not compressible. Store it without a lengthy LZMA pass.
-  SetCompress off
-  SetOutPath "$INSTDIR\firmware"
-  File "${SOURCE_DIR}\firmware\BODYDATA-2.01.DAT"
-  SetCompress auto
+  ; Exact file list includes nested names such as docs\firmware. The generated
+  ; list changes compression only for the root official DAT.
+  !include "${INSTALL_MANIFEST}"
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateDirectory "$SMPROGRAMS\A7CR Firmware Studio"

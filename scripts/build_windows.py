@@ -77,6 +77,52 @@ def archive_tree(root, output):
                 archive.write(path, Path(root.name) / path.relative_to(root), compress_type=method)
 
 
+def _nsis_literal(value):
+    text = str(value)
+    if any(character in text for character in ('\0', '\r', '\n')):
+        raise ValueError('Unsupported control character in installer path')
+    return text.replace('$', '$$').replace('"', '$\\"')
+
+
+def write_nsis_manifests(app: Path, scratch: Path) -> tuple[Path, Path]:
+    """Install and remove the same exact files; compression is path-specific."""
+    app = Path(app).absolute()
+    paths = sorted(app.rglob('*'))
+    if app.is_symlink() or any(path.is_symlink() for path in paths):
+        raise ValueError('Unexpected symlink in installer source')
+    files = [path for path in paths if path.is_file()]
+    directories = [path for path in paths if path.is_dir()]
+    official = app / 'firmware' / 'BODYDATA-2.01.DAT'
+    if official not in files:
+        raise ValueError('Official DAT is missing from the installer source')
+
+    def target(path):
+        relative = '\\'.join(path.relative_to(app).parts)
+        return '$INSTDIR' + ('\\' + _nsis_literal(relative) if relative else '')
+
+    install_lines = [f'CreateDirectory "{target(path)}"' for path in directories]
+    uninstall_lines = []
+    parent = None
+    for path in files:
+        if path.parent != parent:
+            install_lines.append(f'SetOutPath "{target(path.parent)}"')
+            parent = path.parent
+        if path == official:
+            # Only the root official DAT is stored without compression. A nested
+            # docs/firmware directory or another DAT must still be installed.
+            install_lines.append('SetCompress off')
+        install_lines.append(f'File "{_nsis_literal(path)}"')
+        if path == official:
+            install_lines.append('SetCompress auto')
+        uninstall_lines.append(f'Delete "{target(path)}"')
+    for path in sorted(directories, key=lambda path: len(path.parts), reverse=True):
+        uninstall_lines.append(f'RMDir "{target(path)}"')
+    installation, deletion = Path(scratch) / 'install-files.nsh', Path(scratch) / 'uninstall-files.nsh'
+    installation.write_text('\n'.join(install_lines) + '\n', encoding='utf-8-sig')
+    deletion.write_text('\n'.join(uninstall_lines) + '\n', encoding='utf-8-sig')
+    return installation, deletion
+
+
 def build(args):
     if sys.platform != 'win32' or struct.calcsize('P') != 8 or pe_machine(sys.executable) != 0x8664:
         raise SystemExit('Build requires Windows and x64 CPython (not a macOS cross-build).')
@@ -165,18 +211,9 @@ def build(args):
         if bad:
             raise RuntimeError('Portable ZIP CRC mismatch: ' + bad)
     if args.makensis:
-        uninstall_lines = []
-        for path in sorted(app.rglob('*')):
-            relative = str(path.relative_to(app)).replace('$', '$$').replace('"', '$\\"')
-            if path.is_file():
-                uninstall_lines.append(f'Delete "$INSTDIR\\{relative}"')
-        for path in sorted((p for p in app.rglob('*') if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
-            relative = str(path.relative_to(app)).replace('$', '$$').replace('"', '$\\"')
-            uninstall_lines.append(f'RMDir "$INSTDIR\\{relative}"')
-        deletion = scratch / 'uninstall-files.nsh'
-        deletion.write_text('\n'.join(uninstall_lines) + '\n', encoding='utf-8-sig')
+        installation, deletion = write_nsis_manifests(app, scratch)
         setup = destination / (PREFIX + '-Setup.exe')
-        command([args.makensis, '/INPUTCHARSET', 'UTF8', '/V3', f'/DSOURCE_DIR={app}',
+        command([args.makensis, '/INPUTCHARSET', 'UTF8', '/V3', f'/DINSTALL_MANIFEST={installation}',
                  f'/DOUTPUT_FILE={setup}', f'/DDELETE_MANIFEST={deletion}', ROOT / 'scripts/windows-installer.nsi'],
                 evidence, 'nsis', timeout=3600)
         if not setup.is_file() or pe_machine(setup) not in (0x14c, 0x8664):

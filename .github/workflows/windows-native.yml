@@ -39,6 +39,7 @@ jobs:
         run: |
           python scripts/build_windows.py --official-dat "$env:RUNNER_TEMP/a7cr-inputs/BODYDATA-2.01.DAT" --output "$env:RUNNER_TEMP/a7cr-windows" --makensis "$env:RUNNER_TEMP/a7cr-inputs/nsis-3.13/makensis.exe"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-Content -LiteralPath "$env:RUNNER_TEMP/a7cr-windows/validation/tests.stdout.txt" -Encoding UTF8
       - name: Install, verify and uninstall the packaged application
         shell: pwsh
         run: python scripts/verify_windows_install.py --release-dir "$env:RUNNER_TEMP/a7cr-windows" --output "$env:RUNNER_TEMP/a7cr-windows/validation/installer"

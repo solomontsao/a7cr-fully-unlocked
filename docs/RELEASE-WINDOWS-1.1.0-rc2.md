@@ -10,6 +10,8 @@
 
 实时机型、目标序列号绑定、两字节版本标记、已审阅 updater 的精确 SHA-256、变化窗口、备份及完整回读检查继续执行。新版没有增加自动重试、放宽 updater 白名单或扩大设备写入范围。
 
+同时修复 Windows 安装器对 `firmware` 同名目录的递归排除：安装/卸载改为精确文件清单，完整纳入 `docs/firmware/2.30/validation.json` 等嵌套文档；只有根目录的 Sony 官方 DAT 单独以不压缩方式打包。安装后继续按完整清单逐文件核对，不减少检查项。
+
 ## 下载及从 rc1 更新
 
 - `A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-Setup.exe`：当前用户安装程序。
