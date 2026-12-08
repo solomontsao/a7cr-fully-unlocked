@@ -19,7 +19,7 @@ DAT 为 1,140,252,120 字节，SHA-256 `0a797c10374813e54d4cf08cc91bc24565d40b29
 
 公开的 [全部附件大小与 SHA-256](validation/firmware-250/published-assets.json) 绑定 Release ID `474057737`；[原生 CI 独立核验](validation/firmware-250/independent-native-ci-review.json) 检查了实际 DLL/dylib 架构、ELF 代码与源码摘要，而非仅引用任务的绿色状态。[Linux 真实 ext2 记录](validation/firmware-250/ext2-transactions.json) 保留了实际块回收、目录增长及隔离清理数据。
 
-三个独立子代理分别检查容量与真实文件系统、ARM64 执行与入口、完整固件与发布门禁，并交叉复核主代理实现。详细离线结论见 [容量审查](../research/sd-lut/2.50/CAPACITY-REVIEW.zh-CN.md)、[运行时与入口验收](../research/sd-lut/2.50/RUNTIME-REVIEW.zh-CN.md) 和 [独立内容审计](../research/sd-lut/2.50/content-audit.json)。
+三个独立子代理分别检查容量与真实文件系统、ARM64 执行与入口、完整固件与发布门禁，并交叉复核主代理实现。最终下载证据、发布附件复建和全部 Linux 门禁的独立复核见 [发布交叉验收](validation/firmware-250/INDEPENDENT-RELEASE-REVIEW.zh-CN.md)。详细离线结论见 [容量审查](../research/sd-lut/2.50/CAPACITY-REVIEW.zh-CN.md)、[运行时与入口验收](../research/sd-lut/2.50/RUNTIME-REVIEW.zh-CN.md) 和 [独立内容审计](../research/sd-lut/2.50/content-audit.json)。
 
 ## 基础设施重试
 

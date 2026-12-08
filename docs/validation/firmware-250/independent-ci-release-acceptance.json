@@ -1,0 +1,275 @@
+{
+  "schema": "a7cr-firmware-250-independent-ci-acceptance-v1",
+  "ok": true,
+  "source_commit": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+  "tag": "firmware-v2.50",
+  "workflow_run": 48108049998,
+  "attempt": 2,
+  "jobs": [
+    {
+      "id": 147637328394,
+      "name": "2.50 macos-15",
+      "conclusion": "success",
+      "head_sha": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "completed_at": "2026-12-08T16:59:18Z",
+      "actual_execution_job_id": 147637328394,
+      "inherited": false
+    },
+    {
+      "id": 147637331601,
+      "name": "2.50 windows-2022",
+      "conclusion": "success",
+      "head_sha": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "completed_at": "2026-12-08T16:38:46Z",
+      "actual_execution_job_id": 147625106263,
+      "inherited": true
+    },
+    {
+      "id": 147641827291,
+      "name": "publish",
+      "conclusion": "success",
+      "head_sha": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "completed_at": "2026-12-08T17:03:53Z",
+      "actual_execution_job_id": 147641827291,
+      "inherited": false
+    }
+  ],
+  "release": {
+    "id": 474057737,
+    "tag_name": "firmware-v2.50",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-08T17:03:48Z",
+    "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50"
+  },
+  "downloaded_ci_archives": [
+    {
+      "id": 16190757442,
+      "name": "sd-lut-250-macos-15",
+      "size": 72152,
+      "sha256": "f676db168132002ad96c842dc15a6d3ed566bf4b1a2a7769ba02dbba381f8f5b",
+      "verified_bytes": true
+    },
+    {
+      "id": 16190283798,
+      "name": "firmware-250-publication",
+      "size": 454213,
+      "sha256": "575630eff1587058bb46450d624542b880827bd1874b6b11e489876dfd64de71",
+      "verified_bytes": true
+    },
+    {
+      "id": 16190121752,
+      "name": "sd-lut-250-windows-2022",
+      "size": 316790,
+      "sha256": "090bba03c98c8425cb08b417f0dae22b2f82a5208feb49f2175c9f707783eb77",
+      "verified_bytes": true
+    }
+  ],
+  "native": [
+    {
+      "os": "Darwin",
+      "architecture": "arm64",
+      "python": "3.12.10",
+      "source_commit": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "source_dirty": false,
+      "tests": {
+        "tests": 406,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_count_source": "JUnit testsuite aggregate attributes, including subtests",
+      "pytest_summary": "380 passed, 26 subtests passed in 47.70s"
+    },
+    {
+      "os": "Windows",
+      "architecture": "AMD64",
+      "python": "3.12.10",
+      "source_commit": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "source_dirty": false,
+      "tests": {
+        "tests": 406,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_count_source": "JUnit testsuite aggregate attributes, including subtests",
+      "pytest_summary": "380 passed, 26 subtests passed in 75.43s (0:01:15)"
+    }
+  ],
+  "linux_tests": {
+    "test_files": [
+      "tests/test_firmware.py",
+      "tests/test_sd_core_v7.py",
+      "tests/test_sd_factory.py",
+      "tests/test_sd_lut.py",
+      "tests/test_sd_publication.py",
+      "tests/test_sd_publication_249.py",
+      "tests/test_sd_publication_250.py",
+      "tests/test_sd_runtime.py"
+    ],
+    "test_count_source": "JUnit testsuite aggregate attributes, including subtests",
+    "pytest_summary": "380 passed, 26 subtests passed in 35.47s",
+    "tests": {
+      "tests": 406,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "linux_ext2": {
+    "cases": 6,
+    "all_passed": true,
+    "same_commit_clean": true,
+    "script_sha256": "b983787da3a97509acd478fbe3df2a62826b607b0d516c9a118aa037853bb9c4",
+    "isolation": {
+      "created_temporary_image": true,
+      "attached_new_loop": true,
+      "verified_loop_backing": true,
+      "verified_ext2_mount": true,
+      "unmounted": true,
+      "loop_detached": true,
+      "temporary_tree_removed": true
+    }
+  },
+  "firmware": {
+    "dat_bytes": 1140252120,
+    "dat_sha256": "0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676",
+    "plaintext_sha256": "e87fd0279c606d13f6886892642374b3e55b67dc2f5c2e77a12b9475a26e0047",
+    "appFw_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
+    "worker_bytes": 21597,
+    "worker_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+    "exact_reconstruction": true,
+    "independent_content_audit": true,
+    "only_appFw_changed": true,
+    "all_71_resources_and_n8_identical": true,
+    "physical_n15_outside_AP_patches_identical": true
+  },
+  "runtime": {
+    "cases": 33,
+    "actual_249_legacy_compatibility_cases": 5,
+    "legacy_elf_sha256": "02faef48aab8f43da2ada55626a9a26bc85acf9fe3c9af00b6dc260b89b2ce9a",
+    "crc_acceleration": false,
+    "target_worker_and_all_resources_bound": true
+  },
+  "windows_diagnostics": {
+    "stderr_bytes": 680559,
+    "access_violation_first_chance_traces": 165,
+    "classification": "known handled Unicorn 2.1.4 JIT initialization diagnostics, independently checked against fixed Unicorn and CPython sources",
+    "raw_stderr_retained": true,
+    "not_a_general_absence_of_native_faults_claim": true
+  },
+  "first_attempt": {
+    "macos_job": 147625107224,
+    "result": "runner allocation infrastructure failure before tests",
+    "same_source_retry": true,
+    "evidence": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48108049998/job/147625107224"
+  },
+  "assets": [
+    {
+      "name": "A7CR-2.50-SD-companion.zip",
+      "size": 31783,
+      "sha256": "97624e03336a1c504a05348480efb43a1fa8aefa135b00c90823cae05522200b",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    },
+    {
+      "name": "A7CR-2.50-research.zip",
+      "size": 969115,
+      "sha256": "c4cf3b8c8bca3d847ffa730097e9b365eceba026886c273a73b917c24bfb073b",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    },
+    {
+      "name": "A7CR6.BIN",
+      "size": 136026,
+      "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    },
+    {
+      "name": "BODYDATA.DAT",
+      "size": 1140252120,
+      "sha256": "0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": null,
+      "local_recreation_performed_in_this_audit": false,
+      "verification_basis": "GitHub server SHA-256 matches the previously independently validated local signed DAT and the exact DAT reconstructed, fully inspected and decrypted in this Linux CI run; no new DAT download or local DAT reconstruction was performed in this final CI audit."
+    },
+    {
+      "name": "FIRMWARE-USAGE.zh-CN.md",
+      "size": 18984,
+      "sha256": "a662768a7036ad4b350114e4c7027cd7fb5fac490819f5b3cd9625bdf25d0625",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    },
+    {
+      "name": "PUBLICATION.json",
+      "size": 8121,
+      "sha256": "e9713057f1466ad65d0a2c26c33daf3884185b99834e55d23e2155df51760422",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 591,
+      "sha256": "3138fba2b5391cb96420f0483d05f3dc27b2eab27412d793b11d509d0d3c588e",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    },
+    {
+      "name": "VALIDATION.zip",
+      "size": 426544,
+      "sha256": "ef3dc8abb0045bdb5fb955a64fa44a248c752a9751122c5034209956b9744d6a",
+      "server_digest_verified": true,
+      "locally_recreated_bytes_match": true,
+      "local_recreation_performed_in_this_audit": true,
+      "verification_basis": "Deterministically recreated bytes from fixed Git objects and downloaded, hash-verified CI evidence match the GitHub release asset SHA-256 and size."
+    }
+  ],
+  "download_scope": "Three Actions ZIP archives downloaded and byte hashed. Seven small release files recreated deterministically from fixed Git/verified CI evidence and matched server hashes. Large DAT was not re-downloaded; its server digest matches independently validated local signed DAT and exact Linux reconstruction. Direct public release download attempt timed out before receiving bytes.",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limits": [
+    "Linux syscall and Sony VFS behavior are modeled; /usr defaults to ro and /proc/mounts to a symlink.",
+    "Capacity preserves unique-inode data and ext2 indirect-block allocation across modeled boots, including held unlinked files; directory growth excluded.",
+    "Explicit held resource inodes model external AP FD/mmap lifetimes; cold boots drop these modeled references.",
+    "Power-cut tests preserve completed syscall effects, not torn flash sectors.",
+    "Actual privileges, live mounts, UI/CP caching, cold-boot hook timing, photography and recovery require hardware acceptance."
+  ],
+  "evidence_files": {
+    "release_validation_zip": {
+      "asset": "VALIDATION.zip",
+      "members": {
+        "preflight": "preflight.json",
+        "ext2": "ext2-transactions.json",
+        "content_audit": "ci-content-audit.json",
+        "runtime": "ci-runtime-validation.json",
+        "windows_raw_stderr": "windows-2022/pytest.stderr.txt"
+      }
+    },
+    "actions_publication_archive": {
+      "artifact_id": 16190283798,
+      "artifact_name": "firmware-250-publication",
+      "members": {
+        "published_assets": "a7cr-250/published-assets.json",
+        "preflight": "a7cr-250/validation/preflight.json",
+        "ext2": "a7cr-250/validation/ext2-transactions.json",
+        "content_audit": "a7cr-250/validation/ci-content-audit.json",
+        "runtime": "a7cr-250/validation/ci-runtime-validation.json"
+      }
+    }
+  }
+}
