@@ -1,6 +1,6 @@
 # Windows 1.1.0-rc2 发布验收记录
 
-> 本文保留 Windows rc2 的历史行为与验收。当前 Mac / Windows 统一版本为 rc3，新增权限与 FAT 时间字兼容，最新步骤见 [rc3 修复说明](RC3-FIXES.zh-CN.md)。
+> 本文保留 Windows rc2 的历史行为与验收。当前 Mac / Windows 统一版本为 rc4，新增权限与 FAT 时间字兼容，最新步骤见 [rc4 真机报告核对](RC4-FIELD-REPORT.zh-CN.md)。
 
 2026-12-08 已发布 [Windows x64 v1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc2)，对应源码提交 [`6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793`](https://github.com/solomontsao/a7cr-fully-unlocked/commit/6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793)。该 tag 直接指向此提交；发布后的 main 文档补充不改变 tag 或已发布附件。
 

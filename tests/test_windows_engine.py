@@ -50,6 +50,58 @@ def test_driver_status_redacts_body_instance_suffix(monkeypatch):
     assert result['details']['devices'][0]['usb'] == '054c:0336'
 
 
+def reported_normal_usb(monkeypatch, *, product='ILCE-7CR', serial='OFFLINE-REPORT-1234', interface_class=8):
+    """Offline descriptors for the report's single-interface 054C:0E86 device."""
+    interface = SimpleNamespace(bInterfaceClass=interface_class, bInterfaceSubClass=6, bInterfaceProtocol=0x50)
+    device = SimpleNamespace(idProduct=0x0e86, iProduct=1, iSerialNumber=2 if serial else 0,
+                             get_active_configuration=lambda: {(0, 0): interface})
+    strings = {1: product, 2: serial}
+    released = []
+    usb = SimpleNamespace(core=SimpleNamespace(find=lambda **kwargs: [device]),
+                          util=SimpleNamespace(get_string=lambda device, index: strings[index],
+                                               dispose_resources=released.append))
+    monkeypatch.setattr(rb, 'usb_modules', lambda: (usb, object()))
+    # The report has one USBSTOR device, without an MI_xx composite interface.
+    # Identification happens after its manual WinUSB installation.
+    monkeypatch.setattr(wh, 'pnp_devices', lambda: [node(0x0e86)])
+    return device, released
+
+
+def test_reported_0e86_single_interface_a7cr_identifies_without_service_commands(monkeypatch):
+    device, released = reported_normal_usb(monkeypatch)
+    result = wh.identify()
+    details = result['details']
+    assert result['ok'] and details['camera_present'] and details['camera_count'] == 1
+    assert details['identity'] == {
+        'model': 'ILCE-7CR', 'normal_usb': '054c:0e86', 'normal_pid': 0x0e86,
+        'usb_serial_sha256': hashlib.sha256(b'OFFLINE-REPORT-1234').hexdigest(),
+        'method': 'USB_descriptors_and_MSC_interface', 'msc': True, 'version': '待服务读取',
+    }
+    assert details['descriptor_only'] and details['device_command_io'] is False
+    assert details['service_present'] is False and details['descriptor_error'] is None
+    assert details['devices'][0]['usb'] == '054c:0e86'
+    assert 'MI_' not in details['devices'][0]['instance_id']
+    assert 'OFFLINE-REPORT-1234' not in json.dumps(result)
+    assert released == [device]
+
+
+@pytest.mark.parametrize('change', [
+    {'product': 'ILCE-7CM2'}, {'serial': None}, {'serial': '00000000'},
+    {'serial': ' OFFLINE-REPORT-1234 '}, {'interface_class': 6},
+])
+def test_reported_0e86_and_pnp_name_cannot_prove_a7cr_identity(monkeypatch, change):
+    device, released = reported_normal_usb(monkeypatch, **change)
+    result = wh.identify()
+    details = result['details']
+    assert result['ok']  # The inventory succeeded; this is not a confirmed body.
+    assert details['devices'][0]['name'] == 'ILCE-7CR'
+    assert details['devices'][0]['usb'] == '054c:0e86'
+    assert details['camera_present'] is False and details['camera_count'] == 0
+    assert details['identity'] is None and details['descriptor_error']
+    assert details['device_command_io'] is False
+    assert released == [device]
+
+
 def test_missing_normal_winusb_fails_before_claim(monkeypatch):
     monkeypatch.setattr(wu, 'pnp_devices', lambda: [node(0x0e86, 'USBSTOR')])
     usb = SimpleNamespace(util=SimpleNamespace(claim_interface=lambda *a: pytest.fail('must not claim')))

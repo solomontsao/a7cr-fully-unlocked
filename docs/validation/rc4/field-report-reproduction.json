@@ -1,0 +1,217 @@
+{
+  "schema": "a7cr-studio/field-report-reproduction/1",
+  "app_version": "1.1.0-rc4",
+  "evidence_mode": "offline_reconstruction_and_simulated_shared_engine_regression",
+  "camera_io": false,
+  "hardware_acceptance": false,
+  "physical_cold_restart_performed": false,
+  "full_factory_201_recovery_performed": false,
+  "original_camera_dump_supplied": false,
+  "source_report": {
+    "path": "docs/reports/windows-rc1-field-report.zh-CN.md",
+    "sha256": "bbd529819f0e0cbe34b590372603b2c76511dbb60a220d1d9b3d8b72e5f95da7",
+    "reported_baseline": "v1.1.0-rc1",
+    "reported_baseline_commit": "6dd6fcd424c1e0827f7aca4dd9e6a42c9cb98f92",
+    "reported_local_patch_hardware_flow": [
+      "backup",
+      "pin_write",
+      "cold_restart_readback_at_2.01",
+      "sd_card_preparation",
+      "camera_menu_upgrade_to_2.30"
+    ],
+    "reported_not_tested": [
+      "full_factory_2.01_recovery",
+      "verify_factory_1050_files"
+    ],
+    "attribution": "The flow above is stated by the supplied user report; this run did not repeat it on hardware."
+  },
+  "reconstruction": {
+    "input_origin": "reviewed_factory_asset_plus_exact_four_byte_changes_from_user_report",
+    "partition_bytes": 25100288,
+    "factory_reference_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+    "changes": [
+      {
+        "offset": "0x0082ae",
+        "file": "DAT2",
+        "field": "creation_time",
+        "before": "45",
+        "after": "52"
+      },
+      {
+        "offset": "0x0082b6",
+        "file": "DAT2",
+        "field": "last_write_time",
+        "before": "45",
+        "after": "52"
+      },
+      {
+        "offset": "0x0082ee",
+        "file": "DAT3",
+        "field": "creation_time",
+        "before": "45",
+        "after": "52"
+      },
+      {
+        "offset": "0x0082f6",
+        "file": "DAT3",
+        "field": "last_write_time",
+        "before": "45",
+        "after": "52"
+      }
+    ],
+    "reported_complete_image_digest_reproduced": true,
+    "identity": {
+      "kind": "factory",
+      "match": "dat2_dat3_fat_times",
+      "raw_sha256": "8b5ae0acce40b9fa33535f707db95fb8d7ce8bd342b0b6182d308aa2b1c86c63",
+      "canonical_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+      "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+      "timestamp_changes": [
+        {
+          "offset": 33454,
+          "offset_hex": "0x82ae",
+          "file": "DAT2",
+          "field": "creation_time",
+          "reference": "45",
+          "observed": "52"
+        },
+        {
+          "offset": 33462,
+          "offset_hex": "0x82b6",
+          "file": "DAT2",
+          "field": "last_write_time",
+          "reference": "45",
+          "observed": "52"
+        },
+        {
+          "offset": 33518,
+          "offset_hex": "0x82ee",
+          "file": "DAT3",
+          "field": "creation_time",
+          "reference": "45",
+          "observed": "52"
+        },
+        {
+          "offset": 33526,
+          "offset_hex": "0x82f6",
+          "file": "DAT3",
+          "field": "last_write_time",
+          "reference": "45",
+          "observed": "52"
+        }
+      ]
+    },
+    "matching_prefix_end_exclusive": "0x14200",
+    "factory_and_pin_prefix_identical": true,
+    "identification_scope": "Only four valid 16-bit DAT2/DAT3 creation/write time words may vary; all remaining bytes bind to the complete reviewed image digest.",
+    "creation_fraction_or_date_field_masking": false
+  },
+  "pin_plan_comparison": {
+    "reported_direct_reference_target": {
+      "target_sha256": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+      "windows": 146,
+      "bytes": 9355264,
+      "first_window": {
+        "offset": "0x8000",
+        "bytes": 4096
+      },
+      "last_window": {
+        "offset": "0xf80000",
+        "bytes": 4096
+      }
+    },
+    "current_preserving_time_target": {
+      "identity": {
+        "kind": "pin",
+        "match": "dat2_dat3_fat_times",
+        "raw_sha256": "24506fed20d6c5ae5158076a0faf78266796af535046212f6ab37369f87209b0",
+        "canonical_sha256": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+        "timestamp_policy": "a7cr-dat2-dat3-fat-times/1",
+        "timestamp_changes": [
+          {
+            "offset": 33454,
+            "offset_hex": "0x82ae",
+            "file": "DAT2",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "52"
+          },
+          {
+            "offset": 33462,
+            "offset_hex": "0x82b6",
+            "file": "DAT2",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "52"
+          },
+          {
+            "offset": 33518,
+            "offset_hex": "0x82ee",
+            "file": "DAT3",
+            "field": "creation_time",
+            "reference": "45",
+            "observed": "52"
+          },
+          {
+            "offset": 33526,
+            "offset_hex": "0x82f6",
+            "file": "DAT3",
+            "field": "last_write_time",
+            "reference": "45",
+            "observed": "52"
+          }
+        ]
+      },
+      "windows": 145,
+      "bytes": 9351168,
+      "first_window": {
+        "offset": "0x14000",
+        "bytes": 4096
+      },
+      "last_window": {
+        "offset": "0xf80000",
+        "bytes": 4096
+      }
+    },
+    "only_omitted_window": {
+      "offset": "0x8000",
+      "bytes": 4096,
+      "purpose": "FAT directory metadata already retained from source"
+    },
+    "all_remaining_offset_before_after_tuples_identical": true,
+    "checksum_blocks": [
+      "0xf80000"
+    ],
+    "checksum_window_last": true
+  },
+  "simulated_regression_checks": [
+    "Production file-read adapter receives a zero-byte boot_id response and completes read-only backup with unavailable diagnostics.",
+    "Both original updater backup files retain all 25,100,288 source bytes and the reported raw SHA-256.",
+    "Pin installation sends the original raw source SHA-256 to every simulated worker request and verifies the exact preserved-time target.",
+    "New backend sessions read both preserved-time and canonical pin images at dat4 version 2.01; no physical restart is claimed.",
+    "Updater-only restore at dat4 version 2.30 restores the exact source-time factory target, leaves dat4 unchanged and does not claim full firmware recovery.",
+    "Pin and repair-pin remain blocked at dat4 version 2.30.",
+    "Fourteen creation-fraction and date-byte mutations outside the reviewed time words remain unknown.",
+    "A valid time-byte change between backup and prewrite, or during final readback, is rejected using exact raw comparisons."
+  ],
+  "local_tests": {
+    "command": "python -m pytest -q tests/test_field_report.py tests/test_updater_image.py tests/test_device.py",
+    "platform": "macOS arm64",
+    "python": "3.12",
+    "passed": 140,
+    "subtests_passed": 79,
+    "failed": 0,
+    "skipped": 0,
+    "new_report_cases_passed": 26,
+    "junit_sha256": "f64c7ed76090040c92d55e55615dcdfab02c26916d4e12bb1c5a9f4479f8c150",
+    "all_camera_transfers_simulated": true,
+    "firmware_metadata_boundary_simulated": true
+  },
+  "current_sources_sha256": {
+    "engine/device.py": "300032a862803aba9d91f7441e1d5d22e18eab69441baf84de4600225acf3710",
+    "engine/updater_image.py": "a9ab792fa7051debaf53fd73318a1501e82e3c8157a9280f747791d420c30c53",
+    "tests/test_device.py": "d14527c2fe447725fea109a62c946b0c4b09760bb7ca79f6814257b2cba9369f",
+    "tests/test_field_report.py": "1556e4f6bcf849bc244e7723594bd05f0f807ffd51b19a22088c5eb87e0b6a52",
+    "tests/fixtures/windows-rc1-field-report.json": "02c4717f51d9d633fa1b769595e138321c9745ea06409473b58c4fef22f45730"
+  }
+}

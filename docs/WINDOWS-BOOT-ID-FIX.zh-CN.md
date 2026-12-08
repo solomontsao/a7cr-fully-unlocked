@@ -1,6 +1,6 @@
 # Windows 1.1.0-rc2：boot_id 空读修复与复验
 
-> 本文保留 Windows rc2 的历史行为与验收。当前 Mac / Windows 统一版本为 rc3，新增权限与 FAT 时间字兼容，最新步骤见 [rc3 修复说明](RC3-FIXES.zh-CN.md)。
+> 本文保留 Windows rc2 的历史行为与验收。当前 Mac / Windows 统一版本为 rc4，新增权限与 FAT 时间字兼容，最新步骤见 [rc4 真机报告核对](RC4-FIELD-REPORT.zh-CN.md)。
 
 ## 问题与修复范围
 

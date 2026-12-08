@@ -2,7 +2,7 @@
 
 发布日期：2026-12-08。用户称本版为“2.3”；DAT 固件头的两位版本为 **2.30**，本文、下载页和验收记录统一使用 **2.30**。
 
-本版是用户提供的 **GR3X Positive/Negative cube 研究签名固件**，适用于 **Sony ILCE-7CR、region 0**。它单独发布为 `firmware-v2.30`，与 Firmware Studio 的 macOS `v1.0.0-rc1`、Windows `v1.1.0-rc2` 软件版本分别编号。现有 App 通过“选择 DAT 文件”导入本文件。后续 Windows rc2 软件修复不改变本固件 DAT；原始离线校验仍使用当时的引擎 1.1.0-rc1。Windows 用户请使用 rc2，见 [boot_id 修复说明](WINDOWS-BOOT-ID-FIX.zh-CN.md)。
+本版是用户提供的 **GR3X Positive/Negative cube 研究签名固件**，适用于 **Sony ILCE-7CR、region 0**。它单独发布为 `firmware-v2.30`，与当前 Mac / Windows 应用 **v1.1.0-rc4** 分别编号。使用当前完整 App 通过“选择 DAT 文件”导入；软件修复不重新修改或签名本 DAT。原始离线校验使用当时的引擎 1.1.0-rc1。后续用户提供的 [Windows 真机报告](reports/windows-rc1-field-report.zh-CN.md) 自述 rc1 本地补丁已完成升级至 2.30；报告未执行完整原厂恢复，该结果也不冒充 rc4 二进制真机验收。
 
 **[下载固件与随包说明](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)** · **[直接下载 BODYDATA.DAT](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.30/BODYDATA.DAT)**
 
@@ -17,7 +17,7 @@
 | 签名类型 | 本项目研究公钥签名，`kind=research` |
 | 大小 | **1,140,252,120 字节**（约 1.14 GB） |
 | SHA-256 | `248f4032381a81dd64796dabc6a1cf3f44d339856f5dd0bd603b7c7ab2e311d7` |
-| 发布性质 | Pre-release；真机升级、功能与完整恢复待验收 |
+| 发布性质 | Pre-release；已有用户补丁升级成功报告，当前包真机/功能/完整恢复仍待独立验收 |
 
 本次发布保留用户原始 DAT 字节，未重新修改或签名。2026-12-08 使用仓库引擎 `1.1.0-rc1` 在 macOS 对该文件执行了完整离线检查：容器 CRC32、RSA PKCS#1 v1.5 / SHA-256、**1,113,527 个加密块**的校验和、FDAT 头 CRC32、区域边界与最终文件 SHA-256 均通过。完整结果见 [validation.json](firmware/2.30/validation.json)，Release 另附 `FIRMWARE-VALIDATION.json`。
 
@@ -55,7 +55,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\BODYDATA.DAT
 
 核对结果与第 1 节一致；PowerShell 输出的大写哈希与小写哈希含义相同。大小应为 `1140252120`。下载成 `BODYDATA (1).DAT` 等名称时先识别并校验正确文件；升级卡根目录最终文件名必须是 **`BODYDATA.DAT`**。
 
-1. 安装 [macOS v1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1) 或 [Windows x64 v1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)，先运行“软件自检”。Mac 版要求 Apple Silicon、macOS 14+。
+1. 安装 [Mac / Windows v1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4) 的完整包，先运行“软件自检”。Mac 版要求 Apple Silicon、macOS 14+；Windows 为原生 x64。
 2. 在“固件与升级卡”选择本版 DAT，执行“校验所选固件”。
 3. 确认报告为 ILCE-7CR、region 0、research、2.30，签名和全部块校验通过，SHA-256 与上表一致。
 4. 不连接相机也能完成以上步骤。安装包内 `BODYDATA-2.01.DAT` 是原厂恢复输入，不应被本文件替换；App 构建也继续使用 Sony 原始 2.01。
@@ -70,15 +70,17 @@ Windows 设备任务需为**实际普通相机接口**与临时服务身份 **`0
 |---|---|
 | 实时标记 2.01，updater 为本项目已审阅原厂 / pin | 备份 → 选择并校验 2.30 DAT → “安装研究 updater” → 任务结束后冷启动 → 重新读取并核验 → 制卡 |
 | 实时标记 2.01，updater 为已审阅旧 stub | 备份 → “修正研究 updater”到指定 pin → 任务结束后冷启动 → 重新读取并核验 → 确认 2.30 DAT 后制卡 |
-| 已是本项目指定研究 pin，实时版本低于 2.30（例如 2.20） | 读取备份并核对完整 pin 哈希及实时版本后使用 2.30 升级卡；无需重新安装 pin |
+| 已是本项目指定研究 pin，实时版本低于 2.30（例如 2.20） | 读取备份并核对 pin 身份、原始/规范化哈希及实时版本后使用 2.30 升级卡；无需重新安装 pin |
 | 实时版本已经为 2.30 或更高 | 本流程不支持同版本重刷或直接降级；保留状态，按实际恢复需求评估 |
 | updater 未知，或非 2.01 且尚未具备指定研究 pin | 停止安装/修正步骤并保留备份；当前 App 不支持在这种状态下直接安装 pin |
 
-指定研究 pin updater SHA-256：
+指定研究 pin 参考镜像（以及时间字段兼容时的 canonical SHA-256）：
 
 ```text
 266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3
 ```
+
+时间字段兼容时，原始 raw SHA 可以不同：报告源镜像按当前保留时间策略得到的 pin raw SHA 为 `24506fed20d6c5ae5158076a0faf78266796af535046212f6ab37369f87209b0`，canonical SHA 为上值。不能要求原始备份必须等于参考 SHA，也不能用 canonical SHA 代替实际写入目标的精确回读比较。详细偏移、145/146 窗口差异及原始证据归属见 [真机报告逐项核对](RC4-FIELD-REPORT.zh-CN.md)。
 
 当前 App 的**安装/修正研究 updater 限定实时版本标记 2.01**。因此已经运行 2.20 且 pin 正确的机身应采用“读取核验 → 制卡”路径；再次点击安装/修正会被版本检查拒绝。不要为通过检查而手改日志、放宽哈希白名单或修改版本标记。原厂 updater 不能直接使用本研究签名 DAT。
 

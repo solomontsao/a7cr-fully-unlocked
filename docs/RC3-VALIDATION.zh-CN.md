@@ -1,5 +1,7 @@
 # 1.1.0-rc3：Mac / Windows 原生软件验收记录
 
+> 历史记录：以下材料范围对应 rc3 发布时。后续已收到含准确四字节偏移、完整 SHA 和用户真机结果的报告；更新核对见 [rc4 真机报告分析](RC4-FIELD-REPORT.zh-CN.md)。旧版发布产物和当时验收记录不改写为新版真机结果。
+
 本记录绑定同一源码提交 `c68d3f144f46583635397c954f35381945c522c6` 和 [原生 CI run 48039718330](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48039718330)。两个原生任务均为 completed / success。它是构建后补充的证据索引，不把后续 main 文档提交冒充安装包源码。
 
 ## 本版实际结果

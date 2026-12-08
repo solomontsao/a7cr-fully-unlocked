@@ -1,12 +1,12 @@
-name: Mac and Windows native rc3 verification
+name: Mac and Windows native verification
 on:
   push:
-    branches: [cross-platform-rc3]
+    branches: [cross-platform-rc4]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: cross-platform-rc3-${{ github.ref }}
+  group: cross-platform-native-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   windows:

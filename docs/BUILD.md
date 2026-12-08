@@ -1,6 +1,6 @@
-# Rebuilding A7CR Firmware Studio 1.1.0-rc3
+# Rebuilding A7CR Firmware Studio 1.1.0-rc4
 
-Both native platforms use the same `v1.1.0-rc3` source tag. macOS builds require Apple Silicon and macOS 14+, Windows builds require x64 CPython on Windows. A compatibility-layer run is separate evidence, not a native architecture claim. Build outputs and evidence use fresh directories; preserve existing applications, jobs and backups.
+Both native platforms use the same `v1.1.0-rc4` source tag. macOS builds require Apple Silicon and macOS 14+, Windows builds require x64 CPython on Windows. A compatibility-layer run is separate evidence, not a native architecture claim. Build outputs and evidence use fresh directories; preserve existing applications, jobs and backups.
 
 ## Shared fixed inputs
 
@@ -10,7 +10,7 @@ Git omits `AppIcon.icns` and two large updater images. The complete platform sou
 python scripts/restore_release_assets.py --source-archive /absolute/path/A7CR-Firmware-Studio-1.0.0-rc1-source.zip
 ```
 
-This script accepts only that original ZIP with SHA-256 `8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9`. It does not accept either new rc3 source ZIP. GitHub's automatically generated Source code ZIP is not the complete attached source archive.
+This script accepts only that original ZIP with SHA-256 `8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9`. It does not accept either new rc4 source ZIP. GitHub's automatically generated Source code ZIP is not the complete attached source archive.
 
 The original Sony 2.01 DAT is 1,140,252,120 bytes with SHA-256 `6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128`. Obtain it from a verified existing package, or use the hash-pinned input preparation scripts. Custom firmware 2.30 is not a substitute for `--official-dat`.
 
@@ -58,12 +58,12 @@ Run sequentially and stop after a failure. The builder runs source tests and 15 
 
 ## Native CI and reviewed publication
 
-`.github/workflows/cross-platform-rc3.yml` builds from one source commit on `windows-2022` and Apple Silicon `macos-15`. The jobs have read-only repository access and only stage immutable validation/distribution artifacts. macOS input preparation restores the pinned old source assets and original DAT using read-only DMG mounting; Windows uses the previously verified DMG/APFS extraction and NSIS input route.
+`.github/workflows/cross-platform-native.yml` builds from one source commit on `windows-2022` and Apple Silicon `macos-15`. The jobs have read-only repository access and only stage immutable validation/distribution artifacts. macOS input preparation restores the pinned old source assets and original DAT using read-only DMG mounting; Windows uses the previously verified DMG/APFS extraction and NSIS input route.
 
-After review, a separate committed approval record pins the successful build run, source commit, distribution artifact IDs/digests and three reviewers. `.github/workflows/publish-rc3.yml` then rechecks the two native results, JUnit failures, full source archive coverage against the pinned Git tree, fixed assets, and every payload checksum. It creates a new tag exclusively, verifies the tag, publishes both platform sets and a unified checksum list, and verifies the published file sizes/digests. It does not rebuild, force-move a tag, overwrite historical artifacts or claim camera acceptance.
+After review, a separate committed approval record pins the successful build run, source commit, distribution artifact IDs/digests and three reviewers. `.github/workflows/publish-native.yml` then rechecks the two native results, JUnit failures, full source archive coverage against the pinned Git tree, fixed assets, and every payload checksum. It creates a new tag exclusively, verifies the tag, publishes both platform sets and a unified checksum list, and verifies the published file sizes/digests. It does not rebuild, force-move a tag, overwrite historical artifacts or claim camera acceptance.
 
 A release source ZIP cannot contain its own final archive digest or the subsequent publication approval commit. The post-release main documentation records those final metadata; use the immutable tag/validation provenance to reproduce the actual applications.
 
 ## Runtime boundaries
 
-Shared engine code preserves target identity, firmware signatures and version conditions, complete original backups, bounded updater write windows, exact pre-write comparison and final raw readback. rc3 admits only the four valid DAT2/DAT3 FAT time words through a complete-image canonical SHA check; no other FAT/data field is ignored. The Windows permission repair is a local host action with explicit UAC, not a device command. Detailed scope and evidence distinctions are in [RC3-FIXES.zh-CN.md](RC3-FIXES.zh-CN.md).
+Shared engine code preserves target identity, firmware signatures and version conditions, complete original backups, bounded updater write windows, exact pre-write comparison and final raw readback. rc4 admits only the four valid DAT2/DAT3 FAT time words through a complete-image canonical SHA check; no other FAT/data field is ignored. The Windows permission repair is a local host action with explicit UAC, not a device command. Detailed scope and evidence distinctions are in [RC4-FIELD-REPORT.zh-CN.md](RC4-FIELD-REPORT.zh-CN.md).

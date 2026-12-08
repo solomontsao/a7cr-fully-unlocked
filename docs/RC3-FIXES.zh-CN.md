@@ -1,5 +1,7 @@
 # 1.1.0-rc3：Mac / Windows 三项问题修复与复验
 
+> 历史记录：以下材料范围对应 rc3 发布时。后续已收到含准确四字节偏移、完整 SHA 和用户真机结果的报告；更新核对见 [rc4 真机报告分析](RC4-FIELD-REPORT.zh-CN.md)。旧版发布产物和当时验收记录不改写为新版真机结果。
+
 本版从同一份共享源码构建 **macOS Apple Silicon** 与 **Windows 原生 x64** 应用，更新入口为 [v1.1.0-rc3 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)。软件版本与独立自定义固件 2.30 分别编号，内置 Sony 原始 2.01 DAT 不变。
 
 ## boot_id 返回 0 字节

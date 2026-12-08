@@ -1,0 +1,23 @@
+{
+  "schema": "a7cr-studio/field-report-fixture/1",
+  "source_document": "Windows真机实测问题与修复建议-v1.1.0-rc1.md",
+  "source_document_sha256": "bbd529819f0e0cbe34b590372603b2c76511dbb60a220d1d9b3d8b72e5f95da7",
+  "evidence_kind": "reconstruction_from_user_report_not_original_camera_dump",
+  "reported_app_baseline": "v1.1.0-rc1",
+  "reported_firmware_version": "2.30",
+  "partition_bytes": 25100288,
+  "factory_reference_sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+  "reported_factory_sha256": "8b5ae0acce40b9fa33535f707db95fb8d7ce8bd342b0b6182d308aa2b1c86c63",
+  "pin_reference_sha256": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+  "preserved_time_pin_sha256": "24506fed20d6c5ae5158076a0faf78266796af535046212f6ab37369f87209b0",
+  "changes": [
+    {"offset": "0x0082ae", "file": "DAT2", "field": "creation_time", "before": "45", "after": "52"},
+    {"offset": "0x0082b6", "file": "DAT2", "field": "last_write_time", "before": "45", "after": "52"},
+    {"offset": "0x0082ee", "file": "DAT3", "field": "creation_time", "before": "45", "after": "52"},
+    {"offset": "0x0082f6", "file": "DAT3", "field": "last_write_time", "before": "45", "after": "52"}
+  ],
+  "reported_canonical_target_plan": {"windows": 146, "bytes": 9355264},
+  "preserved_time_target_plan": {"windows": 145, "bytes": 9351168},
+  "omitted_fat_window": {"offset": "0x00008000", "bytes": 4096},
+  "last_checksum_window": {"offset": "0x00f80000", "bytes": 4096}
+}

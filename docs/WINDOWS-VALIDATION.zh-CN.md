@@ -1,6 +1,6 @@
 # Windows 1.1.0-rc1 本地离线验收记录
 
-> 本文保留早期 Windows rc1 的本地 VM、UAC 和高 DPI 历史记录。当前 Mac / Windows **1.1.0-rc3** 见 [三项修复与复验](RC3-FIXES.zh-CN.md)；本版原生测试和打包程序证据以 [rc3 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3) 的 validation ZIP 为准。Windows rc2 的历史记录另见 [rc2 验收记录](WINDOWS-RC2-VALIDATION.zh-CN.md)。下列旧二进制及真实 UAC 结果不自动适用于新版。
+> 本文保留早期 Windows rc1 的本地 VM、UAC 和高 DPI 历史记录。当前 Mac / Windows **1.1.0-rc4** 见 [报告核对与复验](RC4-FIELD-REPORT.zh-CN.md)；本版原生测试和打包程序证据以 [rc4 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4) 的 validation ZIP 为准。Windows rc2 的历史记录另见 [rc2 验收记录](WINDOWS-RC2-VALIDATION.zh-CN.md)。下列旧二进制及真实 UAC 结果不自动适用于新版。
 
 本报告记录 2026-12-08 在 **Parallels 中的 Windows 11 ARM64 虚拟机**上完成的软件验证。运行的是 **AMD64/x64 Python 与 x64 应用，使用 Windows 的 x64 兼容层**；这不是 ARM64 原生构建，也不代表实体 x64 电脑或相机 USB 连接已经验收。
 

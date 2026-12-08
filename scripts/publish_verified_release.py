@@ -12,13 +12,15 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
 from release_common import digest, source_entry_included
 
 REPOSITORY = 'solomontsao/a7cr-fully-unlocked'
-VERSION = '1.1.0-rc3'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
+from common import VERSION
 TAG = 'v' + VERSION
 
 
@@ -124,7 +126,7 @@ def publish(args):
     run = api(f'repos/{REPOSITORY}/actions/runs/{run_id}')
     require(run['head_sha'] == commit and run['status'] == 'completed' and run['conclusion'] == 'success',
             'Reviewed native build run has not succeeded for this source commit')
-    require(run['path'] == '.github/workflows/cross-platform-rc3.yml', 'Wrong build workflow')
+    require(run['path'] == '.github/workflows/cross-platform-native.yml', 'Wrong build workflow')
     jobs = api(f'repos/{REPOSITORY}/actions/runs/{run_id}/jobs')['jobs']
     require({job['name'] for job in jobs if job['conclusion'] == 'success'} >= {'macos', 'windows'},
             'Both native jobs must have passed')
@@ -177,8 +179,8 @@ def publish(args):
     tag = api(f'repos/{REPOSITORY}/git/ref/tags/{TAG}')
     require(tag['object']['type'] == 'commit' and tag['object']['sha'] == commit, 'Created tag differs from reviewed source')
     subprocess.run(['gh', 'release', 'create', TAG, *map(str, sorted(combined.iterdir())), '--repo', REPOSITORY,
-                    '--verify-tag', '--prerelease', '--title', 'A7CR Firmware Studio 1.1.0-rc3 — macOS + Windows',
-                    '--notes-file', 'docs/RELEASE-1.1.0-rc3.zh-CN.md'], check=True)
+                    '--verify-tag', '--prerelease', '--title', f'A7CR Firmware Studio {VERSION} — macOS + Windows',
+                    '--notes-file', f'docs/RELEASE-{VERSION}.zh-CN.md'], check=True)
     published = api(f'repos/{REPOSITORY}/releases/tags/{TAG}')
     actual = {asset['name']: (asset['size'], asset['digest'], asset['state']) for asset in published['assets']}
     expected = {asset['name']: (asset['bytes'], 'sha256:' + asset['sha256'], 'uploaded') for asset in receipt['assets']}

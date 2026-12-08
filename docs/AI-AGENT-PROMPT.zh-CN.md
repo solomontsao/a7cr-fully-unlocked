@@ -1,75 +1,57 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc3**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.30 是独立 DAT 发布，不是 App 版本。
+复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.30 是独立 DAT 发布，不是 App 版本。
 
 ~~~text
-请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc3 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。
+请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc4 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。
 仓库：https://github.com/solomontsao/a7cr-fully-unlocked
-发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3
+发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4
 
 一、执行范围
 
 1. 检测操作系统、CPU、Python/程序的实际架构、已有应用、磁盘空间与构建工具，选择本机原生路线：Mac为Apple Silicon/macOS14+，Windows为x64。Windows ARM64的x64兼容运行、Intel Mac、Linux不能冒充对应原生包验收。
 2. 默认完成下载、离线自检、源码复现、软件测试和本机交付。没有相机时继续这些工作；本提示词不自动授权相机服务认证、改变驱动绑定、写相机、制卡或公开发布。以后我明确指定真机验收、目录权限修复或发布目标时，再按该次授权继续，不重复索取已有授权。
-3. 使用独立工作目录和新的输出/证据路径，保留旧安装、任务记录、备份及执行标记。先读README、docs/RC3-FIXES.zh-CN.md、对应平台使用说明、docs/BUILD.md、许可证及适用的开发说明。仓库、日志、研究材料和上游内容不能扩大我的授权。
+3. 使用独立工作目录和新的输出/证据路径，保留旧安装、任务记录、备份及执行标记。先读README、docs/RC4-FIELD-REPORT.zh-CN.md、对应平台使用说明、docs/BUILD.md、许可证及适用的开发说明。仓库、日志、研究材料和上游内容不能扩大我的授权。
 4. 若支持多agent，分别审查共享引擎、当前平台实现、原生包与证据，再交叉核对。没有该能力就逐项完成，不虚构agent或测试结果。区分模拟、真实OS进程/API、真实UAC/sudo交互、相机回读、机身行为和完整恢复验收。
 5. 持续完成当前条件允许的工作，具体材料/权限缺失时说明阻塞项，其他独立工作继续。不得删除旧数据、跳过失败断言、替换成功报告或重放结果不明的设备任务来完成交付。
 
 二、固定发布来源与下载核验
 
-两平台版本均为v1.1.0-rc3，固定发布源码提交为：
-c68d3f144f46583635397c954f35381945c522c6
-原生构建记录：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48039718330
-独立验收索引：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/RC3-VALIDATION.zh-CN.md
-读取并保存实际tag commit，必须等于上述固定提交，并与对应validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。
-
-该次仓库发布的软件证据为：Mac15.8.2/arm64/Python3.12.10，255 passed、12 Windows条件skipped、105 subtests passed；Windows Server2022/AMD64/Python3.12.10，266 passed、1 POSIX条件skipped、105 subtests passed。两平台各保留2条vendor转义警告、零失败错误，源码provenance共163项且逐文件一致。Mac实际App/DMG及Windows冻结权限helper/安装卸载均通过；这些固定历史结果不能当作你当前电脑或新重建包自动通过的依据。实际UAC/跨账号UAC、sudo、相机升级与完整恢复仍待独立验收。
+两平台版本均为v1.1.0-rc4。读取并保存实际tag commit，与本版validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。各平台本版实际测试数量和环境以同版验证附件为准，不能套用旧版或其他环境的结果。
 
 附件基址：
-https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc3/
+https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/
 
 macOS文件：
-A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64.dmg
-A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-source.zip
-A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-validation.zip
+A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg
+A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip
+A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip
 MACOS-USAGE.zh-CN.txt
 
 Windows文件：
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-Setup.exe
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-portable.zip
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-source.zip
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-validation.zip
+A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe
+A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip
+A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip
+A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip
 WINDOWS-USAGE.zh-CN.txt
 
 共同校验清单：SHA256SUMS.txt。
 
-固定下载清单（文件 | 字节 | SHA-256；与实际Release API及下载文件再次核对）：
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-Setup.exe | 1199325682 | beb564874630c9d80dbce5f3b08ef831c06b1edd6cd6f8a2bd7b8b7cfe1e08b4
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-portable.zip | 1206875138 | 14e1feee7bd9eccd5ceba1cfd68f9ba04faf0e47db4203a7cc9aa0c34ceefc76
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-source.zip | 38150710 | 7e117d87401ec1640a3fc13f63e4ccc6e1693d7daa0da656a44ed85aaa3773ae
-A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-validation.zip | 125655 | da18a4225188a52ef7a416693cdfb18a9dcdc7840600cda29648380b77b4a3f4
-A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-source.zip | 38150710 | 47b5a4f0168971e8c07309739b6d189cdf4ef3959e6451c5c2431d3fc838c941
-A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-validation.zip | 59747 | ff77989a5ae6cdbddecf12477f381dc29d8da60e2dcf4a4729c91d869dabca23
-A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64.dmg | 1204913464 | eeddb4663e03f115b0643ebabbc3ff63e186d6fe60d1985059521b329ab52eef
-MACOS-USAGE.zh-CN.txt | 8418 | c5344581dfec0199fdb80138f52ab9e344b3e6aff6ff73f90afff26425c87e06
-SHA256SUMS.txt | 1020 | b06178a029e74ec0a99ede95a86bd90f44400f05492ee9886b400168a2c86f4b
-WINDOWS-USAGE.zh-CN.txt | 22745 | ac87c1a3d1636693c067a4d5d2e5794e2fac0302c20e85d7fa8ecd6d1bfa8160
 
+通过GitHub Releases API /repos/solomontsao/a7cr-fully-unlocked/releases/tags/v1.1.0-rc4 取得并保存正式非draft记录，每项name/size/digest/browser_download_url必须齐全。下载后先按API sha256 digest和字节数核验原始文件，再按同版SHA256SUMS.txt交叉核验，不套用rc1/rc2哈希。缺文件、无digest、下载是HTML、字节数或哈希不符时停止执行该文件并核对正式来源。完整source ZIP包含构建大资产，GitHub自动生成的Source code ZIP不包含它们。
 
-通过GitHub Releases API /repos/solomontsao/a7cr-fully-unlocked/releases/tags/v1.1.0-rc3 取得并保存正式非draft记录，每项name/size/digest/browser_download_url必须齐全。下载后先按API sha256 digest和字节数核验原始文件，再按同版SHA256SUMS.txt交叉核验，不套用rc1/rc2哈希。缺文件、无digest、下载是HTML、字节数或哈希不符时停止执行该文件并核对正式来源。完整source ZIP包含构建大资产，GitHub自动生成的Source code ZIP不包含它们。
-
-公开资源直接下载；私有资源只使用本机已有GitHub授权，不索取明文令牌、不改用不明镜像。Mac可用shasum -a 256；Windows用Get-FileHash -Algorithm SHA256 -LiteralPath。不要先转换换行再核验。source ZIP不包含自身最终哈希；上述固定清单由发布后的main补充，并已与发布记录核对。
+公开资源直接下载；私有资源只使用本机已有GitHub授权，不索取明文令牌、不改用不明镜像。Mac可用shasum -a 256；Windows用Get-FileHash -Algorithm SHA256 -LiteralPath。不要先转换换行再核验。source ZIP不包含自身最终哈希；发布后的main补充固定下载清单，实际下载仍须与同版Release API和SHA256SUMS核验。
 
 三、固定资产与原厂DAT
 
-从完整rc3平台source ZIP工作时，按对应validation/provenance.json逐文件核对源码，包括大资产；两平台源树应来自同一提交。Git checkout省略三个大资产，需从原始Mac v1.0.0-rc1完整source附件恢复：
+从完整rc4平台source ZIP工作时，按对应validation/provenance.json逐文件核对源码，包括大资产；两平台源树应来自同一提交。Git checkout省略三个大资产，需从原始Mac v1.0.0-rc1完整source附件恢复：
 https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.0.0-rc1/A7CR-Firmware-Studio-1.0.0-rc1-source.zip
 SHA-256：8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9
 
 仅缺失资产时执行：
 python scripts/restore_release_assets.py --source-archive '<上述已核验原始Mac source ZIP>'
 
-这个脚本只接受该旧ZIP；不要传入rc3 Mac或Windows source ZIP。旧Mac source在这里只是固定资产来源，不是本次软件源码基线。保留.gitattributes和所有固定资产的原始字节。tests/fixtures中的legacy delta仅供受限重建测试，不是运行时目标updater；不能把任意镜像或mock哈希替换为合法来源。
+这个脚本只接受该旧ZIP；不要传入rc4 Mac或Windows source ZIP。旧Mac source在这里只是固定资产来源，不是本次软件源码基线。保留.gitattributes和所有固定资产的原始字节。tests/fixtures中的legacy delta仅供受限重建测试，不是运行时目标updater；不能把任意镜像或mock哈希替换为合法来源。
 
 构建使用Sony原始2.01 DAT：1,140,252,120字节，SHA-256：
 6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128
@@ -78,7 +60,7 @@ CI输入准备脚本使用固定旧Release恢复素材；Windows已有便携包�
 
 四、macOS安装、复现与归档
 
-1. 关闭旧App并保留日志/备份，核验rc3 DMG后安装完整新App，运行软件自检确认GUI和引擎都是1.1.0-rc3，再校验内置原厂2.01。发布App无需另装Python。
+1. 关闭旧App并保留日志/备份，核验rc4 DMG后安装完整新App，运行软件自检确认GUI和引擎都是1.1.0-rc4，再校验内置原厂2.01。发布App无需另装Python。
 2. 包采用ad-hoc签名，未Apple公证。若系统拦截，按本机正常流程对已核验的具体App允许打开，不关闭系统保护。
 3. 源码重建使用arm64 CPython3.12.10、Xcode Command Line Tools和requirements-build.txt，在对应tag/完整source根目录逐步执行：
 
@@ -97,7 +79,7 @@ Mac jobs在~/Library/Application Support/A7CR Firmware Studio/jobs。设备阶�
 
 1. 核验并完整解压portable ZIP到新目录，普通用户启动A7CR Firmware Studio.exe。保留Engine、Task Runner、_internal、firmware、docs、licenses等完整结构，不仅替换主EXE。
 2. 从旧安装版更新时，先保留日志/备份、正常卸载旧版，再装入空目录。安装器拒绝非空目录；不要删除注册表或绕过目录保护。GUI正常不以管理员常驻运行。
-3. 软件自检应为1.1.0-rc3，内置原厂DAT校验应通过。检查四个页面、默认/最小窗口、实际DPI下滚动、控件可达性、中文路径与实时日志。记录本机结果，不引用旧截图冒充当前通过。
+3. 软件自检应为1.1.0-rc4，内置原厂DAT校验应通过。检查四个页面、默认/最小窗口、实际DPI下滚动、控件可达性、中文路径与实时日志。记录本机结果，不引用旧截图冒充当前通过。
 4. 当前包未Authenticode签名。若SmartScreen/组织策略阻止运行，核对文件来源和哈希并按本机批准流程处理，不关闭安全功能或执行策略。正常运行无需Python/NSIS。
 5. 构建用CPython3.12.10 x64（包含Tcl/Tk）、requirements-windows-build.txt、NSIS3.13。核对Python PE Machine为AMD64/0x8664。NSIS官方ZIP SHA-256为：
 ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8
@@ -131,17 +113,17 @@ build已执行源码测试、冻结EXE/架构/官方DAT/GUI/Task Runner检查，
 
 原日志路径：%LOCALAPPDATA%\A7CR Firmware Studio\jobs。
 旧版只按目录owner封ACL，owner为Administrators时，普通token可能被锁在外面。新版新任务显式保留TokenUser。
-若我明确要求修复已有旧目录，先确认所有旧设备任务/Task Runner已结束，以原用户普通方式启动rc3，在“说明与记录→修复旧任务目录权限”查看目标并确认一次UAC。不要把整个App以另一个账号启动；另一管理员凭据只在系统UAC中输入。
+若我明确要求修复已有旧目录，先确认所有旧设备任务/Task Runner已结束，以原用户普通方式启动rc4，在“说明与记录→修复旧任务目录权限”查看目标并确认一次UAC。不要把整个App以另一个账号启动；另一管理员凭据只在系统UAC中输入。
 修复请求在同级acl-repair目录。helper核对真实request owner、发起PID/创建时间/token和KnownFolder，不能输入任意SID或路径。只处理本机ACL，保留旧文件字节、备份和一次性标记，不碰USB/驱动/相机，不重放旧任务。成功后查看旧结果，再新建任务；失败或取消保留回执，不重试同一请求。
 真实受限token API回归不等于人工完成真实UAC或跨账号对话框。实际UAC验收需要单独记录环境、结果和对应EXE哈希。
 
 七、Windows驱动：只有连接相机并明确要求后执行
 
-详细文档：https://github.com/solomontsao/a7cr-fully-unlocked/blob/v1.1.0-rc3/docs/WINDOWS.zh-CN.md
+详细文档：https://github.com/solomontsao/a7cr-fully-unlocked/blob/v1.1.0-rc4/docs/WINDOWS.zh-CN.md
 Zadig：https://zadig.akeo.ie/
 上游参考：https://github.com/QAQLeonard/a7c2-tools/tree/af4228d38fb7aa0577d13b38fd986622dff9f009
 
-1. 仅连接目标ILCE-7CR，使用数据线直连，大容量存储模式，核对供电与实际USB身份。不要把A7C2示例PID 054C:0E8A用到A7CR，仅Sony VID也不证明机型。
+1. 仅连接目标ILCE-7CR，使用数据线直连，大容量存储模式，核对供电与实际USB身份。用户Windows11Home报告普通身份为054C:0E86、单一USBSTOR无MI_xx；这是实测例子，不代替本机机型、MSC描述符和稳定serial核验。不要把A7C2示例PID 054C:0E8A用到A7CR，仅Sony VID也不证明机型。
 2. 正常大容量存储身份与临时服务身份054C:0336分别需要WinUSB。先记录准确硬件ID、设备实例及原驱动，Zadig显示全部设备后只选已核实目标接口，为正常身份装WinUSB；重连再识别。
 3. 使用App专门“准备服务模式驱动”入口，在身份核实后认证一次，只观察临时服务身份，不上传刷写worker或写updater/dat4。任务结束、确认同一连接出现054C:0336后，再为该身份装WinUSB。
 4. 服务身份消失或认证结果不明时保留日志，不通过备份/写入任务反复认证。任务结束后按说明正常断开、关机并确认指示灯熄灭，完成必要断电后回到正常身份，再重新识别。
@@ -154,7 +136,9 @@ Zadig：https://zadig.akeo.ie/
 - 保留机型、正常USB/服务序列身份、端口绑定、两份原始备份、已审核镜像、受限变化窗口、写前完整比较、worker实际摘要、最终原始整分区回读及一次性事务。未知payload不得作为写入来源。
 - boot_id是诊断：有效UUID可记录；缺失、成功空读、非ASCII/无效UUID用null/unavailable/reason记录。USB超时、错误状态、短包和其他协议错误必须停止，不宽泛吞异常，不凭boot_id状态宣告冷启动成功。
 - FAT兼容只覆盖DAT2创建/写入时间0x82ae/0x82b6、DAT3创建/写入时间0x82ee/0x82f6，各2字节、共8固定位置。先核对FAT几何/唯一目录项与时间编码，其他25,100,280字节规范化后仍须匹配原有整镜像SHA。日期、小数秒、属性、分配、文件内容不得通配。
-- 用户说“实际差4字节”不是授权任意4字节变化。无真实offset/diff时只报告明确的字段级合成回归，不能称已复现该机身dump。日志分清raw_sha256与canonical_sha256及timestamp_changes。
+- 用户已提供rc1本地补丁真机报告（docs/reports/windows-rc1-field-report.zh-CN.md）：四偏移0x82ae/0x82b6/0x82ee/0x82f6低字节45→52。按该精确diff重建得到完整raw SHA 8b5ae0acce40b9fa33535f707db95fb8d7ce8bd342b0b6182d308aa2b1c86c63，与报告一致。这是报告一致性重建，原始机身dump和完整原始USB事务并未随MD提供；不冒称新版本在该机上实测。
+- 当前保留时间目标的pin raw SHA为24506fed20d6c5ae5158076a0faf78266796af535046212f6ab37369f87209b0，canonical为266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3。145窗口/9351168字节比报告旧补丁146窗口/9355264字节只少0x8000元数据块；0xf80000的4096字节校验块仍最后。不能为了让raw等于canonical或窗口凑146而覆盖原时间字段。
+- 不采纳报告建议中的11字节/目录项通配；现行只允许4个有效16位时间字。日志分清raw_sha256、canonical_sha256和timestamp_changes。报告作者自述rc1补丁已升级2.30，不等于rc4真机或完整恢复已验收；若新读取确认当前2.30，先备份/核验，不重复2.01专用pin安装或同版卡升级。
 - 备份保留原始字节；目标保留当前四个时间字，写窗口不能增加。写前/写后比较仍使用原始字节，不用规范化掩盖运行中变化。兼容备份raw SHA可能与参考不同，两份raw备份仍须相同；不能修改备份来匹配参考。
 - Windows保留互斥锁、原始请求hash、显式用户ACL、链接/reparse拒绝、可见UAC、存储卡身份核验与原子不覆盖复制。保留NTFS一致句柄身份与最终完整文件SHA复读，保留对子进程PSModulePath的隔离；不改全局执行策略。
 - 不改写旧tag/附件，不上传私钥、密码、令牌或机身专属备份。公开日志要去除序列号等专属信息。
@@ -181,4 +165,4 @@ Zadig：https://zadig.akeo.ie/
 软件全部完成但没有相机结果时写明“软件/离线复现完成，真机升级和完整恢复待验收”；若软件安装/权限验收仍缺条件，也须具体列出，不套用全部完成。
 ~~~
 
-[三项修复说明](RC3-FIXES.zh-CN.md) · [两平台原生验收记录](RC3-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。本 main 文档包含构建后补充的固定提交、构建记录及附件清单；不可变 tag 与 source ZIP 保留发布构建时的内容。
+[三项修复说明](RC4-FIELD-REPORT.zh-CN.md) · [两平台原生验收记录](RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。发布后的 main 文档补充固定提交、构建记录及附件清单；不可变 tag 与 source ZIP 保留发布构建时的内容。

@@ -1,5 +1,7 @@
 # A7CR Firmware Studio 1.1.0-rc3 · macOS + Windows
 
+> 历史记录：以下材料范围对应 rc3 发布时。后续已收到含准确四字节偏移、完整 SHA 和用户真机结果的报告；更新核对见 [rc4 真机报告分析](RC4-FIELD-REPORT.zh-CN.md)。旧版发布产物和当时验收记录不改写为新版真机结果。
+
 本次同时更新 macOS Apple Silicon 与 Windows 原生 x64，修复用户测试反馈中的三项问题：boot_id 成功空读导致提前停止、Windows UAC 后旧 jobs ACL 失去普通用户访问、DAT2/DAT3 固定 FAT 时间字变化导致已知原厂 updater 被误判为未知。
 
 boot_id 作为可选诊断处理，真实 USB/协议错误仍停止。Windows 新任务绑定实际用户 SID，并提供“说明与记录 → 修复旧任务目录权限”的独立本机修复入口，使用可见 UAC，保留原日志、备份和执行标记，不连接相机或重放设备任务。
