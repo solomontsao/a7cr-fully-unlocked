@@ -1,6 +1,6 @@
 # 在另一台 Mac 或 Windows 上复现：AI agent 提示词
 
-复制下方整个代码块，交给能访问本地终端和 GitHub 的 AI agent。目标电脑需要通过自己的 GitHub 登录访问本仓库；不要把访问令牌或管理员密码粘贴到提示词中。
+复制下方整个代码块，交给能访问本地终端和 GitHub 的 AI agent。公开仓库可直接读取和下载；若仓库设为私有，使用目标电脑自己的 GitHub 登录。不要把访问令牌或管理员密码粘贴到提示词中。
 
 这份提示词按平台选择固定基线：**macOS v1.0.0-rc1**（Apple Silicon、macOS 14+）或 **Windows v1.1.0-rc1**（x64）。两种平台均有应用发布包；Intel Mac 没有对应发布包。软件验证与真机升级、完整恢复验收分开记录，后者仍待连接相机后执行。
 
@@ -21,7 +21,7 @@ Mac 复现基线为 v1.0.0-rc1，应用源码提交：
 https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1
 Mac 核验 tag 实际指向上述提交。Windows 使用发布页 https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc1 ，读取其 tag 指向的实际提交，并与 validation ZIP 的 provenance.json/source_commit 核对。先读取本提示词，再在独立 checkout 中检出本机对应基线；如需修正，在该基线上建立工作分支。后续 main 分支的新增内容不自动属于这些发布包；更换版本时明确记录差异、来源和新增验证。
 交叉参考 QAQLeonard/a7c2-tools 的固定提交 af4228d38fb7aa0577d13b38fd986622dff9f009。A7C2 只作为技术路线参考，不能照搬其机型标识、分区内容或 AP/CP 哈希到 A7CR。
-通过目标电脑自己的 GitHub 授权取得仓库及 Release 附件。私有仓库的 404 可能是权限问题；不要改用不明镜像，也不要索取明文令牌。先检查现有登录，确实缺少访问时只请求必要的登录或材料。
+按仓库当前可见性取得源码及 Release 附件；公开资源直接下载，不要求额外登录。私有仓库的 404 可能是权限问题，此时使用目标电脑已有的 GitHub 授权；不要改用不明镜像，也不要索取明文令牌。确实缺少访问时只请求必要的登录或材料。
 下载并校验 SHA256SUMS.txt、对应 source ZIP、validation ZIP 和使用说明；Mac 安装另需 DMG。文件名、大小与哈希写入记录。固定基线的关键 SHA-256：
 DMG：9277ffa7872abdcb047e85b99169b86eb613dd6de104e04083d239314f2e338c
 source ZIP：8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9
