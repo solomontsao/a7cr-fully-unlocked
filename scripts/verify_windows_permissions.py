@@ -16,6 +16,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "ui"), str(ROOT / "engine")]
@@ -187,8 +188,12 @@ def scenario(label, helper, default_root, output):
 
     reject_case("wrong-initiator-creation-time", "进程", lambda value: value["initiator"].update(created=value["initiator"]["created"] + 1))
     require(manifest(target) == before, "Rejected process identity changed old bytes")
-    outside = output / (label + "-outside")
-    outside.mkdir()
+    # Evidence may live on another drive (GitHub Windows runners use C: for
+    # LocalAppData and D: for RUNNER_TEMP). A hardlink requires the same volume.
+    # Use a unique, newly created sibling of jobs; never borrow a user's file.
+    outside = Path(tempfile.mkdtemp(prefix="a7cr-acl-verifier-" + label + "-", dir=target.parent))
+    ops.assert_no_links(outside)
+    require(outside.stat().st_dev == target.stat().st_dev, "Hardlink fixture must share the jobs volume")
     sentinel = outside / "sentinel.txt"
     sentinel.write_bytes(b"SYNTHETIC OUTSIDE SENTINEL - MUST NOT BE CHANGED\n")
     external_acl, external_bytes = security_sddl(sentinel), sentinel.read_bytes()
@@ -210,6 +215,9 @@ def scenario(label, helper, default_root, output):
     require(security_sddl(sentinel) == external_acl and sentinel.read_bytes() == external_bytes,
             "Junction rejection changed an external object's ACL or bytes")
     require(manifest(target) == before, "Rejected link changed original task bytes")
+    require(set(outside.iterdir()) == {sentinel}, "Unexpected outside fixture content; retaining evidence")
+    sentinel.unlink()
+    outside.rmdir()
 
     command = [*helper, "--request", str(repair_request), "--request-sha256", repair_sha]
     process = subprocess.run(command, capture_output=True, timeout=180,
@@ -241,6 +249,7 @@ def scenario(label, helper, default_root, output):
     receipt = {"name": label, "passed": True, "old_BA_only_acl_denied_restricted_user": True,
         "repair_exit_code": process.returncode, "actual_helper": str(helper[-1]),
         "repair_outside_locked_tree": True, "old_files_unchanged": before,
+        "outside_link_fixture_same_volume": True, "outside_link_targets_unchanged": True,
         "next_restricted_user_job_created_and_completed": True, "old_task_replay_rejected": True,
         "repair_request_replay_rejected": True, "repair_receipt": result}
     receipt["rejected_cases"] = rejected_cases
