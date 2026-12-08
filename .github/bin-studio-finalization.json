@@ -1,0 +1,229 @@
+{
+  "schema": "a7cr-bin-studio-finalization-request-v1",
+  "release_id": 474338052,
+  "tag": "bin-studio-v1.0.0-rc1",
+  "source_commit": "be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+  "build_run_id": 48160202614,
+  "publication_request_sha256": "c4c9f55ff0eea8bb5e43d7de3020a23090d8c3bcee3c9c986f5cf821bf10cafc",
+  "publication_receipt_sha256": "48690e63070798ada9c0a143f8c4a164ef2662f2585cca1da2fc99ae9fde1dc2",
+  "expected_assets": [
+    {
+      "id": 852313356,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64-validation.zip",
+      "size": 234883,
+      "digest": "sha256:d4b8478215be7fc0769e241519d85b5e6e3c9af8bbb3d589d07034e673809971",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313351,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64.dmg",
+      "size": 65459647,
+      "digest": "sha256:e9cc564d7034bdc4a4b3523f2c601488792f3bc3ec3230b0de110a82073feabd",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313396,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-source.zip",
+      "size": 383472,
+      "digest": "sha256:985c8dd54a2140bc94bb45604edffcf93aa8d6654565ca05875cfe9f9f5c241f",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313349,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-portable.zip",
+      "size": 94280929,
+      "digest": "sha256:ebba374ed0501bc819c44e5d441ac1dc03588b991278aac9f7755626c8294186",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313353,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-Setup.exe",
+      "size": 70903421,
+      "digest": "sha256:f4f47bd35d657899be7db92d20e0af8eef0c34fcb59226b7a1b01b84f34d7de0",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313355,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-validation.zip",
+      "size": 251845,
+      "digest": "sha256:faa54cd89e215af52310f6a30b4809a78a101405612b576abeb331379bfc8578",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313394,
+      "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+      "size": 9188,
+      "digest": "sha256:f1746dc1f1e9d6c2925c0a81dd4b4d695825bc4c7695c348ebc3f8db4a8f264b",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313451,
+      "name": "PUBLICATION.json",
+      "size": 60919,
+      "digest": "sha256:48690e63070798ada9c0a143f8c4a164ef2662f2585cca1da2fc99ae9fde1dc2",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313455,
+      "name": "SHA256SUMS.txt",
+      "size": 856,
+      "digest": "sha256:7aeee8605c4eb40a285eb3c14b420f0788f5a0ca0a9e35af2f10566ffbec3eb4",
+      "state": "uploaded"
+    }
+  ],
+  "previous_releases": {
+    "firmware-v2.51": {
+      "tag_commit": {
+        "sha": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/cd14a2d4a368d23d7c569e4e154cad181297de14"
+      },
+      "release_id": 474196232,
+      "assets": [
+        {
+          "id": 851896834,
+          "name": "A7CR-2.51-documentation-r1.zip",
+          "size": 38294,
+          "digest": "sha256:b8f16f1a510c905a9fa49e66235cecd2197038a77ce6fa4ba19647872d1a5889",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848167,
+          "name": "A7CR-2.51-research.zip",
+          "size": 1197006,
+          "digest": "sha256:7273707695c8c1af1eee9cdbe9c44513c19a8dde386bca516833bad65657ddba",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848179,
+          "name": "A7CR-2.51-SD-companion.zip",
+          "size": 45251,
+          "digest": "sha256:b3de12985f9ed190f51e131d3fd277cb3adf5df59e9a91f54343c3fea2a016f8",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848168,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848174,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848175,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 21482,
+          "digest": "sha256:73dd7ca7369d11d3bc87157c1ccdb403da88cfa1d126877014592eddace1f304",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848217,
+          "name": "PUBLICATION.json",
+          "size": 75588,
+          "digest": "sha256:de380bc108a5b9a060553c314caf221a6c6ff024c4fa95dd3c5c93d1c805be3e",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848218,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:60a031aaed3d99c349b569aa2cd250e269de6bc3c755f0b2d63abf2379194ce1",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848215,
+          "name": "VALIDATION.zip",
+          "size": 513155,
+          "digest": "sha256:3c348956572f7ed9c668f7e30eb870d90f4613ac425da95a87196755e60d2ddd",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "v1.1.0-rc4": {
+      "tag_commit": {
+        "sha": "5597eb186095e1cebbdc67838d828fa598219599",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/5597eb186095e1cebbdc67838d828fa598219599"
+      },
+      "release_id": 473629362,
+      "assets": [
+        {
+          "id": 850134603,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip",
+          "size": 38189752,
+          "digest": "sha256:46098bf85983570ab83645f86cb03637ddb173f36977e8c17df4e763e0767e0a",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134664,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip",
+          "size": 62174,
+          "digest": "sha256:678b510234f80f3c9838e8cea20033eb3c493ff292040dd14fe44fc58b2e827f",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134687,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg",
+          "size": 1206653832,
+          "digest": "sha256:0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134611,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip",
+          "size": 1206911505,
+          "digest": "sha256:be706e2d5fde4853e01a747f05f95a2f283f317cf0133da81f591792fc5771a5",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134606,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe",
+          "size": 1199357684,
+          "digest": "sha256:b802bf3a4208a75d2c7af683286b5b9e6375a3150a8ae199c894fd84e40d28d7",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134619,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip",
+          "size": 38189752,
+          "digest": "sha256:3dd39559e3064a56579ff33eaf814ef900604e78e1de2ab54702d933e5b83119",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134608,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip",
+          "size": 127781,
+          "digest": "sha256:ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134746,
+          "name": "MACOS-USAGE.zh-CN.txt",
+          "size": 9543,
+          "digest": "sha256:22eb365c3fff3185119ab21cc41d4e6a6dbc4c425e7ca53a1a586992e92a906d",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134750,
+          "name": "SHA256SUMS.txt",
+          "size": 1020,
+          "digest": "sha256:a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134786,
+          "name": "WINDOWS-USAGE.zh-CN.txt",
+          "size": 23118,
+          "digest": "sha256:08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b",
+          "state": "uploaded"
+        }
+      ]
+    }
+  }
+}

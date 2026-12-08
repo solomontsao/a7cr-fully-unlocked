@@ -1,0 +1,47 @@
+name: Finalize the reviewed BIN Studio draft
+on:
+  push:
+    branches: [publish-bin-studio-100]
+    paths: ['.github/bin-studio-finalization.json']
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: Verify the draft without publishing it
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bin-studio-publication
+  cancel-in-progress: false
+jobs:
+  finalize:
+    if: github.ref == 'refs/heads/publish-bin-studio-100'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.check_only }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Verify exact draft and finalize only its publication state
+        shell: bash
+        run: |
+          args=()
+          if [[ "$CHECK_ONLY" == "true" ]]; then args+=(--check-only); fi
+          python scripts/finalize_bin_studio_draft.py --request .github/bin-studio-finalization.json --output "$RUNNER_TEMP/bin-studio-finalization" "${args[@]}"
+      - name: Preserve finalization checks and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bin-studio-finalization-${{ github.sha }}
+          path: ${{ runner.temp }}/bin-studio-finalization/*.json
+          if-no-files-found: warn
+          retention-days: 90
