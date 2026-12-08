@@ -1,0 +1,35 @@
+name: Reschedule queued 2.51 Mac allocation
+on:
+  push:
+    branches: [maintenance-firmware-251-runner]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  cancel-only-unstarted-allocation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Guard source and completed Windows result before cancelling queued allocation
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          repo='solomontsao/a7cr-fully-unlocked'
+          run_id=48130362021
+          def get(path): return json.loads(subprocess.check_output(['gh','api',path]))
+          run=get(f'repos/{repo}/actions/runs/{run_id}')
+          assert run['head_sha']=='cd14a2d4a368d23d7c569e4e154cad181297de14'
+          assert run['head_branch']=='release-firmware-251' and run['run_attempt']==1
+          jobs=get(f'repos/{repo}/actions/runs/{run_id}/jobs')['jobs']
+          mac=next(j for j in jobs if j['id']==147704582803)
+          windows=next(j for j in jobs if j['id']==147704583363)
+          assert windows['status']=='completed' and windows['conclusion']=='success'
+          if mac['status']!='queued' or mac.get('steps'):
+              print('Mac allocation changed; leave the run untouched.')
+          else:
+              assert all(j['status']!='in_progress' for j in jobs)
+              subprocess.run(['gh','api','--method','POST',f'repos/{repo}/actions/runs/{run_id}/cancel'],check=True)
+              print('Cancellation requested only for the still-unstarted Mac allocation; Windows evidence retained.')
+          PY
