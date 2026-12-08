@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "message": "A7CR DAT 结构、签名与全部加密块校验通过；未代表真机安装验收",
+  "details": {
+    "ok": true,
+    "kind": "research",
+    "model": "ILCE-7CR",
+    "version": "2.30",
+    "path": "BODYDATA.DAT",
+    "sha256": "248f4032381a81dd64796dabc6a1cf3f44d339856f5dd0bd603b7c7ab2e311d7",
+    "bytes": 1140252120,
+    "signature_valid": true,
+    "checksums_valid": true,
+    "validation_scope": [
+      "container_crc32",
+      "rsa_pkcs1_v1_5_sha256",
+      "fdat_block_sums",
+      "fdat_header_crc32",
+      "region_extents",
+      "final_file_sha256"
+    ],
+    "hardware_verified": false,
+    "message": "A7CR DAT 结构、签名与全部加密块校验通过；未代表真机安装验收",
+    "model_id": 537067539,
+    "region": 0,
+    "version_major": 2,
+    "version_minor": 30,
+    "firmware_offset": 1253888,
+    "firmware_bytes": 1134543360,
+    "file_systems": [
+      {
+        "mode": "U",
+        "offset": 512,
+        "bytes": 1253376
+      },
+      {
+        "mode": "P",
+        "offset": 512,
+        "bytes": 0
+      }
+    ],
+    "plaintext_bytes": 1135797248,
+    "plaintext_sha256": "2c15ccd9048ac915a3fd3904203e8f33a9d1b94b89233c0b7e212e9c63bfc21f",
+    "encrypted_blocks": 1113527
+  },
+  "schema": "a7cr-studio/1",
+  "app_version": "1.1.0-rc1",
+  "command": "inspect-dat",
+  "utc": "2026-12-08T00:41:43.676670+00:00",
+  "publication": {
+    "tag": "firmware-v2.30",
+    "date": "2026-12-08",
+    "input_modified": false,
+    "validation_host": "macOS",
+    "validation_engine_version": "1.1.0-rc1",
+    "validation_source_commit": "04c92a1e04f4af5b505fc0986e246e7bb8f90434",
+    "hardware_acceptance": "pending",
+    "feature_description_source": "User-supplied README.md; not verified by this DAT integrity check"
+  }
+}

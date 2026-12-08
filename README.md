@@ -3,11 +3,19 @@
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 macOS 发布基线为 **1.0.0-rc1**，Windows 原生桌面版为 **1.1.0-rc1**。两者均为候选版；真机 USB 接管、驱动配合、卡升级、冷启动和完整恢复验收留待连接相机后执行。
 
+**[下载自定义固件 2.30](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)** · **[2.30 版本及使用说明](docs/FIRMWARE-2.30.zh-CN.md)**
+
 **[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc1)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1)**
 
 [Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [Windows 软件验收记录](docs/WINDOWS-VALIDATION.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [原始交叉验证报告](docs/VALIDATION.zh-CN.txt)
 
 在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**，按本机平台选择对应 Release、源码与验证流程。
+
+## 自定义固件 2.30
+
+用户提供的 2.3 版本在 DAT 头中记录为 **2.30**，本次独立发布为 `firmware-v2.30`。文件适用于 ILCE-7CR、region 0，大小 1,140,252,120 字节，SHA-256 为 `248f4032381a81dd64796dabc6a1cf3f44d339856f5dd0bd603b7c7ab2e311d7`。现有 Mac / Windows App 通过选择 DAT 导入；安装包版本和内置 Sony 2.01 恢复文件保持原来的发布基线。
+
+随包研究说明将本版标为 GR3X Positive/Negative cube 版，槽 3/4 为 Ricoh Negative / Positive。本次完整离线验签、全部加密块和文件哈希检查通过；滤镜画面、相机更新和从本版恢复原厂尚待真机验收，因此标记为 Pre-release。首次安装 pin 与已有 pin 的升级路径、SD 制卡、版本限制和恢复步骤见 [2.30 专用说明](docs/FIRMWARE-2.30.zh-CN.md)。
 
 ## Windows 安装
 
@@ -47,7 +55,7 @@ DMG SHA-256：
 | 恢复原厂 2.01 | 恢复原厂 updater，准备版本标记，再使用内置 Sony 原始 DAT 在机身执行卡升级 |
 | 核验原厂文件 | 比较 `/system`、`/cp`、`/usr` 共 1,050 个官方普通文件，缺失或不一致不会算作通过 |
 
-**自定义升级：** 识别并备份 → 选择研究签名 DAT → 安装研究 updater → 冷启动后核验 → 通过独立读卡器准备升级卡 → 相机菜单执行升级 → 检查实际功能。
+**自定义升级：** 识别并备份 → 选择研究签名 DAT → 核对当前 updater；需要安装/修正时，仅在受支持的 2.01 状态执行并冷启动后核验；已有指定 pin 且版本低于目标时读回核验后继续 → 通过独立读卡器准备升级卡 → 相机菜单执行升级 → 检查实际功能。2.30 的具体分支见上方专用说明。
 
 **原厂恢复：** 恢复原厂 updater → 冷启动后核验 → 选择“使用内置原厂 2.01” → 准备原厂恢复（更新版本标记设为 2.00）→ 准备官方升级卡 → 相机菜单执行 2.01 更新 → 冷启动 → 重新读取及核验原厂程序文件 → 完成拍摄、对焦、视频、回放等验收。
 

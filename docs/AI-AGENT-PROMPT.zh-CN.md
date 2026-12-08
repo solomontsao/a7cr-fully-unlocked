@@ -4,6 +4,8 @@
 
 本版已按实际发布的 **Windows 原生 x64 v1.1.0-rc1** 更新，固定源码提交、附件哈希、安装验收与归档命令；macOS 继续使用 **v1.0.0-rc1**。公开资源可直接下载，私有资源使用目标电脑已有的 GitHub 登录。不要在提示词中填写令牌或管理员密码。
 
+2026-12-08 补充：已发布独立自定义固件 **2.30**，下载与验签信息已加入下方提示词；它不改变两个平台的 App 构建基线，也不替代内置 Sony 2.01 恢复输入。具体版本内容见 [2.30 使用说明](FIRMWARE-2.30.zh-CN.md)。
+
 默认先完成软件与离线工作。**相机、驱动绑定和升级卡的实际操作留待另行明确要求真机验收后执行。**
 
 ~~~text
@@ -90,6 +92,15 @@ SHA-256：1225a7b6d3111425d6f4ae191e6cd283d9414a755649a9f223fdbd36b61d04bb
 Mac 同时取得该 Release 的 SHA256SUMS.txt、USAGE.zh-CN.txt、VALIDATION.zh-CN.txt，按清单逐一核验。两平台的同名 SHA256SUMS.txt 不是同一个文件，应分目录保存。
 
 所有下载文件先校验原始字节，再解压或运行。Windows 可用 Get-FileHash -Algorithm SHA256 -LiteralPath，Mac 可用 shasum -a 256。若任何固定哈希不符，保留错误证据并重新核对来源，不改写预期值使检查通过。不要先用编辑器转换文本换行再核验。
+
+可选的自定义固件 2.30（独立固件发布，不是 App 版本）：
+- 用户称 2.3；DAT 头实际为 2.30，ILCE-7CR、region 0、research 签名。
+- 发布页：https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30
+- 文件：https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.30/BODYDATA.DAT
+- 大小：1140252120 字节；SHA-256：248f4032381a81dd64796dabc6a1cf3f44d339856f5dd0bd603b7c7ab2e311d7
+- 使用说明：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/FIRMWARE-2.30.zh-CN.md
+若我要求验证本版，自独立 Release 下载并保存对应 SHA256SUMS.txt、FIRMWARE-VALIDATION.json、FIRMWARE-USAGE.zh-CN.txt，再在本机 App 执行完整 DAT 校验。既有发布记录不等于本机已通过；研究签名不证明 Ricoh Negative / Positive 等画面表现。此 DAT 与下面官方 DAT 大小相同，但哈希和用途不同；不得用于 App 的 --official-dat 构建输入或替换内置原厂恢复文件。DAT 发布不包含这些滤镜的完整重建工程。
+真机仍按本文授权边界另行执行。已有指定 pin 且实时版本低于 2.30（例如 2.20）的机身应读取核验后制卡，不要再次调用只支持实时 2.01 的安装/修正 pin；未知 updater、同版本或更高版本应停止直接升级并记录状态。
 
 四、源码大资产、官方 DAT 和目录准备
 
