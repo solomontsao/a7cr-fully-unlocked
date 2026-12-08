@@ -2,7 +2,7 @@
 
 2.50 修复 2.49 完整换 BIN 时复制备份和暂存同时占用空间的限制：70 个 `/usr` 资源以同文件系统硬链接保存旧 inode，CP 窗口仍独立复制，全部新内容仍先暂存和回读。空间预检覆盖数据、间接块、目录项、新 inode 和保留空间。继续支持 v6 / v7、事务恢复、挂载状态恢复和四种已定位视图。**这是研究预发布；相机安装、菜单缓存、实拍和完整恢复仍待真机验收。**
 
-[2.50 固件与配套工具下载](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50) · [源码与离线证据](../research/sd-lut/2.50/README.md) · [Mac / Windows App 1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4)。App 版本与固件版本独立；本次不重打包已有 rc4 DMG / EXE，也不改变原厂 2.01 恢复资产。
+[2.50 固件与配套工具下载](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50) · [源码与离线证据](../research/sd-lut/2.50/README.md) · [三平台最终验收记录](FIRMWARE-2.50-VALIDATION.zh-CN.md) · [Mac / Windows App 1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4)。App 版本与固件版本独立；本次不重打包已有 rc4 DMG / EXE，也不改变原厂 2.01 恢复资产。
 
 ## 1. 下载内容和固定身份
 

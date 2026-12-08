@@ -187,7 +187,7 @@ Zadig：https://zadig.akeo.ie/
 
 新增：2.50 外置 SD 事务同步与 v6/v7 四视图工具
 
-先读 docs/FIRMWARE-2.50-SD.zh-CN.md、research/sd-lut/2.50/README.md。2.50 DAT为1140252120 B，SHA256=0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676；配套v7 BIN为136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.50/sd/A7CR6.BIN。发布页firmware-v2.50，App仍为1.1.0-rc4，不重打包旧DMG/EXE。分别核对固件tag与App tag，不能用不同提交混合原生验收。
+先读 docs/FIRMWARE-2.50-SD.zh-CN.md、docs/FIRMWARE-2.50-VALIDATION.zh-CN.md、research/sd-lut/2.50/README.md。最终固件受测提交为278d6f982a983ee7c09e8c7c0bb1b75fdf110081，三平台各380 passed + 26 subtests，零失败/错误/跳过；Linux实际Ext2 6项及真实资源模型33项（含5项跨版本恢复）通过。main的后续验收文档提交不改变固件tag；本机复现仍须实跑，不照抄结果。Windows模拟依赖的首次机会异常说明和原日志位置见验收记录。2.50 DAT为1140252120 B，SHA256=0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676；配套v7 BIN为136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.50/sd/A7CR6.BIN。发布页firmware-v2.50，App仍为1.1.0-rc4，不重打包旧DMG/EXE。分别核对固件tag与App tag，不能用不同提交混合原生验收。
 
 默认完成不触相机的工作：在2.50源码或研究ZIP根目录安装requirements-sd-lut.txt，执行inspect_sd_lut.py <BIN> --release核对随包固定SHA；自定义合法文件不加--release。新版支持v6 83802B和v7 136026B，头字段@8的6/7是格式，不是槽数，@12都是6。v6普通/选中图原样复制，小图确定派生；v7四类24图各取自身载荷。都验证目录/尺寸/CRC/解码和严格EOF，但现有section CRC未覆盖LUT本体，必须保存整文件SHA。不得把格式检查当作图片文字OCR、品牌风格或色彩等效鉴定。
 

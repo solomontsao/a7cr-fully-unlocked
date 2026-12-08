@@ -12,7 +12,7 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## 2.50：降低外置 SD 资源事务的空间需求
 
-**[下载 2.50 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.50-SD.zh-CN.md)** · [源码与离线验证](research/sd-lut/2.50/README.md)
+**[下载 2.50 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.50-SD.zh-CN.md)** · [源码与离线验证](research/sd-lut/2.50/README.md) · [三平台最终验收记录](docs/FIRMWARE-2.50-VALIDATION.zh-CN.md)
 
 2.50 修复 2.49 完整换 BIN 时复制备份与暂存的空间叠加：70 个 `/usr` 资源使用同文件系统硬链接保留旧 inode，CP 仍独立复制；全部新内容仍先暂存、回读，CP 最后提交。默认资源完整 71 目标变化时门槛从 58072 降至 29579 个 1KiB 块，保留目录/inode、日志与余量检查。相同 BIN 的 no-op 不进入完整替换，不能把限制说成所有第二次冷启动都失败。
 

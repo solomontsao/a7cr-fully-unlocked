@@ -1,6 +1,6 @@
 # 2.50：空间受限条件下的 SD 资源事务
 
-[完整 Mac / Windows 使用说明](../../../docs/FIRMWARE-2.50-SD.zh-CN.md) · [2.50 预发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50) · [2.49 历史记录](../2.49/README.md)
+[完整 Mac / Windows 使用说明](../../../docs/FIRMWARE-2.50-SD.zh-CN.md) · [2.50 预发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50) · [2.49 历史记录](../2.49/README.md) · [三平台最终验收](../../../docs/FIRMWARE-2.50-VALIDATION.zh-CN.md)
 
 2.50 将 70 个同一 `/usr` Ext2 文件系统上的资源备份由复制改为经校验的硬链接；新数据仍完整暂存、fsync 和回读，CP 的 7322B 窗口保留独立复制。默认资源完整 71 目标变化时，预检由 58072 降至 29579 个 1KiB 块；目录项和 inode 独立计数，保留 1MiB 余量。相同 BIN 的 no-op 不受这一完整事务门槛约束，不能将限制描述成所有第二次启动失败。
 

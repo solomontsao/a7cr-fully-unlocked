@@ -1,0 +1,168 @@
+{
+  "ok": true,
+  "run_id": 48108049998,
+  "source_commit": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+  "platforms": [
+    {
+      "ok": true,
+      "runner": "macos-15",
+      "source_commit": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "source_dirty": false,
+      "os": "Darwin",
+      "release": "24.6.0",
+      "architecture": "arm64",
+      "python": "3.12.10",
+      "native_core": {
+        "format": "Mach-O 64-bit",
+        "cpu_type_hex": "0x100000c",
+        "architecture": "arm64"
+      },
+      "test_files": [
+        "tests/test_firmware.py",
+        "tests/test_sd_core_v7.py",
+        "tests/test_sd_factory.py",
+        "tests/test_sd_lut.py",
+        "tests/test_sd_publication.py",
+        "tests/test_sd_publication_249.py",
+        "tests/test_sd_publication_250.py",
+        "tests/test_sd_runtime.py"
+      ],
+      "testcase_nodes": 380,
+      "testsuite_aggregate": {
+        "tests": 406,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "pytest_summary": "380 passed, 26 subtests passed in 47.70s",
+      "worker_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+      "worker_bytes": 21597,
+      "worker_matches_elf_code": true,
+      "worker_sources_match": true,
+      "bin_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "artifact_id": 16190757442,
+      "artifact_sha256": "f676db168132002ad96c842dc15a6d3ed566bf4b1a2a7769ba02dbba381f8f5b",
+      "artifact_bytes": 72152,
+      "stderr_review": null,
+      "camera_io": false,
+      "hardware_acceptance": "pending",
+      "raw_stderr_bytes": 0,
+      "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalized_text_utf8_bytes": 0,
+      "stderr_newline_normalization": {
+        "input": "empty",
+        "output": "empty",
+        "crlf_pairs": 0,
+        "bytes_removed": 0
+      },
+      "job_id": 147637328394,
+      "attempt": 2,
+      "job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48108049998/job/147637328394"
+    },
+    {
+      "ok": true,
+      "runner": "windows-2022",
+      "source_commit": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+      "source_dirty": false,
+      "os": "Windows",
+      "release": "2022Server",
+      "architecture": "AMD64",
+      "python": "3.12.10",
+      "native_core": {
+        "format": "PE",
+        "machine_hex": "0x8664",
+        "architecture": "AMD64"
+      },
+      "test_files": [
+        "tests/test_firmware.py",
+        "tests/test_sd_core_v7.py",
+        "tests/test_sd_factory.py",
+        "tests/test_sd_lut.py",
+        "tests/test_sd_publication.py",
+        "tests/test_sd_publication_249.py",
+        "tests/test_sd_publication_250.py",
+        "tests/test_sd_runtime.py"
+      ],
+      "testcase_nodes": 380,
+      "testsuite_aggregate": {
+        "tests": 406,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "pytest_summary": "380 passed, 26 subtests passed in 75.43s (0:01:15)",
+      "worker_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+      "worker_bytes": 21597,
+      "worker_matches_elf_code": true,
+      "worker_sources_match": true,
+      "bin_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "artifact_id": 16190121752,
+      "artifact_sha256": "090bba03c98c8425cb08b417f0dae22b2f82a5208feb49f2175c9f707783eb77",
+      "artifact_bytes": 316790,
+      "stderr_review": {
+        "classification": "Consistent with upstream handled Windows VEH demand-commit diagnostics, not test-process termination",
+        "notices": 165,
+        "all_first_frames_unicorn_mem_map": true,
+        "pytest_process_completed": true,
+        "testcase_nodes": 380,
+        "subtests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "raw_stderr_preserved": true,
+        "source_evidence": {
+          "upstream_comments": [
+            {
+              "url": "https://github.com/unicorn-engine/unicorn/issues/2264#issuecomment-4132660602",
+              "summary": "The upstream report explains that Python faulthandler prints a first-chance access violation before Unicorn commits the reserved memory page and continues execution."
+            },
+            {
+              "url": "https://github.com/unicorn-engine/unicorn/issues/2264#issuecomment-4132792945",
+              "summary": "The reporter also reproduced the diagnostic with one Unicorn instance and a single memory-mapping call; concurrency is not required."
+            }
+          ],
+          "source_url": "https://github.com/unicorn-engine/unicorn/blob/2.1.4/qemu/accel/tcg/translate-all.c",
+          "source_sha": "71b6b2b19331853d913f0a1a6d58193da7ec42ad",
+          "source_summary": "The pinned 2.1.4 source reserves address space, handles a page access violation by committing memory, and then resumes execution."
+        },
+        "limits": "No Windows debugger attached; classification combines complete successful test execution, identical upstream report, and pinned 2.1.4 source behavior.",
+        "normalized_text_utf8_bytes": 674271,
+        "raw_stderr_bytes": 680559,
+        "raw_stderr_sha256": "27b00796f671c075cf567953d1f5df17584387273b689a067df130bba482c62a",
+        "newline_normalization": "UTF-8 decoding with CRLF converted to LF; 6,288 CR bytes removed, content otherwise unchanged."
+      },
+      "camera_io": false,
+      "hardware_acceptance": "pending",
+      "raw_stderr_bytes": 680559,
+      "raw_stderr_sha256": "27b00796f671c075cf567953d1f5df17584387273b689a067df130bba482c62a",
+      "normalized_text_utf8_bytes": 674271,
+      "stderr_newline_normalization": {
+        "input": "CRLF",
+        "output": "LF",
+        "crlf_pairs": 6288,
+        "bytes_removed": 6288
+      },
+      "job_id": 147625106263,
+      "attempt": 1,
+      "job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48108049998/job/147625106263"
+    }
+  ],
+  "limits": "Native CI and binary identity only; camera installation, UI and recovery remain pending.",
+  "schema": "a7cr-independent-native-ci-review-public/1",
+  "run_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48108049998",
+  "retry_provenance": {
+    "first_mac_job_id": 147625107224,
+    "first_mac_job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48108049998/job/147625107224",
+    "first_mac_tests_executed": false,
+    "first_mac_failure": "GitHub hosted-runner acquisition failed; no code tests ran.",
+    "successful_mac_attempt": 2,
+    "windows_execution_attempt": 1,
+    "windows_result_reused_without_counting_another_execution": true
+  },
+  "evidence_integrity": {
+    "original_review_sha256": "65a3ea2d6fad9cb525c6a5f2be0ac602f8366abd332fd62eeaa28549f2bb2c47",
+    "raw_archives_and_logs_modified": false,
+    "upstream_comment_bodies_included": false,
+    "upstream_material": "Public links and short independently written summaries only."
+  }
+}
