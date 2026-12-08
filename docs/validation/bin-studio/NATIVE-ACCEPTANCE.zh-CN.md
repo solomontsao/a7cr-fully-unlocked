@@ -2,6 +2,8 @@
 
 本次独立 BIN 制作工具的固定源码为 `be225447aaac3f65b7be0dbc9c1cf739a5b0644d`。2026-12-09 完成 [原生构建 run 48160202614](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48160202614)，macOS 与 Windows job 均为 `success`。发布流程使用这一次运行的原始附件，核对摘要后发布，不另行重建。
 
+已公开 [BIN Studio 1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)，release ID 为 `474338052`。九个公开资产的大小、SHA256 和上传状态均与本地完整发布预演一致；旧固件 2.51 和 Firmware Studio rc4 的标签、release ID 与资产身份保持不变。[最终公开流程 run 48164127627](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48164127627) 成功，服务器回执见 [finalization-receipt.json](native/finalization-receipt.json)。
+
 ## 实际验证范围
 
 | 检查 | macOS | Windows |
@@ -57,5 +59,7 @@ b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c
 5. 原 Windows 签名检查脚本自动加载 `Microsoft.PowerShell.Security` 失败。失败日志没有记录内部 Import-Module 异常，不能断言单一底层原因。修复固定系统 Windows PowerShell、清理继承模块搜索路径、显式导入系统模块并设置仅子进程执行策略。最终 EXE/Setup 都在真实 PowerShell `5.1.20348.5773` 下完成检查，模块路径及策略有日志记录；没有跳过或伪造签名检查，也不更改用户持久执行策略。
 
 6. 首次发布合并检查在 [run 48159225169](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48159225169) 拒绝了同名使用说明附件：Windows 默认 CRLF、Mac LF，归一换行后文字完全相同。失败发生在创建 tag/release 之前。构建器已显式输出统一 UTF-8/LF；回归测试模拟两种宿主默认换行，并确认移除修复会失败。新双平台包重新完成原生测试与签收；实际说明均为 9188 字节、SHA256 `f1746dc1f1e9d6c2925c0a81dd4b4d695825bc4c7695c348ebc3f8db4a8f264b`。严格发布字节门禁保持不变。
+
+7. [后续上传 run 48161849542](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48161849542) 已完成九个附件上传，但按标签读取草稿返回 404。改由新增的独立公开工具按 release ID 读取草稿，核验真实小型 `PUBLICATION.json`、全部资产身份、源标签、原生成功构建与三份审查，再只修改草稿公开状态。其 15 项针对性测试与独立 [桌面智能体审查](native/finalizer-desktop-review.json) 通过；CI 实时核验及公开后的双路检查成功。这个修复没有重建 App、移动标签或替换附件。回执明确区分 App 源码提交与公开工具提交，不能把失败的上传协调 run 算作成功运行。
 
 用户下载与操作见 [完整使用说明](../../BIN-STUDIO.zh-CN.md)，软件转换能力边界见 [转换范围与误差](../../BIN-STUDIO-LIMITATIONS.zh-CN.md)。真机加载、全部视图、重复冷启动及实拍色彩验收仍等待用户连接相机。

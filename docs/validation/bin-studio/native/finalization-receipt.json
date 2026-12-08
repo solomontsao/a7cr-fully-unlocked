@@ -1,0 +1,85 @@
+{
+  "schema": "a7cr-bin-studio-finalization-receipt-v1",
+  "ok": true,
+  "check_only": false,
+  "publication_attempted": true,
+  "published": true,
+  "app_source_commit": "be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+  "finalize_source_commit": "28d5be18dd95406c9f73892ade18b271113f53e8",
+  "build_run_id": 48160202614,
+  "release_id": 474338052,
+  "request_sha256": "09675509de17f1713c9eabad00687e8d7b0d62e0697ecb1bbd585c10de2c0946",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "preflight_passed": true,
+  "assets": [
+    {
+      "id": 852313356,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64-validation.zip",
+      "size": 234883,
+      "digest": "sha256:d4b8478215be7fc0769e241519d85b5e6e3c9af8bbb3d589d07034e673809971",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313351,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64.dmg",
+      "size": 65459647,
+      "digest": "sha256:e9cc564d7034bdc4a4b3523f2c601488792f3bc3ec3230b0de110a82073feabd",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313396,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-source.zip",
+      "size": 383472,
+      "digest": "sha256:985c8dd54a2140bc94bb45604edffcf93aa8d6654565ca05875cfe9f9f5c241f",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313349,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-portable.zip",
+      "size": 94280929,
+      "digest": "sha256:ebba374ed0501bc819c44e5d441ac1dc03588b991278aac9f7755626c8294186",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313353,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-Setup.exe",
+      "size": 70903421,
+      "digest": "sha256:f4f47bd35d657899be7db92d20e0af8eef0c34fcb59226b7a1b01b84f34d7de0",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313355,
+      "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-validation.zip",
+      "size": 251845,
+      "digest": "sha256:faa54cd89e215af52310f6a30b4809a78a101405612b576abeb331379bfc8578",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313394,
+      "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+      "size": 9188,
+      "digest": "sha256:f1746dc1f1e9d6c2925c0a81dd4b4d695825bc4c7695c348ebc3f8db4a8f264b",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313451,
+      "name": "PUBLICATION.json",
+      "size": 60919,
+      "digest": "sha256:48690e63070798ada9c0a143f8c4a164ef2662f2585cca1da2fc99ae9fde1dc2",
+      "state": "uploaded"
+    },
+    {
+      "id": 852313455,
+      "name": "SHA256SUMS.txt",
+      "size": 856,
+      "digest": "sha256:7aeee8605c4eb40a285eb3c14b420f0788f5a0ca0a9e35af2f10566ffbec3eb4",
+      "state": "uploaded"
+    }
+  ],
+  "publication_request_sha256": "c4c9f55ff0eea8bb5e43d7de3020a23090d8c3bcee3c9c986f5cf821bf10cafc",
+  "publication_receipt_sha256": "48690e63070798ada9c0a143f8c4a164ef2662f2585cca1da2fc99ae9fde1dc2",
+  "previous_releases_unchanged": true,
+  "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1",
+  "assets_unchanged": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "a7cr-bin-studio-finalizer-independent-review-v1",
+  "reviewer": "bin_desktop",
+  "ok": true,
+  "release_id": 474338052,
+  "source_commit": "be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+  "build_run_id": 48160202614,
+  "reviewed_files_sha256": {
+    "scripts/finalize_bin_studio_draft.py": "db25d4ae16cf8262b76c156a746913cf224fae4b976bd648a75bcd972643281f",
+    ".github/workflows/finalize-bin-studio.yml": "5b9ee30409c37da73bdc72bf986d8fff7b1dbfc6dc7aebbb8a373811323c5a39",
+    ".github/bin-studio-finalization.json": "09675509de17f1713c9eabad00687e8d7b0d62e0697ecb1bbd585c10de2c0946",
+    "tests/test_bin_studio_finalization.py": "9b0acf9ff83ac6edee1b4c96ce0b73fb352200f7ffccdca7cfe8d313d8ca0ab3"
+  },
+  "tests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_sha256": "6662f305ab42f5c23d798d377a24d46b3a7f08b765cb95e578ff571ca80bbc20",
+  "captured_server_draft_matches_exact_nine_assets": true,
+  "all_nine_assets_match_rehearsed_bytes": true,
+  "three_reviews_match_uploaded_receipt": true,
+  "fixed_app_source_files_unchanged": 67,
+  "only_remote_mutation": "PATCH releases/474338052 with draft=false, prerelease=true, make_latest=false; no tag or asset writes",
+  "post_publication_guards": [
+    "Release read by ID and tag with unchanged metadata and nine asset identities",
+    "Source tag still points to accepted app commit",
+    "Previous firmware/app release identities unchanged"
+  ],
+  "release_snapshot_sha256": "8a0ab99a2f9c2c2e509ff2b82d04bfe6846d304d9651afa6cad6e0f11b3db447",
+  "publication_receipt_sha256": "48690e63070798ada9c0a143f8c4a164ef2662f2585cca1da2fc99ae9fde1dc2",
+  "limitations": [
+    "Independent local gh --check-only could not execute live because gh is absent from PATH; it performed no remote write.",
+    "Review used the actual captured GitHub draft snapshot and rehearsed publication bytes; final CI preflight must revalidate live state immediately before PATCH.",
+    "The fifteen API tests use synthetic server responses and are not claimed as native application tests."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}
