@@ -5,7 +5,7 @@ macOS 发布基线为 **1.0.0-rc1**，Windows 原生桌面版为 **1.1.0-rc1**�
 
 **[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc1)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.0.0-rc1)**
 
-[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [原始交叉验证报告](docs/VALIDATION.zh-CN.txt)
+[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [Windows 软件验收记录](docs/WINDOWS-VALIDATION.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [原始交叉验证报告](docs/VALIDATION.zh-CN.txt)
 
 在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**，按本机平台选择对应 Release、源码与验证流程。
 

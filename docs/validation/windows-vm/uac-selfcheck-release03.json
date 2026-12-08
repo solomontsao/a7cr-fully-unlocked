@@ -1,0 +1,122 @@
+{
+  "schema": "a7cr-windows-native-uac-selfcheck-public/1",
+  "local_build_batch": "release03",
+  "software_version": "1.1.0-rc1",
+  "source_evidence": {
+    "source": "native-uac-selfcheck.json",
+    "source_sha256": "f3192788b98badfcba3992fb741ffe7655c821fcee7c551b5633d8a459395f74"
+  },
+  "started": "2026-12-08T00:05:01.988695+00:00",
+  "completed": "2026-12-08T00:06:56.941781+00:00",
+  "operation": "selfcheck",
+  "caller_is_admin": false,
+  "events": [
+    {
+      "event": "request_ready",
+      "utc": "2026-12-08T00:05:02.033013+00:00",
+      "command": "selfcheck",
+      "caller_is_admin": false
+    },
+    {
+      "event": "ShellExecuteExW_requested",
+      "utc": "2026-12-08T00:05:02.033013+00:00",
+      "verb": "runas",
+      "visible_console": true
+    },
+    {
+      "event": "ShellExecuteExW_returned",
+      "utc": "2026-12-08T00:06:54.438972+00:00",
+      "success": true,
+      "last_error": 0,
+      "child_token_elevation_read": true,
+      "child_is_elevated": true
+    },
+    {
+      "event": "offline_uac_selfcheck_finished",
+      "utc": "2026-12-08T00:06:56.927542+00:00",
+      "ok": true,
+      "helper_exit_code": 0,
+      "receipt_exit_code": 0
+    }
+  ],
+  "executed_packaged_files": {
+    "A7CR Task Runner.exe": {
+      "bytes": 1759133,
+      "sha256": "29a83be58c3d13977f1d23094d109ef8d5c5883b857a7983d351bb2084a1065a"
+    },
+    "A7CR Engine.exe": {
+      "bytes": 6593085,
+      "sha256": "5ec26cfa148eae48211d9f0310246320cea148f6e8974149b678c7c9b0300126"
+    }
+  },
+  "request_sha256": "f83d2f7df83aceccc13521c8bc184d5fed17145659398f15fe613026292e5f4b",
+  "request_unchanged": true,
+  "helper_exit_code": 0,
+  "receipt_exit_code": 0,
+  "engine_result": {
+    "ok": true,
+    "message": "包内关键资产校验通过。",
+    "details": {
+      "checks": [
+        {
+          "file": "nflasha1.factory.bin",
+          "sha256": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+          "expected": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+          "pass": true
+        },
+        {
+          "file": "nflasha1.pin.bin",
+          "sha256": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+          "expected": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+          "pass": true
+        },
+        {
+          "file": "updater-research-pub.pem",
+          "sha256": "3f573ce926c8d79b243f0b2359716b2fb3a1240d17442216f7ed54378f255313",
+          "expected": "3f573ce926c8d79b243f0b2359716b2fb3a1240d17442216f7ed54378f255313",
+          "pass": true
+        },
+        {
+          "file": "sony-original-public.pem",
+          "sha256": "8281413b5607446939613e07d020b2c7d8ee2371349099de56bc8288f7be0a43",
+          "expected": "8281413b5607446939613e07d020b2c7d8ee2371349099de56bc8288f7be0a43",
+          "pass": true
+        },
+        {
+          "file": "workers/updater_dump.so",
+          "sha256": "42c3436d084f0f29b7b992030156e613a2cf227924a6a1076e1b7e35ee553af1",
+          "expected": "42c3436d084f0f29b7b992030156e613a2cf227924a6a1076e1b7e35ee553af1",
+          "pass": true
+        },
+        {
+          "file": "workers/updater_write.so",
+          "sha256": "e5458ce2101dd0438502921c9e5c6e341647e1568ebfd14effbb5263086f87ea",
+          "expected": "e5458ce2101dd0438502921c9e5c6e341647e1568ebfd14effbb5263086f87ea",
+          "pass": true
+        },
+        {
+          "file": "official-files.json",
+          "sha256": "a360357e05e65c6b46f7e7ddd84c797111ba6d3f8879104b2fbcd5b1b5fcba7e",
+          "expected": "a360357e05e65c6b46f7e7ddd84c797111ba6d3f8879104b2fbcd5b1b5fcba7e",
+          "pass": true
+        },
+        {
+          "runtime": "libusb_and_A7CR_transport",
+          "pass": true,
+          "device_enumeration": false
+        }
+      ],
+      "camera_io": false,
+      "hardware_acceptance": "pending"
+    },
+    "schema": "a7cr-studio/1",
+    "app_version": "1.1.0-rc1",
+    "command": "selfcheck",
+    "utc": "2026-12-08T00:06:56.673667+00:00"
+  },
+  "ok": true,
+  "camera_io": false,
+  "device_actions_requested": [],
+  "scope": "Actual ShellExecuteExW runas elevation and packaged offline selfcheck only. Not the release04 or final CI binaries; no camera connection, driver installation or firmware operation.",
+  "redaction": "Removed absolute paths, job identifiers, process handles and process IDs; no screenshot included."
+}

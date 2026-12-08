@@ -1,0 +1,167 @@
+{
+  "schema": "a7cr-windows-vm-offline-summary/1",
+  "software_version": "1.1.0-rc1",
+  "local_build_batch": "release04",
+  "host_context": "Parallels Windows 11 ARM64; AMD64 processes run under Windows x64 compatibility",
+  "environment": {
+    "utc": "2026-12-08T00:04:14.557141+00:00",
+    "version": "1.1.0-rc1",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "ARM64",
+    "processor_architecture": "AMD64",
+    "processor_architew6432": null,
+    "python_pe_machine": "AMD64",
+    "official_dat_sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+    "camera_io": false,
+    "hardware_acceptance": "pending",
+    "signed": false
+  },
+  "tests": {
+    "passed": 107,
+    "skipped": 3,
+    "subtests_passed": 80,
+    "skipped_tests": [
+      {
+        "test": "tests.test_device.DeviceTests::test_backup_file_permissions_and_sudo_owner",
+        "reason": "POSIX sudo ownership is not a Windows ACL check"
+      },
+      {
+        "test": "tests.test_host_card::test_target_symlink_rejected",
+        "reason": "Windows 当前非提升用户没有符号链接特权；原生 junction 拒绝另行验证"
+      },
+      {
+        "test": "tests.test_windows_ui::test_job_root_symlink_rejected",
+        "reason": "Current Windows token lacks symbolic-link creation privilege (WinError 1314)"
+      }
+    ],
+    "source_evidence": {
+      "source": "vm-validation04/tests.stdout.txt",
+      "source_sha256": "48cddd638ff06b9558fef37de45ae7f508c53b133803ab780475b321b548049c"
+    }
+  },
+  "gui_layout": {
+    "dpi": 192.02399999999997,
+    "scrollable_page_count": 4,
+    "layout": [
+      {
+        "size": "default",
+        "width": 2000,
+        "height": 1391,
+        "all_controls_reachable": true,
+        "control_count": 23,
+        "unreachable": [],
+        "power_confirmation_reachable": true,
+        "status_visible": true,
+        "progress_visible": true,
+        "log_button_visible": true
+      },
+      {
+        "size": "minimum",
+        "width": 1200,
+        "height": 860,
+        "all_controls_reachable": true,
+        "control_count": 23,
+        "unreachable": [],
+        "power_confirmation_reachable": true,
+        "status_visible": true,
+        "progress_visible": true,
+        "log_button_visible": true
+      }
+    ],
+    "log_accessible": true,
+    "camera_io": false,
+    "uac_requested": false,
+    "source_evidence": {
+      "source": "vm-validation04/gui-smoke.json",
+      "source_sha256": "0dc7f937919cf678464da491b9344c48b00f7445b097c026d2bb9f564692b45a"
+    }
+  },
+  "package": {
+    "host_pe_binaries": 88,
+    "host_pe_architecture": "AMD64",
+    "package_files": 1106,
+    "entrypoint_checks": [
+      {
+        "name": "runner_selfcheck_roundtrip",
+        "passed": true
+      },
+      {
+        "name": "runner_replay_rejected_without_mutation",
+        "passed": true
+      },
+      {
+        "name": "runner_bad_sha256_rejected_before_engine",
+        "passed": true
+      },
+      {
+        "name": "runner_unknown_command_rejected_before_engine",
+        "passed": true
+      },
+      {
+        "name": "gui_starts_offline_with_device_actions_disabled",
+        "passed": true
+      }
+    ],
+    "entrypoint_uac_requested": false,
+    "executables": {
+      "A7CR Firmware Studio.exe": {
+        "bytes": 1932665,
+        "sha256": "f2b7fc0fbe32e2362aed6aef54782be311d9f0a50f5f6f208b8ad6abf4009ca1"
+      },
+      "A7CR Task Runner.exe": {
+        "bytes": 1759133,
+        "sha256": "27776101315cb790ca3455a7f25b214ffe11f44410a70e399c7d392caa28d44c"
+      },
+      "A7CR Engine.exe": {
+        "bytes": 6593085,
+        "sha256": "8000cffc5c49ea9e165e566a69be820035552a3a72a0ee31436b584ce26b6678"
+      }
+    },
+    "source_evidence": [
+      {
+        "source": "vm-validation04/package-manifest.json",
+        "source_sha256": "9e2d3ed23aaa9ed8a3c648afa272b470acb55543539c83ba753d8ed76c624c1a"
+      },
+      {
+        "source": "vm-validation04/host-binaries.json",
+        "source_sha256": "86288785dc588b92c8279268645ddf08c1a390d7f9a3233ba264743b76a2bb26"
+      },
+      {
+        "source": "vm-validation04/frozen-entrypoints/result.json",
+        "source_sha256": "50180a165030be378c01caf7387373a26dce4233cc2bd347a846f4ae90ad35e5"
+      }
+    ]
+  },
+  "installer": {
+    "ok": true,
+    "installed_files_verified": 1106,
+    "installed_engine_selfcheck": true,
+    "existing_destination_rejected": true,
+    "uninstalled_package_files": true,
+    "user_file_preserved": true,
+    "job_backup_preserved": true,
+    "registry_removed": true,
+    "camera_io": false,
+    "hardware_acceptance": "pending",
+    "installer_returncode": 0,
+    "repeat_install_returncode": 1,
+    "uninstaller_returncode": 0
+  },
+  "installer_source_evidence": {
+    "source": "vm-validation04/installer/result.json",
+    "source_sha256": "13c1ebfc1620bbad8be7d5bfc7c81734b356222bb4d029c5b2ba40f93aa2ac50"
+  },
+  "supplemental_symlink_tests": {
+    "context": "SYSTEM elevated Windows process",
+    "passed": 2,
+    "separate_from_main_suite": true,
+    "source_evidence": {
+      "source": "native-admin-symlinks.log",
+      "source_sha256": "affe801938bc70dec2832c524cc4ea5bdd42f495c90b7ff5074b9604d2bffee4"
+    }
+  },
+  "camera_hardware_acceptance": "not_performed",
+  "ci_release_binaries": "Documented separately in Release validation.zip; no CI success or commit is asserted here",
+  "redaction": "Summary retains outcome fields and package hashes; omits absolute paths, user identities, process handles and screenshots. source_sha256 values describe original local evidence, not this derived JSON."
+}

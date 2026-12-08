@@ -14,7 +14,7 @@ Windows x64 桌面版支持 A7CR 研究 DAT 校验、已审阅 updater 的安装
 
 ## 验证范围
 
-验证在 Windows 11 ARM64 的 x64 兼容层和 GitHub Actions 的 Windows x64 环境分别执行，具体 OS/架构与命令以 validation ZIP 的 `environment.json`、`tests.stdout.txt` 和各项 JSON 记录为准。应用的 EXE、DLL 与 PYD 逐个检查为 AMD64；安装器自身可使用兼容的 32 位启动程序。
+验证在 Windows 11 ARM64 的 x64 兼容层和 GitHub Actions 的 Windows x64 环境分别执行。Release 的 validation ZIP 记录发布构建的 `environment.json`、`tests.stdout.txt` 和各项 JSON；本地 Windows 11、实际 UAC 与高 DPI 补充验收见 [Windows 软件验收记录](https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/WINDOWS-VALIDATION.zh-CN.md)。应用的 EXE、DLL 与 PYD 逐个检查为 AMD64；安装器自身可使用兼容的 32 位启动程序。
 
 测试包括 DAT 签名与全部加密块、Windows 互斥锁/ACL/重解析点、一次性请求与重放拒绝、实际冻结的引擎/GUI/任务程序、官方 DAT 校验、GUI 初始门禁、安装文件哈希一致性、拒绝覆盖非空安装目录，以及卸载后保留任务备份和用户新增文件。中文路径与输出编码也纳入检查。
 

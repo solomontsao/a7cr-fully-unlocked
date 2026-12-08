@@ -9,7 +9,8 @@ $dmg='A7CR-Firmware-Studio-1.0.0-rc1-macOS-arm64.dmg'
 & gh release download v1.0.0-rc1 --repo $repo --pattern $source --pattern $dmg --dir $Destination
 if ($LASTEXITCODE) { throw 'Unable to download the pinned private release inputs' }
 function RequireHash([string]$Path,[string]$Expected) {
-  if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "SHA-256 mismatch: $Path" }
+  $actual=(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+  if ($actual -ne $Expected) { throw "SHA-256 mismatch: $Path; expected=$Expected actual=$actual bytes=$((Get-Item -LiteralPath $Path).Length)" }
 }
 RequireHash (Join-Path $Destination $source) '8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9'
 RequireHash (Join-Path $Destination $dmg) '9277ffa7872abdcb047e85b99169b86eb613dd6de104e04083d239314f2e338c'
@@ -35,7 +36,22 @@ if ($dat.Count -ne 1) { throw 'Expected exactly one official DAT in the verified
 RequireHash $dat[0].FullName '6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128'
 Copy-Item -LiteralPath $dat[0].FullName -Destination (Join-Path $Destination 'BODYDATA-2.01.DAT')
 $nsis=Join-Path $Destination 'nsis-3.13.zip'
-Invoke-WebRequest -Uri 'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip' -OutFile $nsis
-RequireHash $nsis 'ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8'
+$nsisReady=$false
+# SourceForge's geographic redirect can return an HTML landing page to CI.
+# Retry through its official mirror, accepting only the same pinned archive.
+$nsisUrls=@(
+  'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip',
+  'https://twds.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip'
+)
+foreach ($url in $nsisUrls) {
+  try {
+    & curl.exe --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 120 --output $nsis $url
+    if ($LASTEXITCODE) { throw "NSIS download failed ($LASTEXITCODE): $url" }
+    RequireHash $nsis 'ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8'
+    $nsisReady=$true
+    break
+  } catch { Write-Warning $_.Exception.Message }
+}
+if (-not $nsisReady) { throw 'No official NSIS mirror supplied the pinned archive; nothing was executed or extracted.' }
 Expand-Archive -LiteralPath $nsis -DestinationPath $Destination
 Write-Output 'Verified original firmware, updater assets and NSIS compiler are ready.'
