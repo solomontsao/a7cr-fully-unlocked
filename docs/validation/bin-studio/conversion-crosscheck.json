@@ -1,0 +1,619 @@
+{
+  "pinned_upstream_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+  "random_preview_sample_count": 10000,
+  "preview_max_abs_difference": 0.0,
+  "upstream_packing_and_three_fits_byte_identical": true,
+  "colour_space_roundtrip_max_errors": {
+    "srgb": 0.0,
+    "linear-srgb": 1.6653345369377348e-16,
+    "rec709": 3.3306690738754696e-16,
+    "gamma24-rec709": 1.6653345369377348e-16,
+    "display-p3": 3.4395229719930143e-15,
+    "adobe-rgb": 1.8665624601510444e-15,
+    "slog3-sgamut3cine": 6.557254739192331e-15,
+    "slog3-sgamut3": 8.555656183517613e-15
+  },
+  "profiles": {
+    "affine": {
+      "metrics": {
+        "rgb_mae": 4.424389568336832e-06,
+        "rgb_rmse": 4.593450411191324e-05,
+        "p95_abs_rgb": 8.326672684688674e-17,
+        "max_abs_rgb": 0.0011518506218327618,
+        "rgb_mae_8bit": 0.001128219339925892,
+        "p95_abs_rgb_8bit": 2.123301534595612e-14,
+        "max_abs_rgb_8bit": 0.29372190856735425
+      },
+      "no_effect_baseline": {
+        "rgb_mae": 0.028216038601106736,
+        "rgb_rmse": 0.02865823306106386,
+        "p95_abs_rgb": 0.03210360449415672,
+        "max_abs_rgb": 0.03210360449415675,
+        "rgb_mae_8bit": 7.195089843282218,
+        "p95_abs_rgb_8bit": 8.186419146009964,
+        "max_abs_rgb_8bit": 8.186419146009971
+      },
+      "quality": {
+        "coefficient_min": -2,
+        "coefficient_max": 8,
+        "saturated_coefficients": 0,
+        "saturated_fraction": 0.0,
+        "target_clipped_components": 199,
+        "target_components": 13083,
+        "clipped_fraction": 0.015210578613467859,
+        "clipping_scope": "Final reference RGB only; DCP internal clamps are part of its renderer"
+      },
+      "warnings": [
+        "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+        "参考输出存在超出 sRGB 0..1 的分量，拟合目标已裁切。"
+      ],
+      "model_scope": "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+      "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+      "model_source_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+      "actual_camera_accuracy_verified": false,
+      "metrics_scope": "Quantized table at 100% strength; synthetic holdout; excludes response-model error",
+      "fit": {
+        "converged": true,
+        "epochs": 1,
+        "max_coordinate_update": 1.4210854715202004e-14,
+        "selected_smoothness": 10.0,
+        "seed": 251100,
+        "counts": {
+          "train": 14048,
+          "selection": 2048,
+          "test_random": 4096,
+          "test_gray": 257,
+          "test_boundary": 8,
+          "test_total": 4361
+        },
+        "selection_trials": [
+          {
+            "smoothness": 0.1,
+            "metrics": {
+              "rgb_mae": 0.00018885483816441476,
+              "rgb_rmse": 0.0005146810606573301,
+              "p95_abs_rgb": 0.0010968492488777433,
+              "max_abs_rgb": 0.004934668650312557,
+              "rgb_mae_8bit": 0.048157983731925764,
+              "p95_abs_rgb_8bit": 0.2796965584638245,
+              "max_abs_rgb_8bit": 1.2583405058297021
+            },
+            "convergence": {
+              "epochs": 1,
+              "max_coordinate_update": 5.39124300757976e-13,
+              "converged": true
+            }
+          },
+          {
+            "smoothness": 1.0,
+            "metrics": {
+              "rgb_mae": 0.00013441558053145302,
+              "rgb_rmse": 0.0003774148120265116,
+              "p95_abs_rgb": 0.0008606246562945026,
+              "max_abs_rgb": 0.003694099975266929,
+              "rgb_mae_8bit": 0.03427597303552052,
+              "p95_abs_rgb_8bit": 0.21945928735509818,
+              "max_abs_rgb_8bit": 0.9419954936930669
+            },
+            "convergence": {
+              "epochs": 1,
+              "max_coordinate_update": 3.019806626980426e-14,
+              "converged": true
+            }
+          },
+          {
+            "smoothness": 10.0,
+            "metrics": {
+              "rgb_mae": 4.823301099546348e-06,
+              "rgb_rmse": 4.849453814869062e-05,
+              "p95_abs_rgb": 5.551115123125783e-17,
+              "max_abs_rgb": 0.0012357214766497426,
+              "rgb_mae_8bit": 0.0012299417803843188,
+              "p95_abs_rgb_8bit": 1.4155343563970746e-14,
+              "max_abs_rgb_8bit": 0.31510897654568437
+            },
+            "convergence": {
+              "epochs": 1,
+              "max_coordinate_update": 1.4210854715202004e-14,
+              "converged": true
+            }
+          }
+        ]
+      },
+      "table_sha256": "5043aceeb5e0312592b23985c06ad7fbb5e3749ebe55eb108a49f183cdbe99ba",
+      "table_bytes": 1215,
+      "camera_io": false,
+      "schema": "a7cr-bin-studio-conversion/1",
+      "source": {
+        "kind": "cube",
+        "filename": "affine.cube",
+        "sha256": "567b1df960ff4d2b5856fc66b4ca961c233fabf4bf780c7580514e0f199e9e7a",
+        "bytes": 274566,
+        "title": "",
+        "cube_1d_size": null,
+        "cube_3d_size": 17,
+        "combined_shaper": false,
+        "interpolation": "tetrahedral-3d / linear-1d",
+        "domain": {
+          "3D": {
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "stored_min": [
+          0.03145434833812003,
+          0.03210360449415665,
+          0.02151937964657034
+        ],
+        "stored_max": [
+          1.03145434833812,
+          1.032103604494157,
+          1.02151937964657
+        ],
+        "input_output_spaces_not_encoded_in_cube": true
+      },
+      "strength": 1.0,
+      "input_space": "srgb",
+      "output_space": "srgb",
+      "strength_scope": "Fit and metrics are at 100%; project strength scales the stored signed coefficients without refitting"
+    },
+    "nonlinear": {
+      "metrics": {
+        "rgb_mae": 0.0065598538348311764,
+        "rgb_rmse": 0.014164268160961573,
+        "p95_abs_rgb": 0.027899014452808617,
+        "max_abs_rgb": 0.21918885477953298,
+        "rgb_mae_8bit": 1.67276272788195,
+        "p95_abs_rgb_8bit": 7.1142486854661975,
+        "max_abs_rgb_8bit": 55.89315796878091
+      },
+      "no_effect_baseline": {
+        "rgb_mae": 0.16812956426303036,
+        "rgb_rmse": 0.1832629755858986,
+        "p95_abs_rgb": 0.2483894717033242,
+        "max_abs_rgb": 0.25,
+        "rgb_mae_8bit": 42.87303888707274,
+        "p95_abs_rgb_8bit": 63.33931528434767,
+        "max_abs_rgb_8bit": 63.75
+      },
+      "quality": {
+        "coefficient_min": -64,
+        "coefficient_max": 63,
+        "saturated_coefficients": 34,
+        "saturated_fraction": 0.027983539094650206,
+        "target_clipped_components": 0,
+        "target_components": 13083,
+        "clipped_fraction": 0.0,
+        "clipping_scope": "Final reference RGB only; DCP internal clamps are part of its renderer"
+      },
+      "warnings": [
+        "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。"
+      ],
+      "model_scope": "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+      "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+      "model_source_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+      "actual_camera_accuracy_verified": false,
+      "metrics_scope": "Quantized table at 100% strength; synthetic holdout; excludes response-model error",
+      "fit": {
+        "converged": true,
+        "epochs": 37,
+        "max_coordinate_update": 7.885464836032696e-05,
+        "selected_smoothness": 0.1,
+        "seed": 251100,
+        "counts": {
+          "train": 14048,
+          "selection": 2048,
+          "test_random": 4096,
+          "test_gray": 257,
+          "test_boundary": 8,
+          "test_total": 4361
+        },
+        "selection_trials": [
+          {
+            "smoothness": 0.1,
+            "metrics": {
+              "rgb_mae": 0.006030925835910005,
+              "rgb_rmse": 0.012079142793787218,
+              "p95_abs_rgb": 0.026304441207475278,
+              "max_abs_rgb": 0.1280358586208621,
+              "rgb_mae_8bit": 1.5378860881570513,
+              "p95_abs_rgb_8bit": 6.707632507906196,
+              "max_abs_rgb_8bit": 32.64914394831983
+            },
+            "convergence": {
+              "epochs": 37,
+              "max_coordinate_update": 7.885464836032696e-05,
+              "converged": true
+            }
+          },
+          {
+            "smoothness": 1.0,
+            "metrics": {
+              "rgb_mae": 0.00798284885608413,
+              "rgb_rmse": 0.015230995130873611,
+              "p95_abs_rgb": 0.026917393163852332,
+              "max_abs_rgb": 0.12296779741262685,
+              "rgb_mae_8bit": 2.035626458301453,
+              "p95_abs_rgb_8bit": 6.863935256782344,
+              "max_abs_rgb_8bit": 31.356788340219847
+            },
+            "convergence": {
+              "epochs": 37,
+              "max_coordinate_update": 9.523332855820854e-05,
+              "converged": true
+            }
+          },
+          {
+            "smoothness": 10.0,
+            "metrics": {
+              "rgb_mae": 0.014899378710270998,
+              "rgb_rmse": 0.023557494065264337,
+              "p95_abs_rgb": 0.0340519936007235,
+              "max_abs_rgb": 0.14877840289423117,
+              "rgb_mae_8bit": 3.7993415711191045,
+              "p95_abs_rgb_8bit": 8.683258368184493,
+              "max_abs_rgb_8bit": 37.93849273802895
+            },
+            "convergence": {
+              "epochs": 39,
+              "max_coordinate_update": 9.088330134687794e-05,
+              "converged": true
+            }
+          }
+        ]
+      },
+      "table_sha256": "25b4cd01f87bbbedcbbf65739716028ab9e15ab55af0cb6b4be36de6474903fd",
+      "table_bytes": 1215,
+      "camera_io": false,
+      "schema": "a7cr-bin-studio-conversion/1",
+      "source": {
+        "kind": "cube",
+        "filename": "nonlinear.cube",
+        "sha256": "bbbc16f9f3009699edc66879fcb6b51c07f54c3de93096993f4e9fec765a9aa7",
+        "bytes": 211564,
+        "title": "",
+        "cube_1d_size": null,
+        "cube_3d_size": 17,
+        "combined_shaper": false,
+        "interpolation": "tetrahedral-3d / linear-1d",
+        "domain": {
+          "3D": {
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "stored_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stored_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "input_output_spaces_not_encoded_in_cube": true
+      },
+      "strength": 1.0,
+      "input_space": "srgb",
+      "output_space": "srgb",
+      "strength_scope": "Fit and metrics are at 100%; project strength scales the stored signed coefficients without refitting"
+    },
+    "extreme": {
+      "metrics": {
+        "rgb_mae": 0.2954663377838398,
+        "rgb_rmse": 0.364812529937664,
+        "p95_abs_rgb": 0.6938661474187403,
+        "max_abs_rgb": 1.0,
+        "rgb_mae_8bit": 75.34391613487915,
+        "p95_abs_rgb_8bit": 176.9358675917788,
+        "max_abs_rgb_8bit": 255.0
+      },
+      "no_effect_baseline": {
+        "rgb_mae": 0.48598991717734696,
+        "rgb_rmse": 0.5616323409589588,
+        "p95_abs_rgb": 0.9225265488028371,
+        "max_abs_rgb": 1.0,
+        "rgb_mae_8bit": 123.92742888022347,
+        "p95_abs_rgb_8bit": 235.24426994472347,
+        "max_abs_rgb_8bit": 255.0
+      },
+      "quality": {
+        "coefficient_min": -64,
+        "coefficient_max": 63,
+        "saturated_coefficients": 737,
+        "saturated_fraction": 0.6065843621399177,
+        "target_clipped_components": 0,
+        "target_components": 13083,
+        "clipped_fraction": 0.0,
+        "clipping_scope": "Final reference RGB only; DCP internal clamps are part of its renderer"
+      },
+      "warnings": [
+        "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+        "该外观超出小型机内网格的准确表达能力；模型色差较大。",
+        "较多系数触及 -64/63 边界；可降低项目中的滤镜强度。"
+      ],
+      "model_scope": "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+      "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+      "model_source_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+      "actual_camera_accuracy_verified": false,
+      "metrics_scope": "Quantized table at 100% strength; synthetic holdout; excludes response-model error",
+      "fit": {
+        "converged": true,
+        "epochs": 45,
+        "max_coordinate_update": 8.170154700515297e-05,
+        "selected_smoothness": 0.1,
+        "seed": 251100,
+        "counts": {
+          "train": 14048,
+          "selection": 2048,
+          "test_random": 4096,
+          "test_gray": 257,
+          "test_boundary": 8,
+          "test_total": 4361
+        },
+        "selection_trials": [
+          {
+            "smoothness": 0.1,
+            "metrics": {
+              "rgb_mae": 0.29813167188979156,
+              "rgb_rmse": 0.3680824489189985,
+              "p95_abs_rgb": 0.6979942547725168,
+              "max_abs_rgb": 0.9595581034623618,
+              "rgb_mae_8bit": 76.02357633189685,
+              "p95_abs_rgb_8bit": 177.98853496699178,
+              "max_abs_rgb_8bit": 244.68731638290225
+            },
+            "convergence": {
+              "epochs": 45,
+              "max_coordinate_update": 8.170154700515297e-05,
+              "converged": true
+            }
+          },
+          {
+            "smoothness": 1.0,
+            "metrics": {
+              "rgb_mae": 0.2983997035569111,
+              "rgb_rmse": 0.3681078610541216,
+              "p95_abs_rgb": 0.6996108156692848,
+              "max_abs_rgb": 0.9571757539381175,
+              "rgb_mae_8bit": 76.09192440701233,
+              "p95_abs_rgb_8bit": 178.40075799566765,
+              "max_abs_rgb_8bit": 244.07981725421996
+            },
+            "convergence": {
+              "epochs": 54,
+              "max_coordinate_update": 8.624274157043033e-05,
+              "converged": true
+            }
+          },
+          {
+            "smoothness": 10.0,
+            "metrics": {
+              "rgb_mae": 0.29970251718330704,
+              "rgb_rmse": 0.36887154712343595,
+              "p95_abs_rgb": 0.6948233675243078,
+              "max_abs_rgb": 0.9521465590057476,
+              "rgb_mae_8bit": 76.4241418817433,
+              "p95_abs_rgb_8bit": 177.1799587186985,
+              "max_abs_rgb_8bit": 242.79737254646565
+            },
+            "convergence": {
+              "epochs": 63,
+              "max_coordinate_update": 9.854189703695226e-05,
+              "converged": true
+            }
+          }
+        ]
+      },
+      "table_sha256": "124f2416b73eea068b54b72254dc7d9640a8163178e8a1364e18453774565ea8",
+      "table_bytes": 1215,
+      "camera_io": false,
+      "schema": "a7cr-bin-studio-conversion/1",
+      "source": {
+        "kind": "cube",
+        "filename": "extreme.cube",
+        "sha256": "ab910a3d6e1db637a9ec237741fcda3794ebde9e294981656876e593b9ca5c08",
+        "bytes": 84982,
+        "title": "",
+        "cube_1d_size": null,
+        "cube_3d_size": 17,
+        "combined_shaper": false,
+        "interpolation": "tetrahedral-3d / linear-1d",
+        "domain": {
+          "3D": {
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "stored_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stored_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "input_output_spaces_not_encoded_in_cube": true
+      },
+      "strength": 1.0,
+      "input_space": "srgb",
+      "output_space": "srgb",
+      "strength_scope": "Fit and metrics are at 100%; project strength scales the stored signed coefficients without refitting"
+    },
+    "identity_dcp": {
+      "metrics": {
+        "rgb_mae": 1.1462557792902019e-16,
+        "rgb_rmse": 3.1530987660557206e-16,
+        "p95_abs_rgb": 3.885780586188048e-16,
+        "max_abs_rgb": 9.027500968983304e-15,
+        "rgb_mae_8bit": 2.9229522371900146e-14,
+        "p95_abs_rgb_8bit": 9.908740494779522e-14,
+        "max_abs_rgb_8bit": 2.3020127470907426e-12
+      },
+      "no_effect_baseline": {
+        "rgb_mae": 1.1462557792902019e-16,
+        "rgb_rmse": 3.1530987660557206e-16,
+        "p95_abs_rgb": 3.885780586188048e-16,
+        "max_abs_rgb": 9.027500968983304e-15,
+        "rgb_mae_8bit": 2.9229522371900146e-14,
+        "p95_abs_rgb_8bit": 9.908740494779522e-14,
+        "max_abs_rgb_8bit": 2.3020127470907426e-12
+      },
+      "quality": {
+        "coefficient_min": 0,
+        "coefficient_max": 0,
+        "saturated_coefficients": 0,
+        "saturated_fraction": 0.0,
+        "target_clipped_components": 4,
+        "target_components": 13083,
+        "clipped_fraction": 0.0003057402736375449,
+        "clipping_scope": "Final reference RGB only; DCP internal clamps are part of its renderer"
+      },
+      "warnings": [
+        "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+        "参考输出存在超出 sRGB 0..1 的分量，拟合目标已裁切。",
+        "DCP 仅提取 LookTable 和 ProfileToneCurve 外观；未移植传感器矩阵、HueSat 校准或完整 Adobe RAW 流程。"
+      ],
+      "model_scope": "既有研究的 BT.601 坐标假设与 A7C II 历史响应近似；仅拟合 1215 字节网格，不含原生矩阵/CC1/Gamma，也不是 A7CR 实测色彩标定。",
+      "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+      "model_source_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+      "actual_camera_accuracy_verified": false,
+      "metrics_scope": "Quantized table at 100% strength; synthetic holdout; excludes response-model error",
+      "fit": {
+        "converged": true,
+        "epochs": 0,
+        "max_coordinate_update": 0.0,
+        "selected_smoothness": 0.0,
+        "seed": 251100,
+        "counts": {
+          "train": 14048,
+          "selection": 2048,
+          "test_random": 4096,
+          "test_gray": 257,
+          "test_boundary": 8,
+          "test_total": 4361
+        },
+        "selection_trials": []
+      },
+      "table_sha256": "e27e5eb93a24a2d866e30bf027e4f0c3da9fae8968cf5eb69446e7f668356164",
+      "table_bytes": 1215,
+      "camera_io": false,
+      "schema": "a7cr-bin-studio-conversion/1",
+      "source": {
+        "kind": "dcp",
+        "filename": "identity-tone.dcp",
+        "sha256": "c5fb0bd7d1fec489e12b3f598a142157739bfc3a91bd2ad8ec42d6550fdfb000",
+        "bytes": 42,
+        "profile_name": "",
+        "camera_model": "",
+        "look_dimensions": null,
+        "tone_points": 2,
+        "look_value_encoding": "linear",
+        "stored_look_encoding": 0,
+        "encoding_ignored_for_2_5d": false,
+        "applied_stages": [
+          "ProfileToneCurve"
+        ],
+        "ignored_calibration_tags": [],
+        "ignored_processing_tags": [],
+        "observed_tag_ids": [
+          50940
+        ],
+        "applied_tag_ids": [
+          50940
+        ],
+        "validated_tag_ids": [],
+        "unapplied_tag_ids": [],
+        "unknown_tag_ids": [],
+        "dynamic_range": {
+          "present": false,
+          "range": "sdr",
+          "version": null,
+          "hint_max_output_value": null
+        },
+        "working_space": "linear ProPhoto RGB D50",
+        "reference_bridge": "colourimetric sRGB D65 to linear ProPhoto D50; not a camera inverse",
+        "full_adobe_renderer": false
+      },
+      "strength": 1.0,
+      "input_space": "srgb",
+      "output_space": "srgb",
+      "strength_scope": "Fit and metrics are at 100%; project strength scales the stored signed coefficients without refitting"
+    }
+  },
+  "camera_io": false,
+  "actual_camera_colour_verified": false,
+  "upstream_files_sha256": {
+    "src/looks/looktool/native.py": "e41989f32177c5497615ee469d03b4e436ac7644e333fbd8018891928729d73b",
+    "src/looks/looktool/color.py": "9e10acd650113739a12d93c5e6095aca56f3f4a214005a73169227db221df32d",
+    "src/looks/assets/rendering-model-v1.json": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805"
+  },
+  "local_environment": {
+    "python": "3.12",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "os": "macOS arm64"
+  },
+  "core_tests_passed": 69,
+  "existing_gui_and_project_tests_passed": 51,
+  "independent_real_gui_conversion_tests_passed": 2,
+  "final_combined_tests_passed": 127,
+  "cross_review_findings": [
+    {
+      "id": "pending-label-commit-on-failed-conversion",
+      "status": "fixed-and-retested",
+      "bin_unchanged_after_failure": true
+    },
+    {
+      "id": "non-dictionary-report-metrics-crash",
+      "status": "fixed-and-retested",
+      "crashed_after_fix": false
+    }
+  ],
+  "original_example_tests_passed": 5,
+  "original_example_inputs": {
+    "identity.cube": {
+      "bytes": 503,
+      "sha256": "2feded7630f6bd9ab2982f69c7922670434adc590177fb73dd82d2b3a0ea6f24"
+    },
+    "mild-warm.cube": {
+      "bytes": 28623,
+      "sha256": "1d43eb32be654c70622a4192a65604a4c8ca91a906ea7347c933ccaeede07dc6"
+    },
+    "appearance-look-tone.dcp": {
+      "bytes": 368,
+      "sha256": "5b16ac35ff901f569c1e9c7b33d47ac74fc25ba31b8f4c8bddc6fd224af275e1"
+    }
+  },
+  "source_zip_actual_bin_fixture": {
+    "path": "bin_studio/assets/default-A7CR6.BIN",
+    "matches_research_2_51_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+  "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+  "fixture_manifest_sha256": "2096bb1193efcdbeaf81758fc0ba21173f1a20f007acbf17fdc7bb087df9b4fe",
+  "runs": [
+    {
+      "case": "Studio v7",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4934,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 40000,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "case": "identical v7 cold boot",
+      "result": {
+        "status": 0,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1142,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 40000,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "case": "same project legacy v6",
+      "result": {
+        "status": 0,
+        "changed": 2,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 2140,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 40000,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 19440,
+        "peak_extra_inodes": 4,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 12,
+        "derived_icons": 12,
+        "cp_tables": 6
+      }
+    },
+    {
+      "case": "return to v7",
+      "result": {
+        "status": 0,
+        "changed": 2,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 2146,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 40000,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 19440,
+        "peak_extra_inodes": 4,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    }
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Published ARM64 code; extracted resources; in-memory OS/SD model. Not physical camera acceptance."
+}

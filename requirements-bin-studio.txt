@@ -1,0 +1,7 @@
+# Runtime dependencies for A7CR BIN Studio (Python 3.12).
+# Essentials provides QtCore, QtGui and QtWidgets without unrelated Qt Addons.
+PySide6-Essentials==6.12.1
+shiboken6==6.12.1
+numpy==2.5.5
+scipy==1.18.1
+Pillow==13.0.0

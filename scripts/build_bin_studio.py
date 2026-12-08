@@ -1,0 +1,196 @@
+"""Build BIN Studio on its native OS; actual frozen GUI and package checks are mandatory."""
+from __future__ import annotations
+import argparse
+from datetime import datetime, timezone
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urljoin
+import re
+from PIL import Image, ImageDraw
+from packaging.requirements import Requirement
+from bin_studio_release import *
+
+
+def check_dependencies():
+    for filename in ('requirements-bin-studio.txt', 'requirements-bin-studio-build.txt'):
+        for line in (ROOT / filename).read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith(('#', '-r')):
+                continue
+            requirement = Requirement(line)
+            if requirement.marker is None or requirement.marker.evaluate():
+                require(importlib.metadata.version(requirement.name) in requirement.specifier,
+                        'Installed dependency differs from the lock: ' + requirement.name)
+
+
+def create_icon(folder):
+    image = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0)); draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((36, 36, 988, 988), radius=210, fill='#172536')
+    colors = ('#6eb7e8', '#e79b81', '#e1c76a', '#86bc98', '#a79bd9', '#63c6c0')
+    for index, color in enumerate(colors):
+        col, row = index % 3, index // 3
+        x, y = 170 + col * 235, 245 + row * 270
+        draw.rounded_rectangle((x, y, x + 214, y + 234), radius=42, fill=color)
+        draw.rounded_rectangle((x + 35, y + 38, x + 179, y + 151), radius=20, fill='#243b51')
+        draw.rounded_rectangle((x + 35, y + 176, x + 126, y + 190), radius=7, fill='#ffffff')
+    png = folder / 'AppIcon.png'; image.save(png)
+    ico = folder / 'AppIcon.ico'; image.save(ico, sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])
+    icns = folder / 'AppIcon.icns'; image.save(icns)
+    return icns if sys.platform == 'darwin' else ico
+
+
+def write_spec(scratch, resources, icon, is_mac):
+    name = APP_NAME
+    spec = f'''from PyInstaller.utils.hooks import collect_data_files
+
+datas = collect_data_files('bin_studio')
+datas += [({str(resources / 'build-info.json')!r}, 'bin_studio'),
+          ({str(resources / 'licenses')!r}, 'licenses'),
+          ({str(resources / 'docs')!r}, 'docs')]
+a = Analysis([{str(ROOT / 'scripts/bin_studio_entry.py')!r}], pathex=[{str(ROOT)!r}],
+             binaries=[], datas=datas, hiddenimports=[], hookspath=[],
+             excludes=['tkinter', 'PyQt5', 'PyQt6', 'PySide2', 'PySide6.QtQml',
+                       'PySide6.QtQuick', 'PySide6.QtWebEngineCore'], noarchive=False)
+pyz = PYZ(a.pure)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name={name!r},
+          debug=False, bootloader_ignore_signals=False, strip=False, upx=False,
+          console=False, icon={str(icon)!r},
+          version={str(resources / "windows-version.txt")!r} if not {is_mac!r} else None,
+          target_arch={'arm64'!r} if {is_mac!r} else None, codesign_identity=None)
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name={name!r})
+'''
+    if is_mac:
+        spec += f'''app = BUNDLE(coll, name={name + '.app'!r}, icon={str(icon)!r},
+             bundle_identifier='local.a7cr.binstudio',
+             info_plist={{'CFBundleShortVersionString': '1.0.0', 'CFBundleVersion': '1.0.0',
+                          'A7CRBINStudioVersion': {VERSION!r}, 'LSMinimumSystemVersion': '14.0',
+                          'NSHighResolutionCapable': True,
+                          'LSApplicationCategoryType': 'public.app-category.photography'}})
+'''
+    target = scratch / 'bin-studio.spec'; target.write_text(spec, encoding='utf-8')
+    return target
+
+
+def build(args):
+    is_mac = sys.platform == 'darwin'
+    require(is_mac or sys.platform == 'win32', 'Use native macOS or Windows to build this release')
+    require(sys.version_info[:2] == (3,12), 'The locked build uses CPython 3.12')
+    require(platform.machine() == 'arm64' if is_mac else platform.machine().lower() in ('amd64', 'x86_64'),
+            'Use native Apple Silicon or Windows x64, not cross-compilation')
+    if not is_mac:
+        require(pe_machine(sys.executable) == 0x8664, 'Python must be native Windows x64')
+        require(args.makensis is not None and Path(args.makensis).is_file(), 'The pinned NSIS compiler is required')
+    check_dependencies()
+    sys.path.insert(0, str(ROOT))
+    from bin_studio import __version__
+    require(__version__ == VERSION, 'Build and application versions differ')
+    commit, dirty = source_identity(args.allow_dirty)
+    out = Path(args.output).resolve(); out.mkdir(parents=True, exist_ok=False)
+    evidence = out / 'validation'; evidence.mkdir()
+    scratch = out / 'scratch'; scratch.mkdir()
+    resources = scratch / 'resources'; resources.mkdir()
+    license_report = distribution_licenses(resources / 'licenses')
+    if not is_mac:
+        nsis_license = Path(args.makensis).parent / 'COPYING'
+        require(nsis_license.is_file(), 'Pinned NSIS license is missing')
+        shutil.copyfile(nsis_license, resources / 'licenses/NSIS.txt')
+    docs = resources / 'docs'; docs.mkdir()
+    for name in DOCS:
+        text = (ROOT / 'docs' / name).read_text(encoding='utf-8')
+        require('TODO' not in text, 'Unfinished usage document: ' + name)
+        portable = re.sub(r'\]\(([^)]+)\)', lambda m: '](' + urljoin(
+            f'https://github.com/{REPOSITORY}/blob/{TAG}/docs/', m[1]) + ')', text)
+        (docs / name).write_text(portable, encoding='utf-8')
+        (docs / name.replace('.md','.txt')).write_text(portable, encoding='utf-8-sig')
+    label = 'macOS-arm64' if is_mac else 'Windows-x64'
+    info = {'app_version': VERSION, 'source_commit': commit, 'source_dirty': dirty, 'platform': label,
+            'python': platform.python_version(), 'camera_io': False}
+    save(resources / 'build-info.json', info)
+    save(evidence / 'environment.json', {**info, 'os': platform.platform(), 'architecture': platform.machine(),
+         'dependencies': license_report, 'utc': datetime.now(timezone.utc).isoformat()})
+    command([sys.executable, '-m', 'pip', 'freeze'], evidence, 'dependencies')
+    test_files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'tests').glob('test_bin*.py'))
+    require(len(test_files) >= 3, 'Conversion, project, GUI and delivery tests must be present')
+    test_env = dict(os.environ, QT_QPA_PLATFORM='offscreen', PYTHONUTF8='1')
+    tests = command([sys.executable, '-m', 'pytest', '-q', *test_files, '--junitxml', evidence / 'pytest.xml'],
+                    evidence, 'tests', timeout=1800, env=test_env)
+    test_result = junit_result(evidence / 'pytest.xml')
+    pytest_summary = next((line for line in reversed(tests.stdout.decode('utf-8', errors='replace').splitlines())
+                           if ' passed' in line), '')
+    if not is_mac:
+        (resources / 'windows-version.txt').write_text('''VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(1,0,0,1), prodvers=(1,0,0,1), mask=0x3f, flags=2,
+                   OS=0x40004, fileType=1, subtype=0, date=(0,0)),
+  kids=[StringFileInfo([StringTable('040904B0', [
+    StringStruct('ProductName', 'A7CR BIN Studio'),
+    StringStruct('FileDescription', 'A7CR six-slot BIN authoring tool'),
+    StringStruct('FileVersion', '1.0.0-rc1'),
+    StringStruct('ProductVersion', '1.0.0-rc1'),
+    StringStruct('OriginalFilename', 'A7CR BIN Studio.exe')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])])
+''', encoding='utf-8')
+    icon = create_icon(resources)
+    spec = write_spec(scratch, resources, icon, is_mac)
+    command([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--distpath', out / 'frozen',
+             '--workpath', scratch / 'pyinstaller', spec], evidence, 'pyinstaller', timeout=1800)
+    app = out / 'frozen' / (APP_NAME + ('.app' if is_mac else ''))
+    dist = out / 'distribution'; dist.mkdir()
+    prefix = f'A7CR-BIN-Studio-{VERSION}-{label}'
+    dmg = None
+    if is_mac:
+        command(['/usr/bin/codesign', '--force', '--deep', '--sign', '-', app], evidence, 'adhoc-sign')
+        stage = scratch / 'dmg'; stage.mkdir()
+        command(['/usr/bin/ditto', app, stage / app.name], evidence, 'dmg-stage-copy')
+        (stage / 'Applications').symlink_to('/Applications')
+        shutil.copyfile(docs / 'BIN-STUDIO.zh-CN.txt', stage / '使用说明.txt')
+        dmg = dist / (prefix + '.dmg')
+        command(['/usr/bin/hdiutil', 'create', '-volname', APP_NAME, '-srcfolder', stage,
+                 '-format', 'UDZO', dmg], evidence, 'dmg-create', timeout=900)
+    else:
+        save(app / 'PACKAGE-MANIFEST.json', snapshot(app))
+    from verify_bin_studio_package import verify
+    verified = verify(app, evidence / 'package', source_commit=commit, dmg=dmg)
+    installer_report = None
+    if not is_mac:
+        portable = dist / (prefix + '-portable.zip')
+        zip_files(portable, [(p, APP_NAME + '/' + p.relative_to(app).as_posix())
+                            for p in app.rglob('*') if p.is_file()])
+        installation, deletion = nsis_manifests(app, scratch)
+        setup = dist / (prefix + '-Setup.exe')
+        command([args.makensis, '/INPUTCHARSET', 'UTF8', '/V3', f'/DINSTALL_MANIFEST={installation}',
+                 f'/DDELETE_MANIFEST={deletion}', f'/DOUTPUT_FILE={setup}', f'/DICON_FILE={icon}',
+                 ROOT / 'scripts/bin_studio_installer.nsi'], evidence, 'nsis', timeout=900)
+        require(pe_machine(setup) in (0x14c, 0x8664), 'Installer is not a Windows executable')
+        from verify_bin_studio_install import verify_install
+        installer_report = verify_install(setup, app, evidence / 'installer', source_commit=commit)
+    tree = source_manifest()
+    provenance = {**info, 'source_tree': tree, 'test_files': test_files, 'tests': test_result,
+                  'pytest_summary': pytest_summary, 'camera_io': False, 'hardware_acceptance': 'pending'}
+    save(evidence / 'provenance.json', provenance)
+    save(evidence / 'result.json', {'ok': True, **info, 'tests': test_result, 'pytest_summary': pytest_summary,
+         'package_verification': verified, 'installer_verification': installer_report,
+         'camera_io': False, 'hardware_acceptance': 'pending'})
+    zip_files(dist / f'A7CR-BIN-Studio-{VERSION}-source.zip',
+              [(ROOT / name, 'A7CR-BIN-Studio-source/' + name) for name in tree])
+    zip_files(dist / (prefix + '-validation.zip'),
+              [(p, p.relative_to(evidence).as_posix()) for p in evidence.rglob('*') if p.is_file()])
+    shutil.copyfile(docs / 'BIN-STUDIO.zh-CN.txt', dist / 'BIN-STUDIO-USAGE.zh-CN.txt')
+    (dist / 'SHA256SUMS.txt').write_text(''.join(f'{digest(p)}  {p.name}\n'
+         for p in sorted(dist.iterdir()) if p.is_file()), encoding='utf-8')
+    print(json.dumps({'ok': True, 'version': VERSION, 'platform': label, 'source_commit': commit,
+                      'source_dirty': dirty, 'distribution': str(dist)}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--makensis', type=Path)
+    parser.add_argument('--allow-dirty', action='store_true', help='Local development only; never publish this evidence')
+    build(parser.parse_args())

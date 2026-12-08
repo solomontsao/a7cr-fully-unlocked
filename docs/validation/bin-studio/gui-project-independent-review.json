@@ -1,0 +1,98 @@
+{
+  "schema": "a7cr-bin-studio-gui-project-review/1",
+  "ok": true,
+  "reviewer": "bin_desktop",
+  "base_commit": "8235d2f8af431a598310ef2f68af22b56bcf4847",
+  "source_state": "Working implementation before final release commit; file hashes below bind this local review. Final native CI must bind its actual clean commit.",
+  "reviewed_files_sha256": {
+    "bin_studio/gui.py": "0ac39ccb3054bc638da0b7a997450292c53c90a13bee84188c4715c475faadb2",
+    "bin_studio/project.py": "e8c3972ee989bc475cf202de844b0a610becb0ada38e904e4b9050244ce11765",
+    "bin_studio/icons.py": "a8ad8cf2d2c59d32189ac32e374ecc5875ec5f46a8baee80aedf2adad5190e16",
+    "tests/test_bin_studio_gui.py": "6391df62a5388440d9705e69e06ac2e507e0cd05e81b6b60b6e8b8c2e0ab5b57",
+    "tests/test_bin_project_review.py": "072469f5b1b92de0c8134fb2d45f9b362f4dabb86e7a290ff278fe14cac2fe70",
+    "tests/test_bin_studio_project.py": "7a6685af21802d7185a3f4f8d2417e8394204a96af51afd04d652136aaf5edae"
+  },
+  "pytest": {
+    "gui_events": 18,
+    "independent_project_cases": 19,
+    "original_project_cases": 33,
+    "aggregate": {
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "509745376cfda96636ea4f638bc8fb3ff118e8a072b36303380b16b1e5c21444"
+  },
+  "fixed_findings": [
+    {
+      "problem": "Unsupported-hardlink fallback could retain a new truncated output after write/fsync failure.",
+      "resolution": "Only the newly created regular file with the captured device/inode identity is removed on error; an external replacement or exclusive-create race is preserved.",
+      "verified": "Injected partial write, destination fsync, different-owner replacement, exclusive-create race and staging fsync failures. Fallback is not advertised as atomically visible."
+    },
+    {
+      "problem": "Nested integer metadata keys and tuple values could silently change Python types through JSON save/load.",
+      "resolution": "Recursive JSON-native validation rejects nested non-string keys, tuple, nonfinite values and recursive structures before changing a slot.",
+      "verified": "Both source and report metadata paths; full prior slot state and revision unchanged."
+    },
+    {
+      "problem": "Starting a conversion with pending label edits could commit labels before a later import error/cancellation.",
+      "resolution": "A deep snapshot validates drafts; final name, code, table, metadata and four icons are committed with one Project.apply_conversion only after successful work.",
+      "verified": "Failed real CUBE import, cancelled result returned by instrumented backend, successful single-revision commit."
+    },
+    {
+      "problem": "Generic valid-JSON report fields could crash the GUI when metrics/quality/warnings had unexpected types.",
+      "resolution": "Type and finite-range guards show an unavailable-metric state; raw report remains available.",
+      "verified": "String/list/boolean/dictionary wrong shapes, huge integer, untrusted markup-like filename displayed literally."
+    },
+    {
+      "problem": "The native self-test used QTest.qWait in a Python-thread polling loop, causing observed GIL contention and a stalled test.",
+      "resolution": "The harness pumps Qt events then yields through time.sleep. Normal application execution continues using app.exec.",
+      "verified": "First owned test process was stopped after sampling; the same native Cocoa source self-test then completed all ten checks. No pass is claimed for the stopped run."
+    },
+    {
+      "problem": "Explicit Update Four-View Labels did nothing when an imported BIN retained the same metadata but different icon artwork.",
+      "resolution": "The explicit button forces four-view regeneration; implicit save/export or slot-change label application remains a no-op when metadata is unchanged.",
+      "verified": "A real Qt button event replaces all four imported blank views with the same current code, preserves other slots, increments once; prior save/export preserve exact imported bytes."
+    }
+  ],
+  "native_source_smoke": {
+    "ok": true,
+    "app_version": "1.0.0-rc1",
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "qt_version": "6.12.1",
+    "qt_platform": "cocoa",
+    "frozen": false,
+    "camera_io": false,
+    "model_scope": "offline approximation",
+    "checks": {
+      "window_created": true,
+      "six_slots_visible": true,
+      "metadata_and_four_icons_updated": true,
+      "cube_conversion_completed": true,
+      "dcp_conversion_completed": true,
+      "failed_import_preserved_slot": true,
+      "project_saved_and_reopened": true,
+      "bin_exported_and_reparsed": true,
+      "preview_rendered": true,
+      "screenshot_saved": true
+    },
+    "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c"
+  },
+  "native_source_smoke_artifacts": {
+    "result.json": "9c6dcefc5680f3b6bfa0a7be358b8ee1a9b91859a92377faa9aa71abc0f60b89",
+    "gui.png": "bbf1eeef92e0a536c6aad076a3aa19db87ff3d0a82f9d59d91616f8456f0a37a",
+    "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+    "project.a7crproject": "46eee33faae81eab6508462f69c04b586737dafde699f985ed8a417a3c960f90"
+  },
+  "visual_review": "Chinese UI, six slots, four generated TEST labels, original/model preview, actual-source and model-scope text were inspected in native Cocoa screenshot. Narrow windows use a scrollable editor.",
+  "limits": [
+    "This local review is not the frozen release application acceptance.",
+    "Filesystem fault injection used ordinary host temporary files; no physical SD or real exFAT media was touched.",
+    "Preview and reported fitting error are model approximations, not camera measurements.",
+    "Windows packaged GUI and installer require separate native CI evidence."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

@@ -1,0 +1,116 @@
+"""Release-gate regression checks. Synthetic archives are never native evidence."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+import zipfile
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from bin_studio_release import (VERSION, included_source, junit_result, nsis_manifests,
+                               nsis_literal, zip_files)
+from publish_bin_studio import safe_members, unpack_distribution, inspect_native, publish
+
+
+def test_source_manifest_includes_both_workflows_and_excludes_firmware():
+    assert included_source('.github/workflows/bin-studio.yml')
+    assert included_source('.github/workflows/publish-bin-studio.yml')
+    assert included_source('bin_studio/examples/synthetic.cube')
+    assert included_source('docs/validation/bin-studio/worker_replay.py')
+    assert not included_source('engine/device.py')
+    assert not included_source('research/sd-lut/2.51/BODYDATA.DAT')
+
+
+@pytest.mark.parametrize('attrs', ['tests="0"', 'tests="1" failures="1"',
+                                  'tests="1" errors="1"', 'tests="1" skipped="1"'])
+def test_no_empty_failed_or_skipped_junit_can_pass(tmp_path, attrs):
+    report = tmp_path / 'junit.xml'
+    report.write_text(f'<testsuites><testsuite {attrs}><testcase name="synthetic"/></testsuite></testsuites>')
+    with pytest.raises(ValueError): junit_result(report)
+
+
+def test_junit_counts_are_read_not_hardcoded(tmp_path):
+    report = tmp_path / 'junit.xml'
+    report.write_text('<testsuites><testsuite tests="2" failures="0" errors="0" skipped="0">'
+                      '<testcase name="a"/><testcase name="b"/></testsuite></testsuites>')
+    assert junit_result(report) == dict(tests=2,failures=0,errors=0,skipped=0,xml_testcase_elements=2)
+
+
+@pytest.mark.parametrize('member', ['../escape', '/absolute', 'a/../escape', 'a//normalized', 'a\\b'])
+def test_publisher_rejects_unsafe_zip_names(tmp_path, member):
+    path = tmp_path / 'input.zip'
+    with zipfile.ZipFile(path, 'w') as archive: archive.writestr(member, b'never executable')
+    with zipfile.ZipFile(path) as archive:
+        with pytest.raises(ValueError): safe_members(archive)
+
+
+def test_publisher_rejects_archive_symlink(tmp_path):
+    path = tmp_path / 'input.zip'; member = zipfile.ZipInfo('escape')
+    member.create_system = 3; member.external_attr = 0o120777 << 16
+    with zipfile.ZipFile(path, 'w') as archive: archive.writestr(member, '../../outside')
+    with zipfile.ZipFile(path) as archive:
+        with pytest.raises(ValueError): safe_members(archive)
+
+
+def test_creator_never_overwrites_existing_archives(tmp_path):
+    target=tmp_path/'result.zip'; original=b'already exists';target.write_bytes(original)
+    source=tmp_path/'source.txt';source.write_text('test')
+    with pytest.raises(FileExistsError):zip_files(target,[(source,'source.txt')])
+    assert target.read_bytes()==original
+
+
+def _distribution(tmp_path, *, corrupt=False, extra=False):
+    prefix=f'A7CR-BIN-Studio-{VERSION}-macOS-arm64'
+    files={prefix+'-validation.zip':b'synthetic validation',prefix+'.dmg':b'synthetic image',
+           f'A7CR-BIN-Studio-{VERSION}-source.zip':b'synthetic source','BIN-STUDIO-USAGE.zh-CN.txt':b'usage'}
+    sums=''.join(hashlib.sha256(v).hexdigest()+'  '+k+'\n' for k,v in files.items())
+    if corrupt: files[prefix+'.dmg']=b'changed after manifest'
+    if extra:files['unexpected']=b'not allowed'
+    path=tmp_path/'distribution.zip'
+    with zipfile.ZipFile(path,'w') as archive:
+        for name,data in files.items():archive.writestr(name,data)
+        archive.writestr('SHA256SUMS.txt',sums)
+    return path
+
+
+@pytest.mark.parametrize('corrupt,extra',[(True,False),(False,True)])
+def test_distribution_rejects_tamper_or_unlisted_file(tmp_path,corrupt,extra):
+    archive=_distribution(tmp_path,corrupt=corrupt,extra=extra)
+    with pytest.raises(ValueError):unpack_distribution(archive,tmp_path/'out','macOS-arm64')
+
+
+def test_validation_rejects_falsely_successful_skipped_tests(tmp_path):
+    info={'source_commit':'a'*40,'source_dirty':False,'app_version':VERSION,
+          'platform':'macOS-arm64','camera_io':False,'hardware_acceptance':'pending','ok':True}
+    path=tmp_path/f'A7CR-BIN-Studio-{VERSION}-macOS-arm64-validation.zip'
+    with zipfile.ZipFile(path,'w') as archive:
+        archive.writestr('provenance.json',json.dumps(info))
+        archive.writestr('result.json',json.dumps(info))
+        archive.writestr('pytest.xml','<testsuites><testsuite tests="1" skipped="1">'
+                                     '<testcase name="synthetic"/></testsuite></testsuites>')
+    with pytest.raises(ValueError, match='failure or skip'):
+        inspect_native(tmp_path,'macOS-arm64','a'*40,{})
+
+
+def test_nsis_manifest_limits_removal_to_known_files(tmp_path):
+    app=tmp_path/'app';app.mkdir();internal=app/'_internal';internal.mkdir()
+    (app/'A7CR BIN Studio.exe').write_bytes(b'test payload')
+    (internal/'price$note.txt').write_text('test')
+    install,remove=nsis_manifests(app,tmp_path)
+    text=remove.read_text(encoding='utf-8-sig')
+    assert text.splitlines()==['Delete "$INSTDIR\\A7CR BIN Studio.exe"',
+        'Delete "$INSTDIR\\_internal\\price$$note.txt"','RMDir "$INSTDIR\\_internal"']
+    assert 'price$$note.txt' in install.read_text(encoding='utf-8-sig')
+    assert nsis_literal('a"$b')=='a$\\"$$b'
+    with pytest.raises(ValueError):nsis_literal('a\nb')
+
+
+def test_publication_names_alone_do_not_count_as_reviews(tmp_path,monkeypatch):
+    monkeypatch.setenv('GITHUB_REPOSITORY','solomontsao/a7cr-fully-unlocked')
+    request=tmp_path/'request.json'
+    request.write_text(json.dumps({'schema':'a7cr-bin-studio-publication-request-v1',
+        'version':VERSION,'tag':'bin-studio-v'+VERSION,'source_commit':'a'*40,
+        'build_run_id':123,'reviewers':['one','two','three'],'artifacts':{}}))
+    with pytest.raises(ValueError,match='bound review record'):
+        publish(request,tmp_path/'output')
+    assert not (tmp_path/'output').exists()
