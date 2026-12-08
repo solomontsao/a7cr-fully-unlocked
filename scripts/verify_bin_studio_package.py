@@ -77,17 +77,49 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
 
 
 def windows_identity(executable, evidence, name):
-    script = """$ErrorActionPreference='Stop'; $p=$env:BINSTUDIO_VERIFY_EXE;
-$v=(Get-Item -LiteralPath $p).VersionInfo; $s=Get-AuthenticodeSignature -LiteralPath $p;
+    # pwsh -> Python -> powershell.exe otherwise inherits PS7 module locations.
+    # Windows PowerShell must discover/import its own built-in modules instead.
+    environment = {k:v for k,v in os.environ.items()
+                   if k.casefold() not in ('psmodulepath', 'winpsmodulepath')}
+    powershell = Path(os.environ['SystemRoot']) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
+    require(powershell.is_file(), 'System Windows PowerShell is unavailable; signature verification cannot be skipped')
+    environment['BINSTUDIO_VERIFY_EXE'] = str(Path(executable).resolve())
+    evidence = Path(evidence); evidence.mkdir(parents=True, exist_ok=True)
+    save(evidence / (name + '-identity-environment.json'), {
+        'powershell_path': str(powershell),
+        'removed_inherited_module_paths': {k:v for k,v in os.environ.items()
+                                         if k.casefold() in ('psmodulepath', 'winpsmodulepath')},
+        'execution_policy_scope': 'child process only', 'execution_policy': 'Bypass'})
+    script = r"""$ErrorActionPreference='Stop'; $p=$env:BINSTUDIO_VERIFY_EXE;
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false);
+[Console]::Error.WriteLine(('PowerShell={0}; PSHOME={1}; PSModulePath={2}' -f $PSVersionTable.PSVersion,$PSHOME,$env:PSModulePath));
+$security=$PSHOME+'\Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1';
+$utility=$PSHOME+'\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1';
+Import-Module -Name $security -ErrorAction Stop;
+Import-Module -Name $utility -ErrorAction Stop;
+$c=Get-Command 'Microsoft.PowerShell.Security\Get-AuthenticodeSignature' -ErrorAction Stop;
+$v=[System.Diagnostics.FileVersionInfo]::GetVersionInfo($p);
+$s=Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $p -ErrorAction Stop;
 [ordered]@{file_version=$v.FileVersion; product_name=$v.ProductName;
-authenticode_status=$s.Status.ToString(); signer_present=($null -ne $s.SignerCertificate)} | ConvertTo-Json -Compress"""
-    captured = command(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script],
-                       evidence, name + '-identity', env=dict(os.environ, BINSTUDIO_VERIFY_EXE=str(Path(executable).resolve())))
+authenticode_status=$s.Status.ToString(); signer_present=($null -ne $s.SignerCertificate);
+powershell_version=$PSVersionTable.PSVersion.ToString(); powershell_home=$PSHOME;
+security_manifest=$security; security_module_name=$c.ModuleName; security_module_path=$c.Module.Path;
+module_path=$env:PSModulePath;
+process_execution_policy=(Microsoft.PowerShell.Security\Get-ExecutionPolicy -Scope Process).ToString();
+effective_execution_policy=(Microsoft.PowerShell.Security\Get-ExecutionPolicy).ToString()} |
+Microsoft.PowerShell.Utility\ConvertTo-Json -Compress"""
+    captured = command([powershell, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', script],
+                       evidence, name + '-identity', env=environment)
     report = json.loads(captured.stdout.decode('utf-8-sig'))
     require(report['file_version'] == VERSION and report['product_name'] == APP_NAME,
             'Actual Windows version resource differs')
     require(report['authenticode_status'] == 'NotSigned' and report['signer_present'] is False,
             'Expected explicit unsigned Windows release identity')
+    require(report['powershell_version'].startswith('5.1.')
+            and Path(report['powershell_home']) == powershell.parent
+            and report['security_module_name'] == 'Microsoft.PowerShell.Security'
+            and report['process_execution_policy'] == 'Bypass',
+            'Windows signature probe did not use the requested system PowerShell environment')
     return report
 
 

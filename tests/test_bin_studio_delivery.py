@@ -125,3 +125,55 @@ def test_publication_names_alone_do_not_count_as_reviews(tmp_path,monkeypatch):
     with pytest.raises(ValueError,match='bound review record'):
         publish(request,tmp_path/'output')
     assert not (tmp_path/'output').exists()
+
+
+def _identity_probe_fixture(tmp_path,monkeypatch,overrides=None):
+    """Mock the process transport only; do not label this a native signature test."""
+    from types import SimpleNamespace
+    import verify_bin_studio_package as package
+    system=tmp_path/'Windows';shell=system/'System32/WindowsPowerShell/v1.0/powershell.exe'
+    shell.parent.mkdir(parents=True);shell.write_bytes(b'synthetic system-shell placeholder')
+    executable=tmp_path/'app.exe';executable.write_bytes(b'synthetic application placeholder')
+    monkeypatch.setenv('SystemRoot',str(system))
+    monkeypatch.setenv('PSMODULEPATH','incompatible PowerShell 7 modules')
+    monkeypatch.setenv('WinPSModulePath','inherited parent module path')
+    report=dict(file_version=VERSION,product_name='A7CR BIN Studio',authenticode_status='NotSigned',
+                signer_present=False,powershell_version='5.1.20348.0',powershell_home=str(shell.parent),
+                security_module_name='Microsoft.PowerShell.Security',process_execution_policy='Bypass')
+    report.update(overrides or {})
+    calls=[]
+    def captured(argv,evidence,name,*,env):
+        calls.append((argv,env));return SimpleNamespace(stdout=json.dumps(report).encode())
+    monkeypatch.setattr(package,'command',captured)
+    return package,executable,shell,calls
+
+
+def test_windows_identity_isolates_system_powershell_without_mutating_parent(tmp_path,monkeypatch):
+    import os
+    package,executable,shell,calls=_identity_probe_fixture(tmp_path,monkeypatch)
+    result=package.windows_identity(executable,tmp_path/'evidence','application')
+    argv,environment=calls[0]
+    assert argv[0]==shell
+    assert argv[1:6]==['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-Command']
+    assert not any(k.casefold() in ('psmodulepath','winpsmodulepath') for k in environment)
+    assert os.environ['PSMODULEPATH']=='incompatible PowerShell 7 modules'
+    assert environment['BINSTUDIO_VERIFY_EXE']==str(executable.resolve())
+    assert result['authenticode_status']=='NotSigned'
+    assert (tmp_path/'evidence/application-identity-environment.json').is_file()
+
+
+@pytest.mark.parametrize('changed',[
+    {'file_version':'0.0.0'}, {'authenticode_status':'UnknownError'},
+    {'signer_present':True}, {'powershell_version':'7.5.0'},
+    {'security_module_name':'unexpected module'}, {'process_execution_policy':'Undefined'}])
+def test_windows_identity_never_turns_bad_probe_into_unsigned_success(tmp_path,monkeypatch,changed):
+    package,executable,shell,calls=_identity_probe_fixture(tmp_path,monkeypatch,changed)
+    with pytest.raises(ValueError):package.windows_identity(executable,tmp_path/'evidence','application')
+
+
+def test_windows_identity_module_error_propagates(tmp_path,monkeypatch):
+    package,executable,shell,calls=_identity_probe_fixture(tmp_path,monkeypatch)
+    def module_error(*args,**kwargs):raise RuntimeError('native module import failed')
+    monkeypatch.setattr(package,'command',module_error)
+    with pytest.raises(RuntimeError,match='module import failed'):
+        package.windows_identity(executable,tmp_path/'evidence','application')
