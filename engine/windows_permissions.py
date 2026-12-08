@@ -234,6 +234,25 @@ def _info(handle, kernel):
     return value
 
 
+def expanded_path(path, kernel=None):
+    """Expand existing 8.3 names without resolving a junction/symlink target.
+
+    GetFinalPathNameByHandle returns long names; a valid input may contain the
+    equivalent short spelling (for example the Windows TEMP/user directory).
+    GetLongPathName only expands directory-entry names, so a different final
+    target still fails the independent handle/path comparison below.
+    """
+    if kernel is None:
+        kernel, _ = _libraries()
+    kernel.GetLongPathNameW.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD)
+    kernel.GetLongPathNameW.restype = wintypes.DWORD
+    value = ctypes.create_unicode_buffer(32768)
+    length = kernel.GetLongPathNameW(os.path.abspath(path), value, len(value))
+    if not length or length >= len(value):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return Path(value.value.removeprefix("\\\\?\\"))
+
+
 @contextmanager
 def _file_handle(path, *, write=False, owner=False, read_data=False):
     """Open the object itself and keep it from being renamed while inspected."""
@@ -259,8 +278,10 @@ def _file_handle(path, *, write=False, owner=False, read_data=False):
         if not length or length >= len(name):
             raise ctypes.WinError(ctypes.get_last_error())
         actual = name.value.removeprefix("\\\\?\\")
-        if os.path.normcase(os.path.abspath(actual)) != os.path.normcase(os.path.abspath(path)):
-            raise ValueError("任务路径解析到其他位置；未更改权限。")
+        expected = expanded_path(path, kernel)
+        if os.path.normcase(os.path.abspath(actual)) != os.path.normcase(os.path.abspath(expected)):
+            raise ValueError("任务路径解析到其他位置；未更改权限。"
+                + f" requested={str(path)!r}; expanded={str(expected)!r}; resolved={actual!r}")
         yield handle, kernel, adv
     finally:
         kernel.CloseHandle(handle)

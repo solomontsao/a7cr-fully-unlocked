@@ -7,7 +7,7 @@ macOS Apple Silicon 与 Windows 原生 x64 本次统一为 **1.1.0-rc3** 候选�
 
 **[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)**
 
-[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [Windows 软件验收记录](docs/WINDOWS-VALIDATION.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [原始交叉验证报告](docs/VALIDATION.zh-CN.txt)
+[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [本版修复与验收范围](docs/RC3-FIXES.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [历史交叉验证报告](docs/VALIDATION.zh-CN.txt)
 
 在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**，按本机平台选择对应 Release、源码与验证流程。
 
@@ -40,13 +40,7 @@ Windows 软件验证覆盖真实 Windows 进程、任务互斥与 ACL、冻结�
 3. 本版本使用 ad-hoc 签名，尚未 Apple 公证。若系统拦截，在“系统设置 → 隐私与安全性”中对本应用选择“仍要打开”；无需关闭系统保护。
 4. 先运行“软件自检”。不连接相机也能校验固件。
 
-DMG SHA-256：
-
-```text
-9277ffa7872abdcb047e85b99169b86eb613dd6de104e04083d239314f2e338c
-```
-
-全部附件的哈希见 Release 中的 `SHA256SUMS.txt`。
+本版 DMG 及全部附件的大小与 SHA-256，以 **v1.1.0-rc3** Release 的资产记录和 `SHA256SUMS.txt` 为准；两者交叉核对后再安装。历史 v1.0.0-rc1 的 DMG 哈希只用于旧构建素材，不适用于新版安装包。
 
 ## 功能与使用流程
 
@@ -75,7 +69,7 @@ macOS 设备操作使用可见 Terminal 请求管理员授权，记录保存在 
 
 macOS 1.0.0-rc1 基线验证包括 **63 tests + 80 subtests**、12 项 Terminal 协议检查、最终包内引擎 10 项验收；实际 AArch64 写入／读取 worker 的离线模拟分别通过 6 项／3 项。官方参考中的 1,050 个文件已从实际 Sony 2.01 DAT 独立全量核对，零差异。
 
-代码签名完整性、DMG 校验、挂载后 138 个文件／链接比对通过。上述结果均不代表新 App 已完成真机升级和恢复验收。详细证据见 Release 的 validation ZIP。
+历史 macOS 1.0.0-rc1 的代码签名完整性、DMG 校验、挂载后 138 个文件／链接比对通过。这些旧版结果不作为 rc3 的包验收；rc3 的实际证据见 v1.1.0-rc3 Release 的 validation ZIP。
 
 历史 Windows **1.1.0-rc2** 已通过原生 x64 CI：126 项测试、105 项子测试通过，1 项平台条件跳过；安装后 1,158 个文件核验及实际卸载通过。详情与固定附件哈希见 [rc2 验收记录](docs/WINDOWS-RC2-VALIDATION.zh-CN.md)。真机读取、升级与完整恢复仍待验收。
 

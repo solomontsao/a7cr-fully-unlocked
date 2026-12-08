@@ -4,7 +4,9 @@ from pathlib import Path
 from types import SimpleNamespace
 import json
 import os
+import subprocess
 import sys
+import tempfile
 
 import pytest
 
@@ -198,3 +200,45 @@ def test_native_sealing_root_does_not_propagate_into_existing_children_or_juncti
         assert external.read_bytes() == b"unrelated external record"
     finally:
         link.rmdir()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Native Windows short-name path identity")
+def test_native_short_name_job_path_expands_names_but_still_rejects_junctions():
+    import ctypes
+    from ctypes import wintypes
+    import windows_host
+    kernel, _ = permissions._libraries()
+    kernel.GetShortPathNameW.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD)
+    kernel.GetShortPathNameW.restype = wintypes.DWORD
+    with tempfile.TemporaryDirectory(prefix="a7cr-short-name-regression-") as temporary:
+        base = Path(temporary)
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = kernel.GetShortPathNameW(str(base), buffer, len(buffer))
+        if not length:
+            raise ctypes.WinError(ctypes.get_last_error())
+        short = Path(buffer.value)
+        long = permissions.expanded_path(short)
+        if os.path.normcase(str(short)) == os.path.normcase(str(long)):
+            pytest.skip("This Windows volume/user profile has no alternate 8.3 spelling")
+        assert short.samefile(long)
+        request_path, digest = jobs.create_job(short / "jobs with spaces 中文", "selfcheck")
+        assert request_path.samefile(permissions.expanded_path(request_path))
+        def offline(command, **kwargs):
+            kwargs["stdout"].write(b'{"ok":true,"command":"selfcheck"}')
+            return subprocess.CompletedProcess(command, 0)
+        assert jobs.run_job(request_path, digest, runner=offline) == 0
+        assert permissions._fingerprint(request_path)["bytes"] == request_path.stat().st_size
+        outside = base / "outside"
+        outside.mkdir()
+        sentinel = outside / "sentinel.txt"
+        sentinel.write_bytes(b"outside the short-name job path")
+        junction = short / "jobs with spaces 中文" / "junction"
+        windows_host.powershell_json("New-Item -ItemType Junction -Path '" + str(junction).replace("'", "''")
+            + "' -Target '" + str(outside).replace("'", "''") + "' | Out-Null; @{ok=$true} | ConvertTo-Json -Compress")
+        try:
+            with pytest.raises(ValueError, match="其他位置"):
+                with permissions._file_handle(junction / "sentinel.txt"):
+                    pytest.fail("Long-name expansion must not authorize a junction target")
+            assert sentinel.read_bytes() == b"outside the short-name job path"
+        finally:
+            junction.rmdir()

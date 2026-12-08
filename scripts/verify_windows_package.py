@@ -120,6 +120,10 @@ def verify(app: Path, output: Path) -> dict:
         temporary_root = assert_plain_path(Path(temporary.name))
         jobs_root = temporary_root / "jobs with spaces 中文"
         request, request_digest = create_job(jobs_root, "selfcheck")
+        from windows_permissions import expanded_path
+        report["task_root_paths"] = {"requested": str(jobs_root), "expanded": str(expanded_path(jobs_root)),
+                                     "same_file": jobs_root.samefile(expanded_path(jobs_root))}
+        require(report["task_root_paths"]["same_file"], "Expanded task path does not identify the same directory")
         success_job = request.parent
 
         def roundtrip():
