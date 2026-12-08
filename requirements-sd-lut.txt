@@ -6,3 +6,6 @@ pytest==9.2.0
 ziglang==0.13.0
 pyelftools==0.32
 unicorn==2.1.4
+
+# Optional PNG import/export and contact-sheet rendering; RAW inspection remains standard-library only.
+Pillow==11.3.0

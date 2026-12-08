@@ -1,0 +1,1852 @@
+{
+  "candidate_dat_sha256": "1b691a51a09775358ae423b25f3626a92a5ecdf472c83c311315225aca5e0320",
+  "candidate_ap_sha256": "e7e57c6980ded8749e7d96db3ede30437d54fa0d26c2b1f1b104ba24232d4768",
+  "worker_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+  "patch_reproduces_built_ap": true,
+  "code_bytes": 21021,
+  "cave_bytes": 21796,
+  "spare_bytes": 775,
+  "allocated_sections": [
+    {
+      "name": ".code",
+      "address": "0x3e90310",
+      "bytes": 21021
+    }
+  ],
+  "relocation_sections": [],
+  "language_bytes_equal_published_248": true,
+  "pinned_hook_fixture_matches_actual_248": true,
+  "patcher_evidence": {
+    "patched_ap_ranges": [
+      [
+        "0x3e902f8",
+        "0x3e90308"
+      ],
+      [
+        "0x3e90310",
+        "0x3e95834"
+      ],
+      [
+        "0x3e958b8",
+        "0x3e958bc"
+      ],
+      [
+        "0x3e959cc",
+        "0x3e959d0"
+      ]
+    ],
+    "external_branches": [
+      [
+        "0x3e958b8",
+        "0x3e90e1c"
+      ],
+      [
+        "0x3e959cc",
+        "0x3e90e1c"
+      ]
+    ],
+    "thread_factory_abi_preserved": true,
+    "language_table_bytes_preserved": true,
+    "base_appFw_sha256": "303366854007fc0c569f89585f6646aa1ab06feaf2dafbf33bd3a3033a0338e7",
+    "appFw_sha256": "e7e57c6980ded8749e7d96db3ede30437d54fa0d26c2b1f1b104ba24232d4768"
+  },
+  "additional_external_conditional_branches": [],
+  "additional_external_adr_references": [
+    {
+      "kind": "ADR",
+      "from": "0x3dc1510",
+      "to": "0x3e9039f",
+      "context": "03dc1510 adr      x14, #0x3e9039f\n03dc1514 ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f46554e435f4d65646961000000000037306d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1770",
+      "to": "0x3e905ff",
+      "context": "03dc1770 adr      x14, #0x3e905ff\n03dc1774 ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f46554e435f4f74686572000000000037306d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc19d8",
+      "to": "0x3e90867",
+      "context": "03dc19d8 adr      x14, #0x3e90867\n03dc19dc ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f46554e435f50686f746f436170000037306d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1a24",
+      "to": "0x3e907f3",
+      "context": "03dc1a24 adr      x5, #0x3e907f3\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f506c61795f636f6e74726f6c6c6572000000000000000037336d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1a74",
+      "to": "0x3e90843",
+      "context": "03dc1a74 adr      x5, #0x3e90843\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f496e76616c69645f636f6e74726f6c6c6572000000000037336d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1ac4",
+      "to": "0x3e90893",
+      "context": "03dc1ac4 adr      x5, #0x3e90893\n03dc1ac8 ldnp     d31, d17, [x10, #-0x120]\n03dc1acc fnmls    z1.h, p4/m, z19.h, z7.h\n03dc1ad0 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc1ad4 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c657200000000003337695f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1af8",
+      "to": "0x3e90987",
+      "context": "03dc1af8 adr      x14, #0x3e90987\n03dc1afc ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f544f47474c450036346d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1c88",
+      "to": "0x3e90b17",
+      "context": "03dc1c88 adr      x14, #0x3e90b17\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f52454d4f5445000000000036306d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1dd8",
+      "to": "0x3e90c67",
+      "context": "03dc1dd8 adr      x14, #0x3e90c67\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f52454d4f54455f616c6c0036326d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1e48",
+      "to": "0x3e90cd7",
+      "context": "03dc1e48 adr      x14, #0x3e90cd7\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f544f47474c45000000000036306d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc1f88",
+      "to": "0x3e90e17",
+      "context": "03dc1f88 adr      x14, #0x3e90e17\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f544f47474c455f4d4f44454c0000000000000036366d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc20d8",
+      "to": "0x3e90f67",
+      "context": "03dc20d8 adr      x14, #0x3e90f67\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f544f47474c455f4f544845520000000000000036326d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2198",
+      "to": "0x3e91027",
+      "context": "03dc2198 adr      x14, #0x3e91027\n03dc219c ldnp     d31, d24, [x10, #-0x140]\n03dc21a0 udf      #0\n03dc21a4 udf      #0\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f616c6c000000000000000035356d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2240",
+      "to": "0x3e910cf",
+      "context": "03dc2240 adr      x14, #0x3e910cf\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f62745f666f63757300000036326d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc23d0",
+      "to": "0x3e9125f",
+      "context": "03dc23d0 adr      x14, #0x3e9125f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f62745f7a6f6f6d0000000036316d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2550",
+      "to": "0x3e913df",
+      "context": "03dc2550 adr      x14, #0x3e913df\n03dc2554 adr      xzr, #0x3e851bf\n03dc2558 udf      #0\n03dc255c udf      #0\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f636170000000000000000035336d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2670",
+      "to": "0x3e914ff",
+      "context": "03dc2670 adr      x14, #0x3e914ff\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f636563000000000000000035376d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc27e0",
+      "to": "0x3e9166f",
+      "context": "03dc27e0 adr      x14, #0x3e9166f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f637573746f6d5f7a6f6f6d000000000000000036356d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc28e8",
+      "to": "0x3e91777",
+      "context": "03dc28e8 adr      x14, #0x3e91777\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6465646963617465645f73637200000000000036376d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2930",
+      "to": "0x3e916ff",
+      "context": "03dc2930 adr      x5, #0x3e916ff\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c657200000036396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2978",
+      "to": "0x3e91747",
+      "context": "03dc2978 adr      x5, #0x3e91747\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f496e76616c69645f636f6e74726f6c6c65720036396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc29c0",
+      "to": "0x3e9178f",
+      "context": "03dc29c0 adr      x5, #0x3e9178f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f43617574696f6e5f636f6e74726f6c6c65720036396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2a08",
+      "to": "0x3e917d7",
+      "context": "03dc2a08 adr      x5, #0x3e917d7\n03dc2a0c ldnp     d31, d17, [x10, #-0x120]\n03dc2a10 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc2a14 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc2a18 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c6572003330695f636f6e74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2a38",
+      "to": "0x3e918c7",
+      "context": "03dc2a38 adr      x14, #0x3e918c7\n03dc2a3c ldnp     d31, d25, [x2, #-0x1b0]\n03dc2a40 udf      #0\n03dc2a44 udf      #0\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f64656c000000000000000035376d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2bb0",
+      "to": "0x3e91a3f",
+      "context": "03dc2bb0 adr      x14, #0x3e91a3f\n03dc2bb4 ldnp     d31, d25, [x10, #-0x120]\n03dc2bb8 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc2bbc udf      #0\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f656e6c617267650000000036316d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2c60",
+      "to": "0x3e91aef",
+      "context": "03dc2c60 adr      x14, #0x3e91aef\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6578745f666c617368000036336d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2c9c",
+      "to": "0x3e91a6b",
+      "context": "03dc2c9c adr      x5, #0x3e91a6b\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c65720000000000000036386d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2ce4",
+      "to": "0x3e91ab3",
+      "context": "03dc2ce4 adr      x5, #0x3e91ab3\n03dc2ce8 fcmla    v31.8h, v2.8h, v18.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f50726f63657373696e675f636f6e74726f6c6c6572000036356d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2d2c",
+      "to": "0x3e91afb",
+      "context": "03dc2d2c adr      x5, #0x3e91afb\n03dc2d30 ldnp     d31, d17, [x10, #-0x120]\n03dc2d34 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc2d38 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc2d3c ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c657200000000003334695f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2d60",
+      "to": "0x3e91bef",
+      "context": "03dc2d60 adr      x14, #0x3e91bef\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f666e5f706c61790000000036316d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc2f40",
+      "to": "0x3e91dcf",
+      "context": "03dc2f40 adr      x14, #0x3e91dcf\n03dc2f44 umin     v31.8h, v2.8h, v5.8h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6c656e735f7a6f6f6d5f6c657665720000000036396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3050",
+      "to": "0x3e91edf",
+      "context": "03dc3050 adr      x14, #0x3e91edf\n03dc3054 umin     v31.8h, v2.8h, v5.8h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6c656e735f7a6f6f6d5f72696e67000000000036386d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3160",
+      "to": "0x3e91fef",
+      "context": "03dc3160 adr      x14, #0x3e91fef\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6c6f636b0000000000000035346d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3308",
+      "to": "0x3e92197",
+      "context": "03dc3308 adr      x14, #0x3e92197\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6d6564696100000000000035396d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3340",
+      "to": "0x3e9210f",
+      "context": "03dc3340 adr      x5, #0x3e9210f\n03dc3344 fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c657200000035396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3380",
+      "to": "0x3e9214f",
+      "context": "03dc3380 adr      x5, #0x3e9214f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c657200000036316d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc33c0",
+      "to": "0x3e9218f",
+      "context": "03dc33c0 adr      x5, #0x3e9218f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f496e76616c69645f636f6e74726f6c6c65720035386d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3400",
+      "to": "0x3e921cf",
+      "context": "03dc3400 adr      x5, #0x3e921cf\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f506c61795f636f6e74726f6c6c65720000000036316d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3440",
+      "to": "0x3e9220f",
+      "context": "03dc3440 adr      x5, #0x3e9220f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f43617574696f6e5f636f6e74726f6c6c65720036326d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3480",
+      "to": "0x3e9224f",
+      "context": "03dc3480 adr      x5, #0x3e9224f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f506f7765724f66665f636f6e74726f6c6c65720000000000000000",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc34c8",
+      "to": "0x3e92297",
+      "context": "03dc34c8 adr      x5, #0x3e92297\n03dc34cc ldnp     d31, d17, [x10, #-0x120]\n03dc34d0 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc34d4 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc34d8 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c6572003338695f636f6e74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc34f8",
+      "to": "0x3e92387",
+      "context": "03dc34f8 adr      x14, #0x3e92387\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6d656469615f696e6f7574000000000000000036356d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc36d8",
+      "to": "0x3e92567",
+      "context": "03dc36d8 adr      x14, #0x3e92567\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6d6f64655f6469616c000036316d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3714",
+      "to": "0x3e924e3",
+      "context": "03dc3714 adr      x5, #0x3e924e3\n03dc3718 ldnp     d31, d16, [x10, #-0x140]\n03dc371c rsubhn2  v31.8h, v26.4s, v15.4s\n03dc3720 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f416c6c5f636f6e74726f6c6c65720036356d61737465725f696e70",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3754",
+      "to": "0x3e92523",
+      "context": "03dc3754 adr      x5, #0x3e92523\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f42545f496e69745f636f6e74726f6c6c6572000000000036356d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc379c",
+      "to": "0x3e9256b",
+      "context": "03dc379c adr      x5, #0x3e9256b\n03dc37a0 ldnp     d31, d17, [x10, #-0x120]\n03dc37a4 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc37a8 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc37ac ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c657200000000003332695f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc37d0",
+      "to": "0x3e9265f",
+      "context": "03dc37d0 adr      x14, #0x3e9265f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6f7468657200000000000035396d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3808",
+      "to": "0x3e925d7",
+      "context": "03dc3808 adr      x5, #0x3e925d7\n03dc380c fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c657200000035356d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3848",
+      "to": "0x3e92617",
+      "context": "03dc3848 adr      x5, #0x3e92617\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f415f636f6e74726f6c6c65720000000000000036396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3888",
+      "to": "0x3e92657",
+      "context": "03dc3888 adr      x5, #0x3e92657\n03dc388c uabdl2   v31.4s, v26.8h, v9.8h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f73696e676c655f706c61796261636b5f636f6e74726f6c6c657200",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc38d0",
+      "to": "0x3e9269f",
+      "context": "03dc38d0 adr      x5, #0x3e9269f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f63617574696f6e5f6f746865725f636f6e74726f6c6c6572000000",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3918",
+      "to": "0x3e926e7",
+      "context": "03dc3918 adr      x5, #0x3e926e7\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f63617574696f6e5f636c6f73655f636f6e74726f6c6c6572000000",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3960",
+      "to": "0x3e9272f",
+      "context": "03dc3960 adr      x5, #0x3e9272f\n03dc3964 ldnp     d31, d17, [x10, #-0x120]\n03dc3968 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc396c rsubhn2  v31.8h, v26.4s, v15.4s\n03dc3970 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c6572003338695f636f6e74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3990",
+      "to": "0x3e9281f",
+      "context": "03dc3990 adr      x14, #0x3e9281f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6f746865725f696e707574000000000000000036356d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3ae0",
+      "to": "0x3e9296f",
+      "context": "03dc3ae0 adr      x14, #0x3e9296f\n03dc3ae4 ldp      d31, d28, [x18, #-0x1b0]\n03dc3ae8 sqshl    d15, d3, #0x25\n03dc3aec ldp      d26, d27, [x27, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f72656d6f74655f7a6f6f6d5f6c65766572000037316d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3b2c",
+      "to": "0x3e928fb",
+      "context": "03dc3b2c adr      x5, #0x3e928fb\n03dc3b30 fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c65720000000000000037316d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3b7c",
+      "to": "0x3e9294b",
+      "context": "03dc3b7c adr      x5, #0x3e9294b\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c65720000000000000037336d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3bcc",
+      "to": "0x3e9299b",
+      "context": "03dc3bcc adr      x5, #0x3e9299b\n03dc3bd0 ldnp     d31, d17, [x10, #-0x120]\n03dc3bd4 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc3bd8 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc3bdc ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c657200000000003332695f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3c00",
+      "to": "0x3e92a8f",
+      "context": "03dc3c00 adr      x14, #0x3e92a8f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f736972637300000000000035396d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3c38",
+      "to": "0x3e92a07",
+      "context": "03dc3c38 adr      x5, #0x3e92a07\n03dc3c3c fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c657200000035386d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3c78",
+      "to": "0x3e92a47",
+      "context": "03dc3c78 adr      x5, #0x3e92a47\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f506c61795f636f6e74726f6c6c65720000000035396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3cb8",
+      "to": "0x3e92a87",
+      "context": "03dc3cb8 adr      x5, #0x3e92a87\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c657200000036316d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3cf8",
+      "to": "0x3e92ac7",
+      "context": "03dc3cf8 adr      x5, #0x3e92ac7\n03dc3cfc ldnp     d31, d17, [x10, #-0x120]\n03dc3d00 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc3d04 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc3d08 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c6572003332695f636f6e74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3d28",
+      "to": "0x3e92bb7",
+      "context": "03dc3d28 adr      x14, #0x3e92bb7\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f746f75636800000000000035396d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3d60",
+      "to": "0x3e92b2f",
+      "context": "03dc3d60 adr      x5, #0x3e92b2f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c657200000036396d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3da0",
+      "to": "0x3e92b6f",
+      "context": "03dc3da0 adr      x5, #0x3e92b6f\n03dc3da4 uabdl2   v31.4s, v26.8h, v9.8h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f73696e676c655f706c61796261636b5f636f6e74726f6c6c657200",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3de8",
+      "to": "0x3e92bb7",
+      "context": "03dc3de8 adr      x5, #0x3e92bb7\n03dc3dec ldnp     d31, d17, [x10, #-0x120]\n03dc3df0 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc3df4 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc3df8 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c6572003335695f636f6e74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3e18",
+      "to": "0x3e92ca7",
+      "context": "03dc3e18 adr      x14, #0x3e92ca7\n03dc3e1c sqshl    d31, d10, #0x2d\n03dc3e20 fnmls    z15.h, p5/m, z3.h, z8.h\n03dc3e24 udf      #0x72\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f756d5f6f7468657200000036326d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc3f18",
+      "to": "0x3e92da7",
+      "context": "03dc3f18 adr      x14, #0x3e92da7\n03dc3f1c sqshl    d31, d10, #0x2d\n03dc3f20 ldp      d26, d27, [x27, #-0x110]\n03dc3f24 udf      #0\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f756d5f7a6f6f6d0000000036316d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4008",
+      "to": "0x3e92e97",
+      "context": "03dc4008 adr      x14, #0x3e92e97\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f7573625f6368617267650037326d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4158",
+      "to": "0x3e92fe7",
+      "context": "03dc4158 adr      x14, #0x3e92fe7\n03dc415c fnmls    z31.h, p5/m, z26.h, z8.h\n03dc4160 udf      #0x6c65\n03dc4164 udf      #0\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f776865656c00000000000035396d61737465725f696e7075745f65",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4190",
+      "to": "0x3e92f5f",
+      "context": "03dc4190 adr      x5, #0x3e92f5f\n03dc4194 fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c657200000036316d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc41d0",
+      "to": "0x3e92f9f",
+      "context": "03dc41d0 adr      x5, #0x3e92f9f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f496e76616c69645f636f6e74726f6c6c65720037346d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4210",
+      "to": "0x3e92fdf",
+      "context": "03dc4210 adr      x5, #0x3e92fdf\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f686f72697a6f6e74616c5f766572746963616c315f636f6e74726f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4260",
+      "to": "0x3e9302f",
+      "context": "03dc4260 adr      x5, #0x3e9302f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f686f72697a6f6e74616c5f636f6e74726f6c6c6572000000000000",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc42a8",
+      "to": "0x3e93077",
+      "context": "03dc42a8 adr      x5, #0x3e93077\n03dc42ac uabdl2   v31.4s, v26.8h, v9.8h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f73696e676c655f706c61796261636b5f696d6167655f6a756d705f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4308",
+      "to": "0x3e930d7",
+      "context": "03dc4308 adr      x5, #0x3e930d7\n03dc430c uabdl2   v31.4s, v26.8h, v9.8h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f73696e676c655f706c61796261636b5f636f6e74726f6c6c657200",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4350",
+      "to": "0x3e9311f",
+      "context": "03dc4350 adr      x5, #0x3e9311f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c657200000037346d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4390",
+      "to": "0x3e9315f",
+      "context": "03dc4390 adr      x5, #0x3e9315f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f686f72697a6f6e74616c5f766572746963616c325f636f6e74726f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc43e0",
+      "to": "0x3e931af",
+      "context": "03dc43e0 adr      x5, #0x3e931af\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f766572746963616c5f636f6e74726f6c6c65720000000000000000",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4428",
+      "to": "0x3e931f7",
+      "context": "03dc4428 adr      x5, #0x3e931f7\n03dc442c ldnp     d31, d17, [x10, #-0x120]\n03dc4430 fnmls    z1.h, p4/m, z19.h, z7.h\n03dc4434 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc4438 ldnp     d20, d28, [x19, #-0x110]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f456e6c617267655f636f6e74726f6c6c657200d901dc01df01e201",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4d44",
+      "to": "0x3e93b13",
+      "context": "03dc4d44 adr      x5, #0x3e93b13\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f415f636f6e74726f6c6c65722e6800636f6e732f6d61737465725f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4dac",
+      "to": "0x3e93c3b",
+      "context": "03dc4dac adr      x14, #0x3e93c3b\n03dc4db0 ldnp     d31, d24, [x10, #-0x140]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f616c6c5f73637265656e5f73637265656e67705f416c6c5f636f6e",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4dc0",
+      "to": "0x3e93b8f",
+      "context": "03dc4dc0 adr      x5, #0x3e93b8f\n03dc4dc4 ldnp     d31, d16, [x10, #-0x140]\n03dc4dc8 rsubhn2  v31.8h, v26.4s, v15.4s\n03dc4dcc ldnp     d20, d28, [x19, #-0x110]\n03dc4dd0 umax     v12.4h, v11.4h, v18.4h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f416c6c5f636f6e74726f6c6c65722e68005b4d61737465725d5b53",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4e84",
+      "to": "0x3e93d13",
+      "context": "03dc4e84 adr      x14, #0x3e93d13\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f46554e435f73637265656e5f73637265656e67705f4f746865725f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc4fc4",
+      "to": "0x3e93e53",
+      "context": "03dc4fc4 adr      x14, #0x3e93e53\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6d656469615f73637265656e5f73637265656e67705f4f74686572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5060",
+      "to": "0x3e93e2f",
+      "context": "03dc5060 adr      x5, #0x3e93e2f\n03dc5064 fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c65722e6800636f6e732f6d6173",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc50d0",
+      "to": "0x3e93f5f",
+      "context": "03dc50d0 adr      x14, #0x3e93f5f\n03dc50d4 fnmls    z31.h, p5/m, z26.h, z8.h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f776865656c5f73637265656e5f73637265656e67705f53686f6f74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc59c8",
+      "to": "0x3e94797",
+      "context": "03dc59c8 adr      x5, #0x3e94797\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f506c61795f636f6e74726f6c6c65722e6800636f6e732f6d617374",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc59f4",
+      "to": "0x3e94883",
+      "context": "03dc59f4 adr      x14, #0x3e94883\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f62745f7a6f6f6d5f73637265656e5f73637265656e67705f53686f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5a0c",
+      "to": "0x3e947db",
+      "context": "03dc5a0c adr      x5, #0x3e947db\n03dc5a10 fcmla    v31.8h, v26.8h, v8.h[1], #0xb4\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f53686f6f745f636f6e74726f6c6c65722e6800636f6e732f6d6173",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5b08",
+      "to": "0x3e94997",
+      "context": "03dc5b08 adr      x14, #0x3e94997\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6d6f64655f6469616c5f73637265656e5f73637265656e67705f41",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5d8c",
+      "to": "0x3e94c1b",
+      "context": "03dc5d8c adr      x14, #0x3e94c1b\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f62745f666f6375735f73637265656e5f73637265656e67705f4f74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5e18",
+      "to": "0x3e94ca7",
+      "context": "03dc5e18 adr      x14, #0x3e94ca7\n03dc5e1c ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f544f47474c455f73637265656e5f73637265656e67705f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5ec0",
+      "to": "0x3e94c8f",
+      "context": "03dc5ec0 adr      x5, #0x3e94c8f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c65722e6800636f6e732f6d6173",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5f0c",
+      "to": "0x3e94cdb",
+      "context": "03dc5f0c adr      x5, #0x3e94cdb\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f415f636f6e74726f6c6c65722e6800636f6e732f6d61737465725f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5f50",
+      "to": "0x3e94d1f",
+      "context": "03dc5f50 adr      x5, #0x3e94d1f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c65722e6800636f6e732f6d6173",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc5fe0",
+      "to": "0x3e94daf",
+      "context": "03dc5fe0 adr      x5, #0x3e94daf\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f42545f496e69745f636f6e74726f6c6c65722e6800636f6e732f6d",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc602c",
+      "to": "0x3e94dfb",
+      "context": "03dc602c adr      x5, #0x3e94dfb\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4f746865725f636f6e74726f6c6c65722e6800636f6e732f6d6173",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc60a4",
+      "to": "0x3e94f33",
+      "context": "03dc60a4 adr      x14, #0x3e94f33\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6465646963617465645f7363725f73637265656e5f73637265656e",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6188",
+      "to": "0x3e95017",
+      "context": "03dc6188 adr      x14, #0x3e95017\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f6f746865725f73637265656e5f73637265656e67705f73696e676c",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6270",
+      "to": "0x3e950ff",
+      "context": "03dc6270 adr      x14, #0x3e950ff\n03dc6274 ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f46554e435f4469737041465f73637265656e5f73637265",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6290",
+      "to": "0x3e9505f",
+      "context": "03dc6290 adr      x5, #0x3e9505f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f526174696e675f636f6e74726f6c6c65722e6800636f6e732f6d61",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc630c",
+      "to": "0x3e9519b",
+      "context": "03dc630c adr      x14, #0x3e9519b\n03dc6310 ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f46554e435f50686f746f4361705f73637265656e5f7363",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6418",
+      "to": "0x3e951e7",
+      "context": "03dc6418 adr      x5, #0x3e951e7\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4d6f766965506c61795f636f6e74726f6c6c65722e6800636f6e73",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6468",
+      "to": "0x3e95237",
+      "context": "03dc6468 adr      x5, #0x3e95237\n03dc646c ldpsw    xzr, x20, [x26, #-0x60]\n03dc6470 ldnp     d12, d27, [x3, #0x100]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f5374696c6c506c61795f636f6e74726f6c6c65722e6800636f6e73",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc64b8",
+      "to": "0x3e95287",
+      "context": "03dc64b8 adr      x5, #0x3e95287\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f4d6f766965506c61795f636f6e74726f6c6c65722e6800636f6e73",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6508",
+      "to": "0x3e952d7",
+      "context": "03dc6508 adr      x5, #0x3e952d7\n03dc650c ldpsw    xzr, x20, [x26, #-0x60]\n03dc6510 ldnp     d12, d27, [x3, #0x100]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f5374696c6c506c61795f636f6e74726f6c6c65722e6800636f6e73",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc6554",
+      "to": "0x3e95323",
+      "context": "03dc6554 adr      x5, #0x3e95323\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e5f73637265656e67705f537461727446756e6374696f6e5f636f6e74726f6c6c65722e6800",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc65b0",
+      "to": "0x3e912de",
+      "context": "03dc65b0 adr      x22, #0x3e912de\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "5f73637265656e67705f4d6f766965506c61795f636f6e74726f6c6c65722e6800636f6e732f6d6173746572",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc667c",
+      "to": "0x3e9550b",
+      "context": "03dc667c adr      x14, #0x3e9550b\n03dc6680 ldapurh  wzr, [x2, #0xc5]\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f504c595f46554e435f4f746865725f73637265656e5f7363726565",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc67c8",
+      "to": "0x3e95657",
+      "context": "03dc67c8 adr      x14, #0x3e95657\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "65725f696e7075745f6576656e7467705f52454d4f54455f73637265656e5f73637265656e67705f496e7661",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc72c4",
+      "to": "0x3e9210f",
+      "context": "03dc72c4 adr      xzr, #0x3e9210f\n03dc72c8 fnmls    z18.h, p3/m, z27.h, z3.h\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "626f6f6c2069735f6e6565645f726570726f6365737328636f6e73742064735f73637265656e5f6964262900",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc8b28",
+      "to": "0x3e939b7",
+      "context": "03dc8b28 adr      x19, #0x3e939b7\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "616c5f726f746174696f6e5f737465705f742900766f6964206d61737465725f696e7075745f6576656e7467",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc8bb4",
+      "to": "0x3e93a43",
+      "context": "03dc8bb4 adr      x19, #0x3e93a43\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "616c5f726f746174696f6e5f737465705f742c206d61737465725f696e7075745f6576656e7467705f776865",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dc8da0",
+      "to": "0x3e93c2f",
+      "context": "03dc8da0 adr      x19, #0x3e93c2f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "75747465725f73706565645f73746570286d6f64656c3a3a6469616c5f726f746174696f6e5f737465705f74",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dd1738",
+      "to": "0x3e905a7",
+      "context": "03dd1738 adr      x4, #0x3e905a7\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "6963206d656e755f70703a3a64735f70705f76616c75652a206d656e755f70703a3a7574696c3a3a6765745f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "kind": "ADR",
+      "from": "0x3dd1770",
+      "to": "0x3e9061f",
+      "context": "03dd1770 adr      x14, #0x3e9061f\n",
+      "owning_elf_section": ".rodata",
+      "section_flags": 2,
+      "raw_context_hex": "696c655f76616c7565286d656e755f70703a3a64735f7069637475726570726f66696c655f66756e6374696f",
+      "owning_sections": [
+        {
+          "name": ".rodata",
+          "flags": 2
+        }
+      ]
+    }
+  ],
+  "additional_external_adrp_page_references": [],
+  "additional_external_literal_references": [],
+  "scope": "Whole executable PT_LOAD byte scan plus actual binary/ELF inspection; indirect function-pointer reachability and runtime scheduling are not exhaustively proved.",
+  "adr_instruction_false_positives": {
+    "count": 118,
+    "all_from_elf_non_execute_sections": true,
+    "classification": "Byte patterns in original non-code string tables; no ADR from executable code or known hook stubs found."
+  },
+  "actual_built_ap_hash_verified": true,
+  "published_ap_external_relocation_addends_into_replaced_region": [],
+  "published_ap_symbols_in_replaced_region": [],
+  "published_ap_aligned_64bit_absolute_values_into_replaced_region": [],
+  "factory_pytest": {
+    "command": "python -m pytest -q tests/test_sd_factory.py",
+    "passed": 10,
+    "failed": 0,
+    "elapsed_seconds": 0.27
+  },
+  "reviewed_sources_sha256": {
+    "tools/sd_lut/runtime/patch_ap.py": "6b7ca28794f3b404bc2e5a3da48aa632d90d98b7d35be03be54a9883da6f891e",
+    "tools/sd_lut/runtime/sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+    "tools/sd_lut/runtime/languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+    "tools/sd_lut/runtime/link.ld": "706a865fe819da14b45e776bd0b9002dca2a8011aa352287de7efe383c559920",
+    "tools/sd_lut/runtime/build.py": "784304cdfd3a671604dccc984d633287edf4b2047bad97859d8e9372312cb6c7",
+    "tests/test_sd_factory.py": "e138c044b528c4ec639ad810f9b6a781c3054944ab26640e3e8a57466b53ebb1"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "version": "2.49",
+  "base_dat_sha256": "d2e1d455b2cebe46effb789c096b0ccbb73ce275cc857d9a7583badf76ab58f1",
+  "dat_sha256": "1b691a51a09775358ae423b25f3626a92a5ecdf472c83c311315225aca5e0320",
+  "bytes": 1140252120,
+  "plaintext_sha256": "a0c448f5da73e3986965a6e1669bf7155f4995d87c3f0f3cb80760af5b3e25ad",
+  "worker": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e90310",
+    "cave_end": "0x3e95834",
+    "code_bytes": 21021,
+    "code_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e90310",
+      "a7cr_sync_start": "0x3e90e1c",
+      "a7cr_languages": "0x3e94a05",
+      "a7cr_once": "0x8ec7acc"
+    },
+    "camera_io": false,
+    "sources": {
+      "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+      "sync_worker.c": "e93ad739711a96814abac997553c61e5a81a29f7d40a22f2a26be4d8c9197f4c",
+      "sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "706a865fe819da14b45e776bd0b9002dca2a8011aa352287de7efe383c559920"
+    }
+  },
+  "patched_ap_ranges": [
+    [
+      "0x3e902f8",
+      "0x3e90308"
+    ],
+    [
+      "0x3e90310",
+      "0x3e95834"
+    ],
+    [
+      "0x3e958b8",
+      "0x3e958bc"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e959d0"
+    ]
+  ],
+  "external_branches": [
+    [
+      "0x3e958b8",
+      "0x3e90e1c"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e90e1c"
+    ]
+  ],
+  "thread_factory_abi_preserved": true,
+  "language_table_bytes_preserved": true,
+  "base_appFw_sha256": "303366854007fc0c569f89585f6646aa1ab06feaf2dafbf33bd3a3033a0338e7",
+  "appFw_sha256": "e7e57c6980ded8749e7d96db3ede30437d54fa0d26c2b1f1b104ba24232d4768",
+  "filesystem_audit": {
+    "problems": [],
+    "ngroups": 92,
+    "free_blocks": 59690,
+    "bitmap_used": 692333,
+    "expect_used": 692333
+  },
+  "changed_n15_paths": [
+    "/lib/appFw.so",
+    "/share/app/image_00_32_IPSX.uxc",
+    "/share/app/image_01_32_IPSX.uxc"
+  ],
+  "partitions": {
+    "n8.img": "65c83ebf15a34ef6ac7fc1ca7277bc05212dc7d9995511badfdfd05821b671d8",
+    "n15.img": "a4a96311712839903401ca367c7a6506ead9e3897a79371f9bf64ba93854080d",
+    "part_image.sum": "97bcd1189eb1ec54f9ce504dbb1cd4f8e131f18a9d30c651e81545157b9ea3b7"
+  },
+  "companion_bin_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

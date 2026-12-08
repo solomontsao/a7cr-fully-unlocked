@@ -1,7 +1,8 @@
 /* Offline-built AArch64 worker for the existing once-per-boot AP thread.
  * Stages all changed files before replacing any live file. The durable journal
  * allows an interrupted transaction to roll back on the next cold boot.
- * It does not mount/remount filesystems or retry device operations.
+ * Only the identified /usr ext2 mount is made writable, for the transaction or
+ * recovery window, and its original state is restored before returning.
  */
 #include "sync_core.c"
 extern __attribute__((visibility("hidden"))) const char a7cr_languages[68][42];
@@ -13,8 +14,13 @@ extern int a7cr_sd_close(void*);
 #define AT_FDCWD -100
 #define NOFOLLOW 0x20000
 #define JOURNAL "/usr/share/app/.a7cr-sync2.journal"
+#define PREPARE JOURNAL ".prepare"
+#ifndef MAX_BIN_SIZE
+#define MAX_BIN_SIZE 136026u
+#endif
 struct Metadata {u8 raw[128];};
-struct Context {u8 bin[BIN_SIZE];u8 scratch[65536];u8 journal[JLEN];u8 *buffer;u32 changed;};
+struct Context {u8 bin[MAX_BIN_SIZE];u8 scratch[65536];u8 journal[JLEN];u8 *buffer;u32 changed,bin_size;u64 mount_flags;int mount_changed,writable;char mount_data[256];};
+static u64 r64(const u8*p){return r32(p)|((u64)r32(p+4)<<32);}
 static i64 sc(i64 nr,i64 a,i64 b,i64 c,i64 d,i64 e,i64 f){
  register i64 x0 __asm__("x0")=a,x1 __asm__("x1")=b,x2 __asm__("x2")=c,x3 __asm__("x3")=d,x4 __asm__("x4")=e,x5 __asm__("x5")=f,x8 __asm__("x8")=nr;
  __asm__ volatile("svc #0":"+r"(x0):"r"(x1),"r"(x2),"r"(x3),"r"(x4),"r"(x5),"r"(x8):"memory","cc");return x0;
@@ -25,6 +31,68 @@ static i64 fsync_file(i64 fd){return sc(82,fd,0,0,0,0,0);}
 static i64 remove_file(const char*p){return sc(35,AT_FDCWD,(i64)p,0,0,0,0);}
 static i64 rename_file(const char*a,const char*b){return sc(38,AT_FDCWD,(i64)a,AT_FDCWD,(i64)b,0,0);}
 static int directory_sync(int which){const char*p=which==70?"/cp":"/usr/share/app";i64 fd=open_file(p,0x10000,0);if(fd<0)return -101;i64 r=fsync_file(fd),c=close_file(fd);return r||c?-102:0;}
+static int str_eq(const char*a,const char*b){return slen(a)==slen(b)&&eq((const u8*)a,(const u8*)b,slen(a));}
+static int mount_state(struct Context*c,u64*flags,char*data){
+ /* /proc pseudo files report st_size=0. Read the stream until EOF instead. */
+ /* /proc/mounts is itself a symlink: NOFOLLOW applies to the final component. */
+ i64 fd=open_file("/proc/self/mounts",0,0);if(fd<0)return -180;u32 n=0;int status=0;
+ while(n<8191){i64 r=sc(63,fd,(i64)c->scratch+n,8191-n,0,0,0);if(r==-4)continue;if(r<0||r>(i64)(8191-n)){status=-180;break;}if(!r)break;n+=r;}
+ if(n==8191)status=-180;if(close_file(fd)&&!status)status=-180;if(status)return status;c->scratch[n]=0;
+ u32 found=0;char*line=(char*)c->scratch;*flags=0;data[0]=0;
+ while(*line){char*end=line;while(*end&&*end!='\n')end++;char*next=*end?end+1:end;*end=0;
+  char*fields[4];char*p=line;u32 count=0;
+  while(*p&&count<4){while(*p==' '||*p=='\t')p++;if(!*p)break;fields[count++]=p;while(*p&&*p!=' '&&*p!='\t')p++;if(*p)*p++=0;}
+  if(count>=2&&str_eq(fields[1],"/usr")){
+   if(count!=4||found++||!str_eq(fields[0],"/dev/nflasha15")||!str_eq(fields[2],"ext2"))return -181;
+   p=fields[3];u32 mode=0,used=0;
+   while(*p){char*q=p;while(*q&&*q!=',')q++;char*after=*q?q+1:q;*q=0;
+    if(str_eq(p,"ro")||str_eq(p,"rw")){if(mode++)return -181;if(p[1]=='o')*flags|=1;}
+    else if(str_eq(p,"nosuid"))*flags|=2;else if(str_eq(p,"nodev"))*flags|=4;else if(str_eq(p,"noexec"))*flags|=8;
+    else if(str_eq(p,"sync"))*flags|=16;else if(str_eq(p,"dirsync"))*flags|=128;
+    else if(str_eq(p,"noatime"))*flags|=1024;else if(str_eq(p,"nodiratime"))*flags|=2048;
+    else if(str_eq(p,"relatime"))*flags|=2097152;else if(str_eq(p,"strictatime"))*flags|=16777216;else if(str_eq(p,"lazytime"))*flags|=33554432;
+    else if(str_eq(p,"suid")||str_eq(p,"dev")||str_eq(p,"exec")||str_eq(p,"async")||str_eq(p,"atime")||str_eq(p,"diratime")){}
+    else{
+     if(!str_eq(p,"errors=continue")&&!str_eq(p,"errors=remount-ro")&&!str_eq(p,"errors=panic")&&!str_eq(p,"grpid")&&!str_eq(p,"bsdgroups")&&!str_eq(p,"nogrpid")&&!str_eq(p,"sysvgroups")&&!str_eq(p,"user_xattr")&&!str_eq(p,"nouser_xattr")&&!str_eq(p,"acl")&&!str_eq(p,"noacl"))return -181;
+     u32 size=slen(p);if(used+size+2>256)return -181;if(used)data[used++]=',';cp((u8*)data+used,(const u8*)p,size);used+=size;data[used]=0;
+    }p=after;
+   }if(mode!=1)return -181;
+  }line=next;
+ }return found==1?0:-181;
+}
+static int set_mount(struct Context*c,u64 flags){
+ i64 r=sc(40,0,(i64)"/usr",0,flags|32,c->mount_data[0]?(i64)c->mount_data:0,0);if(r)return -182;
+ u64 current;char data[256];int status=mount_state(c,&current,data);
+ return status||current!=flags||!str_eq(data,c->mount_data)?-183:0;
+}
+static int ensure_writable(struct Context*c){
+ if(c->writable)return 0;
+ int status=set_mount(c,c->mount_flags&~1ull);
+ /* A successful remount followed by a failed readback must still be restored. */
+ if(status!=-182)c->mount_changed=1;
+ if(!status)c->writable=1;return status;
+}
+static u64 allocation(u64 size,u64 block){
+ u64 count=(size+block-1)/block,total=count,ptrs=block/4,left=count>12?count-12:0;
+ if(left){total++;u64 take=left<ptrs?left:ptrs;left-=take;}
+ if(left){u64 capacity=ptrs*ptrs,take=left<capacity?left:capacity;total+=1+(take+ptrs-1)/ptrs;left-=take;}
+ if(left)total+=1+(left+ptrs*ptrs-1)/(ptrs*ptrs)+(left+ptrs-1)/ptrs;
+ return total;
+}
+static int space_budget(struct Context*c){
+ u8 stat[120];zero(stat,sizeof(stat));if(sc(43,(i64)"/usr/share/app",(i64)stat,0,0,0,0))return -191;
+ u64 block=r64(stat+8),unit=r64(stat+72);if(!unit)unit=block;
+ if(r64(stat)!=0xef53||block<512||block>65536||(block&(block-1))||unit!=block)return -192;
+ u64 free=r64(stat+24),available=r64(stat+32),inodes=2,need=2*allocation(JLEN,block);
+ /* Root can allocate ext2 reserved blocks; non-root uses the smaller bavail. */
+ if(sc(175,0,0,0,0,0,0)!=0&&available<free)free=available;
+ for(u32 i=0;i<COUNT;i++){const u8*e=c->journal+28+16*i;if(r32(e)==r32(e+8)&&r32(e+4)==r32(e+12))continue;
+  need+=allocation(r32(e),block)+allocation(r32(e+8),block);inodes+=2;
+ }
+ /* Directory entries/indirect blocks plus a 1 MiB reserve, beyond file trees. */
+ need+=(180*inodes+block-1)/block+16+(1048576+block-1)/block;
+ return free<need||r64(stat+48)<inodes?-190:0;
+}
 static int is_cp(const char*p){const char*q="/cp/cpapp-b.bin";return slen(p)==slen(q)&&eq((const u8*)p,(const u8*)q,slen(q));}
 static void path_for(u32 index,u32 kind,char*out){
  if(index==70&&kind){const char*p=kind==1?"/usr/share/app/.a7cr-sync2-cp.stage":"/usr/share/app/.a7cr-sync2-cp.back";cp((u8*)out,(const u8*)p,slen(p)+1);return;}
@@ -81,9 +149,28 @@ static int cleanup(struct Context*c){
  i64 r=remove_file(JOURNAL ".commit");if(r&&r!=-2)return -128;
  if(directory_sync(0)||remove_file(JOURNAL)||directory_sync(0))return -126;return 0;
 }
+static int sidecars_absent(void){
+ for(u32 i=0;i<COUNT;i++)for(u32 k=1;k<=2;k++){char p[180];path_for(i,k,p);i64 fd=open_file(p,0,0);if(fd>=0){close_file(fd);return -142;}if(fd!=-2)return -143;}
+ i64 fd=open_file(JOURNAL ".commit",0,0);if(fd>=0){close_file(fd);return -142;}return fd==-2?0:-143;
+}
+static int uninstalled_prepare(struct Context*c){
+ struct Metadata m;int n=read_file(PREPARE,c->scratch,JLEN,&m);if(n==-2)return 0;if(n<0||sidecars_absent())return -193;
+ const u8 head[16]={'A','7','C','S','Y','N','C','2',2,0,0,0,COUNT,0,0,0};
+ if((r32(m.raw+16)&0777)!=0600||r32(m.raw+24)!=(u32)sc(175,0,0,0,0,0,0)||!eq(c->scratch,head,n<16?n:16))return -193;
+ if(n>=24&&(!r32(c->scratch+20)||r32(c->scratch+20)>COUNT))return -193;
+ for(int i=24;i<n&&i<28;i++)if(c->scratch[i])return -193;
+ if(n==JLEN&&sync_crc(c->scratch,JLEN-4)!=r32(c->scratch+JLEN-4))return -193;
+ int status=ensure_writable(c);if(status)return status;
+ /* No main journal means no target was ever committed by this preparation. */
+ return remove_file(PREPARE)||directory_sync(0)?-193:0;
+}
 static int recover(struct Context*c){
- struct Metadata meta;int n=read_file(JOURNAL,c->journal,JLEN,&meta);if(n==-2)return 0;
+ struct Metadata meta;int n=read_file(JOURNAL,c->journal,JLEN,&meta);if(n==-2)return uninstalled_prepare(c);
  if(n!=JLEN||!eq(c->journal,(const u8*)"A7CSYNC2",8)||r32(c->journal+8)!=2||r32(c->journal+12)!=COUNT||r32(c->journal+24)>1||sync_crc(c->journal,JLEN-4)!=r32(c->journal+JLEN-4))return -120;
+ struct Metadata prep;int pn=read_file(PREPARE,c->scratch,JLEN,&prep);
+ if(pn!=-2&&(pn!=JLEN||!eq(c->scratch,c->journal,JLEN)||!eq(meta.raw,prep.raw,16)))return -193;
+ int mounted=ensure_writable(c);if(mounted)return mounted;
+ if(pn==JLEN&&(remove_file(PREPARE)||directory_sync(0)))return -193;
  /* Last four bytes are checksum; entries start at 28, leaving four at end. */
  for(u32 pass=0;pass<2;pass++)for(u32 i=0;i<COUNT;i++){
   const u8*e=c->journal+28+16*i;u32 oldn=r32(e),oldcrc=r32(e+4),newn=r32(e+8),newcrc=r32(e+12);
@@ -105,15 +192,22 @@ static int recover(struct Context*c){
 static int get_bin(struct Context*c){
  char path[]="A:/A7CR6.BIN";void*handle=0;int opened=0;
  for(char drive='A';drive<='Z';drive++){path[0]=drive;handle=0;if(!a7cr_sd_open(path,1,&handle)&&handle){opened=1;break;}}
- if(!opened)return -130;u32 at=0;int status=0;
- while(at<BIN_SIZE){u64 got=0;u32 take=BIN_SIZE-at;if(take>8192)take=8192;int r=a7cr_sd_read(handle,c->bin+at,take,&got);
+ if(!opened)return -130;u32 at=0,wanted=64;int status=0;
+ while(at<wanted){u64 got=0;u32 take=wanted-at;if(take>8192)take=8192;int r=a7cr_sd_read(handle,c->bin+at,take,&got);
   if(r||!got||got>take){status=-131;break;}at+=got;}
+ if(!status){u32 version=r32(c->bin+8);wanted=r32(c->bin+20);
+  if(!eq(c->bin,(const u8*)"A7CR6\0\0\0",8)||!((version==6&&wanted==83802)||(version==7&&wanted==136026)))status=-10;
+ }
+ while(!status&&at<wanted){u64 got=0;u32 take=wanted-at;if(take>8192)take=8192;int r=a7cr_sd_read(handle,c->bin+at,take,&got);
+  if(r||!got||got>take){status=-131;break;}at+=got;
+ }
  if(!status){u64 got=0;int r=a7cr_sd_read(handle,c->scratch,1,&got);if(r||got)status=-132;}
- if(a7cr_sd_close(handle)&&!status)status=-133;return status?status:sync_validate(c->bin,BIN_SIZE);
+ if(a7cr_sd_close(handle)&&!status)status=-133;c->bin_size=wanted;return status?status:sync_validate(c->bin,wanted);
 }
 static int run(struct Context*c){
- int status=recover(c);if(status)return status;status=get_bin(c);if(status)return status;
- zero(c->journal,JLEN);cp(c->journal,(const u8*)"A7CSYNC2",8);w32(c->journal+8,2);w32(c->journal+12,COUNT);w32(c->journal+16,sync_crc(c->bin,BIN_SIZE));
+ int status=mount_state(c,&c->mount_flags,c->mount_data);if(status)return status;c->writable=!(c->mount_flags&1);
+ status=recover(c);if(status)return status;status=get_bin(c);if(status)return status;
+ zero(c->journal,JLEN);cp(c->journal,(const u8*)"A7CSYNC2",8);w32(c->journal+8,2);w32(c->journal+12,COUNT);w32(c->journal+16,sync_crc(c->bin,c->bin_size));
  c->changed=0;struct Metadata meta;
  for(u32 i=0;i<COUNT;i++){
   char live[180];path_for(i,0,live);int n=read_file(live,c->buffer,MAX_FILE,&meta);if(n<0)return -140;
@@ -124,10 +218,15 @@ static int run(struct Context*c){
  }
  if(!c->changed)return 0;w32(c->journal+20,c->changed);w32(c->journal+JLEN-4,sync_crc(c->journal,JLEN-4));
  /* Refuse orphan/conflicting sidecars before starting a transaction. */
- for(u32 i=0;i<COUNT;i++)if(entry_changed(c->journal+28+16*i))for(u32 k=1;k<=2;k++){
-  char p[180];path_for(i,k,p);i64 fd=open_file(p,0,0);if(fd>=0){close_file(fd);return -142;}if(fd!=-2)return -143;
- }
- status=create_file(c,JOURNAL,c->journal,JLEN,0);if(status)return status;if(directory_sync(0))return -144;
+ status=sidecars_absent();if(status)return status;
+ status=space_budget(c);if(status)return status;
+ status=ensure_writable(c);if(status)return status;
+ /* Recheck after the mount transition, before journal, backups, or targets. */
+ status=space_budget(c);if(status)return status;
+ status=create_file(c,PREPARE,c->journal,JLEN,0);if(status)return status;
+ /* linkat atomically installs the durable inode and refuses an existing name. */
+ if(sc(37,AT_FDCWD,(i64)PREPARE,AT_FDCWD,(i64)JOURNAL,0,0)){remove_file(PREPARE);return -194;}
+ if(directory_sync(0)||remove_file(PREPARE)||directory_sync(0))return -144;
  for(u32 i=0;i<COUNT;i++){
   const u8*e=c->journal+28+16*i;if(!entry_changed(e))continue;
   char live[180],back[180],stage[180];path_for(i,0,live);path_for(i,1,stage);path_for(i,2,back);
@@ -162,5 +261,7 @@ static void diagnostic(int status,u32 changed){
 __attribute__((section(".entry"))) void *a7cr_sync_entry(void*unused){
  (void)unused;usize size=MAX_FILE+sizeof(struct Context);i64 mem=sc(222,0,size,3,0x22,-1,0);if(mem<0&&mem>=-4095){diagnostic(-160,0);return 0;}
  struct Context*c=(struct Context*)mem;c->buffer=(u8*)mem+sizeof(struct Context);c->changed=0;
- int status=run(c);diagnostic(status,c->changed);sc(215,mem,size,0,0,0,0);return 0;
+ c->mount_changed=0;c->writable=0;
+ int status=run(c);if(c->mount_changed&&set_mount(c,c->mount_flags))status=-184;
+ diagnostic(status,c->changed);sc(215,mem,size,0,0,0,0);return 0;
 }

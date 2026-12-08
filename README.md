@@ -10,17 +10,19 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [逐项定位与修复说明](docs/RC4-FIELD-REPORT.zh-CN.md) · [本版软件验收](docs/RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动安装](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
-## 2.48：外置 SD 色表与全部已定位标签视图同步
+## 2.49：事务同步、v6 / v7 色表与四视图图像
 
-**[下载 2.48 修复固件与 SD 色表](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.48)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.48-SD.zh-CN.md)** · [运行时源码与验证](research/sd-lut/2.48/README.md)
+**[下载 2.49 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.49)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.49-SD.zh-CN.md)** · [源码与离线验证](research/sd-lut/2.49/README.md)
 
-原 2.47 六槽名称顺序对应，但 12 个普通 / 选中图标和 BIN 原图逐像素不一致；紧凑与纵向资源也不能跟随任意 BIN 更新。[原件与差异证据](research/sd-lut/2.47/README.md) 保留。本次修复升为 2.48，便于已安装 2.47 的机身正常向上升级。
+2.49 修复 2.48 未适配默认只读 `/usr`、空间峰值预检和初始日志中断边界，保留 71 目标统一事务、CP 最后提交及有界资源尾部，加入 v6 / v7 双格式。随包 v7 BIN 对普通、选中、紧凑、纵向分别提供各自图像；旧 v6 仍从大图确定地派生小图。默认 DAT 与随包 BIN 的 408 个名称、24 个图像窗口和六表一致。
 
-2.48 将 BIN 作为 408 个名称、24 个图标窗口和六张 CP 色表的统一来源。12 个普通 / 选中图标直接复制原载荷；紧凑和纵向的各六图标从相应原图确定地缩放。默认 DAT 与随包 BIN 同步，未来更换合规 BIN 后由机内 worker 同步，提供暂存、回读和可恢复日志。原生两平台离线回归、真实固件资源执行模拟和完整 DAT 验证见 Release 附件。
+六槽仍为 **X1D / 5207 / TEL / M9 / NC / RN**，色表与 2.48 相同；本版没有新增色彩算法或品牌等效承诺。Mac/Windows 配套命令行支持检查、RAW/PNG 导出、显式四图打包与对照图，安装及命令见完整说明。App 保持 1.1.0-rc4；rc4 制卡只复制 DAT，**BIN 另复制到 SD 根目录并回读**。
 
-仍是六槽 **X1D / 5207 / TEL / M9 / NC / RN**，与 2.30 的六槽研究并存。rc4 App 制卡只复制 DAT，BIN 需另复制并回读。指定 pin + 实时版本低于 2.48（含 2.47）走读取核验后制卡路径，不重复仅支持 2.01 的 pin 安装 / 修正。
+已有本项目指定 pin 且实时版本低于 2.49（包括 2.48）时，重新读取备份核验后制卡，不重复仅支持 2.01 的 pin 安装/修正。更换 BIN 要关机换卡，确认本次同步日志，再冷启动检查所有视图。取卡不自动恢复原厂，不承诺热插即时刷新。
 
-**真机验收待完成。** 同步会持久写入机内文件，取卡不代表恢复原厂；更换 BIN 要关机换卡、确认同步后再冷启动核对缓存与全部视图，不承诺热换卡即时刷新。新固件为研究预发布，App 仍为 1.1.0-rc4，既有两平台安装包未变。
+**研究预发布，真机验收待完成。** Mac arm64 / Windows x64 原生离线测试、Linux 精确重建、全 DAT 验证及真实资源 ARM64 模拟分别记录，实际环境、计数、提交和摘要见同版 `VALIDATION.zip` / `PUBLICATION.json`。相机安装、缓存、实拍、物理掉电和完整原厂 2.01 恢复尚未完成。
+
+[原 2.47 研究](research/sd-lut/2.47/README.md) 与 [2.48 历史研究](research/sd-lut/2.48/README.md) 及其不可变发布物保留。复现旧编译需要对应 tag 的旧源码；不能用 2.49 runtime 重编并冒称旧 worker。2.48 默认内容正确及 no-op 模拟通过，不代表它已解决只读挂载下更换任意 BIN 的问题。
 
 ## 报告核对结果
 
@@ -71,9 +73,9 @@ GUI 以普通用户运行，设备维护通过可见 UAC 执行。若旧 jobs �
 
 再次连接时以实时版本为准。若已是 2.30，不能沿直接升级路径重刷同版，也不能重复仅允许 2.01 的 pin 安装/修正。恢复 updater、修改 dat4、复制卡或匹配普通文件，均不单独代表完成原厂 2.01 恢复。
 
-## 源码与验证
+## rc4 App 源码与验证
 
-本版最终候选为 [5597eb186095e1cebbdc67838d828fa598219599](https://github.com/solomontsao/a7cr-fully-unlocked/commit/5597eb186095e1cebbdc67838d828fa598219599)，[两平台原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)和三智能体验收通过：Mac **290 passed / 12 skipped**，Windows **301 passed / 1 skipped**，各 **105 subtests passed**。Mac 实际 DMG 与 Windows 1,171 文件安装卸载通过，两平台 174 项源码和固定资产一致。详见验收记录中的原始证据、跳过范围和首轮失败记录。
+rc4 App 的发布候选为 [5597eb186095e1cebbdc67838d828fa598219599](https://github.com/solomontsao/a7cr-fully-unlocked/commit/5597eb186095e1cebbdc67838d828fa598219599)，[两平台原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)和三智能体验收通过：Mac **290 passed / 12 skipped**，Windows **301 passed / 1 skipped**，各 **105 subtests passed**。Mac 实际 DMG 与 Windows 1,171 文件安装卸载通过，两平台 174 项源码和固定资产一致。详见验收记录中的原始证据、跳过范围和首轮失败记录。
 
 两平台由同一源码构建。完整平台 source ZIP 包含 Git checkout 省略的三项固定大资产；GitHub 自动生成的 Source code ZIP 不包含它们。构建方法、固定输入和依赖见 [BUILD.md](docs/BUILD.md)。本版原生构建结果、实际测试计数、跳过项及多智能体复核见 [rc4 验收记录](docs/RC4-VALIDATION.zh-CN.md)及同版 validation ZIP。
 

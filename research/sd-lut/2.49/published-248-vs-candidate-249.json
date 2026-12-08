@@ -1,0 +1,216 @@
+{
+  "camera_io": false,
+  "crc_accelerated": false,
+  "published_248_code_bound_to_ap": true,
+  "published_248_code_sha256": "1d2d69c3a80b1d139834b807c67fdda79fb31a141fda2b4f2ab490a3b9ef3e90",
+  "candidate_build": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e90310",
+    "cave_end": "0x3e95834",
+    "code_bytes": 21021,
+    "code_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e90310",
+      "a7cr_sync_start": "0x3e90e1c",
+      "a7cr_languages": "0x3e94a05",
+      "a7cr_once": "0x8ec7acc"
+    },
+    "camera_io": false,
+    "sources": {
+      "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+      "sync_worker.c": "e93ad739711a96814abac997553c61e5a81a29f7d40a22f2a26be4d8c9197f4c",
+      "sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "706a865fe819da14b45e776bd0b9002dca2a8011aa352287de7efe383c559920"
+    }
+  },
+  "cases": [
+    {
+      "version": "published 2.48",
+      "case": "legacy v6 under default read-only usr",
+      "result": {
+        "status": -30,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 588,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "changed_targets": 0
+    },
+    {
+      "version": "published 2.48",
+      "case": "native v7 under default read-only usr",
+      "result": {
+        "status": -132,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 20,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "changed_targets": 0
+    },
+    {
+      "version": "published 2.48",
+      "case": "initial metadata short-write cut, then read-only cold boot without BIN",
+      "initial_usr_rw": true,
+      "result": {
+        "status": -120,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 11,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59689,
+        "free_inodes": 9999,
+        "peak_extra_blocks": 1,
+        "peak_extra_inodes": 1,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "targets_unchanged": true
+    },
+    {
+      "version": "candidate 2.49",
+      "case": "legacy v6 under default read-only usr",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 3788,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 1279,
+        "peak_extra_inodes": 143,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "changed_targets": 71
+    },
+    {
+      "version": "candidate 2.49",
+      "case": "native v7 under default read-only usr",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 3794,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 1279,
+        "peak_extra_inodes": 143,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "changed_targets": 71
+    },
+    {
+      "version": "candidate 2.49",
+      "case": "initial metadata short-write cut, then read-only cold boot without BIN",
+      "initial_usr_rw": true,
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 202,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 1,
+        "peak_extra_inodes": 1,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "targets_unchanged": true
+    },
+    {
+      "version": "actual published 2.48 journal recovered by 2.49",
+      "case": "prepared journal, no BIN, default read-only usr",
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1212,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 1273,
+        "peak_extra_inodes": 142,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "old_or_committed_bytes_exact": true,
+      "persistent_sidecars_removed": true
+    },
+    {
+      "version": "actual published 2.48 journal recovered by 2.49",
+      "case": "committed journal, no BIN, default read-only usr",
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 702,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "old_or_committed_bytes_exact": true,
+      "persistent_sidecars_removed": true
+    }
+  ],
+  "limits": [
+    "Actual ARM64 code against synthetic resources and modeled OS.",
+    "Mount and file permissions model real read-only behavior; physical persistence and UI are not tested.",
+    "Published and candidate assertions are distinct; no legacy expectations were changed to accept the candidate."
+  ]
+}

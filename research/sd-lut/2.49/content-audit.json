@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "version": "2.49",
+  "base_version": "2.48",
+  "base_plaintext_sha256": "d0605be95e52e522e9dbdff77f4b535685b9d222e3a927cb0b17f4005d259da9",
+  "target_plaintext_sha256": "a0c448f5da73e3986965a6e1669bf7155f4995d87c3f0f3cb80760af5b3e25ad",
+  "tar_members": 142,
+  "changed_members": [
+    "0700_part_image/dev/nflasha15",
+    "0701_part_image_sum/part_image.sum"
+  ],
+  "n15_files": 1031,
+  "changed_n15_files": 3,
+  "unchanged_n15_files": 1028,
+  "changed_n15_paths": [
+    "/lib/appFw.so",
+    "/share/app/image_00_32_IPSX.uxc",
+    "/share/app/image_01_32_IPSX.uxc"
+  ],
+  "changed_n8_paths": [],
+  "n8_byte_identical": true,
+  "checks": {
+    "language_files": 68,
+    "names": 408,
+    "exact_icons": 24,
+    "derived_icons": 0,
+    "cp_tables": 6
+  },
+  "compiled_worker": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e90310",
+    "cave_end": "0x3e95834",
+    "code_bytes": 21021,
+    "code_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e90310",
+      "a7cr_sync_start": "0x3e90e1c",
+      "a7cr_languages": "0x3e94a05",
+      "a7cr_once": "0x8ec7acc"
+    },
+    "camera_io": false,
+    "sources": {
+      "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+      "sync_worker.c": "e93ad739711a96814abac997553c61e5a81a29f7d40a22f2a26be4d8c9197f4c",
+      "sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "706a865fe819da14b45e776bd0b9002dca2a8011aa352287de7efe383c559920"
+    }
+  },
+  "partition_checksums_verified": [
+    "0700_part_image/dev/nflasha5",
+    "0700_part_image/dev/nflasha15",
+    "0700_part_image/dev/nflasha8",
+    "0700_part_image/dev/nflasha7",
+    "0700_part_image/dev/nflasha3"
+  ],
+  "reproduced_AP_byte_exact": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

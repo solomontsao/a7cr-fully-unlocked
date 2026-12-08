@@ -1,7 +1,8 @@
-"""AArch64 worker execution against an in-memory filesystem, never a camera.
+"""Run compiled ARM64 in memory, never invoking host/device operations.
 
-The syscall/VFS model is explicit. CRC acceleration is optional and recorded;
-all filesystem/state-machine instructions remain the compiled ARM64 worker.
+Default /usr is ro,sync,noatime,nodiratime. Capacity tracks distinct inodes,
+data and ext2 indirect blocks; directory growth and physical persistence are
+excluded. PowerCut preserves completed modeled calls, not torn flash sectors.
 """
 from __future__ import annotations
 import copy
@@ -12,7 +13,10 @@ from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_INTR
 from unicorn.arm64_const import UC_ARM64_REG_X0, UC_ARM64_REG_X8, UC_ARM64_REG_X30, UC_ARM64_REG_SP, UC_ARM64_REG_PC
 from elftools.elf.elffile import ELFFile
 
-class PowerCut(Exception):
+class PowerCut(Exception):pass
+
+class FileSystem(dict):
+    """Carries the allocation origin across modeled cold boots."""
     pass
 
 @dataclass
@@ -23,144 +27,234 @@ class File:
     uid: int = 1000
     gid: int = 1000
     epoch: int = 1
+    stat_size: int | None = None
+
+def ext2_blocks(size, block_size=1024):
+    """Dense regular file allocation, including all pointer levels."""
+    blocks=(size+block_size-1)//block_size;p=block_size//4
+    remaining=max(0,blocks-12);extra=0
+    if remaining:extra+=1;remaining=max(0,remaining-p)
+    if remaining:
+        used=min(remaining,p*p);extra+=1+(used+p-1)//p;remaining-=used
+    if remaining:extra+=1+(remaining+p*p-1)//(p*p)+(remaining+p-1)//p
+    return blocks+extra
+
+def elf_code(elf):
+    with open(elf,'rb') as f:
+        e=ELFFile(f);s=e.get_section_by_name('.code')
+        symbols={x.name:x['st_value'] for x in e.get_section_by_name('.symtab').iter_symbols()}
+        return e.header['e_entry'],s['sh_addr'],s.data(),symbols
+
+def elf_languages(elf):
+    _,address,code,symbols=elf_code(elf);at=symbols['a7cr_languages']-address
+    assert 0<=at and at+68*42<=len(code),'Language table must be embedded in this worker'
+    return code[at:at+68*42]
 
 class Machine:
-    def __init__(self, elf, languages, files, bin_data, *, slide=0, accelerate_crc=True, fault=None):
-        self.files = copy.deepcopy(files)
-        self.bin = bin_data
-        self.sd_pos = 0
-        self.fds = {}
-        self.next_fd = 20
-        self.next_ino = max((f.ino for f in self.files.values()), default=0)+1
-        self.events = []
-        self.fault = fault
-        self.crc_calls = 0
-        self.accelerate_crc = accelerate_crc
-        self.slide = slide
-        self.uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
-        with open(elf,'rb') as f:
-            e = ELFFile(f);section=e.get_section_by_name('.code');code=section.data()
-            self.entry=e.header['e_entry']+slide
-            symbols={s.name:s['st_value'] for s in e.get_section_by_name('.symtab').iter_symbols()}
-        assert len(code)<=0x3e9385c-0x3e90310
-        self.uc.mem_map(0x3e90000+slide,0x6000)
-        self.uc.mem_write(0x3e90310+slide,code)
-        assert len(languages)==68*42
-        self.uc.mem_write(0x3e94d0c+slide,languages)
-        self.uc.mem_map(0x367f000+slide,0x1000)
-        self.heap=0x10000000;self.heap_size=34*1024*1024
-        self.uc.mem_map(self.heap,self.heap_size)
-        self.uc.mem_map(0x20000000,0x80000)
-        self.uc.reg_write(UC_ARM64_REG_SP,0x20080000-16)
-        self.uc.reg_write(UC_ARM64_REG_X30,0x30000000)
-        self.uc.mem_map(0x30000000,0x1000)
+    def __init__(self, elf, languages, files, bin_data, *, slide=0, accelerate_crc=True,
+                 fault=None, usr_flags=0xc11, usr_readonly=None,
+                 usr_device='/dev/nflasha15', usr_type='ext2', mount_options=None,
+                 free_blocks=None, free_inodes=None, block_size=1024, mount_data=None,
+                 euid=0, egid=0, reserved_blocks=0):
+        origin=getattr(files,'capacity_origin',None)
+        self.files=FileSystem(copy.deepcopy(files));self.bin=bin_data;self.sd_pos=0
+        self.fds={};self.next_fd=20;self.next_ino=max((f.ino for f in files.values()),default=0)+1
+        self.events=[];self.fault=fault;self.crc_calls=0;self.accelerate_crc=accelerate_crc;self.slide=slide
+        self.usr_flags=usr_flags if usr_readonly is None else (usr_flags&~1)|int(usr_readonly)
+        self.initial_usr_flags=self.usr_flags;self.usr_device=usr_device;self.usr_type=usr_type
+        self.extra_mount_options=mount_options or [];self.block_size=block_size
+        self.euid=euid;self.egid=egid;self.reserved_blocks=reserved_blocks
+        if origin is not None and free_blocks is None and free_inodes is None and origin['block_size']==block_size:
+            self.base_blocks=origin['base_blocks'];self.base_inodes=origin['base_inodes']
+            self.initial_free_blocks=origin['free_blocks'];self.initial_free_inodes=origin['free_inodes']
+        else:
+            self.base_blocks=self.usr_blocks();self.base_inodes=len(self.usr_inodes())
+            self.initial_free_blocks=59690 if free_blocks is None else free_blocks
+            self.initial_free_inodes=10000 if free_inodes is None else free_inodes
+        self.files.capacity_origin={'base_blocks':self.base_blocks,'base_inodes':self.base_inodes,
+            'free_blocks':self.initial_free_blocks,'free_inodes':self.initial_free_inodes,'block_size':block_size}
+        self.peak_extra_blocks=0;self.peak_extra_inodes=0
+        self.uc=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
+        entry,address,code,symbols=elf_code(elf);self.entry=entry+slide
+        lang_address=symbols['a7cr_languages'];offset=lang_address-address
+        embedded=0<=offset and offset+68*42<=len(code)
+        if embedded:
+            actual=code[offset:offset+68*42]
+            assert languages is None or languages==actual,'Do not overwrite candidate ROM constants'
+            languages=actual
+        assert languages is not None and len(languages)==68*42
+        self.languages=languages
+        sd_addresses=[symbols.get(n,a)+slide for n,a in [('a7cr_sd_open',0x367f67c),('a7cr_sd_read',0x367f6b0),('a7cr_sd_close',0x367f69c)]]
+        ranges=[(address+slide,address+slide+len(code)),(lang_address+slide,lang_address+slide+len(languages))]+[(a,a+4) for a in sd_addresses]
+        for p in sorted({p for start,end in ranges for p in range(start&~4095,(end+4095)&~4095,4096)}):self.uc.mem_map(p,4096)
+        self.uc.mem_write(address+slide,code)
+        if not embedded:self.uc.mem_write(lang_address+slide,languages)
+        self.heap=0x10000000;self.heap_size=34*1024*1024;self.uc.mem_map(self.heap,self.heap_size)
+        self.uc.mem_map(0x20000000,0x40000);self.uc.reg_write(UC_ARM64_REG_SP,0x20040000-16)
+        self.uc.reg_write(UC_ARM64_REG_X30,0x30000000);self.uc.mem_map(0x30000000,4096)
         self.uc.hook_add(UC_HOOK_INTR,self.syscall)
-        for address,method in [(0x367f67c,self.sd_open),(0x367f6b0,self.sd_read),(0x367f69c,self.sd_close)]:
-            self.uc.hook_add(UC_HOOK_CODE,method,begin=address+slide,end=address+slide)
+        for a,fn in zip(sd_addresses,[self.sd_open,self.sd_read,self.sd_close]):self.uc.hook_add(UC_HOOK_CODE,fn,begin=a,end=a)
         if accelerate_crc:
-            self.uc.hook_add(UC_HOOK_CODE,self.crc,begin=symbols['sync_crc']+slide,end=symbols['sync_crc']+slide)
+            a=symbols['sync_crc']+slide;self.uc.hook_add(UC_HOOK_CODE,self.crc,begin=a,end=a)
+        self.refresh_mounts(mount_data)
 
+    @property
+    def usr_ro(self):return bool(self.usr_flags&1)
+    def usr_inodes(self):return {f.ino:f for p,f in self.files.items() if p.startswith('/usr/')}
+    def usr_blocks(self):return sum(ext2_blocks(len(f.data),self.block_size) for f in self.usr_inodes().values())
+    def capacity(self):
+        blocks=self.usr_blocks()-self.base_blocks;inodes=len(self.usr_inodes())-self.base_inodes
+        self.peak_extra_blocks=max(self.peak_extra_blocks,blocks);self.peak_extra_inodes=max(self.peak_extra_inodes,inodes)
+        return self.initial_free_blocks-blocks,self.initial_free_inodes-inodes
+    def refresh_mounts(self,data=None):
+        if data is None:
+            opts=['ro' if self.usr_ro else 'rw']
+            opts += [s for b,s in [(2,'nosuid'),(4,'nodev'),(8,'noexec'),(16,'sync'),(128,'dirsync'),(1024,'noatime'),(2048,'nodiratime'),(1<<21,'relatime'),(1<<24,'strictatime'),(1<<25,'lazytime')] if self.usr_flags&b]
+            opts += self.extra_mount_options
+            data=(f'{self.usr_device} /usr {self.usr_type} '+','.join(opts)+' 0 0\n/dev/nflasha8 /cp vfat rw,sync,noatime,nodiratime 0 0\n').encode()
+        # Linux /proc/mounts is a symlink to self/mounts. O_NOFOLLOW applies
+        # to the final component, so the worker must use /proc/self/mounts.
+        if '/proc/self/mounts' in self.files:self.files['/proc/self/mounts'].data=data
+        else:self.files['/proc/self/mounts']=File(data,self.next_ino,0o100444,stat_size=0);self.next_ino+=1
+        if '/proc/mounts' not in self.files:
+            self.files['/proc/mounts']=File(b'self/mounts',self.next_ino,0o120777);self.next_ino+=1
     def reg(self,n):return self.uc.reg_read(UC_ARM64_REG_X0+n)
     def ret(self,value,jump=False):
         self.uc.reg_write(UC_ARM64_REG_X0,value&((1<<64)-1))
         if jump:self.uc.reg_write(UC_ARM64_REG_PC,self.uc.reg_read(UC_ARM64_REG_X30))
-    def cstr(self,address):
-        raw=bytes(self.uc.mem_read(address,180));return raw.split(b'\0',1)[0].decode('ascii')
-    def crc(self,uc,address,size,user):
+    def cstr(self,a):
+        out=b''
+        while len(out)<512:
+            chunk=bytes(self.uc.mem_read(a,min(512-len(out),4096-(a&4095))))
+            if b'\0' in chunk:return (out+chunk.split(b'\0',1)[0]).decode('ascii')
+            out+=chunk;a+=len(chunk)
+        raise AssertionError('Unterminated modeled path')
+    def crc(self,uc,a,size,user):
         self.crc_calls+=1;self.ret(zlib.crc32(bytes(uc.mem_read(self.reg(0),self.reg(1))))&0xffffffff,True)
-    def sd_open(self,uc,address,size,user):
-        path=self.cstr(self.reg(0))
-        if path=='A:/A7CR6.BIN' and self.bin is not None:
+    def event(self,op,path,**kw):
+        e={'op':op,'path':path,**kw};self.events.append(e)
+        return self.fault(self,e) if self.fault else None
+    def sd_open(self,uc,a,size,user):
+        p=self.cstr(self.reg(0));r=self.event('sd_open',p,flags=self.reg(1))
+        if r is not None:self.ret(r,True)
+        elif p=='A:/A7CR6.BIN' and self.bin is not None:
             self.sd_pos=0;uc.mem_write(self.reg(2),struct.pack('<Q',1));self.ret(0,True)
         else:self.ret(-2,True)
-    def sd_read(self,uc,address,size,user):
-        count=self.reg(2);chunk=self.bin[self.sd_pos:self.sd_pos+count];self.sd_pos+=len(chunk)
-        uc.mem_write(self.reg(1),chunk);uc.mem_write(self.reg(3),struct.pack('<Q',len(chunk)));self.ret(0,True)
-    def sd_close(self,uc,address,size,user):self.ret(0,True)
-    def event(self,op,path,**kw):
-        data={'op':op,'path':path,**kw};self.events.append(data)
-        return self.fault(self,data) if self.fault else None
+    def sd_read(self,uc,a,size,user):
+        count=self.reg(2);r=self.event('sd_read','A:/A7CR6.BIN',offset=self.sd_pos,requested=count)
+        if r is not None and r<0:self.ret(r,True);return
+        if r is not None:count=min(count,r)
+        chunk=self.bin[self.sd_pos:self.sd_pos+count];self.sd_pos+=len(chunk)
+        if chunk:uc.mem_write(self.reg(1),chunk)
+        uc.mem_write(self.reg(3),struct.pack('<Q',len(chunk)));self.ret(0,True)
+    def sd_close(self,uc,a,size,user):self.ret(self.event('sd_close','A:/A7CR6.BIN') or 0,True)
+    def readonly(self,*paths):return self.usr_ro and any(p=='/usr' or p.startswith('/usr/') for p in paths)
+    def stat(self,f):
+        raw=bytearray(128);links=sum(g is f for g in self.files.values())
+        struct.pack_into('<QQIIII',raw,0,1,f.ino,f.mode,max(1,links),f.uid,f.gid)
+        struct.pack_into('<q',raw,48,len(f.data) if f.stat_size is None else f.stat_size)
+        struct.pack_into('<I',raw,56,self.block_size);struct.pack_into('<q',raw,64,(len(f.data)+511)//512)
+        struct.pack_into('<qq',raw,88,f.epoch,0);struct.pack_into('<qq',raw,104,f.epoch,0);return bytes(raw)
     def syscall(self,uc,intno,user):
         nr=uc.reg_read(UC_ARM64_REG_X8);a=[self.reg(i) for i in range(6)];result=0
-        if nr==222:
-            assert a[1]<=self.heap_size and a[2]==3 and a[3]==0x22
-            result=self.heap
+        if nr==175:result=self.euid
+        elif nr==222:assert a[1]<=self.heap_size and a[2]==3 and a[3]==0x22;result=self.heap
         elif nr==215:result=0
-        elif nr==56:
-            path=self.cstr(a[1]);flags=a[2]
-            override=self.event('open',path,flags=flags)
-            if override is not None:result=override
-            elif flags&0x10000:
-                if path not in ['/usr/share/app','/cp']:result=-2
-                else:result=self.next_fd;self.next_fd+=1;self.fds[result]=[path,0,flags]
-            elif path in self.files and flags&64 and flags&128:result=-17
-            elif path in self.files and self.files[path].mode&0o170000 == 0o120000:result=-40
-            elif path not in self.files and not flags&64:result=-2
+        elif nr==40:
+            p=self.cstr(a[1]);data=self.cstr(a[4]) if a[4] else None
+            r=self.event('mount',p,flags=a[3],data=data)
+            if r is not None:result=r
+            elif p!='/usr' or not a[3]&32:result=-22
             else:
-                if path not in self.files:
-                    self.files[path]=File(b'',self.next_ino,0o100000|a[3]);self.next_ino+=1
-                if flags&512:self.files[path].data=b''
-                result=self.next_fd;self.next_fd+=1;self.fds[result]=[path,0,flags]
+                self.usr_flags=a[3]&~32
+                if data is not None:self.extra_mount_options=data.split(',') if data else []
+                self.refresh_mounts();self.event('after_mount',p,flags=self.usr_flags)
+        elif nr==43:
+            p=self.cstr(a[0]);free,inodes=self.capacity();r=self.event('statfs',p,free_blocks=free,free_inodes=inodes,block_size=self.block_size)
+            if r is not None:result=r
+            else:
+                raw=bytearray(120);struct.pack_into('<7Q',raw,0,0xef53,self.block_size,752024,max(0,free),max(0,free-self.reserved_blocks),187680,max(0,inodes))
+                struct.pack_into('<3Q',raw,64,255,self.block_size,self.usr_flags);uc.mem_write(a[1],bytes(raw))
+        elif nr==56:
+            p=self.cstr(a[1]);flags=a[2];r=self.event('open',p,flags=flags);dirs=('/usr/share/app','/usr/share/app/','/usr','/cp')
+            if r is not None:result=r
+            elif self.readonly(p) and flags&(3|64|512):result=-30
+            elif flags&0x10000 or p in dirs:
+                if p not in dirs:result=-20
+                else:result=self.next_fd;self.next_fd+=1;self.fds[result]=[p,0,flags,None]
+            elif p in self.files and flags&64 and flags&128:result=-17
+            elif p in self.files and self.files[p].mode&0o170000==0o120000:result=-40
+            elif p not in self.files and not flags&64:result=-2
+            elif p not in self.files and p.startswith('/usr/') and self.capacity()[1]<=0:result=-28
+            else:
+                if p not in self.files:self.files[p]=File(b'',self.next_ino,0o100000|a[3],self.euid,self.egid);self.next_ino+=1
+                if flags&512:self.files[p].data=b''
+                result=self.next_fd;self.next_fd+=1;self.fds[result]=[p,0,flags,self.files[p]];self.capacity()
         elif nr==57:
             if a[0] not in self.fds:result=-9
-            else:self.fds.pop(a[0]);result=0
+            else:fd=self.fds.pop(a[0]);result=self.event('close',fd[0]) or 0
         elif nr in (63,67):
-            path,pos,flags=self.fds[a[0]];pos=a[3] if nr==67 else pos
-            override=self.event('read',path,offset=pos,requested=a[2])
-            if override is not None and override<0:result=override
+            p,pos,flags,f=self.fds[a[0]];pos=a[3] if nr==67 else pos;r=self.event('read',p,offset=pos,requested=a[2])
+            if r is not None and r<0:result=r
             else:
-                count=a[2] if override is None else min(a[2],override)
-                chunk=self.files[path].data[pos:pos+count];uc.mem_write(a[1],chunk);result=len(chunk)
+                chunk=f.data[pos:pos+(a[2] if r is None else min(a[2],r))]
+                if chunk:uc.mem_write(a[1],chunk)
+                result=len(chunk)
                 if nr==63:self.fds[a[0]][1]+=result
         elif nr in (64,68):
-            path,pos,flags=self.fds[a[0]];pos=a[3] if nr==68 else pos
-            assert flags&3
-            override=self.event('pwrite' if nr==68 else 'write',path,offset=pos,requested=a[2])
-            if override is not None and override<0:result=override
+            p,pos,flags,f=self.fds[a[0]];pos=a[3] if nr==68 else pos;assert flags&3
+            r=self.event('pwrite' if nr==68 else 'write',p,offset=pos,requested=a[2])
+            if r is not None and r<0:result=r
+            elif self.readonly(p):result=-30
             else:
-                size=a[2] if override is None else min(a[2],override)
-                data=bytes(uc.mem_read(a[1],size));old=self.files[path].data
-                self.files[path].data=old[:pos]+bytes(max(0,pos-len(old)))+data+old[pos+size:]
-                self.files[path].epoch+=1;result=size
-                if nr==64:self.fds[a[0]][1]+=result
-                self.event('after_pwrite' if nr==68 else 'after_write',path,offset=pos,bytes=size)
-        elif nr==62:
-            assert a[2]==0;self.fds[a[0]][1]=a[1];result=a[1]
-        elif nr==80:
-            path=self.fds[a[0]][0];f=self.files[path];raw=bytearray(128)
-            struct.pack_into('<QQIIII',raw,0,1,f.ino,f.mode,1,f.uid,f.gid)
-            struct.pack_into('<q',raw,48,len(f.data));struct.pack_into('<I',raw,56,4096)
-            struct.pack_into('<q',raw,64,(len(f.data)+511)//512)
-            struct.pack_into('<qq',raw,88,f.epoch,0);struct.pack_into('<qq',raw,104,f.epoch,0)
-            uc.mem_write(a[1],bytes(raw))
+                size=a[2] if r is None else min(a[2],r);old=f.data
+                growth=ext2_blocks(max(len(old),pos+size),self.block_size)-ext2_blocks(len(old),self.block_size)
+                if p.startswith('/usr/') and growth>self.capacity()[0]:result=-28
+                else:
+                    data=bytes(uc.mem_read(a[1],size));f.data=old[:pos]+bytes(max(0,pos-len(old)))+data+old[pos+size:]
+                    f.epoch+=1;result=size
+                    if nr==64:self.fds[a[0]][1]+=result
+                    self.capacity();self.event('after_pwrite' if nr==68 else 'after_write',p,offset=pos,bytes=size)
+        elif nr==62:assert a[2]==0;self.fds[a[0]][1]=a[1];result=a[1]
+        elif nr in (79,80):
+            p=self.cstr(a[1]) if nr==79 else self.fds[a[0]][0];r=self.event('stat',p,flags=a[3] if nr==79 else 0)
+            if r is not None:result=r
+            elif nr==79 and p not in self.files:result=-2
+            else:uc.mem_write(a[2] if nr==79 else a[1],self.stat(self.files[p] if nr==79 else self.fds[a[0]][3]))
         elif nr in (52,55):
-            f=self.files[self.fds[a[0]][0]]
-            if nr==52:f.mode=(f.mode&0xf000)|a[1]
-            else:f.uid=a[1];f.gid=a[2]
-            f.epoch+=1
-        elif nr==82:
-            path=self.fds[a[0]][0];override=self.event('fsync',path)
-            result=0 if override is None else override
+            p,_,_,f=self.fds[a[0]]
+            if self.readonly(p):result=-30
+            else:
+                if nr==52:f.mode=(f.mode&0xf000)|a[1]
+                else:f.uid=a[1];f.gid=a[2]
+                f.epoch+=1
+        elif nr==82:result=self.event('fsync',self.fds[a[0]][0]) or 0
         elif nr==35:
-            path=self.cstr(a[1]);override=self.event('unlink',path)
-            if override is not None:result=override
-            elif path not in self.files:result=-2
-            else:self.files.pop(path);self.event('after_unlink',path)
-        elif nr==38:
-            old,new=self.cstr(a[1]),self.cstr(a[3]);override=self.event('rename',old,target=new)
-            if override is not None:result=override
+            p=self.cstr(a[1]);r=self.event('unlink',p)
+            if r is not None:result=r
+            elif self.readonly(p):result=-30
+            elif p not in self.files:result=-2
+            else:self.files.pop(p);self.capacity();self.event('after_unlink',p)
+        elif nr in (37,38):
+            old,new=self.cstr(a[1]),self.cstr(a[3]);op='link' if nr==37 else 'rename';r=self.event(op,old,target=new)
+            if r is not None:result=r
+            elif self.readonly(old,new):result=-30
             elif old not in self.files:result=-2
-            else:self.files[new]=self.files.pop(old);self.event('after_rename',old,target=new)
+            elif nr==37 and new in self.files:result=-17
+            else:
+                self.files[new]=self.files[old] if nr==37 else self.files.pop(old);self.capacity();self.event('after_'+op,old,target=new)
         else:raise AssertionError('Unmodelled syscall %d'%nr)
         self.ret(result)
     def run(self):
-        try:self.uc.emu_start(self.entry,0x30000000)
-        except PowerCut:return {'power_cut':True,'camera_io':False}
-        path='/tmp/jiritsu/a7cr.sync2.result'
-        assert path in self.files
-        raw=self.files[path].data
+        try:self.uc.emu_start(self.entry,0x30000000,timeout=120_000_000)
+        except PowerCut:return {'power_cut':True,'camera_io':False,'usr_flags':self.usr_flags}
+        assert self.uc.reg_read(UC_ARM64_REG_PC)==0x30000000,'Worker exceeded emulator timeout'
+        raw=self.files['/tmp/jiritsu/a7cr.sync2.result'].data
         assert len(raw)==32 and raw[:8]==b'A7CSYN02' and zlib.crc32(raw[:28])==struct.unpack_from('<I',raw,28)[0]
-        status,changed,count=struct.unpack_from('<iII',raw,12)
-        assert not self.fds, 'Leaked emulated descriptors'
+        status,changed,count=struct.unpack_from('<iII',raw,12);assert not self.fds,'Leaked emulated descriptors'
+        free,inodes=self.capacity()
         return {'status':status,'changed':changed,'count':count,'crc_accelerated':self.accelerate_crc,
-                'crc_calls':self.crc_calls,'events':len(self.events),'camera_io':False,'hardware_acceptance':'pending'}
+                'crc_calls':self.crc_calls,'events':len(self.events),'camera_io':False,
+                'usr_flags':self.usr_flags,'initial_usr_flags':self.initial_usr_flags,'free_blocks':free,
+                'free_inodes':inodes,'peak_extra_blocks':self.peak_extra_blocks,'peak_extra_inodes':self.peak_extra_inodes,
+                'hardware_acceptance':'pending','capacity_model':'distinct inode data and ext2 indirect blocks; directory growth excluded'}

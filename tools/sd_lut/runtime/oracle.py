@@ -62,7 +62,17 @@ def check_resources(before, after, raw_bin):
             group = u16(result,10); old, new = bank(original), bank(result)
             targets = {}
             for k in range(6):
-                if group == 0:
+                if doc.format_version == 7:
+                    # Four independently authored images per slot. Do not call
+                    # the production helper that chooses/derives a view here.
+                    if group == 0:
+                        for j, rid in enumerate((0x6c5+k, 0x8ef+13*k, 0x181a+13*k)):
+                            targets[rid] = doc.icons[4*k+j]['payload']
+                        counts['exact_icons'] += 3
+                    else:
+                        targets[0x13a3+k] = doc.icons[4*k+3]['payload']
+                        counts['exact_icons'] += 1
+                elif group == 0:
                     targets[0x6c5+k] = doc.icons[k*2]['payload']
                     targets[0x8ef+13*k] = doc.icons[k*2+1]['payload']
                     targets[0x181a+13*k] = f0_encode_literal(resized(doc.icons[k*2+1]['raw']))

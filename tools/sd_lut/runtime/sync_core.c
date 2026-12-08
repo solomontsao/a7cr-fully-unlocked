@@ -7,7 +7,11 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef long long i64;
 typedef unsigned long usize;
-#define BIN_SIZE 83802u
+#define BIN_SIZE 83802u /* legacy v6; keep existing fixture ABI */
+#define BIN_SIZE_V7 136026u
+#define MAX_BIN_SIZE BIN_SIZE_V7
+#define ICON_OFF_V7 8438u
+#define SMALL_ICON_SIZE 4324u
 #define ICON_SIZE 6308u
 #define NAME_OFF 0x1cc2u
 #define CODE_OFF 0x1d82u
@@ -44,19 +48,33 @@ static u32 literal(const u8*raw,u32 n,u8*out){u32 at=0;for(u32 start=0;start<n;s
  while(count-pos>=8){out[at++]=0;cp(out+at,raw+start+pos,8);at+=8;pos+=8;}
  u32 tail=count-pos;out[at++]=1u<<tail;cp(out+at,raw+start+pos,tail);at+=tail;out[at++]=0;out[at++]=0;
  }return at;}
+static u32 image_id(u32 slot,u32 view){
+ return view==0?0x20006c5+slot:view==1?0x20008ef+13*slot:view==2?0x200181a+13*slot:0x20033a3+slot;
+}
+/* b must have passed sync_validate before resource transformations. */
+static const u8* bin_icon(const u8*b,u32 slot,u32 view){
+ if(r32(b+8)==7){u32 offset=view==0?0:view==1?6308:view==2?12616:16940;return b+ICON_OFF_V7+slot*21264+offset;}
+ return b+ICON_OFF+(2*slot+((view==1||view==2)?1:0))*ICON_SIZE;
+}
 API int sync_validate(const u8*b,u32 n){
- if(n!=BIN_SIZE||!eq(b,(const u8*)"A7CR6\0\0\0",8)||r32(b+8)!=6||r32(b+12)!=6||r32(b+16)!=1215||r32(b+20)!=n)return -10;
+ if((n!=BIN_SIZE&&n!=BIN_SIZE_V7)||!eq(b,(const u8*)"A7CR6\0\0\0",8))return -10;
+ u32 version=r32(b+8),per=version==6?2:4,count=6*per;
+ if((version!=6&&version!=7)||(version==6?n!=BIN_SIZE:n!=BIN_SIZE_V7)||r32(b+12)!=6||r32(b+16)!=1215||r32(b+20)!=n)return -10;
  if(sync_crc(b,24)!=r32(b+24))return -11;for(u32 i=28;i<64;i++)if(b[i])return -12;
  for(u32 i=64;i<64+7290;i++)if((b[i]&0xc0)!=0&&(b[i]&0xc0)!=0xc0)return -13;
  if(!eq(b+0x1cba,(const u8*)"A7NM",4)||r32(b+0x1cbe)!=2||sync_crc(b+0x1cba,392)!=r32(b+0x1e42))return -14;
  for(u32 i=0;i<12;i++){const u8*s=b+NAME_OFF+32*i;u32 len=0;while(len<32&&s[len]){u8 c=s[len];if(i<6?(c<32||c>126):!((c>='A'&&c<='Z')||(c>='0'&&c<='9')))return -15;len++;}
   if(i<6?(!len||len>31):(len<2||len>4))return -16;for(u32 k=len;k<32;k++)if(s[k])return -17;
  }
- if(!eq(b+0x1e46,(const u8*)"A7IC",4)||r32(b+0x1e4a)!=2||r32(b+0x1e4e)!=12||r32(b+0x1e52)!=ICON_SIZE||sync_crc(b+0x1e46,76048)!=r32(b+0x14756))return -18;
- u8 raw[5600];for(u32 i=0;i<12;i++){const u8*r=b+0x1e56+28*i;u32 id=(i&1)?0x20008ef+13*(i/2):0x20006c5+i/2;
-  if(r32(r)!=id||r32(r+4)!=ICON_SIZE||r32(r+12)||r32(r+16)!=((i&1)?3:0)||!eq(r+20,b+CODE_OFF+32*(i/2),8))return -19;
-  const u8*payload=b+ICON_OFF+ICON_SIZE*i;if(sync_crc(payload,ICON_SIZE)!=r32(r+8)||sync_decode(payload,ICON_SIZE,raw,5600))return -20;
- }return 0;
+ if(!eq(b+0x1e46,(const u8*)"A7IC",4)||r32(b+0x1e4a)!=(version==6?2u:3u)||r32(b+0x1e4e)!=count||r32(b+0x1e52)!=ICON_SIZE||sync_crc(b+0x1e46,n-4-0x1e46)!=r32(b+n-4))return -18;
+ u32 at=0x1e56+28*count;u8 raw[5600];
+ for(u32 i=0;i<count;i++){const u8*r=b+0x1e56+28*i;u32 slot=i/per,view=i%per,size=view<2?ICON_SIZE:SMALL_ICON_SIZE;
+  u32 variant=view==0?0:view==1?3:view==2?2:1;
+  if(r32(r)!=image_id(slot,view)||r32(r+4)!=size||r32(r+12)!=(view==3?1u:0u)||r32(r+16)!=variant||!eq(r+20,b+CODE_OFF+32*slot,8))return -19;
+  if(at>n-4||size>n-4-at)return -20;
+  if(sync_crc(b+at,size)!=r32(r+8)||sync_decode(b+at,size,raw,view<2?5600:3840))return -20;
+  at+=size;
+ }return at==n-4?0:-20;
 }
 API int sync_compact(const u8*normal,u8*out){
  /* Preserve the complete authored 70x35 picture, including arbitrary artwork.
@@ -101,8 +119,9 @@ API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
  if(out>cap||need+16>cap-out)return -45;
  u8 raw[5600],small[3840];
  for(u32 k=0;k<wanted;k++){u32 slot=group?k:k/3,view=group?3:k%3;
-  u32 src=2*slot+((view==1||view==2)?1:0);const u8*payload=b+ICON_OFF+src*ICON_SIZE;u32 len;
-  if(view<2){len=ICON_SIZE;cp(p+out,payload,len);}else{if(sync_decode(payload,ICON_SIZE,raw,5600))return -46;sync_compact(raw,small);len=literal(small,3840,p+out);if(len!=4324)return -47;}
+  const u8*payload=bin_icon(b,slot,view);u32 len;
+  if(view<2||r32(b+8)==7){len=view<2?ICON_SIZE:SMALL_ICON_SIZE;cp(p+out,payload,len);}
+  else{if(sync_decode(payload,ICON_SIZE,raw,5600))return -46;sync_compact(raw,small);len=literal(small,3840,p+out);if(len!=SMALL_ICON_SIZE)return -47;}
   w32(p+ats[k]+12,len);w32(p+ats[k]+16,out-ats[k]-4);out+=len;
  }
  cp(p+out,(const u8*)"A7CBANK2",8);w32(p+out+8,original);w32(p+out+12,group);return out+16;

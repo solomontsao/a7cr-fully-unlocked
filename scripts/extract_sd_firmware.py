@@ -1,4 +1,4 @@
-"""Fully validate a pinned 2.47/2.48 DAT, then save its plaintext for audit.
+"""Fully validate a pinned 2.47/2.48/2.49 DAT, then save its plaintext for audit.
 
 No camera, mount, SD, signing key or device API is used. Output must be new.
 """
@@ -13,7 +13,8 @@ sys.path.insert(0,str(ROOT/'engine'))
 from firmware import inspect_dat,_container,AES,KEY_AES,KEY_K8,BATCH,TAIL,BLOCK,PAYLOAD
 
 PINNED={'2.47':('4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf','48adea49be070ea6877c2c3587e44de96213084f6fdd857e71f97013f6e47533'),
-        '2.48':('d2e1d455b2cebe46effb789c096b0ccbb73ce275cc857d9a7583badf76ab58f1','d0605be95e52e522e9dbdff77f4b535685b9d222e3a927cb0b17f4005d259da9')}
+        '2.48':('d2e1d455b2cebe46effb789c096b0ccbb73ce275cc857d9a7583badf76ab58f1','d0605be95e52e522e9dbdff77f4b535685b9d222e3a927cb0b17f4005d259da9'),
+        '2.49':('1b691a51a09775358ae423b25f3626a92a5ecdf472c83c311315225aca5e0320','a0c448f5da73e3986965a6e1669bf7155f4995d87c3f0f3cb80760af5b3e25ad')}
 
 def extract(dat,output):
     dat,output=Path(dat),Path(output)
