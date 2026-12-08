@@ -1,0 +1,2237 @@
+{
+  "schema": "a7cr-251-independent-diagnostic-review-v1",
+  "ok": true,
+  "camera_io": false,
+  "physical_media_io": false,
+  "crc_acceleration": false,
+  "code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+  "source_appFw_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
+  "supplied_cases": 35,
+  "supplied_tmp_records": [
+    {
+      "name": "allocation_failure.bin",
+      "sha256": "d1013b24037aeaecaee97c7cb165b23ab86fb7c176ac4587e577fd5e21427f50",
+      "final_status": -160,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "alternate_bin_drive.bin",
+      "sha256": "0b5ce54d44fcc61e7186af89337aa695fd65fc1daa8d334a630e1fd44f908058",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "capacity_rejection.bin",
+      "sha256": "6ba7cf8bc249e7869f2345f4f30dc6fb2184934280442af6f404f4af791aebf3",
+      "final_status": -190,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "cleanup_failure_then_recovery.bin",
+      "sha256": "ff27eea52c4abcc4df3e30aafc1975517ea60d5544a424be85bdad7d086cac8c",
+      "final_status": -127,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "commit_failure_rollback.bin",
+      "sha256": "8de8cd424290f93f1c486c923deb842a9b6bac60fa072b43b8e6a697af6faf37",
+      "final_status": -148,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "empty_proc_identifiers.bin",
+      "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "invalid_bin.bin",
+      "sha256": "e0794cfcc1b4b51e13b6fd557634c5a24aee45ec95920a67556384ef01d8889d",
+      "final_status": -131,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "legacy_v6_success.bin",
+      "sha256": "33e0def1ab5e16586f22a9ff4933c87a72429b93ebb2de4dd7a750e2613617b0",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "log_truncates_to_bound.bin",
+      "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "missing_bin.bin",
+      "sha256": "7fb9e09b4a091300c263e423952aa54a393c2e5ef8449f5bbecb48ffcb4ab4d7",
+      "final_status": -130,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "missing_proc_identifiers.bin",
+      "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "mount_inspect_failure.bin",
+      "sha256": "79530d9a1dc8b483fd05b142cdfc6331786b42dd14e8fe42149f8c82613e038c",
+      "final_status": -181,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "native_v7_success.bin",
+      "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "remount_failure.bin",
+      "sha256": "1c5ca03a4285161235936b6d2ee4c056d0d92a3cfc04fa702a763dfd85a2ee00",
+      "final_status": -182,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "restore_failure_retains_primary.bin",
+      "sha256": "060619e48c835a3c14d16b53cb6cf0d303d461ead4537e1c1814ebb046e17846",
+      "final_status": -184,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "rollback_failure_retains_primary.bin",
+      "sha256": "5b409119240e9e0f831bd41645a5ac4bc7b0ea55aa4c134f78c9e1a09f956429",
+      "final_status": -125,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "rw_mount_preserved.bin",
+      "sha256": "16aa45b663960b28349f5a4af4d1bb0c15f793a6114130ebdfff057fb9b3a3e0",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "same_bin_no_transaction.bin",
+      "sha256": "40000d8bb53a25994896353765c345ea22facd8b138233abcbb37f7012bb31ff",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "sd_absent.bin",
+      "sha256": "945fefc77178618f705135dee974197958acb484a60d4bc91f367ef8676baf56",
+      "final_status": -130,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "sd_close_error.bin",
+      "sha256": "b15d6a71c1a160cba3dc2ec73db27ce3b4c66b71559558c8a43779e73f54ee89",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "sd_open_null.bin",
+      "sha256": "e8e6bb13f827ae28dbb84b5a5dd90e63c422399eaf1b8b3125ce632228063d21",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "sd_readonly.bin",
+      "sha256": "73bbd5772f597ac14913b3688d5a4140d43e28770f69daa1f1c375a554fe7c02",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "sd_short_write.bin",
+      "sha256": "54fbab0b5e52963c9c9680f36c442f46a669bbd2578e2f7228d83ca6711c26d9",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "sd_write_error.bin",
+      "sha256": "4497dcb57a28a65a537d771164f461236806746e2c66eb9e548ed19400fdcdc2",
+      "final_status": 0,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "second_budget_failure.bin",
+      "sha256": "60950cf3aada5d956772e8dd4bd485cb601f97205798caf78f15a70a2de48feb",
+      "final_status": -191,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    },
+    {
+      "name": "stage_failure_rollback.bin",
+      "sha256": "c06858d26076c375ecc873e5922bfba68302cf147266811612e501db21065817",
+      "final_status": -103,
+      "sink": "tmp",
+      "parser_cli_equal": true
+    }
+  ],
+  "independent_executions": [
+    {
+      "execution": 0,
+      "case": "native_v7_success",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e7c51cbda070851bad3a3866cd737b8e2c40ff2787b630d8723be666a0457c37",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 1,
+      "case": "same_bin_no_transaction",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "783944d2a51a433e822c214df7b3a049852e07ccf15ee39fb9f00dba21ef8c51",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "40000d8bb53a25994896353765c345ea22facd8b138233abcbb37f7012bb31ff",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 2,
+      "case": "legacy_v6_success",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "383737646be64c7b153cdd4dcf11d5e439f19fa348a6da51e25f14f603a2103c",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "33e0def1ab5e16586f22a9ff4933c87a72429b93ebb2de4dd7a750e2613617b0",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 3,
+      "case": "missing_bin",
+      "power_cut": false,
+      "status": -130,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "bfd9181899f1dc75596c2f85f7b1fae9a06beb724a47dbda8315fb9578fa148e",
+          "final_status": -130,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -130,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "7fb9e09b4a091300c263e423952aa54a393c2e5ef8449f5bbecb48ffcb4ab4d7",
+          "final_status": -130,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -130,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 4,
+      "case": "invalid_bin",
+      "power_cut": false,
+      "status": -131,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "cc124198034bf29608cf270fc0b29bba543781f9b59861ceb2b49accf518e0d6",
+          "final_status": -131,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -131,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e0794cfcc1b4b51e13b6fd557634c5a24aee45ec95920a67556384ef01d8889d",
+          "final_status": -131,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -131,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 5,
+      "case": "sd_absent",
+      "power_cut": false,
+      "status": -130,
+      "snapshots": [
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "945fefc77178618f705135dee974197958acb484a60d4bc91f367ef8676baf56",
+          "final_status": -130,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -130,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": -2,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 6,
+      "case": "sd_readonly",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "73bbd5772f597ac14913b3688d5a4140d43e28770f69daa1f1c375a554fe7c02",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": -30,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 7,
+      "case": "sd_open_null",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e8e6bb13f827ae28dbb84b5a5dd90e63c422399eaf1b8b3125ce632228063d21",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": -201,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 8,
+      "case": "sd_write_error",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 0,
+          "valid": false,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rejected_by_cli": true
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "4497dcb57a28a65a537d771164f461236806746e2c66eb9e548ed19400fdcdc2",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": -5,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 9,
+      "case": "sd_short_write",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 128,
+          "valid": false,
+          "sha256": "0181c4928e987a0cbdb66b14250bc72c7144e0cc23f8b3b7a68ee0ac77baa090",
+          "rejected_by_cli": true
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "54fbab0b5e52963c9c9680f36c442f46a669bbd2578e2f7228d83ca6711c26d9",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 1,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 10,
+      "case": "sd_close_error",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e7c51cbda070851bad3a3866cd737b8e2c40ff2787b630d8723be666a0457c37",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "b15d6a71c1a160cba3dc2ec73db27ce3b4c66b71559558c8a43779e73f54ee89",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 5,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 11,
+      "case": "tmp_log_denied",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e7c51cbda070851bad3a3866cd737b8e2c40ff2787b630d8723be666a0457c37",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 12,
+      "case": "empty_proc_identifiers",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e7c51cbda070851bad3a3866cd737b8e2c40ff2787b630d8723be666a0457c37",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 13,
+      "case": "missing_proc_identifiers",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e7c51cbda070851bad3a3866cd737b8e2c40ff2787b630d8723be666a0457c37",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 14,
+      "case": "mount_inspect_failure",
+      "power_cut": false,
+      "status": -181,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "ae479a69168a6618bcd0ba40053cbe06726f4de52beeab0b2da66bc0fb7d39da",
+          "final_status": -181,
+          "first_failure": {
+            "stage_id": 1,
+            "stage": "mount_inspect",
+            "result": -181,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "79530d9a1dc8b483fd05b142cdfc6331786b42dd14e8fe42149f8c82613e038c",
+          "final_status": -181,
+          "first_failure": {
+            "stage_id": 1,
+            "stage": "mount_inspect",
+            "result": -181,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 15,
+      "case": "capacity_rejection",
+      "power_cut": false,
+      "status": -190,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "37558655bf209b0f1cfbb7c1a69c73c9b40812423e210e998dca33f136f70c01",
+          "final_status": -190,
+          "first_failure": {
+            "stage_id": 6,
+            "stage": "space_before",
+            "result": -190,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "6ba7cf8bc249e7869f2345f4f30dc6fb2184934280442af6f404f4af791aebf3",
+          "final_status": -190,
+          "first_failure": {
+            "stage_id": 6,
+            "stage": "space_before",
+            "result": -190,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 16,
+      "case": "remount_failure",
+      "power_cut": false,
+      "status": -182,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "95add10c3bd9eb5fa8812d9d1f6fd11886cbdccfa1f10af3c13de03f78783bc6",
+          "final_status": -182,
+          "first_failure": {
+            "stage_id": 7,
+            "stage": "remount",
+            "result": -182,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "1c5ca03a4285161235936b6d2ee4c056d0d92a3cfc04fa702a763dfd85a2ee00",
+          "final_status": -182,
+          "first_failure": {
+            "stage_id": 7,
+            "stage": "remount",
+            "result": -182,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 17,
+      "case": "second_budget_failure",
+      "power_cut": false,
+      "status": -191,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "9c9b17a5c02bd68460c97cb1f75c97d31e3ec07bf20618cc5beec61f9f2618e2",
+          "final_status": -191,
+          "first_failure": {
+            "stage_id": 8,
+            "stage": "space_after",
+            "result": -191,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "60950cf3aada5d956772e8dd4bd485cb601f97205798caf78f15a70a2de48feb",
+          "final_status": -191,
+          "first_failure": {
+            "stage_id": 8,
+            "stage": "space_after",
+            "result": -191,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 18,
+      "case": "stage_failure_rollback",
+      "power_cut": false,
+      "status": -103,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "47af222d450cef5a51863928bc60d3f2554f1948a70c732570ff121eadd3429d",
+          "final_status": -103,
+          "first_failure": {
+            "stage_id": 10,
+            "stage": "stage_files",
+            "result": -103,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "c06858d26076c375ecc873e5922bfba68302cf147266811612e501db21065817",
+          "final_status": -103,
+          "first_failure": {
+            "stage_id": 10,
+            "stage": "stage_files",
+            "result": -103,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 19,
+      "case": "commit_failure_rollback",
+      "power_cut": false,
+      "status": -148,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "8e2f3352773acbc0d553efe69334341e0984a03ee2536537dc7563f614adc68b",
+          "final_status": -148,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "8de8cd424290f93f1c486c923deb842a9b6bac60fa072b43b8e6a697af6faf37",
+          "final_status": -148,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 20,
+      "case": "rollback_failure_retains_primary",
+      "power_cut": false,
+      "status": -125,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e56a72cf09226764a28670fa9c74aa0aa353412e728a517c1177488b363a9fc0",
+          "final_status": -125,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 1,
+              "kind": "language",
+              "language_index": 1
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5b409119240e9e0f831bd41645a5ac4bc7b0ea55aa4c134f78c9e1a09f956429",
+          "final_status": -125,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 1,
+              "kind": "language",
+              "language_index": 1
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 21,
+      "case": "primary_rollback_restore_failure",
+      "power_cut": false,
+      "status": -184,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "db94f04ad5145ecdd2e9267ae37d0a2ea89eb699aa3247de76bf1c8a1d80465f",
+          "final_status": -184,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 1,
+              "kind": "language",
+              "language_index": 1
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "9425c8dcfaba3dd1d0df8571dc9f08b51fb43795ea4605ba9e34164f23885cbe",
+          "final_status": -184,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 1,
+              "kind": "language",
+              "language_index": 1
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 22,
+      "case": "restore_failure_retains_primary",
+      "power_cut": false,
+      "status": -184,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "47d7beff3b4b9182baf0c295065b4b49091ae0dbbb841bf9da5b513949a26ea4",
+          "final_status": -184,
+          "first_failure": {
+            "stage_id": 16,
+            "stage": "restore_mount",
+            "result": -182,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "060619e48c835a3c14d16b53cb6cf0d303d461ead4537e1c1814ebb046e17846",
+          "final_status": -184,
+          "first_failure": {
+            "stage_id": 16,
+            "stage": "restore_mount",
+            "result": -182,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 23,
+      "case": "cleanup_failure_then_recovery",
+      "power_cut": false,
+      "status": -127,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "19c4b9922bc5c67f6e6624ca508ae9efb953da2107053c4153e5e3684b5ff31f",
+          "final_status": -127,
+          "first_failure": {
+            "stage_id": 14,
+            "stage": "cleanup",
+            "result": -127,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "ff27eea52c4abcc4df3e30aafc1975517ea60d5544a424be85bdad7d086cac8c",
+          "final_status": -127,
+          "first_failure": {
+            "stage_id": 14,
+            "stage": "cleanup",
+            "result": -127,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 24,
+      "case": "auxiliary",
+      "power_cut": false,
+      "status": -130,
+      "snapshots": [
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5102415dda5a7578a74ade8aa7a39227172da71e00d89e5e184601be7763e91a",
+          "final_status": -130,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -130,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": -2,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 25,
+      "case": "auxiliary",
+      "power_cut": true,
+      "status": null,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 20,
+          "valid": false,
+          "sha256": "8d550bf719452217e02ba956354e31350605e63aa134257d1cb8c5f8bf5580dc",
+          "rejected_by_cli": true
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 26,
+      "case": "auxiliary",
+      "power_cut": false,
+      "status": -130,
+      "snapshots": [
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5102415dda5a7578a74ade8aa7a39227172da71e00d89e5e184601be7763e91a",
+          "final_status": -130,
+          "first_failure": {
+            "stage_id": 3,
+            "stage": "bin_validate",
+            "result": -130,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": -2,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": null
+    },
+    {
+      "execution": 27,
+      "case": "allocation_failure",
+      "power_cut": false,
+      "status": -160,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "b2eccb70a16bd730121319a99fe27d5cf5f9fc967c8a1d9e65f6bbd9e9cd5bec",
+          "final_status": -160,
+          "first_failure": {
+            "stage_id": 0,
+            "stage": "allocation",
+            "result": -160,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "d1013b24037aeaecaee97c7cb165b23ab86fb7c176ac4587e577fd5e21427f50",
+          "final_status": -160,
+          "first_failure": {
+            "stage_id": 0,
+            "stage": "allocation",
+            "result": -160,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 28,
+      "case": "alternate_bin_drive",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "d10869b1abbf2f7a1d06bc4e0a43e2302037d4931baa7c5b57275455774199fd",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "0b5ce54d44fcc61e7186af89337aa695fd65fc1daa8d334a630e1fd44f908058",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 29,
+      "case": "log_truncates_to_bound",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "e7c51cbda070851bad3a3866cd737b8e2c40ff2787b630d8723be666a0457c37",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5ee699ed3295631776324e35fb0ec9ee47a9c4c3a8b031e57a67341a212bb3f1",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 30,
+      "case": "rw_mount_preserved",
+      "power_cut": false,
+      "status": 0,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "cbcaf46f1906b9aff13bb840f03695974597f32e836505321859b16352fb361d",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "16aa45b663960b28349f5a4af4d1bb0c15f793a6114130ebdfff057fb9b3a3e0",
+          "final_status": 0,
+          "first_failure": null,
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 31,
+      "case": "startup_journal_rejected",
+      "power_cut": false,
+      "status": -120,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "bcc46f07f2eb144bba2a0e1c173215d266fec1e02cdae45acde7450316278dca",
+          "final_status": -120,
+          "first_failure": {
+            "stage_id": 2,
+            "stage": "startup_recovery",
+            "result": -120,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "5498b7a235de4e5137d25889d5340a8304945e327d6e1fc614cadd083a6f7d97",
+          "final_status": -120,
+          "first_failure": {
+            "stage_id": 2,
+            "stage": "startup_recovery",
+            "result": -120,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": false,
+          "local_bin_sha256": null
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 32,
+      "case": "preflight_read_failure",
+      "power_cut": false,
+      "status": -140,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "d6c2da93141ec4f9d5a6457b081e401859e9a3f64d070abc8c12f2b6efeefa0b",
+          "final_status": -140,
+          "first_failure": {
+            "stage_id": 4,
+            "stage": "preflight",
+            "result": -140,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "289f558b455ed2e3bfbad8430d79915766fb3918a8c00c9459483d664f1ae6cc",
+          "final_status": -140,
+          "first_failure": {
+            "stage_id": 4,
+            "stage": "preflight",
+            "result": -140,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 33,
+      "case": "sidecars_rejected",
+      "power_cut": false,
+      "status": -142,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "d3476ceb441d65f316f2c4088e0e956c5edae290f9d620b42249674c8e5b9580",
+          "final_status": -142,
+          "first_failure": {
+            "stage_id": 5,
+            "stage": "sidecars",
+            "result": -142,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "b729ff9f7092785176e1a6aa8f4f6245182212e3559006ac9a7fe767acef6b7c",
+          "final_status": -142,
+          "first_failure": {
+            "stage_id": 5,
+            "stage": "sidecars",
+            "result": -142,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 34,
+      "case": "journal_prepare_failure",
+      "power_cut": false,
+      "status": -103,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "aab7ae0def4fb3276952be2ed143c972b9263b6b6961760adcf4c294b8673a73",
+          "final_status": -103,
+          "first_failure": {
+            "stage_id": 9,
+            "stage": "journal_prepare",
+            "result": -103,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "274c4b242c1214c671aa3346731eec9911eb73fa2c789c7d5dd05ea53738f860",
+          "final_status": -103,
+          "first_failure": {
+            "stage_id": 9,
+            "stage": "journal_prepare",
+            "result": -103,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 35,
+      "case": "commit_marker_failure",
+      "power_cut": false,
+      "status": -103,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "649720892d29846e26933162bcfdb2c19e3404a0a65323831bcf2c975b2d2093",
+          "final_status": -103,
+          "first_failure": {
+            "stage_id": 13,
+            "stage": "commit_marker",
+            "result": -103,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "f192ca487c13d96d6bb6132a3f445029c2adcc97a3c08ff15d86a102c7389ff1",
+          "final_status": -103,
+          "first_failure": {
+            "stage_id": 13,
+            "stage": "commit_marker",
+            "result": -103,
+            "target": null
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 36,
+      "case": "verify_live_failure",
+      "power_cut": false,
+      "status": -149,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "106be49676f2afa4d0325a7c039ac2552ad6182312f6fe552c019002d01c1762",
+          "final_status": -149,
+          "first_failure": {
+            "stage_id": 12,
+            "stage": "verify_live",
+            "result": -149,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "215a735292fe468849cac3e90a9210d412e586101dd58ddf34010870b60df024",
+          "final_status": -149,
+          "first_failure": {
+            "stage_id": 12,
+            "stage": "verify_live",
+            "result": -149,
+            "target": {
+              "index": 0,
+              "kind": "language",
+              "language_index": 0
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    },
+    {
+      "execution": 37,
+      "case": "auxiliary",
+      "power_cut": false,
+      "status": -184,
+      "snapshots": [
+        {
+          "sink": "sd",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "db94f04ad5145ecdd2e9267ae37d0a2ea89eb699aa3247de76bf1c8a1d80465f",
+          "final_status": -184,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 1,
+              "kind": "language",
+              "language_index": 1
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 2147483647,
+            "close_result": 2147483647,
+            "write_result_recorded": false,
+            "close_result_recorded": false
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        },
+        {
+          "sink": "tmp",
+          "bytes": 256,
+          "valid": true,
+          "sha256": "9425c8dcfaba3dd1d0df8571dc9f08b51fb43795ea4605ba9e34164f23885cbe",
+          "final_status": -184,
+          "first_failure": {
+            "stage_id": 11,
+            "stage": "commit_files",
+            "result": -148,
+            "target": {
+              "index": 1,
+              "kind": "language",
+              "language_index": 1
+            }
+          },
+          "sd_io": {
+            "open_result": 0,
+            "write_result": 0,
+            "close_result": 0,
+            "write_result_recorded": true,
+            "close_result_recorded": true
+          },
+          "cli_ok": true,
+          "local_bin_compared": true,
+          "local_bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2"
+        }
+      ],
+      "both_sink_transaction_bytes_equal": true
+    }
+  ],
+  "triple_failure": {
+    "ok": true,
+    "record_valid": true,
+    "schema_version": 1,
+    "record_bytes": 256,
+    "record_sha256": "9425c8dcfaba3dd1d0df8571dc9f08b51fb43795ea4605ba9e34164f23885cbe",
+    "firmware_bcd": "0x00000251",
+    "firmware_version": "2.51",
+    "flags": {
+      "raw": 7,
+      "valid_bin": true,
+      "mount_known": true,
+      "worker_finished": true
+    },
+    "transaction_ok": false,
+    "final_status": -184,
+    "primary_status": -148,
+    "initial_recovery_status": 0,
+    "rollback_status": -125,
+    "restore_mount_status": -182,
+    "failure_stage": 11,
+    "failure_target": 1,
+    "first_failure": {
+      "stage_id": 11,
+      "stage": "commit_files",
+      "result": -148,
+      "target": {
+        "index": 1,
+        "kind": "language",
+        "language_index": 1
+      }
+    },
+    "changed_targets": 71,
+    "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+    "targets": 71,
+    "bin": {
+      "validated": true,
+      "format_version": 7,
+      "size": 136026,
+      "whole_crc32": "adde4b8c",
+      "drive": "A"
+    },
+    "capacity": {
+      "available": true,
+      "block_size": 1024,
+      "free_blocks": 59690,
+      "required_blocks": 29579,
+      "free_inodes": 10000,
+      "required_inodes": 74
+    },
+    "mount": {
+      "known": true,
+      "original_flags": 3089,
+      "final_flags": null
+    },
+    "stages": [
+      {
+        "id": 0,
+        "name": "allocation",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 1,
+        "name": "mount_inspect",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 2,
+        "name": "startup_recovery",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 3,
+        "name": "bin_validate",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 4,
+        "name": "preflight",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 5,
+        "name": "sidecars",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 6,
+        "name": "space_before",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 7,
+        "name": "remount",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 8,
+        "name": "space_after",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 9,
+        "name": "journal_prepare",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 10,
+        "name": "stage_files",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 11,
+        "name": "commit_files",
+        "result": -148,
+        "state": "failed"
+      },
+      {
+        "id": 12,
+        "name": "verify_live",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 13,
+        "name": "commit_marker",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 14,
+        "name": "cleanup",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 15,
+        "name": "rollback",
+        "result": -125,
+        "state": "failed"
+      },
+      {
+        "id": 16,
+        "name": "restore_mount",
+        "result": -182,
+        "state": "failed"
+      },
+      {
+        "id": 17,
+        "name": "finished",
+        "result": 0,
+        "state": "passed"
+      }
+    ],
+    "sink": "tmp",
+    "sd_io": {
+      "open_result": 0,
+      "write_result": 0,
+      "close_result": 0,
+      "write_result_recorded": true,
+      "close_result_recorded": true
+    },
+    "camera_io": false,
+    "evidence_limits": {
+      "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+      "timing": "Snapshot after transaction exit and the mount-restoration attempt; not a live progress or power-loss log.",
+      "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+      "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+      "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+      "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+    }
+  },
+  "scope": "Actual ARM64 worker with extracted 71 resources; modeled Linux/Sony APIs; local parser and CLI cross-checks.",
+  "hardware_acceptance": "pending",
+  "elapsed_seconds": 96.99,
+  "corrected_test_fixture_issue": {
+    "description": "The first manifest entry was worker target 9, not target 0. The verification harness now selects target 0 from the embedded ELF language table.",
+    "worker_changed": false,
+    "final_replay_uses_corrected_harness": true
+  },
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "os_release": "24.4.0",
+    "python": "3.12.15"
+  },
+  "format_regression": {
+    "test_file": "tests/test_sd_diagnostics_format.py",
+    "passed": 82,
+    "failed": 0,
+    "skipped": 0
+  },
+  "owned_files": {
+    "tools/sd_lut/diagnostics.py": "3cd5fb248be39b9d889f50612b322603fef5e0c259450f04ef112b4cc36bbf8e",
+    "scripts/inspect_sd_diagnostics.py": "4e582d654d558f60ea79c3c7fb656dcc0fbbe0c9de68ab4afa4c9197ba58855f",
+    "tests/test_sd_diagnostics_format.py": "a5f180e108acc2eaaad18378248e379c0538d78d6b3485e8e5ef50cecfa67522",
+    "docs/SD-DIAGNOSTICS.zh-CN.md": "8b2a188cc0f3c1b64927c3c140fde09b1074bb8416aaf027100fa4b0a6719b98"
+  },
+  "counts": {
+    "named_harness_scenarios": 35,
+    "arm64_executions_including_recovery_and_extra_combination": 38,
+    "snapshots_inspected": 69,
+    "valid_snapshots": 66,
+    "intentionally_invalid_snapshots_rejected": 3,
+    "valid_bin_comparisons": 53,
+    "paired_snapshot_comparisons": 29,
+    "previously_saved_tmp_records_checked": 26
+  }
+}

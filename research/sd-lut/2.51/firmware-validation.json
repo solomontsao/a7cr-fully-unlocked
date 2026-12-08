@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "kind": "research",
+  "model": "ILCE-7CR",
+  "version": "2.51",
+  "sha256": "c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+  "bytes": 1140252120,
+  "signature_valid": true,
+  "checksums_valid": true,
+  "validation_scope": [
+    "container_crc32",
+    "rsa_pkcs1_v1_5_sha256",
+    "fdat_block_sums",
+    "fdat_header_crc32",
+    "region_extents",
+    "final_file_sha256"
+  ],
+  "hardware_verified": false,
+  "model_id": 537067539,
+  "region": 0,
+  "version_major": 2,
+  "version_minor": 51,
+  "firmware_offset": 1253888,
+  "firmware_bytes": 1134543360,
+  "plaintext_bytes": 1135797248,
+  "plaintext_sha256": "f0f1efb7c7ac1b22da343ec4ef8442a89c81adbda38450c8218e022924672385",
+  "encrypted_blocks": 1113527,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "final_file_sha256_recheck": true
+}

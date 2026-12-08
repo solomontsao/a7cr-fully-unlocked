@@ -1,0 +1,945 @@
+{
+  "ok": true,
+  "scope": "Independently compiled actual 2.51 ARM64 worker, synthetic exact-format resources, modeled Sony/Linux interfaces; no camera I/O",
+  "build": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e96000",
+    "cave_end": "0x3e9e000",
+    "code_bytes": 23644,
+    "code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e96000",
+      "a7cr_sync_start": "0x3e96fc0",
+      "a7cr_languages": "0x3e9b134",
+      "a7cr_once": "0x8ec7acc"
+    },
+    "camera_io": false,
+    "sources": {
+      "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+      "sync_worker.c": "baac73c0b7145bc01ab5f2aa2aeb37c553cd9be992fe7a585fed218f89e547ca",
+      "sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "211f9719ce9f43d17a90db501c77eddb482b19b343b9ce29a4b001d3b70c7c72"
+    }
+  },
+  "cases": [
+    {
+      "case": "success",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4153,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 713,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "first_failure": null,
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [],
+      "targets_equal_old": false,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "SD open error",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4151,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 713,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "first_failure": null,
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 6,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "sd_open",
+            "path": "A:/A7CRSYN.LOG",
+            "flags": 14
+          },
+          "return": 6
+        }
+      ],
+      "targets_equal_old": false,
+      "sd_bytes": null,
+      "sd_valid": false,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "SD short write",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4153,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 713,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "first_failure": null,
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 1,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "sd_write",
+            "path": "A:/A7CRSYN.LOG",
+            "requested": 256
+          },
+          "return": 1
+        }
+      ],
+      "targets_equal_old": false,
+      "sd_bytes": 128,
+      "sd_valid": false,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "SD write error",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4153,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 713,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "first_failure": null,
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 5,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "sd_write",
+            "path": "A:/A7CRSYN.LOG",
+            "requested": 256
+          },
+          "return": 5
+        }
+      ],
+      "targets_equal_old": false,
+      "sd_bytes": 0,
+      "sd_valid": false,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "SD close error",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4153,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 713,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "first_failure": null,
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 4,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "sd_close",
+            "path": "A:/A7CRSYN.LOG"
+          },
+          "return": 4
+        }
+      ],
+      "targets_equal_old": false,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "allocation failure",
+      "result": {
+        "status": -160,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 14,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -160,
+        "primary_status": -160,
+        "initial_recovery_status": 2147483647,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "first_failure": {
+          "stage_id": 0,
+          "stage": "allocation",
+          "result": -160,
+          "target": null
+        },
+        "changed_targets": 0,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "mount": {
+          "known": false,
+          "original_flags": null,
+          "final_flags": null
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "mmap",
+            "path": "anonymous",
+            "length": 33757472
+          },
+          "return": -12
+        }
+      ],
+      "targets_equal_old": true,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "mount restoration failure",
+      "result": {
+        "status": -184,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4148,
+        "camera_io": false,
+        "usr_flags": 3088,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59565,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 713,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -184,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": -182,
+        "first_failure": {
+          "stage_id": 16,
+          "stage": "restore_mount",
+          "result": -182,
+          "target": null
+        },
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": null
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "mount",
+            "path": "/usr",
+            "flags": 3121,
+            "data": null
+          },
+          "return": -1
+        }
+      ],
+      "targets_equal_old": false,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "stage failure with successful rollback",
+      "result": {
+        "status": -103,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1676,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 2,
+        "peak_extra_inodes": 2,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -103,
+        "primary_status": -103,
+        "initial_recovery_status": 0,
+        "rollback_status": 0,
+        "restore_mount_status": 0,
+        "first_failure": {
+          "stage_id": 10,
+          "stage": "stage_files",
+          "result": -103,
+          "target": {
+            "index": 0,
+            "kind": "language",
+            "language_index": 0
+          }
+        },
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "write",
+            "path": "/usr/share/app/.string_arabic_horizontal.uxc.a7s2-stage",
+            "offset": 0,
+            "requested": 6076
+          },
+          "return": -5
+        }
+      ],
+      "targets_equal_old": true,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "stage failure plus rollback cleanup failure",
+      "result": {
+        "status": -126,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1672,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59688,
+        "free_inodes": 9999,
+        "peak_extra_blocks": 2,
+        "peak_extra_inodes": 2,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -126,
+        "primary_status": -103,
+        "initial_recovery_status": 0,
+        "rollback_status": -126,
+        "restore_mount_status": 0,
+        "first_failure": {
+          "stage_id": 10,
+          "stage": "stage_files",
+          "result": -103,
+          "target": {
+            "index": 0,
+            "kind": "language",
+            "language_index": 0
+          }
+        },
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "write",
+            "path": "/usr/share/app/.string_arabic_horizontal.uxc.a7s2-stage",
+            "offset": 0,
+            "requested": 6076
+          },
+          "return": -5
+        },
+        {
+          "event": {
+            "op": "unlink",
+            "path": "/usr/share/app/.a7cr-sync2.journal"
+          },
+          "return": -5
+        }
+      ],
+      "targets_equal_old": true,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "stage rollback and mount-restoration failures",
+      "result": {
+        "status": -184,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1667,
+        "camera_io": false,
+        "usr_flags": 3088,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59688,
+        "free_inodes": 9999,
+        "peak_extra_blocks": 2,
+        "peak_extra_inodes": 2,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -184,
+        "primary_status": -103,
+        "initial_recovery_status": 0,
+        "rollback_status": -126,
+        "restore_mount_status": -182,
+        "first_failure": {
+          "stage_id": 10,
+          "stage": "stage_files",
+          "result": -103,
+          "target": {
+            "index": 0,
+            "kind": "language",
+            "language_index": 0
+          }
+        },
+        "changed_targets": 71,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 1779,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "0f51fdf7",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": null
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "write",
+            "path": "/usr/share/app/.string_arabic_horizontal.uxc.a7s2-stage",
+            "offset": 0,
+            "requested": 6076
+          },
+          "return": -5
+        },
+        {
+          "event": {
+            "op": "unlink",
+            "path": "/usr/share/app/.a7cr-sync2.journal"
+          },
+          "return": -5
+        },
+        {
+          "event": {
+            "op": "mount",
+            "path": "/usr",
+            "flags": 3121,
+            "data": null
+          },
+          "return": -5
+        }
+      ],
+      "targets_equal_old": true,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "invalid startup journal",
+      "result": {
+        "status": -120,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 24,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -120,
+        "primary_status": -120,
+        "initial_recovery_status": -120,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "first_failure": {
+          "stage_id": 2,
+          "stage": "startup_recovery",
+          "result": -120,
+          "target": null
+        },
+        "changed_targets": 0,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        }
+      },
+      "fault_fires": [],
+      "targets_equal_old": true,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    },
+    {
+      "case": "initial mount read failure",
+      "result": {
+        "status": -180,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 15,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "final_status": -180,
+        "primary_status": -180,
+        "initial_recovery_status": 2147483647,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "first_failure": {
+          "stage_id": 1,
+          "stage": "mount_inspect",
+          "result": -180,
+          "target": null
+        },
+        "changed_targets": 0,
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "mount": {
+          "known": false,
+          "original_flags": null,
+          "final_flags": null
+        }
+      },
+      "fault_fires": [
+        {
+          "event": {
+            "op": "open",
+            "path": "/proc/self/mounts",
+            "flags": 131072
+          },
+          "return": -5
+        }
+      ],
+      "targets_equal_old": true,
+      "sd_bytes": 256,
+      "sd_valid": true,
+      "sd_open_after_last_mount": true
+    }
+  ],
+  "case_count": 12,
+  "camera_io": false,
+  "hardware_acceptance": "not performed",
+  "sources": {
+    "tools/sd_lut/runtime/sync_worker.c": "baac73c0b7145bc01ab5f2aa2aeb37c553cd9be992fe7a585fed218f89e547ca",
+    "tools/sd_lut/runtime/emulate.py": "95abb13c3e832feae2738b7719af92c378ac3e646ee7a941dca86a7d3145a71e",
+    "tools/sd_lut/runtime/patch_ap.py": "96091216b5d37e62174a7037fa292e9d8e76f83cf96abfb1bda960c12c46893f",
+    "tools/sd_lut/diagnostics.py": "5999e82444da6e97b77b6715e42f72c4dbb5313331eb0fc275549f37ec7b6ccf"
+  }
+}

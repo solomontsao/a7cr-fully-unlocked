@@ -1,0 +1,2383 @@
+{
+  "ok": true,
+  "scope": "Pinned 2.50 bytes only; candidate new-code layout precondition and actual Sony wrapper execution with imported calls modeled. No camera, SD, mount, signing, or network operations.",
+  "space": {
+    "ok": true,
+    "AP_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
+    "requested_range": [
+      "0x3e96000",
+      "0x3e9e000"
+    ],
+    "bytes": 32768,
+    "all_zero": true,
+    "zero_sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+    "containing_zero_run": [
+      "0x3e95a5c",
+      "0x3ea2a7c"
+    ],
+    "mapped_executable": true,
+    "code_region_references": {
+      "new_worker": [],
+      "old_worker": [
+        {
+          "kind": "B/BL",
+          "source": "0x3e958b8",
+          "target": "0x3e90e60",
+          "word": "0x97ffed6a",
+          "source_region": "stubs250"
+        },
+        {
+          "kind": "B/BL",
+          "source": "0x3e959cc",
+          "target": "0x3e90e60",
+          "word": "0x97ffed25",
+          "source_region": "stubs250"
+        }
+      ]
+    },
+    "raw_executable_segment_word_candidates": {
+      "new_worker": [
+        {
+          "kind": "ADR",
+          "source": "0x3dc0518",
+          "target": "0x3e9d243",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0558",
+          "target": "0x3e9d283",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0598",
+          "target": "0x3e9d2c3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc05d8",
+          "target": "0x3e9d303",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0640",
+          "target": "0x3e9d36b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0688",
+          "target": "0x3e9d3b3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc06d0",
+          "target": "0x3e9d3fb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0718",
+          "target": "0x3e9d443",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0760",
+          "target": "0x3e9d48b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc07d0",
+          "target": "0x3e9d4fb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0818",
+          "target": "0x3e9d543",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0860",
+          "target": "0x3e9d58b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc08a8",
+          "target": "0x3e9d5d3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0918",
+          "target": "0x3e9d643",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0958",
+          "target": "0x3e9d683",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc09a0",
+          "target": "0x3e9d6cb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc09e8",
+          "target": "0x3e9d713",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0a58",
+          "target": "0x3e9d783",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0a90",
+          "target": "0x3e9d7bb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0af8",
+          "target": "0x3e9d823",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0b38",
+          "target": "0x3e9d863",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0b80",
+          "target": "0x3e9d8ab",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0bf0",
+          "target": "0x3e9d91b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0c38",
+          "target": "0x3e9d963",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0c88",
+          "target": "0x3e9d9b3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0cd8",
+          "target": "0x3e9da03",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0d58",
+          "target": "0x3e9da83",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0da0",
+          "target": "0x3e9dacb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0df0",
+          "target": "0x3e9db1b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0e40",
+          "target": "0x3e9db6b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0ec8",
+          "target": "0x3e9dbf3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0f18",
+          "target": "0x3e9dc43",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0f90",
+          "target": "0x3e9dcbb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc0fd8",
+          "target": "0x3e9dd03",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1020",
+          "target": "0x3e9dd4b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1060",
+          "target": "0x3e9dd8b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc10d8",
+          "target": "0x3e9de03",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1128",
+          "target": "0x3e9de53",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1178",
+          "target": "0x3e9dea3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc11c8",
+          "target": "0x3e9def3",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1218",
+          "target": "0x3e9df43",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1270",
+          "target": "0x3e9df9b",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc12c0",
+          "target": "0x3e9dfeb",
+          "word": "0x706e695f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1600",
+          "target": "0x3e9a38e",
+          "word": "0x506c6c69"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1810",
+          "target": "0x3e9a59e",
+          "word": "0x506c6c69"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc70b0",
+          "target": "0x3e99e3f",
+          "word": "0x70696c63"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8bcc",
+          "target": "0x3e97a5b",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8e68",
+          "target": "0x3e97c37",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8eac",
+          "target": "0x3e97d3b",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8f9c",
+          "target": "0x3e97d6b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8fec",
+          "target": "0x3e97dbb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc907c",
+          "target": "0x3e97e4b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc90f4",
+          "target": "0x3e97ec3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9174",
+          "target": "0x3e97f43",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc921c",
+          "target": "0x3e97feb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc929c",
+          "target": "0x3e9806b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc931c",
+          "target": "0x3e980eb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc939c",
+          "target": "0x3e9816b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc941c",
+          "target": "0x3e981eb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc94a4",
+          "target": "0x3e98273",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc952c",
+          "target": "0x3e982fb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc95b4",
+          "target": "0x3e98383",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc966c",
+          "target": "0x3e9843b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc96f4",
+          "target": "0x3e984c3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc977c",
+          "target": "0x3e9854b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9804",
+          "target": "0x3e985d3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc988c",
+          "target": "0x3e9865b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9914",
+          "target": "0x3e986e3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc999c",
+          "target": "0x3e9876b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9a24",
+          "target": "0x3e987f3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9aac",
+          "target": "0x3e9887b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9b34",
+          "target": "0x3e98903",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9bbc",
+          "target": "0x3e9898b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9c44",
+          "target": "0x3e98a13",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9d04",
+          "target": "0x3e98ad3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9d94",
+          "target": "0x3e98b63",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9e24",
+          "target": "0x3e98bf3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9eb4",
+          "target": "0x3e98c83",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9f44",
+          "target": "0x3e98d13",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc9fd4",
+          "target": "0x3e98da3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dca064",
+          "target": "0x3e98e33",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dca0fc",
+          "target": "0x3e98ecb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dca19c",
+          "target": "0x3e98f6b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dca22c",
+          "target": "0x3e98ffb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dca2b4",
+          "target": "0x3e99083",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dca33c",
+          "target": "0x3e9910b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcaf3c",
+          "target": "0x3e99d0b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcb0f0",
+          "target": "0x3e99ebf",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcb2bc",
+          "target": "0x3e9a08b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcb350",
+          "target": "0x3e9a11f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcb980",
+          "target": "0x3e9a74f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcba18",
+          "target": "0x3e9a7e7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcbab8",
+          "target": "0x3e9a887",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcbb58",
+          "target": "0x3e9a927",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcbbf8",
+          "target": "0x3e9a9c7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcbca0",
+          "target": "0x3e9aa6f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc03c",
+          "target": "0x3e9ae0b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc2ac",
+          "target": "0x3e9b07b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc34c",
+          "target": "0x3e9b11b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc3ec",
+          "target": "0x3e9b1bb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc48c",
+          "target": "0x3e9b25b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc528",
+          "target": "0x3e9b2f7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc5d4",
+          "target": "0x3e97302",
+          "word": "0x50656976"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc7ac",
+          "target": "0x3e9b57b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcc98c",
+          "target": "0x3e9b75b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dcca24",
+          "target": "0x3e9b7f3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dccacc",
+          "target": "0x3e9b89b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "TBZ/TBNZ",
+          "source": "0x3e94994",
+          "target": "0x3e96f80",
+          "word": "0x37612f75"
+        },
+        {
+          "kind": "TBZ/TBNZ",
+          "source": "0x3e949c8",
+          "target": "0x3e96f8c",
+          "word": "0x37612e2f"
+        },
+        {
+          "kind": "TBZ/TBNZ",
+          "source": "0x3e94b0c",
+          "target": "0x3e970d0",
+          "word": "0x37612e2f"
+        },
+        {
+          "kind": "TBZ/TBNZ",
+          "source": "0x3e94b68",
+          "target": "0x3e9712c",
+          "word": "0x37612e2f"
+        },
+        {
+          "kind": "TBZ/TBNZ",
+          "source": "0x3e94bf0",
+          "target": "0x3e96bf8",
+          "word": "0x3741004e"
+        },
+        {
+          "kind": "TBZ/TBNZ",
+          "source": "0x3e94c1c",
+          "target": "0x3e96c20",
+          "word": "0x37410032"
+        }
+      ],
+      "old_worker": [
+        {
+          "kind": "ADR",
+          "source": "0x3dc1510",
+          "target": "0x3e9039f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1770",
+          "target": "0x3e905ff",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc19d8",
+          "target": "0x3e90867",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1a24",
+          "target": "0x3e907f3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1a74",
+          "target": "0x3e90843",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1ac4",
+          "target": "0x3e90893",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1af8",
+          "target": "0x3e90987",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1c88",
+          "target": "0x3e90b17",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1dd8",
+          "target": "0x3e90c67",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1e48",
+          "target": "0x3e90cd7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc1f88",
+          "target": "0x3e90e17",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc20d8",
+          "target": "0x3e90f67",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2198",
+          "target": "0x3e91027",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2240",
+          "target": "0x3e910cf",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc23d0",
+          "target": "0x3e9125f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2550",
+          "target": "0x3e913df",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2670",
+          "target": "0x3e914ff",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc27e0",
+          "target": "0x3e9166f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc28e8",
+          "target": "0x3e91777",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2930",
+          "target": "0x3e916ff",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2978",
+          "target": "0x3e91747",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc29c0",
+          "target": "0x3e9178f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2a08",
+          "target": "0x3e917d7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2a38",
+          "target": "0x3e918c7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2bb0",
+          "target": "0x3e91a3f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2c60",
+          "target": "0x3e91aef",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2c9c",
+          "target": "0x3e91a6b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2ce4",
+          "target": "0x3e91ab3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2d2c",
+          "target": "0x3e91afb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2d60",
+          "target": "0x3e91bef",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc2f40",
+          "target": "0x3e91dcf",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3050",
+          "target": "0x3e91edf",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3160",
+          "target": "0x3e91fef",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3308",
+          "target": "0x3e92197",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3340",
+          "target": "0x3e9210f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3380",
+          "target": "0x3e9214f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc33c0",
+          "target": "0x3e9218f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3400",
+          "target": "0x3e921cf",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3440",
+          "target": "0x3e9220f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3480",
+          "target": "0x3e9224f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc34c8",
+          "target": "0x3e92297",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc34f8",
+          "target": "0x3e92387",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc36d8",
+          "target": "0x3e92567",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3714",
+          "target": "0x3e924e3",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3754",
+          "target": "0x3e92523",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc379c",
+          "target": "0x3e9256b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc37d0",
+          "target": "0x3e9265f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3808",
+          "target": "0x3e925d7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3848",
+          "target": "0x3e92617",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3888",
+          "target": "0x3e92657",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc38d0",
+          "target": "0x3e9269f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3918",
+          "target": "0x3e926e7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3960",
+          "target": "0x3e9272f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3990",
+          "target": "0x3e9281f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3ae0",
+          "target": "0x3e9296f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3b2c",
+          "target": "0x3e928fb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3b7c",
+          "target": "0x3e9294b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3bcc",
+          "target": "0x3e9299b",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3c00",
+          "target": "0x3e92a8f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3c38",
+          "target": "0x3e92a07",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3c78",
+          "target": "0x3e92a47",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3cb8",
+          "target": "0x3e92a87",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3cf8",
+          "target": "0x3e92ac7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3d28",
+          "target": "0x3e92bb7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3d60",
+          "target": "0x3e92b2f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3da0",
+          "target": "0x3e92b6f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3de8",
+          "target": "0x3e92bb7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3e18",
+          "target": "0x3e92ca7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc3f18",
+          "target": "0x3e92da7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4008",
+          "target": "0x3e92e97",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4158",
+          "target": "0x3e92fe7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4190",
+          "target": "0x3e92f5f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc41d0",
+          "target": "0x3e92f9f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4210",
+          "target": "0x3e92fdf",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4260",
+          "target": "0x3e9302f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc42a8",
+          "target": "0x3e93077",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4308",
+          "target": "0x3e930d7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4350",
+          "target": "0x3e9311f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4390",
+          "target": "0x3e9315f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc43e0",
+          "target": "0x3e931af",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4428",
+          "target": "0x3e931f7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4d44",
+          "target": "0x3e93b13",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4dac",
+          "target": "0x3e93c3b",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4dc0",
+          "target": "0x3e93b8f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4e84",
+          "target": "0x3e93d13",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc4fc4",
+          "target": "0x3e93e53",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5060",
+          "target": "0x3e93e2f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc50d0",
+          "target": "0x3e93f5f",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc59c8",
+          "target": "0x3e94797",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc59f4",
+          "target": "0x3e94883",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5a0c",
+          "target": "0x3e947db",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5b08",
+          "target": "0x3e94997",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5d8c",
+          "target": "0x3e94c1b",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5e18",
+          "target": "0x3e94ca7",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5ec0",
+          "target": "0x3e94c8f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5f0c",
+          "target": "0x3e94cdb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5f50",
+          "target": "0x3e94d1f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc5fe0",
+          "target": "0x3e94daf",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc602c",
+          "target": "0x3e94dfb",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc60a4",
+          "target": "0x3e94f33",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6188",
+          "target": "0x3e95017",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6270",
+          "target": "0x3e950ff",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6290",
+          "target": "0x3e9505f",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc630c",
+          "target": "0x3e9519b",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6418",
+          "target": "0x3e951e7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6468",
+          "target": "0x3e95237",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc64b8",
+          "target": "0x3e95287",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6508",
+          "target": "0x3e952d7",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc6554",
+          "target": "0x3e95323",
+          "word": "0x70676e65"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc65b0",
+          "target": "0x3e912de",
+          "word": "0x50656976"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc667c",
+          "target": "0x3e9550b",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc67c8",
+          "target": "0x3e95657",
+          "word": "0x7067746e"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc72c4",
+          "target": "0x3e9210f",
+          "word": "0x7065725f"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8b28",
+          "target": "0x3e939b7",
+          "word": "0x70657473"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8bb4",
+          "target": "0x3e93a43",
+          "word": "0x70657473"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dc8da0",
+          "target": "0x3e93c2f",
+          "word": "0x70657473"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dd1738",
+          "target": "0x3e905a7",
+          "word": "0x705f7364"
+        },
+        {
+          "kind": "ADR",
+          "source": "0x3dd1770",
+          "target": "0x3e9061f",
+          "word": "0x705f756e"
+        },
+        {
+          "kind": "B/BL",
+          "source": "0x3e958b8",
+          "target": "0x3e90e60",
+          "word": "0x97ffed6a"
+        },
+        {
+          "kind": "B/BL",
+          "source": "0x3e959cc",
+          "target": "0x3e90e60",
+          "word": "0x97ffed25"
+        }
+      ]
+    },
+    "relocations_touching_either_worker": [],
+    "symbols_touching_either_worker": [],
+    "absolute_word_candidates_all_alignments": {
+      "new_worker": [
+        {
+          "size": 8,
+          "file_offset": "0x37145fe",
+          "value": "0x3e9b743"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x178fdbe",
+          "value": "0x3e9d65f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x17cefee",
+          "value": "0x3e997fa"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x18253fa",
+          "value": "0x3e99142"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8a36a",
+          "value": "0x3e99437"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8a416",
+          "value": "0x3e99437"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8a4b2",
+          "value": "0x3e99437"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8b7f2",
+          "value": "0x3e997ef"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8bab6",
+          "value": "0x3e997ef"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8bd7a",
+          "value": "0x3e997ef"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1a8be96",
+          "value": "0x3e997ef"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1b5a8d6",
+          "value": "0x3e9b85f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1b5aaee",
+          "value": "0x3e9b85f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1b749a6",
+          "value": "0x3e9b85f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x20a2ca2",
+          "value": "0x3e97103"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x20ec83e",
+          "value": "0x3e997d5"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x212b21a",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x212beb2",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2183d6e",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x21d4152",
+          "value": "0x3e97103"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x21d6fbe",
+          "value": "0x3e97103"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x23e44ee",
+          "value": "0x3e99101"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x23ff0da",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x23ff22e",
+          "value": "0x3e97102"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241a5ea",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241a86a",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241bbe6",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241c856",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241ccf6",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241d1ee",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241d836",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241dc36",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241dff6",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241e34e",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241e9ce",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241ee06",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241f34a",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x241fd86",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2421caa",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2422422",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2422a06",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242351a",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2425482",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242686a",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2426fd6",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2428036",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x24284e2",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x24292ca",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242c2d2",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242d64e",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242e86a",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242ed8a",
+          "value": "0x3e97101"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x242f3f2",
+          "value": "0x3e97101"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2430e66",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x24310ce",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x24dec0a",
+          "value": "0x3e9d280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x250dcaa",
+          "value": "0x3e997ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2548d66",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x25624b2",
+          "value": "0x3e96b14"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x25c214a",
+          "value": "0x3e9943c"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x261b2ea",
+          "value": "0x3e997fb"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x261b8c6",
+          "value": "0x3e997fb"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2d4a71a",
+          "value": "0x3e997ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2d4a806",
+          "value": "0x3e997ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2d4ba7a",
+          "value": "0x3e9b900"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2d4bb26",
+          "value": "0x3e9b900"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x2fba8aa",
+          "value": "0x3e9b900"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x30d9616",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x33feb72",
+          "value": "0x3e997ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3549282",
+          "value": "0x3e9a9bf"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x355fa16",
+          "value": "0x3e97100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x356c8a6",
+          "value": "0x3e9b81f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x357af6e",
+          "value": "0x3e9a9bf"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3619dc2",
+          "value": "0x3e96b00"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x37145fe",
+          "value": "0x3e9b743"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e90aaa",
+          "value": "0x3e9aa1f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e90b76",
+          "value": "0x3e9aa1f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92142",
+          "value": "0x3e9d100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e925b2",
+          "value": "0x3e9b7f8"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e9265e",
+          "value": "0x3e9aa01"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92776",
+          "value": "0x3e9a907"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92f2a",
+          "value": "0x3e99140"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e93226",
+          "value": "0x3e9aa1f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e936b2",
+          "value": "0x3e9aa01"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e93e76",
+          "value": "0x3e99400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e9402a",
+          "value": "0x3e997ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e9417a",
+          "value": "0x3e9b7f8"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e941fe",
+          "value": "0x3e9aa04"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e94476",
+          "value": "0x3e9b7f8"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e94566",
+          "value": "0x3e99280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x504a2c3",
+          "value": "0x3e99000"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x504a2d3",
+          "value": "0x3e9c400"
+        }
+      ],
+      "old_worker": [
+        {
+          "size": 4,
+          "file_offset": "0x1677d9a",
+          "value": "0x3e9291a"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1b5ae9e",
+          "value": "0x3e95281"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1b5c3aa",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x1dc3726",
+          "value": "0x3e93400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x20bfa0a",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x24bab56",
+          "value": "0x3e95285"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x256a75e",
+          "value": "0x3e95287"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3045512",
+          "value": "0x3e91ac5"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x304551a",
+          "value": "0x3e93400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x34ffa0a",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e906da",
+          "value": "0x3e954ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e90d36",
+          "value": "0x3e954ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e90d3e",
+          "value": "0x3e91400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e90f82",
+          "value": "0x3e95290"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e90fd2",
+          "value": "0x3e93400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e91522",
+          "value": "0x3e954ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e91b76",
+          "value": "0x3e92a14"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e920fa",
+          "value": "0x3e92a01"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e9216e",
+          "value": "0x3e9385f"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92436",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e926fa",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e929a2",
+          "value": "0x3e92a1a"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92cf2",
+          "value": "0x3e91400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92d16",
+          "value": "0x3e954ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e92e42",
+          "value": "0x3e95290"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e9336a",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e934c2",
+          "value": "0x3e95290"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e9364e",
+          "value": "0x3e91400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e93686",
+          "value": "0x3e93840"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e937ca",
+          "value": "0x3e93400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e938d6",
+          "value": "0x3e95400"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e93a86",
+          "value": "0x3e954ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e93ace",
+          "value": "0x3e91280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e940b6",
+          "value": "0x3e91280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e94766",
+          "value": "0x3e935ff"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3e947b2",
+          "value": "0x3e95280"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x302acf7",
+          "value": "0x3e9406b"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x33daee7",
+          "value": "0x3e95291"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x35864e7",
+          "value": "0x3e93252"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x3718ee7",
+          "value": "0x3e90500"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x504a293",
+          "value": "0x3e91100"
+        },
+        {
+          "size": 4,
+          "file_offset": "0x504a2a3",
+          "value": "0x3e93400"
+        }
+      ]
+    },
+    "aligned_absolute_word_candidates": {
+      "new_worker": [],
+      "old_worker": []
+    },
+    "worker_ELF_byte_binding": {
+      "elf_sha256": "f7f4bf44ede0dbd9e38d0f165f920ef44447469c99afb21d8bf7850047644ffc",
+      "code_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+      "mapping_symbols": [
+        [
+          "0x3e90310",
+          "$x"
+        ],
+        [
+          "0x3e90e60",
+          "$x"
+        ],
+        [
+          "0x3e90f7c",
+          "$x"
+        ],
+        [
+          "0x3e948e0",
+          "$d"
+        ],
+        [
+          "0x3e94940",
+          "$d"
+        ],
+        [
+          "0x3e94950",
+          "$d"
+        ],
+        [
+          "0x3e949a8",
+          "$d"
+        ],
+        [
+          "0x3e94bf2",
+          "$d"
+        ],
+        [
+          "0x3e94c45",
+          "$d"
+        ]
+      ],
+      "instruction_end": "0x3e948e0"
+    },
+    "candidate_interpretation": "All non-instruction PC-relative candidates originate in data; the six old-worker branch-looking words are ASCII path/name strings after the ELF $d boundary. All absolute-word candidates are unaligned byte overlaps, not aligned address table entries. One 8-byte overlap crosses consecutive scalar-table records near 0x37145fe; two 4-byte overlaps near 0x504a2c3/0x504a2d3 cross scalar table fields.",
+    "camera_io": false,
+    "limitations": [
+      "Static scans include all direct PC-relative branch families, ADR/ADRP, literal loads, ELF relocations and absolute 4/8-byte patterns. Arbitrarily constructed pointers, opaque index arithmetic or references from a separately loaded module cannot be ruled out by these scans alone.",
+      "Raw executable segment includes .rodata; decoded-looking words and absolute integer matches outside known executable code are candidates and require interpretation."
+    ]
+  },
+  "sony_sd_wrapper_execution": {
+    "ok": true,
+    "scope": "Actual published AP wrapper instructions, with only the imported Fsys calls modeled; no SD/card access",
+    "AP_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
+    "case_count": 20,
+    "cases": [
+      {
+        "case": "open_read",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_create_truncate",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_create_append",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_error_81",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 2147483777,
+        "wrapper_result": 6,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_full",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 256,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_short",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 128,
+        "wrapper_result": 1,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_zero",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 0,
+        "wrapper_result": 1,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_error_82",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 2147483778,
+        "wrapper_result": 5,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "close_full",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "close_error_51",
+        "ASLR_slide": "0x0",
+        "underlying_result_u32": 2147483729,
+        "wrapper_result": 4,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_read",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_create_truncate",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_create_append",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "open_error_81",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 2147483777,
+        "wrapper_result": 6,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_full",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 256,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_short",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 128,
+        "wrapper_result": 1,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_zero",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 0,
+        "wrapper_result": 1,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "write_error_82",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 2147483778,
+        "wrapper_result": 5,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "close_full",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 0,
+        "wrapper_result": 0,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      },
+      {
+        "case": "close_error_51",
+        "ASLR_slide": "0x40000000",
+        "underlying_result_u32": 2147483729,
+        "wrapper_result": 4,
+        "arguments_reordered_as_expected": true,
+        "callee_saved_and_stack_preserved": true
+      }
+    ],
+    "camera_io": false
+  },
+  "fsys_provider": {
+    "sha256": "33451a884b65f946ac8aca44b620cd3cec677d05752c52f2ff0e212a01824bfa",
+    "bytes": 687960,
+    "functions": {
+      "Fsys_Write": {
+        "address": "0x327d8",
+        "bytes": 564
+      },
+      "Fsys_Flush": {
+        "address": "0x33494",
+        "bytes": 396
+      },
+      "Fsys_WriteAndFlush": {
+        "address": "0x32a0c",
+        "bytes": 616
+      },
+      "Fsys_Open": {
+        "address": "0x322c0",
+        "bytes": 428
+      },
+      "Fsys_Close": {
+        "address": "0x3246c",
+        "bytes": 336
+      }
+    },
+    "open_flags": {
+      "1": "read",
+      "14": "write plus Create|Truncate",
+      "22": "write plus Create|Append"
+    },
+    "flag_branch_evidence": [
+      "0x2cccc: flags & 0x1c",
+      "0x2ccd0: 0x0c -> 0x2cf8c (Create|Truncate)",
+      "0x2cd6c: 0x14 -> 0x2d034 (Create|Append)"
+    ],
+    "flush_evidence": "Fsys_Flush(handle) is exported; non-NTFS path 0x33600 calls PrFILE_fsync and 0x33610 calls PrFILE_buffering(2). The published AP close wrapper does not separately call Fsys_Flush. This does not prove physical SD power-loss durability."
+  },
+  "camera_io": false,
+  "hardware_acceptance": "not performed",
+  "verification_script_sha256": "e86728fab7585625b8072465f492975c21f411bc1a57da1424fb7283f8266241"
+}

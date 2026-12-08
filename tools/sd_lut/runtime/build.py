@@ -10,8 +10,8 @@ import sys
 from elftools.elf.elffile import ELFFile
 
 SOURCE = Path(__file__).resolve().parent
-ENTRY = 0x3e90310
-END = 0x3e95834
+ENTRY = 0x3e96000
+END = 0x3e9e000
 
 def build(output):
     output = Path(output).resolve()

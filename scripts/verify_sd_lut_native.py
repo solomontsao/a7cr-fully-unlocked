@@ -11,7 +11,7 @@ from inspect_sd_lut import inspect, ROOT
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True)
-parser.add_argument('--firmware-version', choices=['2.48','2.49','2.50'], default='2.48',
+parser.add_argument('--firmware-version', choices=['2.48','2.49','2.50','2.51'], default='2.48',
                     help='Compile only the checked-out version; historical workers require their original tags')
 args = parser.parse_args()
 args.output = args.output.resolve()
@@ -37,10 +37,10 @@ report = {'ok': True, 'os': platform.system(), 'release': platform.release(), 'a
           'tests': counts, 'test_count_source': 'JUnit testsuite aggregate attributes, including subtests',
           'pytest_summary': next((line.strip() for line in reversed(result.stdout.splitlines()) if ' passed' in line),''),
           'test_files': test_files, 'firmware_version': args.firmware_version,
-          'sd': inspect(ROOT/('research/sd-lut/'+(args.firmware_version if args.firmware_version in ('2.49','2.50') else '2.47')+'/sd/A7CR6.BIN'),require_release=True),
+          'sd': inspect(ROOT/('research/sd-lut/'+(args.firmware_version if args.firmware_version in ('2.49','2.50','2.51') else '2.47')+'/sd/A7CR6.BIN'),require_release=True),
           'camera_io': False, 'hardware_acceptance': 'pending'}
 expected_code = json.loads((ROOT/('research/sd-lut/'+args.firmware_version+'/build-report.json')).read_text(encoding='utf-8'))['worker']['code_sha256']
 assert report['runtime_build']['code_sha256'] == expected_code, 'Compiled worker differs from published DAT'
 
-assert report['sd']['sha256'] == ('56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3' if args.firmware_version in ('2.49','2.50') else '731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7'), 'Companion BIN differs from fixed release'
+assert report['sd']['sha256'] == ('56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3' if args.firmware_version in ('2.49','2.50','2.51') else '731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7'), 'Companion BIN differs from fixed release'
 (args.output/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

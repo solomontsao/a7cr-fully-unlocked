@@ -58,9 +58,12 @@ class Machine:
                  fault=None, usr_flags=0xc11, usr_readonly=None,
                  usr_device='/dev/nflasha15', usr_type='ext2', mount_options=None,
                  free_blocks=None, free_inodes=None, block_size=1024, mount_data=None,
-                 euid=0, egid=0, reserved_blocks=0, held_paths=()):
+                 euid=0, egid=0, reserved_blocks=0, held_paths=(),
+                 sd_present=True, sd_drive='A', sd_files=None):
         origin=getattr(files,'capacity_origin',None)
         self.files=FileSystem(copy.deepcopy(files));self.bin=bin_data;self.sd_pos=0
+        assert len(sd_drive)==1 and 'A'<=sd_drive<='Z'
+        self.sd_present=sd_present;self.sd_drive=sd_drive;self.sd_files=dict(sd_files or {});self.sd_handles={}
         for path,f in self.files.items():
             if f.dev is None:f.dev=self.path_device(path)
         self.fds={};self.next_fd=20;self.next_ino=max((f.ino for f in files.values()),default=0)+1
@@ -92,7 +95,7 @@ class Machine:
             languages=actual
         assert languages is not None and len(languages)==68*42
         self.languages=languages
-        sd_addresses=[symbols.get(n,a)+slide for n,a in [('a7cr_sd_open',0x367f67c),('a7cr_sd_read',0x367f6b0),('a7cr_sd_close',0x367f69c)]]
+        sd_addresses=[symbols.get(n,a)+slide for n,a in [('a7cr_sd_open',0x367f67c),('a7cr_sd_read',0x367f6b0),('a7cr_sd_close',0x367f69c),('a7cr_sd_write',0x367f6ec)]]
         ranges=[(address+slide,address+slide+len(code)),(lang_address+slide,lang_address+slide+len(languages))]+[(a,a+4) for a in sd_addresses]
         for p in sorted({p for start,end in ranges for p in range(start&~4095,(end+4095)&~4095,4096)}):self.uc.mem_map(p,4096)
         self.uc.mem_write(address+slide,code)
@@ -101,7 +104,7 @@ class Machine:
         self.uc.mem_map(0x20000000,0x40000);self.uc.reg_write(UC_ARM64_REG_SP,0x20040000-16)
         self.uc.reg_write(UC_ARM64_REG_X30,0x30000000);self.uc.mem_map(0x30000000,4096)
         self.uc.hook_add(UC_HOOK_INTR,self.syscall)
-        for a,fn in zip(sd_addresses,[self.sd_open,self.sd_read,self.sd_close]):self.uc.hook_add(UC_HOOK_CODE,fn,begin=a,end=a)
+        for a,fn in zip(sd_addresses,[self.sd_open,self.sd_read,self.sd_close,self.sd_write]):self.uc.hook_add(UC_HOOK_CODE,fn,begin=a,end=a)
         if accelerate_crc:
             a=symbols['sync_crc']+slide;self.uc.hook_add(UC_HOOK_CODE,self.crc,begin=a,end=a)
         self.refresh_mounts(mount_data)
@@ -159,17 +162,30 @@ class Machine:
     def sd_open(self,uc,a,size,user):
         p=self.cstr(self.reg(0));r=self.event('sd_open',p,flags=self.reg(1))
         if r is not None:self.ret(r,True)
-        elif p=='A:/A7CR6.BIN' and self.bin is not None:
-            self.sd_pos=0;uc.mem_write(self.reg(2),struct.pack('<Q',1));self.ret(0,True)
+        elif self.sd_present and p==self.sd_drive+':/A7CR6.BIN' and self.bin is not None:
+            assert self.reg(1)==1
+            self.sd_handles[1]=p;self.sd_pos=0;uc.mem_write(self.reg(2),struct.pack('<Q',1));self.ret(0,True)
+        elif self.sd_present and p==self.sd_drive+':/A7CRSYN.LOG':
+            assert self.reg(1)==14,'Only the audited Sony Create|Truncate mode'
+            self.sd_files[p]=b'';self.sd_handles[2]=p;uc.mem_write(self.reg(2),struct.pack('<Q',2));self.ret(0,True)
         else:self.ret(-2,True)
     def sd_read(self,uc,a,size,user):
-        count=self.reg(2);r=self.event('sd_read','A:/A7CR6.BIN',offset=self.sd_pos,requested=count)
+        assert self.reg(0)==1 and 1 in self.sd_handles
+        count=self.reg(2);r=self.event('sd_read',self.sd_handles[1],offset=self.sd_pos,requested=count)
         if r is not None and r<0:self.ret(r,True);return
         if r is not None:count=min(count,r)
         chunk=self.bin[self.sd_pos:self.sd_pos+count];self.sd_pos+=len(chunk)
         if chunk:uc.mem_write(self.reg(1),chunk)
         uc.mem_write(self.reg(3),struct.pack('<Q',len(chunk)));self.ret(0,True)
-    def sd_close(self,uc,a,size,user):self.ret(self.event('sd_close','A:/A7CR6.BIN') or 0,True)
+    def sd_write(self,uc,a,size,user):
+        assert self.reg(0)==2 and 2 in self.sd_handles
+        p=self.sd_handles[2];count=self.reg(2);assert count==256
+        r=self.event('sd_write',p,requested=count)
+        if r is None or r==0:self.sd_files[p]=bytes(uc.mem_read(self.reg(1),count))
+        elif r==1:self.sd_files[p]=bytes(uc.mem_read(self.reg(1),count//2)) # Sony wrapper reports short write as 1.
+        self.ret(r or 0,True)
+    def sd_close(self,uc,a,size,user):
+        p=self.sd_handles.pop(self.reg(0));self.ret(self.event('sd_close',p) or 0,True)
     def readonly(self,*paths):return self.usr_ro and any(p=='/usr' or p.startswith('/usr/') for p in paths)
     def stat(self,f):
         raw=bytearray(128);links=sum(g is f for g in self.files.values())
@@ -181,7 +197,9 @@ class Machine:
     def syscall(self,uc,intno,user):
         nr=uc.reg_read(UC_ARM64_REG_X8);a=[self.reg(i) for i in range(6)];result=0
         if nr==175:result=self.euid
-        elif nr==222:assert a[1]<=self.heap_size and a[2]==3 and a[3]==0x22;result=self.heap
+        elif nr==222:
+            assert a[1]<=self.heap_size and a[2]==3 and a[3]==0x22
+            r=self.event('mmap','anonymous',length=a[1]);result=self.heap if r is None else r
         elif nr==215:result=0
         elif nr==40:
             p=self.cstr(a[1]);data=self.cstr(a[4]) if a[4] else None

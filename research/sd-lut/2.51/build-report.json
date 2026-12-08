@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "version": "2.51",
+  "base_dat_sha256": "0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676",
+  "dat_sha256": "c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+  "bytes": 1140252120,
+  "plaintext_sha256": "f0f1efb7c7ac1b22da343ec4ef8442a89c81adbda38450c8218e022924672385",
+  "worker": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e96000",
+    "cave_end": "0x3e9e000",
+    "code_bytes": 23644,
+    "code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e96000",
+      "a7cr_sync_start": "0x3e96fc0",
+      "a7cr_languages": "0x3e9b134",
+      "a7cr_once": "0x8ec7acc"
+    },
+    "camera_io": false,
+    "sources": {
+      "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+      "sync_worker.c": "baac73c0b7145bc01ab5f2aa2aeb37c553cd9be992fe7a585fed218f89e547ca",
+      "sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "211f9719ce9f43d17a90db501c77eddb482b19b343b9ce29a4b001d3b70c7c72"
+    }
+  },
+  "patched_ap_ranges": [
+    [
+      "0x3e902f8",
+      "0x3e90308"
+    ],
+    [
+      "0x3e958b8",
+      "0x3e958bc"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e959d0"
+    ],
+    [
+      "0x3e96000",
+      "0x3e9e000"
+    ]
+  ],
+  "external_branches": [
+    [
+      "0x3e958b8",
+      "0x3e96fc0"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e96fc0"
+    ]
+  ],
+  "thread_factory_abi_preserved": true,
+  "language_table_bytes_preserved": true,
+  "previous_worker_bytes_preserved": true,
+  "base_appFw_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
+  "appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+  "filesystem_audit": {
+    "problems": [],
+    "ngroups": 92,
+    "free_blocks": 59690,
+    "bitmap_used": 692333,
+    "expect_used": 692333
+  },
+  "changed_n15_paths": [
+    "/lib/appFw.so"
+  ],
+  "partitions": {
+    "n8.img": "65c83ebf15a34ef6ac7fc1ca7277bc05212dc7d9995511badfdfd05821b671d8",
+    "n15.img": "9a6046b26ca801bcf86b1d690f318eb59da1eb5663c194bf33a9e9983d8dec90",
+    "part_image.sum": "69cd453f92c801bf87e0e6862d908d4ee90052f393cbe5205a5d34ec19037798"
+  },
+  "companion_bin_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}
