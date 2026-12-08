@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "verdict": "No blocker in scoped final AP/entry review",
+  "base_ap_sha256": "e7e57c6980ded8749e7d96db3ede30437d54fa0d26c2b1f1b104ba24232d4768",
+  "final_ap_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
+  "final_dat_sha256": "0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676",
+  "executed_worker_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+  "worker_bytes": 21597,
+  "cave_bytes": 21796,
+  "zero_alignment_bytes": 3,
+  "trailing_nop_words": 49,
+  "spare_bytes": 199,
+  "independent_exact_reconstruction": true,
+  "patcher_exact_reconstruction": true,
+  "only_four_allowed_ranges_changed": [
+    [
+      "0x3e902f8",
+      "0x3e90308"
+    ],
+    [
+      "0x3e90310",
+      "0x3e95834"
+    ],
+    [
+      "0x3e958b8",
+      "0x3e958bc"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e959d0"
+    ]
+  ],
+  "marker_before": "A7C2H001A7CRIC03",
+  "marker_after": "A7C2H001A7CRIC04",
+  "old_stub_fixture_sha256": "f29a76987827655a70927b42ec328350004928c51922b836ef6d81bafac8d334",
+  "old_stub_fixture_matches_actual_base": true,
+  "branches": [
+    {
+      "address": "0x3e958b8",
+      "old_target": "0x3e90e1c",
+      "new_target": "0x3e90e60",
+      "old_word": "0x97ffed59",
+      "new_word": "0x97ffed6a"
+    },
+    {
+      "address": "0x3e959cc",
+      "old_target": "0x3e90e1c",
+      "new_target": "0x3e90e60",
+      "old_word": "0x97ffed14",
+      "new_word": "0x97ffed25"
+    }
+  ],
+  "language_bytes_preserved": 2856,
+  "allocated_sections": [
+    ".code"
+  ],
+  "relocation_sections": [],
+  "once_address": "0x8ec7acc",
+  "once_in_original_writable_zero_fill": true,
+  "build_source_hashes_match": true,
+  "wrong_source_and_code_rejected": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Final bytes and ELF/AP entry binding; signatures/partitions/platform CI are separate gates. No repeat claim of physical boot or scheduling acceptance.",
+  "actual_249_hook_factory_execution": {
+    "cases_passed": 10,
+    "cases_failed": 0,
+    "seconds": 0.23,
+    "slides": [
+      "0x0",
+      "0x40000000"
+    ]
+  }
+}

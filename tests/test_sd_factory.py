@@ -6,7 +6,7 @@ from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE
 from unicorn.arm64_const import *
 from tools.sd_lut.runtime.build import build
 from tools.sd_lut.runtime.emulate import elf_code
-from tools.sd_lut.runtime.patch_ap import retarget_stubs,STUB_START
+from tools.sd_lut.runtime.patch_ap import retarget_stubs,STUB_START,BASE_FACTORY
 
 ROOT=Path(__file__).resolve().parents[1]
 @pytest.fixture(scope='module')
@@ -17,7 +17,7 @@ def factory_elf(tmp_path_factory):return build(tmp_path_factory.mktemp('factory'
 def test_actual_hook_preserves_registers_and_once_factory(factory_elf,slide,failure):
     entry,address,code,symbols=elf_code(factory_elf)
     factory=symbols['a7cr_sync_start']
-    stubs=retarget_stubs((ROOT/'research/sd-lut/2.49/fixtures/original-hook-stubs.bin').read_bytes(),factory)
+    stubs=retarget_stubs((ROOT/'research/sd-lut/2.50/fixtures/original-249-hook-stubs.bin').read_bytes(),factory,BASE_FACTORY)
     uc=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
     mapped=set()
     def memmap(start,size):

@@ -1,6 +1,6 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.49 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48 原件保留，均不是 App 版本。后附 2.49 的检查、制作、离线重建和真机待验收要求。
+复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.50 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49 原件保留，均不是 App 版本。后附 2.50 的检查、制作、离线重建和真机待验收要求。
 
 ~~~text
 请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc4 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。
@@ -185,27 +185,29 @@ Zadig：https://zadig.akeo.ie/
 本地重建可能因工具链、时间戳、签名产生不同二进制SHA，应核验实际内容并如实解释，不把新构建冒充下载原件。历史Mac1.0rc1、Windowsrc1/rc2的测试数字不能当作当前自动通过。
 软件全部完成但没有相机结果时写明“软件/离线复现完成，真机升级和完整恢复待验收”；若软件安装/权限验收仍缺条件，也须具体列出，不套用全部完成。
 
-新增：2.49 外置 SD 事务同步与 v6/v7 四视图工具
+新增：2.50 外置 SD 事务同步与 v6/v7 四视图工具
 
-先读 docs/FIRMWARE-2.49-SD.zh-CN.md、research/sd-lut/2.49/README.md。2.49 DAT为1140252120 B，SHA256=1b691a51a09775358ae423b25f3626a92a5ecdf472c83c311315225aca5e0320；配套v7 BIN为136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.49/sd/A7CR6.BIN。发布页firmware-v2.49，App仍为1.1.0-rc4，不重打包旧DMG/EXE。分别核对固件tag与App tag，不能用不同提交混合原生验收。
+先读 docs/FIRMWARE-2.50-SD.zh-CN.md、research/sd-lut/2.50/README.md。2.50 DAT为1140252120 B，SHA256=0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676；配套v7 BIN为136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.50/sd/A7CR6.BIN。发布页firmware-v2.50，App仍为1.1.0-rc4，不重打包旧DMG/EXE。分别核对固件tag与App tag，不能用不同提交混合原生验收。
 
-默认完成不触相机的工作：在2.49源码或研究ZIP根目录安装requirements-sd-lut.txt，执行inspect_sd_lut.py <BIN> --release核对随包固定SHA；自定义合法文件不加--release。新版支持v6 83802B和v7 136026B，头字段@8的6/7是格式，不是槽数，@12都是6。v6普通/选中图原样复制，小图确定派生；v7四类24图各取自身载荷。都验证目录/尺寸/CRC/解码和严格EOF，但现有section CRC未覆盖LUT本体，必须保存整文件SHA。不得把格式检查当作图片文字OCR、品牌风格或色彩等效鉴定。
+默认完成不触相机的工作：在2.50源码或研究ZIP根目录安装requirements-sd-lut.txt，执行inspect_sd_lut.py <BIN> --release核对随包固定SHA；自定义合法文件不加--release。新版支持v6 83802B和v7 136026B，头字段@8的6/7是格式，不是槽数，@12都是6。v6普通/选中图原样复制，小图确定派生；v7四类24图各取自身载荷。都验证目录/尺寸/CRC/解码和严格EOF，但现有section CRC未覆盖LUT本体，必须保存整文件SHA。不得把格式检查当作图片文字OCR、品牌风格或色彩等效鉴定。
 
 工具例子（Windows可用py -3.12）：
-python scripts/inspect_sd_lut.py export research/sd-lut/2.49/sd/A7CR6.BIN outputs/bin-249 --png
-python scripts/inspect_sd_lut.py render research/sd-lut/2.49/sd/A7CR6.BIN outputs/contact-249.png
-python scripts/inspect_sd_lut.py build outputs/bin-249/manifest.json outputs/Custom-A7CR6.BIN --format-version 7
+python scripts/inspect_sd_lut.py export research/sd-lut/2.50/sd/A7CR6.BIN outputs/bin-250 --png
+python scripts/inspect_sd_lut.py render research/sd-lut/2.50/sd/A7CR6.BIN outputs/contact-250.png
+python scripts/inspect_sd_lut.py build outputs/bin-250/manifest.json outputs/Custom-A7CR6.BIN --format-version 7
 python scripts/inspect_sd_lut.py validate outputs/Custom-A7CR6.BIN
 
 使用新的输出目录/文件，不自动覆写。manifest每槽含name/code/table与normal/selected/compact/portrait图像；v7必须显式四图。RAW保持精确往返，PNG要保持70×35或58×30，默认拒绝无法精确表达的颜色，只有我明确接受量化时使用--quantize。不要偷偷重绘字体或更换图像风格。
 
-原生验收和publication preflight需固定firmware-v2.49 tag的Git checkout（含.git）记录实际source_commit；研究ZIP可独立运行BIN工具、worker编译和DAT重建。在真实本机原生架构运行python scripts/verify_sd_lut_native.py --firmware-version 2.49 --output outputs/native-249，再用固定Zig0.13.0编译runtime，核对本次build-report的code_sha256。Mac要求arm64、Windows要求AMD64；ARM64模拟不是Windows原生测试。新runtime不能重编旧2.48后冒称旧hash；复现历史2.47/2.48必须checkout相应tag。旧发布物保留，不改tag/附件。
+原生验收和publication preflight需固定firmware-v2.50 tag的Git checkout（含.git）记录实际source_commit；研究ZIP可独立运行BIN工具、worker编译和DAT重建。在真实本机原生架构运行python scripts/verify_sd_lut_native.py --firmware-version 2.50 --output outputs/native-250，再用固定Zig0.13.0编译runtime，核对本次build-report的code_sha256。Mac要求arm64、Windows要求AMD64；ARM64模拟不是Windows原生测试。新runtime不能重编旧2.49后冒称旧hash；复现历史2.47/2.48/2.49必须checkout相应tag。旧发布物保留，不改tag/附件。
 
-用scripts/reconstruct_firmware_249.py从固定2.30 DAT精确重建2.49，输出必须新文件；不需要私钥，不是任意签名SDK。用scripts/verify_sd_publication_249.py --base-230 <固定2.30.DAT> --output <新目录>依次重建固定248/249、完整验签、独立检查tar仅n15+sum变化、n15仅AP和image00/01三文件变、n8整分区不变，以及实际资源ARM64执行。检查每项真实结果和退出码，禁止放松hash、签名、范围或失败断言。运行报告中分清宿主原生/ARM64接口模型/静态固件/真机证据，不套用旧PASS。
+用scripts/reconstruct_firmware_250.py从固定2.30 DAT精确重建2.50，输出必须新文件；不需要私钥，不是任意签名SDK。用scripts/verify_sd_publication_250.py --base-230 <固定2.30.DAT> --ext2-result <同commit的Linux-ext2.json> --output <新目录>依次重建固定249/250、完整验签、独立检查tar仅n15+sum变化、n15仅AP一个普通文件变、71默认资源逐字节不变、n8整分区不变，以及实际资源ARM64执行。检查每项真实结果和退出码，禁止放松hash、签名、范围或失败断言。运行报告中分清宿主原生/ARM64接口模型/静态固件/真机证据，不套用旧PASS。
 
-2.49在默认/usr只读条件下按需打开写入窗口，并恢复入口挂载状态；无卡启动也先处理已有事务。完整预检/空间和inode预算、全部备份暂存回读后才提交，CP最后写；初始journal原子安装，提交后清理备份，有界尾部重复利用。损坏旧主日志或未知旁车停止并保留证据，不手删绕过。离线中断不代表真实闪存掉电安全。
+2.49完整71目标事务需58072个1KiB块，低空间会报-190，不是任何第二次启动都失败；2.50同一资源案例降至29579块，计入最多144个目录名、74个新inode、间接块和保留量，不预支旧inode释放。Linux真实Ext2验证只运行scripts/verify_sd_ext2_transactions.py，在可sudo的隔离Linux新临时镜像执行，不能指向相机或已有盘；缺失工具/权限必须失败并如实记录。保持source_commit一致，JUnit数量来自testsuite聚合（含subtests），另列pytest原摘要，不数testcase节点冒充总数。
 
-只有我明确开始真机验收后才操作设备/驱动/制卡。已有指定pin且实时版本低于2.49（含2.48）先读取备份核验再制卡，不重复2.01专用pin安装/修正；已是2.49或更高不直接重刷/降级。Windows按WINDOWS.zh-CN.md为真实普通接口和054C:0336分别WinUSB；不在任务中切驱动。rc4只复制DAT，BIN要手工放SD根目录并完整回读，SD-companion ZIP不含DAT。
+2.50在默认/usr只读条件下按需打开写入窗口，并恢复入口挂载状态；无卡启动也先处理已有事务。完整预检后以核验硬链接备份70个/usr资源，CP窗口仍独立复制；所有新内容暂存回读后才提交，CP最后写；初始journal原子安装，提交后清理备份，有界尾部重复利用。损坏旧主日志或预先未知旁车停止并保留证据，不手删绕过。固定旁车由每次启动的单worker独占；外部进程在预检之后抢建或改写旁车的所有权隔离尚未实现，不能宣称所有并发污染fail closed，此继承边界不是容量根因。离线中断不代表真实闪存掉电安全。
+
+只有我明确开始真机验收后才操作设备/驱动/制卡。已有指定pin且实时版本低于2.50（含2.48/2.49）先读取备份核验再制卡，不重复2.01专用pin安装/修正；已是2.50或更高不直接重刷/降级。Windows按WINDOWS.zh-CN.md为真实普通接口和054C:0336分别WinUSB；不在任务中切驱动。rc4只复制DAT，BIN要手工放SD根目录并完整回读，SD-companion ZIP不含DAT。
 
 更换BIN应完整关机换卡、安全推出后装回；确认本次/tmp/jiritsu/a7cr.sync2.result的status为0，再冷启动逐槽核对普通/选中/紧凑/纵向/标题、CP六表和同场景实拍。rc4没有专用同步状态按钮；检查器只解析已保存本机副本，不自动读相机。不能靠固定等待时间、旧诊断或default/noop证明切换成功；实际触发时机和缓存留待真机。取卡不会撤销持久改动，不保证热插即时生效。
 

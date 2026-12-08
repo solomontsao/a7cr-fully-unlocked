@@ -1,5 +1,7 @@
 # A7CR 2.49：Mac / Windows 使用、换 BIN 与恢复说明
 
+**已知限制：** 2.49 完整 71 目标变化的复制备份与暂存预算为 58072 个 1KiB 块，低剩余空间可能报 `-190`。这不代表同 BIN 第二次启动必然失败。修复路线和后续版本见 [2.50 说明](FIRMWARE-2.50-SD.zh-CN.md)；旧 tag 与附件保留，本页原有验证不扩展为新硬件结论。
+
 2.49 合并外置 SD 六槽色表与标签研究，修复 2.48 在默认 `/usr` 只读条件下不能完成换 BIN 的边界，增加 v6 / v7 双格式、挂载状态恢复、按本轮变化计算空间，以及初始日志的原子安装。配套 v7 BIN 为四种已定位视图提供各自图像。**这是研究预发布；相机安装、菜单缓存、实拍和完整恢复仍待真机验收。**
 
 [2.49 固件与配套工具下载](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.49) · [源码与离线证据](../research/sd-lut/2.49/README.md) · [Mac / Windows App 1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4)。App 版本与固件版本独立；本次不重打包已有 rc4 DMG / EXE，也不改变原厂 2.01 恢复资产。

@@ -1,8 +1,9 @@
 """Run compiled ARM64 in memory, never invoking host/device operations.
 
 Default /usr is ro,sync,noatime,nodiratime. Capacity tracks distinct inodes,
-data and ext2 indirect blocks; directory growth and physical persistence are
-excluded. PowerCut preserves completed modeled calls, not torn flash sectors.
+data and ext2 indirect blocks, including unlinked files held by modeled FDs or
+explicit external resource mappings. Directory growth and physical persistence
+are excluded. PowerCut preserves completed calls, not torn flash sectors.
 """
 from __future__ import annotations
 import copy
@@ -28,6 +29,8 @@ class File:
     gid: int = 1000
     epoch: int = 1
     stat_size: int | None = None
+    dev: int | None = None
+    ctime: int | None = None
 
 def ext2_blocks(size, block_size=1024):
     """Dense regular file allocation, including all pointer levels."""
@@ -55,10 +58,15 @@ class Machine:
                  fault=None, usr_flags=0xc11, usr_readonly=None,
                  usr_device='/dev/nflasha15', usr_type='ext2', mount_options=None,
                  free_blocks=None, free_inodes=None, block_size=1024, mount_data=None,
-                 euid=0, egid=0, reserved_blocks=0):
+                 euid=0, egid=0, reserved_blocks=0, held_paths=()):
         origin=getattr(files,'capacity_origin',None)
         self.files=FileSystem(copy.deepcopy(files));self.bin=bin_data;self.sd_pos=0
+        for path,f in self.files.items():
+            if f.dev is None:f.dev=self.path_device(path)
         self.fds={};self.next_fd=20;self.next_ino=max((f.ino for f in files.values()),default=0)+1
+        # These simulate another AP thread's FD/mmap, not a directory entry.
+        # A new Machine represents a cold boot and does not inherit mappings.
+        self.held_files={p:self.files[p] for p in held_paths}
         self.events=[];self.fault=fault;self.crc_calls=0;self.accelerate_crc=accelerate_crc;self.slide=slide
         self.usr_flags=usr_flags if usr_readonly is None else (usr_flags&~1)|int(usr_readonly)
         self.initial_usr_flags=self.usr_flags;self.usr_device=usr_device;self.usr_type=usr_type
@@ -100,8 +108,22 @@ class Machine:
 
     @property
     def usr_ro(self):return bool(self.usr_flags&1)
-    def usr_inodes(self):return {f.ino:f for p,f in self.files.items() if p.startswith('/usr/')}
+    @staticmethod
+    def path_device(path):
+        return 1 if path=='/usr' or path.startswith('/usr/') else 2 if path=='/cp' or path.startswith('/cp/') else 3 if path.startswith('/proc/') else 4
+    def usr_inodes(self):
+        entries=list(self.files.items())+list(self.held_files.items())
+        entries += [(fd[0],fd[3]) for fd in self.fds.values() if fd[3] is not None]
+        return {(f.dev,f.ino):f for p,f in entries if p.startswith('/usr/')}
     def usr_blocks(self):return sum(ext2_blocks(len(f.data),self.block_size) for f in self.usr_inodes().values())
+    def release_held(self,path=None):
+        """Model external readers closing; existing unlinked inodes may free."""
+        if path is None:self.held_files.clear()
+        else:self.held_files.pop(path)
+        self.capacity()
+    def changed_metadata(self,f,*,content=False):
+        f.ctime=max(f.epoch,f.ctime or f.epoch)+1
+        if content:f.epoch=f.ctime
     def capacity(self):
         blocks=self.usr_blocks()-self.base_blocks;inodes=len(self.usr_inodes())-self.base_inodes
         self.peak_extra_blocks=max(self.peak_extra_blocks,blocks);self.peak_extra_inodes=max(self.peak_extra_inodes,inodes)
@@ -115,9 +137,9 @@ class Machine:
         # Linux /proc/mounts is a symlink to self/mounts. O_NOFOLLOW applies
         # to the final component, so the worker must use /proc/self/mounts.
         if '/proc/self/mounts' in self.files:self.files['/proc/self/mounts'].data=data
-        else:self.files['/proc/self/mounts']=File(data,self.next_ino,0o100444,stat_size=0);self.next_ino+=1
+        else:self.files['/proc/self/mounts']=File(data,self.next_ino,0o100444,stat_size=0,dev=3);self.next_ino+=1
         if '/proc/mounts' not in self.files:
-            self.files['/proc/mounts']=File(b'self/mounts',self.next_ino,0o120777);self.next_ino+=1
+            self.files['/proc/mounts']=File(b'self/mounts',self.next_ino,0o120777,dev=3);self.next_ino+=1
     def reg(self,n):return self.uc.reg_read(UC_ARM64_REG_X0+n)
     def ret(self,value,jump=False):
         self.uc.reg_write(UC_ARM64_REG_X0,value&((1<<64)-1))
@@ -151,10 +173,11 @@ class Machine:
     def readonly(self,*paths):return self.usr_ro and any(p=='/usr' or p.startswith('/usr/') for p in paths)
     def stat(self,f):
         raw=bytearray(128);links=sum(g is f for g in self.files.values())
-        struct.pack_into('<QQIIII',raw,0,1,f.ino,f.mode,max(1,links),f.uid,f.gid)
+        struct.pack_into('<QQIIII',raw,0,f.dev or 1,f.ino,f.mode,links,f.uid,f.gid)
         struct.pack_into('<q',raw,48,len(f.data) if f.stat_size is None else f.stat_size)
-        struct.pack_into('<I',raw,56,self.block_size);struct.pack_into('<q',raw,64,(len(f.data)+511)//512)
-        struct.pack_into('<qq',raw,88,f.epoch,0);struct.pack_into('<qq',raw,104,f.epoch,0);return bytes(raw)
+        blocks=ext2_blocks(len(f.data),self.block_size)*self.block_size//512 if f.dev==1 else (len(f.data)+511)//512
+        struct.pack_into('<I',raw,56,self.block_size);struct.pack_into('<q',raw,64,blocks)
+        struct.pack_into('<qq',raw,88,f.epoch,0);struct.pack_into('<qq',raw,104,f.ctime or f.epoch,0);return bytes(raw)
     def syscall(self,uc,intno,user):
         nr=uc.reg_read(UC_ARM64_REG_X8);a=[self.reg(i) for i in range(6)];result=0
         if nr==175:result=self.euid
@@ -187,12 +210,12 @@ class Machine:
             elif p not in self.files and not flags&64:result=-2
             elif p not in self.files and p.startswith('/usr/') and self.capacity()[1]<=0:result=-28
             else:
-                if p not in self.files:self.files[p]=File(b'',self.next_ino,0o100000|a[3],self.euid,self.egid);self.next_ino+=1
+                if p not in self.files:self.files[p]=File(b'',self.next_ino,0o100000|a[3],self.euid,self.egid,dev=self.path_device(p));self.next_ino+=1
                 if flags&512:self.files[p].data=b''
                 result=self.next_fd;self.next_fd+=1;self.fds[result]=[p,0,flags,self.files[p]];self.capacity()
         elif nr==57:
             if a[0] not in self.fds:result=-9
-            else:fd=self.fds.pop(a[0]);result=self.event('close',fd[0]) or 0
+            else:fd=self.fds.pop(a[0]);self.capacity();result=self.event('close',fd[0]) or 0
         elif nr in (63,67):
             p,pos,flags,f=self.fds[a[0]];pos=a[3] if nr==67 else pos;r=self.event('read',p,offset=pos,requested=a[2])
             if r is not None and r<0:result=r
@@ -212,7 +235,7 @@ class Machine:
                 if p.startswith('/usr/') and growth>self.capacity()[0]:result=-28
                 else:
                     data=bytes(uc.mem_read(a[1],size));f.data=old[:pos]+bytes(max(0,pos-len(old)))+data+old[pos+size:]
-                    f.epoch+=1;result=size
+                    self.changed_metadata(f,content=True);result=size
                     if nr==64:self.fds[a[0]][1]+=result
                     self.capacity();self.event('after_pwrite' if nr==68 else 'after_write',p,offset=pos,bytes=size)
         elif nr==62:assert a[2]==0;self.fds[a[0]][1]=a[1];result=a[1]
@@ -227,22 +250,30 @@ class Machine:
             else:
                 if nr==52:f.mode=(f.mode&0xf000)|a[1]
                 else:f.uid=a[1];f.gid=a[2]
-                f.epoch+=1
+                self.changed_metadata(f)
         elif nr==82:result=self.event('fsync',self.fds[a[0]][0]) or 0
         elif nr==35:
             p=self.cstr(a[1]);r=self.event('unlink',p)
             if r is not None:result=r
             elif self.readonly(p):result=-30
             elif p not in self.files:result=-2
-            else:self.files.pop(p);self.capacity();self.event('after_unlink',p)
+            else:self.changed_metadata(self.files.pop(p));self.capacity();self.event('after_unlink',p)
         elif nr in (37,38):
             old,new=self.cstr(a[1]),self.cstr(a[3]);op='link' if nr==37 else 'rename';r=self.event(op,old,target=new)
             if r is not None:result=r
             elif self.readonly(old,new):result=-30
             elif old not in self.files:result=-2
+            elif self.path_device(old)!=self.path_device(new):result=-18
             elif nr==37 and new in self.files:result=-17
             else:
-                self.files[new]=self.files[old] if nr==37 else self.files.pop(old);self.capacity();self.event('after_'+op,old,target=new)
+                source=self.files[old]
+                # POSIX: renaming two names of the same inode is a no-op,
+                # preserving BOTH names, not unlinking the source name.
+                if nr==37 or self.files.get(new) is not source:
+                    if nr==38 and new in self.files:self.changed_metadata(self.files[new])
+                    self.files[new]=source if nr==37 else self.files.pop(old)
+                    self.changed_metadata(source)
+                self.capacity();self.event('after_'+op,old,target=new)
         else:raise AssertionError('Unmodelled syscall %d'%nr)
         self.ret(result)
     def run(self):
@@ -257,4 +288,5 @@ class Machine:
                 'crc_calls':self.crc_calls,'events':len(self.events),'camera_io':False,
                 'usr_flags':self.usr_flags,'initial_usr_flags':self.initial_usr_flags,'free_blocks':free,
                 'free_inodes':inodes,'peak_extra_blocks':self.peak_extra_blocks,'peak_extra_inodes':self.peak_extra_inodes,
-                'hardware_acceptance':'pending','capacity_model':'distinct inode data and ext2 indirect blocks; directory growth excluded'}
+                'held_resource_inodes':len({(f.dev,f.ino) for f in self.held_files.values()}),
+                'hardware_acceptance':'pending','capacity_model':'distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded'}

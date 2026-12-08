@@ -10,19 +10,19 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [逐项定位与修复说明](docs/RC4-FIELD-REPORT.zh-CN.md) · [本版软件验收](docs/RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动安装](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
-## 2.49：事务同步、v6 / v7 色表与四视图图像
+## 2.50：降低外置 SD 资源事务的空间需求
 
-**[下载 2.49 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.49)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.49-SD.zh-CN.md)** · [源码与离线验证](research/sd-lut/2.49/README.md)
+**[下载 2.50 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.50)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.50-SD.zh-CN.md)** · [源码与离线验证](research/sd-lut/2.50/README.md)
 
-2.49 修复 2.48 未适配默认只读 `/usr`、空间峰值预检和初始日志中断边界，保留 71 目标统一事务、CP 最后提交及有界资源尾部，加入 v6 / v7 双格式。随包 v7 BIN 对普通、选中、紧凑、纵向分别提供各自图像；旧 v6 仍从大图确定地派生小图。默认 DAT 与随包 BIN 的 408 个名称、24 个图像窗口和六表一致。
+2.50 修复 2.49 完整换 BIN 时复制备份与暂存的空间叠加：70 个 `/usr` 资源使用同文件系统硬链接保留旧 inode，CP 仍独立复制；全部新内容仍先暂存、回读，CP 最后提交。默认资源完整 71 目标变化时门槛从 58072 降至 29579 个 1KiB 块，保留目录/inode、日志与余量检查。相同 BIN 的 no-op 不进入完整替换，不能把限制说成所有第二次冷启动都失败。
 
-六槽仍为 **X1D / 5207 / TEL / M9 / NC / RN**，色表与 2.48 相同；本版没有新增色彩算法或品牌等效承诺。Mac/Windows 配套命令行支持检查、RAW/PNG 导出、显式四图打包与对照图，安装及命令见完整说明。App 保持 1.1.0-rc4；rc4 制卡只复制 DAT，**BIN 另复制到 SD 根目录并回读**。
+相对 2.49，只修改 AP 与分区校验。71 个默认资源、配套 v7 BIN 和 n8 完全不变；继续支持 v6 大图与派生小图、v7 四视图 24 图。六槽为 **X1D / 5207 / TEL / M9 / NC / RN**，没有新增色彩算法或品牌等效承诺。Mac/Windows 工具支持检查、RAW/PNG 导出、显式四图打包与对照图。
 
-已有本项目指定 pin 且实时版本低于 2.49（包括 2.48）时，重新读取备份核验后制卡，不重复仅支持 2.01 的 pin 安装/修正。更换 BIN 要关机换卡，确认本次同步日志，再冷启动检查所有视图。取卡不自动恢复原厂，不承诺热插即时刷新。
+App 保持 1.1.0-rc4。已有指定 pin 且实时版本低于 2.50（包括 2.49）先重新读取备份核验，再制卡；不重复仅支持 2.01 的 pin 安装/修正。rc4 制卡只复制 DAT，**BIN 另复制到 SD 根目录并回读**；换 BIN 要关机换卡、核验当次日志、再冷启动看各槽视图。取卡不自动恢复原厂，不承诺热插即时刷新。
 
-**研究预发布，真机验收待完成。** Mac arm64 / Windows x64 原生离线测试、Linux 精确重建、全 DAT 验证及真实资源 ARM64 模拟分别记录，实际环境、计数、提交和摘要见同版 `VALIDATION.zip` / `PUBLICATION.json`。相机安装、缓存、实拍、物理掉电和完整原厂 2.01 恢复尚未完成。
+**研究预发布，真机验收待完成。** Mac arm64 / Windows x64 原生离线测试、Linux 新临时 Ext2 镜像、精确 DAT 重建与真实资源 ARM64 模型分别记录。实际提交、计数口径、环境与摘要见同版 `VALIDATION.zip` / `PUBLICATION.json`。相机安装、缓存、实拍、物理掉电和完整 2.01 恢复尚未完成。
 
-[原 2.47 研究](research/sd-lut/2.47/README.md) 与 [2.48 历史研究](research/sd-lut/2.48/README.md) 及其不可变发布物保留。复现旧编译需要对应 tag 的旧源码；不能用 2.49 runtime 重编并冒称旧 worker。2.48 默认内容正确及 no-op 模拟通过，不代表它已解决只读挂载下更换任意 BIN 的问题。
+[2.49 已知限制](docs/FIRMWARE-2.49-SD.zh-CN.md)、[2.48](research/sd-lut/2.48/README.md) 与 [2.47](research/sd-lut/2.47/README.md) 历史资产保留。复现旧源码必须用相应 tag，不能用当前 runtime 编译并冒称旧 worker。2.49 的已有离线证据不等于所有设备空间状态或完整硬件验收通过。
 
 ## 报告核对结果
 

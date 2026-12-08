@@ -1,0 +1,74 @@
+{
+  "worker_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+  "crc_acceleration": false,
+  "camera_io": false,
+  "cases": [
+    {
+      "free_blocks": 29579,
+      "free_inodes": 74,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4925,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 1086,
+        "free_inodes": 4,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 70,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    },
+    {
+      "free_blocks": 29578,
+      "free_inodes": 74,
+      "result": {
+        "status": -190,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 601,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 29578,
+        "free_inodes": 74,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 70,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    },
+    {
+      "free_blocks": 29579,
+      "free_inodes": 73,
+      "result": {
+        "status": -190,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 601,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 29579,
+        "free_inodes": 73,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 70,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    }
+  ],
+  "limits": "Dense ext2 regular-file and inode accounting with held readers; persistent directory growth excluded and covered by worker margin, not by this model."
+}

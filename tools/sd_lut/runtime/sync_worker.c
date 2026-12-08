@@ -83,14 +83,17 @@ static int space_budget(struct Context*c){
  u8 stat[120];zero(stat,sizeof(stat));if(sc(43,(i64)"/usr/share/app",(i64)stat,0,0,0,0))return -191;
  u64 block=r64(stat+8),unit=r64(stat+72);if(!unit)unit=block;
  if(r64(stat)!=0xef53||block<512||block>65536||(block&(block-1))||unit!=block)return -192;
- u64 free=r64(stat+24),available=r64(stat+32),inodes=2,need=2*allocation(JLEN,block);
+ u64 free=r64(stat+24),available=r64(stat+32),inodes=2,entries=2,need=2*allocation(JLEN,block);
  /* Root can allocate ext2 reserved blocks; non-root uses the smaller bavail. */
  if(sc(175,0,0,0,0,0,0)!=0&&available<free)free=available;
  for(u32 i=0;i<COUNT;i++){const u8*e=c->journal+28+16*i;if(r32(e)==r32(e+8)&&r32(e+4)==r32(e+12))continue;
-  need+=allocation(r32(e),block)+allocation(r32(e+8),block);inodes+=2;
+  /* /usr backups retain the existing inode; only their new stages allocate
+   * file trees. CP is updated in place and still needs an independent copy. */
+  need+=allocation(r32(e+8),block);inodes++;entries+=2;
+  if(i==70){need+=allocation(r32(e),block);inodes++;}
  }
  /* Directory entries/indirect blocks plus a 1 MiB reserve, beyond file trees. */
- need+=(180*inodes+block-1)/block+16+(1048576+block-1)/block;
+ need+=(180*entries+block-1)/block+16+(1048576+block-1)/block;
  return free<need||r64(stat+48)<inodes?-190:0;
 }
 static int is_cp(const char*p){const char*q="/cp/cpapp-b.bin";return slen(p)==slen(q)&&eq((const u8*)p,(const u8*)q,slen(q));}
@@ -130,6 +133,23 @@ static int create_file(struct Context*c,const char*path,const u8*data,u32 size,c
  if(!status)status=file_equals(c,path,data,size);
  if(status)remove_file(path); /* This call exclusively created this file. */
  return status;
+}
+static int link_backup(struct Context*c,const char*live,const char*back,u32 size,const struct Metadata*meta){
+ /* Both paths are on the verified /usr ext2 mount. Refuse aliases and never
+  * fall back to a full copy after budgeting for a hard link. linkat without
+  * AT_SYMLINK_FOLLOW cannot dereference a substituted final-component symlink. */
+ if(r32(meta->raw+20)!=1)return -195;
+ if(sc(37,AT_FDCWD,(i64)live,AT_FDCWD,(i64)back,0,0))return -196;
+ struct Metadata m;int status=0;
+ for(u32 k=0;k<2;k++){
+  i64 fd=open_file(k?live:back,0,0);if(fd<0)return -197;
+  if(sc(80,fd,(i64)&m,0,0,0,0)||!eq(m.raw,meta->raw,20)||r32(m.raw+20)!=2||
+     !eq(m.raw+24,meta->raw+24,40))status=-197;
+  if(!status&&fsync_file(fd))status=-198;
+  if(close_file(fd)&&!status)status=-198;if(status)return status;
+ }
+ /* Validate the linked old bytes before transforming the in-memory buffer. */
+ return file_equals(c,back,c->buffer,size);
 }
 static int entry_changed(const u8*e){return r32(e)!=r32(e+8)||r32(e+4)!=r32(e+12);}
 static int transform(struct Context*c,u32 i,u32 n){
@@ -211,6 +231,7 @@ static int run(struct Context*c){
  c->changed=0;struct Metadata meta;
  for(u32 i=0;i<COUNT;i++){
   char live[180];path_for(i,0,live);int n=read_file(live,c->buffer,MAX_FILE,&meta);if(n<0)return -140;
+  if(i<70&&r32(meta.raw+20)!=1)return -195;
   u8*e=c->journal+28+16*i;w32(e,n);w32(e+4,sync_crc(c->buffer,n));int newn=transform(c,i,n);if(newn<0)return newn;
   w32(e+8,newn);w32(e+12,sync_crc(c->buffer,newn));
   if(!entry_changed(e)&&file_equals(c,live,c->buffer,newn))return -141; /* CRC collision: stop, never silently skip. */
@@ -231,7 +252,7 @@ static int run(struct Context*c){
   const u8*e=c->journal+28+16*i;if(!entry_changed(e))continue;
   char live[180],back[180],stage[180];path_for(i,0,live);path_for(i,1,stage);path_for(i,2,back);
   int n=read_file(live,c->buffer,MAX_FILE,&meta);if(n<0||(u32)n!=r32(e)||sync_crc(c->buffer,n)!=r32(e+4)){status=-145;goto rollback;}
-  status=create_file(c,back,c->buffer,n,&meta);if(status)goto rollback;
+  status=i==70?create_file(c,back,c->buffer,n,&meta):link_backup(c,live,back,n,&meta);if(status)goto rollback;
   n=transform(c,i,n);if(n<0||(u32)n!=r32(e+8)||sync_crc(c->buffer,n)!=r32(e+12)){status=-146;goto rollback;}
   status=create_file(c,stage,c->buffer,n,&meta);if(status)goto rollback;
   if(directory_sync(0)||directory_sync(i)){status=-147;goto rollback;}

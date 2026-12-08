@@ -7,6 +7,7 @@ import struct
 import sys
 import zlib
 import pytest
+from unicorn.arm64_const import UC_ARM64_REG_X0, UC_ARM64_REG_X8
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -44,6 +45,17 @@ def changed_bin(version=6):
         slots.append({'name':('Future '+str(k+1)).ljust(31,'x'),'code':'T'+str(k+1),
             'table':bytes([k+1])*1215,'icon_unsel':bytes(raw),'icon_sel':bytes(selected)})
     return make_bin(slots)
+
+def boundary_bin(version=7,upper=True):
+    """Legal extremes for all fixed-size name, LUT and image fields."""
+    slots=A7CR6.parse(BIN7).to_slots()
+    for k,slot in enumerate(slots):
+        slot['name']=chr(126-k)*31 if upper else chr(33+k)
+        slot['code']='Z'+str(k)+'9Z' if upper else 'A'+str(k)
+        slot['table']=bytes([0x3f if upper else 0xc0])*1215
+        for key in ('icon_unsel','icon_sel','icon_compact','icon_portrait'):
+            slot[key]=bytes([255 if upper else 0])*len(slot[key])
+    return make_bin(slots,format_version=version)
 
 def string_fixture():
     count=2866;base=(16+2*count+3)&~3
@@ -189,7 +201,7 @@ def test_power_cut_then_recovery_without_bin(compiled,cut):
             cut=='prepare_link' and e['op']=='after_link' and e['path']==PREPARE or
             cut=='prepare_unlink' and e['op']=='after_unlink' and e['path']==PREPARE or
             cut=='journal' and e['op']=='fsync' and e['path']=='/usr/share/app' and JOURNAL in m.files or
-            cut=='backup' and e['op']=='after_write' and e['path'].endswith('-back') or
+            cut=='backup' and e['op']=='after_link' and e['target'].endswith('-back') or
             cut=='stage' and e['op']=='after_write' and e['path'].endswith('-stage') or
             cut=='first_rename' and e['op']=='after_rename' and first in e['path'] or
             cut=='middle_rename' and e['op']=='after_rename' and middle in e['path'] or
@@ -354,3 +366,132 @@ def test_capacity_origin_survives_cold_boot_with_hardlinked_prepare(compiled):
     assert resumed.capacity()==before
     assert resumed.files[JOURNAL] is resumed.files[PREPARE]
     assert resumed.run()['status']==-130 and resumed.capacity()==(4000,10000)
+
+def model_syscall(machine,number,*args):
+    """Exercise the syscall model itself, independently of worker decisions."""
+    for i,arg in enumerate(args):
+        if isinstance(arg,str):
+            address=machine.heap+0x10000+0x400*i
+            machine.uc.mem_write(address,arg.encode()+b'\0');arg=address
+        machine.uc.reg_write(UC_ARM64_REG_X0+i,arg&((1<<64)-1))
+    machine.uc.reg_write(UC_ARM64_REG_X8,number)
+    machine.syscall(machine.uc,0,None)
+    value=machine.uc.reg_read(UC_ARM64_REG_X0)
+    return value-(1<<64) if value&(1<<63) else value
+
+def test_model_hardlinks_nlink_ctime_and_same_inode_rename(compiled):
+    elf,_,_=compiled;path='/usr/share/app/large';back=path+'.back'
+    m=Machine(elf,None,{path:File(b'a'*(13*1024),1)},None,usr_readonly=False,free_blocks=100)
+    f=m.files[path];before=m.capacity();original_mtime=f.epoch
+    assert struct.unpack_from('<q',m.stat(f),64)[0]==28  # 13 data + one indirect block.
+    assert model_syscall(m,37,-100,path,-100,back,0)==0
+    assert m.files[back] is f and m.capacity()==before
+    assert struct.unpack_from('<I',m.stat(f),20)[0]==2
+    assert f.epoch==original_mtime and f.ctime>original_mtime
+    linked_stat=m.stat(f)
+    assert model_syscall(m,38,-100,back,-100,path)==0
+    assert m.files[back] is m.files[path] and m.stat(f)==linked_stat
+    assert model_syscall(m,35,-100,back,0)==0
+    assert struct.unpack_from('<I',m.stat(f),20)[0]==1 and m.capacity()==before
+    assert model_syscall(m,37,-100,path,-100,'/cp/cross-device',0)==-18
+    assert '/cp/cross-device' not in m.files
+
+def test_model_unlinked_inode_held_by_fd_or_external_mapping(compiled):
+    elf,_,_=compiled;path='/usr/share/app/large'
+    m=Machine(elf,None,{path:File(b'a'*(13*1024),1)},None,usr_readonly=False,
+              free_blocks=100,held_paths=[path])
+    f=m.files[path];fd=model_syscall(m,56,-100,path,0,0)
+    assert fd>=0 and model_syscall(m,35,-100,path,0)==0
+    assert path not in m.files and struct.unpack_from('<I',m.stat(f),20)[0]==0
+    assert m.capacity()==(100,10000)
+    assert model_syscall(m,57,fd)==0 and m.capacity()==(100,10000)
+    # A cold boot drops the external mapping even while this old model still
+    # holds it; preserve the original allocation baseline, not the old free.
+    reboot=Machine(elf,None,m.files,None)
+    assert reboot.capacity()==(114,10001)
+    m.release_held(path)
+    assert m.capacity()==(114,10001)
+
+def test_usr_backups_share_inode_and_never_copy_old_data(compiled):
+    elf,core,_=compiled;languages,files=synthetic(elf_languages(elf));linked=[]
+    def inspect(m,e):
+        if e['op']=='after_link' and e['target'].endswith('.a7s2-back'):
+            source,back=m.files[e['path']],m.files[e['target']]
+            assert source is back and source.dev==1
+            assert struct.unpack_from('<I',m.stat(source),20)[0]==2
+            linked.append(e['path'])
+    m=Machine(elf,languages,files,BIN7,fault=inspect,held_paths=[p for p in files if p.startswith('/usr/')])
+    result=m.run();assert result['status']==0 and len(linked)==70
+    assert not [e for e in m.events if e['op'] in ('write','pwrite') and e['path'].endswith('.a7s2-back')]
+    assert any(e['op']=='write' and e['path'].endswith('-cp.back') for e in m.events)
+    new=raw(m.files,files);check_resources(raw(files,files),new,BIN7)
+    limit=sum(ext2_blocks(len(b)) for p,b in new.items() if p.startswith('/usr/'))+2*ext2_blocks(7322)+2*ext2_blocks(1168)
+    assert result['peak_extra_blocks']<=limit
+    assert result['peak_extra_inodes']<=74
+    retained=m.capacity()[0];m.release_held()
+    assert m.capacity()[0]>retained
+
+@pytest.mark.parametrize('at',[0,40,69])
+def test_interrupted_resource_hardlink_restores_without_bin(compiled,at):
+    elf,_,_=compiled;languages,files=synthetic(elf_languages(elf));count=0
+    def cut(m,e):
+        nonlocal count
+        if e['op']=='after_link' and e['target'].endswith('.a7s2-back'):
+            current=count;count+=1
+            if current==at:raise PowerCut()
+    m=Machine(elf,languages,files,BIN7,fault=cut)
+    assert m.run()['power_cut']
+    resumed=Machine(elf,languages,m.files,None)
+    assert resumed.run()['status']==-130 and raw(resumed.files,files)==raw(files,files)
+    assert not [p for p in resumed.files if p.startswith('/usr/') and p not in files]
+    assert resumed.capacity()==(59690,10000)
+
+@pytest.mark.parametrize('at',[0,40,69])
+def test_resource_link_failure_rolls_back_all_staging(compiled,at):
+    elf,_,_=compiled;languages,files=synthetic(elf_languages(elf));count=0
+    def fail(m,e):
+        nonlocal count
+        if e['op']=='link' and e['target'].endswith('.a7s2-back'):
+            current=count;count+=1
+            if current==at:return -28
+    m=Machine(elf,languages,files,BIN7,fault=fail)
+    assert m.run()['status']<0 and count==at+1
+    assert raw(m.files,files)==raw(files,files)
+    assert not [e for e in m.events if e['op'] in ('rename','pwrite') and not e['path'].startswith(JOURNAL)]
+    assert not [p for p in m.files if p.startswith('/usr/') and p not in files]
+
+@pytest.mark.parametrize('problem',['inode','device'])
+def test_backup_link_identity_mismatch_stops_before_commit(compiled,problem):
+    elf,_,_=compiled;languages,files=synthetic(elf_languages(elf));fired=False
+    def mismatch(m,e):
+        nonlocal fired
+        if e['op']=='after_link' and e['target'].endswith('.a7s2-back') and not fired:
+            fired=True;old=m.files[e['target']]
+            m.files[e['target']]=File(old.data,old.ino+(10000 if problem=='inode' else 0),
+                old.mode,old.uid,old.gid,old.epoch,dev=2 if problem=='device' else old.dev,ctime=old.ctime)
+    m=Machine(elf,languages,files,BIN7,fault=mismatch)
+    assert m.run()['status']<0 and fired and raw(m.files,files)==raw(files,files)
+    assert not [e for e in m.events if e['op'] in ('rename','pwrite') and not e['path'].startswith(JOURNAL)]
+
+def test_preexisting_resource_hardlink_is_rejected_without_deleting_alias(compiled):
+    elf,_,_=compiled;languages,files=synthetic(elf_languages(elf));first=next(iter(files))
+    alias='/usr/share/app/unrelated-existing-alias';files[alias]=files[first]
+    m=Machine(elf,languages,files,BIN7)
+    assert m.run()['status']==-195 and raw(m.files,files)==raw(files,files)
+    assert m.files[alias] is m.files[first]
+    assert struct.unpack_from('<I',m.stat(m.files[first]),20)[0]==2
+    assert not [p for p in m.files if p.startswith('/usr/') and p not in files]
+
+@pytest.mark.parametrize('which',['backup','live'])
+def test_backup_inode_fsync_failure_restores_link_count(compiled,which):
+    elf,_,_=compiled;languages,files=synthetic(elf_languages(elf));first=next(iter(files))
+    target='/usr/share/app/.'+Path(first).name+'.a7s2-back' if which=='backup' else first
+    fired=False
+    def fail(m,e):
+        nonlocal fired
+        if e['op']=='fsync' and e['path']==target:
+            fired=True;return -1
+    m=Machine(elf,languages,files,BIN7,fault=fail)
+    assert m.run()['status']==-198 and fired and raw(m.files,files)==raw(files,files)
+    assert all(struct.unpack_from('<I',m.stat(m.files[p]),20)[0]==1 for p in files)
+    assert not [p for p in m.files if p.startswith('/usr/') and p not in files]

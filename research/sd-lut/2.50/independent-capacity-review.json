@@ -1,0 +1,34 @@
+{
+  "verdict": "No blocker found in scoped offline execution and capacity/recovery review; final DAT binding and platform CI remain separate gates.",
+  "runtime_tests": {
+    "full_run_passed": 100,
+    "additional_targeted_passed": 3,
+    "unique_cases_passed": 103
+  },
+  "real_resource_execution": {
+    "cases": 33,
+    "crc_acceleration": false,
+    "seconds": 80.30915708300017,
+    "worker_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
+    "worker_bytes": 21597,
+    "cave_spare_bytes": 199,
+    "published_249_bidirectional_recovery_cases": 5
+  },
+  "capacity": {
+    "old_249_budget_blocks": 58072,
+    "new_250_budget_blocks": 29579,
+    "new_peak_blocks": 28513,
+    "block_bytes": 1024,
+    "new_peak_inodes": 74,
+    "threshold_cases": 3,
+    "includes_external_held_inodes": true,
+    "directory_growth_in_unicorn": false
+  },
+  "owned_source_sha256": {
+    "tools/sd_lut/runtime/emulate.py": "8d6e8a80e2af52ca852e9c4b0038ecc2ccd02a9869700437793a1d9f93725872",
+    "tests/test_sd_runtime.py": "7d11088ad3229d350b849734338a57340ce93d35b2a2a7fc1bd8957bf48aa804",
+    "scripts/verify_sd_runtime_fixtures.py": "8b830bff861b6759d0b8e2a0d4e44de388a3aea8c8cfef96b69e93c6bea38e1a"
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

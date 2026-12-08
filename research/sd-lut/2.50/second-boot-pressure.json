@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "frozen_worker_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+  "cases": [
+    {
+      "case": "first all-71-target switch from pre-synced249 with real superblock free59690",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4575,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 186512,
+        "peak_extra_blocks": 57004,
+        "peak_extra_inodes": 143,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "statfs": [
+        {
+          "op": "statfs",
+          "path": "/usr/share/app",
+          "free_blocks": 59690,
+          "free_inodes": 186512,
+          "block_size": 1024
+        },
+        {
+          "op": "statfs",
+          "path": "/usr/share/app",
+          "free_blocks": 59690,
+          "free_inodes": 186512,
+          "block_size": 1024
+        }
+      ]
+    },
+    {
+      "case": "second cold boot with explicit unrelated2MiB allocation then switch back",
+      "background_bytes": 2097152,
+      "background_blocks": 2057,
+      "result": {
+        "status": -190,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 601,
+        "camera_io": false,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 57633,
+        "free_inodes": 186511,
+        "peak_extra_blocks": 2057,
+        "peak_extra_inodes": 1,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks; directory growth excluded"
+      },
+      "statfs": [
+        {
+          "op": "statfs",
+          "path": "/usr/share/app",
+          "free_blocks": 57633,
+          "free_inodes": 186511,
+          "block_size": 1024
+        }
+      ],
+      "all_targets_preserved": true,
+      "persistent_target_or_sidecar_writes": false
+    }
+  ],
+  "camera_io": false,
+  "crc_acceleration": false,
+  "conclusion": "Current logic fails closed after only2MiB unrelated occupancy despite the core producing fixed-size output for every target. This is an explicit pressure counterexample, not evidence that clean second boots intrinsically leak space.",
+  "limits": "Sony/Linux interfaces and file allocation are modeled; no hardware or full ext2 allocator."
+}

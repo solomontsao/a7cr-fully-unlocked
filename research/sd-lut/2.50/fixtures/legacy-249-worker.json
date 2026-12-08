@@ -1,0 +1,13 @@
+{
+  "artifact": "legacy-249-worker.elf",
+  "bytes": 24432,
+  "sha256": "02faef48aab8f43da2ada55626a9a26bc85acf9fe3c9af00b6dc260b89b2ce9a",
+  "code_bytes": 21021,
+  "code_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+  "source_version": "2.49",
+  "source_appFw_sha256": "e7e57c6980ded8749e7d96db3ede30437d54fa0d26c2b1f1b104ba24232d4768",
+  "code_from_published_AP_byte_exact": true,
+  "transformation": "strip debug sections only; retain symbols and existing .code bytes",
+  "recompiled": false,
+  "camera_io": false
+}

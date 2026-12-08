@@ -1,5 +1,7 @@
 # 2.49：受控挂载、事务恢复及四视图 BIN
 
+**历史版本的已知空间限制：** 全部 71 目标变化时旧复制备份与暂存需 58072 个 1KiB 块。实际剩余空间不足会停止；相同 BIN 的 no-op 不代表这个事务已被验证。后续 [2.50](../2.50/README.md) 改用经核验的同文件系统硬链接备份。原发布物和原离线证据保留。
+
 [完整 Mac / Windows 使用说明](../../../docs/FIRMWARE-2.49-SD.zh-CN.md) · [2.49 预发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.49) · [2.48 历史研究](../2.48/README.md)
 
 本版保持六槽 AP→CP/UXC 同步路线，将 2.48 的 71 目标事务、有界资源更新，与 v7 四视图资产格式合并。它解决默认 `/usr` 只读条件、事务暂存空间与初始 journal 安装中断边界；没有新增色彩算法或槽位。

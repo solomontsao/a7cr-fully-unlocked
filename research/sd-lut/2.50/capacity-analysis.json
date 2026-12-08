@@ -1,0 +1,2940 @@
+{
+  "frozen_worker_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
+  "image": "firmware-v2.49/n15.img",
+  "block_size": 1024,
+  "free_blocks": 59690,
+  "reserved_blocks": 0,
+  "free_inodes": 186512,
+  "target_inode_rows": [
+    {
+      "path": "/usr/share/app/string_croatian_vertical.uxc",
+      "bytes": 119820,
+      "inode": 83643,
+      "links": 1,
+      "i_blocks_512": 238,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 119,
+      "dense_allocation_blocks": 119,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_canadianfrench_horizontal.uxc",
+      "bytes": 44540,
+      "inode": 83648,
+      "links": 1,
+      "i_blocks_512": 90,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 45,
+      "dense_allocation_blocks": 45,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_danish_horizontal.uxc",
+      "bytes": 115584,
+      "inode": 83649,
+      "links": 1,
+      "i_blocks_512": 228,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 114,
+      "dense_allocation_blocks": 114,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_russian_vertical.uxc",
+      "bytes": 180188,
+      "inode": 83651,
+      "links": 1,
+      "i_blocks_512": 354,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 177,
+      "dense_allocation_blocks": 177,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_finnish_vertical.uxc",
+      "bytes": 115728,
+      "inode": 83654,
+      "links": 1,
+      "i_blocks_512": 230,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 115,
+      "dense_allocation_blocks": 115,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_hungarian_horizontal.uxc",
+      "bytes": 125764,
+      "inode": 83655,
+      "links": 1,
+      "i_blocks_512": 248,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 124,
+      "dense_allocation_blocks": 124,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_english_vertical.uxc",
+      "bytes": 109384,
+      "inode": 83661,
+      "links": 1,
+      "i_blocks_512": 216,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 108,
+      "dense_allocation_blocks": 108,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_danish_vertical.uxc",
+      "bytes": 116040,
+      "inode": 83663,
+      "links": 1,
+      "i_blocks_512": 230,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 115,
+      "dense_allocation_blocks": 115,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_dutch_vertical.uxc",
+      "bytes": 120180,
+      "inode": 83672,
+      "links": 1,
+      "i_blocks_512": 238,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 119,
+      "dense_allocation_blocks": 119,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_indonesia_vertical.uxc",
+      "bytes": 114892,
+      "inode": 83684,
+      "links": 1,
+      "i_blocks_512": 228,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 114,
+      "dense_allocation_blocks": 114,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_hindi_horizontal.uxc",
+      "bytes": 238180,
+      "inode": 83689,
+      "links": 1,
+      "i_blocks_512": 468,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 234,
+      "dense_allocation_blocks": 234,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_french_horizontal.uxc",
+      "bytes": 130252,
+      "inode": 83690,
+      "links": 1,
+      "i_blocks_512": 258,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 129,
+      "dense_allocation_blocks": 129,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_polish_vertical.uxc",
+      "bytes": 120972,
+      "inode": 83691,
+      "links": 1,
+      "i_blocks_512": 240,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 120,
+      "dense_allocation_blocks": 120,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_japanese_vertical.uxc",
+      "bytes": 137424,
+      "inode": 83699,
+      "links": 1,
+      "i_blocks_512": 272,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 136,
+      "dense_allocation_blocks": 136,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_simplifiedchinese_vertical.uxc",
+      "bytes": 101232,
+      "inode": 83703,
+      "links": 1,
+      "i_blocks_512": 200,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 100,
+      "dense_allocation_blocks": 100,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_ukrainian_vertical.uxc",
+      "bytes": 179972,
+      "inode": 83709,
+      "links": 1,
+      "i_blocks_512": 354,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 177,
+      "dense_allocation_blocks": 177,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_greek_vertical.uxc",
+      "bytes": 194728,
+      "inode": 83716,
+      "links": 1,
+      "i_blocks_512": 384,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 192,
+      "dense_allocation_blocks": 192,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_romanian_vertical.uxc",
+      "bytes": 125096,
+      "inode": 83720,
+      "links": 1,
+      "i_blocks_512": 248,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 124,
+      "dense_allocation_blocks": 124,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/image_00_32_IPSX.uxc",
+      "bytes": 10099172,
+      "inode": 83721,
+      "links": 1,
+      "i_blocks_512": 19806,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 9903,
+      "dense_allocation_blocks": 9903,
+      "hole_blocks": 0,
+      "category": "images"
+    },
+    {
+      "path": "/usr/share/app/string_traditionalchinese_horizontal.uxc",
+      "bytes": 102992,
+      "inode": 83722,
+      "links": 1,
+      "i_blocks_512": 204,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 102,
+      "dense_allocation_blocks": 102,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_swedish_horizontal.uxc",
+      "bytes": 115044,
+      "inode": 83723,
+      "links": 1,
+      "i_blocks_512": 228,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 114,
+      "dense_allocation_blocks": 114,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_french_vertical.uxc",
+      "bytes": 131468,
+      "inode": 83724,
+      "links": 1,
+      "i_blocks_512": 260,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 130,
+      "dense_allocation_blocks": 130,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_portuguese_vertical.uxc",
+      "bytes": 123324,
+      "inode": 83728,
+      "links": 1,
+      "i_blocks_512": 244,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 122,
+      "dense_allocation_blocks": 122,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_polish_horizontal.uxc",
+      "bytes": 119340,
+      "inode": 83730,
+      "links": 1,
+      "i_blocks_512": 236,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 118,
+      "dense_allocation_blocks": 118,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_traditionalchinese_vertical.uxc",
+      "bytes": 102880,
+      "inode": 83731,
+      "links": 1,
+      "i_blocks_512": 204,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 102,
+      "dense_allocation_blocks": 102,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_thai_horizontal.uxc",
+      "bytes": 242512,
+      "inode": 83735,
+      "links": 1,
+      "i_blocks_512": 476,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 238,
+      "dense_allocation_blocks": 238,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_turkish_vertical.uxc",
+      "bytes": 117400,
+      "inode": 83737,
+      "links": 1,
+      "i_blocks_512": 232,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 116,
+      "dense_allocation_blocks": 116,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_malay_vertical.uxc",
+      "bytes": 112740,
+      "inode": 83739,
+      "links": 1,
+      "i_blocks_512": 224,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 112,
+      "dense_allocation_blocks": 112,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_turkish_horizontal.uxc",
+      "bytes": 116196,
+      "inode": 83741,
+      "links": 1,
+      "i_blocks_512": 230,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 115,
+      "dense_allocation_blocks": 115,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_persian_horizontal.uxc",
+      "bytes": 171856,
+      "inode": 83742,
+      "links": 1,
+      "i_blocks_512": 338,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 169,
+      "dense_allocation_blocks": 169,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_romanian_horizontal.uxc",
+      "bytes": 123660,
+      "inode": 83743,
+      "links": 1,
+      "i_blocks_512": 244,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 122,
+      "dense_allocation_blocks": 122,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_arabic_vertical.uxc",
+      "bytes": 162192,
+      "inode": 83744,
+      "links": 1,
+      "i_blocks_512": 320,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 160,
+      "dense_allocation_blocks": 160,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_malay_horizontal.uxc",
+      "bytes": 112284,
+      "inode": 83745,
+      "links": 1,
+      "i_blocks_512": 222,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 111,
+      "dense_allocation_blocks": 111,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_croatian_horizontal.uxc",
+      "bytes": 119108,
+      "inode": 83746,
+      "links": 1,
+      "i_blocks_512": 236,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 118,
+      "dense_allocation_blocks": 118,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_bulgarian_vertical.uxc",
+      "bytes": 179824,
+      "inode": 83749,
+      "links": 1,
+      "i_blocks_512": 354,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 177,
+      "dense_allocation_blocks": 177,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_japanese_horizontal.uxc",
+      "bytes": 137324,
+      "inode": 83755,
+      "links": 1,
+      "i_blocks_512": 272,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 136,
+      "dense_allocation_blocks": 136,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_swedish_vertical.uxc",
+      "bytes": 116484,
+      "inode": 83758,
+      "links": 1,
+      "i_blocks_512": 230,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 115,
+      "dense_allocation_blocks": 115,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_bulgarian_horizontal.uxc",
+      "bytes": 177700,
+      "inode": 83760,
+      "links": 1,
+      "i_blocks_512": 350,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 175,
+      "dense_allocation_blocks": 175,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_korean_vertical.uxc",
+      "bytes": 131552,
+      "inode": 83764,
+      "links": 1,
+      "i_blocks_512": 260,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 130,
+      "dense_allocation_blocks": 130,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_thai_vertical.uxc",
+      "bytes": 245352,
+      "inode": 83766,
+      "links": 1,
+      "i_blocks_512": 482,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 241,
+      "dense_allocation_blocks": 241,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_indonesia_horizontal.uxc",
+      "bytes": 114168,
+      "inode": 83767,
+      "links": 1,
+      "i_blocks_512": 226,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 113,
+      "dense_allocation_blocks": 113,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_finnish_horizontal.uxc",
+      "bytes": 114892,
+      "inode": 83771,
+      "links": 1,
+      "i_blocks_512": 228,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 114,
+      "dense_allocation_blocks": 114,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_dutch_horizontal.uxc",
+      "bytes": 119528,
+      "inode": 83776,
+      "links": 1,
+      "i_blocks_512": 236,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 118,
+      "dense_allocation_blocks": 118,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_arabic_horizontal.uxc",
+      "bytes": 162020,
+      "inode": 83781,
+      "links": 1,
+      "i_blocks_512": 320,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 160,
+      "dense_allocation_blocks": 160,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_brazilianportuguese_vertical.uxc",
+      "bytes": 123756,
+      "inode": 83782,
+      "links": 1,
+      "i_blocks_512": 244,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 122,
+      "dense_allocation_blocks": 122,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_canadianfrench_vertical.uxc",
+      "bytes": 35208,
+      "inode": 83784,
+      "links": 1,
+      "i_blocks_512": 72,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 36,
+      "dense_allocation_blocks": 36,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_german_horizontal.uxc",
+      "bytes": 123576,
+      "inode": 83785,
+      "links": 1,
+      "i_blocks_512": 244,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 122,
+      "dense_allocation_blocks": 122,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_czech_horizontal.uxc",
+      "bytes": 121840,
+      "inode": 83791,
+      "links": 1,
+      "i_blocks_512": 240,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 120,
+      "dense_allocation_blocks": 120,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_czech_vertical.uxc",
+      "bytes": 122616,
+      "inode": 83798,
+      "links": 1,
+      "i_blocks_512": 242,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 121,
+      "dense_allocation_blocks": 121,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_ukrainian_horizontal.uxc",
+      "bytes": 177268,
+      "inode": 83801,
+      "links": 1,
+      "i_blocks_512": 350,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 175,
+      "dense_allocation_blocks": 175,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_spanish_vertical.uxc",
+      "bytes": 123948,
+      "inode": 83803,
+      "links": 1,
+      "i_blocks_512": 246,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 123,
+      "dense_allocation_blocks": 123,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_greek_horizontal.uxc",
+      "bytes": 192872,
+      "inode": 83809,
+      "links": 1,
+      "i_blocks_512": 380,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 190,
+      "dense_allocation_blocks": 190,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_russian_horizontal.uxc",
+      "bytes": 177788,
+      "inode": 83813,
+      "links": 1,
+      "i_blocks_512": 350,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 175,
+      "dense_allocation_blocks": 175,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_persian_vertical.uxc",
+      "bytes": 172024,
+      "inode": 83814,
+      "links": 1,
+      "i_blocks_512": 338,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 169,
+      "dense_allocation_blocks": 169,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_portuguese_horizontal.uxc",
+      "bytes": 122024,
+      "inode": 83816,
+      "links": 1,
+      "i_blocks_512": 242,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 121,
+      "dense_allocation_blocks": 121,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_english_horizontal.uxc",
+      "bytes": 108932,
+      "inode": 83820,
+      "links": 1,
+      "i_blocks_512": 216,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 108,
+      "dense_allocation_blocks": 108,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_italian_horizontal.uxc",
+      "bytes": 123620,
+      "inode": 83822,
+      "links": 1,
+      "i_blocks_512": 244,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 122,
+      "dense_allocation_blocks": 122,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_simplifiedchinese_horizontal.uxc",
+      "bytes": 101140,
+      "inode": 83826,
+      "links": 1,
+      "i_blocks_512": 200,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 100,
+      "dense_allocation_blocks": 100,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/image_01_32_IPSX.uxc",
+      "bytes": 9721316,
+      "inode": 83828,
+      "links": 1,
+      "i_blocks_512": 19066,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 9533,
+      "dense_allocation_blocks": 9533,
+      "hole_blocks": 0,
+      "category": "images"
+    },
+    {
+      "path": "/usr/share/app/string_german_vertical.uxc",
+      "bytes": 124984,
+      "inode": 83830,
+      "links": 1,
+      "i_blocks_512": 248,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 124,
+      "dense_allocation_blocks": 124,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_norwegian_vertical.uxc",
+      "bytes": 113012,
+      "inode": 83834,
+      "links": 1,
+      "i_blocks_512": 224,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 112,
+      "dense_allocation_blocks": 112,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_norwegian_horizontal.uxc",
+      "bytes": 112748,
+      "inode": 83838,
+      "links": 1,
+      "i_blocks_512": 224,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 112,
+      "dense_allocation_blocks": 112,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_vietnamese_vertical.uxc",
+      "bytes": 131348,
+      "inode": 83839,
+      "links": 1,
+      "i_blocks_512": 260,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 130,
+      "dense_allocation_blocks": 130,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_hindi_vertical.uxc",
+      "bytes": 238408,
+      "inode": 83845,
+      "links": 1,
+      "i_blocks_512": 468,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 234,
+      "dense_allocation_blocks": 234,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_spanish_horizontal.uxc",
+      "bytes": 122416,
+      "inode": 83847,
+      "links": 1,
+      "i_blocks_512": 242,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 121,
+      "dense_allocation_blocks": 121,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_vietnamese_horizontal.uxc",
+      "bytes": 130208,
+      "inode": 83849,
+      "links": 1,
+      "i_blocks_512": 258,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 129,
+      "dense_allocation_blocks": 129,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_korean_horizontal.uxc",
+      "bytes": 130868,
+      "inode": 83854,
+      "links": 1,
+      "i_blocks_512": 258,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 129,
+      "dense_allocation_blocks": 129,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_hungarian_vertical.uxc",
+      "bytes": 126908,
+      "inode": 83859,
+      "links": 1,
+      "i_blocks_512": 250,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 125,
+      "dense_allocation_blocks": 125,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_italian_vertical.uxc",
+      "bytes": 126452,
+      "inode": 83867,
+      "links": 1,
+      "i_blocks_512": 250,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 125,
+      "dense_allocation_blocks": 125,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/usr/share/app/string_brazilianportuguese_horizontal.uxc",
+      "bytes": 122944,
+      "inode": 83868,
+      "links": 1,
+      "i_blocks_512": 244,
+      "i_file_acl": 0,
+      "actual_allocated_blocks": 122,
+      "dense_allocation_blocks": 122,
+      "hole_blocks": 0,
+      "category": "names"
+    },
+    {
+      "path": "/cp/cpapp-b.bin",
+      "bytes": 18085024,
+      "transaction_bytes": 7322,
+      "category": "cp_window"
+    }
+  ],
+  "actual_usr_target_blocks": 28493,
+  "dense_usr_target_blocks": 28493,
+  "all_target_initial_dense": true,
+  "all_usr_nlink1": true,
+  "sum_holes": 0,
+  "cases": [
+    {
+      "case": "default_noop",
+      "format": 7,
+      "changed_targets": 0,
+      "lengths_unchanged": true,
+      "copy_backup_dense_blocks": 0,
+      "current_budget_blocks": 0,
+      "current_budget_bytes": 0,
+      "hardlink_backup_budget_blocks": 0,
+      "hardlink_backup_budget_bytes": 0,
+      "saved_backup_usr_blocks": 0,
+      "inode_budget_current": 2,
+      "inode_budget_hardlink": 2,
+      "overhead_blocks_kept": 1045,
+      "changed": []
+    },
+    {
+      "case": "all_changed_v7",
+      "format": 7,
+      "changed_targets": 71,
+      "lengths_unchanged": true,
+      "copy_backup_dense_blocks": 57002,
+      "current_budget_blocks": 58072,
+      "current_budget_bytes": 59465728,
+      "hardlink_backup_budget_blocks": 29579,
+      "hardlink_backup_budget_bytes": 30288896,
+      "saved_backup_usr_blocks": 28493,
+      "inode_budget_current": 144,
+      "inode_budget_hardlink": 74,
+      "overhead_blocks_kept": 1070,
+      "changed": [
+        {
+          "path": "/usr/share/app/string_croatian_vertical.uxc",
+          "old_bytes": 119820,
+          "new_bytes": 119820,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_horizontal.uxc",
+          "old_bytes": 44540,
+          "new_bytes": 44540,
+          "old_blocks": 45,
+          "new_blocks": 45
+        },
+        {
+          "path": "/usr/share/app/string_danish_horizontal.uxc",
+          "old_bytes": 115584,
+          "new_bytes": 115584,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_russian_vertical.uxc",
+          "old_bytes": 180188,
+          "new_bytes": 180188,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_finnish_vertical.uxc",
+          "old_bytes": 115728,
+          "new_bytes": 115728,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_horizontal.uxc",
+          "old_bytes": 125764,
+          "new_bytes": 125764,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_english_vertical.uxc",
+          "old_bytes": 109384,
+          "new_bytes": 109384,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_danish_vertical.uxc",
+          "old_bytes": 116040,
+          "new_bytes": 116040,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_dutch_vertical.uxc",
+          "old_bytes": 120180,
+          "new_bytes": 120180,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_vertical.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_hindi_horizontal.uxc",
+          "old_bytes": 238180,
+          "new_bytes": 238180,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_french_horizontal.uxc",
+          "old_bytes": 130252,
+          "new_bytes": 130252,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_polish_vertical.uxc",
+          "old_bytes": 120972,
+          "new_bytes": 120972,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_japanese_vertical.uxc",
+          "old_bytes": 137424,
+          "new_bytes": 137424,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_vertical.uxc",
+          "old_bytes": 101232,
+          "new_bytes": 101232,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_vertical.uxc",
+          "old_bytes": 179972,
+          "new_bytes": 179972,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_greek_vertical.uxc",
+          "old_bytes": 194728,
+          "new_bytes": 194728,
+          "old_blocks": 192,
+          "new_blocks": 192
+        },
+        {
+          "path": "/usr/share/app/string_romanian_vertical.uxc",
+          "old_bytes": 125096,
+          "new_bytes": 125096,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/image_00_32_IPSX.uxc",
+          "old_bytes": 10099172,
+          "new_bytes": 10099172,
+          "old_blocks": 9903,
+          "new_blocks": 9903
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_horizontal.uxc",
+          "old_bytes": 102992,
+          "new_bytes": 102992,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_swedish_horizontal.uxc",
+          "old_bytes": 115044,
+          "new_bytes": 115044,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_french_vertical.uxc",
+          "old_bytes": 131468,
+          "new_bytes": 131468,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_vertical.uxc",
+          "old_bytes": 123324,
+          "new_bytes": 123324,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_polish_horizontal.uxc",
+          "old_bytes": 119340,
+          "new_bytes": 119340,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_vertical.uxc",
+          "old_bytes": 102880,
+          "new_bytes": 102880,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_thai_horizontal.uxc",
+          "old_bytes": 242512,
+          "new_bytes": 242512,
+          "old_blocks": 238,
+          "new_blocks": 238
+        },
+        {
+          "path": "/usr/share/app/string_turkish_vertical.uxc",
+          "old_bytes": 117400,
+          "new_bytes": 117400,
+          "old_blocks": 116,
+          "new_blocks": 116
+        },
+        {
+          "path": "/usr/share/app/string_malay_vertical.uxc",
+          "old_bytes": 112740,
+          "new_bytes": 112740,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_turkish_horizontal.uxc",
+          "old_bytes": 116196,
+          "new_bytes": 116196,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_persian_horizontal.uxc",
+          "old_bytes": 171856,
+          "new_bytes": 171856,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_romanian_horizontal.uxc",
+          "old_bytes": 123660,
+          "new_bytes": 123660,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_arabic_vertical.uxc",
+          "old_bytes": 162192,
+          "new_bytes": 162192,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_malay_horizontal.uxc",
+          "old_bytes": 112284,
+          "new_bytes": 112284,
+          "old_blocks": 111,
+          "new_blocks": 111
+        },
+        {
+          "path": "/usr/share/app/string_croatian_horizontal.uxc",
+          "old_bytes": 119108,
+          "new_bytes": 119108,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_vertical.uxc",
+          "old_bytes": 179824,
+          "new_bytes": 179824,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_japanese_horizontal.uxc",
+          "old_bytes": 137324,
+          "new_bytes": 137324,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_swedish_vertical.uxc",
+          "old_bytes": 116484,
+          "new_bytes": 116484,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_horizontal.uxc",
+          "old_bytes": 177700,
+          "new_bytes": 177700,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_korean_vertical.uxc",
+          "old_bytes": 131552,
+          "new_bytes": 131552,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_thai_vertical.uxc",
+          "old_bytes": 245352,
+          "new_bytes": 245352,
+          "old_blocks": 241,
+          "new_blocks": 241
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_horizontal.uxc",
+          "old_bytes": 114168,
+          "new_bytes": 114168,
+          "old_blocks": 113,
+          "new_blocks": 113
+        },
+        {
+          "path": "/usr/share/app/string_finnish_horizontal.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_dutch_horizontal.uxc",
+          "old_bytes": 119528,
+          "new_bytes": 119528,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_arabic_horizontal.uxc",
+          "old_bytes": 162020,
+          "new_bytes": 162020,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_vertical.uxc",
+          "old_bytes": 123756,
+          "new_bytes": 123756,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_vertical.uxc",
+          "old_bytes": 35208,
+          "new_bytes": 35208,
+          "old_blocks": 36,
+          "new_blocks": 36
+        },
+        {
+          "path": "/usr/share/app/string_german_horizontal.uxc",
+          "old_bytes": 123576,
+          "new_bytes": 123576,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_czech_horizontal.uxc",
+          "old_bytes": 121840,
+          "new_bytes": 121840,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_czech_vertical.uxc",
+          "old_bytes": 122616,
+          "new_bytes": 122616,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_horizontal.uxc",
+          "old_bytes": 177268,
+          "new_bytes": 177268,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_spanish_vertical.uxc",
+          "old_bytes": 123948,
+          "new_bytes": 123948,
+          "old_blocks": 123,
+          "new_blocks": 123
+        },
+        {
+          "path": "/usr/share/app/string_greek_horizontal.uxc",
+          "old_bytes": 192872,
+          "new_bytes": 192872,
+          "old_blocks": 190,
+          "new_blocks": 190
+        },
+        {
+          "path": "/usr/share/app/string_russian_horizontal.uxc",
+          "old_bytes": 177788,
+          "new_bytes": 177788,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_persian_vertical.uxc",
+          "old_bytes": 172024,
+          "new_bytes": 172024,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_horizontal.uxc",
+          "old_bytes": 122024,
+          "new_bytes": 122024,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_english_horizontal.uxc",
+          "old_bytes": 108932,
+          "new_bytes": 108932,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_italian_horizontal.uxc",
+          "old_bytes": 123620,
+          "new_bytes": 123620,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_horizontal.uxc",
+          "old_bytes": 101140,
+          "new_bytes": 101140,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/image_01_32_IPSX.uxc",
+          "old_bytes": 9721316,
+          "new_bytes": 9721316,
+          "old_blocks": 9533,
+          "new_blocks": 9533
+        },
+        {
+          "path": "/usr/share/app/string_german_vertical.uxc",
+          "old_bytes": 124984,
+          "new_bytes": 124984,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_vertical.uxc",
+          "old_bytes": 113012,
+          "new_bytes": 113012,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_horizontal.uxc",
+          "old_bytes": 112748,
+          "new_bytes": 112748,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_vertical.uxc",
+          "old_bytes": 131348,
+          "new_bytes": 131348,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_hindi_vertical.uxc",
+          "old_bytes": 238408,
+          "new_bytes": 238408,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_spanish_horizontal.uxc",
+          "old_bytes": 122416,
+          "new_bytes": 122416,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_horizontal.uxc",
+          "old_bytes": 130208,
+          "new_bytes": 130208,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_korean_horizontal.uxc",
+          "old_bytes": 130868,
+          "new_bytes": 130868,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_vertical.uxc",
+          "old_bytes": 126908,
+          "new_bytes": 126908,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_italian_vertical.uxc",
+          "old_bytes": 126452,
+          "new_bytes": 126452,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_horizontal.uxc",
+          "old_bytes": 122944,
+          "new_bytes": 122944,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/cp/cpapp-b.bin",
+          "old_bytes": 7322,
+          "new_bytes": 7322,
+          "old_blocks": 8,
+          "new_blocks": 8
+        }
+      ]
+    },
+    {
+      "case": "legacy_default",
+      "format": 6,
+      "changed_targets": 71,
+      "lengths_unchanged": true,
+      "copy_backup_dense_blocks": 57002,
+      "current_budget_blocks": 58072,
+      "current_budget_bytes": 59465728,
+      "hardlink_backup_budget_blocks": 29579,
+      "hardlink_backup_budget_bytes": 30288896,
+      "saved_backup_usr_blocks": 28493,
+      "inode_budget_current": 144,
+      "inode_budget_hardlink": 74,
+      "overhead_blocks_kept": 1070,
+      "changed": [
+        {
+          "path": "/usr/share/app/string_croatian_vertical.uxc",
+          "old_bytes": 119820,
+          "new_bytes": 119820,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_horizontal.uxc",
+          "old_bytes": 44540,
+          "new_bytes": 44540,
+          "old_blocks": 45,
+          "new_blocks": 45
+        },
+        {
+          "path": "/usr/share/app/string_danish_horizontal.uxc",
+          "old_bytes": 115584,
+          "new_bytes": 115584,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_russian_vertical.uxc",
+          "old_bytes": 180188,
+          "new_bytes": 180188,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_finnish_vertical.uxc",
+          "old_bytes": 115728,
+          "new_bytes": 115728,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_horizontal.uxc",
+          "old_bytes": 125764,
+          "new_bytes": 125764,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_english_vertical.uxc",
+          "old_bytes": 109384,
+          "new_bytes": 109384,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_danish_vertical.uxc",
+          "old_bytes": 116040,
+          "new_bytes": 116040,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_dutch_vertical.uxc",
+          "old_bytes": 120180,
+          "new_bytes": 120180,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_vertical.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_hindi_horizontal.uxc",
+          "old_bytes": 238180,
+          "new_bytes": 238180,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_french_horizontal.uxc",
+          "old_bytes": 130252,
+          "new_bytes": 130252,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_polish_vertical.uxc",
+          "old_bytes": 120972,
+          "new_bytes": 120972,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_japanese_vertical.uxc",
+          "old_bytes": 137424,
+          "new_bytes": 137424,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_vertical.uxc",
+          "old_bytes": 101232,
+          "new_bytes": 101232,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_vertical.uxc",
+          "old_bytes": 179972,
+          "new_bytes": 179972,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_greek_vertical.uxc",
+          "old_bytes": 194728,
+          "new_bytes": 194728,
+          "old_blocks": 192,
+          "new_blocks": 192
+        },
+        {
+          "path": "/usr/share/app/string_romanian_vertical.uxc",
+          "old_bytes": 125096,
+          "new_bytes": 125096,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/image_00_32_IPSX.uxc",
+          "old_bytes": 10099172,
+          "new_bytes": 10099172,
+          "old_blocks": 9903,
+          "new_blocks": 9903
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_horizontal.uxc",
+          "old_bytes": 102992,
+          "new_bytes": 102992,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_swedish_horizontal.uxc",
+          "old_bytes": 115044,
+          "new_bytes": 115044,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_french_vertical.uxc",
+          "old_bytes": 131468,
+          "new_bytes": 131468,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_vertical.uxc",
+          "old_bytes": 123324,
+          "new_bytes": 123324,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_polish_horizontal.uxc",
+          "old_bytes": 119340,
+          "new_bytes": 119340,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_vertical.uxc",
+          "old_bytes": 102880,
+          "new_bytes": 102880,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_thai_horizontal.uxc",
+          "old_bytes": 242512,
+          "new_bytes": 242512,
+          "old_blocks": 238,
+          "new_blocks": 238
+        },
+        {
+          "path": "/usr/share/app/string_turkish_vertical.uxc",
+          "old_bytes": 117400,
+          "new_bytes": 117400,
+          "old_blocks": 116,
+          "new_blocks": 116
+        },
+        {
+          "path": "/usr/share/app/string_malay_vertical.uxc",
+          "old_bytes": 112740,
+          "new_bytes": 112740,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_turkish_horizontal.uxc",
+          "old_bytes": 116196,
+          "new_bytes": 116196,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_persian_horizontal.uxc",
+          "old_bytes": 171856,
+          "new_bytes": 171856,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_romanian_horizontal.uxc",
+          "old_bytes": 123660,
+          "new_bytes": 123660,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_arabic_vertical.uxc",
+          "old_bytes": 162192,
+          "new_bytes": 162192,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_malay_horizontal.uxc",
+          "old_bytes": 112284,
+          "new_bytes": 112284,
+          "old_blocks": 111,
+          "new_blocks": 111
+        },
+        {
+          "path": "/usr/share/app/string_croatian_horizontal.uxc",
+          "old_bytes": 119108,
+          "new_bytes": 119108,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_vertical.uxc",
+          "old_bytes": 179824,
+          "new_bytes": 179824,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_japanese_horizontal.uxc",
+          "old_bytes": 137324,
+          "new_bytes": 137324,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_swedish_vertical.uxc",
+          "old_bytes": 116484,
+          "new_bytes": 116484,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_horizontal.uxc",
+          "old_bytes": 177700,
+          "new_bytes": 177700,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_korean_vertical.uxc",
+          "old_bytes": 131552,
+          "new_bytes": 131552,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_thai_vertical.uxc",
+          "old_bytes": 245352,
+          "new_bytes": 245352,
+          "old_blocks": 241,
+          "new_blocks": 241
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_horizontal.uxc",
+          "old_bytes": 114168,
+          "new_bytes": 114168,
+          "old_blocks": 113,
+          "new_blocks": 113
+        },
+        {
+          "path": "/usr/share/app/string_finnish_horizontal.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_dutch_horizontal.uxc",
+          "old_bytes": 119528,
+          "new_bytes": 119528,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_arabic_horizontal.uxc",
+          "old_bytes": 162020,
+          "new_bytes": 162020,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_vertical.uxc",
+          "old_bytes": 123756,
+          "new_bytes": 123756,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_vertical.uxc",
+          "old_bytes": 35208,
+          "new_bytes": 35208,
+          "old_blocks": 36,
+          "new_blocks": 36
+        },
+        {
+          "path": "/usr/share/app/string_german_horizontal.uxc",
+          "old_bytes": 123576,
+          "new_bytes": 123576,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_czech_horizontal.uxc",
+          "old_bytes": 121840,
+          "new_bytes": 121840,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_czech_vertical.uxc",
+          "old_bytes": 122616,
+          "new_bytes": 122616,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_horizontal.uxc",
+          "old_bytes": 177268,
+          "new_bytes": 177268,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_spanish_vertical.uxc",
+          "old_bytes": 123948,
+          "new_bytes": 123948,
+          "old_blocks": 123,
+          "new_blocks": 123
+        },
+        {
+          "path": "/usr/share/app/string_greek_horizontal.uxc",
+          "old_bytes": 192872,
+          "new_bytes": 192872,
+          "old_blocks": 190,
+          "new_blocks": 190
+        },
+        {
+          "path": "/usr/share/app/string_russian_horizontal.uxc",
+          "old_bytes": 177788,
+          "new_bytes": 177788,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_persian_vertical.uxc",
+          "old_bytes": 172024,
+          "new_bytes": 172024,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_horizontal.uxc",
+          "old_bytes": 122024,
+          "new_bytes": 122024,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_english_horizontal.uxc",
+          "old_bytes": 108932,
+          "new_bytes": 108932,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_italian_horizontal.uxc",
+          "old_bytes": 123620,
+          "new_bytes": 123620,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_horizontal.uxc",
+          "old_bytes": 101140,
+          "new_bytes": 101140,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/image_01_32_IPSX.uxc",
+          "old_bytes": 9721316,
+          "new_bytes": 9721316,
+          "old_blocks": 9533,
+          "new_blocks": 9533
+        },
+        {
+          "path": "/usr/share/app/string_german_vertical.uxc",
+          "old_bytes": 124984,
+          "new_bytes": 124984,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_vertical.uxc",
+          "old_bytes": 113012,
+          "new_bytes": 113012,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_horizontal.uxc",
+          "old_bytes": 112748,
+          "new_bytes": 112748,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_vertical.uxc",
+          "old_bytes": 131348,
+          "new_bytes": 131348,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_hindi_vertical.uxc",
+          "old_bytes": 238408,
+          "new_bytes": 238408,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_spanish_horizontal.uxc",
+          "old_bytes": 122416,
+          "new_bytes": 122416,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_horizontal.uxc",
+          "old_bytes": 130208,
+          "new_bytes": 130208,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_korean_horizontal.uxc",
+          "old_bytes": 130868,
+          "new_bytes": 130868,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_vertical.uxc",
+          "old_bytes": 126908,
+          "new_bytes": 126908,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_italian_vertical.uxc",
+          "old_bytes": 126452,
+          "new_bytes": 126452,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_horizontal.uxc",
+          "old_bytes": 122944,
+          "new_bytes": 122944,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/cp/cpapp-b.bin",
+          "old_bytes": 7322,
+          "new_bytes": 7322,
+          "old_blocks": 8,
+          "new_blocks": 8
+        }
+      ]
+    },
+    {
+      "case": "all_changed_v6",
+      "format": 6,
+      "changed_targets": 71,
+      "lengths_unchanged": true,
+      "copy_backup_dense_blocks": 57002,
+      "current_budget_blocks": 58072,
+      "current_budget_bytes": 59465728,
+      "hardlink_backup_budget_blocks": 29579,
+      "hardlink_backup_budget_bytes": 30288896,
+      "saved_backup_usr_blocks": 28493,
+      "inode_budget_current": 144,
+      "inode_budget_hardlink": 74,
+      "overhead_blocks_kept": 1070,
+      "changed": [
+        {
+          "path": "/usr/share/app/string_croatian_vertical.uxc",
+          "old_bytes": 119820,
+          "new_bytes": 119820,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_horizontal.uxc",
+          "old_bytes": 44540,
+          "new_bytes": 44540,
+          "old_blocks": 45,
+          "new_blocks": 45
+        },
+        {
+          "path": "/usr/share/app/string_danish_horizontal.uxc",
+          "old_bytes": 115584,
+          "new_bytes": 115584,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_russian_vertical.uxc",
+          "old_bytes": 180188,
+          "new_bytes": 180188,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_finnish_vertical.uxc",
+          "old_bytes": 115728,
+          "new_bytes": 115728,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_horizontal.uxc",
+          "old_bytes": 125764,
+          "new_bytes": 125764,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_english_vertical.uxc",
+          "old_bytes": 109384,
+          "new_bytes": 109384,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_danish_vertical.uxc",
+          "old_bytes": 116040,
+          "new_bytes": 116040,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_dutch_vertical.uxc",
+          "old_bytes": 120180,
+          "new_bytes": 120180,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_vertical.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_hindi_horizontal.uxc",
+          "old_bytes": 238180,
+          "new_bytes": 238180,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_french_horizontal.uxc",
+          "old_bytes": 130252,
+          "new_bytes": 130252,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_polish_vertical.uxc",
+          "old_bytes": 120972,
+          "new_bytes": 120972,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_japanese_vertical.uxc",
+          "old_bytes": 137424,
+          "new_bytes": 137424,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_vertical.uxc",
+          "old_bytes": 101232,
+          "new_bytes": 101232,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_vertical.uxc",
+          "old_bytes": 179972,
+          "new_bytes": 179972,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_greek_vertical.uxc",
+          "old_bytes": 194728,
+          "new_bytes": 194728,
+          "old_blocks": 192,
+          "new_blocks": 192
+        },
+        {
+          "path": "/usr/share/app/string_romanian_vertical.uxc",
+          "old_bytes": 125096,
+          "new_bytes": 125096,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/image_00_32_IPSX.uxc",
+          "old_bytes": 10099172,
+          "new_bytes": 10099172,
+          "old_blocks": 9903,
+          "new_blocks": 9903
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_horizontal.uxc",
+          "old_bytes": 102992,
+          "new_bytes": 102992,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_swedish_horizontal.uxc",
+          "old_bytes": 115044,
+          "new_bytes": 115044,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_french_vertical.uxc",
+          "old_bytes": 131468,
+          "new_bytes": 131468,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_vertical.uxc",
+          "old_bytes": 123324,
+          "new_bytes": 123324,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_polish_horizontal.uxc",
+          "old_bytes": 119340,
+          "new_bytes": 119340,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_vertical.uxc",
+          "old_bytes": 102880,
+          "new_bytes": 102880,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_thai_horizontal.uxc",
+          "old_bytes": 242512,
+          "new_bytes": 242512,
+          "old_blocks": 238,
+          "new_blocks": 238
+        },
+        {
+          "path": "/usr/share/app/string_turkish_vertical.uxc",
+          "old_bytes": 117400,
+          "new_bytes": 117400,
+          "old_blocks": 116,
+          "new_blocks": 116
+        },
+        {
+          "path": "/usr/share/app/string_malay_vertical.uxc",
+          "old_bytes": 112740,
+          "new_bytes": 112740,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_turkish_horizontal.uxc",
+          "old_bytes": 116196,
+          "new_bytes": 116196,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_persian_horizontal.uxc",
+          "old_bytes": 171856,
+          "new_bytes": 171856,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_romanian_horizontal.uxc",
+          "old_bytes": 123660,
+          "new_bytes": 123660,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_arabic_vertical.uxc",
+          "old_bytes": 162192,
+          "new_bytes": 162192,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_malay_horizontal.uxc",
+          "old_bytes": 112284,
+          "new_bytes": 112284,
+          "old_blocks": 111,
+          "new_blocks": 111
+        },
+        {
+          "path": "/usr/share/app/string_croatian_horizontal.uxc",
+          "old_bytes": 119108,
+          "new_bytes": 119108,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_vertical.uxc",
+          "old_bytes": 179824,
+          "new_bytes": 179824,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_japanese_horizontal.uxc",
+          "old_bytes": 137324,
+          "new_bytes": 137324,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_swedish_vertical.uxc",
+          "old_bytes": 116484,
+          "new_bytes": 116484,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_horizontal.uxc",
+          "old_bytes": 177700,
+          "new_bytes": 177700,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_korean_vertical.uxc",
+          "old_bytes": 131552,
+          "new_bytes": 131552,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_thai_vertical.uxc",
+          "old_bytes": 245352,
+          "new_bytes": 245352,
+          "old_blocks": 241,
+          "new_blocks": 241
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_horizontal.uxc",
+          "old_bytes": 114168,
+          "new_bytes": 114168,
+          "old_blocks": 113,
+          "new_blocks": 113
+        },
+        {
+          "path": "/usr/share/app/string_finnish_horizontal.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_dutch_horizontal.uxc",
+          "old_bytes": 119528,
+          "new_bytes": 119528,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_arabic_horizontal.uxc",
+          "old_bytes": 162020,
+          "new_bytes": 162020,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_vertical.uxc",
+          "old_bytes": 123756,
+          "new_bytes": 123756,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_vertical.uxc",
+          "old_bytes": 35208,
+          "new_bytes": 35208,
+          "old_blocks": 36,
+          "new_blocks": 36
+        },
+        {
+          "path": "/usr/share/app/string_german_horizontal.uxc",
+          "old_bytes": 123576,
+          "new_bytes": 123576,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_czech_horizontal.uxc",
+          "old_bytes": 121840,
+          "new_bytes": 121840,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_czech_vertical.uxc",
+          "old_bytes": 122616,
+          "new_bytes": 122616,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_horizontal.uxc",
+          "old_bytes": 177268,
+          "new_bytes": 177268,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_spanish_vertical.uxc",
+          "old_bytes": 123948,
+          "new_bytes": 123948,
+          "old_blocks": 123,
+          "new_blocks": 123
+        },
+        {
+          "path": "/usr/share/app/string_greek_horizontal.uxc",
+          "old_bytes": 192872,
+          "new_bytes": 192872,
+          "old_blocks": 190,
+          "new_blocks": 190
+        },
+        {
+          "path": "/usr/share/app/string_russian_horizontal.uxc",
+          "old_bytes": 177788,
+          "new_bytes": 177788,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_persian_vertical.uxc",
+          "old_bytes": 172024,
+          "new_bytes": 172024,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_horizontal.uxc",
+          "old_bytes": 122024,
+          "new_bytes": 122024,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_english_horizontal.uxc",
+          "old_bytes": 108932,
+          "new_bytes": 108932,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_italian_horizontal.uxc",
+          "old_bytes": 123620,
+          "new_bytes": 123620,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_horizontal.uxc",
+          "old_bytes": 101140,
+          "new_bytes": 101140,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/image_01_32_IPSX.uxc",
+          "old_bytes": 9721316,
+          "new_bytes": 9721316,
+          "old_blocks": 9533,
+          "new_blocks": 9533
+        },
+        {
+          "path": "/usr/share/app/string_german_vertical.uxc",
+          "old_bytes": 124984,
+          "new_bytes": 124984,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_vertical.uxc",
+          "old_bytes": 113012,
+          "new_bytes": 113012,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_horizontal.uxc",
+          "old_bytes": 112748,
+          "new_bytes": 112748,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_vertical.uxc",
+          "old_bytes": 131348,
+          "new_bytes": 131348,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_hindi_vertical.uxc",
+          "old_bytes": 238408,
+          "new_bytes": 238408,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_spanish_horizontal.uxc",
+          "old_bytes": 122416,
+          "new_bytes": 122416,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_horizontal.uxc",
+          "old_bytes": 130208,
+          "new_bytes": 130208,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_korean_horizontal.uxc",
+          "old_bytes": 130868,
+          "new_bytes": 130868,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_vertical.uxc",
+          "old_bytes": 126908,
+          "new_bytes": 126908,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_italian_vertical.uxc",
+          "old_bytes": 126452,
+          "new_bytes": 126452,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_horizontal.uxc",
+          "old_bytes": 122944,
+          "new_bytes": 122944,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/cp/cpapp-b.bin",
+          "old_bytes": 7322,
+          "new_bytes": 7322,
+          "old_blocks": 8,
+          "new_blocks": 8
+        }
+      ]
+    },
+    {
+      "case": "native_back",
+      "format": 7,
+      "changed_targets": 71,
+      "lengths_unchanged": true,
+      "copy_backup_dense_blocks": 57002,
+      "current_budget_blocks": 58072,
+      "current_budget_bytes": 59465728,
+      "hardlink_backup_budget_blocks": 29579,
+      "hardlink_backup_budget_bytes": 30288896,
+      "saved_backup_usr_blocks": 28493,
+      "inode_budget_current": 144,
+      "inode_budget_hardlink": 74,
+      "overhead_blocks_kept": 1070,
+      "changed": [
+        {
+          "path": "/usr/share/app/string_croatian_vertical.uxc",
+          "old_bytes": 119820,
+          "new_bytes": 119820,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_horizontal.uxc",
+          "old_bytes": 44540,
+          "new_bytes": 44540,
+          "old_blocks": 45,
+          "new_blocks": 45
+        },
+        {
+          "path": "/usr/share/app/string_danish_horizontal.uxc",
+          "old_bytes": 115584,
+          "new_bytes": 115584,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_russian_vertical.uxc",
+          "old_bytes": 180188,
+          "new_bytes": 180188,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_finnish_vertical.uxc",
+          "old_bytes": 115728,
+          "new_bytes": 115728,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_horizontal.uxc",
+          "old_bytes": 125764,
+          "new_bytes": 125764,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_english_vertical.uxc",
+          "old_bytes": 109384,
+          "new_bytes": 109384,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_danish_vertical.uxc",
+          "old_bytes": 116040,
+          "new_bytes": 116040,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_dutch_vertical.uxc",
+          "old_bytes": 120180,
+          "new_bytes": 120180,
+          "old_blocks": 119,
+          "new_blocks": 119
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_vertical.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_hindi_horizontal.uxc",
+          "old_bytes": 238180,
+          "new_bytes": 238180,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_french_horizontal.uxc",
+          "old_bytes": 130252,
+          "new_bytes": 130252,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_polish_vertical.uxc",
+          "old_bytes": 120972,
+          "new_bytes": 120972,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_japanese_vertical.uxc",
+          "old_bytes": 137424,
+          "new_bytes": 137424,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_vertical.uxc",
+          "old_bytes": 101232,
+          "new_bytes": 101232,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_vertical.uxc",
+          "old_bytes": 179972,
+          "new_bytes": 179972,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_greek_vertical.uxc",
+          "old_bytes": 194728,
+          "new_bytes": 194728,
+          "old_blocks": 192,
+          "new_blocks": 192
+        },
+        {
+          "path": "/usr/share/app/string_romanian_vertical.uxc",
+          "old_bytes": 125096,
+          "new_bytes": 125096,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/image_00_32_IPSX.uxc",
+          "old_bytes": 10099172,
+          "new_bytes": 10099172,
+          "old_blocks": 9903,
+          "new_blocks": 9903
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_horizontal.uxc",
+          "old_bytes": 102992,
+          "new_bytes": 102992,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_swedish_horizontal.uxc",
+          "old_bytes": 115044,
+          "new_bytes": 115044,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_french_vertical.uxc",
+          "old_bytes": 131468,
+          "new_bytes": 131468,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_vertical.uxc",
+          "old_bytes": 123324,
+          "new_bytes": 123324,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_polish_horizontal.uxc",
+          "old_bytes": 119340,
+          "new_bytes": 119340,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_traditionalchinese_vertical.uxc",
+          "old_bytes": 102880,
+          "new_bytes": 102880,
+          "old_blocks": 102,
+          "new_blocks": 102
+        },
+        {
+          "path": "/usr/share/app/string_thai_horizontal.uxc",
+          "old_bytes": 242512,
+          "new_bytes": 242512,
+          "old_blocks": 238,
+          "new_blocks": 238
+        },
+        {
+          "path": "/usr/share/app/string_turkish_vertical.uxc",
+          "old_bytes": 117400,
+          "new_bytes": 117400,
+          "old_blocks": 116,
+          "new_blocks": 116
+        },
+        {
+          "path": "/usr/share/app/string_malay_vertical.uxc",
+          "old_bytes": 112740,
+          "new_bytes": 112740,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_turkish_horizontal.uxc",
+          "old_bytes": 116196,
+          "new_bytes": 116196,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_persian_horizontal.uxc",
+          "old_bytes": 171856,
+          "new_bytes": 171856,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_romanian_horizontal.uxc",
+          "old_bytes": 123660,
+          "new_bytes": 123660,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_arabic_vertical.uxc",
+          "old_bytes": 162192,
+          "new_bytes": 162192,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_malay_horizontal.uxc",
+          "old_bytes": 112284,
+          "new_bytes": 112284,
+          "old_blocks": 111,
+          "new_blocks": 111
+        },
+        {
+          "path": "/usr/share/app/string_croatian_horizontal.uxc",
+          "old_bytes": 119108,
+          "new_bytes": 119108,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_vertical.uxc",
+          "old_bytes": 179824,
+          "new_bytes": 179824,
+          "old_blocks": 177,
+          "new_blocks": 177
+        },
+        {
+          "path": "/usr/share/app/string_japanese_horizontal.uxc",
+          "old_bytes": 137324,
+          "new_bytes": 137324,
+          "old_blocks": 136,
+          "new_blocks": 136
+        },
+        {
+          "path": "/usr/share/app/string_swedish_vertical.uxc",
+          "old_bytes": 116484,
+          "new_bytes": 116484,
+          "old_blocks": 115,
+          "new_blocks": 115
+        },
+        {
+          "path": "/usr/share/app/string_bulgarian_horizontal.uxc",
+          "old_bytes": 177700,
+          "new_bytes": 177700,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_korean_vertical.uxc",
+          "old_bytes": 131552,
+          "new_bytes": 131552,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_thai_vertical.uxc",
+          "old_bytes": 245352,
+          "new_bytes": 245352,
+          "old_blocks": 241,
+          "new_blocks": 241
+        },
+        {
+          "path": "/usr/share/app/string_indonesia_horizontal.uxc",
+          "old_bytes": 114168,
+          "new_bytes": 114168,
+          "old_blocks": 113,
+          "new_blocks": 113
+        },
+        {
+          "path": "/usr/share/app/string_finnish_horizontal.uxc",
+          "old_bytes": 114892,
+          "new_bytes": 114892,
+          "old_blocks": 114,
+          "new_blocks": 114
+        },
+        {
+          "path": "/usr/share/app/string_dutch_horizontal.uxc",
+          "old_bytes": 119528,
+          "new_bytes": 119528,
+          "old_blocks": 118,
+          "new_blocks": 118
+        },
+        {
+          "path": "/usr/share/app/string_arabic_horizontal.uxc",
+          "old_bytes": 162020,
+          "new_bytes": 162020,
+          "old_blocks": 160,
+          "new_blocks": 160
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_vertical.uxc",
+          "old_bytes": 123756,
+          "new_bytes": 123756,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_canadianfrench_vertical.uxc",
+          "old_bytes": 35208,
+          "new_bytes": 35208,
+          "old_blocks": 36,
+          "new_blocks": 36
+        },
+        {
+          "path": "/usr/share/app/string_german_horizontal.uxc",
+          "old_bytes": 123576,
+          "new_bytes": 123576,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_czech_horizontal.uxc",
+          "old_bytes": 121840,
+          "new_bytes": 121840,
+          "old_blocks": 120,
+          "new_blocks": 120
+        },
+        {
+          "path": "/usr/share/app/string_czech_vertical.uxc",
+          "old_bytes": 122616,
+          "new_bytes": 122616,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_ukrainian_horizontal.uxc",
+          "old_bytes": 177268,
+          "new_bytes": 177268,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_spanish_vertical.uxc",
+          "old_bytes": 123948,
+          "new_bytes": 123948,
+          "old_blocks": 123,
+          "new_blocks": 123
+        },
+        {
+          "path": "/usr/share/app/string_greek_horizontal.uxc",
+          "old_bytes": 192872,
+          "new_bytes": 192872,
+          "old_blocks": 190,
+          "new_blocks": 190
+        },
+        {
+          "path": "/usr/share/app/string_russian_horizontal.uxc",
+          "old_bytes": 177788,
+          "new_bytes": 177788,
+          "old_blocks": 175,
+          "new_blocks": 175
+        },
+        {
+          "path": "/usr/share/app/string_persian_vertical.uxc",
+          "old_bytes": 172024,
+          "new_bytes": 172024,
+          "old_blocks": 169,
+          "new_blocks": 169
+        },
+        {
+          "path": "/usr/share/app/string_portuguese_horizontal.uxc",
+          "old_bytes": 122024,
+          "new_bytes": 122024,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_english_horizontal.uxc",
+          "old_bytes": 108932,
+          "new_bytes": 108932,
+          "old_blocks": 108,
+          "new_blocks": 108
+        },
+        {
+          "path": "/usr/share/app/string_italian_horizontal.uxc",
+          "old_bytes": 123620,
+          "new_bytes": 123620,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/usr/share/app/string_simplifiedchinese_horizontal.uxc",
+          "old_bytes": 101140,
+          "new_bytes": 101140,
+          "old_blocks": 100,
+          "new_blocks": 100
+        },
+        {
+          "path": "/usr/share/app/image_01_32_IPSX.uxc",
+          "old_bytes": 9721316,
+          "new_bytes": 9721316,
+          "old_blocks": 9533,
+          "new_blocks": 9533
+        },
+        {
+          "path": "/usr/share/app/string_german_vertical.uxc",
+          "old_bytes": 124984,
+          "new_bytes": 124984,
+          "old_blocks": 124,
+          "new_blocks": 124
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_vertical.uxc",
+          "old_bytes": 113012,
+          "new_bytes": 113012,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_norwegian_horizontal.uxc",
+          "old_bytes": 112748,
+          "new_bytes": 112748,
+          "old_blocks": 112,
+          "new_blocks": 112
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_vertical.uxc",
+          "old_bytes": 131348,
+          "new_bytes": 131348,
+          "old_blocks": 130,
+          "new_blocks": 130
+        },
+        {
+          "path": "/usr/share/app/string_hindi_vertical.uxc",
+          "old_bytes": 238408,
+          "new_bytes": 238408,
+          "old_blocks": 234,
+          "new_blocks": 234
+        },
+        {
+          "path": "/usr/share/app/string_spanish_horizontal.uxc",
+          "old_bytes": 122416,
+          "new_bytes": 122416,
+          "old_blocks": 121,
+          "new_blocks": 121
+        },
+        {
+          "path": "/usr/share/app/string_vietnamese_horizontal.uxc",
+          "old_bytes": 130208,
+          "new_bytes": 130208,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_korean_horizontal.uxc",
+          "old_bytes": 130868,
+          "new_bytes": 130868,
+          "old_blocks": 129,
+          "new_blocks": 129
+        },
+        {
+          "path": "/usr/share/app/string_hungarian_vertical.uxc",
+          "old_bytes": 126908,
+          "new_bytes": 126908,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_italian_vertical.uxc",
+          "old_bytes": 126452,
+          "new_bytes": 126452,
+          "old_blocks": 125,
+          "new_blocks": 125
+        },
+        {
+          "path": "/usr/share/app/string_brazilianportuguese_horizontal.uxc",
+          "old_bytes": 122944,
+          "new_bytes": 122944,
+          "old_blocks": 122,
+          "new_blocks": 122
+        },
+        {
+          "path": "/cp/cpapp-b.bin",
+          "old_bytes": 7322,
+          "new_bytes": 7322,
+          "old_blocks": 8,
+          "new_blocks": 8
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No complete ext2 allocator run. Actual initial inode block counts are read from n15; future dense allocations use the worker formula.",
+    "Hardlinks preserve old inode only under this protocol's rename-only writes; external in-place changes remain detectable conflicts, not snapshots."
+  ],
+  "image_sha256": "a4a96311712839903401ca367c7a6506ead9e3897a79371f9bf64ba93854080d"
+}
