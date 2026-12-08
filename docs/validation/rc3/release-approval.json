@@ -1,0 +1,24 @@
+{
+  "version": "1.1.0-rc3",
+  "tag": "v1.1.0-rc3",
+  "source_commit": "c68d3f144f46583635397c954f35381945c522c6",
+  "build_run_id": 48039718330,
+  "reviewers": ["rc3_fat", "rc3_windows_acl", "rc3_mac"],
+  "approval_scope": "native-software-release-only",
+  "hardware_acceptance": "pending",
+  "artifacts": {
+    "windows": {
+      "id": 16158782321,
+      "digest": "sha256:2497da56244a06d340e19a819172c65f364234f007e02fa40d64492ae0b3b301"
+    },
+    "macos": {
+      "id": 16157113267,
+      "digest": "sha256:559517c62920657e1e7cc1ad3b0e594b80e6e94dead73a62c6aa2f0c0fc12aff"
+    }
+  },
+  "review_results": {
+    "rc3_fat": "approved: both native JUnit reports passed 80 updater policy/integration and 6 boot/procfs cases; frozen source/fixture hashes and raw transaction constraints match; actual camera four-byte diff remains unavailable",
+    "rc3_windows_acl": "approved: actual source and frozen helper ACL recovery, original-byte preservation, replay/link/process rejection, native short paths, and installed/uninstalled package checks all passed",
+    "rc3_mac": "approved: actual frozen engine/DAT/GUI, 114 arm64 Mach-O paths, 218 package entries, signing and mounted DMG checks passed; complete 163-item source provenance verified"
+  }
+}

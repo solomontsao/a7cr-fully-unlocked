@@ -20,7 +20,11 @@ updater 兼容范围严格限定为 DAT2/DAT3 的四个有效 16 位创建/写�
 
 ## 验证与范围
 
-发布使用同一候选源码的 macOS arm64 与 Windows x64 原生构建。先保存两平台测试/安装产物，经多智能体复核后，发布流程再次核对成功 run、固定源码、两份不可变候选附件摘要、源码归档及验收报告，再统一创建新 tag/Release，不覆盖历史版本。
+发布使用同一源码 `c68d3f144f46583635397c954f35381945c522c6` 的 macOS arm64 与 Windows x64 原生构建。[CI run 48039718330](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48039718330) 的两个原生任务均成功。先保存两平台测试/安装产物，经多智能体复核后，发布流程再次核对成功 run、固定源码、两份不可变候选附件摘要、源码归档及验收报告，再统一创建新 tag/Release，不覆盖历史版本。
+
+- macOS 15.8.2 / arm64 / Python 3.12.10：255 项测试、105 项子测试通过，12 项 Windows 平台测试跳过；114 个 arm64 Mach-O、218 项包清单、15 项 Terminal 协议、实际引擎/DAT/GUI/签名/DMG 挂载比对通过。
+- Windows Server 2022 / AMD64 / Python 3.12.10：266 项测试、105 项子测试通过，1 项 POSIX 测试跳过；132 个 AMD64 PE、1,162 个安装文件校验、实际安装卸载、用户数据保留，以及源码/冻结 Task Runner 的旧 ACL 修复全部通过。
+- 两平台 163 项源码 provenance 逐文件相同。两平台各保留 2 条 vendor 正则转义警告，零测试错误/失败。完整索引见 [本版原生软件验收](https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/RC3-VALIDATION.zh-CN.md)。
 
 实际通过、跳过、警告和环境见各自 validation ZIP；历史 rc1/rc2 的结果不代替本版。Windows 真实受限 token/冻结 helper 检查不冒充人工 UAC 交互；Mac Terminal 协议模拟不冒充真实 sudo。相机 USB、驱动绑定、updater 写入、卡升级、冷启动和完整恢复仍待实际验收。
 
