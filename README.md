@@ -1,13 +1,13 @@
 # A7CR Fully Unlocked · Firmware Studio
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
-macOS Apple Silicon 与 Windows 原生 x64 本次统一为 **1.1.0-rc3** 候选版，包含三项问题修复；真机 USB 接管、驱动配合、卡升级、冷启动和完整恢复验收留待连接相机后执行。
+macOS Apple Silicon 与 Windows 原生 x64 已统一发布 **1.1.0-rc3** 预发布版，包含三项问题修复并通过两平台原生软件验收；真机 USB 接管、驱动配合、卡升级、冷启动和完整恢复验收留待连接相机后执行。
 
 **[下载自定义固件 2.30](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)** · **[2.30 版本及使用说明](docs/FIRMWARE-2.30.zh-CN.md)**
 
 **[下载 Windows 安装程序与便携版](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)** · **[下载 macOS App](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3)**
 
-[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [本版修复与验收范围](docs/RC3-FIXES.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [历史交叉验证报告](docs/VALIDATION.zh-CN.txt)
+[Windows 使用与详细驱动安装说明](docs/WINDOWS.zh-CN.md) · [本版修复步骤](docs/RC3-FIXES.zh-CN.md) · [两平台原生验收记录](docs/RC3-VALIDATION.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt)
 
 在另一台电脑复现，可复制 **[Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)**，按本机平台选择对应 Release、源码与验证流程。
 
@@ -73,7 +73,9 @@ macOS 1.0.0-rc1 基线验证包括 **63 tests + 80 subtests**、12 项 Terminal 
 
 历史 Windows **1.1.0-rc2** 已通过原生 x64 CI：126 项测试、105 项子测试通过，1 项平台条件跳过；安装后 1,158 个文件核验及实际卸载通过。详情与固定附件哈希见 [rc2 验收记录](docs/WINDOWS-RC2-VALIDATION.zh-CN.md)。真机读取、升级与完整恢复仍待验收。
 
-rc3 的两平台构建结果随同版 validation ZIP 提供，发布流程先保留候选附件，再经多智能体核对通过的原生构建与来源后统一发布。旧版本的测试数字不能作为 rc3 自动通过的依据。
+rc3 使用提交 `c68d3f144f46583635397c954f35381945c522c6` 的同一份源码，[原生 CI run 48039718330](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48039718330) 两平台全部通过：Mac 为 **255 passed、12 skipped、105 subtests passed**；Windows 为 **266 passed、1 skipped、105 subtests passed**。两平台共享引擎测试均实际执行，没有失败或错误。
+
+三位智能体分别核对共享引擎、Windows 权限/实际安装包与 Mac App/DMG，并交叉验证 163 项源码 provenance。具体包文件数、跳过原因、警告和验证边界见 [本版原生验收记录](docs/RC3-VALIDATION.zh-CN.md)；原始结果随本版两个 validation ZIP 提供。构建后的文档记录不改变安装包/tag 所绑定的源码提交。
 
 ## 源码与重建
 

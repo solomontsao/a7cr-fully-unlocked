@@ -17,7 +17,13 @@
 
 二、固定发布来源与下载核验
 
-两平台版本均为v1.1.0-rc3。读取并保存实际tag commit；与对应validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。
+两平台版本均为v1.1.0-rc3，固定发布源码提交为：
+c68d3f144f46583635397c954f35381945c522c6
+原生构建记录：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48039718330
+独立验收索引：https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/RC3-VALIDATION.zh-CN.md
+读取并保存实际tag commit，必须等于上述固定提交，并与对应validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。
+
+该次仓库发布的软件证据为：Mac15.8.2/arm64/Python3.12.10，255 passed、12 Windows条件skipped、105 subtests passed；Windows Server2022/AMD64/Python3.12.10，266 passed、1 POSIX条件skipped、105 subtests passed。两平台各保留2条vendor转义警告、零失败错误，源码provenance共163项且逐文件一致。Mac实际App/DMG及Windows冻结权限helper/安装卸载均通过；这些固定历史结果不能当作你当前电脑或新重建包自动通过的依据。实际UAC/跨账号UAC、sudo、相机升级与完整恢复仍待独立验收。
 
 附件基址：
 https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc3/
@@ -37,9 +43,22 @@ WINDOWS-USAGE.zh-CN.txt
 
 共同校验清单：SHA256SUMS.txt。
 
+固定下载清单（文件 | 字节 | SHA-256；与实际Release API及下载文件再次核对）：
+A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-Setup.exe | 1199325682 | beb564874630c9d80dbce5f3b08ef831c06b1edd6cd6f8a2bd7b8b7cfe1e08b4
+A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-portable.zip | 1206875138 | 14e1feee7bd9eccd5ceba1cfd68f9ba04faf0e47db4203a7cc9aa0c34ceefc76
+A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-source.zip | 38150710 | 7e117d87401ec1640a3fc13f63e4ccc6e1693d7daa0da656a44ed85aaa3773ae
+A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-validation.zip | 125655 | da18a4225188a52ef7a416693cdfb18a9dcdc7840600cda29648380b77b4a3f4
+A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-source.zip | 38150710 | 47b5a4f0168971e8c07309739b6d189cdf4ef3959e6451c5c2431d3fc838c941
+A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-validation.zip | 59747 | ff77989a5ae6cdbddecf12477f381dc29d8da60e2dcf4a4729c91d869dabca23
+A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64.dmg | 1204913464 | eeddb4663e03f115b0643ebabbc3ff63e186d6fe60d1985059521b329ab52eef
+MACOS-USAGE.zh-CN.txt | 8418 | c5344581dfec0199fdb80138f52ab9e344b3e6aff6ff73f90afff26425c87e06
+SHA256SUMS.txt | 1020 | b06178a029e74ec0a99ede95a86bd90f44400f05492ee9886b400168a2c86f4b
+WINDOWS-USAGE.zh-CN.txt | 22745 | ac87c1a3d1636693c067a4d5d2e5794e2fac0302c20e85d7fa8ecd6d1bfa8160
+
+
 通过GitHub Releases API /repos/solomontsao/a7cr-fully-unlocked/releases/tags/v1.1.0-rc3 取得并保存正式非draft记录，每项name/size/digest/browser_download_url必须齐全。下载后先按API sha256 digest和字节数核验原始文件，再按同版SHA256SUMS.txt交叉核验，不套用rc1/rc2哈希。缺文件、无digest、下载是HTML、字节数或哈希不符时停止执行该文件并核对正式来源。完整source ZIP包含构建大资产，GitHub自动生成的Source code ZIP不包含它们。
 
-公开资源直接下载；私有资源只使用本机已有GitHub授权，不索取明文令牌、不改用不明镜像。Mac可用shasum -a 256；Windows用Get-FileHash -Algorithm SHA256 -LiteralPath。不要先转换换行再核验。source ZIP不可能包含自身最终哈希，发布后的main可补完整固定清单。
+公开资源直接下载；私有资源只使用本机已有GitHub授权，不索取明文令牌、不改用不明镜像。Mac可用shasum -a 256；Windows用Get-FileHash -Algorithm SHA256 -LiteralPath。不要先转换换行再核验。source ZIP不包含自身最终哈希；上述固定清单由发布后的main补充，并已与发布记录核对。
 
 三、固定资产与原厂DAT
 
@@ -162,4 +181,4 @@ Zadig：https://zadig.akeo.ie/
 软件全部完成但没有相机结果时写明“软件/离线复现完成，真机升级和完整恢复待验收”；若软件安装/权限验收仍缺条件，也须具体列出，不套用全部完成。
 ~~~
 
-[三项修复说明](RC3-FIXES.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。发布后 main 会补充固定提交、构建记录和附件清单；不可变 tag 与 source ZIP 保留发布构建时的内容。
+[三项修复说明](RC3-FIXES.zh-CN.md) · [两平台原生验收记录](RC3-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。本 main 文档包含构建后补充的固定提交、构建记录及附件清单；不可变 tag 与 source ZIP 保留发布构建时的内容。

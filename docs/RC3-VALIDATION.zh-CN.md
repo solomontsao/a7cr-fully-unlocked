@@ -46,3 +46,11 @@ Mac 为 ad-hoc 签名、未 Apple 公证；Windows 未 Authenticode 签名。报
 这些是 GitHub Actions 外层 ZIP 的摘要，不是 Release 内每个安装包的摘要。发布流程消费固定 artifact ID / digest，重新核对原生结果、完整源码归档和来源后，创建新 tag 并上传既有产物；最终下载文件以同版 Release 的 `SHA256SUMS.txt` 和资产 digest 为准。
 
 原始环境、JUnit、进程回执、平台专项结果、包清单及 provenance 随 [v1.1.0-rc3 Release](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3) 的两个 validation ZIP 保存。
+
+## 发布后核对
+
+[发布 run 48041214363](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48041214363) 已成功完成；Release 为非草稿 Pre-release，共 10 个附件。`v1.1.0-rc3` 的实际 Git ref 指向上述 `c68d3f1…` 构建提交，未使用 Release 的 `target_commitish` 文本代替标签核验。
+
+发布流程对两份固定 CI distribution ZIP 重新下载、验摘要并检查全部载荷，核对完整 source ZIP 与 Git blob/provenance 一致后上传。上传后全部 10 项附件的大小、SHA-256、uploaded 状态与发布前回执逐项相同。[最终附件清单](validation/rc3/published-assets.json) 保留固定值；[通用 AI agent 提示词](AI-AGENT-PROMPT.zh-CN.md) 已补齐固定提交、构建记录、下载文件大小和 SHA。
+
+另从公开 Release 下载两个 validation ZIP、两份中文说明和统一 `SHA256SUMS.txt`，重新计算原始文件大小与 SHA。公开 Mac / Windows 验证包中的 76 / 86 个文件逐字节等于三方审阅的原生 CI 证据；说明文件与对应源码文档相同，统一清单与全部 9 个其他附件的发布摘要一致。

@@ -1,0 +1,77 @@
+{
+  "source_commit": "c68d3f144f46583635397c954f35381945c522c6",
+  "build_run_id": 48039718330,
+  "tag": "v1.1.0-rc3",
+  "hardware_acceptance": "pending",
+  "assets": [
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-Setup.exe",
+      "bytes": 1199325682,
+      "sha256": "beb564874630c9d80dbce5f3b08ef831c06b1edd6cd6f8a2bd7b8b7cfe1e08b4"
+    },
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-portable.zip",
+      "bytes": 1206875138,
+      "sha256": "14e1feee7bd9eccd5ceba1cfd68f9ba04faf0e47db4203a7cc9aa0c34ceefc76"
+    },
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-source.zip",
+      "bytes": 38150710,
+      "sha256": "7e117d87401ec1640a3fc13f63e4ccc6e1693d7daa0da656a44ed85aaa3773ae"
+    },
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-validation.zip",
+      "bytes": 125655,
+      "sha256": "da18a4225188a52ef7a416693cdfb18a9dcdc7840600cda29648380b77b4a3f4"
+    },
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-source.zip",
+      "bytes": 38150710,
+      "sha256": "47b5a4f0168971e8c07309739b6d189cdf4ef3959e6451c5c2431d3fc838c941"
+    },
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-validation.zip",
+      "bytes": 59747,
+      "sha256": "ff77989a5ae6cdbddecf12477f381dc29d8da60e2dcf4a4729c91d869dabca23"
+    },
+    {
+      "name": "A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64.dmg",
+      "bytes": 1204913464,
+      "sha256": "eeddb4663e03f115b0643ebabbc3ff63e186d6fe60d1985059521b329ab52eef"
+    },
+    {
+      "name": "MACOS-USAGE.zh-CN.txt",
+      "bytes": 8418,
+      "sha256": "c5344581dfec0199fdb80138f52ab9e344b3e6aff6ff73f90afff26425c87e06"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1020,
+      "sha256": "b06178a029e74ec0a99ede95a86bd90f44400f05492ee9886b400168a2c86f4b"
+    },
+    {
+      "name": "WINDOWS-USAGE.zh-CN.txt",
+      "bytes": 22745,
+      "sha256": "ac87c1a3d1636693c067a4d5d2e5794e2fac0302c20e85d7fa8ecd6d1bfa8160"
+    }
+  ],
+  "release_id": 473576563,
+  "release_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc3",
+  "published_at": "2026-12-08T10:38:39Z",
+  "publication_run_id": 48041214363,
+  "publication_commit": "f5bc68d07b1d5740287b662fbd3fa4195d58d798",
+  "reviewers": [
+    "rc3_fat",
+    "rc3_windows_acl",
+    "rc3_mac"
+  ],
+  "public_download_checks": {
+    "validation_files_equal_reviewed_ci": {
+      "macos": 76,
+      "windows": 86
+    },
+    "both_usage_files_equal_source": true,
+    "unified_checksums_equal_all_nine_payloads": true
+  },
+  "historical_release_assets_unchanged": true
+}
