@@ -1,0 +1,103 @@
+{
+  "schema": "a7cr-251-documentation-r1",
+  "firmware_source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "docs_commit": "3d8c426c8aa581bb5590c7257895274c92c80b5a",
+  "release_id": 474196232,
+  "files": [
+    {
+      "name": "FIRMWARE-USAGE.zh-CN.md",
+      "source_path": "docs/FIRMWARE-2.51-SD.zh-CN.md",
+      "source_sha256": "d8463e68e7c85bb3ec4d18f1170b88f9addebe58fc964114658c88804604b8a5",
+      "size": 22944,
+      "sha256": "bb0ccd9916aeac77a6f85ae7d2c1a9b3db1ba40c2a133027a93e5b3608c436fd"
+    },
+    {
+      "name": "SD-DIAGNOSTICS.zh-CN.md",
+      "source_path": "docs/SD-DIAGNOSTICS.zh-CN.md",
+      "source_sha256": "8b2a188cc0f3c1b64927c3c140fde09b1074bb8416aaf027100fa4b0a6719b98",
+      "size": 11236,
+      "sha256": "bae3dd2442ae09fdaf2eb8a254f0aa4900a61c56c5df2dfad48567269fa94fa9"
+    },
+    {
+      "name": "AI-AGENT-PROMPT.zh-CN.md",
+      "source_path": "docs/AI-AGENT-PROMPT.zh-CN.md",
+      "source_sha256": "a380b88d9748a9243fee84cc793f6e8cb0a97e50c53f6b681ada575baf8854b3",
+      "size": 32254,
+      "sha256": "ace50acf74d8058c884b33616dd34d80d9ea39e5cbb2eb7b60104ffebca0eee1"
+    },
+    {
+      "name": "FIRMWARE-2.51-VALIDATION.zh-CN.md",
+      "source_path": "docs/FIRMWARE-2.51-VALIDATION.zh-CN.md",
+      "source_sha256": "f112aa9c50a78bb82b2705de47a991114af967538fe7c78474b4d2a64f19b2bb",
+      "size": 9588,
+      "sha256": "51f53cc893b9632c92d9284f9208f70f74f401f1adcdac05133676013b59a9d2"
+    }
+  ],
+  "original_eight_assets": {
+    "A7CR-2.51-research.zip": {
+      "id": 851848167,
+      "size": 1197006,
+      "digest": "sha256:7273707695c8c1af1eee9cdbe9c44513c19a8dde386bca516833bad65657ddba",
+      "state": "uploaded"
+    },
+    "A7CR-2.51-SD-companion.zip": {
+      "id": 851848179,
+      "size": 45251,
+      "digest": "sha256:b3de12985f9ed190f51e131d3fd277cb3adf5df59e9a91f54343c3fea2a016f8",
+      "state": "uploaded"
+    },
+    "A7CR6.BIN": {
+      "id": 851848168,
+      "size": 136026,
+      "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "state": "uploaded"
+    },
+    "BODYDATA.DAT": {
+      "id": 851848174,
+      "size": 1140252120,
+      "digest": "sha256:c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+      "state": "uploaded"
+    },
+    "FIRMWARE-USAGE.zh-CN.md": {
+      "id": 851848175,
+      "size": 21482,
+      "digest": "sha256:73dd7ca7369d11d3bc87157c1ccdb403da88cfa1d126877014592eddace1f304",
+      "state": "uploaded"
+    },
+    "PUBLICATION.json": {
+      "id": 851848217,
+      "size": 75588,
+      "digest": "sha256:de380bc108a5b9a060553c314caf221a6c6ff024c4fa95dd3c5c93d1c805be3e",
+      "state": "uploaded"
+    },
+    "SHA256SUMS.txt": {
+      "id": 851848218,
+      "size": 591,
+      "digest": "sha256:60a031aaed3d99c349b569aa2cd250e269de6bc3c755f0b2d63abf2379194ce1",
+      "state": "uploaded"
+    },
+    "VALIDATION.zip": {
+      "id": 851848215,
+      "size": 513155,
+      "digest": "sha256:3c348956572f7ed9c668f7e30eb870d90f4613ac425da95a87196755e60d2ddd",
+      "state": "uploaded"
+    }
+  },
+  "firmware_assets_changed": false,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Documentation corrections and final acceptance record; no firmware, executable, or new firmware CI.",
+  "ok": true,
+  "run_id": 48139335641,
+  "documentation_asset": {
+    "id": 851896834,
+    "name": "A7CR-2.51-documentation-r1.zip",
+    "size": 38294,
+    "digest": "sha256:b8f16f1a510c905a9fa49e66235cecd2197038a77ce6fa4ba19647872d1a5889",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/A7CR-2.51-documentation-r1.zip"
+  },
+  "original_eight_unchanged": true,
+  "release_notes_sha256": "a7ed59f5a4f84a8fee4669d403444a18dc5d5af062fce8d896b14dfe92ad343e",
+  "tag_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14"
+}
