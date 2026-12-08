@@ -8,8 +8,30 @@ concurrency:
   group: firmware-249-publication
   cancel-in-progress: true
 jobs:
-  hold:
+  annotate-capacity-limit:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Publication held for additional capacity debugging
-        run: echo 'Publication held pending multi-BIN cold-start capacity fix. No release assets are written.'
+      - name: Preserve 2.49 artifacts and annotate known capacity limitation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          endpoint = 'repos/solomontsao/a7cr-fully-unlocked/releases/473997792'
+          release = json.loads(subprocess.check_output(['gh','api',endpoint]))
+          assert release['id'] == 473997792 and release['tag_name'] == 'firmware-v2.49'
+          tag = json.loads(subprocess.check_output(['gh','api','repos/solomontsao/a7cr-fully-unlocked/git/ref/tags/firmware-v2.49']))
+          assert tag['object']['sha'] == 'e59c92ca5d956373990bbe3316286de0ea3527ef'
+          marker = '<!-- a7cr-249-capacity-followup -->'
+          notice = marker + '\n**已知容量限制（2026-12-09）：** 收到更换自定义 BIN 后冷启动加载被阻断的反馈。独立静态审计确认本版全量换 BIN 需要 58,072 个 1 KiB 空闲块，原镜像仅剩 1,618 块余量，少量额外占用即可触发容量拒绝。正在实现保留事务恢复能力、降低备份占用的 2.50 修复版。当前附件作为历史研究预发布保留，暂不推荐新增安装；不要通过删除日志、备份或放松容量校验绕过。实际触发 BIN 与本次启动日志仍待核对，不能认定所有第二次冷启动都失败。\n\n---\n\n'
+          if marker not in (release.get('body') or ''):
+              payload = json.dumps({'body': notice + (release.get('body') or ''), 'prerelease': True}).encode()
+              subprocess.run(['gh','api',endpoint,'--method','PATCH','--input','-'],input=payload,check=True,stdout=subprocess.DEVNULL)
+          updated = json.loads(subprocess.check_output(['gh','api',endpoint]))
+          assert marker in updated['body'] and updated['prerelease'] is True
+          assert {(a['id'],a['name'],a['size'],a['digest']) for a in updated['assets']} == {(a['id'],a['name'],a['size'],a['digest']) for a in release['assets']}
+          print('Annotated the known capacity limitation; existing tag and all release assets preserved.')
+          PY
