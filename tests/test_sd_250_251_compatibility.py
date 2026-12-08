@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from scripts.verify_sd_250_251_compatibility import CASES, execute_case, legacy_binding
 from tools.sd_lut.runtime.emulate import elf_languages
-from test_sd_runtime import compiled, synthetic
+from test_sd_runtime import synthetic
 
 
 @pytest.mark.parametrize("spec", CASES, ids=[s[0] for s in CASES])

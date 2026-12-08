@@ -10,7 +10,7 @@ import zlib
 import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import publish_firmware_251 as pub
-from test_sd_runtime import compiled,synthetic,changed_bin
+from test_sd_runtime import synthetic,changed_bin
 from tools.sd_lut.runtime.emulate import Machine,elf_languages
 from tools.sd_lut.diagnostics import parse as parse_diagnostic,NOT_REACHED
 

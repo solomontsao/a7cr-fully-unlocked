@@ -96,12 +96,6 @@ def synthetic(names=None):
     data[CP]=bytes(cp)
     return names,{p:File(b,i+1) for i,(p,b) in enumerate(data.items())}
 
-@pytest.fixture(scope='session')
-def compiled(tmp_path_factory):
-    out=Path(os.environ.get('A7CR_RUNTIME_BUILD',tmp_path_factory.mktemp('runtime-build')))
-    elf,library,report=build(out)
-    return elf,Core(library),report
-
 def raw(files,keys):return {p:files[p].data for p in keys}
 
 def legacy_journal(files,core,bin_data,state=0):

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from verify_sd_diagnostics import exercise,CASE_NAMES
-from test_sd_runtime import compiled,synthetic
+from test_sd_runtime import synthetic
 from tools.sd_lut.runtime.emulate import elf_languages
 
 def test_executable_diagnostic_cases(compiled):

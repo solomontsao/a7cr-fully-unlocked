@@ -226,7 +226,7 @@ def main(output,preflight):
     zip_files(release/'VALIDATION.zip',[(p,str(p.relative_to(evidence)).replace('\\','/')) for p in evidence.rglob('*') if p.is_file()])
     package_companion(output/'companion',release)
     tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
-    required={'README.md','.github/workflows/firmware-251.yml','assets/sony-original-public.pem','assets/updater-research-pub.pem','engine/firmware.py','requirements-sd-lut.txt',
+    required={'README.md','.github/workflows/firmware-251.yml','tests/conftest.py','assets/sony-original-public.pem','assets/updater-research-pub.pem','engine/firmware.py','requirements-sd-lut.txt',
               'scripts/reconstruct_firmware_249.py','scripts/reconstruct_firmware_250.py','scripts/reconstruct_firmware_251.py','scripts/audit_sd_firmware_251.py',
               'scripts/verify_sd_publication_251.py','scripts/publish_firmware_251.py','scripts/verify_sd_ext2_transactions.py',
               'scripts/inspect_sd_lut.py','scripts/inspect_sd_sync_result.py','scripts/inspect_sd_diagnostics.py',
