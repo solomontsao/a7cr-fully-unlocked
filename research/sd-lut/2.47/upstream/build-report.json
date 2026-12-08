@@ -1,0 +1,35 @@
+{
+  "schema": "a7cr-247-labels/1",
+  "base": "<SOURCE_SD_PACKAGE>/BODYDATA.DAT",
+  "base_sha": "e0681357ae0c76eccb5e5282466f6241132305b5de66e533372f345fbc6b138c",
+  "out": "<SOURCE_WORKSPACE>/work/external/A7CR6-fix/final/BODYDATA-A7CR-2.47-Labels.DAT",
+  "bytes": 1140252120,
+  "sha256": "4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+  "version": "2.47",
+  "crc_ok": true,
+  "signature": true,
+  "image_bytes": 9997516,
+  "image_sha": "aa8a716e06eb654817dd7429f1a7d45e22b0e40734b092c58d4931e5752acbaa",
+  "image_growth": 23848,
+  "icon_windows": 18,
+  "names": {
+    "1": "Hasselblad X1D II",
+    "2": "Kodak 5207 Standard Pro-S",
+    "3": "LL Teal",
+    "4": "Leica M9 Standard",
+    "5": "CLASSIC Neg. (GFX100S II)",
+    "6": "Ricoh Negative"
+  },
+  "codes": {
+    "1": "X1D",
+    "2": "5207",
+    "3": "TEL",
+    "4": "M9",
+    "5": "NC",
+    "6": "RN"
+  },
+  "resource_files": 68,
+  "n15_sha": "573ae71a5e62f41b747f752013c686bc31d8f84f7734b6477511880adf5fa899",
+  "n15_sum": "0,94da8662,2de66400,000001a4,00000000,000003e8,root,root,-1,-1,dev/nflasha15,",
+  "ap_sha": "aeb71d5dc1e74bde4396dc086c414d752a407145369a49d9e3cdaa53ae9e934b"
+}

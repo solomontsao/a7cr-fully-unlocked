@@ -122,3 +122,6 @@ Sony 原始 2.01 DAT SHA-256：
 - [macOS 使用说明](USAGE.zh-CN.txt) · [Windows 使用及驱动说明](WINDOWS.zh-CN.md) · [Mac / Windows 通用 AI agent 提示词](AI-AGENT-PROMPT.zh-CN.md)。
 
 Release 附件：原始 `BODYDATA.DAT`、本说明的独立文本版 `FIRMWARE-USAGE.zh-CN.txt`、离线校验结果 `FIRMWARE-VALIDATION.json`、逐文件 `SHA256SUMS.txt`。GitHub 自动生成的 Source code 归档不包含这个约 1.14 GB 的 DAT；请下载 Assets 中的 `BODYDATA.DAT`。
+
+
+新增 2.48 外置 SD 六槽同步修复：完整说明见 docs/FIRMWARE-2.48-SD.zh-CN.md（仓库路径），下载 https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.48 。原 2.47 存在图像差异；2.48 同步 408 个名称、24 个图标窗口及六张色表。rc4 制卡只复制 DAT，BIN 另复制并回读；更换 BIN 按新说明关机换卡及冷启动核对。真机升级、缓存、实拍与完整恢复待验收。

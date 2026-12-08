@@ -1,0 +1,29 @@
+{
+  "schema": "a7cr-247-verify/1",
+  "dat": "<SOURCE_WORKSPACE>/work/external/A7CR6-fix/final/BODYDATA-A7CR-2.47-Labels.DAT",
+  "bytes": 1140252120,
+  "sha256": "4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+  "version": "2.47",
+  "container_crc": true,
+  "signature": true,
+  "image_sha": "aa8a716e06eb654817dd7429f1a7d45e22b0e40734b092c58d4931e5752acbaa",
+  "image_bytes": 9997516,
+  "icon_windows": 18,
+  "name_failures": [],
+  "diff_members": [
+    [
+      "0700_part_image/dev/nflasha15",
+      770073600,
+      770073600,
+      "ff6eb28f791150db",
+      "573ae71a5e62f41b"
+    ],
+    [
+      "0701_part_image_sum/part_image.sum",
+      454,
+      454,
+      "1bfa231c2418da46",
+      "06133593d34729ca"
+    ]
+  ]
+}

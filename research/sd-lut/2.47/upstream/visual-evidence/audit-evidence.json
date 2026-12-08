@@ -1,0 +1,1269 @@
+{
+ "schema": "a7cr-2.47-visual-audit/1",
+ "generated": "2026-12-08",
+ "auditor": "visual-audit (subagent), independent from build",
+ "verdict": "PASS",
+ "subject": {
+  "release_dat": {
+   "path": "work/external/A7CR6-fix/release/A7CR-2.47-Labels-SD/BODYDATA.DAT",
+   "bytes": 1140252120,
+   "sha256": "4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf"
+  },
+  "base_dat": {
+   "path": "<SOURCE_SD_PACKAGE>/BODYDATA.DAT",
+   "bytes": 1140252120,
+   "sha256": "e0681357ae0c76eccb5e5282466f6241132305b5de66e533372f345fbc6b138c"
+  },
+  "a7cr6_bin": {
+   "path": "<SOURCE_SD_PACKAGE>/A7CR6.BIN",
+   "bytes": 83802,
+   "sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7"
+  }
+ },
+ "dat": {
+  "version": "2.47",
+  "model": "0x20030013",
+  "container_crc": true,
+  "research_signature": true,
+  "plain_sha256": "48adea49be070ea6877c2c3587e44de96213084f6fdd857e71f97013f6e47533",
+  "nflasha15_sha256": "573ae71a5e62f41b747f752013c686bc31d8f84f7734b6477511880adf5fa899",
+  "nflasha15_bytes": 770073600,
+  "tar_members": 142,
+  "tar_diff_members": [
+   "0700_part_image/dev/nflasha15",
+   "0701_part_image_sum/part_image.sum"
+  ]
+ },
+ "image_bank": {
+  "bytes": 9997516,
+  "sha256": "aa8a716e06eb654817dd7429f1a7d45e22b0e40734b092c58d4931e5752acbaa",
+  "count": 7844,
+  "data_base": 15704,
+  "records_used": 3511,
+  "records_unused": 4333,
+  "base_bytes": 9973668,
+  "base_sha256": "638c6360f71e38f24da0da65ba051627a2e03b3abc71721b7fe1293e04673163",
+  "changed_record_indices": [
+   1733,
+   1734,
+   1735,
+   1736,
+   1737,
+   1738,
+   2287,
+   2300,
+   2313,
+   2326,
+   2339,
+   2352,
+   6170,
+   6183,
+   6196,
+   6209,
+   6222,
+   6235
+  ],
+  "changed_records": 18,
+  "records_total_checked": 3511,
+  "appended_payload_bytes": 23848,
+  "painted_box_normal": [
+   27,
+   10,
+   53,
+   29
+  ],
+  "painted_box_compact": [
+   22,
+   8,
+   44,
+   24
+  ],
+  "windows": [
+   {
+    "slot": 1,
+    "view": "normal",
+    "index": 1733,
+    "record": {
+     "at": 26064,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1238,
+     "payload_start": 9973668
+    },
+    "decoded_sha256": "ac29c67f4c0282f647156d9839e18b9704caf2a27b70029135cb6dd0a0279be3",
+    "base_decoded_sha256": "32d2012ae532f12251271b1a1852006232950cf3f17a1b71b72a0ad9f39a5c0d",
+    "changed": true
+   },
+   {
+    "slot": 1,
+    "view": "selected",
+    "index": 2287,
+    "record": {
+     "at": 28524,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1237,
+     "payload_start": 9974908
+    },
+    "decoded_sha256": "27a08ab86e07dd0b5bacba4153890a5b8991e245dd73fc370587b114468740e8",
+    "base_decoded_sha256": "a67d7867c0979b835b9a3ca2fbc6a3a269307f113f63d700a3275418317af070",
+    "changed": true
+   },
+   {
+    "slot": 1,
+    "view": "compact",
+    "index": 6170,
+    "record": {
+     "at": 66204,
+     "field": 12,
+     "width": 58,
+     "height": 30,
+     "flags": "0xc0000000",
+     "payload_size": 1471,
+     "payload_start": 9976148
+    },
+    "decoded_sha256": "e5de1ee81433f57befe9759d9baa5be3b5292d3ac03c353a310bbe5ae06065db",
+    "base_decoded_sha256": "90df0f18198b5349753de0dafc804e85585fca17583f2848d8ab4e394932556a",
+    "changed": true
+   },
+   {
+    "slot": 2,
+    "view": "normal",
+    "index": 1734,
+    "record": {
+     "at": 26084,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1375,
+     "payload_start": 9977620
+    },
+    "decoded_sha256": "d559c7a6d71980479cd60ca260564b37c3cf98c4ef0bb1aac67bca37c52d7705",
+    "base_decoded_sha256": "55fdf1d8ea6278cd55bc30e6cd37ab87419cbff2e1d4ee7595ee5e78600bda07",
+    "changed": true
+   },
+   {
+    "slot": 2,
+    "view": "selected",
+    "index": 2300,
+    "record": {
+     "at": 28644,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1376,
+     "payload_start": 9978996
+    },
+    "decoded_sha256": "13f18b7eb06267ea25d328e89cb95c90e34e7f1f44569fdd89d8029894a99bd6",
+    "base_decoded_sha256": "da2a4bbe2ce02baceac3c54c0657d5c91cebd046abf74eccaf757f8802e0da16",
+    "changed": true
+   },
+   {
+    "slot": 2,
+    "view": "compact",
+    "index": 6183,
+    "record": {
+     "at": 66324,
+     "field": 12,
+     "width": 58,
+     "height": 30,
+     "flags": "0xc0000000",
+     "payload_size": 1562,
+     "payload_start": 9980372
+    },
+    "decoded_sha256": "bce0c79472c33839c0f5efc1094e9bb3a66ab23bd0689fa5d26f531c93ac93aa",
+    "base_decoded_sha256": "df093c8db2e849afdbe2d3767ba572810d81773f97a3edbe948b01157a93e73a",
+    "changed": true
+   },
+   {
+    "slot": 3,
+    "view": "normal",
+    "index": 1735,
+    "record": {
+     "at": 26104,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1096,
+     "payload_start": 9981936
+    },
+    "decoded_sha256": "4af69d8e0b2feb741731e58f51329ea7f2957f13bfcb23d19fdcfe7f05cd2627",
+    "base_decoded_sha256": "06c83f645cb5de22a0a89d0deb0a0c55430593f8a3653d61b69ac38b630312b8",
+    "changed": true
+   },
+   {
+    "slot": 3,
+    "view": "selected",
+    "index": 2313,
+    "record": {
+     "at": 28764,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1082,
+     "payload_start": 9983032
+    },
+    "decoded_sha256": "9b305f506a9cd83b28452b9882a3b60229f34c0782ab9d58b246b5aebe333ec8",
+    "base_decoded_sha256": "540138634efa8483182dbd78b721240266eee76d89f559210c5a5147990d236d",
+    "changed": true
+   },
+   {
+    "slot": 3,
+    "view": "compact",
+    "index": 6196,
+    "record": {
+     "at": 66444,
+     "field": 12,
+     "width": 58,
+     "height": 30,
+     "flags": "0xc0000000",
+     "payload_size": 1376,
+     "payload_start": 9984116
+    },
+    "decoded_sha256": "bc42027e79fcaa846d0d0805bf05062c8e7c3d136aaefa3b6cc030b0353f3520",
+    "base_decoded_sha256": "614d449cf7a6515130c04aac323019431c076bdf4728d3399743b065cba608f3",
+    "changed": true
+   },
+   {
+    "slot": 4,
+    "view": "normal",
+    "index": 1736,
+    "record": {
+     "at": 26124,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1286,
+     "payload_start": 9985492
+    },
+    "decoded_sha256": "add0cdf555c43f9f367770fc082bce32a22ddb8ac719a2a37fc0af83c309143b",
+    "base_decoded_sha256": "b312385f027a766bfc86788dc14b602a5a3b8cbb234d97e6bfc23745742500df",
+    "changed": true
+   },
+   {
+    "slot": 4,
+    "view": "selected",
+    "index": 2326,
+    "record": {
+     "at": 28884,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1274,
+     "payload_start": 9986780
+    },
+    "decoded_sha256": "8a6d1b20ce7c2f3af7b08234b409342618e41e191a93d84f5bdad89da4a0f070",
+    "base_decoded_sha256": "18da5f9a4445a0711f60478f1f5ddef8ae964719e9d7be9d13149194d37745d6",
+    "changed": true
+   },
+   {
+    "slot": 4,
+    "view": "compact",
+    "index": 6209,
+    "record": {
+     "at": 66564,
+     "field": 12,
+     "width": 58,
+     "height": 30,
+     "flags": "0xc0000000",
+     "payload_size": 1521,
+     "payload_start": 9988056
+    },
+    "decoded_sha256": "1210308705eb5d32d8ecc63e9b68c0c631103e3ad11964bbaff135a91750a822",
+    "base_decoded_sha256": "7f9c1b1290b8805dee9d7feeb4718aed99e9dcac3c33832e3c277fe1f3159ced",
+    "changed": true
+   },
+   {
+    "slot": 5,
+    "view": "normal",
+    "index": 1737,
+    "record": {
+     "at": 26144,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1228,
+     "payload_start": 9989580
+    },
+    "decoded_sha256": "1dc40f7b394886fe6c8a01796f9b7619ffcbcedf662f2f7baf2151edd739dbcd",
+    "base_decoded_sha256": "afac3a22def55adbf7ff8a6a8bdbf52da5e1779d02cb05c23be7d205950ffce4",
+    "changed": true
+   },
+   {
+    "slot": 5,
+    "view": "selected",
+    "index": 2339,
+    "record": {
+     "at": 29004,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1230,
+     "payload_start": 9990808
+    },
+    "decoded_sha256": "074a69488c3e6154eae48b040ec88ecec15747cd6e513de62c25fcb3507f3f47",
+    "base_decoded_sha256": "b49afd1b7e0ebdba51e6c8282d46fd94b1f7493a20a5aa86c959a33568a761c1",
+    "changed": true
+   },
+   {
+    "slot": 5,
+    "view": "compact",
+    "index": 6222,
+    "record": {
+     "at": 66684,
+     "field": 12,
+     "width": 58,
+     "height": 30,
+     "flags": "0xc0000000",
+     "payload_size": 1484,
+     "payload_start": 9992040
+    },
+    "decoded_sha256": "73eeb9f1f9b023d959ee59e79b5bacfeed3a46615dfe9b711bad0ce9ef199d8b",
+    "base_decoded_sha256": "3a39ca14ae229d3800a1f19f8412a51e42a9f2350f319337440f3bea64c46a1b",
+    "changed": true
+   },
+   {
+    "slot": 6,
+    "view": "normal",
+    "index": 1738,
+    "record": {
+     "at": 26164,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1268,
+     "payload_start": 9993524
+    },
+    "decoded_sha256": "3d777b4750bf3748a6a5d8e15a381666cabf250ab9616dc06b6e7f54a512747e",
+    "base_decoded_sha256": "7ba1d8b65aa647cce24374faa5c7b333b627a0d0ce3538765b77531db9c11c75",
+    "changed": true
+   },
+   {
+    "slot": 6,
+    "view": "selected",
+    "index": 2352,
+    "record": {
+     "at": 29124,
+     "field": 12,
+     "width": 70,
+     "height": 35,
+     "flags": "0xc0000000",
+     "payload_size": 1278,
+     "payload_start": 9994792
+    },
+    "decoded_sha256": "7d72c6f0b3b0607c44204871a59974ccb550e91fb9dfc0b70aee8f8f33ee9cc5",
+    "base_decoded_sha256": "fcd46b8e6d245fc3ad60a01af64d9ed01dec851932bf59b358fe771a27450355",
+    "changed": true
+   },
+   {
+    "slot": 6,
+    "view": "compact",
+    "index": 6235,
+    "record": {
+     "at": 66804,
+     "field": 12,
+     "width": 58,
+     "height": 30,
+     "flags": "0xc0000000",
+     "payload_size": 1441,
+     "payload_start": 9996072
+    },
+    "decoded_sha256": "ab5720950890db252badb87ddb1bf4cfd5a0adb2de184c603da1d3fc0e9b5966",
+    "base_decoded_sha256": "3a44eb93c66c3d48fe4c64ee1434ac87fe139367c9c64d7a6b74959a8c140513",
+    "changed": true
+   }
+  ]
+ },
+ "a7nm": {
+  "offset": "0x1cba",
+  "version": 2,
+  "names": [
+   "Hasselblad X1D II",
+   "Kodak 5207 Standard Pro-S",
+   "LL Teal",
+   "Leica M9 Standard",
+   "CLASSIC Neg. (GFX100S II)",
+   "Ricoh Negative"
+  ],
+  "codes": [
+   "X1D",
+   "5207",
+   "TEL",
+   "M9",
+   "NC",
+   "RN"
+  ],
+  "block_end": "0x1e42",
+  "crc32_stored": "0x88087d92",
+  "crc32_computed": "0x88087d92",
+  "crc_ok": true,
+  "name_field_stride": 32,
+  "name_field_count": 6,
+  "code_field_stride": 32
+ },
+ "a7ic": {
+  "offset": "0x1e46",
+  "version": 2,
+  "record_count": 12,
+  "record_bytes": 28,
+  "payload_start": "0x1fa6",
+  "payload_chunk": 6308,
+  "payload_end": "0x14756",
+  "section_crc32_stored": "0xdcf2ca6f",
+  "section_crc32_computed": "0xdcf2ca6f",
+  "section_crc_ok": true,
+  "icons": [
+   {
+    "i": 0,
+    "slot": 1,
+    "view": "normal",
+    "code": "X1D",
+    "target": "0x20006c5",
+    "crc32_ok": true,
+    "decoded_sha256": "77b56e6212644f09d0816ea0782501c979a5c3500b39cebdcccd9f00e4f548e3"
+   },
+   {
+    "i": 1,
+    "slot": 1,
+    "view": "selected",
+    "code": "X1D",
+    "target": "0x20008ef",
+    "crc32_ok": true,
+    "decoded_sha256": "24c20e1f0051307d407f7b370529c63947ef69a7967acd5cceae3cfcd3362f7f"
+   },
+   {
+    "i": 2,
+    "slot": 2,
+    "view": "normal",
+    "code": "5207",
+    "target": "0x20006c6",
+    "crc32_ok": true,
+    "decoded_sha256": "97e954f826845216c112aadd486112a5f4f4ee68b0d9ed97d6e372f3a5717e9a"
+   },
+   {
+    "i": 3,
+    "slot": 2,
+    "view": "selected",
+    "code": "5207",
+    "target": "0x20008fc",
+    "crc32_ok": true,
+    "decoded_sha256": "db98a678d699efb37c556de5f7d702ed81b7231e16913d49d2a8950da5fdedcf"
+   },
+   {
+    "i": 4,
+    "slot": 3,
+    "view": "normal",
+    "code": "TEL",
+    "target": "0x20006c7",
+    "crc32_ok": true,
+    "decoded_sha256": "d0352d74ad6f19e4ce1476b307a9d6ed2b374d638deb4e6819609e26a45fbd5f"
+   },
+   {
+    "i": 5,
+    "slot": 3,
+    "view": "selected",
+    "code": "TEL",
+    "target": "0x2000909",
+    "crc32_ok": true,
+    "decoded_sha256": "1dd769a70dcc1f542b772ffd986b0395ab2ef4b1959cdcc2cbbed0bb15944946"
+   },
+   {
+    "i": 6,
+    "slot": 4,
+    "view": "normal",
+    "code": "M9",
+    "target": "0x20006c8",
+    "crc32_ok": true,
+    "decoded_sha256": "1f051e39677015cc24255456f1e9442ea3c7616c461bebc901aafbfa57d2000c"
+   },
+   {
+    "i": 7,
+    "slot": 4,
+    "view": "selected",
+    "code": "M9",
+    "target": "0x2000916",
+    "crc32_ok": true,
+    "decoded_sha256": "c6d961d6736d1e098d450c84d89fe8c663aff4711904b39256d6f9e31c3e6d89"
+   },
+   {
+    "i": 8,
+    "slot": 5,
+    "view": "normal",
+    "code": "NC",
+    "target": "0x20006c9",
+    "crc32_ok": true,
+    "decoded_sha256": "c03307d42a14e444e6b8b85b31e1bc2a96a5e89e128f2c71cfcd66c2a5739173"
+   },
+   {
+    "i": 9,
+    "slot": 5,
+    "view": "selected",
+    "code": "NC",
+    "target": "0x2000923",
+    "crc32_ok": true,
+    "decoded_sha256": "15028b9fb0b67524f4c39187a9495a79ec04b22702564c16c41871ffef98513f"
+   },
+   {
+    "i": 10,
+    "slot": 6,
+    "view": "normal",
+    "code": "RN",
+    "target": "0x20006ca",
+    "crc32_ok": true,
+    "decoded_sha256": "4fcea1a09bb3e8d8e0685bc5e6de08816ebee5d23ddaed157695cee25d2a03c8"
+   },
+   {
+    "i": 11,
+    "slot": 6,
+    "view": "selected",
+    "code": "RN",
+    "target": "0x2000930",
+    "crc32_ok": true,
+    "decoded_sha256": "15b9c3ad78eba98767d5fca16f17de50bae550f2774580ed3eb48c9b93a90c51"
+   }
+  ],
+  "all_icon_crc_ok": true
+ },
+ "resources": {
+  "files": 68,
+  "label_ids": [
+   "0x0200ab2c",
+   "0x0200ab2d",
+   "0x0200ab2e",
+   "0x0200ab2f",
+   "0x0200ab30",
+   "0x0200ab31"
+  ],
+  "names": [
+   "Hasselblad X1D II",
+   "Kodak 5207 Standard Pro-S",
+   "LL Teal",
+   "Leica M9 Standard",
+   "CLASSIC Neg. (GFX100S II)",
+   "Ricoh Negative"
+  ],
+  "all_files_all_names_ok": true,
+  "base_count": 2866,
+  "release_count": 2866,
+  "base_old_labels": [
+   [
+    "Leica M9"
+   ],
+   [
+    "Leica M240"
+   ],
+   [
+    "Ricoh Negative"
+   ],
+   [
+    "Ricoh Positive"
+   ],
+   [
+    "Classic Negative"
+   ],
+   [
+    "Classic Chrome"
+   ]
+  ],
+  "growth_per_file": 144,
+  "byte_exact_reconstruction": 68,
+  "byte_exact_reconstruction_total": 68,
+  "total_string_uxc_in_share_app": 204,
+  "files_containing_label_ids": 68,
+  "other_resource_groups": {
+   "group3_count1393": 34,
+   "group4_count3932": 28,
+   "group39_count2141": 34,
+   "group227_count3799": 31,
+   "kind15": 9
+  }
+ },
+ "nflasha15_file_diff": {
+  "regular_files": 1031,
+  "changed_files": 69,
+  "changed": [
+   "/share/app/image_00_32_IPSX.uxc",
+   "/share/app/string_arabic_horizontal.uxc",
+   "/share/app/string_arabic_vertical.uxc",
+   "/share/app/string_brazilianportuguese_horizontal.uxc",
+   "/share/app/string_brazilianportuguese_vertical.uxc",
+   "/share/app/string_bulgarian_horizontal.uxc",
+   "/share/app/string_bulgarian_vertical.uxc",
+   "/share/app/string_canadianfrench_horizontal.uxc",
+   "/share/app/string_canadianfrench_vertical.uxc",
+   "/share/app/string_croatian_horizontal.uxc",
+   "/share/app/string_croatian_vertical.uxc",
+   "/share/app/string_czech_horizontal.uxc",
+   "/share/app/string_czech_vertical.uxc",
+   "/share/app/string_danish_horizontal.uxc",
+   "/share/app/string_danish_vertical.uxc",
+   "/share/app/string_dutch_horizontal.uxc",
+   "/share/app/string_dutch_vertical.uxc",
+   "/share/app/string_english_horizontal.uxc",
+   "/share/app/string_english_vertical.uxc",
+   "/share/app/string_finnish_horizontal.uxc",
+   "/share/app/string_finnish_vertical.uxc",
+   "/share/app/string_french_horizontal.uxc",
+   "/share/app/string_french_vertical.uxc",
+   "/share/app/string_german_horizontal.uxc",
+   "/share/app/string_german_vertical.uxc",
+   "/share/app/string_greek_horizontal.uxc",
+   "/share/app/string_greek_vertical.uxc",
+   "/share/app/string_hindi_horizontal.uxc",
+   "/share/app/string_hindi_vertical.uxc",
+   "/share/app/string_hungarian_horizontal.uxc",
+   "/share/app/string_hungarian_vertical.uxc",
+   "/share/app/string_indonesia_horizontal.uxc",
+   "/share/app/string_indonesia_vertical.uxc",
+   "/share/app/string_italian_horizontal.uxc",
+   "/share/app/string_italian_vertical.uxc",
+   "/share/app/string_japanese_horizontal.uxc",
+   "/share/app/string_japanese_vertical.uxc",
+   "/share/app/string_korean_horizontal.uxc",
+   "/share/app/string_korean_vertical.uxc",
+   "/share/app/string_malay_horizontal.uxc",
+   "/share/app/string_malay_vertical.uxc",
+   "/share/app/string_norwegian_horizontal.uxc",
+   "/share/app/string_norwegian_vertical.uxc",
+   "/share/app/string_persian_horizontal.uxc",
+   "/share/app/string_persian_vertical.uxc",
+   "/share/app/string_polish_horizontal.uxc",
+   "/share/app/string_polish_vertical.uxc",
+   "/share/app/string_portuguese_horizontal.uxc",
+   "/share/app/string_portuguese_vertical.uxc",
+   "/share/app/string_romanian_horizontal.uxc",
+   "/share/app/string_romanian_vertical.uxc",
+   "/share/app/string_russian_horizontal.uxc",
+   "/share/app/string_russian_vertical.uxc",
+   "/share/app/string_simplifiedchinese_horizontal.uxc",
+   "/share/app/string_simplifiedchinese_vertical.uxc",
+   "/share/app/string_spanish_horizontal.uxc",
+   "/share/app/string_spanish_vertical.uxc",
+   "/share/app/string_swedish_horizontal.uxc",
+   "/share/app/string_swedish_vertical.uxc",
+   "/share/app/string_thai_horizontal.uxc",
+   "/share/app/string_thai_vertical.uxc",
+   "/share/app/string_traditionalchinese_horizontal.uxc",
+   "/share/app/string_traditionalchinese_vertical.uxc",
+   "/share/app/string_turkish_horizontal.uxc",
+   "/share/app/string_turkish_vertical.uxc",
+   "/share/app/string_ukrainian_horizontal.uxc",
+   "/share/app/string_ukrainian_vertical.uxc",
+   "/share/app/string_vietnamese_horizontal.uxc",
+   "/share/app/string_vietnamese_vertical.uxc"
+  ],
+  "changed_paths": [
+   "/share/app/image_00_32_IPSX.uxc",
+   "/share/app/string_arabic_horizontal.uxc",
+   "/share/app/string_arabic_vertical.uxc",
+   "/share/app/string_brazilianportuguese_horizontal.uxc",
+   "/share/app/string_brazilianportuguese_vertical.uxc",
+   "/share/app/string_bulgarian_horizontal.uxc",
+   "/share/app/string_bulgarian_vertical.uxc",
+   "/share/app/string_canadianfrench_horizontal.uxc",
+   "/share/app/string_canadianfrench_vertical.uxc",
+   "/share/app/string_croatian_horizontal.uxc",
+   "/share/app/string_croatian_vertical.uxc",
+   "/share/app/string_czech_horizontal.uxc",
+   "/share/app/string_czech_vertical.uxc",
+   "/share/app/string_danish_horizontal.uxc",
+   "/share/app/string_danish_vertical.uxc",
+   "/share/app/string_dutch_horizontal.uxc",
+   "/share/app/string_dutch_vertical.uxc",
+   "/share/app/string_english_horizontal.uxc",
+   "/share/app/string_english_vertical.uxc",
+   "/share/app/string_finnish_horizontal.uxc",
+   "/share/app/string_finnish_vertical.uxc",
+   "/share/app/string_french_horizontal.uxc",
+   "/share/app/string_french_vertical.uxc",
+   "/share/app/string_german_horizontal.uxc",
+   "/share/app/string_german_vertical.uxc",
+   "/share/app/string_greek_horizontal.uxc",
+   "/share/app/string_greek_vertical.uxc",
+   "/share/app/string_hindi_horizontal.uxc",
+   "/share/app/string_hindi_vertical.uxc",
+   "/share/app/string_hungarian_horizontal.uxc",
+   "/share/app/string_hungarian_vertical.uxc",
+   "/share/app/string_indonesia_horizontal.uxc",
+   "/share/app/string_indonesia_vertical.uxc",
+   "/share/app/string_italian_horizontal.uxc",
+   "/share/app/string_italian_vertical.uxc",
+   "/share/app/string_japanese_horizontal.uxc",
+   "/share/app/string_japanese_vertical.uxc",
+   "/share/app/string_korean_horizontal.uxc",
+   "/share/app/string_korean_vertical.uxc",
+   "/share/app/string_malay_horizontal.uxc",
+   "/share/app/string_malay_vertical.uxc",
+   "/share/app/string_norwegian_horizontal.uxc",
+   "/share/app/string_norwegian_vertical.uxc",
+   "/share/app/string_persian_horizontal.uxc",
+   "/share/app/string_persian_vertical.uxc",
+   "/share/app/string_polish_horizontal.uxc",
+   "/share/app/string_polish_vertical.uxc",
+   "/share/app/string_portuguese_horizontal.uxc",
+   "/share/app/string_portuguese_vertical.uxc",
+   "/share/app/string_romanian_horizontal.uxc",
+   "/share/app/string_romanian_vertical.uxc",
+   "/share/app/string_russian_horizontal.uxc",
+   "/share/app/string_russian_vertical.uxc",
+   "/share/app/string_simplifiedchinese_horizontal.uxc",
+   "/share/app/string_simplifiedchinese_vertical.uxc",
+   "/share/app/string_spanish_horizontal.uxc",
+   "/share/app/string_spanish_vertical.uxc",
+   "/share/app/string_swedish_horizontal.uxc",
+   "/share/app/string_swedish_vertical.uxc",
+   "/share/app/string_thai_horizontal.uxc",
+   "/share/app/string_thai_vertical.uxc",
+   "/share/app/string_traditionalchinese_horizontal.uxc",
+   "/share/app/string_traditionalchinese_vertical.uxc",
+   "/share/app/string_turkish_horizontal.uxc",
+   "/share/app/string_turkish_vertical.uxc",
+   "/share/app/string_ukrainian_horizontal.uxc",
+   "/share/app/string_ukrainian_vertical.uxc",
+   "/share/app/string_vietnamese_horizontal.uxc",
+   "/share/app/string_vietnamese_vertical.uxc"
+  ]
+ },
+ "part_image_sum": {
+  "changed_lines": [
+   {
+    "target": "dev/nflasha15",
+    "base": [
+     "0",
+     "529ce65b",
+     "2de66400",
+     "000001a4",
+     "00000000",
+     "000003e8",
+     "root",
+     "root",
+     "-1",
+     "-1",
+     "dev/nflasha15",
+     ""
+    ],
+    "rel": [
+     "0",
+     "94da8662",
+     "2de66400",
+     "000001a4",
+     "00000000",
+     "000003e8",
+     "root",
+     "root",
+     "-1",
+     "-1",
+     "dev/nflasha15",
+     ""
+    ]
+   }
+  ],
+  "n15_crc32_release": "0x94da8662",
+  "n15_crc32_base": "0x529ce65b",
+  "rel_line": [
+   "0",
+   "94da8662",
+   "2de66400",
+   "000001a4",
+   "00000000",
+   "000003e8",
+   "root",
+   "root",
+   "-1",
+   "-1",
+   "dev/nflasha15",
+   ""
+  ],
+  "base_line": [
+   "0",
+   "529ce65b",
+   "2de66400",
+   "000001a4",
+   "00000000",
+   "000003e8",
+   "root",
+   "root",
+   "-1",
+   "-1",
+   "dev/nflasha15",
+   ""
+  ],
+  "crc_matches": true,
+  "size_matches": true
+ },
+ "ap_unchanged": {
+  "path": "/lib/appFw.so",
+  "base_sha256": "aeb71d5dc1e74bde4396dc086c414d752a407145369a49d9e3cdaa53ae9e934b",
+  "release_same": true
+ },
+ "glyph_similarity": {
+  "1_normal": {
+   "code": "X1D",
+   "best_a7ic": 1,
+   "best_a7ic_iou": 0.684,
+   "best_old": "M9",
+   "best_old_iou": 0.461,
+   "top3": [
+    [
+     "a7ic",
+     "1.0",
+     0.684
+    ],
+    [
+     "old",
+     "1.0",
+     0.461
+    ],
+    [
+     "a7ic",
+     "4.0",
+     0.426
+    ]
+   ]
+  },
+  "2_normal": {
+   "code": "5207",
+   "best_a7ic": 2,
+   "best_a7ic_iou": 0.599,
+   "best_old": "RN",
+   "best_old_iou": 0.336,
+   "top3": [
+    [
+     "a7ic",
+     "2.0",
+     0.599
+    ],
+    [
+     "a7ic",
+     "4.0",
+     0.405
+    ],
+    [
+     "old",
+     "3.0",
+     0.336
+    ]
+   ]
+  },
+  "3_normal": {
+   "code": "TEL",
+   "best_a7ic": 3,
+   "best_a7ic_iou": 0.688,
+   "best_old": "RP",
+   "best_old_iou": 0.244,
+   "top3": [
+    [
+     "a7ic",
+     "3.0",
+     0.688
+    ],
+    [
+     "a7ic",
+     "5.0",
+     0.249
+    ],
+    [
+     "old",
+     "4.0",
+     0.244
+    ]
+   ]
+  },
+  "4_normal": {
+   "code": "M9",
+   "best_a7ic": 1,
+   "best_a7ic_iou": 0.395,
+   "best_old": "M9",
+   "best_old_iou": 1.0,
+   "top3": [
+    [
+     "old",
+     "1.0",
+     1.0
+    ],
+    [
+     "a7ic",
+     "1.0",
+     0.395
+    ],
+    [
+     "a7ic",
+     "4.0",
+     0.373
+    ]
+   ]
+  },
+  "5_normal": {
+   "code": "NC",
+   "best_a7ic": 5,
+   "best_a7ic_iou": 0.484,
+   "best_old": "CC",
+   "best_old_iou": 0.605,
+   "top3": [
+    [
+     "old",
+     "6.0",
+     0.605
+    ],
+    [
+     "a7ic",
+     "5.0",
+     0.484
+    ],
+    [
+     "old",
+     "4.0",
+     0.464
+    ]
+   ]
+  },
+  "6_normal": {
+   "code": "RN",
+   "best_a7ic": 6,
+   "best_a7ic_iou": 0.405,
+   "best_old": "RN",
+   "best_old_iou": 1.0,
+   "top3": [
+    [
+     "old",
+     "3.0",
+     1.0
+    ],
+    [
+     "old",
+     "5.0",
+     0.702
+    ],
+    [
+     "old",
+     "4.0",
+     0.59
+    ]
+   ]
+  },
+  "1_selected": {
+   "code": "X1D",
+   "best_a7ic": 1,
+   "best_a7ic_iou": 0.463,
+   "best_old": "M9",
+   "best_old_iou": 0.382,
+   "top3": [
+    [
+     "a7ic",
+     "1.1",
+     0.463
+    ],
+    [
+     "a7ic",
+     "4.1",
+     0.421
+    ],
+    [
+     "old",
+     "1.1",
+     0.382
+    ]
+   ]
+  },
+  "2_selected": {
+   "code": "5207",
+   "best_a7ic": 2,
+   "best_a7ic_iou": 0.419,
+   "best_old": "RN",
+   "best_old_iou": 0.261,
+   "top3": [
+    [
+     "a7ic",
+     "2.1",
+     0.419
+    ],
+    [
+     "old",
+     "3.1",
+     0.261
+    ],
+    [
+     "old",
+     "4.1",
+     0.259
+    ]
+   ]
+  },
+  "3_selected": {
+   "code": "TEL",
+   "best_a7ic": 3,
+   "best_a7ic_iou": 0.443,
+   "best_old": "RN",
+   "best_old_iou": 0.229,
+   "top3": [
+    [
+     "a7ic",
+     "3.1",
+     0.443
+    ],
+    [
+     "old",
+     "3.1",
+     0.229
+    ],
+    [
+     "old",
+     "2.1",
+     0.197
+    ]
+   ]
+  },
+  "4_selected": {
+   "code": "M9",
+   "best_a7ic": 4,
+   "best_a7ic_iou": 0.306,
+   "best_old": "M9",
+   "best_old_iou": 1.0,
+   "top3": [
+    [
+     "old",
+     "1.1",
+     1.0
+    ],
+    [
+     "a7ic",
+     "4.1",
+     0.306
+    ],
+    [
+     "old",
+     "4.1",
+     0.239
+    ]
+   ]
+  },
+  "5_selected": {
+   "code": "NC",
+   "best_a7ic": 5,
+   "best_a7ic_iou": 0.325,
+   "best_old": "CC",
+   "best_old_iou": 0.515,
+   "top3": [
+    [
+     "old",
+     "6.1",
+     0.515
+    ],
+    [
+     "old",
+     "3.1",
+     0.356
+    ],
+    [
+     "old",
+     "4.1",
+     0.351
+    ]
+   ]
+  },
+  "6_selected": {
+   "code": "RN",
+   "best_a7ic": 6,
+   "best_a7ic_iou": 0.277,
+   "best_old": "RN",
+   "best_old_iou": 1.0,
+   "top3": [
+    [
+     "old",
+     "3.1",
+     1.0
+    ],
+    [
+     "old",
+     "5.1",
+     0.561
+    ],
+    [
+     "old",
+     "4.1",
+     0.537
+    ]
+   ]
+  }
+ },
+ "compact_mapping": {
+  "rel": [
+   {
+    "compact_slot": 1,
+    "best_normal_slot": 1,
+    "best_iou": 0.141,
+    "row": [
+     0.141,
+     0.068,
+     0.073,
+     0.097,
+     0.102,
+     0.029
+    ]
+   },
+   {
+    "compact_slot": 2,
+    "best_normal_slot": 3,
+    "best_iou": 0.078,
+    "row": [
+     0.02,
+     0.071,
+     0.078,
+     0.019,
+     0.034,
+     0.063
+    ]
+   },
+   {
+    "compact_slot": 3,
+    "best_normal_slot": 3,
+    "best_iou": 0.32,
+    "row": [
+     0.094,
+     0.133,
+     0.32,
+     0.097,
+     0.102,
+     0.136
+    ]
+   },
+   {
+    "compact_slot": 4,
+    "best_normal_slot": 4,
+    "best_iou": 0.24,
+    "row": [
+     0.208,
+     0.133,
+     0.076,
+     0.24,
+     0.149,
+     0.073
+    ]
+   },
+   {
+    "compact_slot": 5,
+    "best_normal_slot": 5,
+    "best_iou": 0.429,
+    "row": [
+     0.133,
+     0.147,
+     0.099,
+     0.214,
+     0.429,
+     0.252
+    ]
+   },
+   {
+    "compact_slot": 6,
+    "best_normal_slot": 6,
+    "best_iou": 0.419,
+    "row": [
+     0.092,
+     0.208,
+     0.14,
+     0.121,
+     0.268,
+     0.419
+    ]
+   }
+  ],
+  "base": [
+   {
+    "compact_slot": 1,
+    "best_normal_slot": 1,
+    "best_iou": 0.24,
+    "row": [
+     0.24,
+     0.085,
+     0.073,
+     0.124,
+     0.084,
+     0.165
+    ]
+   },
+   {
+    "compact_slot": 2,
+    "best_normal_slot": 2,
+    "best_iou": 0.078,
+    "row": [
+     0.019,
+     0.078,
+     0.041,
+     0.062,
+     0.023,
+     0.027
+    ]
+   },
+   {
+    "compact_slot": 3,
+    "best_normal_slot": 3,
+    "best_iou": 0.419,
+    "row": [
+     0.121,
+     0.148,
+     0.419,
+     0.292,
+     0.356,
+     0.274
+    ]
+   },
+   {
+    "compact_slot": 4,
+    "best_normal_slot": 4,
+    "best_iou": 0.618,
+    "row": [
+     0.225,
+     0.181,
+     0.386,
+     0.618,
+     0.273,
+     0.322
+    ]
+   },
+   {
+    "compact_slot": 5,
+    "best_normal_slot": 5,
+    "best_iou": 0.481,
+    "row": [
+     0.14,
+     0.141,
+     0.323,
+     0.2,
+     0.481,
+     0.377
+    ]
+   },
+   {
+    "compact_slot": 6,
+    "best_normal_slot": 6,
+    "best_iou": 0.515,
+    "row": [
+     0.154,
+     0.11,
+     0.208,
+     0.194,
+     0.326,
+     0.515
+    ]
+   }
+  ]
+ },
+ "notes": [
+  "A7IC icon glyphs and the rebuilt menu glyphs share identical frame pixels but are not pixel-identical inside the 26x19 glyph box (different rasterization); order/identity confirmed by A7NM codes, A7IC record targets and visual reading.",
+  "Visual readings are human/model vision, not OCR; compact view is 22x16 downsample and softer but legible.",
+  "No camera was connected; runtime menu rendering not exercised."
+ ]
+}

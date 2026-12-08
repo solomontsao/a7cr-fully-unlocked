@@ -1,6 +1,6 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.30 是独立 DAT 发布，不是 App 版本。
+复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.30 与 2.47 均为独立 DAT 发布，不是 App 版本；2.47 另配 A7CR6.BIN。
 
 ~~~text
 请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc4 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。
@@ -184,6 +184,21 @@ Zadig：https://zadig.akeo.ie/
 在outputs交付本机安装包/应用、对应源码与实际提交、最终SHA256SUMS、依赖和命令、OS/架构/退出码/日志、中文使用/驱动/恢复说明，以及逐项通过/失败/跳过/历史引用/未执行表。重点读取validation下environment、pytest、tests输出、package-manifest、host-binaries、provenance和平台专项结果。
 本地重建可能因工具链、时间戳、签名产生不同二进制SHA，应核验实际内容并如实解释，不把新构建冒充下载原件。历史Mac1.0rc1、Windowsrc1/rc2的测试数字不能当作当前自动通过。
 软件全部完成但没有相机结果时写明“软件/离线复现完成，真机升级和完整恢复待验收”；若软件安装/权限验收仍缺条件，也须具体列出，不套用全部完成。
+
+新增：2.48 外置 SD 运行时同步研究（保留 2.47 原件及 2.30 方案）
+
+先读 docs/FIRMWARE-2.48-SD.zh-CN.md、research/sd-lut/2.48/README.md。2.48 DAT 为 1140252120 B，SHA256=d2e1d455b2cebe46effb789c096b0ccbb73ce275cc857d9a7583badf76ab58f1；配套 BIN 为 83802 B，SHA256=731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7，仍存于 research/sd-lut/2.47/sd/A7CR6.BIN。发布页 firmware-v2.48，App 仍为 1.1.0-rc4。
+
+原 2.47 名称顺序正确，12 个普通/选中图标却与 BIN 不同；旧加载器不能动态覆盖紧凑和纵向。保留该原件与差异报告，不把静态图名一致当成像素一致。2.48 的 C worker 同步 68 个横纵资源的 408 个名称、image_00 的普通/选中/紧凑各 6 个、image_01 的纵向 6 个，以及 CP 六表。普通/选中载荷原样复制；紧凑从选中、纵向从普通做固定 70×35→58×30 最近邻派生。所有名称、图像和表按槽位统一。BIN 内画了什么文字、色表是否符合品牌语义仍由制作者审阅，不能谎称格式校验做了 OCR 或风格鉴定。
+
+默认只离线验证：inspect_sd_lut.py <BIN> --release 检查随包固定 BIN；其他合规 BIN 不加 --release。Python 3.12 安装 requirements-sd-lut.txt，运行 tests/test_sd_runtime.py、tests/test_sd_lut.py、tests/test_firmware.py；python -m tools.sd_lut.runtime.build --output outputs/runtime-build 编译固定 Zig 0.13.0 worker，核对 build-report 的 code_sha256。scripts/reconstruct_firmware_248.py 从固定 2.30 原件精确重建新 DAT，不需要私钥，不能用其生成任意签名固件。保留完整摘要与最终回读，禁止放宽校验以让测试通过。
+
+2.48 内部事务有备份/暂存/日志、提交后逐一回读、CP 7314 B 窗口最后写入、断点恢复与提交后清理；相同 BIN 重启不重复写。离线 power-cut 是 syscall 模型，不能宣称真实闪存断电完全安全。更换 BIN 需关机换卡，启动后确认 /tmp/jiritsu/a7cr.sync2.result 状态为0，再冷启动核对缓存与全部已定位视图；现有开机单次钩子的实际时机、权限与缓存仍需真机验证。无卡/无效 BIN 保留已安装内容，不自动恢复原厂，不保证热插即时生效。损坏日志、未知资源或旁车冲突保留证据，不手工删除绕过。
+
+只有用户明确开始真机验收后才做设备/驱动/制卡。指定 pin 已有且实时版本低于2.48（例如2.30/2.46/2.47），先读取备份核验再制卡，不重复2.01限定的pin操作。rc4只复制DAT；BIN另复制根目录并回读。已是2.48或更高不直接重刷/降级。Windows实际普通接口与054C:0336分别WinUSB，详按WINDOWS.zh-CN.md。SD-companion ZIP不含DAT。
+
+真机验收逐项记录版本、CP六表/FNV回读、名称、普通/选中/紧凑/纵向/标题、不同BIN切换、同场景实拍、冷启动/无卡及恢复。完整恢复2.01仍是原厂updater→准备版本→Sony原始DAT卡更新→冷启动→1050文件核对及整机验收。不要把当前源码、历史多agent PASS、Mac原生或ARM64模拟冒称Windows/相机实测；公布实际执行平台、源码提交、测试计数及待验收项。
+
 ~~~
 
 [三项修复说明](RC4-FIELD-REPORT.zh-CN.md) · [两平台原生验收记录](RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。发布后的 main 文档补充固定提交、构建记录及附件清单；不可变 tag 与 source ZIP 保留发布构建时的内容。

@@ -1,0 +1,8 @@
+# BIN inspection/encoding alone needs only Python's standard library.
+# Fixed dependencies for DAT reconstruction and offline regression tests:
+pycryptodomex==3.24.2
+numpy==2.5.5
+pytest==9.2.0
+ziglang==0.13.0
+pyelftools==0.32
+unicorn==2.1.4

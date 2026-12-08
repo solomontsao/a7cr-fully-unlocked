@@ -1,0 +1,228 @@
+{
+ "files": [
+  {
+   "file": "slot1_normal.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "1babfbf585d3fade5eb16636c2f121150940d9c2d5a2d549cb98c249522ffa34"
+  },
+  {
+   "file": "slot1_selected.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "e79ad04a5dfa7920942f4a693264881df5dc2389fcfb27aed29a66385a3d0a09"
+  },
+  {
+   "file": "slot1_compact.png",
+   "size": [
+    58,
+    30
+   ],
+   "sha256": "eaef6bdd35f66fcfd7f6b65028c24594f6e61e8dc74cbcd4ba1c6a9a8770ffcb"
+  },
+  {
+   "file": "slot2_normal.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "b0ed5ae9545b9db5f737c69d810b653f78b7e00a979b38d9bfb54fd5fa646ed9"
+  },
+  {
+   "file": "slot2_selected.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "f71d983b794a35bc49c1069898934b8ddb4014a81c06e375e9e535ef29e68258"
+  },
+  {
+   "file": "slot2_compact.png",
+   "size": [
+    58,
+    30
+   ],
+   "sha256": "6252c73f5e3738279b83303f3ada323e52317a7f33f19a04bf3cd0d5b7b3a010"
+  },
+  {
+   "file": "slot3_normal.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "026610d93816afefd6889cc5cafe7792e85ccad307ef01b2ce2143fac8cf2c0a"
+  },
+  {
+   "file": "slot3_selected.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "05693bb238aea2ca74e8b5baadeafc706aff69041c1bedabe50644175aa4c5c5"
+  },
+  {
+   "file": "slot3_compact.png",
+   "size": [
+    58,
+    30
+   ],
+   "sha256": "a1bc35f1353e00e6cc50e300270331e406e1576918c1b0b5fac38df2a14d211e"
+  },
+  {
+   "file": "slot4_normal.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "72b3bc63e1585faaf8c1de0cba9d62bf5e674976d17a7f6981b52f40f4825bbb"
+  },
+  {
+   "file": "slot4_selected.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "87b12610356221fc199970717c8a28bd15ed127c2decd0668baecdbaca1a80e0"
+  },
+  {
+   "file": "slot4_compact.png",
+   "size": [
+    58,
+    30
+   ],
+   "sha256": "69bf51e0f3a04f937afa4cbaa78de9f4f4c731404aff0f67ce3813d0326c3af1"
+  },
+  {
+   "file": "slot5_normal.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "d8667e568574433334da635985567c64a4bf5211d4d5c7ee95f5b2386391a84a"
+  },
+  {
+   "file": "slot5_selected.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "10b7fe9ed721a1d70175006cf7e78aa8d91aaaf08ffc22f0c447705cf62200a2"
+  },
+  {
+   "file": "slot5_compact.png",
+   "size": [
+    58,
+    30
+   ],
+   "sha256": "6a2e2318b0c4fa0d06327144cf2be1f6e629844361e6c33fff6f460f9e05869a"
+  },
+  {
+   "file": "slot6_normal.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "7b0f365f0449a03d829ef95c9e110b267ea7695c20f1d01c4826a30b8ae7c2fd"
+  },
+  {
+   "file": "slot6_selected.png",
+   "size": [
+    70,
+    35
+   ],
+   "sha256": "ec72ead29961af2193a03f24ab5efda25e07a9337041bf706f7a53e9edd8286c"
+  },
+  {
+   "file": "slot6_compact.png",
+   "size": [
+    58,
+    30
+   ],
+   "sha256": "78df20944e02f7d1a0f0e178e84ceefa59a1a8831d22d3c621a8537b662e27f3"
+  },
+  {
+   "file": "contact_normal.png",
+   "size": [
+    1720,
+    154
+   ],
+   "sha256": "d0ae2c0fe70dc7d90a2319729b8c68ace77f0696489d12584c2cc499c0c97c0e"
+  },
+  {
+   "file": "contact_selected.png",
+   "size": [
+    1720,
+    154
+   ],
+   "sha256": "7686ea90d26e9b2caf6b811852333809d9ebc762152b772693c0f21236246f6e"
+  },
+  {
+   "file": "contact_compact.png",
+   "size": [
+    1780,
+    164
+   ],
+   "sha256": "4937be5abc7a93deee059d444fbf334e4f49e1226b4dbf353fde385df8f69701"
+  },
+  {
+   "file": "compare_246_vs_247_normal.png",
+   "size": [
+    1720,
+    300
+   ],
+   "sha256": "e0ce0a9d0902b332847b75e3e58e4903c78d84e97c95eaed5279cf6a9e0d238f"
+  },
+  {
+   "file": "compare_246_vs_247_selected.png",
+   "size": [
+    1720,
+    300
+   ],
+   "sha256": "ae6f2e50ffa8d442b4ce10d98469144474591556d3cf0bbda75c544d9067f253"
+  },
+  {
+   "file": "compare_246_vs_247_compact.png",
+   "size": [
+    1780,
+    320
+   ],
+   "sha256": "476068c537a2f5a6642e0de42305935ffef78482b52559c7adac58ca99e8d5f2"
+  },
+  {
+   "file": "glyphs_normal.png",
+   "size": [
+    1840,
+    244
+   ],
+   "sha256": "a2a1a9a07182ada2106103e057abd1d93dd99dbc2f0212956a1797b203e985e7"
+  },
+  {
+   "file": "glyphs_selected.png",
+   "size": [
+    1840,
+    244
+   ],
+   "sha256": "23e1a1a694f78fc9dc36385ee71e53645ef8f399cc05849627ce61c2b67a080a"
+  },
+  {
+   "file": "glyphs_compact.png",
+   "size": [
+    1600,
+    214
+   ],
+   "sha256": "0023a88b84eb80fc5d3bd6f51487ce7565ae3eefd9446428a8c2773f5bcc0509"
+  },
+  {
+   "file": "a7ic_contact.png",
+   "size": [
+    1720,
+    316
+   ],
+   "sha256": "3e26e919f742fa4fe151f78657eb1fd6dd8e3614489693a490c14b3a6fa7ea28"
+  }
+ ]
+}

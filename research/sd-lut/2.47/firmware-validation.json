@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "message": "A7CR DAT 结构、签名与全部加密块校验通过；未代表真机安装验收",
+  "details": {
+    "ok": true,
+    "kind": "research",
+    "model": "ILCE-7CR",
+    "version": "2.47",
+    "path": "BODYDATA.DAT",
+    "sha256": "4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+    "bytes": 1140252120,
+    "signature_valid": true,
+    "checksums_valid": true,
+    "validation_scope": [
+      "container_crc32",
+      "rsa_pkcs1_v1_5_sha256",
+      "fdat_block_sums",
+      "fdat_header_crc32",
+      "region_extents",
+      "final_file_sha256"
+    ],
+    "file_stability": {
+      "status": "passed",
+      "stage": "complete",
+      "content_recheck": {
+        "expected_sha256": "4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+        "expected_bytes": 1140252120,
+        "bytes_read": 1140252120,
+        "sha256_of_bytes_read": "4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+        "eof": true,
+        "extra_bytes_read": 0,
+        "complete": true,
+        "matched": true
+      }
+    },
+    "hardware_verified": false,
+    "message": "A7CR DAT 结构、签名与全部加密块校验通过；未代表真机安装验收",
+    "model_id": 537067539,
+    "region": 0,
+    "version_major": 2,
+    "version_minor": 47,
+    "firmware_offset": 1253888,
+    "firmware_bytes": 1134543360,
+    "file_systems": [
+      {
+        "mode": "U",
+        "offset": 512,
+        "bytes": 1253376
+      },
+      {
+        "mode": "P",
+        "offset": 512,
+        "bytes": 0
+      }
+    ],
+    "plaintext_bytes": 1135797248,
+    "plaintext_sha256": "48adea49be070ea6877c2c3587e44de96213084f6fdd857e71f97013f6e47533",
+    "encrypted_blocks": 1113527
+  },
+  "schema": "a7cr-studio/1",
+  "app_version": "1.1.0-rc4",
+  "command": "inspect-dat",
+  "utc": "2026-12-08T13:24:33.787649+00:00"
+}

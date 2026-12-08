@@ -10,6 +10,18 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [逐项定位与修复说明](docs/RC4-FIELD-REPORT.zh-CN.md) · [本版软件验收](docs/RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动安装](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
+## 2.48：外置 SD 色表与全部已定位标签视图同步
+
+**[下载 2.48 修复固件与 SD 色表](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.48)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.48-SD.zh-CN.md)** · [运行时源码与验证](research/sd-lut/2.48/README.md)
+
+原 2.47 六槽名称顺序对应，但 12 个普通 / 选中图标和 BIN 原图逐像素不一致；紧凑与纵向资源也不能跟随任意 BIN 更新。[原件与差异证据](research/sd-lut/2.47/README.md) 保留。本次修复升为 2.48，便于已安装 2.47 的机身正常向上升级。
+
+2.48 将 BIN 作为 408 个名称、24 个图标窗口和六张 CP 色表的统一来源。12 个普通 / 选中图标直接复制原载荷；紧凑和纵向的各六图标从相应原图确定地缩放。默认 DAT 与随包 BIN 同步，未来更换合规 BIN 后由机内 worker 同步，提供暂存、回读和可恢复日志。原生两平台离线回归、真实固件资源执行模拟和完整 DAT 验证见 Release 附件。
+
+仍是六槽 **X1D / 5207 / TEL / M9 / NC / RN**，与 2.30 的六槽研究并存。rc4 App 制卡只复制 DAT，BIN 需另复制并回读。指定 pin + 实时版本低于 2.48（含 2.47）走读取核验后制卡路径，不重复仅支持 2.01 的 pin 安装 / 修正。
+
+**真机验收待完成。** 同步会持久写入机内文件，取卡不代表恢复原厂；更换 BIN 要关机换卡、确认同步后再冷启动核对缓存与全部视图，不承诺热换卡即时刷新。新固件为研究预发布，App 仍为 1.1.0-rc4，既有两平台安装包未变。
+
 ## 报告核对结果
 
 | 问题 | 当前处理与回归 |

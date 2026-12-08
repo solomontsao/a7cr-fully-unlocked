@@ -1,0 +1,774 @@
+{
+  "ok": true,
+  "build": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e90310",
+    "cave_end": "0x3e9385c",
+    "code_bytes": 12886,
+    "code_sha256": "1d2d69c3a80b1d139834b807c67fdda79fb31a141fda2b4f2ab490a3b9ef3e90",
+    "camera_io": false,
+    "sources": {
+      "sync_core.c": "1594b51daf2ccfeed440a0f501ab415679f021f2ee8f24c8af7089c2555e7eae",
+      "sync_worker.c": "50ec675844d2536fdde34b60523601bf99b8625f33f7a7b9e46e153b811c70da",
+      "link.ld": "7cb44f7501d8785b216bf30a9ee4053d3d106475a1b9d4f2b00a49b578b951e4"
+    }
+  },
+  "input_files": {
+    "/usr/share/app/string_arabic_horizontal.uxc": {
+      "local": "string_arabic_horizontal.uxc",
+      "bytes": 161788,
+      "sha256": "5065651c46a6c6cea7b689986f1d3d6c2e890993cf16da73f854b05fc9a45f1e"
+    },
+    "/usr/share/app/string_arabic_vertical.uxc": {
+      "local": "string_arabic_vertical.uxc",
+      "bytes": 161960,
+      "sha256": "9ed25910668be0d7d3a06c1d898d10370cbf72ad7b635dbc967258fd9b44c078"
+    },
+    "/usr/share/app/string_brazilianportuguese_horizontal.uxc": {
+      "local": "string_brazilianportuguese_horizontal.uxc",
+      "bytes": 122712,
+      "sha256": "4d74cc11a6a440b90de83f8e94d4dfd677bc0f6f2424be8e8a6ae429df68cea0"
+    },
+    "/usr/share/app/string_brazilianportuguese_vertical.uxc": {
+      "local": "string_brazilianportuguese_vertical.uxc",
+      "bytes": 123524,
+      "sha256": "ced33356f4295b991948343c610e34b74e8eb90dc7d55d61f3564724136969c5"
+    },
+    "/usr/share/app/string_bulgarian_horizontal.uxc": {
+      "local": "string_bulgarian_horizontal.uxc",
+      "bytes": 177468,
+      "sha256": "5136dca5d34122988a73b47b76357a98ffc4cb61c348e4c78a66ed7754394d26"
+    },
+    "/usr/share/app/string_bulgarian_vertical.uxc": {
+      "local": "string_bulgarian_vertical.uxc",
+      "bytes": 179592,
+      "sha256": "3a50ca4a9bbd0094838c616253ef75a8d85c5fcb34bdb623e2bf6d81cab56cba"
+    },
+    "/usr/share/app/string_canadianfrench_horizontal.uxc": {
+      "local": "string_canadianfrench_horizontal.uxc",
+      "bytes": 44308,
+      "sha256": "2b7ff7ae8594f7f962f494f4c13db59f6a61c8390dd610bbfe6fc92e52e163d8"
+    },
+    "/usr/share/app/string_canadianfrench_vertical.uxc": {
+      "local": "string_canadianfrench_vertical.uxc",
+      "bytes": 34976,
+      "sha256": "ca9376462269d78b721b5a9e90a718407d2bee06274fb829b9385d1606d6728c"
+    },
+    "/usr/share/app/string_croatian_horizontal.uxc": {
+      "local": "string_croatian_horizontal.uxc",
+      "bytes": 118876,
+      "sha256": "1123b540fba5f4fa88fb7259e5a24afa4d7822106778ad0f55449a2deddf61d5"
+    },
+    "/usr/share/app/string_croatian_vertical.uxc": {
+      "local": "string_croatian_vertical.uxc",
+      "bytes": 119588,
+      "sha256": "c45a6d94eec01ea90acc0605da7422f7f5b1b4d995f19689ff456f9eb8bdba89"
+    },
+    "/usr/share/app/string_czech_horizontal.uxc": {
+      "local": "string_czech_horizontal.uxc",
+      "bytes": 121608,
+      "sha256": "8c3df58dde038ff5b266b35d70a39291459c520958f8b6188ac9c37b1cbbd681"
+    },
+    "/usr/share/app/string_czech_vertical.uxc": {
+      "local": "string_czech_vertical.uxc",
+      "bytes": 122384,
+      "sha256": "52684338aba8a505a077a79e6cb0fd23cc5d89d7a16ee1e511f67cbd20475ac6"
+    },
+    "/usr/share/app/string_danish_horizontal.uxc": {
+      "local": "string_danish_horizontal.uxc",
+      "bytes": 115352,
+      "sha256": "4f4c2599fffb8985dad342d83d1a82c129d3638b341002f63b848446e2c34993"
+    },
+    "/usr/share/app/string_danish_vertical.uxc": {
+      "local": "string_danish_vertical.uxc",
+      "bytes": 115808,
+      "sha256": "adc376238c27baf3fa8f2145fd9ab72959013ba5306284acb67fc106a98966bd"
+    },
+    "/usr/share/app/string_dutch_horizontal.uxc": {
+      "local": "string_dutch_horizontal.uxc",
+      "bytes": 119296,
+      "sha256": "8e4b92d10cbb36ea98a4aa20004aa425412f0a4b1e29b13ff2ae4ea350ca3ab4"
+    },
+    "/usr/share/app/string_dutch_vertical.uxc": {
+      "local": "string_dutch_vertical.uxc",
+      "bytes": 119948,
+      "sha256": "5855fd8ead4617fda04e93c4c1f37764499421e51fa0f1fb4f1b8951d61c8eaf"
+    },
+    "/usr/share/app/string_english_horizontal.uxc": {
+      "local": "string_english_horizontal.uxc",
+      "bytes": 108700,
+      "sha256": "589f9460f14b92fcc48f1ea2cb99f2efd70c88b0198f5740af6bd0f133904cea"
+    },
+    "/usr/share/app/string_english_vertical.uxc": {
+      "local": "string_english_vertical.uxc",
+      "bytes": 109152,
+      "sha256": "377d1e052c27e738eb86a814343af461bcda917b3322bc5c3a6f096d692818bd"
+    },
+    "/usr/share/app/string_finnish_horizontal.uxc": {
+      "local": "string_finnish_horizontal.uxc",
+      "bytes": 114660,
+      "sha256": "d30878c6b7f897c8417a69cb03bbd5039e951a1551bffde15dd92904bc7908c4"
+    },
+    "/usr/share/app/string_finnish_vertical.uxc": {
+      "local": "string_finnish_vertical.uxc",
+      "bytes": 115496,
+      "sha256": "b12032f4f37beb66dda511ebd0e966248fcc63ef28f9dbf8dc815cd8d4da7e2e"
+    },
+    "/usr/share/app/string_french_horizontal.uxc": {
+      "local": "string_french_horizontal.uxc",
+      "bytes": 130020,
+      "sha256": "19c80e83196fd94cbd7e1e86bbe77afe3b4d2ac449c9594b4ec54cff51011990"
+    },
+    "/usr/share/app/string_french_vertical.uxc": {
+      "local": "string_french_vertical.uxc",
+      "bytes": 131236,
+      "sha256": "d229519cbdfdde8177472232c63c08e3706796bd5d0f17f9870a652196e96cd2"
+    },
+    "/usr/share/app/string_german_horizontal.uxc": {
+      "local": "string_german_horizontal.uxc",
+      "bytes": 123344,
+      "sha256": "a24c191c867683bb03bbd65d6fb5c0b09a38359776fe25bdf2b403c89e510ace"
+    },
+    "/usr/share/app/string_german_vertical.uxc": {
+      "local": "string_german_vertical.uxc",
+      "bytes": 124752,
+      "sha256": "17c90f9e218dbb16bb96d8371a22d08adca12d65121071c2a3d1c2ed70fda9e4"
+    },
+    "/usr/share/app/string_greek_horizontal.uxc": {
+      "local": "string_greek_horizontal.uxc",
+      "bytes": 192640,
+      "sha256": "f7e531ca94c4b56aeb26a634255bf0c73839de756940314139b15cb20e32f51e"
+    },
+    "/usr/share/app/string_greek_vertical.uxc": {
+      "local": "string_greek_vertical.uxc",
+      "bytes": 194496,
+      "sha256": "f9ed6b8d794e22ef38493d02d4d7477481d471fbdeef2cda7398adc74952e232"
+    },
+    "/usr/share/app/string_hindi_horizontal.uxc": {
+      "local": "string_hindi_horizontal.uxc",
+      "bytes": 237948,
+      "sha256": "02178ee8ce5476deaf5ee0edaebdb82b3d08b629c6cbf57bcb36b5bca74915cf"
+    },
+    "/usr/share/app/string_hindi_vertical.uxc": {
+      "local": "string_hindi_vertical.uxc",
+      "bytes": 238176,
+      "sha256": "26aec8e7cb789dd5b8cbe89701c72956aa4792864152858cb3fd07083e40f6b3"
+    },
+    "/usr/share/app/string_hungarian_horizontal.uxc": {
+      "local": "string_hungarian_horizontal.uxc",
+      "bytes": 125532,
+      "sha256": "805c4d5671825908729b4cfceae3d36cd85a36807353f45415909d5144a08bd7"
+    },
+    "/usr/share/app/string_hungarian_vertical.uxc": {
+      "local": "string_hungarian_vertical.uxc",
+      "bytes": 126676,
+      "sha256": "0fb240fe612d7c3b674521f43eb0fd2c6751052f042f8f1c636cbcc4466e2083"
+    },
+    "/usr/share/app/string_indonesia_horizontal.uxc": {
+      "local": "string_indonesia_horizontal.uxc",
+      "bytes": 113936,
+      "sha256": "b2c3d747c36bd831cd01c602aec3d96ea432816341dce8bee8cac17571e746ee"
+    },
+    "/usr/share/app/string_indonesia_vertical.uxc": {
+      "local": "string_indonesia_vertical.uxc",
+      "bytes": 114660,
+      "sha256": "2a5be9bc28f62714ca73e50a2eefd2fef32194f09ceb2257078bac46c5d7ec67"
+    },
+    "/usr/share/app/string_italian_horizontal.uxc": {
+      "local": "string_italian_horizontal.uxc",
+      "bytes": 123388,
+      "sha256": "d0a9dcabc92c8f29336ee15ac842c1e63c02c1c7e736bb1b24b415116a1f6823"
+    },
+    "/usr/share/app/string_italian_vertical.uxc": {
+      "local": "string_italian_vertical.uxc",
+      "bytes": 126220,
+      "sha256": "64581bc4a4ed3444645574df194b6c1da8e41346fe38799c72bd35d7aa1da892"
+    },
+    "/usr/share/app/string_japanese_horizontal.uxc": {
+      "local": "string_japanese_horizontal.uxc",
+      "bytes": 137092,
+      "sha256": "2d18261e8a6083222e8d47401abb4060689d02e0e3b056a009132e63006810c1"
+    },
+    "/usr/share/app/string_japanese_vertical.uxc": {
+      "local": "string_japanese_vertical.uxc",
+      "bytes": 137192,
+      "sha256": "8be054002d039696db9d68a70b4671f79bf8a5e9fff2bc88d2007b3cef01f30d"
+    },
+    "/usr/share/app/string_korean_horizontal.uxc": {
+      "local": "string_korean_horizontal.uxc",
+      "bytes": 130636,
+      "sha256": "84d39ee710f09cf8da8cb564323704ebf7fff7977eed8f66b1f6b5918eb225c9"
+    },
+    "/usr/share/app/string_korean_vertical.uxc": {
+      "local": "string_korean_vertical.uxc",
+      "bytes": 131320,
+      "sha256": "d8758992cdd044b6d283656982f8ce803dc70cb5e34652c4b75126860ef6326e"
+    },
+    "/usr/share/app/string_malay_horizontal.uxc": {
+      "local": "string_malay_horizontal.uxc",
+      "bytes": 112052,
+      "sha256": "5d1cf477eb2f70632f173202dc667e8141369c6162d1439967c307ae3df015ed"
+    },
+    "/usr/share/app/string_malay_vertical.uxc": {
+      "local": "string_malay_vertical.uxc",
+      "bytes": 112508,
+      "sha256": "0957974e4de0d8639e722678803cc3b951f4233f53c09a6327488a059bfea396"
+    },
+    "/usr/share/app/string_norwegian_horizontal.uxc": {
+      "local": "string_norwegian_horizontal.uxc",
+      "bytes": 112516,
+      "sha256": "bfbbda07e4702d04e0dc24a91dc5c680a282f5186feb69f15c95b59f996ce53a"
+    },
+    "/usr/share/app/string_norwegian_vertical.uxc": {
+      "local": "string_norwegian_vertical.uxc",
+      "bytes": 112780,
+      "sha256": "8d89ee647721787e8b32c25cbcbc97f913f1139219c1f9fd8507b8f4998abfd5"
+    },
+    "/usr/share/app/string_persian_horizontal.uxc": {
+      "local": "string_persian_horizontal.uxc",
+      "bytes": 171624,
+      "sha256": "7ce79c6d5b7657a5f14d4de8f69be706a8fa5fddd944c1b8b967847c02296bf1"
+    },
+    "/usr/share/app/string_persian_vertical.uxc": {
+      "local": "string_persian_vertical.uxc",
+      "bytes": 171792,
+      "sha256": "78b43e193c4967d32485317b80cb0d990ec92046ee37f127f0704cfeee442888"
+    },
+    "/usr/share/app/string_polish_horizontal.uxc": {
+      "local": "string_polish_horizontal.uxc",
+      "bytes": 119108,
+      "sha256": "5e3a03b90c4546495061f7b14a5297a339ea2cc0cc19c602fdfd29c7b64bd1d2"
+    },
+    "/usr/share/app/string_polish_vertical.uxc": {
+      "local": "string_polish_vertical.uxc",
+      "bytes": 120740,
+      "sha256": "b6e97a6e137b23d323c26b7f988f77d87559bea3fe114a1e903987bb85ff94bd"
+    },
+    "/usr/share/app/string_portuguese_horizontal.uxc": {
+      "local": "string_portuguese_horizontal.uxc",
+      "bytes": 121792,
+      "sha256": "21dba012e92e83f2db4a494a224ff3a80189886b1a25497f5be673a7ed4ffd72"
+    },
+    "/usr/share/app/string_portuguese_vertical.uxc": {
+      "local": "string_portuguese_vertical.uxc",
+      "bytes": 123092,
+      "sha256": "fb5ed498ecfcb734777aa07d72495fe3bc38fcc4edde5050250e804841910740"
+    },
+    "/usr/share/app/string_romanian_horizontal.uxc": {
+      "local": "string_romanian_horizontal.uxc",
+      "bytes": 123428,
+      "sha256": "ac7e71492b927aa6dbec134c27b915d83f9917fd2d6aaa845aaaa3986547418f"
+    },
+    "/usr/share/app/string_romanian_vertical.uxc": {
+      "local": "string_romanian_vertical.uxc",
+      "bytes": 124864,
+      "sha256": "1b2ec7abaa37b8cc149a8ca2572b766c3d07413a61d3f169b4e6bb2d71dac40f"
+    },
+    "/usr/share/app/string_russian_horizontal.uxc": {
+      "local": "string_russian_horizontal.uxc",
+      "bytes": 177556,
+      "sha256": "5ca066715bff04e40faa102a8a4bcdac7ee97634fbedcda2c42b52f56b63d535"
+    },
+    "/usr/share/app/string_russian_vertical.uxc": {
+      "local": "string_russian_vertical.uxc",
+      "bytes": 179956,
+      "sha256": "47fe2ba708e7b2b80293587b6ffb7f04a72c45668d111c86403ed7d3d59f80f9"
+    },
+    "/usr/share/app/string_simplifiedchinese_horizontal.uxc": {
+      "local": "string_simplifiedchinese_horizontal.uxc",
+      "bytes": 100908,
+      "sha256": "146cf7b4d55505a0fee7661bca454086305e091cd64295a2b469bcca811ecd78"
+    },
+    "/usr/share/app/string_simplifiedchinese_vertical.uxc": {
+      "local": "string_simplifiedchinese_vertical.uxc",
+      "bytes": 101000,
+      "sha256": "0cc4dc91422dd26616f9666ec2cd2e989359670684a22f5e560e6c9602218ead"
+    },
+    "/usr/share/app/string_spanish_horizontal.uxc": {
+      "local": "string_spanish_horizontal.uxc",
+      "bytes": 122184,
+      "sha256": "73579800f1a3ebef3f0912a8eb5179699af5b25217de78df4ec7113bb0ebc87b"
+    },
+    "/usr/share/app/string_spanish_vertical.uxc": {
+      "local": "string_spanish_vertical.uxc",
+      "bytes": 123716,
+      "sha256": "c25e52134b94de7591cb9f63cc52c177e0c95fa42121f1fc9f291058fb50352d"
+    },
+    "/usr/share/app/string_swedish_horizontal.uxc": {
+      "local": "string_swedish_horizontal.uxc",
+      "bytes": 114812,
+      "sha256": "ead24829e3f7416050d3b930890b4dce9140a5fc5d82df218e8197488a29d661"
+    },
+    "/usr/share/app/string_swedish_vertical.uxc": {
+      "local": "string_swedish_vertical.uxc",
+      "bytes": 116252,
+      "sha256": "b92ec91ce8222435cc12e93d3ecff6c38a79afcff0fe2856c253cc3cbba873cd"
+    },
+    "/usr/share/app/string_thai_horizontal.uxc": {
+      "local": "string_thai_horizontal.uxc",
+      "bytes": 242280,
+      "sha256": "54ef0a40ef1e8e9d1cac31a624818fdda71e07c12e666b057c2a732c7e0690ce"
+    },
+    "/usr/share/app/string_thai_vertical.uxc": {
+      "local": "string_thai_vertical.uxc",
+      "bytes": 245120,
+      "sha256": "0b77e4b8e06c9d332abb87bd8af46668de0ccd699b2104457f11bebdf43d1796"
+    },
+    "/usr/share/app/string_traditionalchinese_horizontal.uxc": {
+      "local": "string_traditionalchinese_horizontal.uxc",
+      "bytes": 102760,
+      "sha256": "4ace9fe0e0717305d52b5a7cd86b2ff416331c54350a6a253521826751b37c6b"
+    },
+    "/usr/share/app/string_traditionalchinese_vertical.uxc": {
+      "local": "string_traditionalchinese_vertical.uxc",
+      "bytes": 102648,
+      "sha256": "08c803f352fa1f0edf0409d9e1343537774d3d1a591bd94a275a4a955e239461"
+    },
+    "/usr/share/app/string_turkish_horizontal.uxc": {
+      "local": "string_turkish_horizontal.uxc",
+      "bytes": 115964,
+      "sha256": "65eebf9ea20a3d59ea7d46d14be4bd4e31cd317379e8c689735c3bc8b19b1ade"
+    },
+    "/usr/share/app/string_turkish_vertical.uxc": {
+      "local": "string_turkish_vertical.uxc",
+      "bytes": 117168,
+      "sha256": "4bfbde9a236f622cae02e39436c20ba03f590ca0e28d918e180b2165864be919"
+    },
+    "/usr/share/app/string_ukrainian_horizontal.uxc": {
+      "local": "string_ukrainian_horizontal.uxc",
+      "bytes": 177036,
+      "sha256": "f22f690cb7756c488275ea8545e8c7f5b725e16a421a3bace451d3b07fa83751"
+    },
+    "/usr/share/app/string_ukrainian_vertical.uxc": {
+      "local": "string_ukrainian_vertical.uxc",
+      "bytes": 179740,
+      "sha256": "2db4e511ae727a40e0e5444e722efe06d49161bbf1457cfb0cc6d86e7ab93515"
+    },
+    "/usr/share/app/string_vietnamese_horizontal.uxc": {
+      "local": "string_vietnamese_horizontal.uxc",
+      "bytes": 129976,
+      "sha256": "525d3740f90b7b76420a93145a846c65670a157303a12cb346b2a4619d419b62"
+    },
+    "/usr/share/app/string_vietnamese_vertical.uxc": {
+      "local": "string_vietnamese_vertical.uxc",
+      "bytes": 131116,
+      "sha256": "16a563c9fac57081725edd17266f567f8a056421efdc3723150316a48144435c"
+    },
+    "/usr/share/app/image_00_32_IPSX.uxc": {
+      "local": "image_00_32_IPSX.uxc",
+      "bytes": 9997516,
+      "sha256": "aa8a716e06eb654817dd7429f1a7d45e22b0e40734b092c58d4931e5752acbaa"
+    },
+    "/usr/share/app/image_01_32_IPSX.uxc": {
+      "local": "image_01_32_IPSX.uxc",
+      "bytes": 9695356,
+      "sha256": "4507cc10f423d934cad87c272db9e44fb20958f538fb2cc837f1e9a141e9e72b"
+    },
+    "/cp/cpapp-b.bin": {
+      "local": "cpapp-b.bin",
+      "bytes": 18085024,
+      "sha256": "65e147c8ea67f8e418e71a1fdb83eb5084ce0786ebf339363eebf48765640b07"
+    }
+  },
+  "cases": [
+    {
+      "case": "original 2.47 resources to BIN",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 3375,
+        "camera_io": false,
+        "hardware_acceptance": "pending"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 12,
+        "derived_icons": 12,
+        "cp_tables": 6
+      }
+    },
+    {
+      "case": "identical cold boot",
+      "result": {
+        "status": 0,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 822,
+        "camera_io": false,
+        "hardware_acceptance": "pending"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 12,
+        "derived_icons": 12,
+        "cp_tables": 6
+      }
+    },
+    {
+      "case": "different valid BIN",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 3378,
+        "camera_io": false,
+        "hardware_acceptance": "pending"
+      },
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 12,
+        "derived_icons": 12,
+        "cp_tables": 6
+      }
+    },
+    {
+      "case": "image_commit then boot without SD BIN",
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1274,
+        "camera_io": false,
+        "hardware_acceptance": "pending"
+      },
+      "old_or_committed_bytes_exact": true
+    },
+    {
+      "case": "partial_cp then boot without SD BIN",
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1298,
+        "camera_io": false,
+        "hardware_acceptance": "pending"
+      },
+      "old_or_committed_bytes_exact": true
+    },
+    {
+      "case": "committed_cleanup then boot without SD BIN",
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 439,
+        "camera_io": false,
+        "hardware_acceptance": "pending"
+      },
+      "old_or_committed_bytes_exact": true
+    }
+  ],
+  "output_files": {
+    "/usr/share/app/string_arabic_horizontal.uxc": {
+      "bytes": 162020,
+      "sha256": "8f7998ca7cc195408fcf75170e725e530364475200884153055e6b3d99460ee2"
+    },
+    "/usr/share/app/string_arabic_vertical.uxc": {
+      "bytes": 162192,
+      "sha256": "4900666197ce6d9e24eb7e0a65920c9dd5cf17f21eabdb72dc9d1621b52959cc"
+    },
+    "/usr/share/app/string_brazilianportuguese_horizontal.uxc": {
+      "bytes": 122944,
+      "sha256": "2585e5ecdd3c7231b51e41a0f975eb3c65d9913e2005b05ec43c5c828c07d340"
+    },
+    "/usr/share/app/string_brazilianportuguese_vertical.uxc": {
+      "bytes": 123756,
+      "sha256": "c311ef417ecb33f9b81a5ca0e64b35e610b768d3b2f83685c2d4dc91d552b577"
+    },
+    "/usr/share/app/string_bulgarian_horizontal.uxc": {
+      "bytes": 177700,
+      "sha256": "8c8a27a292badb409e5034f4a71c4ad6a9c0066a4ff40a215307591e122b6ac5"
+    },
+    "/usr/share/app/string_bulgarian_vertical.uxc": {
+      "bytes": 179824,
+      "sha256": "8fe9b1eeeccc6300f772fda33239b9ded5df978edcfe4cbb7a27a80d7bca9c8f"
+    },
+    "/usr/share/app/string_canadianfrench_horizontal.uxc": {
+      "bytes": 44540,
+      "sha256": "6061b9ae8fe5fba0564518912ffed95bc48cae8d9344190b159544029da686d0"
+    },
+    "/usr/share/app/string_canadianfrench_vertical.uxc": {
+      "bytes": 35208,
+      "sha256": "d687b934644279fcb0c1140a654f8d026c42e0f1939bf4e8e9521c572cc0ec10"
+    },
+    "/usr/share/app/string_croatian_horizontal.uxc": {
+      "bytes": 119108,
+      "sha256": "32c75c527f72f086d7c7c1b015be3c3f5b06b6ca3ea9ec7d4805534579176dc3"
+    },
+    "/usr/share/app/string_croatian_vertical.uxc": {
+      "bytes": 119820,
+      "sha256": "0aba3cfdcc8190c3f82dab963961eb0e2d152f593d96c956bb95c9abcb3b5cf2"
+    },
+    "/usr/share/app/string_czech_horizontal.uxc": {
+      "bytes": 121840,
+      "sha256": "ccb9295d7cc14a2b34fb3308b93c9fbb2059560a1880023bb567f29615467ef5"
+    },
+    "/usr/share/app/string_czech_vertical.uxc": {
+      "bytes": 122616,
+      "sha256": "ef6706d2c6badfe071af2d637ce4016d399f099cdcadba7c0fddec83a338d1da"
+    },
+    "/usr/share/app/string_danish_horizontal.uxc": {
+      "bytes": 115584,
+      "sha256": "dad49cf3c2de4d6a924d6a23953c9dc8a2b22c1355b871576a28dc94cbb56df2"
+    },
+    "/usr/share/app/string_danish_vertical.uxc": {
+      "bytes": 116040,
+      "sha256": "cf36faffcf33daf8f1a1867acfb920d8d9a7c07c2429e1da4fec722c26de0df4"
+    },
+    "/usr/share/app/string_dutch_horizontal.uxc": {
+      "bytes": 119528,
+      "sha256": "867cb3dac1d922f0b4c494900c01380e443b9cba4fd697782c5a6868fcfb1e3a"
+    },
+    "/usr/share/app/string_dutch_vertical.uxc": {
+      "bytes": 120180,
+      "sha256": "536b40a32ae1153d84da39be42e5505aa2ff5af9897118f204804def982c372b"
+    },
+    "/usr/share/app/string_english_horizontal.uxc": {
+      "bytes": 108932,
+      "sha256": "56ad768dcd0e361bbefc8f5e5655272dc124a9fb02d5aeb2f93e18c898b7c577"
+    },
+    "/usr/share/app/string_english_vertical.uxc": {
+      "bytes": 109384,
+      "sha256": "81690003be7f3e21a16de82977dd3f26aa51fe0ae60432c2774c579e76dcf5b6"
+    },
+    "/usr/share/app/string_finnish_horizontal.uxc": {
+      "bytes": 114892,
+      "sha256": "2415da3bf8ecf2f61202b7b85e20a9ec4930fa0afa492e2008dfd511ff779901"
+    },
+    "/usr/share/app/string_finnish_vertical.uxc": {
+      "bytes": 115728,
+      "sha256": "3a981f050ee580c9bbf3dda7c36bb68ceb553e49a3ae214d3b3fcdacbff25636"
+    },
+    "/usr/share/app/string_french_horizontal.uxc": {
+      "bytes": 130252,
+      "sha256": "1e9bd4d6e2335a70e2144aa160392adb08fdd7d2f606c6b8baf30ad650e5c7f1"
+    },
+    "/usr/share/app/string_french_vertical.uxc": {
+      "bytes": 131468,
+      "sha256": "a38e534a4d5d25dec7919ce5ba1087152e99ffb6787285a2cfe36fc7dfe9f37f"
+    },
+    "/usr/share/app/string_german_horizontal.uxc": {
+      "bytes": 123576,
+      "sha256": "8dda2f660abaebd8ea3f597ba95baba1f33f5d94c8ec8aad5f5c73f0d290aa5e"
+    },
+    "/usr/share/app/string_german_vertical.uxc": {
+      "bytes": 124984,
+      "sha256": "589babe32cea65fcfa80daf39a108c98391b681e10b5d5f654182bb6fac105f9"
+    },
+    "/usr/share/app/string_greek_horizontal.uxc": {
+      "bytes": 192872,
+      "sha256": "dfd2c18eb1adcc0dcb6e7ee11c6eb247639bdfd92938e5d7674b218a26950423"
+    },
+    "/usr/share/app/string_greek_vertical.uxc": {
+      "bytes": 194728,
+      "sha256": "2cc4aab782484022c8904a20bbd070fc588b570eac81a9fa83996dabe05a9989"
+    },
+    "/usr/share/app/string_hindi_horizontal.uxc": {
+      "bytes": 238180,
+      "sha256": "e78ca01024283001b83ea2c4f3465c6e86b5f0562f2ede1f9099caa25e27511d"
+    },
+    "/usr/share/app/string_hindi_vertical.uxc": {
+      "bytes": 238408,
+      "sha256": "3de5b8f14f11a1e24de5740c2fd23a91c116456774158793799d3477838b33f3"
+    },
+    "/usr/share/app/string_hungarian_horizontal.uxc": {
+      "bytes": 125764,
+      "sha256": "bfa6fa6778c6de47f434212ab561a14737134b43380b5d773d4f36d35b37a728"
+    },
+    "/usr/share/app/string_hungarian_vertical.uxc": {
+      "bytes": 126908,
+      "sha256": "b50cae46a2509f6ad42fd885ddb6bd8f923d92dc665fe22be7183ccae8ab6bb0"
+    },
+    "/usr/share/app/string_indonesia_horizontal.uxc": {
+      "bytes": 114168,
+      "sha256": "972b7e5dfdd1462b0e4a107ce2ac3041b5dc715113c8d206d1aac0a051a64998"
+    },
+    "/usr/share/app/string_indonesia_vertical.uxc": {
+      "bytes": 114892,
+      "sha256": "16e1bb06437e60e5d307c909986e3abc6850b52b672f27673027708cd0c0e2e1"
+    },
+    "/usr/share/app/string_italian_horizontal.uxc": {
+      "bytes": 123620,
+      "sha256": "bb5eb7c996256559ae23c0eacb90140da91636a9bcdde9208c141c9785db2702"
+    },
+    "/usr/share/app/string_italian_vertical.uxc": {
+      "bytes": 126452,
+      "sha256": "325eec1e1559b1a91a58b3cbed12a1a71c424ec192efe612edc1c11f6a35a70c"
+    },
+    "/usr/share/app/string_japanese_horizontal.uxc": {
+      "bytes": 137324,
+      "sha256": "8b00e08d84e07a433887595b2ddbff861f11b8c2777024019468794e6f0cc520"
+    },
+    "/usr/share/app/string_japanese_vertical.uxc": {
+      "bytes": 137424,
+      "sha256": "9a558d4dc782c7115c96b7c953cc6b4a64bee86c2bca3f06fa937c4ad2befee4"
+    },
+    "/usr/share/app/string_korean_horizontal.uxc": {
+      "bytes": 130868,
+      "sha256": "0d6183034ed6570527bfcdd3505c6654ff140562d7c0d8913eca66c50278bf76"
+    },
+    "/usr/share/app/string_korean_vertical.uxc": {
+      "bytes": 131552,
+      "sha256": "0a9b4c187a81b502ebfc4ac3ae3e86c571d77fe99170a06acacdcf38f65b51af"
+    },
+    "/usr/share/app/string_malay_horizontal.uxc": {
+      "bytes": 112284,
+      "sha256": "dc5b2d690d29d676b31334a04f3ec95e1255178fa01e40416e08b15fe32d8227"
+    },
+    "/usr/share/app/string_malay_vertical.uxc": {
+      "bytes": 112740,
+      "sha256": "e6387f24a2b0a4337dcda268af25bd99849875d47a0339d534aae232990d07ff"
+    },
+    "/usr/share/app/string_norwegian_horizontal.uxc": {
+      "bytes": 112748,
+      "sha256": "aeee03dc2738e4958ead3d3965ec7f5196d116361e127e7d14b3bd795f83c815"
+    },
+    "/usr/share/app/string_norwegian_vertical.uxc": {
+      "bytes": 113012,
+      "sha256": "9f3d2f95dc6b808c4bfa269cb393406feb2ba38ed05055c8b84f74882c7eda15"
+    },
+    "/usr/share/app/string_persian_horizontal.uxc": {
+      "bytes": 171856,
+      "sha256": "13b37b00e31cdcfa7e2d5f87ed42d97bfb29d933652e7fc0ae1a02daaa9186f6"
+    },
+    "/usr/share/app/string_persian_vertical.uxc": {
+      "bytes": 172024,
+      "sha256": "574cc48d2710d10f53485a0a8fbcf0b31f77d3364c700110e9ce75a38a584112"
+    },
+    "/usr/share/app/string_polish_horizontal.uxc": {
+      "bytes": 119340,
+      "sha256": "30e53040e2d0f7d06da48063d22ed703704518a7465e7c50855b3feb9e5cb440"
+    },
+    "/usr/share/app/string_polish_vertical.uxc": {
+      "bytes": 120972,
+      "sha256": "9811b7852b87205fa2be02dc381a8ca3aa6b0bfa188a719364b5b22cce46779b"
+    },
+    "/usr/share/app/string_portuguese_horizontal.uxc": {
+      "bytes": 122024,
+      "sha256": "cf75443828a6df8ad81dbe28bd68b4b17b227a38da29354c0c5544ef4ad7e676"
+    },
+    "/usr/share/app/string_portuguese_vertical.uxc": {
+      "bytes": 123324,
+      "sha256": "d721afe09132009ddf37628753c508128c91f1d1143cdb774b10f472b2a4cfd9"
+    },
+    "/usr/share/app/string_romanian_horizontal.uxc": {
+      "bytes": 123660,
+      "sha256": "06dd679f9be397ac3e15b9cc9de7b0047c0f2695930c0a6c6e2459d9c6d19b9d"
+    },
+    "/usr/share/app/string_romanian_vertical.uxc": {
+      "bytes": 125096,
+      "sha256": "887374072c56a1c1eb723b3be2824ff4103a12c0054f780cc2798f9a677765a1"
+    },
+    "/usr/share/app/string_russian_horizontal.uxc": {
+      "bytes": 177788,
+      "sha256": "15e124052bd7961868a455a03e892508db3d992b9c6844cda482f5867bbabe33"
+    },
+    "/usr/share/app/string_russian_vertical.uxc": {
+      "bytes": 180188,
+      "sha256": "530f3010036b2dbd10818f7b46b2deb55aa713928aa50cf35aaf25dcc8e4c121"
+    },
+    "/usr/share/app/string_simplifiedchinese_horizontal.uxc": {
+      "bytes": 101140,
+      "sha256": "4a1aab3decd23ef6c8b6e2f9c3dddcfe3d350033e08091df3fe77f6e0b27d15d"
+    },
+    "/usr/share/app/string_simplifiedchinese_vertical.uxc": {
+      "bytes": 101232,
+      "sha256": "05bdbc50a30dc9f91b425f637d52a86fa620809cefa6c6449e5b5b60b8e5fe1e"
+    },
+    "/usr/share/app/string_spanish_horizontal.uxc": {
+      "bytes": 122416,
+      "sha256": "51fd55c21e18a669e0cdbee9d837b0c019a537e94f639eb282f21ac9897a3da6"
+    },
+    "/usr/share/app/string_spanish_vertical.uxc": {
+      "bytes": 123948,
+      "sha256": "b16d5b44cd79772d32aa570905c079c4836fb1896717a482d66a8303e2c0f6d4"
+    },
+    "/usr/share/app/string_swedish_horizontal.uxc": {
+      "bytes": 115044,
+      "sha256": "32c8f9763c3055b88334fb99f454bf5b351589175be705ce28c76ccc6e4e9ac9"
+    },
+    "/usr/share/app/string_swedish_vertical.uxc": {
+      "bytes": 116484,
+      "sha256": "9be05afc2080d1b88727875df6d516cb18a1ff8a8012b2e337dc69baf50db2d4"
+    },
+    "/usr/share/app/string_thai_horizontal.uxc": {
+      "bytes": 242512,
+      "sha256": "716186b4e7ab999351a41be19637b8277e56978b8504dd555d64d72675f6f7f2"
+    },
+    "/usr/share/app/string_thai_vertical.uxc": {
+      "bytes": 245352,
+      "sha256": "973cdac3ff8a433e16b9991c4d88ceb1fed4be5107098296b6ee0cb6f4343299"
+    },
+    "/usr/share/app/string_traditionalchinese_horizontal.uxc": {
+      "bytes": 102992,
+      "sha256": "858b109f0e497f3ffbdeddd4d1593359b3f55963c3b8741fd3d93fe2b18220d8"
+    },
+    "/usr/share/app/string_traditionalchinese_vertical.uxc": {
+      "bytes": 102880,
+      "sha256": "cf247a97b8da666f31ff4682226b7ae64abe70528868ba8ae0895c9d7cdcad01"
+    },
+    "/usr/share/app/string_turkish_horizontal.uxc": {
+      "bytes": 116196,
+      "sha256": "e265158026b32c8fc7c73ab251745d53dc06c72235224d3ec0029804cb3263c2"
+    },
+    "/usr/share/app/string_turkish_vertical.uxc": {
+      "bytes": 117400,
+      "sha256": "95bc10fb30ad98a14d505376b862476792e61bf80fda080b254df43a20fd9be8"
+    },
+    "/usr/share/app/string_ukrainian_horizontal.uxc": {
+      "bytes": 177268,
+      "sha256": "477ee809889abf2757afdd18268fdb2f8902050ce5b2dad8bf9913a6b74cbb2c"
+    },
+    "/usr/share/app/string_ukrainian_vertical.uxc": {
+      "bytes": 179972,
+      "sha256": "7240967ed78020168efc8e7aa191ecdb7bf2926a0867b078097065b11a3becad"
+    },
+    "/usr/share/app/string_vietnamese_horizontal.uxc": {
+      "bytes": 130208,
+      "sha256": "15a01fb78fe4151267f97dba03ec872e2a9da914737b5bc77fb57c9aaad62618"
+    },
+    "/usr/share/app/string_vietnamese_vertical.uxc": {
+      "bytes": 131348,
+      "sha256": "bd4dcae31fc04b348c10ae8c689a041cd1549eeae5fc636cbf5a48608ee36b90"
+    },
+    "/usr/share/app/image_00_32_IPSX.uxc": {
+      "bytes": 10099172,
+      "sha256": "52bb5ccb29db0239738565efccfcec8a77255da6653f886202bdd97c1fb01ee2"
+    },
+    "/usr/share/app/image_01_32_IPSX.uxc": {
+      "bytes": 9721316,
+      "sha256": "5213b9a8ff21f79bb6ab3b2373b2d911304b4987ca188c99091a13f44018354c"
+    },
+    "/cp/cpapp-b.bin": {
+      "bytes": 18085024,
+      "sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0"
+    }
+  },
+  "seconds": 20.54385929100681,
+  "camera_io": false,
+  "crc_acceleration": false,
+  "hardware_acceptance": "pending",
+  "limits": [
+    "Linux syscall and Sony VFS behavior are modeled.",
+    "Power-cut tests model completed syscall effects; not torn flash sectors.",
+    "Camera UI caching, privileges, mounted filesystems and cold-boot timing need hardware acceptance."
+  ]
+}

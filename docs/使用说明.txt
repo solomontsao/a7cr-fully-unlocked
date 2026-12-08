@@ -127,3 +127,6 @@ updater 修正
 参考 QAQLeonard/a7c2-tools 的 updater trust、卡升级、恢复及 Mac Terminal 授权设计。
 A7C2 的机型、分区布局和固件资产没有作为 A7CR 目标使用。
 第三方代码、Sony 固件与其他资产保留各自权利，相关声明随包附带。
+
+
+新增 2.48 外置 SD 六槽同步修复：完整说明见 docs/FIRMWARE-2.48-SD.zh-CN.md（仓库路径），下载 https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.48 。原 2.47 存在图像差异；2.48 同步 408 个名称、24 个图标窗口及六张色表。rc4 制卡只复制 DAT，BIN 另复制并回读；更换 BIN 按新说明关机换卡及冷启动核对。真机升级、缓存、实拍与完整恢复待验收。
