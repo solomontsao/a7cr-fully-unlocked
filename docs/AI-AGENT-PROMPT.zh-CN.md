@@ -157,7 +157,7 @@ ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8
    $OfficialDat = '<已核验的BODYDATA-2.01.DAT绝对路径>'
    $NsisCompiler = '<已核验的nsis-3.13\makensis.exe绝对路径>'
    $ReleaseOut = '<全新的构建输出目录绝对路径>'
-   $SourceCommit = '6dd6fcd424c1e0827f7aca4dd9e6a42c9cb98f92'
+   $SourceCommit = '<已核对tag与provenance的一致源码提交；修改后填实际新提交>'
    $env:PYTHONUTF8 = '1'
    $env:PYTHONIOENCODING = 'utf-8'
 
@@ -178,7 +178,7 @@ ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8
    & .\.venv\Scripts\python.exe scripts\finalize_windows_release.py --release-dir $ReleaseOut --commit $SourceCommit
    if ($LASTEXITCODE -ne 0) { throw '发布归档生成失败' }
 
-$SourceCommit 只有在源码保持原基线时才使用上述值。若修改过源码，先记录可追溯的新提交和改动，再填实际构建提交；不得把任意字符串或原始提交当作修改后源码的证明。完整 source ZIP 没有 Git 元数据时，先核对归档哈希和 provenance 的逐文件清单；改动后建立可追溯的新源码记录。
+$SourceCommit 必须替换为本版 tag 与 provenance 核验一致的实际提交。若修改过源码，先记录可追溯的新提交和改动，再填实际构建提交；不得把任意字符串或原始提交当作修改后源码的证明。完整 source ZIP 没有 Git 元数据时，先核对归档哈希和 provenance 的逐文件清单；改动后建立可追溯的新源码记录。
 
 build_windows.py 已执行全套源码测试、PyInstaller 构建、实际 Windows PE 架构检查、冻结引擎自检、真实原厂 DAT 校验、缺失 DAT 拒绝和 GUI/Task Runner 集成检查，随后生成便携包与 NSIS 安装程序。不必在无新改动时重复同一套已通过检查。
 
