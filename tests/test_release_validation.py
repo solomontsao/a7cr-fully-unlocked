@@ -81,7 +81,16 @@ def native(tmp_path, monkeypatch):
                 with pytest.warns(UserWarning, match='Duplicate name'):
                     archive.writestr('result.json', records['result.json'])
             if invalid_validation_path:
-                archive.writestr(invalid_validation_path, 'unexpected')
+                # ZipInfo's constructor normalizes Windows separators. Preserve
+                # the malicious archive spelling so both native readers see it.
+                member = zipfile.ZipInfo('synthetic-invalid-name')
+                member.filename = invalid_validation_path
+                member.orig_filename = invalid_validation_path
+                archive.writestr(member, 'unexpected')
+        if invalid_validation_path:
+            with zipfile.ZipFile(folder / (prefix + '-validation.zip')) as archive:
+                assert any(member.orig_filename == invalid_validation_path
+                           for member in archive.infolist())
         return folder, prefix, platform, provenance['source_tree']
 
     def inspect(prepared):

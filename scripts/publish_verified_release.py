@@ -34,6 +34,8 @@ def require(condition, message):
 def unzip_distribution(archive, folder, expected):
     with zipfile.ZipFile(archive) as source:
         names = source.namelist()
+        require(all(item.orig_filename == item.filename for item in source.infolist()),
+                'Distribution artifact contains a normalized or truncated member name')
         require(len(names) == len(set(names)) and set(names) == expected,
                 'Distribution artifact file set differs')
         for name in names:
@@ -55,7 +57,9 @@ def unzip_distribution(archive, folder, expected):
 def inspect_native(folder, prefix, commit, platform, git_tree):
     with zipfile.ZipFile(folder / (prefix + '-validation.zip')) as validation:
         names = validation.namelist()
-        require(len(names) == len(set(names)) and all(not PurePosixPath(name).is_absolute()
+        require(len(names) == len(set(names))
+                and all(item.orig_filename == item.filename for item in validation.infolist())
+                and all(not PurePosixPath(name).is_absolute()
                 and '..' not in PurePosixPath(name).parts and '\\' not in name for name in names),
                 'Duplicate or invalid validation archive entries')
         def record(name):
@@ -93,6 +97,8 @@ def inspect_native(folder, prefix, commit, platform, git_tree):
     require(set(provenance['source_tree']) == expected_source, 'Source provenance does not cover the complete pinned source tree')
     with zipfile.ZipFile(folder / (prefix + '-source.zip')) as source:
         require(len(source.namelist()) == len(set(source.namelist())), 'Duplicate source entries')
+        require(all(item.orig_filename == item.filename for item in source.infolist()),
+                'Source archive contains a normalized or truncated member name')
         expected_names = {'A7CR-Firmware-Studio-source/' + name for name in provenance['source_tree']}
         require(set(source.namelist()) == expected_names, 'Source archive/provenance file set differs')
         for name, expected_digest in provenance['source_tree'].items():
