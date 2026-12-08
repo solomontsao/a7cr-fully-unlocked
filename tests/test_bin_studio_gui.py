@@ -2,6 +2,7 @@
 import os
 os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import subprocess
@@ -209,18 +210,22 @@ def test_self_authored_sources_are_valid_for_conversion_module(tmp_path):
 
 
 @pytest.mark.parametrize('output_kind',['directory','file'])
-def test_cli_existing_self_test_output_exits_before_qt_and_preserves_files(tmp_path,output_kind):
+@pytest.mark.parametrize('console_encoding',['utf-8','cp1252'])
+def test_cli_existing_self_test_output_exits_before_qt_and_preserves_files(tmp_path,output_kind,console_encoding):
     output=tmp_path/'中文 existing output'
     if output_kind=='directory':
         output.mkdir();marker=output/'keep.txt'
     else:marker=output
     marker.write_bytes(b'previous evidence must survive')
     before={p.relative_to(tmp_path).as_posix():p.read_bytes() for p in tmp_path.rglob('*') if p.is_file()}
-    environment=dict(os.environ,QT_QPA_PLATFORM='intentionally-missing-self-test-platform',PYTHONUTF8='1')
+    environment=dict(os.environ,QT_QPA_PLATFORM='intentionally-missing-self-test-platform',
+                     PYTHONUTF8='1' if console_encoding=='utf-8' else '0',
+                     PYTHONIOENCODING=console_encoding+':strict')
     result=subprocess.run([sys.executable,'-m','bin_studio','--self-test','--output',str(output)],
                           cwd=Path(__file__).resolve().parents[1],env=environment,
                           capture_output=True,timeout=20)
-    assert result.returncode==2,result.stderr.decode('utf-8',errors='replace')
+    assert result.returncode==2,result.stderr.decode('ascii',errors='replace')
+    assert 'new, nonexistent directory' in result.stderr.decode('ascii')
     assert b'error:' in result.stderr and b'Traceback' not in result.stderr
     assert {p.relative_to(tmp_path).as_posix():p.read_bytes() for p in tmp_path.rglob('*') if p.is_file()}==before
 
@@ -230,6 +235,23 @@ def test_self_test_api_retains_value_error_for_existing_output(tmp_path):
     with pytest.raises(ValueError,match='尚未存在'):
         run_self_test(tmp_path)
     assert not list(tmp_path.iterdir())
+
+
+def test_self_test_cp1252_stdout_supports_chinese_output_directory(tmp_path):
+    output=tmp_path/'中文 self-test output'
+    environment=dict(os.environ,QT_QPA_PLATFORM='offscreen',
+                     PYTHONIOENCODING='cp1252:strict',PYTHONUTF8='0')
+    result=subprocess.run([sys.executable,'-m','bin_studio','--self-test','--output',str(output)],
+                          cwd=Path(__file__).resolve().parents[1],env=environment,
+                          capture_output=True,timeout=60)
+    assert result.returncode==0,result.stderr.decode('ascii',errors='replace')
+    reported=json.loads(result.stdout.decode('ascii'))
+    saved=json.loads((output/'result.json').read_text(encoding='utf-8'))
+    assert reported==saved and reported['ok'] is True
+    assert all(reported['checks'].values())
+    assert Path(reported['export_path'])==(output/'A7CR6.BIN').resolve()
+    assert Path(reported['project_path'])==(output/'project.a7crproject').resolve()
+    assert '中文' in (output/'result.json').read_text(encoding='utf-8')
 
 
 def test_failed_conversion_keeps_unapplied_labels_and_all_slot_bytes(window,tmp_path):

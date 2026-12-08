@@ -766,12 +766,14 @@ def main(argv=None):
         # An expected CLI mistake must exit before Qt is created. An uncaught
         # ValueError would open PyInstaller's windowed exception dialog.
         if args.output.is_symlink() or args.output.exists():
-            parser.error('自测输出必须为尚未存在的新目录')
+            parser.error('--self-test output must be a new, nonexistent directory')
     app=QApplication.instance() or QApplication([sys.argv[0]])
     app.setApplicationName(APP_NAME);app.setOrganizationName('A7CR Research')
     app.setApplicationVersion(__version__)
     if args.self_test:
         result=run_self_test(args.output)
-        if sys.stdout is not None:print(json.dumps(result,ensure_ascii=False))
+        # Redirected Windows stdout may use a legacy code page even when the
+        # UTF-8 result.json file succeeded. JSON escapes keep CLI output safe.
+        if sys.stdout is not None:print(json.dumps(result,ensure_ascii=True))
         return 0 if result['ok'] else 1
     window=StudioWindow();window.show();return app.exec()
