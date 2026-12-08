@@ -1,0 +1,28 @@
+{
+  "schema": "a7cr-251-documentation-publisher-review-v1",
+  "reviewer": "/root/disk2_design_review",
+  "ok": true,
+  "reviewed_helper_sha256": "ef38327e01388a3eb88920313f7f1428708c6d1bea1cc1043cae3fce974f7f9d",
+  "docs_commit_currently_placeholder": true,
+  "checks": [
+    "fixed repository and clean exact DOCS checkout",
+    "original release ID/tag/draft/prerelease",
+    "original eight asset IDs/sizes/digests/states exact",
+    "source tag remains cd14",
+    "only four named Markdown documents plus manifest/checksums in new ZIP",
+    "source hashes and portable output hashes recorded",
+    "ZIP contents verified before upload",
+    "gh upload has no clobber",
+    "new ninth asset server digest and size checked",
+    "final original-eight check repeated after notes edit",
+    "new ninth identity checked again after notes edit",
+    "notes match expected fixed-document-commit text"
+  ],
+  "requested_fix": "Recheck the newly uploaded ninth asset identity after editing release notes, before emitting success receipt. Applied and read back.",
+  "limits": [
+    "static helper review; only parent will execute the publishing action",
+    "DOCS must be replaced by the final immutable commit identity before execution",
+    "actual public ZIP and final nine-asset inventory require independent follow-up"
+  ],
+  "camera_io": false
+}

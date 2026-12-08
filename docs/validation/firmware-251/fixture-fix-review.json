@@ -1,0 +1,38 @@
+{
+  "schema": "a7cr-251-ci-fixture-fix-independent-v1",
+  "ok": true,
+  "source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "old_source_commit": "853231737078566436fd6781a30b3b06463fe212",
+  "tests_collected": 479,
+  "fixture_consumers": 111,
+  "fixture_definition_count": 1,
+  "scope": "session",
+  "definition": "tests/conftest.py",
+  "consumer_modules": [
+    "tests/test_sd_250_251_compatibility.py",
+    "tests/test_sd_diagnostics.py",
+    "tests/test_sd_publication_251.py",
+    "tests/test_sd_runtime.py"
+  ],
+  "runtime_source_unchanged": {
+    "tools/sd_lut/runtime/sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+    "tools/sd_lut/runtime/sync_worker.c": "baac73c0b7145bc01ab5f2aa2aeb37c553cd9be992fe7a585fed218f89e547ca",
+    "tools/sd_lut/runtime/sync_factory.c": "8dd0c7653eeb247202fd0f5fd04bea332d17ba60aef28b5f056d36bbeb6af841",
+    "tools/sd_lut/runtime/languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+    "tools/sd_lut/runtime/link.ld": "211f9719ce9f43d17a90db501c77eddb482b19b343b9ce29a4b001d3b70c7c72",
+    "tools/sd_lut/runtime/build.py": "fd5244ff244a843e3a436768f486ddca8f6b7cb1d6c93cb5f70b203f6696c7d4",
+    "tools/sd_lut/runtime/patch_ap.py": "96091216b5d37e62174a7037fa292e9d8e76f83cf96abfb1bda960c12c46893f",
+    "tools/sd_lut/runtime/emulate.py": "95abb13c3e832feae2738b7719af92c378ac3e646ee7a941dca86a7d3145a71e"
+  },
+  "checks": [
+    "actual pytest collection resolves every consumer to one same FixtureDef object",
+    "session scope",
+    "single definition in tests/conftest.py",
+    "shared configured A7CR_RUNTIME_BUILD path therefore built once per session",
+    "SDK build/oracle imports deferred until fixture use"
+  ],
+  "limits": [
+    "collection is not Windows execution; final CI required"
+  ],
+  "camera_io": false
+}

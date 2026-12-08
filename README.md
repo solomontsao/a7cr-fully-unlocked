@@ -14,6 +14,8 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **[下载 2.51 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.51)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.51-SD.zh-CN.md)** · [日志解析与字段](docs/SD-DIAGNOSTICS.zh-CN.md) · [源码和离线证据](research/sd-lut/2.51/README.md) · [发布验收记录](docs/FIRMWARE-2.51-VALIDATION.zh-CN.md)
 
+三平台最终验证均为 479 项测试与 26 项子测试通过，另有实际资源与恢复专项检查。[文档修订包 r1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/A7CR-2.51-documentation-r1.zip) 同步本页链接的完整指南、日志格式、AI agent 提示词与验收记录，修正 Python 环境和复现输出目录说明；不含固件或程序。原始八项附件保持发布时摘要，离线阅读请以修订包中的说明为准。
+
 以 2.50 为基底，借鉴 d3 的 SD 诊断思路，加入卡根目录 `A7CRSYN.LOG` 与 18 个阶段结果，记录首个失败阶段/目标、原始错误、回滚与挂载恢复结果、BIN 格式/长度/CRC、块及 inode 需求与可用量。配套 ZIP 含 Mac / Windows 可运行的 Python 标准库日志解析工具。
 
 事务、容量公式、70 个资源的硬链接备份、CP 独立备份与最后提交、旧 journal 恢复机制保持不变；v6 的 12 图与 v7 的 24 图继续兼容，默认资源和随包 BIN 与 2.50 逐字节相同。原 32B 结果仍可读。日志仅在事务退出、挂载恢复尝试之后覆盖写出，SD 写入返回错误不改变事务结果；它不是实时掉电日志，旧文件也不能证明本次启动成功。

@@ -1,0 +1,53 @@
+{
+  "schema": "a7cr-251-native-ci-independent-v1",
+  "ok": true,
+  "source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "source_dirty": false,
+  "os": "Darwin",
+  "architecture": "arm64",
+  "python": "3.12.10",
+  "pytest_summary": "479 passed, 26 subtests passed in 86.24s (0:01:26)",
+  "junit_aggregate": {
+    "tests": 505,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "xml_testcase_element_count": 479,
+  "test_files": [
+    "tests/test_firmware.py",
+    "tests/test_sd_250_251_compatibility.py",
+    "tests/test_sd_core_v7.py",
+    "tests/test_sd_diagnostics.py",
+    "tests/test_sd_diagnostics_format.py",
+    "tests/test_sd_factory.py",
+    "tests/test_sd_lut.py",
+    "tests/test_sd_publication.py",
+    "tests/test_sd_publication_249.py",
+    "tests/test_sd_publication_250.py",
+    "tests/test_sd_publication_251.py",
+    "tests/test_sd_runtime.py"
+  ],
+  "worker_code_bytes": 23644,
+  "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+  "ELF_code_equals_BIN": true,
+  "host_PE_machine": null,
+  "host_MachO_cpu_type": "0x100000c",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "windows_access_violation_marker_count": 0,
+  "windows_marker_top_frames": {},
+  "stderr_interpretation": "The fetched stderr file is empty.",
+  "artifact_files_sha256": {
+    "pytest.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pytest.stdout.txt": "f3093b61b5ac505b0bf9754b74cfce9d39ac59c78ef2196297b7cbf2c994c528",
+    "pytest.xml": "d2a7b7722045587591d14d2d8a65065d24da69adfb26749ec4445e17509bf510",
+    "result.json": "0f5913fd0fbb522a8bbfe768822d325632c7f3a701afe1bf1d6837a731a07ddf",
+    "runtime-build/build.json": "c91a25e521ffb1a284e37984c65e057aa5cd1ba6be0d4e8fb6e4b90209461689",
+    "runtime-build/sync-core.dylib": "74e9afca9797eb73b46324e341826e0b1b9f7a36edebce34b4cc3409b308a1d6",
+    "runtime-build/sync-worker.bin": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "runtime-build/sync-worker.elf": "95498b968a8d6011d448c1e874b6e3a6b24a5f5d80be4b37656af4fd83dd2121"
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

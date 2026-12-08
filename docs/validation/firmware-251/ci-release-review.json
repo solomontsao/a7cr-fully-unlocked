@@ -1,0 +1,256 @@
+{
+  "schema": "a7cr-251-independent-ci-release-v1",
+  "ok": true,
+  "scope": "Original eight assets: offline firmware/CI and publication integrity. Documentation-only r1 addendum is reviewed separately; camera acceptance remains pending.",
+  "reviewer": "/root/disk2_design_review",
+  "source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "workflow_run_id": 48130362021,
+  "final_attempt": 2,
+  "workflow_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48130362021",
+  "first_failed_source_commit": "853231737078566436fd6781a30b3b06463fe212",
+  "first_failed_run": 48129186266,
+  "first_failure_fixed": "Duplicate pytest FixtureDefs rebuilt a Windows DLL already loaded by ctypes; one session fixture in conftest.py fixes the shared build. 111 consumers independently resolved to the same FixtureDef.",
+  "macos_allocation_retry": "First allocation cancelled while queued without steps; second attempt executed Mac tests. Windows success was reused from the same commit and original artifact, not counted twice.",
+  "native_platforms": {
+    "macos": {
+      "os": "Darwin",
+      "architecture": "arm64",
+      "python": "3.12.10",
+      "pytest_summary": "479 passed, 26 subtests passed in 86.24s (0:01:26)",
+      "junit_aggregate": {
+        "tests": 505,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "xml_testcase_element_count": 479,
+      "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+      "host_PE_machine": null,
+      "host_MachO_cpu_type": "0x100000c",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "windows_access_violation_marker_count": 0,
+      "windows_marker_top_frames": {}
+    },
+    "windows": {
+      "os": "Windows",
+      "architecture": "AMD64",
+      "python": "3.12.10",
+      "pytest_summary": "479 passed, 26 subtests passed in 91.63s (0:01:31)",
+      "junit_aggregate": {
+        "tests": 505,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "xml_testcase_element_count": 479,
+      "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+      "host_PE_machine": "0x8664",
+      "host_MachO_cpu_type": null,
+      "stderr_bytes": 903499,
+      "stderr_sha256": "5b710e40971e636c93b7db87418d9a954b9d64dbe28a57a514487eaf37bd8adc",
+      "windows_access_violation_marker_count": 217,
+      "windows_marker_top_frames": {
+        "unicorn/unicorn_py3/unicorn.py:831:mem_map": 217
+      }
+    }
+  },
+  "linux": {
+    "platform": "Ubuntu 22.04 / x86_64",
+    "pytest_summary": "479 passed, 26 subtests passed in 93.37s (0:01:33)",
+    "junit_aggregate": {
+      "tests": 505,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_testcase_element_count": 479,
+    "stderr_bytes": 0,
+    "runtime_cases": 33,
+    "legacy_249_cases_included": 5,
+    "diagnostics_cases": 35,
+    "previous_250_compatibility_cases": 5,
+    "ext2_cases": 6,
+    "ext2_isolation_checks": {
+      "created_temporary_image": true,
+      "attached_new_loop": true,
+      "verified_loop_backing": true,
+      "verified_ext2_mount": true,
+      "unmounted": true,
+      "loop_detached": true,
+      "temporary_tree_removed": true
+    },
+    "ext2_script_sha256": "b983787da3a97509acd478fbe3df2a62826b607b0d516c9a118aa037853bb9c4",
+    "crc_acceleration": false
+  },
+  "worker": {
+    "bytes": 23644,
+    "sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "Windows_and_Mac_actual_ELF_code_equals_BIN": true,
+    "Linux_report_compiled_code_bound_to_signed_DAT": true
+  },
+  "firmware": {
+    "dat_bytes": 1140252120,
+    "dat_sha256": "c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+    "plaintext_sha256": "f0f1efb7c7ac1b22da343ec4ef8442a89c81adbda38450c8218e022924672385",
+    "AP_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+    "only_AP_and_partition_checksum_changed": true,
+    "default_71_resources_unchanged": true,
+    "n8_unchanged": true,
+    "original_250_worker_unchanged": true
+  },
+  "release": {
+    "id": 474196232,
+    "tag_name": "firmware-v2.51",
+    "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.51",
+    "draft": false,
+    "prerelease": true,
+    "immutable": false,
+    "published_at": "2026-12-08T19:00:31Z",
+    "tag": {
+      "sha": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+      "type": "commit",
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/cd14a2d4a368d23d7c569e4e154cad181297de14"
+    },
+    "assets": [
+      {
+        "id": 851848167,
+        "name": "A7CR-2.51-research.zip",
+        "size": 1197006,
+        "digest": "sha256:7273707695c8c1af1eee9cdbe9c44513c19a8dde386bca516833bad65657ddba",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/A7CR-2.51-research.zip"
+      },
+      {
+        "id": 851848179,
+        "name": "A7CR-2.51-SD-companion.zip",
+        "size": 45251,
+        "digest": "sha256:b3de12985f9ed190f51e131d3fd277cb3adf5df59e9a91f54343c3fea2a016f8",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/A7CR-2.51-SD-companion.zip"
+      },
+      {
+        "id": 851848168,
+        "name": "A7CR6.BIN",
+        "size": 136026,
+        "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/A7CR6.BIN"
+      },
+      {
+        "id": 851848174,
+        "name": "BODYDATA.DAT",
+        "size": 1140252120,
+        "digest": "sha256:c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/BODYDATA.DAT"
+      },
+      {
+        "id": 851848175,
+        "name": "FIRMWARE-USAGE.zh-CN.md",
+        "size": 21482,
+        "digest": "sha256:73dd7ca7369d11d3bc87157c1ccdb403da88cfa1d126877014592eddace1f304",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/FIRMWARE-USAGE.zh-CN.md"
+      },
+      {
+        "id": 851848217,
+        "name": "PUBLICATION.json",
+        "size": 75588,
+        "digest": "sha256:de380bc108a5b9a060553c314caf221a6c6ff024c4fa95dd3c5c93d1c805be3e",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/PUBLICATION.json"
+      },
+      {
+        "id": 851848218,
+        "name": "SHA256SUMS.txt",
+        "size": 591,
+        "digest": "sha256:60a031aaed3d99c349b569aa2cd250e269de6bc3c755f0b2d63abf2379194ce1",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/SHA256SUMS.txt"
+      },
+      {
+        "id": 851848215,
+        "name": "VALIDATION.zip",
+        "size": 513155,
+        "digest": "sha256:3c348956572f7ed9c668f7e30eb870d90f4613ac425da95a87196755e60d2ddd",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.51/VALIDATION.zip"
+      }
+    ]
+  },
+  "asset_verification": {
+    "server_digests_verified": 8,
+    "non_DAT_assets_independently_downloaded_and_hashed": 7,
+    "DAT_fresh_network_downloaded_by_this_reviewer": false,
+    "DAT_verification": "GitHub server SHA-256 and size equal the complete signed DAT independently reconstructed locally and reconstructed/validated again in Linux CI. No fresh 1.14 GB network re-download is claimed.",
+    "PUBLICATION_receipt_assets": 6,
+    "SHA256SUMS_entries": 7,
+    "VALIDATION_files_byte_exact_to_CI_artifact": 42,
+    "research_files_byte_exact_to_fixed_Git_blobs": 274,
+    "shared_conftest_in_published_research": true,
+    "companion_internal_hashes_match": true,
+    "published_companion_CLI_isolated_import_passed": true
+  },
+  "previous_250": {
+    "tag": {
+      "ref": "refs/tags/firmware-v2.50",
+      "object": {
+        "sha": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/278d6f982a983ee7c09e8c7c0bb1b75fdf110081"
+      }
+    },
+    "release_id": 474057737,
+    "original_assets_unchanged": [
+      {
+        "id": 851410416,
+        "name": "A7CR-2.50-research.zip",
+        "size": 969115,
+        "digest": "sha256:c4cf3b8c8bca3d847ffa730097e9b365eceba026886c273a73b917c24bfb073b"
+      },
+      {
+        "id": 851410413,
+        "name": "A7CR-2.50-SD-companion.zip",
+        "size": 31783,
+        "digest": "sha256:97624e03336a1c504a05348480efb43a1fa8aefa135b00c90823cae05522200b"
+      },
+      {
+        "id": 851410420,
+        "name": "A7CR6.BIN",
+        "size": 136026,
+        "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
+      },
+      {
+        "id": 851410417,
+        "name": "BODYDATA.DAT",
+        "size": 1140252120,
+        "digest": "sha256:0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676"
+      },
+      {
+        "id": 851410414,
+        "name": "FIRMWARE-USAGE.zh-CN.md",
+        "size": 18984,
+        "digest": "sha256:a662768a7036ad4b350114e4c7027cd7fb5fac490819f5b3cd9625bdf25d0625"
+      },
+      {
+        "id": 851410485,
+        "name": "PUBLICATION.json",
+        "size": 8121,
+        "digest": "sha256:e9713057f1466ad65d0a2c26c33daf3884185b99834e55d23e2155df51760422"
+      },
+      {
+        "id": 851410489,
+        "name": "SHA256SUMS.txt",
+        "size": 591,
+        "digest": "sha256:3138fba2b5391cb96420f0483d05f3dc27b2eab27412d793b11d509d0d3c588e"
+      },
+      {
+        "id": 851410497,
+        "name": "VALIDATION.zip",
+        "size": 426544,
+        "digest": "sha256:ef3dc8abb0045bdb5fb955a64fa44a248c752a9751122c5034209956b9744d6a"
+      }
+    ]
+  },
+  "limitations": [
+    "Offline emulator and temporary Linux Ext2 checks are not physical-camera acceptance.",
+    "Windows stderr retains 217 access-violation markers, all top frames in Unicorn mem_map; the process and 479 tests plus 26 subtests completed successfully. The internal exception mechanism is not proven by this review.",
+    "GitHub API immutable is false; fixed tag identity was verified, not a server-enforced immutable-release lock.",
+    "Original guide receives a separate documentation-only r1 addendum; original assets are retained."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

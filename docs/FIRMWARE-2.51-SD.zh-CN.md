@@ -106,7 +106,7 @@ SD 根目录/
 2. 在电脑用配套检查器核验。源码/研究 ZIP 根目录，Mac Python 3.12 示例：
 
 ```sh
-python scripts/inspect_sd_lut.py /实际路径/A7CR6.BIN
+python3.12 scripts/inspect_sd_lut.py /实际路径/A7CR6.BIN
 ```
 
 Windows 使用 `py -3.12 scripts/inspect_sd_lut.py 'E:\实际路径\A7CR6.BIN'`。随包文件可加 `--release` 强制匹配该格式的固定发布 SHA；自定义合法文件不要加此选项。
@@ -114,7 +114,7 @@ Windows 使用 `py -3.12 scripts/inspect_sd_lut.py 'E:\实际路径\A7CR6.BIN'`�
 4. 正常结束本次运行并关机后，用独立读卡器将卡根目录的 **A7CRSYN.LOG** 复制到电脑的新证据目录。不要在相机运行中拔卡。解压 `A7CR-2.51-SD-companion.zip` 到电脑，保持工具目录结构；macOS 使用 Python 3.12，Windows 使用 `py -3.12`：
 
 ```sh
-python scripts/inspect_sd_diagnostics.py /本机证据/A7CRSYN.LOG --bin /本机证据/A7CR6.BIN
+python3.12 scripts/inspect_sd_diagnostics.py /本机证据/A7CRSYN.LOG --bin /本机证据/A7CR6.BIN
 ```
 
 ```powershell
@@ -163,36 +163,60 @@ worker 会先处理未完成事务，再读新 BIN。正常改动前验证全部
 
 ## 7. 配套工具与离线复现
 
-使用固定 `firmware-v2.51` tag 的完整 Git checkout（含 `.git`），Python 3.12 安装固定依赖：
+使用固定 `firmware-v2.51` tag 的完整 Git checkout（含 `.git`），先在该目录创建专用 Python 3.12 虚拟环境。以下环境目录也应使用尚未存在的新目录。示例采用仓库已忽略的 `.venv/` 和 `build/`，避免生成物使后续原生/Ext2/发布检查报告 `source_dirty`；不要把环境或结果另放入未忽略的源码目录。
+
+macOS Terminal：
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python --version
+```
+
+Windows PowerShell：
+
+```powershell
+py -3.12 -m venv .venv
+& .\.venv\Scripts\Activate.ps1
+python --version
+```
+
+本节后续 `python` 均指刚激活的 `.venv` 解释器，确认版本为 3.12 后再继续。若本机策略不允许 PowerShell 激活脚本，可将每条后续命令开头的 `python` 换成 `& .\.venv\Scripts\python.exe`，直接使用同一环境，无需改变系统执行策略。macOS 未激活时对应使用 `.venv/bin/python`。安装固定依赖并运行：
 
 ```sh
 python -m pip install -r requirements-sd-lut.txt
 python scripts/inspect_sd_lut.py research/sd-lut/2.51/sd/A7CR6.BIN --release
-python scripts/verify_sd_lut_native.py --firmware-version 2.51 --output outputs/native-251
-python -m tools.sd_lut.runtime.build --output outputs/runtime-251
+python scripts/verify_sd_lut_native.py --firmware-version 2.51 --output build/native-251
+python -m tools.sd_lut.runtime.build --output build/runtime-251
 python scripts/reconstruct_firmware_251.py --base /已核验2.30/BODYDATA.DAT --output /新目录/BODYDATA.DAT
 ```
 
 研究 ZIP 可独立执行 BIN 检查/导出/打包/绘图、worker 编译和 DAT 重建；`verify_sd_lut_native.py` 与完整 publication preflight 为绑定实际 source_commit，要求 Git checkout。
 
-Windows 可把 `python` 换为 `py -3.12`，路径换为实际目录。Mac 原生检查必须为 arm64，Windows 必须为 AMD64；兼容层不能冒充原生。输出目录必须新建。检查 BIN 本身只需标准库，完整测试/重建需要固定依赖。
+路径须换为本机实际目录。Mac 原生检查必须为 arm64，Windows 必须为 AMD64；兼容层不能冒充原生。输出目录必须新建。检查 BIN 本身只需标准库，完整测试/重建需要上述虚拟环境中的固定依赖；不要改用未安装这些依赖的系统解释器。
 
 配套工具也支持导出和制作新 BIN（所有输出必须是新文件/目录）：
 
 ```sh
-python scripts/inspect_sd_lut.py export research/sd-lut/2.51/sd/A7CR6.BIN outputs/bin-251 --png
-python scripts/inspect_sd_lut.py render research/sd-lut/2.51/sd/A7CR6.BIN outputs/contact-251.png
-python scripts/inspect_sd_lut.py build outputs/bin-251/manifest.json outputs/Custom-A7CR6.BIN --format-version 7
-python scripts/inspect_sd_lut.py validate outputs/Custom-A7CR6.BIN
+python scripts/inspect_sd_lut.py export research/sd-lut/2.51/sd/A7CR6.BIN build/bin-251 --png
+python scripts/inspect_sd_lut.py render research/sd-lut/2.51/sd/A7CR6.BIN build/contact-251.png
+python scripts/inspect_sd_lut.py build build/bin-251/manifest.json build/Custom-A7CR6.BIN --format-version 7
+python scripts/inspect_sd_lut.py validate build/Custom-A7CR6.BIN
 ```
 
 导出 manifest 中每槽含 name、code、table 和 icons.normal/selected/compact/portrait。RAW 可保持像素和字节精确往返；PNG 必须维持原尺寸，默认拒绝不能精确表示的通道值，只有明确使用 `--quantize` 才允许量化。v7 必须提供四张图，不自动用另一视图顶替，不自动绘字或 OCR。若更改图像/名称/表，先由制作者检查槽位语义，再保存新 SHA；工具不直接复制到 SD 或操作相机。PNG/绘图需要固定依赖中的 Pillow，纯检查和 RAW 打包使用标准库。
 
-新 DAT 必须精确等于本页 SHA。重建器以固定公开 2.30 为输入，保留本次签名后的精确字节，不需要也不包含私钥；它不是任意固件签名工具。完整内容和真实资源执行复核可运行：
+新 DAT 必须精确等于本页 SHA。重建器以固定公开 2.30 为输入，保留本次签名后的精确字节，不需要也不包含私钥；它不是任意固件签名工具。
+
+以下 Ext2 与完整 publication preflight 命令**仅在可执行 sudo 的隔离 Linux 测试环境运行**，不在 Mac 或 Windows 终端执行。先在同一干净源码提交下建立并激活 Linux 的专用依赖环境，再运行完整内容和真实资源复核；不要直接复用另一平台的虚拟环境：
 
 ```sh
-sudo "$(command -v python)" scripts/verify_sd_ext2_transactions.py --output /新证据目录/ext2.json
-python scripts/verify_sd_publication_251.py --base-230 /已核验2.30/BODYDATA.DAT --ext2-result /新证据目录/ext2.json --output outputs/preflight-251
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-sd-lut.txt
+mkdir -p build/ext2-251
+sudo "$(command -v python)" scripts/verify_sd_ext2_transactions.py --output build/ext2-251/ext2.json
+python scripts/verify_sd_publication_251.py --base-230 /已核验2.30/BODYDATA.DAT --ext2-result build/ext2-251/ext2.json --output build/preflight-251
 ```
 
 完整 preflight 的 Ext2 子步骤仅限可执行 sudo 的隔离 Linux 测试环境，创建并挂载全新临时镜像，完成后卸载和清理；缺少工具或权限会失败，不能以跳过冒充通过。Mac/Windows 可执行原生测试、BIN 工具、精确重建和独立内容审计；Linux 文件系统证据须来自同一干净提交。上面命令中的 Python 必须属于已安装依赖的环境，输出证据目录必须预先存在且结果文件不存在。此步骤不访问相机。先精确重建已归档的 2.49、2.50 与 2.51，以 2.50 为固件字节比较基底，2.49 只用于绑定历史 worker；**不会用新 runtime 源码重新编译旧 2.49 然后冒称旧验收**。若复现历史 2.47/2.48/2.49/2.50 的原编译，必须使用各自不可变 tag 的源码和对应工具链。

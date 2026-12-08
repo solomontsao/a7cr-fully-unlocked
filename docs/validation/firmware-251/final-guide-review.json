@@ -1,0 +1,203 @@
+{
+  "schema": "a7cr-251-final-guide-review-v1",
+  "ok": true,
+  "result": "passed_after_documentation_amendment",
+  "frozen_source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "reviewed_head_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "document_commit_assignment": "Parent will bind the final documentation commit; reviewed document hashes are authoritative for this review.",
+  "documents": [
+    {
+      "path": "README.md",
+      "sha256": "a908af5e636318de5c9ae47123abef3ec9e8c734cf842fea67a3c4ad9b962ceb",
+      "frozen_sha256": "09fc7c0eb6e24964246106e2af34ebaa6bf5bd073338900c76a06c207eb164e4",
+      "bytes": 12565,
+      "lines": 96,
+      "amended": true
+    },
+    {
+      "path": "docs/FIRMWARE-2.51-SD.zh-CN.md",
+      "sha256": "d8463e68e7c85bb3ec4d18f1170b88f9addebe58fc964114658c88804604b8a5",
+      "frozen_sha256": "32ca16bccf1ca2142b1711c7e6a4163c8de83be2e6a7aff68ab31fddefec083c",
+      "bytes": 22238,
+      "lines": 224,
+      "amended": true
+    },
+    {
+      "path": "docs/SD-DIAGNOSTICS.zh-CN.md",
+      "sha256": "8b2a188cc0f3c1b64927c3c140fde09b1074bb8416aaf027100fa4b0a6719b98",
+      "frozen_sha256": "8b2a188cc0f3c1b64927c3c140fde09b1074bb8416aaf027100fa4b0a6719b98",
+      "bytes": 11142,
+      "lines": 143,
+      "amended": false
+    },
+    {
+      "path": "docs/AI-AGENT-PROMPT.zh-CN.md",
+      "sha256": "a380b88d9748a9243fee84cc793f6e8cb0a97e50c53f6b681ada575baf8854b3",
+      "frozen_sha256": "c1f396e02516c76d1407a77fcc187fc7661d0422e29dd913c57a203d9779ba43",
+      "bytes": 31846,
+      "lines": 239,
+      "amended": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "final_snapshot_not_live_log",
+      "passed": true,
+      "evidence": [
+        "README.md:21",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:126",
+        "docs/SD-DIAGNOSTICS.zh-CN.md:7"
+      ]
+    },
+    {
+      "name": "eighteen_stages_and_error_semantics",
+      "passed": true,
+      "stage_count": 18,
+      "evidence": [
+        "docs/SD-DIAGNOSTICS.zh-CN.md:58",
+        "docs/SD-DIAGNOSTICS.zh-CN.md:112"
+      ]
+    },
+    {
+      "name": "v6_v7_compatibility",
+      "passed": true,
+      "evidence": [
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:50",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:51"
+      ]
+    },
+    {
+      "name": "rc4_copies_dat_only",
+      "passed": true,
+      "evidence": [
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:87",
+        "engine/card.py:80"
+      ]
+    },
+    {
+      "name": "bin_crc_identity_and_cli_exit_codes",
+      "passed": true,
+      "evidence": [
+        "docs/SD-DIAGNOSTICS.zh-CN.md:68",
+        "docs/SD-DIAGNOSTICS.zh-CN.md:70",
+        "tools/sd_lut/diagnostics.py:229",
+        "tools/sd_lut/diagnostics.py:259"
+      ]
+    },
+    {
+      "name": "no_boot_identity_timestamp_or_freshness_claim",
+      "passed": true,
+      "evidence": [
+        "docs/SD-DIAGNOSTICS.zh-CN.md:7",
+        "docs/SD-DIAGNOSTICS.zh-CN.md:137"
+      ]
+    },
+    {
+      "name": "hardware_acceptance_pending",
+      "passed": true,
+      "evidence": [
+        "README.md:23",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:3",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:162"
+      ]
+    },
+    {
+      "name": "explicit_mac_windows_interpreters_and_clean_outputs",
+      "passed": true,
+      "git_ignore_rules": [
+        ".gitignore:6:.venv/\t.venv/probe",
+        ".gitignore:7:build/\tbuild/native-251/probe",
+        ".gitignore:7:build/\tbuild/ext2-251/ext2.json"
+      ],
+      "evidence": [
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:117",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:179",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:184"
+      ]
+    },
+    {
+      "name": "isolated_linux_scope_precedes_ext2_commands",
+      "passed": true,
+      "evidence": [
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:211",
+        "docs/FIRMWARE-2.51-SD.zh-CN.md:218"
+      ]
+    },
+    {
+      "name": "one_complete_copyable_prompt",
+      "passed": true,
+      "opening_line": 5,
+      "closing_line": 237,
+      "body_characters": 17802
+    },
+    {
+      "name": "markdown_links_and_fences",
+      "passed": true,
+      "missing_links": []
+    },
+    {
+      "name": "exact_sdk_io_and_recovery_fields",
+      "passed": true,
+      "observed_sd_io": {
+        "open_result": 0,
+        "write_result": 2147483647,
+        "close_result": 2147483647,
+        "write_result_recorded": false,
+        "close_result_recorded": false
+      },
+      "initial_recovery_status": 0,
+      "evidence": [
+        "docs/AI-AGENT-PROMPT.zh-CN.md:233",
+        "tools/sd_lut/diagnostics.py:190",
+        "tools/sd_lut/diagnostics.py:207"
+      ]
+    },
+    {
+      "name": "new_readme_ci_counts_match_saved_independent_ci_evidence",
+      "passed": true,
+      "evidence": [
+        "docs/validation/firmware-251/ci-release-review.json"
+      ],
+      "scope": "Document consistency against saved independently reviewed evidence; this documentation review did not re-run CI."
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "mac_interpreter",
+      "original_file": "docs/FIRMWARE-2.51-SD.zh-CN.md",
+      "original_lines": [
+        109,
+        117
+      ],
+      "resolution": "Standalone Mac examples use python3.12; full reconstruction explicitly prepares a platform-specific .venv before using its python."
+    },
+    {
+      "id": "sdk_field_wording",
+      "original_file": "docs/AI-AGENT-PROMPT.zh-CN.md",
+      "original_lines": [
+        219
+      ],
+      "resolution": "Uses exact sd_io numeric sentinels, result_recorded booleans and the top-level initial_recovery_status field."
+    },
+    {
+      "id": "generated_paths_keep_checkout_clean",
+      "resolution": "Examples use existing ignored .venv/ and build/ paths instead of introducing untracked environment/output directories."
+    }
+  ],
+  "open_findings": [],
+  "files_edited_by_this_agent": [
+    "docs/FIRMWARE-2.51-SD.zh-CN.md",
+    "docs/AI-AGENT-PROMPT.zh-CN.md"
+  ],
+  "concurrent_document_changes_observed": [
+    "README.md",
+    "docs/FIRMWARE-2.51-VALIDATION.zh-CN.md",
+    "docs/RELEASE-FIRMWARE-2.51.zh-CN.md"
+  ],
+  "runtime_or_tests_changed": false,
+  "tag_or_release_assets_modified_by_this_review": false,
+  "distribution_note": "Documentation revision only; additional documentation ZIP preserves the eight frozen release asset identities.",
+  "scope": "Local consistency review of four documents, Markdown structure/links, ignored output paths, existing ARM64-generated record fields and saved CI count evidence. No firmware rebuild, device operation or remote write.",
+  "camera_io": false,
+  "remote_writes": false
+}

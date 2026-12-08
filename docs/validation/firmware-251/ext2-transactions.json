@@ -1,0 +1,83 @@
+{
+  "schema": "a7cr-ext2-transactions-v1",
+  "ok": true,
+  "platform": "Linux",
+  "block_size": 1024,
+  "camera_io": false,
+  "scope": "Real Linux ext2 filesystem primitives in a fresh temporary image; not ARM worker execution or camera acceptance",
+  "image_bytes": 134217728,
+  "cases": [
+    {
+      "name": "hardlink_preserves_inode_and_payload",
+      "ok": true,
+      "details": {
+        "payload_bytes": 6291789,
+        "payload_allocated_blocks": 6170,
+        "additional_inodes": 0,
+        "additional_payload_blocks": 0,
+        "directory_growth_blocks": 0,
+        "readonly_descriptor_fsync": true
+      }
+    },
+    {
+      "name": "same_inode_rename_is_noop",
+      "ok": true,
+      "details": {
+        "both_names_remain": true,
+        "link_count": 2
+      }
+    },
+    {
+      "name": "rename_preserves_open_old_inode",
+      "ok": true,
+      "details": {
+        "live_is_new_inode": true,
+        "backup_is_old_inode": true,
+        "old_descriptor_reads_original": true
+      }
+    },
+    {
+      "name": "unlink_held_inode_retains_allocation",
+      "ok": true,
+      "details": {
+        "unlinked_inode_still_allocated": true,
+        "retained_blocks": 6170,
+        "free_blocks_increase": 0,
+        "free_inodes_increase": 0
+      }
+    },
+    {
+      "name": "close_held_inode_reclaims_allocation",
+      "ok": true,
+      "details": {
+        "freed_blocks": 6170,
+        "freed_inodes": 1,
+        "new_live_payload_preserved": true
+      }
+    },
+    {
+      "name": "directory_growth_persists_and_reuses",
+      "ok": true,
+      "details": {
+        "entry_count": 1024,
+        "entry_name_bytes": 210,
+        "growth_blocks": 353,
+        "growth_persists_after_unlink": true,
+        "second_cycle_reuses_directory_slots": true,
+        "additional_file_inodes": 0
+      }
+    }
+  ],
+  "isolation": {
+    "created_temporary_image": true,
+    "attached_new_loop": true,
+    "verified_loop_backing": true,
+    "verified_ext2_mount": true,
+    "unmounted": true,
+    "loop_detached": true,
+    "temporary_tree_removed": true
+  },
+  "source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "source_dirty": false,
+  "script_sha256": "b983787da3a97509acd478fbe3df2a62826b607b0d516c9a118aa037853bb9c4"
+}

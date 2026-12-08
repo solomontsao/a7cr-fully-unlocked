@@ -1,0 +1,57 @@
+{
+  "schema": "a7cr-251-native-ci-independent-v1",
+  "ok": true,
+  "source_commit": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+  "source_dirty": false,
+  "os": "Windows",
+  "architecture": "AMD64",
+  "python": "3.12.10",
+  "pytest_summary": "479 passed, 26 subtests passed in 91.63s (0:01:31)",
+  "junit_aggregate": {
+    "tests": 505,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "xml_testcase_element_count": 479,
+  "test_files": [
+    "tests/test_firmware.py",
+    "tests/test_sd_250_251_compatibility.py",
+    "tests/test_sd_core_v7.py",
+    "tests/test_sd_diagnostics.py",
+    "tests/test_sd_diagnostics_format.py",
+    "tests/test_sd_factory.py",
+    "tests/test_sd_lut.py",
+    "tests/test_sd_publication.py",
+    "tests/test_sd_publication_249.py",
+    "tests/test_sd_publication_250.py",
+    "tests/test_sd_publication_251.py",
+    "tests/test_sd_runtime.py"
+  ],
+  "worker_code_bytes": 23644,
+  "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+  "ELF_code_equals_BIN": true,
+  "host_PE_machine": "0x8664",
+  "host_MachO_cpu_type": null,
+  "stderr_bytes": 903499,
+  "stderr_sha256": "5b710e40971e636c93b7db87418d9a954b9d64dbe28a57a514487eaf37bd8adc",
+  "windows_access_violation_marker_count": 217,
+  "windows_marker_top_frames": {
+    "unicorn/unicorn_py3/unicorn.py:831:mem_map": 217
+  },
+  "stderr_interpretation": "These are retained diagnostic messages; passing test process and zero JUnit failures do not mean empty stderr or prove the internal Unicorn exception mechanism.",
+  "artifact_files_sha256": {
+    "pytest.stderr.txt": "5b710e40971e636c93b7db87418d9a954b9d64dbe28a57a514487eaf37bd8adc",
+    "pytest.stdout.txt": "03d13de593cfd8c559a2f599bacf1426e3aef5210662d780fd9d17db249ed471",
+    "pytest.xml": "60bcb8fab47a59d1a75f12a17ecd5f8a44af837b8a821cfc5533cbaa92a4b75c",
+    "result.json": "cf33c8b06acb1f73b165801dab177d45b5410e62de5b9c49bc298e46774366cd",
+    "runtime-build/build.json": "ff3885492abd3fcfa4774a54f8c243eb39fbf50b38927b511e1d5fef5026f8eb",
+    "runtime-build/sync-core.dll": "7d548402c76ff0232263a2c16a95c3c280f95a561b39a1ea40dfe89721e240dd",
+    "runtime-build/sync-core.pdb": "1c6c3dbcad19966f72e29c3f7acce3666cc60bb24dbad65d5a0fff22c233a213",
+    "runtime-build/sync-worker.bin": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "runtime-build/sync-worker.elf": "4eddabd3a63f382a807c440a5e210fa7569641935715836b1b2a603f8df289a5",
+    "runtime-build/sync_core.lib": "74371ea16ddcc2f93c652533f7c164cc8f2881ccc3eb13c1b532e811dc567f85"
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

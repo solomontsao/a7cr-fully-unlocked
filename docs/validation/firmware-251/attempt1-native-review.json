@@ -1,0 +1,62 @@
+{
+  "schema": "a7cr-251-ci-independent-review-v1",
+  "attempt": "initial-source",
+  "source_commit": "853231737078566436fd6781a30b3b06463fe212",
+  "run_id": 48129186266,
+  "native": {
+    "macos": {
+      "artifact_id": 16198172921,
+      "zip_sha256": "70bd12f4cbf9c0f53970a2e505e8dedbe2c3fdbeaab1f7510d88b979330d580b",
+      "archive_bytes": 81471,
+      "junit": {
+        "tests": 505,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "pytest_summary": "479 passed, 26 subtests passed in 83.16s (0:01:23)",
+      "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+      "worker_bytes": 23644,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "windows_exception_markers": {},
+      "result_json_exists": true,
+      "os": "Darwin",
+      "release": "24.6.0",
+      "architecture": "arm64",
+      "python": "3.12.10",
+      "source_commit": "853231737078566436fd6781a30b3b06463fe212",
+      "source_dirty": false,
+      "firmware_version": "2.51",
+      "test_count_source": "JUnit testsuite aggregate attributes, including subtests"
+    },
+    "windows": {
+      "artifact_id": 16199545622,
+      "zip_sha256": "8efd4551b665eadf64c8ec61602bf9538d71ac5c6668e5fa62f2167fbc273a88",
+      "archive_bytes": 347273,
+      "junit": {
+        "tests": 505,
+        "errors": 105,
+        "failures": 0,
+        "skipped": 0
+      },
+      "pytest_summary": "374 passed, 105 errors, 26 subtests passed in 68.12s (0:01:08)",
+      "worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+      "worker_bytes": 23644,
+      "stderr_bytes": 83670,
+      "stderr_sha256": "0d48610f4f28ae41ae9b7cac4b727b56509e26683dce6e6c24bc46d5f7fe587c",
+      "windows_exception_markers": {
+        "Windows fatal exception: access violation": 20
+      },
+      "result_json_exists": false,
+      "setup_failure_evidence": [
+        "lld-link: error: failed to write output 'D:\\a\\a7cr-fully-unlocked\\a7cr-fully-unlocked\\validation-native-251\\runtime-build\\sync-core.dll': Permission denied"
+      ]
+    }
+  },
+  "publish_job": "skipped",
+  "ok": false,
+  "reason": "Windows native fixture setup attempted to rebuild a loaded sync-core.dll; 105 setup errors. This is not a passing run.",
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}
