@@ -32,7 +32,7 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
                            if sys.platform == 'win32' else '/usr/bin:/bin:/usr/sbin:/sbin')
     with tempfile.TemporaryDirectory(prefix='binstudio-empty-cwd-') as empty:
         command([executable, '--self-test', '--output', output], evidence, 'frozen-self-test',
-                timeout=1200, env=environment, cwd=empty)
+                timeout=180, env=environment, cwd=empty)
         report = json.loads((output / 'result.json').read_text(encoding='utf-8'))
         require(report.get('ok') is True and report.get('app_version') == VERSION,
                 'Frozen GUI did not report this app version successfully')
@@ -63,13 +63,14 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
                                   cwd=empty, env=environment, capture_output=True, timeout=90)
         (evidence / 'existing-output.stdout.txt').write_bytes(repeated.stdout)
         (evidence / 'existing-output.stderr.txt').write_bytes(repeated.stderr)
-        require(repeated.returncode != 0 and snapshot(output) == before,
+        require(repeated.returncode == 2 and snapshot(output) == before,
                 'Existing self-test evidence was overwritten or silently accepted')
     result = {'ok': True, 'source_commit': source_commit, 'gui_checks': checks,
               'frozen': True, 'build_info': identity, 'qt_platform': report['qt_platform'], 'screenshot_dimensions': dimensions,
               'export_format': parsed.format_version, 'export_bytes': len(data),
               'export_sha256': digest(output / 'A7CR6.BIN'), 'project_roundtrip_byte_exact': True,
-              'existing_output_preserved': True, 'empty_cwd_and_clean_environment': True,
+              'existing_output_preserved': True, 'existing_output_exit_code': repeated.returncode,
+              'empty_cwd_and_clean_environment': True,
               'camera_io': False, 'hardware_acceptance': 'pending'}
     save(evidence / 'result.json', result)
     return result

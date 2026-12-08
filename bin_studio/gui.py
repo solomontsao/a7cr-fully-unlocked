@@ -763,6 +763,10 @@ def main(argv=None):
     args=parser.parse_args(argv)
     if args.self_test:
         if args.output is None:parser.error('--self-test requires --output')
+        # An expected CLI mistake must exit before Qt is created. An uncaught
+        # ValueError would open PyInstaller's windowed exception dialog.
+        if args.output.is_symlink() or args.output.exists():
+            parser.error('自测输出必须为尚未存在的新目录')
     app=QApplication.instance() or QApplication([sys.argv[0]])
     app.setApplicationName(APP_NAME);app.setOrganizationName('A7CR Research')
     app.setApplicationVersion(__version__)

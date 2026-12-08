@@ -38,6 +38,7 @@ Function .onInit
   ${EndIf}
 FunctionEnd
 Function RequireEmptyInstallDirectory
+  ClearErrors
   FindFirst $0 $1 "$INSTDIR\*.*"
   ${IfNot} ${Errors}
     directory_loop:
@@ -49,6 +50,7 @@ Function RequireEmptyInstallDirectory
         SetErrorLevel 1
         Abort
       ${EndIf}
+      ClearErrors
       FindNext $0 $1
       IfErrors directory_done directory_loop
     directory_done:

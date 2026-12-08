@@ -75,7 +75,7 @@ def inspect_native(folder, label, commit, git_tree):
                 and REQUIRED_GUI_CHECKS <= set(frozen['gui_checks'])
                 and all(x is True for x in frozen['gui_checks'].values())
                 and frozen['project_roundtrip_byte_exact'] is True
-                and frozen['existing_output_preserved'] is True
+                and frozen['existing_output_preserved'] is True and frozen['existing_output_exit_code'] == 2
                 and frozen['empty_cwd_and_clean_environment'] is True
                 and frozen['build_info']['source_commit']==commit and frozen['build_info']['app_version']==VERSION
                 and frozen['build_info']['platform']==label and frozen['build_info']['source_dirty'] is False

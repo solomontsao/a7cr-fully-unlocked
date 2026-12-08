@@ -44,8 +44,26 @@ def save(path, value):
 def command(argv, evidence, name, *, expected=0, timeout=600, env=None, cwd=None):
     evidence = Path(evidence); evidence.mkdir(parents=True, exist_ok=True)
     args = [str(item) for item in argv]
-    result = subprocess.run(args, cwd=cwd or ROOT, env=env,
-                            capture_output=True, timeout=timeout)
+    try:
+        result = subprocess.run(args, cwd=cwd or ROOT, env=env,
+                                capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        # subprocess.run kills/waits its own child on timeout. Preserve evidence
+        # before raising; never dismiss or modify any desktop dialog.
+        (evidence / (name + '.stdout.txt')).write_bytes(exc.stdout or b'')
+        (evidence / (name + '.stderr.txt')).write_bytes(exc.stderr or b'')
+        failure = {'argv': args, 'returncode': None, 'expected': expected, 'ok': False,
+                   'error': 'timeout', 'timeout_seconds': timeout}
+        if sys.platform == 'win32':
+            try:
+                from PIL import ImageGrab
+                screenshot = evidence / (name + '.timeout.png')
+                ImageGrab.grab(all_screens=True).save(screenshot)
+                failure['desktop_screenshot'] = screenshot.name
+            except Exception as capture_error:
+                failure['desktop_screenshot_error'] = type(capture_error).__name__ + ': ' + str(capture_error)
+        save(evidence / (name + '.json'), failure)
+        raise RuntimeError(f'{name} timed out after {timeout} seconds; partial diagnostics were preserved') from exc
     (evidence / (name + '.stdout.txt')).write_bytes(result.stdout)
     (evidence / (name + '.stderr.txt')).write_bytes(result.stderr)
     save(evidence / (name + '.json'), {'argv': args, 'returncode': result.returncode,

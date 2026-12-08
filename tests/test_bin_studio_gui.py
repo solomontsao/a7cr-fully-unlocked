@@ -4,6 +4,8 @@ os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
 
 from pathlib import Path
 from types import SimpleNamespace
+import subprocess
+import sys
 import threading
 import time
 
@@ -204,6 +206,30 @@ def test_self_authored_sources_are_valid_for_conversion_module(tmp_path):
     assert load_profile(cube).kind=='cube'
     profile=load_profile(dcp)
     assert profile.kind=='dcp' and profile.metadata['bytes']==50
+
+
+@pytest.mark.parametrize('output_kind',['directory','file'])
+def test_cli_existing_self_test_output_exits_before_qt_and_preserves_files(tmp_path,output_kind):
+    output=tmp_path/'中文 existing output'
+    if output_kind=='directory':
+        output.mkdir();marker=output/'keep.txt'
+    else:marker=output
+    marker.write_bytes(b'previous evidence must survive')
+    before={p.relative_to(tmp_path).as_posix():p.read_bytes() for p in tmp_path.rglob('*') if p.is_file()}
+    environment=dict(os.environ,QT_QPA_PLATFORM='intentionally-missing-self-test-platform',PYTHONUTF8='1')
+    result=subprocess.run([sys.executable,'-m','bin_studio','--self-test','--output',str(output)],
+                          cwd=Path(__file__).resolve().parents[1],env=environment,
+                          capture_output=True,timeout=20)
+    assert result.returncode==2,result.stderr.decode('utf-8',errors='replace')
+    assert b'error:' in result.stderr and b'Traceback' not in result.stderr
+    assert {p.relative_to(tmp_path).as_posix():p.read_bytes() for p in tmp_path.rglob('*') if p.is_file()}==before
+
+
+def test_self_test_api_retains_value_error_for_existing_output(tmp_path):
+    from bin_studio.gui import run_self_test
+    with pytest.raises(ValueError,match='尚未存在'):
+        run_self_test(tmp_path)
+    assert not list(tmp_path.iterdir())
 
 
 def test_failed_conversion_keeps_unapplied_labels_and_all_slot_bytes(window,tmp_path):
