@@ -1,0 +1,38 @@
+{
+  "schema": "a7cr-bin-studio-publication-request-v1",
+  "version": "1.0.0-rc1",
+  "tag": "bin-studio-v1.0.0-rc1",
+  "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+  "build_run_id": 48156688236,
+  "artifacts": {
+    "macos": {
+      "id": 16212827583,
+      "name": "bin-studio-macos-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:e499da7f76ee4abdc81493e0d5a993d458e3c6bed9e46833fd5aca881991af5a"
+    },
+    "windows": {
+      "id": 16214462000,
+      "name": "bin-studio-windows-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:57549b40336305d9f4717807a328ea98355b480a11c2746b5aa28bcf73e270bb"
+    }
+  },
+  "reviewers": [
+    "bin_conversion",
+    "bin_desktop",
+    "bin_delivery"
+  ],
+  "review_records": {
+    "bin_conversion": {
+      "path": "docs/validation/bin-studio/native/conversion.json",
+      "sha256": "4f552c2ab8ea23ef3c1671463d1fa31320bd14d48c1964c707337cdda35a947d"
+    },
+    "bin_desktop": {
+      "path": "docs/validation/bin-studio/native/desktop.json",
+      "sha256": "fceb4ec6eed488d379b2373ecd2e37f7f025c36b7277c62d57c0a7fcfd02ac95"
+    },
+    "bin_delivery": {
+      "path": "docs/validation/bin-studio/native/delivery.json",
+      "sha256": "93540cc157bbd2fb660a4a5ca1f742c2eb9035943c6339c8591570097b785019"
+    }
+  }
+}

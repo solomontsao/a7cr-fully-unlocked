@@ -1,0 +1,356 @@
+{
+  "schema": "a7cr-bin-studio-native-review/1",
+  "reviewer": "bin_conversion",
+  "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+  "build_run_id": 48156688236,
+  "artifacts": {
+    "macos": {
+      "id": 16212827583,
+      "name": "bin-studio-macos-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:e499da7f76ee4abdc81493e0d5a993d458e3c6bed9e46833fd5aca881991af5a"
+    },
+    "windows": {
+      "id": 16214462000,
+      "name": "bin-studio-windows-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:57549b40336305d9f4717807a328ea98355b480a11c2746b5aa28bcf73e270bb"
+    }
+  },
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Independent review of exact downloaded native artifacts, source files and actual CUBE/DCP conversion outputs. Native Windows/macOS execution was observed in archived CI evidence; conversion, parsing, project roundtrip, strength and preview verification were independently rerun on the reviewer machine. No physical camera acceptance is implied.",
+  "github_identity_verified": {
+    "run_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48156688236",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "workflow": ".github/workflows/bin-studio.yml",
+    "head_sha": "372855980f69626b60e7e197f259ef3d03733b12",
+    "both_artifact_ids_names_digests_match_github_api": true
+  },
+  "downloaded_artifact_bindings": {
+    "macos": {
+      "sha256": "e499da7f76ee4abdc81493e0d5a993d458e3c6bed9e46833fd5aca881991af5a",
+      "bytes": 66087618,
+      "all_distribution_members_match_downloaded_archive": true,
+      "all_validation_members_match_nested_archive": true,
+      "validation_member_count": 53
+    },
+    "windows": {
+      "sha256": "57549b40336305d9f4717807a328ea98355b480a11c2746b5aa28bcf73e270bb",
+      "bytes": 165831022,
+      "all_distribution_members_match_downloaded_archive": true,
+      "all_validation_members_match_nested_archive": true,
+      "validation_member_count": 58
+    }
+  },
+  "source_identity": {
+    "platforms": {
+      "macos": {
+        "platform": "macOS-arm64",
+        "source_zip_sha256": "62821f8400862b17ce91712b610740749eda423e71eda1fbeb58e4de09c529d0",
+        "source_files_compared_to_git": 67,
+        "source_bytes_sizes_sha256_git_blob_all_match": true,
+        "native_junit": {
+          "tests": 178,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "windows": {
+        "platform": "Windows-x64",
+        "source_zip_sha256": "33856c73894b08d495f89cdd28ca4e7604b7698eb81f74c42dc7c23f46ab887a",
+        "source_files_compared_to_git": 67,
+        "source_bytes_sizes_sha256_git_blob_all_match": true,
+        "native_junit": {
+          "tests": 178,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "both_source_archives_contain_identical_67_file_payloads": true,
+    "source_zip_container_hashes_are_not_claimed_identical": true,
+    "local_reverification_modules_match_reviewed_source": true
+  },
+  "native_conversion_cases": [
+    {
+      "platform": "macos",
+      "artifact_relative_path": "validation/package/frozen/中文 self-test output",
+      "native_qt": "cocoa",
+      "frozen": true,
+      "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "screenshot_saved": true
+      },
+      "existing_output_exit_code": 2,
+      "existing_output_preserved": true,
+      "bin_bytes": 136026,
+      "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "v7_six_slots_24_icons": true,
+      "own_project_rebuilds_own_bin_byte_exact": true,
+      "all_six_exported_tables_equal_preview_tables": true,
+      "unmodified_slots_3_to_6_match_bundled_default": true,
+      "strength_37_percent_reconstructed_from_stored_base_tables": true,
+      "source_inputs": [
+        {
+          "slot": 1,
+          "input": "test.cube",
+          "input_sha256": "7f01745aae028b222b00f9e4c9ff7c2192d09d09eb7e39eaa7a08bae6c373de0",
+          "table_sha256": "f560fc710bbf32c0873ff987402db4a5375921c1386e248c13f239c2a8db9a19",
+          "metrics_exact": true,
+          "table_byte_exact": true,
+          "metrics_absolute_tolerance": 1e-12,
+          "metrics_max_absolute_delta": 0.0
+        },
+        {
+          "slot": 2,
+          "input": "test.dcp",
+          "input_sha256": "601b643254ba7a4f59f9a49ecac8f0c83c3f88b1e6dedad4a3e21899335e50d7",
+          "table_sha256": "fd62e0724dee49216596555a97c62d48bf836e51ec25937de75a3827d7d97f7e",
+          "metrics_exact": true,
+          "table_byte_exact": true,
+          "metrics_absolute_tolerance": 1e-12,
+          "metrics_max_absolute_delta": 0.0
+        }
+      ],
+      "project_file_sha256": "6602619bb64ebb1f71cde87a6323bab88db3ff4ead4e2c561b694bb522b4ce3c"
+    },
+    {
+      "platform": "windows",
+      "artifact_relative_path": "validation/installer/installed-frozen/中文 self-test output",
+      "native_qt": "windows",
+      "frozen": true,
+      "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "screenshot_saved": true
+      },
+      "existing_output_exit_code": 2,
+      "existing_output_preserved": true,
+      "bin_bytes": 136026,
+      "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "v7_six_slots_24_icons": true,
+      "own_project_rebuilds_own_bin_byte_exact": true,
+      "all_six_exported_tables_equal_preview_tables": true,
+      "unmodified_slots_3_to_6_match_bundled_default": true,
+      "strength_37_percent_reconstructed_from_stored_base_tables": true,
+      "source_inputs": [
+        {
+          "slot": 1,
+          "input": "test.cube",
+          "input_sha256": "89253f24c965211fe1de7986605a2ab782b24773c773a8c7ff5fb7bdceb56956",
+          "table_sha256": "f560fc710bbf32c0873ff987402db4a5375921c1386e248c13f239c2a8db9a19",
+          "table_byte_exact": true,
+          "metrics_exact": false,
+          "metrics_absolute_tolerance": 1e-12,
+          "metrics_max_absolute_delta": 2.7755575615628914e-17,
+          "native_metrics": {
+            "max_abs_rgb": 0.013183102435859406,
+            "max_abs_rgb_8bit": 3.3616911211441485,
+            "p95_abs_rgb": 0.001527253879766821,
+            "p95_abs_rgb_8bit": 0.38944973934053934,
+            "rgb_mae": 0.0006031249087446104,
+            "rgb_mae_8bit": 0.15379685172987564,
+            "rgb_rmse": 0.0008008762144744503
+          },
+          "recomputed_metrics": {
+            "rgb_mae": 0.0006031249087446103,
+            "rgb_rmse": 0.0008008762144744502,
+            "p95_abs_rgb": 0.001527253879766821,
+            "max_abs_rgb": 0.013183102435859406,
+            "rgb_mae_8bit": 0.15379685172987562,
+            "p95_abs_rgb_8bit": 0.38944973934053934,
+            "max_abs_rgb_8bit": 3.3616911211441485
+          }
+        },
+        {
+          "slot": 2,
+          "input": "test.dcp",
+          "input_sha256": "601b643254ba7a4f59f9a49ecac8f0c83c3f88b1e6dedad4a3e21899335e50d7",
+          "table_sha256": "fd62e0724dee49216596555a97c62d48bf836e51ec25937de75a3827d7d97f7e",
+          "table_byte_exact": true,
+          "metrics_exact": false,
+          "metrics_absolute_tolerance": 1e-12,
+          "metrics_max_absolute_delta": 6.861178292183467e-14,
+          "native_metrics": {
+            "max_abs_rgb": 0.09243368308907968,
+            "max_abs_rgb_8bit": 23.570589187715317,
+            "p95_abs_rgb": 0.0036586101713944933,
+            "p95_abs_rgb_8bit": 0.9329455937055958,
+            "rgb_mae": 0.0013101624293628408,
+            "rgb_mae_8bit": 0.3340914194875244,
+            "rgb_rmse": 0.002273304682777752
+          },
+          "recomputed_metrics": {
+            "rgb_mae": 0.0013101624293628419,
+            "rgb_rmse": 0.0022733046827777517,
+            "p95_abs_rgb": 0.0036586101713947626,
+            "max_abs_rgb": 0.09243368308907957,
+            "rgb_mae_8bit": 0.3340914194875247,
+            "p95_abs_rgb_8bit": 0.9329455937056644,
+            "max_abs_rgb_8bit": 23.57058918771529
+          }
+        }
+      ],
+      "project_file_sha256": "64c56fc95023f4782086b934f97c50991060dced4833fae73d2cc0d9c8c3098e"
+    },
+    {
+      "platform": "windows",
+      "artifact_relative_path": "validation/package/frozen/中文 self-test output",
+      "native_qt": "windows",
+      "frozen": true,
+      "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "screenshot_saved": true
+      },
+      "existing_output_exit_code": 2,
+      "existing_output_preserved": true,
+      "bin_bytes": 136026,
+      "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "v7_six_slots_24_icons": true,
+      "own_project_rebuilds_own_bin_byte_exact": true,
+      "all_six_exported_tables_equal_preview_tables": true,
+      "unmodified_slots_3_to_6_match_bundled_default": true,
+      "strength_37_percent_reconstructed_from_stored_base_tables": true,
+      "source_inputs": [
+        {
+          "slot": 1,
+          "input": "test.cube",
+          "input_sha256": "89253f24c965211fe1de7986605a2ab782b24773c773a8c7ff5fb7bdceb56956",
+          "table_sha256": "f560fc710bbf32c0873ff987402db4a5375921c1386e248c13f239c2a8db9a19",
+          "table_byte_exact": true,
+          "metrics_exact": false,
+          "metrics_absolute_tolerance": 1e-12,
+          "metrics_max_absolute_delta": 2.7755575615628914e-17,
+          "native_metrics": {
+            "max_abs_rgb": 0.013183102435859406,
+            "max_abs_rgb_8bit": 3.3616911211441485,
+            "p95_abs_rgb": 0.001527253879766821,
+            "p95_abs_rgb_8bit": 0.38944973934053934,
+            "rgb_mae": 0.0006031249087446104,
+            "rgb_mae_8bit": 0.15379685172987564,
+            "rgb_rmse": 0.0008008762144744503
+          },
+          "recomputed_metrics": {
+            "rgb_mae": 0.0006031249087446103,
+            "rgb_rmse": 0.0008008762144744502,
+            "p95_abs_rgb": 0.001527253879766821,
+            "max_abs_rgb": 0.013183102435859406,
+            "rgb_mae_8bit": 0.15379685172987562,
+            "p95_abs_rgb_8bit": 0.38944973934053934,
+            "max_abs_rgb_8bit": 3.3616911211441485
+          }
+        },
+        {
+          "slot": 2,
+          "input": "test.dcp",
+          "input_sha256": "601b643254ba7a4f59f9a49ecac8f0c83c3f88b1e6dedad4a3e21899335e50d7",
+          "table_sha256": "fd62e0724dee49216596555a97c62d48bf836e51ec25937de75a3827d7d97f7e",
+          "table_byte_exact": true,
+          "metrics_exact": false,
+          "metrics_absolute_tolerance": 1e-12,
+          "metrics_max_absolute_delta": 6.861178292183467e-14,
+          "native_metrics": {
+            "max_abs_rgb": 0.09243368308907968,
+            "max_abs_rgb_8bit": 23.570589187715317,
+            "p95_abs_rgb": 0.0036586101713944933,
+            "p95_abs_rgb_8bit": 0.9329455937055958,
+            "rgb_mae": 0.0013101624293628408,
+            "rgb_mae_8bit": 0.3340914194875244,
+            "rgb_rmse": 0.002273304682777752
+          },
+          "recomputed_metrics": {
+            "rgb_mae": 0.0013101624293628419,
+            "rgb_rmse": 0.0022733046827777517,
+            "p95_abs_rgb": 0.0036586101713947626,
+            "max_abs_rgb": 0.09243368308907957,
+            "rgb_mae_8bit": 0.3340914194875247,
+            "p95_abs_rgb_8bit": 0.9329455937056644,
+            "max_abs_rgb_8bit": 23.57058918771529
+          }
+        }
+      ],
+      "project_file_sha256": "64c56fc95023f4782086b934f97c50991060dced4833fae73d2cc0d9c8c3098e"
+    }
+  ],
+  "cross_platform_conversion": {
+    "actual_bin_count": 3,
+    "all_actual_bins_byte_identical": true,
+    "bin_bytes": 136026,
+    "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+    "all_tables_icons_names_and_codes_identical": true,
+    "each_saved_project_roundtrip_byte_exact": true,
+    "windows_portable_and_installed_projects_json_equal": true,
+    "macos_and_windows_projects_json_equal": false,
+    "holdout_metrics_only_absolute_tolerance": 1e-12,
+    "cube_holdout_metrics_max_absolute_difference": 2.7755575615628914e-17,
+    "dcp_holdout_metrics_max_absolute_difference": 6.861178292183467e-14,
+    "tolerance_scope": "Only named final holdout RGB metrics; not all diagnostic fields or project JSON.",
+    "project_differences": {
+      "cube_test_input": {
+        "macos_bytes": 293,
+        "macos_sha256": "7f01745aae028b222b00f9e4c9ff7c2192d09d09eb7e39eaa7a08bae6c373de0",
+        "windows_bytes": 305,
+        "windows_sha256": "89253f24c965211fe1de7986605a2ab782b24773c773a8c7ff5fb7bdceb56956",
+        "same_text_after_crlf_to_lf": true,
+        "description": "Native test fixture creation uses platform line endings. Provenance retains each actual file hash and size; fitted table is byte-identical."
+      },
+      "dcp_clipping_diagnostic": {
+        "macos_count": 59,
+        "windows_count": 61,
+        "components": 13083,
+        "macos_fraction": 0.004509669036153787,
+        "windows_fraction": 0.00466253917297256,
+        "same_clipping_warning": true,
+        "description": "Observed strict 0/1 threshold diagnostic differs by two components. No claim of identical clipping statistics; table, BIN and preview-table bindings are identical."
+      },
+      "floating_fit_diagnostics": "Small platform-dependent floating differences remain in fit/convergence/baseline report fields. Selected smoothness, convergence success, warning lists and quantized tables agree. The project checksum correctly reflects its own complete payload."
+    }
+  },
+  "upstream_crosscheck": {
+    "pinned_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+    "report": "docs/validation/bin-studio/conversion-crosscheck.json",
+    "report_sha256": "f93e10e5775bcb2c5d368a17ac92380584433bf66357a7f12ae24b7a7f1a5201",
+    "reproducer": "docs/validation/bin-studio/compare_upstream_conversion.py",
+    "packing_and_three_synthetic_fits_byte_identical": true,
+    "random_preview_samples": 10000,
+    "preview_max_abs_difference": 0.0,
+    "conversion_and_example_files_unchanged_since_previous_replay": 14,
+    "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805"
+  },
+  "limitations": [
+    "Grid-only 1215-byte model uses the documented provisional BT.601 coordinates and historical A7C II response; this is not a measured A7CR colour calibration.",
+    "DCP support is limited to supported appearance LookTable/ToneCurve content, not the full RAW/sensor calibration pipeline. HDR and unsupported dynamic-range encodings are rejected.",
+    "Synthetic holdout statistics and preview equivalence do not establish physical camera colour fidelity.",
+    "Native test inputs are original synthetic fixtures. Actual user presets and camera loading remain subject to later hardware acceptance."
+  ]
+}

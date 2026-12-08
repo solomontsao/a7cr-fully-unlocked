@@ -1,0 +1,194 @@
+{
+  "schema": "a7cr-bin-studio-native-desktop-review-v1",
+  "reviewer": "bin_desktop",
+  "ok": true,
+  "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+  "build_run_id": 48156688236,
+  "artifacts": {
+    "macos": {
+      "id": 16212827583,
+      "name": "bin-studio-macos-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:e499da7f76ee4abdc81493e0d5a993d458e3c6bed9e46833fd5aca881991af5a"
+    },
+    "windows": {
+      "id": 16214462000,
+      "name": "bin-studio-windows-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:57549b40336305d9f4717807a328ea98355b480a11c2746b5aa28bcf73e270bb"
+    }
+  },
+  "platforms": {
+    "macos": {
+      "platform": "macOS-arm64",
+      "artifact_digest_verified": true,
+      "archive_crc_and_extracted_bytes_verified": true,
+      "distribution_checksums_verified": true,
+      "source_files_compared_to_fixed_git_commit": 67,
+      "source_dirty": false,
+      "tests": {
+        "tests": 178,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "3901d6e8bd0fd6b77a433c5bed2f8162f875f45ab49d731f65cd547893407840",
+      "frozen_gui": {
+        "evidence_prefix": "package/frozen",
+        "frozen": true,
+        "qt_platform": "cocoa",
+        "checks": {
+          "window_created": true,
+          "six_slots_visible": true,
+          "metadata_and_four_icons_updated": true,
+          "cube_conversion_completed": true,
+          "dcp_conversion_completed": true,
+          "failed_import_preserved_slot": true,
+          "project_saved_and_reopened": true,
+          "bin_exported_and_reparsed": true,
+          "preview_rendered": true,
+          "screenshot_saved": true
+        },
+        "process_exit_code": 0,
+        "existing_output_exit_code": 2,
+        "existing_output_preserved": true,
+        "empty_cwd_and_clean_environment": true,
+        "ascii_stdout_matches_utf8_result": true,
+        "chinese_paths_verified": true,
+        "bin_format": 7,
+        "bin_bytes": 136026,
+        "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "project_roundtrip_byte_exact": true,
+        "screenshot_sha256": "a4e2cd6c212431baebefa8eb1e0f4c39bfa02dc186fb32a0b82f4e90290cefec",
+        "screenshot_dimensions": [
+          1040,
+          740
+        ],
+        "screenshot_visually_inspected": true,
+        "record_sha256": "bd4e72c243d4aec882302cf4cea21cbf039a58ab85014ecea706d397ed66d768",
+        "process_record_sha256": "2f9d04373cfbbf40b72c2cdf2b73506c7658b6a095d4eac12e4d416545d22674"
+      },
+      "native_runtime_files": 213,
+      "developer_id_signed": false,
+      "apple_notarized": false,
+      "authenticode_signed": false,
+      "dmg_verified_and_same_tested_app": true,
+      "visual_review": "Inspected actual 1040x740 Cocoa screenshot: Chinese text readable, current TEST short code matches all four views. Compact window scrolls lower slot rows and photo preview; no assertion that all six rows fit simultaneously."
+    },
+    "windows": {
+      "platform": "Windows-x64",
+      "artifact_digest_verified": true,
+      "archive_crc_and_extracted_bytes_verified": true,
+      "distribution_checksums_verified": true,
+      "source_files_compared_to_fixed_git_commit": 67,
+      "source_dirty": false,
+      "tests": {
+        "tests": 178,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "93d15bd7a27d5acf2b290865192b7c18560cddc1eb6389510dd3c82e27a5fb21",
+      "frozen_gui": {
+        "evidence_prefix": "package/frozen",
+        "frozen": true,
+        "qt_platform": "windows",
+        "checks": {
+          "window_created": true,
+          "six_slots_visible": true,
+          "metadata_and_four_icons_updated": true,
+          "cube_conversion_completed": true,
+          "dcp_conversion_completed": true,
+          "failed_import_preserved_slot": true,
+          "project_saved_and_reopened": true,
+          "bin_exported_and_reparsed": true,
+          "preview_rendered": true,
+          "screenshot_saved": true
+        },
+        "process_exit_code": 0,
+        "existing_output_exit_code": 2,
+        "existing_output_preserved": true,
+        "empty_cwd_and_clean_environment": true,
+        "ascii_stdout_matches_utf8_result": true,
+        "chinese_paths_verified": true,
+        "bin_format": 7,
+        "bin_bytes": 136026,
+        "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "project_roundtrip_byte_exact": true,
+        "screenshot_sha256": "4dce13cc631347c0aa18728e52ff88bd8b328664a94bb60aa02d5266ef985d24",
+        "screenshot_dimensions": [
+          1040,
+          749
+        ],
+        "screenshot_visually_inspected": true,
+        "record_sha256": "5d835228179bd7f745198eff9e469b94938e77869abda9ad4ada013c21aeb7fb",
+        "process_record_sha256": "6822fb99607a6f5edd5ebb88ccfcc91cbda7c83803bfd49d98989389ecec4fb5"
+      },
+      "native_runtime_files": 218,
+      "developer_id_signed": false,
+      "apple_notarized": false,
+      "authenticode_signed": false,
+      "portable_payload_matches_tested_files": true,
+      "pe_x64_files_independently_parsed": 218,
+      "installed_gui": {
+        "evidence_prefix": "installer/installed-frozen",
+        "frozen": true,
+        "qt_platform": "windows",
+        "checks": {
+          "window_created": true,
+          "six_slots_visible": true,
+          "metadata_and_four_icons_updated": true,
+          "cube_conversion_completed": true,
+          "dcp_conversion_completed": true,
+          "failed_import_preserved_slot": true,
+          "project_saved_and_reopened": true,
+          "bin_exported_and_reparsed": true,
+          "preview_rendered": true,
+          "screenshot_saved": true
+        },
+        "process_exit_code": 0,
+        "existing_output_exit_code": 2,
+        "existing_output_preserved": true,
+        "empty_cwd_and_clean_environment": true,
+        "ascii_stdout_matches_utf8_result": true,
+        "chinese_paths_verified": true,
+        "bin_format": 7,
+        "bin_bytes": 136026,
+        "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "project_roundtrip_byte_exact": true,
+        "screenshot_sha256": "4dce13cc631347c0aa18728e52ff88bd8b328664a94bb60aa02d5266ef985d24",
+        "screenshot_dimensions": [
+          1040,
+          749
+        ],
+        "screenshot_visually_inspected": true,
+        "record_sha256": "f685f80868a8d1800b56e9f887d7a301766bc4de01a3128aae442a72cbf35db1",
+        "process_record_sha256": "c3faa5f7d9672eb703e1d62362f6ab29a4d8d932942c20e68ad65851c21c0a46"
+      },
+      "installer": {
+        "installed_payload_byte_exact": true,
+        "existing_destination_rejected": true,
+        "registered_installation_elsewhere_rejected": true,
+        "existing_installation_records_preserved": true,
+        "user_file_preserved": true,
+        "registry_and_shortcuts_removed": true,
+        "actual_uninstaller_process_waited": true,
+        "installed_file_count": 408,
+        "record_sha256": "57084d91b3c2b8086ee354d18a723d31c6719c5d402ca4fbd6513d0e18d0fb22",
+        "uninstaller_sha256": "b1e40d48869422d5d3b2ffe6e6ce4ad4b9b49a8c1fba2f54bfd3f68bb0b42270",
+        "review_scope": "Reviewed native CI execution and its fail-closed validator; no separate local Windows execution was claimed."
+      },
+      "visual_review": "Inspected both actual 1040x749 Windows screenshots (portable and installed): Chinese labels, TEST four-view icons, controls and model-preview boundary match. Remaining slot rows and preview use visible scrollbars at this compact screen size."
+    }
+  },
+  "cross_platform_source_tree_identical": true,
+  "cross_platform_selftest_bin_identical": true,
+  "review_summary": "Accepted these exact native artifacts for the offline desktop tool: frozen GUI workflows, real process completion, source/artifact identity, self-contained project/BIN integrity, and recorded user-level Windows installation/uninstallation checks passed.",
+  "limitations": [
+    "Native Windows evidence was produced on Windows Server 2022 x64 CI; this is not an exhaustive Windows 10/11 desktop matrix.",
+    "The Mac binary is arm64 and has ad-hoc signing; it has no Developer ID signature or Apple notarization. Windows binaries are unsigned.",
+    "Screenshots are compact-window evidence; lower rows and photos are accessed through scrollbars.",
+    "DCP/CUBE previews and fitting metrics are offline model approximations, not measured camera color accuracy.",
+    "No camera connection, firmware update, physical SD write, power-loss test, or photographic acceptance occurred in this review."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

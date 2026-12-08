@@ -1,0 +1,235 @@
+{
+  "schema": "a7cr-bin-studio-native-review-v1",
+  "reviewer": "bin_delivery",
+  "source_commit": "372855980f69626b60e7e197f259ef3d03733b12",
+  "build_run_id": 48156688236,
+  "artifacts": {
+    "macos": {
+      "id": 16212827583,
+      "name": "bin-studio-macos-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:e499da7f76ee4abdc81493e0d5a993d458e3c6bed9e46833fd5aca881991af5a"
+    },
+    "windows": {
+      "id": 16214462000,
+      "name": "bin-studio-windows-372855980f69626b60e7e197f259ef3d03733b12",
+      "digest": "sha256:57549b40336305d9f4717807a328ea98355b480a11c2746b5aa28bcf73e270bb"
+    }
+  },
+  "ok": true,
+  "app_version": "1.0.0-rc1",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Independent distribution, source, native identity and installation evidence review; real local rerun of final macOS DMG. Windows execution was observed through the exact native CI evidence; PE resources were parsed independently.",
+  "native": {
+    "macos": {
+      "tests": {
+        "tests": 178,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xml_testcase_elements": 178
+      },
+      "source_files": 67,
+      "native_runtime_files": 213,
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "screenshot_saved": true
+      },
+      "qt_platform": "cocoa",
+      "repeat_output_exit": 2,
+      "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "project_roundtrip_byte_exact": true,
+      "validation_asset": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64-validation.zip"
+    },
+    "windows": {
+      "tests": {
+        "tests": 178,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xml_testcase_elements": 178
+      },
+      "source_files": 67,
+      "native_runtime_files": 218,
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "screenshot_saved": true
+      },
+      "qt_platform": "windows",
+      "repeat_output_exit": 2,
+      "bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "project_roundtrip_byte_exact": true,
+      "validation_asset": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-validation.zip"
+    }
+  },
+  "release_payloads": {
+    "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64.dmg": {
+      "bytes": 65459601,
+      "sha256": "b5f493fc8f3b68eec441048ca9e410c3f224f13ebd3913c4dad9018d2956fb4c"
+    },
+    "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-portable.zip": {
+      "bytes": 94281955,
+      "sha256": "283ec78b0bf47e0cd6d4db206c6a5904b0f7ca568c366f4cf9657fcdac9e95a9"
+    },
+    "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-Setup.exe": {
+      "bytes": 70903660,
+      "sha256": "b023898d76c5829fec9f7af01aa4b01870fe27e71a5731690d6e110bfad22328"
+    }
+  },
+  "source_archive_cross_platform_byte_contents_equal": true,
+  "source_git_blob_count": 67,
+  "macos_second_host_verification": {
+    "ok": true,
+    "artifact_sha256": "e499da7f76ee4abdc81493e0d5a993d458e3c6bed9e46833fd5aca881991af5a",
+    "dmg_sha256": "b5f493fc8f3b68eec441048ca9e410c3f224f13ebd3913c4dad9018d2956fb4c",
+    "read_only_mount_verified": true,
+    "payload_matches_ci_manifest": true,
+    "native_macho_arm64_files": 213,
+    "ad_hoc_signature_verified": true,
+    "actual_frozen_gui_checks": {
+      "window_created": true,
+      "six_slots_visible": true,
+      "metadata_and_four_icons_updated": true,
+      "cube_conversion_completed": true,
+      "dcp_conversion_completed": true,
+      "failed_import_preserved_slot": true,
+      "project_saved_and_reopened": true,
+      "bin_exported_and_reparsed": true,
+      "preview_rendered": true,
+      "screenshot_saved": true
+    },
+    "bin_equal_to_ci": true,
+    "existing_output_exit_code": 2,
+    "volume_detached": true,
+    "developer_id_signed": false,
+    "apple_notarized": false
+  },
+  "windows_independent_pe_readback": {
+    "reader": "pefile 2024.8.26",
+    "application": {
+      "sha256": "2df604a3996bd8460c402c3291c698176a39c3e32130928219683cf31cb6fab7",
+      "bytes": 13084643,
+      "machine": "0x8664",
+      "subsystem": "Windows GUI",
+      "strings": {
+        "ProductName": "A7CR BIN Studio",
+        "FileDescription": "A7CR six-slot BIN authoring tool",
+        "FileVersion": "1.0.0-rc1",
+        "ProductVersion": "1.0.0-rc1",
+        "OriginalFilename": "A7CR BIN Studio.exe"
+      },
+      "manifests": [
+        {
+          "sha256": "abf8f2022f12f350789d961aceaf9ccfd53e7ec58d8c9934cfce77779b4eac11",
+          "requested_execution_level": "asInvoker"
+        }
+      ],
+      "pe_certificate_bytes": 0
+    },
+    "setup": {
+      "sha256": "b023898d76c5829fec9f7af01aa4b01870fe27e71a5731690d6e110bfad22328",
+      "bytes": 70903660,
+      "machine": "0x14c",
+      "subsystem": "Windows GUI",
+      "strings": {
+        "FileDescription": "A7CR six-slot BIN authoring tool",
+        "FileVersion": "1.0.0-rc1",
+        "LegalCopyright": "Third-party notices accompany this application",
+        "ProductName": "A7CR BIN Studio"
+      },
+      "manifests": [
+        {
+          "sha256": "5fa7a92bd0ee4b2d5eb55c7b50427c6ee7fc946b81484a9713f02fc33ede05ae",
+          "requested_execution_level": "asInvoker"
+        }
+      ],
+      "pe_certificate_bytes": 0
+    },
+    "amd64_application_runtime_files": 218,
+    "all_native_binary_hashes_match_ci_package": true,
+    "comment": "The NSIS bootstrap executable is x86 (0x14c), while its packaged application and all 218 native runtime files are AMD64. Both executable manifests request asInvoker."
+  },
+  "windows_actual_signature_queries": {
+    "application": {
+      "file_version": "1.0.0-rc1",
+      "product_name": "A7CR BIN Studio",
+      "authenticode_status": "NotSigned",
+      "signer_present": false,
+      "powershell_version": "5.1.20348.5773",
+      "powershell_home": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+      "security_manifest": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+      "security_module_name": "Microsoft.PowerShell.Security",
+      "security_module_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+      "module_path": "C:\\Users\\runneradmin\\Documents\\WindowsPowerShell\\Modules;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\",
+      "process_execution_policy": "Bypass",
+      "effective_execution_policy": "Bypass"
+    },
+    "setup": {
+      "file_version": "1.0.0-rc1",
+      "product_name": "A7CR BIN Studio",
+      "authenticode_status": "NotSigned",
+      "signer_present": false,
+      "powershell_version": "5.1.20348.5773",
+      "powershell_home": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+      "security_manifest": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+      "security_module_name": "Microsoft.PowerShell.Security",
+      "security_module_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+      "module_path": "C:\\Users\\runneradmin\\Documents\\WindowsPowerShell\\Modules;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\",
+      "process_execution_policy": "Bypass",
+      "effective_execution_policy": "Bypass"
+    },
+    "method": "Fixed system Windows PowerShell 5.1; process-only policy setting, explicit built-in Security module and real Get-AuthenticodeSignature. No global execution policy was changed."
+  },
+  "windows_actual_installation": {
+    "installed_file_count": 408,
+    "payload_byte_exact": true,
+    "unregistered_occupied_directory_rejected": true,
+    "second_registered_install_at_another_empty_directory_rejected": true,
+    "prior_registry_shortcuts_payload_preserved": true,
+    "installed_gui_checks": {
+      "window_created": true,
+      "six_slots_visible": true,
+      "metadata_and_four_icons_updated": true,
+      "cube_conversion_completed": true,
+      "dcp_conversion_completed": true,
+      "failed_import_preserved_slot": true,
+      "project_saved_and_reopened": true,
+      "bin_exported_and_reparsed": true,
+      "preview_rendered": true,
+      "screenshot_saved": true
+    },
+    "installed_gui_normal_exit": 0,
+    "installed_gui_repeated_output_exit": 2,
+    "actual_uninstaller_process_waited": true,
+    "uninstaller_sha256": "b1e40d48869422d5d3b2ffe6e6ce4ad4b9b49a8c1fba2f54bfd3f68bb0b42270",
+    "owned_files_registry_shortcuts_removed": true,
+    "user_created_project_marker_preserved": true
+  },
+  "visual_review": {
+    "macos": "Native Cocoa screenshot and second-host run show readable Chinese controls and matching four-view TEST labels; smaller windows expose scrollable lists and preview.",
+    "windows": "Actual installed Windows GUI screenshot shows readable Chinese controls, all four TEST labels, preview content, export success, and no modal error overlay; slot list and preview scroll at the runner resolution."
+  },
+  "limitations": [
+    "Camera loading, cold starts, labels on the camera and photographic colour remain untested in this review.",
+    "The colour conversion is a bounded grid-only approximation, not full DCP/Adobe RAW reproduction.",
+    "macOS has an ad-hoc signature without Developer ID/notarization; Windows application and Setup are explicitly unsigned.",
+    "Older unsuccessful CI attempts and the earlier local prototype are excluded from this acceptance."
+  ],
+  "findings": []
+}
