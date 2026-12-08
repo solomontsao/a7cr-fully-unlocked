@@ -40,3 +40,5 @@ Windows 旧 jobs 拒绝访问时，**用原用户普通方式启动 rc4**，从�
 Mac 包为 ad-hoc 签名、未 Apple 公证；Windows 包未 Authenticode 签名。内置 Sony 原始 2.01 DAT 与独立发布的研究固件 2.30 未因本轮软件更新而改变。
 
 首轮 Mac 原生包的 DAT 稳定性检查曾阻止发布；原始证据不足以区分身份检查与最终内容复读。本版另增加三项回归及两平台共用的 file_stability 诊断，保留全部严格判断，并要求同一更新源码重新通过两平台验收。首轮失败及后续结果见上述 rc4 验收记录。
+
+最终发布候选固定为 `5597eb186095e1cebbdc67838d828fa598219599`，来自 [run 48046949260](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)，三位智能体已独立验收：Mac 290 passed / 12 skipped，Windows 301 passed / 1 skipped；两边各 105 subtests passed、2 条 vendor 警告，无失败/错误。Mac 实际包含 114 个 arm64 Mach-O、227 项清单，Windows 132 个 AMD64 PE、1,171 文件安装卸载通过。两平台 174 项源树完全一致，包内官方 DAT 的最终身份和完整 SHA/EOF 复读均通过。首轮 Mac 失败原因仍未确定，原证据与后续通过结果一并保留，不以第二轮成功反推原因。

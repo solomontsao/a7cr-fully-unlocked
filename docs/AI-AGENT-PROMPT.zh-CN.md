@@ -19,6 +19,10 @@
 
 两平台版本均为v1.1.0-rc4。读取并保存实际tag commit，与本版validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。各平台本版实际测试数量和环境以同版验证附件为准，不能套用旧版或其他环境的结果。
 
+本版固定tag/source_commit：5597eb186095e1cebbdc67838d828fa598219599
+对应原生CI：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260
+Mac发布前原生结果：macOS15.8.2 arm64/CPython3.12.10，290passed、12skipped、105subtests passed；Windows：Server2022 AMD64/CPython3.12.10，301passed、1skipped、105subtests passed。两平台各2条vendor警告、174项相同source provenance；本机复现仍需实际运行，不照抄通过结论。真实UAC/sudo及本版相机验收未执行。
+
 附件基址：
 https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/v1.1.0-rc4/
 

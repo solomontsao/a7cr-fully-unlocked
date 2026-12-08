@@ -1,0 +1,34 @@
+{
+  "version": "1.1.0-rc4",
+  "tag": "v1.1.0-rc4",
+  "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+  "build_run_id": 48046949260,
+  "reviewers": [
+    "rc4_report_engine",
+    "rc4_report_mac",
+    "rc4_report_windows"
+  ],
+  "approval_scope": "native-software-release-only",
+  "hardware_acceptance": "pending",
+  "artifacts": {
+    "windows": {
+      "id": 16161822529,
+      "digest": "sha256:56c56ef822a4446f6ab318bf536072fe61138c994faab41f47f78d5105774ee2"
+    },
+    "macos": {
+      "id": 16161707529,
+      "digest": "sha256:72ac0c90fe9ee52498eb249c74d12617f0d2b6819a2677d62ae116ee17d51164"
+    }
+  },
+  "review_results": {
+    "rc4_report_engine": "approved: both native runs execute exact report and DAT stability regressions; 174 source entries agree with candidate Git blobs and fixed assets; raw updater and DAT checks unchanged",
+    "rc4_report_mac": "approved: actual frozen engine/DAT final identity and SHA/EOF, 114 arm64 Mach-O, 227 bundle entries, GUI, 15 Terminal checks, signing and mounted DMG contents passed",
+    "rc4_report_windows": "approved: source and frozen ACL recovery, preserved bytes, next ordinary-user task, identity/link/replay rejection, 132 AMD64 PE, 1171 installed files and actual uninstall passed"
+  },
+  "review_receipts": {
+    "final-mac-agent-review.json": "31409c8e5297f0fa4d0cd5b1c3de76ed4c7371fd394687de23a312dfc4370861",
+    "final-engine-agent-review.json": "aa876a17a422a4ccd62a9f79d04d0733f01fad69f3b1da3ffd69aa659f2c84d5",
+    "final-windows-agent-review.json": "d15daa334215b62ed2d91c239af6f2141ddb5811e0f333169b111dd36bea3082"
+  },
+  "first_build_failure": "Preserved in first-build-history.json; exact original cause unknown, no validation check waived. Only the second same-source native build is approved."
+}

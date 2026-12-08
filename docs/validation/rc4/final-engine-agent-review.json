@@ -1,0 +1,144 @@
+{
+  "schema": "a7cr-studio/rc4-final-engine-agent-review/1",
+  "reviewer": "rc4_report_engine",
+  "approved": true,
+  "approval_scope": "Shared engine and report regressions, DAT diagnostic behavior, both native validation receipts, complete cross-platform source provenance for the pinned candidate. Distribution payload validation remains enforced by the publisher.",
+  "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+  "build_run_id": 48046949260,
+  "native_job_ids": {
+    "macos": 147410451803,
+    "windows": 147410452174
+  },
+  "no_blocking_findings_in_review_scope": true,
+  "macos": {
+    "platform": "macOS-arm64",
+    "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+    "git_files_verified": 171,
+    "fixed_assets_verified": 3,
+    "source_provenance_files_verified": 174,
+    "source_provenance_matches_second_git_manifest": true,
+    "local_git_blob_checks": true,
+    "source_tests": {
+      "passed": 290,
+      "skipped": 12,
+      "subtests_passed": 105,
+      "warnings": 2,
+      "junit_declared_total_including_subtests": 407,
+      "junit_testcase_elements": 302
+    },
+    "report_cases_passed": 26,
+    "firmware_diagnostic_cases_passed": [
+      "test_ctime_only_change_before_recheck_retains_failed_identity_evidence",
+      "test_ctime_only_change_after_recheck_retains_successful_digest_evidence",
+      "test_atime_only_change_is_recorded_without_changing_identity_policy"
+    ],
+    "existing_shared_groups_passed": {
+      "firmware": 18,
+      "device": 34,
+      "updater_image": 80
+    },
+    "official_dat_sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+    "official_dat_bytes": 1140252120,
+    "official_dat_identity_checks_matched": true,
+    "official_dat_final_read_matched": true,
+    "diagnostics_identity_policy_unchanged": true,
+    "validation_zip_sha256": "9712c1c2e0d5166f92dfac5d2ff5c50d99d680a1305601d32eb6f9d8c562f934",
+    "validation_zip_entries_verified": 76,
+    "camera_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "windows": {
+    "platform": "Windows-x64",
+    "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+    "source_provenance_files_verified": 174,
+    "source_provenance_matches_macos_and_second_git_manifest": true,
+    "source_tests": {
+      "passed": 301,
+      "skipped": 1,
+      "subtests_passed": 105,
+      "warnings": 2,
+      "junit_testcase_elements": 302
+    },
+    "only_skipped_test": "tests.test_device.DeviceTests.test_backup_file_permissions_and_sudo_owner",
+    "report_cases_passed": 26,
+    "windows_descriptor_report_cases_passed": 6,
+    "firmware_diagnostic_cases_passed": [
+      "test_ctime_only_change_before_recheck_retains_failed_identity_evidence",
+      "test_ctime_only_change_after_recheck_retains_successful_digest_evidence",
+      "test_atime_only_change_is_recorded_without_changing_identity_policy"
+    ],
+    "official_dat_sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+    "official_dat_bytes": 1140252120,
+    "official_dat_identity_checks_matched": true,
+    "official_dat_final_read_matched": true,
+    "validation_zip_sha256": "e1550d126815ea6db654e79209a5329c7c9f2efb57b077d795280c550c536e34",
+    "validation_zip_entries_verified": 86,
+    "native_result_groups_passed": [
+      "result.json",
+      "frozen-entrypoints/result.json",
+      "windows-permissions/result.json",
+      "installer/result.json"
+    ],
+    "camera_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "cross_platform_source_check": {
+    "git_files": 171,
+    "fixed_assets": 3,
+    "provenance_files": 174,
+    "macos_equals_windows": true,
+    "second_git_manifest_and_local_git_blobs_verified": true,
+    "manifest_sha256": "dca4931a6539af25bd4d19222fdbcde63fc2574b3e63698ab795840bab6cf044",
+    "full_source_archives_directly_opened_in_this_review": false
+  },
+  "diagnostic_change_review": {
+    "only_changed_production_source_since_first_candidate": [
+      "engine/firmware.py"
+    ],
+    "unchanged_validation_function_asts": [
+      "_identity",
+      "_container",
+      "_hashes",
+      "_signature",
+      "_header",
+      "_decrypt_validate",
+      "_bcd",
+      "_read",
+      "_require"
+    ],
+    "identity_fields": [
+      "st_dev",
+      "st_ino",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "ctime_check_removed": false,
+    "content_sha_or_eof_check_relaxed": false,
+    "automatic_retry_added": false,
+    "all_three_new_diagnostic_cases_executed_on_both_native_platforms": true,
+    "engine_firmware_sha256": "da91259c221c1d3841c4ec50c88260150fbc592b580e8c08885ff0537254616d",
+    "test_firmware_sha256": "1be4ce2adafb8cef8a8e23fa9f194c4fde1b64965cbe198cf29b48176751187a"
+  },
+  "report_evidence": {
+    "fixture_sha256": "02c4717f51d9d633fa1b769595e138321c9745ea06409473b58c4fef22f45730",
+    "report_document_sha256": "bbd529819f0e0cbe34b590372603b2c76511dbb60a220d1d9b3d8b72e5f95da7",
+    "reproduction_json_sha256": "db53848c95a4e7da29a2014bd3a854e175c49e661c052e304b0e846a5b5b2516",
+    "original_camera_dump_supplied": false,
+    "reported_hash_reconstructed": true,
+    "report_cases_simulate_camera_io": true
+  },
+  "first_failed_candidate": {
+    "source_commit": "5e77223411b77b626c58921b3138bb1a45d698d7",
+    "run_id": 48045006498,
+    "published": false,
+    "macos_failure_preserved": true,
+    "cause": "undetermined: original result does not distinguish either identity comparison from final SHA/EOF re-read",
+    "subsequent_success_does_not_establish_original_failure_cause": true,
+    "first_windows_success_not_used_for_final_approval": true
+  },
+  "camera_io": false,
+  "new_hardware_acceptance": "pending",
+  "real_uac_sudo_dialog_acceptance": "not_performed",
+  "private_paths_or_serials_in_receipt": false
+}

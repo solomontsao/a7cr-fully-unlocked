@@ -59,6 +59,8 @@ GUI 以普通用户运行，设备维护通过可见 UAC 执行。若旧 jobs �
 
 ## 源码与验证
 
+本版最终候选为 [5597eb186095e1cebbdc67838d828fa598219599](https://github.com/solomontsao/a7cr-fully-unlocked/commit/5597eb186095e1cebbdc67838d828fa598219599)，[两平台原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)和三智能体验收通过：Mac **290 passed / 12 skipped**，Windows **301 passed / 1 skipped**，各 **105 subtests passed**。Mac 实际 DMG 与 Windows 1,171 文件安装卸载通过，两平台 174 项源码和固定资产一致。详见验收记录中的原始证据、跳过范围和首轮失败记录。
+
 两平台由同一源码构建。完整平台 source ZIP 包含 Git checkout 省略的三项固定大资产；GitHub 自动生成的 Source code ZIP 不包含它们。构建方法、固定输入和依赖见 [BUILD.md](docs/BUILD.md)。本版原生构建结果、实际测试计数、跳过项及多智能体复核见 [rc4 验收记录](docs/RC4-VALIDATION.zh-CN.md)及同版 validation ZIP。
 
 新 rc4 未进行相机 USB、真实 UAC/sudo 人工交互、卡升级或完整恢复验收。原生 OS 进程与权限测试、模拟协议、报告离线重建和用户历史真机结果均分别标注。[rc3 历史验收](docs/RC3-VALIDATION.zh-CN.md)与既有 Release 保留。

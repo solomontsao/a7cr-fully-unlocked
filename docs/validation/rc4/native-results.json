@@ -1,0 +1,114 @@
+{
+  "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+  "build_run_id": 48046949260,
+  "source_entries": 174,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "platforms": {
+    "macos": {
+      "environment": {
+        "utc": "2026-12-08T11:09:55.979238+00:00",
+        "version": "1.1.0-rc4",
+        "bundle_build_number": "20261208110955",
+        "platform": "macOS-15.8.2-arm64-arm-64bit",
+        "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+        "machine": "arm64",
+        "official_dat_sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+        "source_assets": {
+          "nflasha1.factory.bin": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+          "nflasha1.pin.bin": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3",
+          "official-files.json": "a360357e05e65c6b46f7e7ddd84c797111ba6d3f8879104b2fbcd5b1b5fcba7e",
+          "sony-original-public.pem": "8281413b5607446939613e07d020b2c7d8ee2371349099de56bc8288f7be0a43",
+          "updater-research-pub.pem": "3f573ce926c8d79b243f0b2359716b2fb3a1240d17442216f7ed54378f255313",
+          "workers/updater_dump.so": "42c3436d084f0f29b7b992030156e613a2cf227924a6a1076e1b7e35ee553af1",
+          "workers/updater_write.so": "e5458ce2101dd0438502921c9e5c6e341647e1568ebfd14effbb5263086f87ea"
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "application_signed": "ad-hoc",
+        "apple_notarized": false
+      },
+      "tests": {
+        "passed": 290,
+        "skipped": 12,
+        "subtests_passed": 105,
+        "warnings": 2,
+        "field_report_cases": 26,
+        "new_stability_cases": 3
+      },
+      "package": {
+        "schema": "a7cr-studio/macos-package-validation/1",
+        "ok": true,
+        "utc": "2026-12-08T11:11:49.681430+00:00",
+        "version": "1.1.0-rc4",
+        "platform": "macOS-15.8.2-arm64-arm-64bit",
+        "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+        "architecture": "arm64",
+        "camera_io": false,
+        "usb_device_enumeration": false,
+        "real_sudo_executed": false,
+        "hardware_acceptance": "pending",
+        "application_signed": "ad-hoc",
+        "apple_notarized": false,
+        "dmg_verified": true,
+        "dmg_mounted_files_match": true,
+        "bundle_build_number": "20261208110955",
+        "host_binary_count": 114,
+        "bundle_file_count": 227,
+        "dmg_sha256": "0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d",
+        "dmg_bytes": 1206653832
+      },
+      "official_dat_final_stability": "passed",
+      "evidence_sha256": {
+        "pytest.xml": "346ada994d970dd61ae0d41afd0072b7b879825c5e760986047f7dad815717b8",
+        "provenance.json": "7f52f7357dfb76322d3e6767fe5413d174e0341ca6998f7b590718a4cfda5237",
+        "result.json": "4acf484f5917cca357eefb2be58d0333698cfa9173af0c1d990b1138863de060",
+        "official-dat.json": "a69eab038c7c14ac80706b929d7a99e0ef86932586b6b27ca225c157a2f62588",
+        "terminal-protocol/result.json": "b183ddaf8795c551e33e3e49401fdef6e3fff9a353419be12abb5c4d263badd3"
+      }
+    },
+    "windows": {
+      "environment": {
+        "utc": "2026-12-08T11:10:10.424051+00:00",
+        "version": "1.1.0-rc4",
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "machine": "AMD64",
+        "processor_architecture": "AMD64",
+        "processor_architew6432": null,
+        "python_pe_machine": "AMD64",
+        "official_dat_sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "signed": false
+      },
+      "tests": {
+        "passed": 301,
+        "skipped": 1,
+        "subtests_passed": 105,
+        "warnings": 2,
+        "field_report_cases": 26,
+        "new_stability_cases": 3
+      },
+      "package": {
+        "ok": true,
+        "version": "1.1.0-rc4",
+        "host_binary_count": 132,
+        "package_file_count": 1171,
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "installer_execution": "requires_separate_install_uninstall_test"
+      },
+      "official_dat_final_stability": "passed",
+      "evidence_sha256": {
+        "pytest.xml": "b8e5f6415870d36068864c699087077ddc42f3afff967df10898413fabf40d60",
+        "provenance.json": "a5307c9a0ce566f9a1da0c1a5a8017e8aae9d570f23af8c9c64e6bc821d61c65",
+        "result.json": "09bbf42a60a4e6d41bf0c5f497b4bc1f1ade823a724134458b1148e43f282c20",
+        "packaged-official-dat.stdout.txt": "0b54de68719a9845f5a34fee09333933d4ace653aa5fc2f80f75d4f26bfd88a4",
+        "windows-permissions/result.json": "55717c60b9033b75432c92eb8da27b74a1cc79066ffa7a817b88f5ceb82e9bb7",
+        "frozen-entrypoints/result.json": "a984eae186e9d45e12673044671c88063f6e0608d22eb1d012dd0788cbb6f072",
+        "installer/result.json": "2ccbff0b80660bd7e9327aef99d74963225b7e873a636df9af8d3fa9bdcae627"
+      }
+    }
+  }
+}

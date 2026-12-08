@@ -1,5 +1,31 @@
 # 1.1.0-rc4：Mac / Windows 软件验收范围与证据索引
 
+## 最终候选的实际原生结果
+
+经三位智能体独立审查，以下候选通过软件发布验收：源码 **5597eb186095e1cebbdc67838d828fa598219599**，[原生构建 run 48046949260](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260)。macOS job 147410451803 与 Windows job 147410452174 均为 success，且使用同一源码。候选 tag 与二进制将绑定此提交；本段及审查回执属于构建后文档。
+
+| 项目 | macOS | Windows |
+|---|---|---|
+| 原生环境 | macOS 15.8.2 / arm64 / CPython 3.12.10 | Windows Server 2022 / AMD64 / CPython 3.12.10 |
+| 主测试 | 290 passed、12 Windows 专用项 skipped | 301 passed、1 POSIX 专用项 skipped |
+| 子测试与警告 | 105 passed、2 条 vendor 正则转义警告 | 105 passed、2 条 vendor 正则转义警告 |
+| 报告与新增诊断 | 26 个报告案例及 3 个诊断案例实际通过 | 26 个报告案例、6 个 USB 描述符案例及 3 个诊断案例实际通过 |
+| 程序和包 | 114 个 arm64 Mach-O、227 项包清单、4 页 / 19 按钮 GUI、15 项 Terminal 协议、签名及 DMG 只读挂载内容核对通过 | 132 个 AMD64 PE、源码及冻结 ACL helper、冻结入口、1,171 文件安装卸载与用户数据保留通过 |
+
+两个原生包的官方 DAT 均通过签名、1,113,527 个加密块，以及 file_stability 的前后五项身份和最终新句柄完整 SHA/EOF 检查；两次原始摘要均为 6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128，读取长度均为 1,140,252,120 字节。首轮 Mac 失败在本轮未复现；这不反推首轮根因，也没有移除任何检查。
+
+两平台 174 项源树摘要完全相同，对应 171 个 Git 文件与 3 项固定资产。独立下载的 validation 外层 ZIP SHA/CRC 与其 76 / 86 个文件已逐字节核对。发布器继续对两份完整 distribution 下载、源码 ZIP、全部载荷和 Release 上传结果作核验。
+
+- [机器可读原生结果](validation/rc4/native-results.json)
+- [共享引擎审查回执](validation/rc4/final-engine-agent-review.json)
+- [Mac 审查回执](validation/rc4/final-mac-agent-review.json)
+- [Windows 审查回执](validation/rc4/final-windows-agent-review.json)
+- [绑定不可变 artifact 摘要的发布批准](validation/rc4/release-approval.json)
+
+审批仅覆盖上述候选的原生软件。Windows Server 2022 不冒充用户的 Windows 11 Home 26100；人工 UAC/跨账号 UAC、真实 sudo、相机 I/O、物理冷启动、菜单升级和完整原厂恢复仍待实际验收。上述新结果没有替代用户 rc1 本地补丁的历史实测。
+
+## 构建时保留的范围说明
+
 本文件随候选构建源码保存，说明 rc4 需要核验的内容和证据边界，**不预先宣告两平台原生 CI、安装包或真机验收通过**。本版实际构建提交、CI run、环境、通过/跳过/警告数量和产物摘要，以同版 `*-validation.zip` 为准；构建及发布完成后，将在 main 的本文件补充实际索引。源码归档和 Release tag 仍绑定实际构建提交，后续文档提交不冒充安装包来源。
 
 ## 本轮变化与已完成的报告重建
@@ -54,7 +80,7 @@ Windows 真实受限 token/API 和冻结 helper 检查可以验证本机 ACL 行
 
 本版仍需后续实际确认 USB、两种身份驱动绑定、机身回读、updater 写入、卡升级、物理冷启动、完整恢复及功能检查。Mac 包采用 ad-hoc 签名，未 Apple 公证；Windows 包未 Authenticode 签名。软件构建结果、签名状态和硬件验收分别记录。
 
-## 发布后待补充的实际索引
+## 构建源码中的后续索引约定
 
 构建结束后补充：完整构建提交、两平台 CI run/job、OS/CPU/Python、测试和子测试计数、跳过原因、警告、包清单、平台专项结果、artifact ID 与 digest。发布结束后再补充：实际 tag 指向、Release 附件大小与 SHA、公开下载复核结果。任何尚未完成的步骤保持未完成状态，不使用历史 rc3 记录填充。
 

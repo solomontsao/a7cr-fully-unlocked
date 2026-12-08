@@ -1,0 +1,162 @@
+{
+  "schema": "a7cr-studio/independent-windows-evidence-review/1",
+  "reviewer": "rc4_report_windows",
+  "scope": "Windows native x64 software release for this exact source commit",
+  "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+  "github_run": 48046949260,
+  "github_job": 147410452174,
+  "validation_artifact_id": 16162106078,
+  "validation_archive_sha256": "e1550d126815ea6db654e79209a5329c7c9f2efb57b077d795280c550c536e34",
+  "validation_archive_crc_verified": true,
+  "extracted_evidence_files_compared": 86,
+  "software_release_approved": true,
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10 AMD64",
+  "source_provenance": {
+    "source_files": 174,
+    "git_manifest_files": 171,
+    "fixed_assets": {
+      "AppIcon.icns": "aaac27645aa176932ed0fdbaefc4fa18d2a2bba7d98e2625696eed5a96ec0114",
+      "assets/nflasha1.factory.bin": "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01",
+      "assets/nflasha1.pin.bin": "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3"
+    },
+    "all_hashes_match": true,
+    "git_manifest_sha256": "dca4931a6539af25bd4d19222fdbcde63fc2574b3e63698ab795840bab6cf044"
+  },
+  "tests": {
+    "passed": 301,
+    "subtests_passed": 105,
+    "skipped": 1,
+    "only_skip": "POSIX sudo ownership is not a Windows ACL check",
+    "failed": 0,
+    "vendor_warnings": 2,
+    "new_field_report_passed": 26,
+    "new_usb_identity_passed": 6,
+    "new_file_stability_diagnostics_passed": 3,
+    "diagnostic_test_names": [
+      "test_atime_only_change_is_recorded_without_changing_identity_policy",
+      "test_ctime_only_change_after_recheck_retains_successful_digest_evidence",
+      "test_ctime_only_change_before_recheck_retains_failed_identity_evidence"
+    ]
+  },
+  "permissions": {
+    "checks": [
+      {
+        "name": "source-helper",
+        "passed": true,
+        "files_verified_unchanged": 10,
+        "old_BA_only_acl_denied_restricted_user": true,
+        "repair_outside_locked_tree": true,
+        "outside_link_fixture_same_volume": true,
+        "outside_link_targets_unchanged": true,
+        "next_restricted_user_job_created_and_completed": true,
+        "old_task_replay_rejected": true,
+        "repair_request_replay_rejected": true,
+        "invalid_binding_and_outside_links_rejected_before_acl_change": true
+      },
+      {
+        "name": "frozen-helper",
+        "passed": true,
+        "files_verified_unchanged": 10,
+        "old_BA_only_acl_denied_restricted_user": true,
+        "repair_outside_locked_tree": true,
+        "outside_link_fixture_same_volume": true,
+        "outside_link_targets_unchanged": true,
+        "next_restricted_user_job_created_and_completed": true,
+        "old_task_replay_rejected": true,
+        "repair_request_replay_rejected": true,
+        "invalid_binding_and_outside_links_rejected_before_acl_change": true
+      }
+    ],
+    "actual_uac_dialog_tested": false,
+    "cross_account_uac_tested": false,
+    "frozen_runner_hash_matches_entrypoints_and_pe_inventory": true
+  },
+  "frozen_entrypoints": {
+    "checks_passed": [
+      "runner_selfcheck_roundtrip",
+      "runner_replay_rejected_without_mutation",
+      "runner_bad_sha256_rejected_before_engine",
+      "runner_unknown_command_rejected_before_engine",
+      "gui_starts_offline_with_device_actions_disabled"
+    ],
+    "short_and_long_paths_same_file": true,
+    "executables": {
+      "A7CR Task Runner.exe": {
+        "bytes": 1775565,
+        "sha256": "31af0dc5ef212954fa43b3d4d1ebda5de1f7a06a6b5ca4f361d26ff626ff8742"
+      },
+      "A7CR Firmware Studio.exe": {
+        "bytes": 1950194,
+        "sha256": "da6acb737bdc2ed83d7de08957b532a0307b95b6e329db009813f5c97336445c"
+      },
+      "A7CR Engine.exe": {
+        "bytes": 6613787,
+        "sha256": "df709f59123850cd0c9e5f01caa865e560605f084d3e43b331fa7df995d19c9c"
+      }
+    }
+  },
+  "host_binaries": {
+    "count": 132,
+    "all_amd64": true
+  },
+  "packaged_official_dat": {
+    "model": "ILCE-7CR",
+    "version": "2.01",
+    "kind": "official",
+    "bytes": 1140252120,
+    "sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+    "signature_valid": true,
+    "checksums_valid": true,
+    "file_stability": "passed",
+    "pre_and_post_handle_identity_matched": true,
+    "whole_file_final_reread_bytes": 1140252120,
+    "whole_file_final_reread_sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+    "eof": true,
+    "extra_bytes_read": 0,
+    "validation_scope": [
+      "container_crc32",
+      "rsa_pkcs1_v1_5_sha256",
+      "fdat_block_sums",
+      "fdat_header_crc32",
+      "region_extents",
+      "final_file_sha256"
+    ]
+  },
+  "installer": {
+    "ok": true,
+    "installed_files_verified": 1171,
+    "installed_engine_selfcheck": true,
+    "existing_destination_rejected": true,
+    "uninstalled_package_files": true,
+    "user_file_preserved": true,
+    "job_backup_preserved": true,
+    "registry_removed": true,
+    "shortcuts_removed": true,
+    "original_uninstaller_removed": true,
+    "actual_uninstaller_process_waited": true,
+    "camera_io": false,
+    "hardware_acceptance": "pending",
+    "installer_returncode": 0,
+    "repeat_install_returncode": 1,
+    "uninstaller_returncode": 0
+  },
+  "camera_io": false,
+  "hardware_acceptance": false,
+  "physical_cold_restart_performed": false,
+  "full_factory_201_recovery_performed": false,
+  "limitations": [
+    "Windows Server 2022 native CI does not establish acceptance on the reported Windows 11 Home build 26100.",
+    "No actual UAC dialog or cross-account UAC interaction was tested.",
+    "No physical camera operation, cold restart, firmware update or full factory recovery is accepted by this software review."
+  ],
+  "evidence_sha256": {
+    "pytest.xml": "b8e5f6415870d36068864c699087077ddc42f3afff967df10898413fabf40d60",
+    "provenance.json": "a5307c9a0ce566f9a1da0c1a5a8017e8aae9d570f23af8c9c64e6bc821d61c65",
+    "windows-permissions/result.json": "55717c60b9033b75432c92eb8da27b74a1cc79066ffa7a817b88f5ceb82e9bb7",
+    "frozen-entrypoints/result.json": "a984eae186e9d45e12673044671c88063f6e0608d22eb1d012dd0788cbb6f072",
+    "packaged-official-dat.stdout.txt": "0b54de68719a9845f5a34fee09333933d4ace653aa5fc2f80f75d4f26bfd88a4",
+    "installer/result.json": "2ccbff0b80660bd7e9327aef99d74963225b7e873a636df9af8d3fa9bdcae627",
+    "host-binaries.json": "86a50daa4133c934a898b77b4847a883612d83cc8c648f535f2af751e704a81c"
+  }
+}

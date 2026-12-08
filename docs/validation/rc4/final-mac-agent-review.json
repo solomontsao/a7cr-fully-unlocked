@@ -1,0 +1,96 @@
+{
+  "schema": "a7cr-studio/independent-native-review/1",
+  "reviewer": "rc4_report_mac",
+  "decision": "approved_for_this_macos_native_software_candidate",
+  "source_commit": "5597eb186095e1cebbdc67838d828fa598219599",
+  "version": "1.1.0-rc4",
+  "build_run_id": 48046949260,
+  "macos_job_id": 147410451803,
+  "validation_artifact": {
+    "id": 16162480283,
+    "sha256": "9712c1c2e0d5166f92dfac5d2ff5c50d99d680a1305601d32eb6f9d8c562f934",
+    "zip_crc_verified": true,
+    "extracted_files_equal_archive": true
+  },
+  "evidence_mode": "independent_review_of_actual_native_CI_package_execution_and_source_provenance",
+  "macos": {
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.12.10",
+    "architecture": "arm64",
+    "host_binary_count": 114,
+    "bundle_entries": 227,
+    "source_files_verified": 174,
+    "all_source_sha_match_candidate_git_manifest_plus_fixed_assets": true,
+    "bundled_docs_match_source": true,
+    "commands_expected_exits_passed": true,
+    "dmg_verified": true,
+    "dmg_mounted_readonly": true,
+    "dmg_mounted_files_match": true,
+    "application_signed": "ad-hoc",
+    "apple_notarized": false
+  },
+  "dmg": {
+    "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg",
+    "bytes": 1206653832,
+    "sha256": "0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d",
+    "digest_origin": "actual_native_package_verifier"
+  },
+  "tests": {
+    "passed": 290,
+    "skipped_windows_only": 12,
+    "subtests_passed": 105,
+    "warnings_vendor_syntax": 2,
+    "failed": 0,
+    "field_report_cases_passed": 26,
+    "firmware_tests_passed": 18,
+    "terminal_protocol_checks_passed": 15
+  },
+  "actual_packaged_dat": {
+    "bytes": 1140252120,
+    "sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+    "encrypted_blocks": 1113527,
+    "signature_valid": true,
+    "checksums_valid": true,
+    "file_stability_status": "passed",
+    "strict_pre_and_post_identity_fields_equal": true,
+    "final_unbuffered_sha256_and_exact_length_eof_match": true
+  },
+  "actual_gui": {
+    "tabs": 4,
+    "buttons": 19,
+    "version": "1.1.0-rc4",
+    "device_actions_disabled_without_camera": true,
+    "privilege_requested": false
+  },
+  "reviewed_runtime_sources": {
+    "engine/device.py": "300032a862803aba9d91f7441e1d5d22e18eab69441baf84de4600225acf3710",
+    "engine/updater_image.py": "a9ab792fa7051debaf53fd73318a1501e82e3c8157a9280f747791d420c30c53",
+    "engine/firmware.py": "da91259c221c1d3841c4ec50c88260150fbc592b580e8c08885ff0537254616d",
+    "engine/platform_ops.py": "fcce656b2b344e69ae23eda0fa99aeb0d978fd23e74f699f12c0aed368124779",
+    "ui/App.swift": "61171f9522897c6dfd239afd969cf02d677d16d1a6797f2b8127270fc0770cbf"
+  },
+  "evidence_sha256": {
+    "result.json": "4acf484f5917cca357eefb2be58d0333698cfa9173af0c1d990b1138863de060",
+    "provenance.json": "7f52f7357dfb76322d3e6767fe5413d174e0341ca6998f7b590718a4cfda5237",
+    "official-dat.json": "a69eab038c7c14ac80706b929d7a99e0ef86932586b6b27ca225c157a2f62588",
+    "gui-smoke.json": "1de2685294c371f9dfccfb38e0a8a13b5c5306bf79b448a0ed7879772180ed5a",
+    "pytest.xml": "346ada994d970dd61ae0d41afd0072b7b879825c5e760986047f7dad815717b8",
+    "terminal-protocol/result.json": "b183ddaf8795c551e33e3e49401fdef6e3fff9a353419be12abb5c4d263badd3"
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "real_sudo_interaction_tested": false,
+  "real_UAC_interaction_tested": false,
+  "first_failed_ci": {
+    "run_id": 48045006498,
+    "retained": true,
+    "original_failure_stage_and_root_cause": "undetermined",
+    "metadata_bug_fixed_claim": false,
+    "validation_conditions_waived": false
+  },
+  "publication_conditions": [
+    "Only this exact source commit and matching immutable native artifacts are approved.",
+    "Windows native review and the cross-platform publication gate must also pass for this same source commit.",
+    "No camera upgrade, cold restart or complete factory recovery acceptance is implied."
+  ]
+}
