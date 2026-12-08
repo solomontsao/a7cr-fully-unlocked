@@ -39,7 +39,14 @@ def test_junit_counts_are_read_not_hardcoded(tmp_path):
 @pytest.mark.parametrize('member', ['../escape', '/absolute', 'a/../escape', 'a//normalized', 'a\\b'])
 def test_publisher_rejects_unsafe_zip_names(tmp_path, member):
     path = tmp_path / 'input.zip'
-    with zipfile.ZipFile(path, 'w') as archive: archive.writestr(member, b'never executable')
+    # On Windows ZipInfo normalizes backslashes during *construction*. Craft
+    # raw central/local header bytes so this is actually a malicious input ZIP.
+    recorded = 'a/b' if member == 'a\\b' else member
+    with zipfile.ZipFile(path, 'w') as archive: archive.writestr(recorded, b'never executable')
+    if member == 'a\\b':
+        data = path.read_bytes()
+        assert data.count(b'a/b') == 2
+        path.write_bytes(data.replace(b'a/b', b'a\\b'))
     with zipfile.ZipFile(path) as archive:
         with pytest.raises(ValueError): safe_members(archive)
 
@@ -98,8 +105,12 @@ def test_nsis_manifest_limits_removal_to_known_files(tmp_path):
     (internal/'price$note.txt').write_text('test')
     install,remove=nsis_manifests(app,tmp_path)
     text=remove.read_text(encoding='utf-8-sig')
-    assert text.splitlines()==['Delete "$INSTDIR\\A7CR BIN Studio.exe"',
-        'Delete "$INSTDIR\\_internal\\price$$note.txt"','RMDir "$INSTDIR\\_internal"']
+    lines = text.splitlines()
+    assert set(lines[:-1]) == {'Delete "$INSTDIR\\A7CR BIN Studio.exe"',
+        'Delete "$INSTDIR\\_internal\\price$$note.txt"'}
+    assert len(lines) == 3 and lines[-1] == 'RMDir "$INSTDIR\\_internal"'
+    # Platform-dependent Path ordering may reorder the two files, but every
+    # exact file target must be deleted before the enclosing directory.
     assert 'price$$note.txt' in install.read_text(encoding='utf-8-sig')
     assert nsis_literal('a"$b')=='a$\\"$$b'
     with pytest.raises(ValueError):nsis_literal('a\nb')
