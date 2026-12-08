@@ -53,18 +53,59 @@ def _identity(st) -> tuple:
     return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
 
 
+def _stat_evidence(st) -> dict:
+    """Keep exact integer identity fields; auxiliary metadata is diagnostic only."""
+    return {name: getattr(st, name, None) for name in (
+        "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns",
+        "st_atime_ns", "st_mode", "st_nlink", "st_flags")}
 
-def _recheck_content(stream, size: int, expected_sha256: str) -> None:
+
+def _check_identity(before, original, reopened, evidence: dict, stage: str) -> None:
+    evidence["stage"] = stage
+    matched = _identity(before) == _identity(original) == _identity(reopened)
+    evidence["identity_checks"][stage] = {
+        "before": _stat_evidence(before), "original_handle": _stat_evidence(original),
+        "reopened_handle": _stat_evidence(reopened), "matched": matched}
+    if not matched:
+        evidence.update(status="failed", failure_reason="identity_mismatch")
+    _require(matched, "固件在验证期间发生变化，请重新选择文件")
+
+
+def _recheck_content(stream, size: int, expected_sha256: str,
+                     evidence: dict | None = None) -> None:
     """Re-read a fresh handle, independent of buffered data and cached times."""
+    record = {"expected_sha256": expected_sha256, "expected_bytes": size,
+              "bytes_read": 0, "sha256_of_bytes_read": None, "eof": None,
+              "extra_bytes_read": 0, "complete": False, "matched": False}
+    if evidence is not None:
+        evidence["stage"] = "final_digest"
+        evidence["content_recheck"] = record
     digest = hashlib.sha256()
     stream.seek(0)
     remaining = size
     while remaining:
-        chunk = _read(stream, min(BATCH, remaining))
+        requested = min(BATCH, remaining)
+        chunk = stream.read(requested)
         digest.update(chunk)
+        record["bytes_read"] += len(chunk)
+        if len(chunk) != requested:
+            record.update(sha256_of_bytes_read=digest.hexdigest(),
+                          short_read={"requested": requested, "returned": len(chunk)},
+                          eof=True if not chunk else None)
+            if evidence is not None:
+                evidence.update(status="failed", failure_reason="short_read")
+            _require(False, "文件被截断或读取期间发生变化")
         remaining -= len(chunk)
-    _require(stream.read(1) == b"" and digest.hexdigest() == expected_sha256,
-             "固件在验证期间发生变化，请重新选择文件")
+    extra = stream.read(1)
+    digest.update(extra)
+    record.update(bytes_read=record["bytes_read"] + len(extra),
+                  sha256_of_bytes_read=digest.hexdigest(), eof=extra == b"",
+                  extra_bytes_read=len(extra), complete=extra == b"")
+    record["matched"] = record["eof"] and record["sha256_of_bytes_read"] == expected_sha256
+    if not record["matched"] and evidence is not None:
+        evidence.update(status="failed", failure_reason="trailing_data" if extra else "digest_mismatch")
+    _require(record["matched"], "固件在验证期间发生变化，请重新选择文件")
+
 
 def _bcd(value: int) -> int:
     _require(value >> 4 <= 9 and value & 15 <= 9, "版本号不是有效 BCD 编码")
@@ -242,10 +283,14 @@ def inspect_dat(path: Path, assets: Path) -> dict:
               "validation_scope": ["container_crc32", "rsa_pkcs1_v1_5_sha256",
                                    "fdat_block_sums", "fdat_header_crc32", "region_extents",
                                    "final_file_sha256"],
+              "file_stability": {"status": "pending", "stage": "initial_open",
+                                 "identity_checks": {}, "content_recheck": None},
               "hardware_verified": False, "message": "尚未验证"}
+    stability = result["file_stability"]
     try:
         with path.open("rb") as stream:
             before = os.fstat(stream.fileno())
+            stability["before"] = _stat_evidence(before)
             _require(stat.S_ISREG(before.st_mode), "固件必须是普通文件")
             result["bytes"] = before.st_size
             _require(0 < before.st_size <= MAX_DAT_BYTES, "DAT 文件大小超出支持范围")
@@ -261,17 +306,18 @@ def inspect_dat(path: Path, assets: Path) -> dict:
             # current pathname to a real file ID instead of trusting cached path
             # metadata. Keep every original dev/inode/size/mtime/ctime check.
             with path.open("rb", buffering=0) as current_path:
-                _require(_identity(before) == _identity(os.fstat(stream.fileno()))
-                         == _identity(os.fstat(current_path.fileno())),
-                         "固件在验证期间发生变化，请重新选择文件")
+                _check_identity(before, os.fstat(stream.fileno()), os.fstat(current_path.fileno()),
+                                stability, "pre_recheck_identity")
                 # NTFS metadata can lag a concurrent in-place write. Verify
                 # actual bytes through the new unbuffered handle as well.
-                _recheck_content(current_path, before.st_size, digest)
-                _require(_identity(before) == _identity(os.fstat(stream.fileno()))
-                         == _identity(os.fstat(current_path.fileno())),
-                         "固件在验证期间发生变化，请重新选择文件")
+                _recheck_content(current_path, before.st_size, digest, stability)
+                _check_identity(before, os.fstat(stream.fileno()), os.fstat(current_path.fileno()),
+                                stability, "post_recheck_identity")
+        stability.update(status="passed", stage="complete")
         result.update(ok=True, checksums_valid=True,
                       message="A7CR DAT 结构、签名与全部加密块校验通过；未代表真机安装验收")
     except (OSError, ValueError, IndexError, struct.error) as exc:
+        if stability["status"] == "pending":
+            stability["status"] = "incomplete"
         result["message"] = str(exc)
     return result

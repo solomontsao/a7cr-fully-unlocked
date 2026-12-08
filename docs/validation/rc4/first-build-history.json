@@ -1,0 +1,75 @@
+{
+  "schema": "a7cr-studio/native-build-history/1",
+  "source_commit": "5e77223411b77b626c58921b3138bb1a45d698d7",
+  "run_id": 48045006498,
+  "run_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48045006498",
+  "publishable": false,
+  "macos": {
+    "job_id": 147403799217,
+    "status": "failure",
+    "passed_source_tests": 287,
+    "skipped_source_tests": 12,
+    "subtests_passed": 105,
+    "source_test_warnings": 2,
+    "validation_artifact_id": 16160057658,
+    "validation_artifact_sha256": "3c1c5341545d8d474537b9e263b7d900c29e26aaec3d576ce2e236dfb9e93c13",
+    "official_dat_result": {
+      "ok": false,
+      "kind": "official",
+      "model": "ILCE-7CR",
+      "version": "2.01",
+      "sha256": "6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128",
+      "bytes": 1140252120,
+      "signature_valid": true,
+      "checksums_valid": false,
+      "validation_scope": [
+        "container_crc32",
+        "rsa_pkcs1_v1_5_sha256",
+        "fdat_block_sums",
+        "fdat_header_crc32",
+        "region_extents",
+        "final_file_sha256"
+      ],
+      "hardware_verified": false,
+      "message": "固件在验证期间发生变化，请重新选择文件",
+      "model_id": 537067539,
+      "region": 0,
+      "version_major": 2,
+      "version_minor": 1,
+      "firmware_offset": 1253888,
+      "firmware_bytes": 1134543360,
+      "file_systems": [
+        {
+          "mode": "U",
+          "offset": 512,
+          "bytes": 1253376
+        },
+        {
+          "mode": "P",
+          "offset": 512,
+          "bytes": 0
+        }
+      ],
+      "plaintext_bytes": 1135797248,
+      "plaintext_sha256": "eb062872b96a7a39298f7a182cd0a2c7875b93846eb5440acbb1ae2de24bc474",
+      "encrypted_blocks": 1113527
+    },
+    "failure_interpretation": "The original message is shared by two identity comparisons and one final unbuffered SHA/EOF check. Initial SHA, signature and decrypted metadata do not identify the failing stage. No check was waived; no distribution was finalized."
+  },
+  "windows": {
+    "job_id": 147403798982,
+    "status": "success",
+    "passed_source_tests": 298,
+    "skipped_source_tests": 1,
+    "subtests_passed": 105,
+    "source_test_warnings": 2,
+    "validation_artifact_id": 16161335930,
+    "validation_artifact_sha256": "2d44f519d049b6d76f32698437b6146b9f68fdbe9e7426417c30e6f177402ec7",
+    "host_binary_count": 132,
+    "installed_files_verified": 1170,
+    "publication_acceptance": "Not sufficient alone; both platforms must pass on the final same source commit."
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "follow_up": "Add structured file-stability stage/stat/content diagnostics while keeping all original comparisons, then rebuild and validate both native platforms."
+}

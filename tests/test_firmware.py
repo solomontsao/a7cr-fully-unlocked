@@ -82,6 +82,21 @@ class FirmwareTests(unittest.TestCase):
                 self.assertEqual(result['version'],'2.31')
                 self.assertEqual(result['model'],'ILCE-7CR')
                 self.assertFalse(result['hardware_verified'])
+                stability=result['file_stability']
+                self.assertEqual((stability['status'],stability['stage']),('passed','complete'))
+                for stage in ('pre_recheck_identity','post_recheck_identity'):
+                    check=stability['identity_checks'][stage]
+                    self.assertTrue(check['matched'])
+                    for field in ('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns'):
+                        self.assertEqual(check['before'][field],check['original_handle'][field])
+                        self.assertEqual(check['before'][field],check['reopened_handle'][field])
+                reread=stability['content_recheck']
+                self.assertEqual(reread['expected_bytes'],len(blob))
+                self.assertEqual(reread['bytes_read'],len(blob))
+                self.assertEqual(reread['expected_sha256'],result['sha256'])
+                self.assertEqual(reread['sha256_of_bytes_read'],result['sha256'])
+                self.assertTrue(reread['matched'] and reread['complete'] and reread['eof'])
+                self.assertEqual(reread['extra_bytes_read'],0)
 
     def test_signed_invalid_firmwares_refused(self):
         cases=[{'model':0x20030012},{'region':1},{'minor':0x1a},{'major':0xfa},
@@ -159,6 +174,18 @@ class FirmwareTests(unittest.TestCase):
         self.assertFalse(result['ok'])
         self.assertFalse(result['checksums_valid'])
         self.assertIn('发生变化', result['message'])
+        stability=result['file_stability']
+        self.assertEqual(stability['status'],'failed')
+        self.assertEqual(stability['stage'],'final_digest')
+        self.assertEqual(stability['failure_reason'],'digest_mismatch')
+        self.assertTrue(stability['identity_checks']['pre_recheck_identity']['matched'])
+        self.assertNotIn('post_recheck_identity',stability['identity_checks'])
+        reread=stability['content_recheck']
+        self.assertEqual(reread['expected_sha256'],result['sha256'])
+        self.assertEqual(reread['sha256_of_bytes_read'],hashlib.sha256(self.path.read_bytes()).hexdigest())
+        self.assertNotEqual(reread['sha256_of_bytes_read'],reread['expected_sha256'])
+        self.assertTrue(reread['complete'] and reread['eof'])
+        self.assertFalse(reread['matched'])
 
     def test_final_digest_recheck_is_streaming_and_checks_length(self):
         import io
@@ -171,9 +198,95 @@ class FirmwareTests(unittest.TestCase):
         data = b'A' * (firmware.BATCH * 2 + 123)
         digest = hashlib.sha256(data).hexdigest()
         firmware._recheck_content(Bounded(data), len(data), digest)
-        for content in (data+b'x', data[:-1], b'B'+data[1:]):
-            with self.subTest(length=len(content)), self.assertRaises(firmware.FirmwareError):
-                firmware._recheck_content(Bounded(content), len(data), digest)
+        for content,reason,eof,complete in ((data+b'x','trailing_data',False,False),
+                                            (data[:-1],'short_read',None,False),
+                                            (b'B'+data[1:],'digest_mismatch',True,True)):
+            with self.subTest(length=len(content)):
+                evidence={'status':'pending'}
+                with self.assertRaises(firmware.FirmwareError):
+                    firmware._recheck_content(Bounded(content),len(data),digest,evidence)
+                self.assertEqual(evidence['stage'],'final_digest')
+                self.assertEqual(evidence['status'],'failed')
+                self.assertEqual(evidence['failure_reason'],reason)
+                reread=evidence['content_recheck']
+                self.assertEqual(reread['bytes_read'],len(content))
+                self.assertEqual(reread['sha256_of_bytes_read'],hashlib.sha256(content).hexdigest())
+                self.assertEqual(reread['eof'],eof)
+                self.assertEqual(reread['complete'],complete)
+                self.assertFalse(reread['matched'])
+
+    def test_ctime_only_change_before_recheck_retains_failed_identity_evidence(self):
+        from types import SimpleNamespace
+        self.path.write_bytes(fixture(self.research))
+        actual=firmware.os.fstat
+        calls=0
+        def changed(fd):
+            nonlocal calls
+            calls+=1
+            observed=actual(fd)
+            values={name:getattr(observed,name) for name in dir(observed) if name.startswith('st_')}
+            if calls>=2:
+                values['st_ctime_ns']+=1
+            return SimpleNamespace(**values)
+        with patch.object(firmware.os,'fstat',side_effect=changed):
+            result=inspect_dat(self.path,self.root)
+        self.assertFalse(result['ok'] or result['checksums_valid'])
+        self.assertTrue(result['signature_valid'])
+        evidence=result['file_stability']
+        self.assertEqual((evidence['status'],evidence['stage']),('failed','pre_recheck_identity'))
+        self.assertEqual(evidence['failure_reason'],'identity_mismatch')
+        self.assertIsNone(evidence['content_recheck'])
+        check=evidence['identity_checks']['pre_recheck_identity']
+        self.assertFalse(check['matched'])
+        self.assertEqual(check['original_handle']['st_ctime_ns'],check['before']['st_ctime_ns']+1)
+        self.assertEqual(check['reopened_handle']['st_ctime_ns'],check['before']['st_ctime_ns']+1)
+        self.assertEqual(result['sha256'],hashlib.sha256(self.path.read_bytes()).hexdigest())
+
+    def test_ctime_only_change_after_recheck_retains_successful_digest_evidence(self):
+        from types import SimpleNamespace
+        self.path.write_bytes(fixture(self.research))
+        actual=firmware.os.fstat
+        calls=0
+        def changed(fd):
+            nonlocal calls
+            calls+=1
+            observed=actual(fd)
+            values={name:getattr(observed,name) for name in dir(observed) if name.startswith('st_')}
+            if calls>=4:
+                values['st_ctime_ns']+=1
+            return SimpleNamespace(**values)
+        with patch.object(firmware.os,'fstat',side_effect=changed):
+            result=inspect_dat(self.path,self.root)
+        self.assertFalse(result['ok'] or result['checksums_valid'])
+        evidence=result['file_stability']
+        self.assertEqual((evidence['status'],evidence['stage']),('failed','post_recheck_identity'))
+        self.assertEqual(evidence['failure_reason'],'identity_mismatch')
+        self.assertTrue(evidence['identity_checks']['pre_recheck_identity']['matched'])
+        self.assertFalse(evidence['identity_checks']['post_recheck_identity']['matched'])
+        self.assertTrue(evidence['content_recheck']['matched'])
+        self.assertTrue(evidence['content_recheck']['eof'])
+        self.assertEqual(evidence['content_recheck']['sha256_of_bytes_read'],result['sha256'])
+
+    def test_atime_only_change_is_recorded_without_changing_identity_policy(self):
+        from types import SimpleNamespace
+        self.path.write_bytes(fixture(self.research))
+        actual=firmware.os.fstat
+        calls=0
+        def changed(fd):
+            nonlocal calls
+            calls+=1
+            observed=actual(fd)
+            values={name:getattr(observed,name) for name in dir(observed) if name.startswith('st_')}
+            values['st_atime_ns']=123+calls
+            return SimpleNamespace(**values)
+        with patch.object(firmware.os,'fstat',side_effect=changed):
+            result=inspect_dat(self.path,self.root)
+        self.assertTrue(result['ok'],result)
+        check=result['file_stability']['identity_checks']['pre_recheck_identity']
+        self.assertEqual(check['before']['st_atime_ns'],124)
+        self.assertEqual(check['original_handle']['st_atime_ns'],125)
+        self.assertEqual(check['reopened_handle']['st_atime_ns'],126)
+        self.assertTrue(check['matched'])
 
     def test_path_stat_timestamp_semantics_do_not_cause_false_rejection(self):
         self.path.write_bytes(fixture(self.research))

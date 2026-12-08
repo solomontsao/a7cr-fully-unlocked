@@ -42,6 +42,8 @@ WINDOWS-USAGE.zh-CN.txt
 
 公开资源直接下载；私有资源只使用本机已有GitHub授权，不索取明文令牌、不改用不明镜像。Mac可用shasum -a 256；Windows用Get-FileHash -Algorithm SHA256 -LiteralPath。不要先转换换行再核验。source ZIP不包含自身最终哈希；发布后的main补充固定下载清单，实际下载仍须与同版Release API和SHA256SUMS核验。
 
+若DAT提示验证期间发生变化，保留本版file_stability中的失败阶段、初始/原句柄/新句柄快照、最终读取长度/SHA/EOF；首轮SHA和签名正确不能代替最后稳定性检查，不忽略ctime或内容变化，不自动重试。rc4首轮Mac构建失败与后续诊断记录见RC4-VALIDATION；最终验收必须对应本版实际发布提交。
+
 三、固定资产与原厂DAT
 
 从完整rc4平台source ZIP工作时，按对应validation/provenance.json逐文件核对源码，包括大资产；两平台源树应来自同一提交。Git checkout省略三个大资产，需从原始Mac v1.0.0-rc1完整source附件恢复：

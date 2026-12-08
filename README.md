@@ -2,7 +2,7 @@
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 
-**1.1.0-rc4** 面向 macOS Apple Silicon 和 Windows 原生 x64，继承 rc3 三项修复，并将新收到的 rc1 真机报告纳入精确回归：空 boot_id、UAC 后旧 jobs 权限、DAT2/DAT3 四字节 FAT 时间差异。报告完整 updater SHA 已通过四个字节的离线重建精确复现。
+**1.1.0-rc4** 面向 macOS Apple Silicon 和 Windows 原生 x64，继承 rc3 三项修复，并将新收到的 rc1 真机报告纳入精确回归：空 boot_id、UAC 后旧 jobs 权限、DAT2/DAT3 四字节 FAT 时间差异。报告完整 updater SHA 已通过四个字节的离线重建精确复现。原生构建另发现 DAT 最后阶段失败信息不够明确，本版补充文件稳定性诊断，保留全部身份和内容检查。
 
 **[下载 macOS / Windows 1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4)** · **[下载自定义固件 2.30](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)**
 

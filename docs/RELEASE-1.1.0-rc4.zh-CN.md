@@ -1,6 +1,6 @@
 # A7CR Firmware Studio 1.1.0-rc4 · macOS + Windows
 
-rc4 将用户提供的 Windows rc1 真机报告纳入可重复回归，并更新两个平台的软件包及说明。**boot_id 空读、UAC 后旧 jobs ACL 锁死和 DAT2/DAT3 时间字兼容三项运行时修复已在 rc3；rc4 新增 26 项共享引擎回归、6 项 Windows 描述符回归、准确报告重建与操作说明。** 本轮未发现需要继续修改生产运行时的缺陷，没有放宽机型、版本、整分区哈希或原始回读条件。
+rc4 将用户提供的 Windows rc1 真机报告纳入可重复回归，并更新两个平台的软件包及说明。**boot_id 空读、UAC 后旧 jobs ACL 锁死和 DAT2/DAT3 时间字兼容三项运行时修复已在 rc3；rc4 新增 26 项共享引擎回归、6 项 Windows 描述符回归、准确报告重建与操作说明。** 针对报告的三个问题，未发现 rc3 修复后仍需改变设备行为的缺陷，没有放宽机型、版本、整分区哈希或原始回读条件。
 
 根据报告的四字节变化重建出的完整 SHA 与报告一致。当前保留时间字段的目标为 145 个窗口 / 9,351,168 字节，比报告本地补丁的 146 个窗口 / 9,355,264 字节少一个 FAT 目录块；其余窗口一致，P1CHKSUM 仍最后写入。完整偏移、四个 SHA、根因和证据边界见 [rc4 真机报告核对](https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/RC4-FIELD-REPORT.zh-CN.md)及 [报告原文](https://github.com/solomontsao/a7cr-fully-unlocked/blob/main/docs/reports/windows-rc1-field-report.zh-CN.md)。
 
@@ -38,3 +38,5 @@ Windows 旧 jobs 拒绝访问时，**用原用户普通方式启动 rc4**，从�
 报告精确重建和新会话/写入回归使用模拟相机；Windows 描述符回归也不实际安装驱动。原生 ACL/token 与冻结程序检查、Mac Terminal 协议检查各有边界。用户本地修补 rc1 的硬件结果不能当作 rc4 安装包已完成真机验收；本轮没有新增相机刷写、物理冷启动或完整恢复结论。
 
 Mac 包为 ad-hoc 签名、未 Apple 公证；Windows 包未 Authenticode 签名。内置 Sony 原始 2.01 DAT 与独立发布的研究固件 2.30 未因本轮软件更新而改变。
+
+首轮 Mac 原生包的 DAT 稳定性检查曾阻止发布；原始证据不足以区分身份检查与最终内容复读。本版另增加三项回归及两平台共用的 file_stability 诊断，保留全部严格判断，并要求同一更新源码重新通过两平台验收。首轮失败及后续结果见上述 rc4 验收记录。
