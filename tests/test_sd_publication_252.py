@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -184,7 +185,9 @@ def test_native_gate_includes_startup_retry_and_new_parser_tests():
               'hardware_acceptance': 'pending', 'test_files': sorted(pub.REQUIRED_NATIVE_TESTS),
               'tests': {'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 0},
               'test_count_source': pub.COUNT_SOURCE, 'runtime_build': {'code_sha256': CODE},
-              'sd': {'sha256': pub.BIN_SHA, 'format_version': 7}}
+              'sd': {'sha256': pub.BIN_SHA, 'format_version': 7},
+              'packaging_readiness': {'ok': True, 'tracked_inventory_checked': True,
+                                      'worker_code_sha256': CODE, 'dat_sha256': pub.TARGET_SHA}}
     pub.validate_native(result, 'Windows', COMMIT, CODE)
     for test in ('tests/test_sd_startup.py', 'tests/test_sd_startup_252.py', 'tests/test_sd_diagnostics_252.py',
                  'tests/test_sd_factory_integration.py', 'tests/test_sd_startup_format.py'):
@@ -196,6 +199,9 @@ def test_native_gate_includes_startup_retry_and_new_parser_tests():
         changed = copy.deepcopy(result)
         changed[field] = value
         with pytest.raises(ValueError): pub.validate_native(changed, 'Windows', COMMIT, CODE)
+    changed = copy.deepcopy(result)
+    changed.pop('packaging_readiness')
+    with pytest.raises(ValueError): pub.validate_native(changed, 'Windows', COMMIT, CODE)
 
 
 def test_independent_rw_audit_rejects_larger_bss_and_executable_state():
@@ -290,3 +296,113 @@ def test_shipped_companion_decodes_both_formats_from_unrelated_directory(tmp_pat
     for line in (extracted / 'SHA256SUMS.txt').read_text().splitlines():
         expected, name = line.split('  ', 1)
         assert pub.digest(extracted / name) == expected
+
+
+@pytest.fixture
+def packaging_tree(tmp_path):
+    """Copy actual reviewed evidence, never generate positive placeholder rows."""
+    tree = tmp_path / 'source'
+    for name in sorted(pub.RESEARCH_REQUIRED_FILES):
+        source = pub.ROOT / name
+        assert source.is_file(), 'Real release evidence is missing: ' + name
+        target = tree / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    return tree
+
+
+def test_packaging_readiness_requires_real_complete_archived_and_reviewed_inputs(packaging_tree):
+    report = pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
+    assert report['ok'] and report['tracked_inventory_checked']
+    assert set(report['reviews']) == {'sd_entry', 'sd_lifecycle', 'sd_delivery'}
+    assert set(report['validation']) == set(pub.VALIDATION_RECORDS)
+    assert report['dat_sha256'] == pub.TARGET_SHA
+
+
+@pytest.mark.parametrize('missing', [
+    'research/sd-lut/2.52/fixtures/legacy-251-worker.json',
+    'research/sd-lut/2.52/validation/ap-space-sd-abi.json',
+    'research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json',
+    'research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py',
+    'research/sd-lut/2.52/reviews/delivery-review.json',
+    'research/sd-lut/2.52/reviews/entry-review.json',
+    'research/sd-lut/2.52/reviews/lifecycle-review.json',
+    'docs/RELEASE-FIRMWARE-2.52.zh-CN.md',
+])
+def test_packaging_missing_required_evidence_fails_with_exact_path(packaging_tree, missing):
+    (packaging_tree / missing).unlink()
+    with pytest.raises(ValueError, match=missing):
+        pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
+
+
+def test_untracked_required_evidence_cannot_pass_packaging(packaging_tree):
+    missing = 'research/sd-lut/2.52/fixtures/legacy-251-worker.json'
+    with pytest.raises(ValueError, match='not tracked.*legacy-251-worker.json'):
+        pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES - {missing})
+
+
+@pytest.mark.parametrize('relative,field,value', [
+    ('reviews/entry-review.json', 'worker_code_sha256', '0' * 64),
+    ('reviews/delivery-review.json', 'reviewer', 'sd_entry'),
+    ('reviews/lifecycle-review.json', 'ok', False),
+    ('validation/ap-space-sd-abi.json', 'target_appFw_sha256', '0' * 64),
+    ('validation/sony-sd-wrapper-execution.json', 'case_count', 27),
+    ('fixtures/legacy-251-worker.json', 'stripped', True),
+    ('fixtures/legacy-251-worker.json', 'recompiled', True),
+])
+def test_packaging_rejects_stale_failed_or_placeholder_evidence(packaging_tree, relative, field, value):
+    path = packaging_tree / 'research/sd-lut/2.52' / relative
+    record = json.loads(path.read_text())
+    record[field] = value
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match='Packaging readiness'):
+        pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
+
+
+def test_packaging_rejects_duplicate_wrapper_case(packaging_tree):
+    path = packaging_tree / 'research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json'
+    record = json.loads(path.read_text())
+    record['cases'][1] = copy.deepcopy(record['cases'][0])
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match='28 actual Sony wrapper cases'):
+        pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
+
+
+def test_packaging_binds_actual_independent_verifier_source(packaging_tree):
+    path = packaging_tree / 'research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py'
+    path.write_text(path.read_text() + '\n# changed after recorded validation\n')
+    with pytest.raises(ValueError, match='AP audit does not bind'):
+        pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
+
+
+def test_preflight_stops_before_expensive_work_when_packaging_is_missing(tmp_path, monkeypatch):
+    import verify_sd_publication_252 as pre
+    def missing(): raise ValueError('Packaging readiness: missing required evidence')
+    def forbidden(*args, **kwargs): raise AssertionError('No expensive or external work before readiness')
+    monkeypatch.setattr(pre, 'validate_packaging_readiness', missing)
+    monkeypatch.setattr(pre.subprocess, 'check_output', forbidden)
+    monkeypatch.setattr(pre.subprocess, 'run', forbidden)
+    monkeypatch.setattr(pre, 'reconstruct_249', forbidden)
+    with pytest.raises(ValueError, match='missing required evidence'):
+        pre.main(tmp_path / 'output', ext2_result=tmp_path / 'ext2.json')
+    assert not (tmp_path / 'output').exists()
+
+
+def test_validation_archive_contains_three_reviews_and_ignores_generated_files(packaging_tree, tmp_path):
+    generated = packaging_tree / 'research/sd-lut/2.52/validation/__pycache__/unchecked.pyc'
+    generated.parent.mkdir()
+    generated.write_bytes(b'untracked generated cache')
+    (generated.parent.parent / 'unreviewed.json').write_text('{}')
+    evidence = tmp_path / 'evidence'
+    pub.copy_independent_evidence(evidence, packaging_tree)
+    archive_path = tmp_path / 'VALIDATION.zip'
+    pub.zip_files(archive_path, [(p, p.relative_to(evidence).as_posix())
+                                for p in evidence.rglob('*') if p.is_file()])
+    expected = {'reviews/' + Path(name).name for name in pub.REVIEW_RECORDS}
+    expected |= {'independent-review/' + Path(name).name for name in pub.RESEARCH_REQUIRED_FILES
+                 if name.startswith('research/sd-lut/2.52/validation/')}
+    with zipfile.ZipFile(archive_path) as archive:
+        assert set(archive.namelist()) == expected and len(expected) == 7
+        assert all('__pycache__' not in name and not name.endswith('.pyc') for name in archive.namelist())
+        for name in pub.REVIEW_RECORDS:
+            assert archive.read('reviews/' + Path(name).name) == (packaging_tree / name).read_bytes()

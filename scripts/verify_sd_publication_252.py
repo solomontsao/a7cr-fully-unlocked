@@ -20,11 +20,12 @@ from verify_sd_250_252_compatibility import verify as verify_250_compatibility
 from verify_sd_251_252_compatibility import verify as verify_251_compatibility
 from verify_sd_startup_252 import verify as verify_startup
 from verify_sd_startup import verify as verify_retry
-from publish_firmware_252 import validate_ext2,validate_diagnostics,validate_previous_compatibility,validate_startup,validate_retry
+from publish_firmware_252 import validate_ext2,validate_diagnostics,validate_previous_compatibility,validate_startup,validate_retry,validate_packaging_readiness
 
 REPO='solomontsao/a7cr-fully-unlocked'
 
 def main(output,base=None,ext2_result=None):
+    packaging=validate_packaging_readiness()
     output=Path(output).resolve()
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     source_dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip())
@@ -40,7 +41,7 @@ def main(output,base=None,ext2_result=None):
         inputs=output/'inputs';inputs.mkdir()
         subprocess.run(['gh','release','download','firmware-v2.30','--repo',REPO,'--pattern','BODYDATA.DAT','--dir',str(inputs)],check=True)
         base=inputs/'BODYDATA.DAT'
-    report={'ok':False,'version':'2.52','source_commit':commit,'source_dirty':source_dirty,'reconstruction':{},'extraction':{},'ext2':ext2,'camera_io':False,'hardware_acceptance':'pending'}
+    report={'ok':False,'version':'2.52','source_commit':commit,'source_dirty':source_dirty,'reconstruction':{},'extraction':{},'ext2':ext2,'packaging_readiness':packaging,'camera_io':False,'hardware_acceptance':'pending'}
     test_files=sorted({p.relative_to(ROOT).as_posix() for p in (ROOT/'tests').glob('test_sd_*.py')}|{'tests/test_firmware.py'})
     env={**os.environ,'A7CR_RUNTIME_BUILD':str(output/'pytest-runtime-build')}
     tested=subprocess.run([sys.executable,'-m','pytest',*test_files,'-q','--junitxml',str(output/'pytest.xml')],cwd=ROOT,env=env,capture_output=True,text=True)

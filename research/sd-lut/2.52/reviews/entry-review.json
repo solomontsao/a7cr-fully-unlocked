@@ -37,7 +37,11 @@
     "tests/test_sd_factory_integration.py": "bd8a035a07b9261c60d9f9684e558e72a772d01a9a2f4182ff653d0800ec11ad",
     "tests/test_sd_startup_format.py": "11d258bcd2d2783ed8059f0a1839c51226f0ae7a84671e8ce5c172dadac3c045",
     "scripts/inspect_sd_diagnostics.py": "4c2fc8b13a7f5c424f991f9003d89f9945fe4acd474b2c875d40255c6aa087fb",
-    "research/sd-lut/2.52/build-report.json": "4c43315f7fa1385311d38a38752347dafa2c059a9fff0343e77e429c5f7f8156"
+    "research/sd-lut/2.52/build-report.json": "4c43315f7fa1385311d38a38752347dafa2c059a9fff0343e77e429c5f7f8156",
+    "research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py": "6cc49de3d9775dac7bc14ee815cedb06f8981d2a17aa3aa41501d745cf5dc7cc",
+    "research/sd-lut/2.52/validation/AP-SPACE-SD-ABI.zh-CN.md": "97315cdcfca41753414a6e42e9986894c79af4f5d900dcaac3d7821f7d981712",
+    "research/sd-lut/2.52/validation/ap-space-sd-abi.json": "82a7f9b0890e5f0867a1eae4c09da7aa83686d196593b345d0af72a12bd269dd",
+    "research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json": "c56ba3dee40685d0bc2fc8fc5ed85860f380857909a0ba57b331a73ed6bbfdb2"
   },
   "test_runs": [
     {
@@ -257,5 +261,22 @@
     "dat_bytes_independently_rehashed_in_this_followup": false,
     "cli_docstring_versions": "2.51/2.52",
     "blocking_findings": []
+  },
+  "ap_space_sdk_followup": {
+    "ok": true,
+    "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+    "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+    "changed_bytes": 23775,
+    "wrapper_cases_passed": 28,
+    "all_four_wrappers_identical_to_251": true,
+    "production_patcher_imported": false,
+    "old_cave_zero_assumption_used": false,
+    "incorrect_base_rejected_without_output": true,
+    "reports": [
+      "validation/ap-space-sd-abi.json",
+      "validation/sony-sd-wrapper-execution.json"
+    ],
+    "hardware_acceptance": "pending",
+    "scope": "Actual final AP wrapper/error-mapper instructions with imported Fsys calls modeled; final ELF code-byte binding and independent memory/diff assertions. No C/DAT changes."
   }
 }

@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+  "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "schema": "a7cr-sd-ap-space-sdk-abi-v252",
+  "wrapper_case_count": 28,
+  "appFw_bytes": 99960744,
+  "changed_bytes": 23775,
+  "allowed_changed_ranges": [
+    [
+      "0xa0",
+      "0xa8"
+    ],
+    [
+      "0x3e902f8",
+      "0x3e90308"
+    ],
+    [
+      "0x3e958b8",
+      "0x3e958bc"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e959d0"
+    ],
+    [
+      "0x3e96000",
+      "0x3e9e000"
+    ]
+  ],
+  "only_allowed_ranges_changed": true,
+  "reused_worker_region": {
+    "range": [
+      "0x3e96000",
+      "0x3e9e000"
+    ],
+    "bytes": 32768,
+    "base_contains_published_251_worker": true,
+    "base_is_zero_cave": false,
+    "base_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+    "target_code_bytes": 25185,
+    "target_code_exact_elf_match": true,
+    "mapped_rx": true,
+    "constrained_padding": true
+  },
+  "startup_memory": {
+    "address": "0x98a1f00",
+    "bytes": 256,
+    "alignment_gap_bytes": 48,
+    "additional_p_memsz_bytes": 304,
+    "p_memsz_file_offset": "0xa0",
+    "p_memsz_before": "0x46ea7b8",
+    "p_memsz_after": "0x46ea8e8",
+    "original_end": "0x98a1ed0",
+    "extended_end": "0x98a2000",
+    "outside_all_original_allocated_sections": true,
+    "same_final_4k_page": true,
+    "p_filesz_and_other_program_headers_unchanged": true,
+    "zero_initialization_basis": "ELF PT_LOAD p_memsz exceeds p_filesz; actual Sony loader acceptance remains hardware-pending."
+  },
+  "hooks": {
+    "original_native_sites_unchanged": [
+      "0x337b04c",
+      "0x34a93f0"
+    ],
+    "factory_before": "0x3e96fc0",
+    "factory_after": "0x3e971a8",
+    "external_direct_branches_into_worker": [
+      [
+        "0x3e958b8",
+        "0x3e971a8"
+      ],
+      [
+        "0x3e959cc",
+        "0x3e971a8"
+      ]
+    ],
+    "legacy_250_worker_unchanged": true
+  },
+  "wrappers": [
+    {
+      "name": "open",
+      "range": [
+        "0x367f67c",
+        "0x367f69c"
+      ],
+      "bytes": 32,
+      "sha256": "8730bc4d4b4d083eb3f7ce411b32a3f8beb0228309e7be8c516c6270c212c5ca",
+      "unchanged_from_251": true,
+      "plt": "0x165e4d0",
+      "got": "0x5bc1a00",
+      "dynamic_import": "Fsys_Open"
+    },
+    {
+      "name": "close",
+      "range": [
+        "0x367f69c",
+        "0x367f6b0"
+      ],
+      "bytes": 20,
+      "sha256": "2d1200c5a205eb2b086e11d12217a89b8569950b8dc3283cd06df7a6cec7513a",
+      "unchanged_from_251": true,
+      "plt": "0x165fb00",
+      "got": "0x5bc2518",
+      "dynamic_import": "Fsys_Close"
+    },
+    {
+      "name": "read",
+      "range": [
+        "0x367f6b0",
+        "0x367f6ec"
+      ],
+      "bytes": 60,
+      "sha256": "49a977c7ae7fd9d4a643945d53734ee4e03ff6d0dfda0cfcf7284c6ae164fb67",
+      "unchanged_from_251": true,
+      "plt": "0x165dda0",
+      "got": "0x5bc1668",
+      "dynamic_import": "Fsys_Read"
+    },
+    {
+      "name": "write",
+      "range": [
+        "0x367f6ec",
+        "0x367f724"
+      ],
+      "bytes": 56,
+      "sha256": "f473ae4d4358d35e92b6e45b455df78996c51f3d79ece1a12074c322322f0eec",
+      "unchanged_from_251": true,
+      "plt": "0x165dc00",
+      "got": "0x5bc1598",
+      "dynamic_import": "Fsys_Write"
+    }
+  ],
+  "wrapper_and_error_mapper_page_sha256": "fb5ed33e594b811834bf0919c942720ba45deee80ab7ef5b1fee7d082b62f4e2",
+  "worker_elf_sha256": "feac6dc344d8b83ac50b82cf444bfcd63e3c1b4c3b3535833a637752830af09d",
+  "verifier_sha256": "6cc49de3d9775dac7bc14ee815cedb06f8981d2a17aa3aa41501d745cf5dc7cc",
+  "limitations": [
+    "The 2.52 region replaces an already published 2.51 worker; it is not a new zero-filled cave.",
+    "Direct branch scans do not rule out arbitrarily computed pointers or separately loaded modules.",
+    "Wrapper execution models Fsys return values; no provider, SD media, driver, cache, latency or durability was tested.",
+    "Open flags are forwarded exactly; provider-level Create|Truncate semantics rely on the separately archived 2.51 Fsys analysis."
+  ]
+}

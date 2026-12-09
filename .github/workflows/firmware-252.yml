@@ -29,6 +29,8 @@ jobs:
           python-version: '3.12.10'
           architecture: ${{ matrix.python-architecture }}
       - run: python -m pip install -r requirements-sd-lut.txt
+      - name: Check tracked release files and independent evidence before native tests
+        run: python scripts/publish_firmware_252.py --check-packaging
       - run: python scripts/verify_sd_lut_native.py --firmware-version 2.52 --output validation-native-252
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -53,6 +55,8 @@ jobs:
         with:
           python-version: '3.12.10'
       - run: python -m pip install -r requirements-sd-lut.txt
+      - name: Check tracked release files and independent evidence before deep validation
+        run: python scripts/publish_firmware_252.py --check-packaging
       - name: Verify real Ext2 semantics on a new temporary loop image
         run: sudo "$(command -v python)" scripts/verify_sd_ext2_transactions.py --output "$RUNNER_TEMP/sd-252-ext2.json"
       - name: Reconstruct exact DAT and audit real resource execution

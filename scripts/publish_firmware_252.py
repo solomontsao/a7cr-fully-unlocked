@@ -84,8 +84,159 @@ COMPANION_TOOLS=('scripts/inspect_sd_diagnostics.py','tools/sd_lut/diagnostics.p
                  'tools/sd_lut/a7cr6.py','tools/sd_lut/__init__.py')
 
 
+RESEARCH_REQUIRED_FILES={'README.md','.github/workflows/firmware-252.yml','tests/conftest.py','assets/sony-original-public.pem','assets/updater-research-pub.pem','engine/firmware.py','requirements-sd-lut.txt',
+          'scripts/reconstruct_firmware_247.py','scripts/reconstruct_firmware_249.py','scripts/reconstruct_firmware_250.py','scripts/reconstruct_firmware_251.py','scripts/reconstruct_firmware_252.py',
+          'scripts/audit_sd_firmware_251.py','scripts/audit_sd_firmware_252.py','scripts/publish_firmware_247.py','scripts/publish_firmware_251.py',
+          'scripts/verify_sd_publication_252.py','scripts/publish_firmware_252.py','scripts/verify_sd_ext2_transactions.py',
+          'scripts/inspect_sd_lut.py','scripts/inspect_sd_sync_result.py','scripts/inspect_sd_diagnostics.py',
+          'scripts/verify_sd_diagnostics.py','tools/sd_lut/diagnostics.py','docs/SD-DIAGNOSTICS.zh-CN.md',
+          'docs/FIRMWARE-2.52-SD.zh-CN.md',
+          'scripts/verify_sd_250_252_compatibility.py','scripts/verify_sd_251_252_compatibility.py',
+          'scripts/verify_sd_startup_252.py','scripts/verify_sd_startup.py',
+          'scripts/inspect_sd_startup.py','tools/sd_lut/startup_diagnostics.py',
+          'research/sd-lut/2.51/fixtures/legacy-250-worker.elf','research/sd-lut/2.51/fixtures/legacy-250-worker.json',
+          'research/sd-lut/2.52/fixtures/legacy-251-worker.elf','research/sd-lut/2.52/fixtures/legacy-251-worker.json',
+          'research/sd-lut/2.50/fixtures/legacy-249-worker.elf','research/sd-lut/2.50/fixtures/legacy-249-worker.json'}|REQUIRED_NATIVE_TESTS
+REVIEW_RECORDS={
+ 'research/sd-lut/2.52/reviews/delivery-review.json':('a7cr-252-independent-source-review-v1','sd_delivery'),
+ 'research/sd-lut/2.52/reviews/entry-review.json':('a7cr-sd-entry-independent-review-v1','sd_entry'),
+ 'research/sd-lut/2.52/reviews/lifecycle-review.json':('a7cr-252-multi-agent-cross-review-v1','sd_lifecycle')}
+VALIDATION_RECORDS={
+ 'research/sd-lut/2.52/validation/ap-space-sd-abi.json':'a7cr-sd-ap-space-sdk-abi-v252',
+ 'research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json':'a7cr-sd-wrapper-execution-v252'}
+WRAPPER_CASES=frozenset((name,slide) for name in (
+ 'open_read','open_create_truncate','open_create_append','open_error_81',
+ 'read_full','read_short','read_eof','read_error_82',
+ 'write_full','write_short','write_zero','write_error_82','close_full','close_error_51')
+ for slide in ('0x0','0x40000000'))
+RESEARCH_REQUIRED_FILES|=set(REVIEW_RECORDS)|set(VALIDATION_RECORDS)|set(COMPANION_TOOLS)|{
+ 'research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py',
+ 'research/sd-lut/2.52/validation/AP-SPACE-SD-ABI.zh-CN.md',
+ 'docs/RELEASE-FIRMWARE-2.52.zh-CN.md','docs/FIRMWARE-2.52-VALIDATION.zh-CN.md','docs/AI-AGENT-PROMPT.zh-CN.md',
+ 'research/sd-lut/2.52/README.md','research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md',
+ 'research/sd-lut/2.52/field-report-original.zh-CN.md',
+ 'research/sd-lut/2.52/build-report.json','research/sd-lut/2.52/firmware-validation.json',
+ 'research/sd-lut/2.52/content-audit.json','research/sd-lut/2.52/runtime-validation.json',
+ 'research/sd-lut/2.52/diagnostics-validation.json','research/sd-lut/2.52/startup-validation.json',
+ 'research/sd-lut/2.52/startup-retry-validation.json',
+ 'research/sd-lut/2.52/compatibility-250-252.json','research/sd-lut/2.52/compatibility-251-252.json',
+ 'research/sd-lut/2.52/reconstruction/manifest.json','research/sd-lut/2.52/reconstruction/framed-xor.xz',
+ 'research/sd-lut/2.52/sd/A7CR6.BIN','scripts/verify_sd_lut_native.py',
+ 'scripts/verify_sd_runtime_fixtures.py','scripts/extract_sd_firmware.py',
+ 'tools/sd_lut/runtime/build.py','tools/sd_lut/runtime/link.ld','tools/sd_lut/runtime/languages.c',
+ 'tools/sd_lut/runtime/sync_worker.c','tools/sd_lut/runtime/sync_factory.c','tools/sd_lut/runtime/sync_core.c',
+ 'tools/sd_lut/runtime/patch_ap.py','tools/sd_lut/runtime/patch_ap_252.py',
+ 'tools/sd_lut/runtime/emulate.py','tools/sd_lut/runtime/factory_emulate.py','tools/sd_lut/runtime/oracle.py'}
+
+
 def require(ok,message):
     if not ok:raise ValueError(message)
+
+
+def validate_packaging_readiness(root=None,tracked_files=None):
+    """Cheap, local-only prerequisites; call before builds, DAT reads or uploads.
+
+    The default inventory comes from git. Tests may provide an explicit source
+    inventory, but no required path or evidence validator can be disabled.
+    """
+    root=Path(ROOT if root is None else root).resolve()
+    missing=[]
+    for name in sorted(RESEARCH_REQUIRED_FILES):
+        path=root/name
+        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root):
+            missing.append(name)
+    require(not missing,'Packaging readiness: missing or unsafe required files: '+', '.join(missing))
+    if tracked_files is None:
+        tracked_files=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')
+    untracked=RESEARCH_REQUIRED_FILES-set(tracked_files)
+    require(not untracked,'Packaging readiness: required files are not tracked: '+', '.join(sorted(untracked)))
+    def read(name):return json.loads((root/name).read_text(encoding='utf-8'))
+    metadata=read('research/sd-lut/2.52/build-report.json')
+    require(metadata.get('ok') is True and metadata.get('version')=='2.52'
+            and metadata.get('dat_sha256')==TARGET_SHA and metadata.get('bytes')==TARGET_SIZE
+            and metadata.get('base_appFw_sha256')==PREVIOUS_AP_SHA
+            and metadata.get('camera_io') is False and metadata.get('hardware_acceptance')=='pending',
+            'Packaging readiness: final firmware metadata differs')
+    worker=metadata['worker']['code_sha256'];target_ap=metadata['appFw_sha256']
+    require(re.fullmatch('[0-9a-f]{64}',worker) and re.fullmatch('[0-9a-f]{64}',target_ap),
+            'Packaging readiness: worker/AP identities are missing')
+    legacy=read('research/sd-lut/2.52/fixtures/legacy-251-worker.json')
+    archived=root/'research/sd-lut/2.52/fixtures/legacy-251-worker.elf'
+    require(legacy.get('artifact')==archived.name and legacy.get('bytes')==archived.stat().st_size==169648
+            and legacy.get('sha256')==legacy.get('source_elf_sha256')==digest(archived)==PREVIOUS_ELF_SHA
+            and legacy.get('code_sha256')==PREVIOUS_CODE_SHA and legacy.get('code_bytes')==23644
+            and legacy.get('entry')=='0x3e96000' and legacy.get('source_version')=='2.51'
+            and legacy.get('source_appFw_sha256')==PREVIOUS_AP_SHA
+            and legacy.get('code_from_published_AP_byte_exact') is True
+            and legacy.get('stripped') is False and legacy.get('recompiled') is False
+            and legacy.get('camera_io') is False,
+            'Packaging readiness: archived complete 2.51 ELF manifest differs')
+    reviews={}
+    for name,(schema,reviewer) in REVIEW_RECORDS.items():
+        record=read(name)
+        require(record.get('schema')==schema and record.get('reviewer')==reviewer
+                and record.get('ok') is True and record.get('worker_code_sha256')==worker
+                and not record.get('blocking_findings',[])
+                and record.get('camera_io') is False and record.get('hardware_acceptance')=='pending',
+                'Packaging readiness: independent review is missing, failed or stale: '+name)
+        reviews[reviewer]={'path':name,'sha256':digest(root/name),'schema':schema}
+    validation={}
+    for name,schema in VALIDATION_RECORDS.items():
+        record=read(name)
+        require(record.get('schema')==schema and record.get('ok') is True
+                and record.get('base_appFw_sha256')==PREVIOUS_AP_SHA
+                and record.get('target_appFw_sha256')==target_ap
+                and record.get('worker_code_sha256')==worker
+                and record.get('camera_io') is False and record.get('hardware_acceptance')=='pending',
+                'Packaging readiness: independent AP/SDK evidence is missing, failed or stale: '+name)
+        if name.endswith('/sony-sd-wrapper-execution.json'):
+            cases=record.get('cases',[])
+            require(record.get('case_count')==len(cases)==28
+                    and {(case.get('case'),case.get('ASLR_slide')) for case in cases}==WRAPPER_CASES
+                    and all(case.get('ok') is True and case.get('arguments_verified') is True
+                            and case.get('callee_saved_and_stack_preserved') is True for case in cases),
+                    'Packaging readiness: 28 actual Sony wrapper cases are required')
+        else:
+            require(record.get('wrapper_case_count')==28 and record.get('only_allowed_ranges_changed') is True
+                    and record.get('verifier_sha256')==digest(root/'research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py'),
+                    'Packaging readiness: AP audit does not bind all wrapper cases')
+        validation[name]={'sha256':digest(root/name),'schema':schema}
+    require(digest(root/'research/sd-lut/2.52/sd/A7CR6.BIN')==BIN_SHA,
+            'Packaging readiness: companion BIN differs')
+    manifest=read('research/sd-lut/2.52/reconstruction/manifest.json')
+    delta=root/'research/sd-lut/2.52/reconstruction/framed-xor.xz'
+    require(manifest.get('target_sha256')==TARGET_SHA and manifest.get('target_bytes')==TARGET_SIZE
+            and manifest.get('delta_file')==delta.name and manifest.get('delta_sha256')==digest(delta)
+            and manifest.get('delta_bytes')==delta.stat().st_size,
+            'Packaging readiness: reconstruction delta identity differs')
+    guide=(root/'docs/FIRMWARE-2.52-SD.zh-CN.md').read_text(encoding='utf-8')
+    notes=(root/'docs/RELEASE-FIRMWARE-2.52.zh-CN.md').read_text(encoding='utf-8')
+    require(all('TODO' not in text and '_PENDING' not in text and TARGET_SHA in text
+                for text in (guide,notes)) and BIN_SHA in guide,
+            'Packaging readiness: guide/notes contain unresolved artifact identities')
+    return {'schema':'a7cr-252-packaging-readiness-v1','ok':True,
+            'required_files':sorted(RESEARCH_REQUIRED_FILES),'tracked_inventory_checked':True,
+            'worker_code_sha256':worker,'dat_sha256':TARGET_SHA,'target_appFw_sha256':target_ap,
+            'reviews':reviews,'validation':validation,'camera_io':False,'hardware_acceptance':'pending'}
+
+
+def copy_independent_evidence(evidence,root=None):
+    """Copy every required agent review and independent validation file."""
+    root=Path(ROOT if root is None else root)
+    allowed=set(REVIEW_RECORDS)|{name for name in RESEARCH_REQUIRED_FILES
+                                if name.startswith('research/sd-lut/2.52/validation/')}
+    for name in sorted(allowed):
+        path=root/name
+        require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve()),
+                'Missing or unsafe independent evidence file: '+name)
+        source='reviews' if name in REVIEW_RECORDS else 'validation'
+        destination='reviews' if source=='reviews' else 'independent-review'
+        target=Path(evidence)/destination/path.relative_to(root/'research/sd-lut/2.52'/source)
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(path,target)
+    for name in REVIEW_RECORDS:
+        require((Path(evidence)/'reviews'/Path(name).name).is_file(),
+                'Packaged validation omits an independent agent review')
 
 
 def validate_cases(report,expected,label):
@@ -230,6 +381,10 @@ def validate_native(result,system,commit,worker_sha):
     require(result['runtime_build']['code_sha256']==worker_sha,'Native compiled worker differs')
     require(result['sd']['sha256']==BIN_SHA and result['sd']['format_version']==7,'Native companion differs')
     require(result['camera_io'] is False and result['hardware_acceptance']=='pending','Native acceptance scope differs')
+    packaging=result.get('packaging_readiness') or {}
+    require(packaging.get('ok') is True and packaging.get('tracked_inventory_checked') is True
+            and packaging.get('worker_code_sha256')==worker_sha and packaging.get('dat_sha256')==TARGET_SHA,
+            'Native run did not check exact tracked publication prerequisites')
 
 
 def package_companion(folder,release):
@@ -322,6 +477,7 @@ def upload_and_publish(output,files,commit,notes,previous):
 def main(output,preflight):
     require(len(TARGET_SHA)==64 and all(c in '0123456789abcdef' for c in TARGET_SHA),
             '2.52 artifact identity has not been pinned; publication is disabled')
+    packaging=validate_packaging_readiness()
     require(os.environ.get('GITHUB_REPOSITORY')==REPO,'Unexpected publication repository')
     commit=os.environ['GITHUB_SHA'];run_id=int(os.environ['GITHUB_RUN_ID'])
     require(subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==commit,'Checkout differs from CI commit')
@@ -341,7 +497,7 @@ def main(output,preflight):
         subprocess.run(['gh','run','download',str(run_id),'--repo',REPO,'--name','sd-lut-252-'+runner,'--dir',str(folder)],check=True)
         result=json.loads((folder/'result.json').read_text(encoding='utf-8'))
         validate_native(result,system,commit,worker_sha)
-        native[runner]={k:result[k] for k in ('os','release','architecture','python','source_commit','firmware_version','source_dirty','tests','test_count_source','pytest_summary','test_files','runtime_build')}
+        native[runner]={k:result[k] for k in ('os','release','architecture','python','source_commit','firmware_version','source_dirty','tests','test_count_source','pytest_summary','test_files','runtime_build','packaging_readiness')}
     source_dat=preflight/'firmware-2.52/BODYDATA.DAT'
     require(source_dat.stat().st_size==TARGET_SIZE and digest(source_dat)==TARGET_SHA,'Preflight DAT changed')
     shutil.copyfile(source_dat,release/'BODYDATA.DAT')
@@ -356,13 +512,8 @@ def main(output,preflight):
     portable=re.sub(r'\]\(([^)]+)\)',lambda m:']('+urljoin(f'https://github.com/{REPO}/blob/{TAG}/docs/',m[1])+')',guide)
     (release/'FIRMWARE-USAGE.zh-CN.md').write_text(portable,encoding='utf-8')
     for path in (ROOT/'research/sd-lut/2.52').glob('*.json'):shutil.copyfile(path,evidence/path.name)
-    independent=ROOT/'research/sd-lut/2.52/validation'
-    require(independent.is_dir(),'Independent AP-space/SD-ABI review is missing')
-    for path in independent.rglob('*'):
-        if path.is_file():
-            destination=evidence/'independent-review'/path.relative_to(independent)
-            destination.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(path,destination)
+    copy_independent_evidence(evidence)
+    (evidence/'packaging-readiness.json').write_text(json.dumps(packaging,indent=2)+'\n',encoding='utf-8')
     for name,source in [('preflight.json',preflight/'preflight.json'),('ext2-transactions.json',preflight/'ext2-transactions.json'),
                         ('ci-content-audit.json',preflight/'audit/content-audit.json'),
                         ('ci-runtime-validation.json',preflight/'runtime/runtime-validation.json'),
@@ -382,25 +533,14 @@ def main(output,preflight):
              'previous_251_compatibility':preflight_report['previous_251_compatibility'],
              'startup_validation':preflight_report['startup_validation'],
              'retry_validation':preflight_report['retry_validation'],
+             'packaging_readiness':packaging,
              'previous_releases':previous,
              'camera_io':False,'hardware_acceptance':'pending','app_version':'1.1.0-rc4','app_assets_changed':False}
     (evidence/'publication.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     zip_files(release/'VALIDATION.zip',[(p,str(p.relative_to(evidence)).replace('\\','/')) for p in evidence.rglob('*') if p.is_file()])
     package_companion(output/'companion',release)
     tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
-    required={'README.md','.github/workflows/firmware-252.yml','tests/conftest.py','assets/sony-original-public.pem','assets/updater-research-pub.pem','engine/firmware.py','requirements-sd-lut.txt',
-              'scripts/reconstruct_firmware_247.py','scripts/reconstruct_firmware_249.py','scripts/reconstruct_firmware_250.py','scripts/reconstruct_firmware_251.py','scripts/reconstruct_firmware_252.py',
-              'scripts/audit_sd_firmware_251.py','scripts/audit_sd_firmware_252.py','scripts/publish_firmware_247.py','scripts/publish_firmware_251.py',
-              'scripts/verify_sd_publication_252.py','scripts/publish_firmware_252.py','scripts/verify_sd_ext2_transactions.py',
-              'scripts/inspect_sd_lut.py','scripts/inspect_sd_sync_result.py','scripts/inspect_sd_diagnostics.py',
-              'scripts/verify_sd_diagnostics.py','tools/sd_lut/diagnostics.py','docs/SD-DIAGNOSTICS.zh-CN.md',
-              'docs/FIRMWARE-2.52-SD.zh-CN.md',
-              'scripts/verify_sd_250_252_compatibility.py','scripts/verify_sd_251_252_compatibility.py',
-              'scripts/verify_sd_startup_252.py','scripts/verify_sd_startup.py',
-              'scripts/inspect_sd_startup.py','tools/sd_lut/startup_diagnostics.py',
-              'research/sd-lut/2.51/fixtures/legacy-250-worker.elf','research/sd-lut/2.51/fixtures/legacy-250-worker.json',
-              'research/sd-lut/2.52/fixtures/legacy-251-worker.elf','research/sd-lut/2.52/fixtures/legacy-251-worker.json',
-              'research/sd-lut/2.50/fixtures/legacy-249-worker.elf','research/sd-lut/2.50/fixtures/legacy-249-worker.json'}|REQUIRED_NATIVE_TESTS
+    required=RESEARCH_REQUIRED_FILES
     files=[name for name in tracked if name and (name in required or name.startswith(('research/sd-lut/','tools/sd_lut/','docs/','engine/vendor/','licenses/')) or name.startswith('scripts/') and ('sd_' in name or re.match(r'(?:reconstruct|audit|verify|publish)_.*firmware_|(?:verify|publish)_sd_publication_',Path(name).name) is not None) or name.startswith('tests/test_sd_') or name=='tests/test_firmware.py')]
     require(required<=set(files),'Research source package missing required fixed assets')
     zip_files(release/'A7CR-2.52-research.zip',[(ROOT/name,name) for name in files])
@@ -414,5 +554,13 @@ def main(output,preflight):
     (output/'published-assets.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--preflight',type=Path,required=True)
-    a=p.parse_args();main(a.output,a.preflight)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output',type=Path);p.add_argument('--preflight',type=Path)
+    p.add_argument('--check-packaging',action='store_true',help='Only validate tracked local release prerequisites; no device or network access')
+    a=p.parse_args()
+    if a.check_packaging:
+        if a.output is not None or a.preflight is not None:p.error('--check-packaging does not accept output/preflight')
+        print(json.dumps(validate_packaging_readiness(),indent=2))
+    else:
+        if a.output is None or a.preflight is None:p.error('--output and --preflight are required for publication')
+        main(a.output,a.preflight)
