@@ -1,7 +1,7 @@
-"""Read the bounded A7CSDG01 diagnostic snapshot; never access camera APIs.
+"""Read bounded 2.51/2.52 A7CSDG01 snapshots; never access camera APIs.
 
-This is an observation written after the transaction and mount restoration
-attempt. It is neither the durable recovery journal nor proof of a recent boot,
+2.51 exports on exit; 2.52 also records stages in /tmp. Neither is the durable
+recovery journal nor proof of a recent boot,
 UI refresh, or successful capture. A CRC detects accidental corruption; it is
 not an authenticated identity. The legacy 32-byte A7CSYN02 reader is unchanged.
 """
@@ -23,6 +23,7 @@ MAGIC = b"A7CSDG01"
 SCHEMA_VERSION = 1
 RECORD_SIZE = 256
 FIRMWARE_BCD = 0x251
+SUPPORTED_SCHEMAS = {1: 0x251, 2: 0x252}
 TARGET_COUNT = 71
 NOT_REACHED = 0x7FFFFFFF
 IN_PROGRESS = 0x7FFFFFFE
@@ -95,7 +96,7 @@ def _target(index):
 
 
 def parse(data):
-    """Validate exactly one 256-byte schema-1 record and return JSON-safe data.
+    """Validate exactly one 256-byte versioned record and return JSON-safe data.
 
     ``ok`` / ``record_valid`` concern the record, while ``transaction_ok``
     concerns the recorded worker status. Neither establishes record freshness.
@@ -107,20 +108,24 @@ def parse(data):
     u32 = lambda at: struct.unpack_from("<I", data, at)[0]
     i32 = lambda at: struct.unpack_from("<i", data, at)[0]
     u64 = lambda at: struct.unpack_from("<Q", data, at)[0]
-    if u32(8) != SCHEMA_VERSION or u32(12) != RECORD_SIZE:
+    schema = u32(8)
+    firmware = u32(16)
+    if schema not in SUPPORTED_SCHEMAS or u32(12) != RECORD_SIZE:
         raise DiagnosticError("Unsupported diagnostic schema or record size")
     if zlib.crc32(data[:252]) & 0xFFFFFFFF != u32(252):
         raise DiagnosticError("Diagnostic CRC mismatch")
-    if u32(16) != FIRMWARE_BCD:
-        raise DiagnosticError("Unsupported diagnostic firmware BCD; expected 0x251")
+    if firmware != SUPPORTED_SCHEMAS[schema]:
+        raise DiagnosticError("Unsupported diagnostic firmware BCD for this schema")
     flags = u32(20)
     if flags & ~7:
         raise DiagnosticError("Unknown diagnostic flags")
-    if any(data[216:252]):
+    if schema == 1 and any(data[216:252]):
         raise DiagnosticError("Diagnostic reserved bytes must be zero")
 
     final, primary, recovery, rollback, restore = struct.unpack_from("<5i", data, 24)
-    if final > 0 or primary > 0:
+    finished = bool(flags & FLAG_WORKER_FINISHED)
+    if any(value > 0 and not (schema == 2 and not finished and value in (NOT_REACHED, IN_PROGRESS))
+           for value in (final, primary)):
         raise DiagnosticError("Final and primary status must be zero or negative")
     if any(not _valid_status(value) for value in (recovery, rollback, restore)):
         raise DiagnosticError("Invalid recovery, rollback, or mount-restore status")
@@ -167,6 +172,51 @@ def parse(data):
     if worker_finished != (stage_results[17] == 0):
         raise DiagnosticError("Worker-finished flag and finished stage disagree")
 
+    lifecycle = None
+    if schema == 2:
+        attempts, waits, wait_ms = struct.unpack_from("<3I", data, 216)
+        last_wait, interrupts, state, last_attempt, scans, last_open = struct.unpack_from("<iIIiIi", data, 228)
+        if attempts > 31 or waits > 30 or wait_ms != waits * 1000:
+            raise DiagnosticError("Invalid bounded retry counters")
+        if waits > attempts or attempts > waits + 1:
+            raise DiagnosticError("Attempt and wait counters disagree")
+        if interrupts > waits * 4:
+            raise DiagnosticError("Wait interrupt count exceeds the finite budget")
+        if not waits and (last_wait != NOT_REACHED or interrupts):
+            raise DiagnosticError("No wait requires an unattempted wait result")
+        if waits and not (last_wait <= 0 or last_wait == IN_PROGRESS):
+            raise DiagnosticError("Invalid wait result")
+        if state not in (1, 2, 3) or (state == 3) != worker_finished:
+            raise DiagnosticError("Lifecycle and worker-finished state disagree")
+        if not _valid_status(last_attempt) or scans > attempts:
+            raise DiagnosticError("Invalid attempt status or BIN scan count")
+        if state == 2 and (not waits or waits != attempts or last_attempt != -130):
+            raise DiagnosticError("Waiting requires a completed missing-BIN attempt")
+        if state == 3 and last_wait == IN_PROGRESS:
+            raise DiagnosticError("A finished worker cannot have an unfinished wait")
+        if state == 3 and (last_attempt > 0 or (final == 0 and last_attempt != 0)):
+            raise DiagnosticError("A finished worker needs its completed attempt result")
+        if state == 1 and last_attempt != IN_PROGRESS:
+            raise DiagnosticError("A running attempt must be marked in progress")
+        if not attempts:
+            if valid_bin or mount_known or changed or block_size:
+                raise DiagnosticError("Allocation-only snapshots cannot contain attempted resource work")
+            if state == 3 and (final != -160 or primary != -160 or last_attempt != -160
+                               or failure_stage != 0 or stage_results[0] != -160):
+                raise DiagnosticError("A finished worker with no attempts must be an allocation failure")
+        if state == 3 and final == 0 and (not valid_bin or not mount_known or not scans):
+            raise DiagnosticError("A successful worker requires a validated BIN and mount")
+        lifecycle = {
+            "state": {1: "running", 2: "waiting", 3: "finished"}[state],
+            "attempt_count": attempts, "attempt_limit": 31,
+            "wait_count": waits, "wait_limit": 30,
+            "requested_wait_ms": wait_ms,
+            "last_wait_result": last_wait, "wait_interrupts": interrupts,
+            "last_attempt_status": last_attempt, "bin_scan_count": scans,
+            "last_bin_open_result": last_open,
+            "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call.",
+        }
+
     sink = u32(200)
     sd_open, sd_write, sd_close = struct.unpack_from("<3i", data, 204)
     if sink not in (0, 1):
@@ -180,9 +230,9 @@ def parse(data):
     }
     return {
         "ok": True, "record_valid": True,
-        "schema_version": SCHEMA_VERSION, "record_bytes": RECORD_SIZE,
+        "schema_version": schema, "record_bytes": RECORD_SIZE,
         "record_sha256": hashlib.sha256(data).hexdigest(),
-        "firmware_bcd": "0x00000251", "firmware_version": "2.51",
+        "firmware_bcd": f"0x{firmware:08x}", "firmware_version": "2.51" if schema == 1 else "2.52",
         "flags": {"raw": flags, "valid_bin": valid_bin, "mount_known": mount_known,
                   "worker_finished": worker_finished},
         "transaction_ok": worker_finished and final == 0,
@@ -207,10 +257,12 @@ def parse(data):
         "sd_io": {"open_result": sd_open, "write_result": sd_write, "close_result": sd_close,
                   "write_result_recorded": sd_write != NOT_REACHED,
                   "close_result_recorded": sd_close != NOT_REACHED},
+        "lifecycle": lifecycle,
         "camera_io": False,
         "evidence_limits": {
             "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
-            "timing": "Snapshot after transaction exit and the mount-restoration attempt; not a live progress or power-loss log.",
+            "timing": ("Snapshot after transaction exit and the mount-restoration attempt; not a live progress or power-loss log."
+                       if schema == 1 else "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability."),
             "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
             "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
             "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",

@@ -18,6 +18,16 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 不修改既有 Firmware Studio 1.1.0-rc4 或固件 2.51，硬件效果验收仍待连接相机完成。
 
+## 2.52：修复 SD BIN 启动加载与诊断缺口
+
+**[下载 2.52 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.52)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.52-SD.zh-CN.md)** · [现场报告核对](research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md) · [启动与阶段日志](docs/SD-DIAGNOSTICS.zh-CN.md) · [发布验收记录](docs/FIRMWARE-2.52-VALIDATION.zh-CN.md)
+
+本版以 2.51 为基础，修复已确认的线程创建失败后永久锁定、SD 只扫描一次和临时日志依赖 `/tmp/jiritsu` 的问题。启动状态改为 ELF 明确独占的零初始化尾部区域；仅找不到 BIN 时最多额外等待 30 次，每次请求 1 秒，等待前恢复原挂载。无效 BIN、未知挂载、资源/空间/恢复错误仍停止。
+
+新增 64B 线程启动快照和阶段中的 `/tmp` 快照；卡上的 `A7CRSYN.LOG` 保留最终诊断，工具兼容 2.51 日志。默认 71 项资源、六槽 BIN、事务、容量预算及 CP 最后提交保持不变；仍支持 v6 12 图和 v7 24 图。现场报告不足以确定唯一根因，新版用于修复可复现缺陷并补足下一次真机定位证据。
+
+Mac / Windows Firmware Studio 保持 1.1.0-rc4，BIN Studio 保持 1.0.0-rc1。已有指定 updater pin 且实时版本低于 2.52（含 2.50 / 2.51），重新读取备份核验后按指南制卡。**研究预发布；真机 SD 时序、菜单刷新、实拍与完整恢复待连接相机后验收。** 旧版本附件保留。
+
 ## 2.51：SD 诊断快照与分阶段状态
 
 **[下载 2.51 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.51)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.51-SD.zh-CN.md)** · [日志解析与字段](docs/SD-DIAGNOSTICS.zh-CN.md) · [源码和离线证据](research/sd-lut/2.51/README.md) · [发布验收记录](docs/FIRMWARE-2.51-VALIDATION.zh-CN.md)

@@ -1,72 +1,123 @@
-"""Execute the new factory through both original register-preserving AP hooks."""
-from pathlib import Path
+"""Run real ARM hook stubs and factory, including failure and interleaving."""
 import struct
+
 import pytest
-from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE
-from unicorn.arm64_const import *
-from tools.sd_lut.runtime.build import build
-from tools.sd_lut.runtime.emulate import elf_code
-from tools.sd_lut.runtime.patch_ap import retarget_stubs,STUB_START,BASE_FACTORY
 
-ROOT=Path(__file__).resolve().parents[1]
-@pytest.fixture(scope='module')
-def factory_elf(tmp_path_factory):return build(tmp_path_factory.mktemp('factory'))[0]
+from tools.sd_lut.runtime.factory_emulate import FactoryMachine, FUNCTIONS, OLD_ONCE, TRACE
 
-@pytest.mark.parametrize('slide',[0,0x40000000])
-@pytest.mark.parametrize('failure',[None,'missing_symbol','attr_init','stack','create'])
-def test_actual_hook_preserves_registers_and_once_factory(factory_elf,slide,failure):
-    entry,address,code,symbols=elf_code(factory_elf)
-    factory=symbols['a7cr_sync_start']
-    stubs=retarget_stubs((ROOT/'research/sd-lut/2.50/fixtures/original-249-hook-stubs.bin').read_bytes(),factory,BASE_FACTORY)
-    uc=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
-    mapped=set()
-    def memmap(start,size):
-        for p in range(start&~4095,(start+size+4095)&~4095,4096):
-            if p not in mapped:uc.mem_map(p,4096);mapped.add(p)
-    for a,n in [(address,len(code)),(STUB_START,len(stubs)),(symbols['a7cr_once'],4),(0x165e8f0,4),(0x337b050,4),(0x34a93f4,4)]:memmap(a+slide,n)
-    uc.mem_write(address+slide,code);uc.mem_write(STUB_START+slide,stubs)
-    memmap(0x20000000,0x40000);memmap(0x30000000,4096)
-    actions=[];created=[]
-    funcs=['pthread_attr_init','pthread_attr_setdetachstate','pthread_attr_setstacksize','pthread_create','pthread_attr_destroy']
-    fake={name:0x30000000+16*i for i,name in enumerate(funcs)}
-    def reg(i):return uc.reg_read(UC_ARM64_REG_X0+i)
-    def ret(v):uc.reg_write(UC_ARM64_REG_X0,v);uc.reg_write(UC_ARM64_REG_PC,uc.reg_read(UC_ARM64_REG_X30))
-    def dlsym(uc,pc,size,user):
-        name=bytes(uc.mem_read(reg(1),64)).split(b'\0',1)[0].decode()
-        assert name in fake;actions.append(('resolve',name))
-        ret(0 if failure=='missing_symbol' and name=='pthread_create' else fake[name])
-    uc.hook_add(UC_HOOK_CODE,dlsym,begin=0x165e8f0+slide,end=0x165e8f0+slide)
-    def call(uc,pc,size,name):
-        actions.append(('call',name))
-        if name=='pthread_attr_setdetachstate':assert reg(1)==1
-        if name=='pthread_attr_setstacksize':assert reg(1)==0x40000
-        if name=='pthread_create':
-            assert reg(2)==entry+slide and reg(3)==0
-            if failure!='create':created.append(reg(2));uc.mem_write(reg(0),struct.pack('<Q',1234))
-        bad=(name=='pthread_attr_init' and failure=='attr_init' or name=='pthread_attr_setstacksize' and failure=='stack' or name=='pthread_create' and failure=='create')
-        # Deliberately clobber all ABI caller-saved registers and SIMD state.
-        for r in range(1,19):uc.reg_write(UC_ARM64_REG_X0+r,0x99990000+r)
-        for r in list(range(8))+list(range(16,32)):uc.reg_write(UC_ARM64_REG_Q0+r,0x987654321)
-        uc.reg_write(UC_ARM64_REG_NZCV,0xf0000000)
-        ret(1 if bad else 0)
-    for name,a in fake.items():uc.hook_add(UC_HOOK_CODE,call,user_data=name,begin=a,end=a)
-    for hook,resume in [(STUB_START,0x337b050),(0x3e95948,0x34a93f4)]:
-        regs=[0xabc00000+37*i for i in range(31)]
-        # Unicorn x29/x30 constants are not contiguous with x0..x28.
-        identifiers=[UC_ARM64_REG_X0+i for i in range(29)]+[UC_ARM64_REG_X29,UC_ARM64_REG_X30]
-        for rid,v in zip(identifiers,regs):uc.reg_write(rid,v)
-        vectors=[(i+1)*0x0102030405060708090a0b0c0d0e0f for i in range(32)]
-        for i,v in enumerate(vectors):uc.reg_write(UC_ARM64_REG_Q0+i,v)
-        stack=0x20040000-16;uc.reg_write(UC_ARM64_REG_SP,stack)
-        uc.reg_write(UC_ARM64_REG_NZCV,0xa0000000);uc.reg_write(UC_ARM64_REG_FPCR,0x400000);uc.reg_write(UC_ARM64_REG_FPSR,0x10)
-        uc.emu_start(hook+slide,resume+slide,timeout=1_000_000)
-        assert uc.reg_read(UC_ARM64_REG_PC)==resume+slide
-        assert [uc.reg_read(rid) for rid in identifiers]==regs
-        assert [uc.reg_read(UC_ARM64_REG_Q0+i) for i in range(32)]==vectors
-        assert uc.reg_read(UC_ARM64_REG_SP)==stack-0x40
-        assert bytes(uc.mem_read(stack-0x40,16))==struct.pack('<QQ',regs[29],regs[30])
-        assert uc.reg_read(UC_ARM64_REG_NZCV)==0xa0000000
-        assert uc.reg_read(UC_ARM64_REG_FPCR)==0x400000 and uc.reg_read(UC_ARM64_REG_FPSR)==0x10
-    assert len([x for x in actions if x[0]=='resolve'])==5,'Factory ran more than once'
-    assert created==([entry+slide] if failure is None else [])
-    assert struct.unpack('<I',bytes(uc.mem_read(symbols['a7cr_once']+slide,4)))[0]==1
+
+@pytest.mark.parametrize('slide', [0, 0x40000000])
+def test_actual_hooks_preserve_all_registers_and_create_only_once(compiled, slide):
+    machine = FactoryMachine(compiled[0], None, {}, None, slide=slide)
+    assert machine.invoke_hook(0) == {'gate': 1, 'attempts': 1}
+    snapshot = machine.files[TRACE].data
+    events = len(machine.events)
+    assert machine.invoke_hook(1) == {'gate': 1, 'attempts': 1}
+    assert len(machine.events) == events and machine.files[TRACE].data == snapshot
+    assert machine.created == [machine.entry]
+    assert len([a for a in machine.actions if a[0] == 'resolve']) == 5
+    assert machine.start_snapshot()['thread_created']
+    assert not [e for e in machine.events if e['op'].startswith('sd_') or e['op'] in ('sleep', 'mount', 'fsync')]
+    assert all(e['path'] == TRACE for e in machine.events)
+    assert all(e['flags'] & 0x20800 == 0x20800 for e in machine.events if e['op'] == 'open')
+    assert not machine.fds
+
+
+@pytest.mark.parametrize('slide', [0, 0x40000000])
+@pytest.mark.parametrize('failure,stage', [('missing_symbol', 2), ('attr_init', 3),
+                                         ('detach', 4), ('stack', 5), ('create', 6)])
+def test_failed_launch_releases_gate_and_later_hook_retries(compiled, slide, failure, stage):
+    machine = FactoryMachine(compiled[0], None, {}, None, slide=slide)
+    assert machine.invoke_hook(0, failure) == {'gate': 0, 'attempts': 1}
+    trace = machine.start_snapshot()
+    assert trace['stage_id'] == stage and trace['retryable'] and trace['post_attempt_gate'] == 0
+    assert trace['failure_stage'] == trace['stage']
+    assert trace['result'] == (-1 if stage == 2 else 11)
+    assert machine.created == []
+    assert machine.invoke_hook(1) == {'gate': 1, 'attempts': 2}
+    assert machine.created == [machine.entry]
+    assert machine.start_snapshot()['attempt'] == 2 and machine.start_snapshot()['thread_created']
+    assert len([a for a in machine.actions if a[0] == 'resolve']) == 10
+    assert not machine.fds
+
+
+@pytest.mark.parametrize('name', FUNCTIONS)
+def test_any_missing_required_symbol_is_retryable(compiled, name):
+    machine = FactoryMachine(compiled[0], None, {}, None)
+    machine.invoke_hook(0, 'missing_symbol:' + name)
+    assert machine.start_snapshot()['missing_symbols'] == [name]
+    assert machine.state() == {'gate': 0, 'attempts': 1}
+    machine.invoke_hook(1)
+    assert machine.created == [machine.entry]
+
+
+def test_destroy_failure_after_creation_never_starts_second_worker(compiled):
+    machine = FactoryMachine(compiled[0], None, {}, None)
+    machine.invoke_hook(0, 'destroy')
+    trace = machine.start_snapshot()
+    assert trace['thread_created'] and trace['result'] == 0 and trace['destroy_result'] == 11
+    assert trace['failure_stage'] is None
+    event_count = len(machine.events)
+    machine.invoke_hook(1)
+    assert len(machine.events) == event_count and machine.created == [machine.entry]
+
+
+def test_destroy_failure_does_not_hide_primary_launch_error(compiled):
+    machine = FactoryMachine(compiled[0], None, {}, None)
+    machine.invoke_hook(0, ('stack', 'destroy'))
+    trace = machine.start_snapshot()
+    assert trace['failure_stage'] == 'stack' and trace['destroy_result'] == trace['result'] == 11
+    assert machine.state()['gate'] == 0
+
+
+@pytest.mark.parametrize('pause_at', ['trace_write', 'pthread_create'])
+@pytest.mark.parametrize('slide', [0, 0x40000000])
+def test_concurrent_hook_cannot_overwrite_winners_snapshot_or_create_twice(compiled, pause_at, slide):
+    machine = FactoryMachine(compiled[0], None, {}, None, slide=slide)
+    assert machine.begin_paused_hook(0, pause_at) == {'gate': 1, 'attempts': 1}
+    snapshot = machine.files[TRACE].data
+    events, actions = len(machine.events), list(machine.actions)
+    assert machine.invoke_hook(1) == {'gate': 1, 'attempts': 1}
+    assert len(machine.events) == events and machine.actions == actions
+    assert machine.files[TRACE].data == snapshot
+    assert machine.resume_hook() == {'gate': 1, 'attempts': 1}
+    assert machine.created == [machine.entry] and machine.start_snapshot()['thread_created']
+    assert not machine.fds
+
+
+@pytest.mark.parametrize('old_once', [1, 0x12345678, 0xffffffff])
+def test_old_sony_bss_word_cannot_block_private_startup_state(compiled, old_once):
+    machine = FactoryMachine(compiled[0], None, {}, None)
+    assert machine.invoke_hook(0, old_once=old_once) == {'gate': 1, 'attempts': 1}
+    assert machine.created == [machine.entry]
+    assert struct.unpack('<I', machine.uc.mem_read(OLD_ONCE, 4))[0] == old_once
+    assert machine.once == 0x98a1f00 and bytes(machine.uc.mem_read(machine.once + 8, 248)) == bytes(248)
+
+
+@pytest.mark.parametrize('operation', ['open', 'write', 'close'])
+def test_startup_diagnostic_failure_never_changes_launch_result(compiled, operation):
+    def fault(machine, event):
+        if event['op'] == operation and event['path'] == TRACE:
+            return -5
+    machine = FactoryMachine(compiled[0], None, {}, None, fault=fault)
+    assert machine.invoke_hook() == {'gate': 1, 'attempts': 1}
+    assert machine.created == [machine.entry] and not machine.fds
+
+
+@pytest.mark.parametrize('error', [-4, 1])
+def test_snapshot_eintr_and_short_writes_have_finite_work(compiled, error):
+    def fault(machine, event):
+        if event['op'] == 'write' and event['path'] == TRACE:
+            return error
+    machine = FactoryMachine(compiled[0], None, {}, None, fault=fault)
+    machine.invoke_hook()
+    assert machine.created == [machine.entry] and not machine.fds
+    assert len([e for e in machine.events if e['op'] == 'write']) == 8 * 4
+
+
+def test_failed_launch_can_retry_after_two_consecutive_failures(compiled):
+    machine = FactoryMachine(compiled[0], None, {}, None)
+    assert machine.invoke_hook(0, 'create') == {'gate': 0, 'attempts': 1}
+    assert machine.invoke_hook(1, 'create') == {'gate': 0, 'attempts': 2}
+    assert machine.invoke_hook(0) == {'gate': 1, 'attempts': 3}
+    assert machine.created == [machine.entry]

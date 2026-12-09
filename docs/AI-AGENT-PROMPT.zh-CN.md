@@ -1,6 +1,6 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.51 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50 原件保留，均不是 App 版本。后附 2.51 的检查、制作、离线重建和真机待验收要求。
+复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.52 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51 原件保留，均不是 App 版本。后附 2.52 的检查、制作、离线重建和真机待验收要求。
 
 ~~~text
 请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc4 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。
@@ -185,11 +185,11 @@ Zadig：https://zadig.akeo.ie/
 本地重建可能因工具链、时间戳、签名产生不同二进制SHA，应核验实际内容并如实解释，不把新构建冒充下载原件。历史Mac1.0rc1、Windowsrc1/rc2的测试数字不能当作当前自动通过。
 软件全部完成但没有相机结果时写明“软件/离线复现完成，真机升级和完整恢复待验收”；若软件安装/权限验收仍缺条件，也须具体列出，不套用全部完成。
 
-新增：2.51 SD 诊断、事务同步与 v6/v7 四视图工具
+新增：2.52 SD 启动重试、诊断、事务同步与 v6/v7 四视图工具
 
-先读 docs/FIRMWARE-2.51-SD.zh-CN.md、docs/SD-DIAGNOSTICS.zh-CN.md、docs/FIRMWARE-2.51-VALIDATION.zh-CN.md、research/sd-lut/2.51/README.md。固定firmware-v2.51 tag；实际受测commit、原生平台、测试数、worker身份以同次Release的PUBLICATION.json与VALIDATION.zip为准，本机必须实跑而非照抄PASS。2.51 DAT=1140252120 B，SHA256=c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c；worker=05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902。配套v7 BIN=136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.51/sd/A7CR6.BIN。发布页firmware-v2.51，App仍为1.1.0-rc4，不重打包旧DMG/EXE。
+先读 docs/FIRMWARE-2.52-SD.zh-CN.md、docs/SD-DIAGNOSTICS.zh-CN.md、docs/FIRMWARE-2.52-VALIDATION.zh-CN.md、research/sd-lut/2.52/README.md。固定firmware-v2.52 tag；实际受测commit、原生平台、测试数、worker身份以同次Release的PUBLICATION.json与VALIDATION.zip为准，本机必须实跑而非照抄PASS。2.52 DAT=1140252120 B，SHA256=31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93；worker=40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8。配套v7 BIN=136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.52/sd/A7CR6.BIN。发布页firmware-v2.52，App仍为1.1.0-rc4，不重打包旧DMG/EXE。
 
-默认完成不触相机的工作：使用独立的2.51源码或研究ZIP目录，不把2.51依赖混入rc4应用构建目录。在该根目录先创建新的专用Python 3.12虚拟环境；示例使用仓库已忽略的.venv/和build/，避免生成物触发source_dirty，环境与结果路径均须是新的：
+默认完成不触相机的工作：使用独立的2.52源码或研究ZIP目录，不把2.52依赖混入rc4应用构建目录。在该根目录先创建新的专用Python 3.12虚拟环境；示例使用仓库已忽略的.venv/和build/，避免生成物触发source_dirty，环境与结果路径均须是新的：
 
 macOS Terminal：
 python3.12 -m venv .venv
@@ -201,38 +201,44 @@ py -3.12 -m venv .venv
 
 以下python均指该环境的解释器，先用python --version确认3.12。若PowerShell不能运行激活脚本，不改执行策略，改用& .\.venv\Scripts\python.exe作为后续命令的解释器；Mac未激活时用.venv/bin/python。随后执行：
 python -m pip install -r requirements-sd-lut.txt
-python scripts/inspect_sd_lut.py research/sd-lut/2.51/sd/A7CR6.BIN --release
+python scripts/inspect_sd_lut.py research/sd-lut/2.52/sd/A7CR6.BIN --release
 
 --release核对随包固定SHA，自定义合法文件不加此选项。新版支持v6 83802B和v7 136026B，头字段@8的6/7是格式，不是槽数，@12都是6。v6普通/选中图原样复制，小图确定派生；v7四类24图各取自身载荷。都验证目录/尺寸/CRC/解码和严格EOF，但现有section CRC未覆盖LUT本体，必须保存整文件SHA。不得把格式检查当作图片文字OCR、品牌风格或色彩等效鉴定。
 
 工具例子（Mac/Windows均使用刚才准备好的虚拟环境解释器）：
-python scripts/inspect_sd_lut.py export research/sd-lut/2.51/sd/A7CR6.BIN build/bin-251 --png
-python scripts/inspect_sd_lut.py render research/sd-lut/2.51/sd/A7CR6.BIN build/contact-251.png
-python scripts/inspect_sd_lut.py build build/bin-251/manifest.json build/Custom-A7CR6.BIN --format-version 7
+python scripts/inspect_sd_lut.py export research/sd-lut/2.52/sd/A7CR6.BIN build/bin-252 --png
+python scripts/inspect_sd_lut.py render research/sd-lut/2.52/sd/A7CR6.BIN build/contact-252.png
+python scripts/inspect_sd_lut.py build build/bin-252/manifest.json build/Custom-A7CR6.BIN --format-version 7
 python scripts/inspect_sd_lut.py validate build/Custom-A7CR6.BIN
 
 使用新的输出目录/文件，不自动覆写。manifest每槽含name/code/table与normal/selected/compact/portrait图像；v7必须显式四图。RAW保持精确往返，PNG要保持70×35或58×30，默认拒绝无法精确表达的颜色，只有我明确接受量化时使用--quantize。不要偷偷重绘字体或更换图像风格。
 
-原生验收和publication preflight需固定firmware-v2.51 tag的Git checkout（含.git）记录实际source_commit；研究ZIP可独立运行BIN工具、worker编译和DAT重建。在真实本机原生架构运行python scripts/verify_sd_lut_native.py --firmware-version 2.51 --output build/native-251，再用固定Zig0.13.0编译runtime，核对本次build-report的code_sha256。Mac要求arm64、Windows要求AMD64；ARM64模拟不是Windows原生测试。新runtime不能重编旧2.49后冒称旧hash；复现历史2.47/2.48/2.49/2.50必须checkout相应tag。旧发布物保留，不改tag/附件。
+原生验收和publication preflight需固定firmware-v2.52 tag的Git checkout（含.git）记录实际source_commit；研究ZIP可独立运行BIN工具、worker编译和DAT重建。在真实本机原生架构运行python scripts/verify_sd_lut_native.py --firmware-version 2.52 --output build/native-252，再用固定Zig0.13.0编译runtime，核对本次build-report的code_sha256。Mac要求arm64、Windows要求AMD64；ARM64模拟不是Windows原生测试。新runtime不能重编旧2.49后冒称旧hash；复现历史2.47/2.48/2.49/2.50/2.51必须checkout相应tag。旧发布物保留，不改tag/附件。
 
-用scripts/reconstruct_firmware_251.py从固定2.30 DAT精确重建2.51，输出必须新文件；不需要私钥，不是任意签名SDK。用scripts/verify_sd_publication_251.py --base-230 <固定2.30.DAT> --ext2-result <同commit的Linux-ext2.json> --output <新目录>依次重建固定249/250/251、完整验签、独立检查tar仅n15+sum变化、n15仅AP一个普通文件变、71默认资源逐字节不变、n8整分区不变，以及实际资源ARM64执行。检查每项真实结果和退出码，禁止放松hash、签名、范围或失败断言。运行报告中分清宿主原生/ARM64接口模型/静态固件/真机证据，不套用旧PASS。
+用scripts/reconstruct_firmware_252.py从固定2.30 DAT精确重建2.52，输出必须新文件；不需要私钥，不是任意签名SDK。用scripts/verify_sd_publication_252.py --base-230 <固定2.30.DAT> --ext2-result <同commit的Linux-ext2.json> --output <新目录>依次重建固定249/250/251/252、完整验签、独立检查tar仅n15+sum变化、n15仅AP一个普通文件变、71默认资源逐字节不变、n8整分区不变，以及实际资源ARM64执行。检查每项真实结果和退出码，禁止放松hash、签名、范围或失败断言。运行报告中分清宿主原生/ARM64接口模型/静态固件/真机证据，不套用旧PASS。
 
-2.49完整71目标事务需58072个1KiB块，低空间会报-190，不是任何第二次启动都失败；2.50已将同一资源案例降至29579块，2.51保持该计算，计入最多144个目录名、74个新inode、间接块和保留量，不预支旧inode释放。Linux真实Ext2验证只运行scripts/verify_sd_ext2_transactions.py，仅在可sudo的隔离Linux中执行，不在Mac或Windows终端运行。先在同一干净提交建立并激活Linux专用Python 3.12虚拟环境、安装requirements-sd-lut.txt，再以该环境的解释器执行指南中的sudo命令。脚本只创建新临时镜像，不能指向相机或已有盘；缺失工具/权限必须失败并如实记录。保持source_commit一致，JUnit数量来自testsuite聚合（含subtests），另列pytest原摘要，不数testcase节点冒充总数。
+2.49完整71目标事务需58072个1KiB块，低空间会报-190，不是任何第二次启动都失败；2.50已将同一资源案例降至29579块，2.52保持该计算，计入最多144个目录名、74个新inode、间接块和保留量，不预支旧inode释放。Linux真实Ext2验证只运行scripts/verify_sd_ext2_transactions.py，仅在可sudo的隔离Linux中执行，不在Mac或Windows终端运行。先在同一干净提交建立并激活Linux专用Python 3.12虚拟环境、安装requirements-sd-lut.txt，再以该环境的解释器执行指南中的sudo命令。脚本只创建新临时镜像，不能指向相机或已有盘；缺失工具/权限必须失败并如实记录。保持source_commit一致，JUnit数量来自testsuite聚合（含subtests），另列pytest原摘要，不数testcase节点冒充总数。
 
-2.51在默认/usr只读条件下按需打开写入窗口，并恢复入口挂载状态；无卡启动也先处理已有事务。完整预检后以核验硬链接备份70个/usr资源，CP窗口仍独立复制；所有新内容暂存回读后才提交，CP最后写；初始journal原子安装，提交后清理备份，有界尾部重复利用。损坏旧主日志或预先未知旁车停止并保留证据，不手删绕过。固定旁车由每次启动的单worker独占；外部进程在预检之后抢建或改写旁车的所有权隔离尚未实现，不能宣称所有并发污染fail closed，此继承边界不是容量根因。离线中断不代表真实闪存掉电安全。
+2.52在默认/usr只读条件下按需打开写入窗口，并恢复入口挂载状态；无卡启动也先处理已有事务。完整预检后以核验硬链接备份70个/usr资源，CP窗口仍独立复制；所有新内容暂存回读后才提交，CP最后写；初始journal原子安装，提交后清理备份，有界尾部重复利用。损坏旧主日志或预先未知旁车停止并保留证据，不手删绕过。固定旁车由每次启动的单worker独占；外部进程在预检之后抢建或改写旁车的所有权隔离尚未实现，不能宣称所有并发污染fail closed，此继承边界不是容量根因。离线中断不代表真实闪存掉电安全。
 
-只有我明确开始真机验收后才操作设备/驱动/制卡。已有指定pin且实时版本低于2.51（含2.48/2.49/2.50）先读取备份核验再制卡，不重复2.01专用pin安装/修正；已是2.51或更高不直接重刷/降级。Windows按WINDOWS.zh-CN.md为真实普通接口和054C:0336分别WinUSB；不在任务中切驱动。rc4只复制DAT，BIN要手工放SD根目录并完整回读，SD-companion ZIP不含DAT。
+只有我明确开始真机验收后才操作设备/驱动/制卡。已有指定pin且实时版本低于2.52（含2.48/2.49/2.50/2.51）先读取备份核验再制卡，不重复2.01专用pin安装/修正；已是2.52或更高不直接重刷/降级。Windows按WINDOWS.zh-CN.md为真实普通接口和054C:0336分别WinUSB；不在任务中切驱动。rc4只复制DAT，BIN要手工放SD根目录并完整回读，SD-companion ZIP不含DAT。
 
-更换BIN应完整关机换卡、安全推出后装回；核验本次SD快照final_status为0，或通过已授权只读流程核验本次/tmp/jiritsu/a7cr.sync2.result的status为0，再冷启动逐槽核对普通/选中/紧凑/纵向/标题、CP六表和同场景实拍。rc4没有专用同步状态按钮；检查器只解析已保存本机副本，不自动读相机。不能靠固定等待时间、旧诊断或default/noop证明切换成功；实际触发时机和缓存留待真机。取卡不会撤销持久改动，不保证热插即时生效。
+更换BIN应完整关机换卡、安全推出后装回；核验本次SD快照final_status为0，或通过已授权只读流程核验本次/tmp/a7cr.sync2.result的status为0，再冷启动逐槽核对普通/选中/紧凑/纵向/标题、CP六表和同场景实拍。rc4没有专用同步状态按钮；检查器只解析已保存本机副本，不自动读相机。不能靠固定等待时间、旧诊断或default/noop证明切换成功；实际触发时机和缓存留待真机。取卡不会撤销持久改动，不保证热插即时生效。
 
 恢复原厂2.01沿用原厂updater核验→版本准备→Sony原始DAT卡更新→冷启动→1050文件和整机验收；更新updater、复制卡或文件匹配都不单独等于完整恢复。待我连接相机后逐项记录，不提前声明真机验收通过。公开交付中报告实际Mac/Windows结果、固件/工具SHA、source_commit和所有未执行项目。
 
 
-2.51保留2.50的事务与容量公式，只追加观察功能。新worker位于已核验全零RX区域[0x3e96000,0x3e9e000)，旧250worker字节保留，改变marker与原stub两BL；不搬动寄存器保护stub、不放宽范围校验。发布门禁含原33个真实资源事务案例（5个249双向兼容）、35个诊断案例、额外5个250↔251恢复案例及独立Linux Ext2验证。
+2.52基于精确2.51修复启动和等卡时序，保留2.50事务/容量公式。先读research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md：原2.50现场报告是输入证据，不是所有推断均已证实。不要把71个目标后来可读、事后无journal或无日志当成穷尽排除，不能凭此放宽挂载/资源/容量校验。报告最后BIN只有缩写hash，公开测试未冒称逐字节绑定该现场BIN。
 
-SD日志A7CRSYN.LOG固定256B A7CSDG01 schema1，18阶段在RAM记录，退出并尝试还原挂载后才导出。用上述环境中的python scripts/inspect_sd_diagnostics.py <本机日志> --bin <本机BIN>解析；独立解析只需标准库，也可在Mac用python3.12 scripts/inspect_sd_diagnostics.py <本机日志> --bin <本机BIN>，在Windows用py -3.12 scripts/inspect_sd_diagnostics.py <本机日志> --bin <本机BIN>。工具只读本机普通文件、不操作设备；配套ZIP保留scripts/tools目录层级。旧32B /tmp/jiritsu/a7cr.sync2.result及解析器兼容；新/tmp/jiritsu/a7cr.sd-diagnostic含SD open/write/close实际返回码。SD副本中sd_io.write_result和sd_io.close_result均为2147483647，sd_io.write_result_recorded和sd_io.close_result_recorded均为false；这些哨兵表示该快照尚未包含自身写入/关闭的结果，不能误判为事务未完。首个失败与primary_status/rollback_status/restore_mount_status/final_status分别保留；-130是缺BIN，顶层initial_recovery_status=0仍可表示旧事务恢复已完成。
+工厂失败后先保存64B启动快照再复位CAS门闩，成功create保持单worker；destroy失败不能再次启动。独占状态位于0x98a1f00，新增RW PT_LOAD尾部256B状态，原p_memsz精确增加304B；AP文件大小/p_filesz不变。授权AP字节只含header[0xa0,0xa8)、IC06 marker、原stub两BL和既有worker区[0x3e96000,0x3e9e000)。不得扩大白名单。真实hook测试要保留寄存器/ASLR验证并执行pthread回调到真实worker；不要将只测worker entry冒充完整启动链。
 
-日志无boot UUID和时间戳，也不读取boot_id/uptime；SD返回短写/只读/不可用时不改事务判断，SDK实际阻塞延迟未验。它不是持久journal或掉电中途进度：断电/卡死可能残留旧日志或截断文件，CRC有效不证明本次启动。实验前归档并移走旧专用日志，固定DAT/BIN SHA，人工记录时间/版本，正常关机后读卡取新日志，结合实时任务记录与菜单/实拍确认。record_valid只表示格式，transaction_ok只解释该条最终状态；退出0可仅表示成功解读负事务状态。--bin比较version/size/wholeCRC并报告本地SHA，CRC不等于相机身份认证。不要手删持久journal或旁车，也不将无卡/日志失败视为恢复原厂。
+只有get_bin未找到文件的-130有限重试：初始+最多30次，每次请求1秒；每次完整尝试结束且原挂载恢复成功之后才等待，下一轮仍先恢复事务。无效BIN、读取/空间/恢复错误不重试。sleep有限处理EINTR，-202保留真实等待结果；30秒是请求预算，不是SDK调用或相机完成的实时上限。创建成功的线程退出后本次开机不自动重启，不承诺热插监控。
+
+SD日志A7CRSYN.LOG固定256B A7CSDG01 schema2/fw0x252，兼容解读251/schema1。退出并尝试还原挂载后导出SD；/tmp/a7cr.sd-diagnostic在阶段开始和等待时更新。字段lifecycle包含attempt_count、wait_count、requested_wait_ms、wait_interrupts、last_attempt_status、bin_scan_count及last_bin_open_result；18阶段数组表示当前或最后一次尝试。未finished日志不能视为成功。读取BIN前失败会只读探测精确BIN路径来定位日志盘，没有则仅尝试A；不为了日志remount或写CP。
+
+用python scripts/inspect_sd_diagnostics.py <本机256B日志> --bin <本机BIN>解析；启动64B /tmp/a7cr.sync2.start用python scripts/inspect_sd_startup.py <本机副本>解析；32B /tmp/a7cr.sync2.result用原inspect_sd_sync_result.py。启动记录不是事务结果，create成功不等于worker已完成；CAS-skip不并发覆盖启动文件。Mac可独立用python3.12，Windows用py -3.12，解析只需标准库并只读本机普通文件。配套ZIP保留scripts/tools目录层级。旧jiritsu路径仅在可用时保留最终副本，不依赖它存在。
+
+SD副本的write/close结果为未执行哨兵，因为记录在自身写入之前形成；tmp最终副本包含实际SD结果，中途副本可尚未执行。首个失败与primary/rollback/restore/final分别保留。日志没有boot UUID或时间戳，PID也不是唯一启动身份；/tmp不保证跨重启，SD也可能残留旧记录。实验前归档并移走旧专用SD日志，固定DAT/BIN SHA与操作顺序，结合实时日志、资源读回及菜单/实拍判断。record_valid仅格式，transaction_ok仅解释记录；命令退出0可以只是成功解读负事务状态。CRC不代替相机身份认证；不要手删持久journal或旁车。
 
 ~~~
 

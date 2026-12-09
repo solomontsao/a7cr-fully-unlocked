@@ -1,0 +1,261 @@
+{
+  "schema": "a7cr-sd-entry-independent-review-v1",
+  "ok": true,
+  "date": "2026-12-09",
+  "reviewer": "sd_entry",
+  "independent_review_subjects": [
+    "worker lifecycle",
+    "filesystem emulator",
+    "schema-2 parser",
+    "diagnostic documentation"
+  ],
+  "self_implemented_subjects": [
+    "pthread factory",
+    "private ELF memory allocation patch",
+    "startup decoder",
+    "factory harness"
+  ],
+  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "worker_code_bytes": 25185,
+  "source_sha256": {
+    "tools/sd_lut/runtime/sync_worker.c": "ef09931a90eea9e843174ff8b0c6c76da24726aa1834fd5f3efb51d935d9e035",
+    "tools/sd_lut/runtime/emulate.py": "8d03995267c2f57958bff7f4a5b3e03653750c0181833e23a7568fbcfbe43ea5",
+    "tools/sd_lut/diagnostics.py": "8222d66a8c6744226184ae754fa5c5482ab0beeb8f25b3530aa3697a58e06053",
+    "scripts/verify_sd_startup.py": "b9e1d061b7ccc292d78e18c469c0665b5ed78a9b1fdf6b242a0ff36185998fb5",
+    "tests/test_sd_startup.py": "05d5e4b7ed3ac4f7e3437f4c0834bf271797466d4ae461df7f6e7c734a319837",
+    "tests/test_sd_diagnostics_252.py": "96fe3b0aaf110b1b92da7b34a3a01c8caf11284af4c733ee39a1e79cd68b0f69",
+    "docs/SD-DIAGNOSTICS.zh-CN.md": "e3217933bb30d6ad84759720d8b4b66e59880c3928d57a941ab67bc5a0749832",
+    "docs/FIRMWARE-2.52-SD.zh-CN.md": "0c65f9377b55332d0874267c698f902a4b06cc8acee551cb50fd68e971dff07a",
+    "tools/sd_lut/runtime/sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
+    "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
+    "tools/sd_lut/runtime/build.py": "67d2b7b181a942f8eb5fdbf27bd7c52d90111bc5b66a817b55756f1d431a503b",
+    "tools/sd_lut/runtime/patch_ap_252.py": "3a18b775b8849ed1b729854f91a456614fa35907c8604a4b331b4bf90ed5e293",
+    "tools/sd_lut/runtime/factory_emulate.py": "3680e0d17653482cda620f1258edfc28c854ebfac176611ddec372ae8ab679dc",
+    "tools/sd_lut/startup_diagnostics.py": "65fa1a12543065dedfc15a73ad6e740c23baedd46b517d79100ddc189dda03b5",
+    "scripts/inspect_sd_startup.py": "1388e354cc3a85f5cec1ad3136b3b15a2bcfdce0c4a3926c083245d51fa1801e",
+    "tests/test_sd_factory.py": "81bed52d1f8a1b4a11d7b1c75d866bbaa649e095354e0ac02c1c7024e0fc970a",
+    "tests/test_sd_factory_integration.py": "bd8a035a07b9261c60d9f9684e558e72a772d01a9a2f4182ff653d0800ec11ad",
+    "tests/test_sd_startup_format.py": "11d258bcd2d2783ed8059f0a1839c51226f0ae7a84671e8ce5c172dadac3c045",
+    "scripts/inspect_sd_diagnostics.py": "4c2fc8b13a7f5c424f991f9003d89f9945fe4acd474b2c875d40255c6aa087fb",
+    "research/sd-lut/2.52/build-report.json": "4c43315f7fa1385311d38a38752347dafa2c059a9fff0343e77e429c5f7f8156"
+  },
+  "test_runs": [
+    {
+      "command": "python -m pytest -q tests/test_sd_factory.py tests/test_sd_factory_integration.py tests/test_sd_startup_format.py tests/test_sd_startup.py tests/test_sd_diagnostics_252.py tests/test_sd_startup_252.py tests/test_sd_diagnostics_format.py",
+      "passed": 193,
+      "failed": 0,
+      "seconds": 9.95,
+      "exit_code": 0,
+      "compiled_worker_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+      "scope_note": "This broad run preceded the last parser-only zero-attempt/success constraint; the final120-test follow-up below validates that delta. C code is unchanged."
+    },
+    {
+      "command": "python -m pytest -q tests/test_sd_factory.py",
+      "passed": 32,
+      "failed": 0,
+      "seconds": 0.77,
+      "exit_code": 0,
+      "purpose": "After adding explicit no SDK/sleep/remount/fsync and fixed O_NONBLOCK|O_NOFOLLOW startup path assertions"
+    },
+    {
+      "command": "python -m pytest -q tests/test_sd_diagnostics_252.py tests/test_sd_diagnostics_format.py tests/test_sd_startup.py",
+      "passed": 120,
+      "failed": 0,
+      "seconds": 3.83,
+      "exit_code": 0,
+      "purpose": "Final parser zero-attempt/success contract and real compiled worker snapshot compatibility",
+      "compiled_worker_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8"
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "phase-changed-targets",
+      "initial_observation": "Intermediate phase 5..14 snapshots incorrectly kept changed_targets=0 after preflight found changes.",
+      "fix": "phase() copies c->changed to diagnostic offset52 before snapshot.",
+      "verification": "staged_snapshot_before_commit now asserts changed_targets=71 and passed in the 32-case lifecycle exercise.",
+      "status": "closed"
+    },
+    {
+      "id": "finished-attempt-sentinel",
+      "initial_observation": "A CRC-valid finished/success schema2 record accepted last_attempt_status IN_PROGRESS or NOT_REACHED and reported transaction_ok=true.",
+      "fix": "Finished last_attempt must be <=0; success final requires last_attempt=0; running last_attempt must be IN_PROGRESS.",
+      "verification": [
+        {
+          "last_attempt_status": 2147483646,
+          "rejected": true,
+          "reason": "A finished worker needs its completed attempt result"
+        },
+        {
+          "last_attempt_status": 2147483647,
+          "rejected": true,
+          "reason": "A finished worker needs its completed attempt result"
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "id": "original-rw-wording",
+      "initial_observation": "Comment implied all sleeps hold /usr read-only, although restoring an originally rw mount correctly leaves rw.",
+      "fix": "Comment states temporary writable remounts are removed and original ro/rw state is restored.",
+      "verification": "readonly_mount_waits and rw_mount_waits passed; user guide describes original state restoration.",
+      "status": "closed"
+    },
+    {
+      "id": "zero-attempt-success",
+      "origin": "sd_delivery independent review; fixed by root; independently rechecked by sd_entry",
+      "initial_observation": "Schema2 could previously claim success with no attempt/BIN scan.",
+      "fix": "Zero-attempt finished records require allocation failure; successful finished records require validated BIN, known mount and at least one scan.",
+      "verification": [
+        {
+          "name": "zero_attempt_success",
+          "rejected": true,
+          "reason": "Allocation-only snapshots cannot contain attempted resource work"
+        },
+        {
+          "name": "zero_attempt_cleared_fields_success",
+          "rejected": true,
+          "reason": "A finished worker with no attempts must be an allocation failure"
+        },
+        {
+          "name": "success_without_scan",
+          "rejected": true,
+          "reason": "A successful worker requires a validated BIN and mount"
+        },
+        {
+          "name": "success_without_valid_bin",
+          "rejected": true,
+          "reason": "A successful worker requires a validated BIN and mount"
+        },
+        {
+          "name": "success_without_known_mount",
+          "rejected": true,
+          "reason": "A successful worker requires a validated BIN and mount"
+        }
+      ],
+      "status": "closed"
+    }
+  ],
+  "verified_invariants": [
+    "Only final -130 retries, with at most31 attempts and30 requested one-second waits.",
+    "Each retry repeats mount inspection and journal recovery; attempt-local state resets.",
+    "A temporary writable remount is restored before waiting; restoration failure prevents retry.",
+    "Invalid BIN, read failure, capacity failure and recovery failure do not retry.",
+    "Log failures do not change transaction mutation traces or grant writable mount access.",
+    "SDK open codes remain signed raw observations and are not interpreted as errno only.",
+    "Startup64B offsets, stages, CRC, failure cause and post-attempt gate wording match code and docs.",
+    "Factory missing-symbol/init/detach/stack/create failures release for a later hook; successful create remains latched despite destroy failure.",
+    "CAS loser performs no diagnostic I/O, including while winner is paused during snapshot write.",
+    "Old once nonzero does not affect new dedicated startup allocation."
+  ],
+  "actual_ap_patch_check": {
+    "patched_ap_ranges": [
+      [
+        "0xa0",
+        "0xa8"
+      ],
+      [
+        "0x3e902f8",
+        "0x3e90308"
+      ],
+      [
+        "0x3e958b8",
+        "0x3e958bc"
+      ],
+      [
+        "0x3e959cc",
+        "0x3e959d0"
+      ],
+      [
+        "0x3e96000",
+        "0x3e9e000"
+      ]
+    ],
+    "external_branches": [
+      [
+        "0x3e958b8",
+        "0x3e971a8"
+      ],
+      [
+        "0x3e959cc",
+        "0x3e971a8"
+      ]
+    ],
+    "startup_memory": {
+      "state_address": "0x98a1f00",
+      "state_bytes": 256,
+      "original_memory_end": "0x98a1ed0",
+      "extended_memory_end": "0x98a2000",
+      "p_memsz_file_offset": "0xa0",
+      "p_memsz_before": "0x46ea7b8",
+      "p_memsz_after": "0x46ea8e8",
+      "additional_bytes": 304,
+      "loader_zero_initialized": true,
+      "original_sections_unchanged": true,
+      "same_final_4k_page": true,
+      "file_size_unchanged": true
+    },
+    "thread_factory_abi_preserved": true,
+    "language_table_bytes_preserved": true,
+    "legacy_250_worker_bytes_preserved": true,
+    "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+    "appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+    "camera_io": false
+  },
+  "actual_ap_hook_cases": [
+    {
+      "slide": "0x0",
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "thread_created": true,
+      "old_once_unchanged": true
+    },
+    {
+      "slide": "0x40000000",
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "thread_created": true,
+      "old_once_unchanged": true
+    }
+  ],
+  "blocking_findings": [],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limitations": [
+    "ARM64 instructions execute in Unicorn; Linux calls, Sony calls, pthread scheduling and waits are modeled.",
+    "The exact AP patch is checked in memory; the Sony dynamic loader has not yet been observed mapping the extended PT_LOAD on hardware.",
+    "This review uses synthetic71 resources for unit tests; root owns independent real71-resource execution and signed DAT/reconstruction acceptance.",
+    "No camera installation, physical SD access, cold-start timing, menu cache, photography, power-cut persistence or full recovery was tested.",
+    "Field-report BIN identity is unavailable in full; locally found default BIN is not assumed to be the reported failing BIN.",
+    "The three field hypotheses are not claimed as an exhaustive or proven single hardware root cause."
+  ],
+  "final_freeze_review": {
+    "c_code_unchanged": true,
+    "changed_reviewed_files": [
+      {
+        "path": "tools/sd_lut/diagnostics.py",
+        "before": "6516adf332bd45a9e5c1d0775a0c662b4c9935aaf44e47d424498190157b13a5",
+        "after": "8222d66a8c6744226184ae754fa5c5482ab0beeb8f25b3530aa3697a58e06053"
+      },
+      {
+        "path": "tests/test_sd_diagnostics_252.py",
+        "before": "66648166c71e892923d41d750912f51e97541035bd3478c7ab50e7aa59a6b8f2",
+        "after": "96fe3b0aaf110b1b92da7b34a3a01c8caf11284af4c733ee39a1e79cd68b0f69"
+      },
+      {
+        "path": "docs/FIRMWARE-2.52-SD.zh-CN.md",
+        "before": "690a8899611c2f268b6dfe5ad7bce47aad8c1414037b46ac2e286c7da5ce5744",
+        "after": "0c65f9377b55332d0874267c698f902a4b06cc8acee551cb50fd68e971dff07a"
+      }
+    ],
+    "final_dat_document_identity": "31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93",
+    "base_dat_document_identity": "c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+    "document_identity_matches_build_report": true,
+    "dat_bytes_independently_rehashed_in_this_followup": false,
+    "cli_docstring_versions": "2.51/2.52",
+    "blocking_findings": []
+  }
+}

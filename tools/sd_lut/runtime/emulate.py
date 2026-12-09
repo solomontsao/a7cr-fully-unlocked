@@ -8,6 +8,7 @@ are excluded. PowerCut preserves completed calls, not torn flash sectors.
 from __future__ import annotations
 import copy
 from dataclasses import dataclass
+import posixpath
 import struct
 import zlib
 from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_INTR
@@ -59,11 +60,19 @@ class Machine:
                  usr_device='/dev/nflasha15', usr_type='ext2', mount_options=None,
                  free_blocks=None, free_inodes=None, block_size=1024, mount_data=None,
                  euid=0, egid=0, reserved_blocks=0, held_paths=(),
-                 sd_present=True, sd_drive='A', sd_files=None):
+                 sd_present=True, sd_drive='A', sd_files=None,
+                 directories=None, sd_ready_after_scans=0):
         origin=getattr(files,'capacity_origin',None)
         self.files=FileSystem(copy.deepcopy(files));self.bin=bin_data;self.sd_pos=0
         assert len(sd_drive)==1 and 'A'<=sd_drive<='Z'
         self.sd_present=sd_present;self.sd_drive=sd_drive;self.sd_files=dict(sd_files or {});self.sd_handles={}
+        assert isinstance(sd_ready_after_scans,int) and sd_ready_after_scans>=0
+        self.sd_ready_after_scans=sd_ready_after_scans;self.sd_scans=0;self.virtual_ns=0
+        # Parent presence is explicit. In particular, O_CREAT cannot invent
+        # /tmp/jiritsu. The compatibility default includes it for archived
+        # workers; current worker tests also exercise a genuinely absent parent.
+        self.directories=set(directories if directories is not None else
+            ('/','/usr','/usr/share','/usr/share/app','/cp','/proc','/proc/self','/tmp','/tmp/jiritsu'))
         for path,f in self.files.items():
             if f.dev is None:f.dev=self.path_device(path)
         self.fds={};self.next_fd=20;self.next_ino=max((f.ino for f in files.values()),default=0)+1
@@ -160,12 +169,15 @@ class Machine:
         e={'op':op,'path':path,**kw};self.events.append(e)
         return self.fault(self,e) if self.fault else None
     def sd_open(self,uc,a,size,user):
-        p=self.cstr(self.reg(0));r=self.event('sd_open',p,flags=self.reg(1))
+        p=self.cstr(self.reg(0))
+        if p=='A:/A7CR6.BIN':self.sd_scans+=1
+        r=self.event('sd_open',p,flags=self.reg(1),scan=self.sd_scans)
+        ready=self.sd_present and self.sd_scans>self.sd_ready_after_scans
         if r is not None:self.ret(r,True)
-        elif self.sd_present and p==self.sd_drive+':/A7CR6.BIN' and self.bin is not None:
+        elif ready and p==self.sd_drive+':/A7CR6.BIN' and self.bin is not None:
             assert self.reg(1)==1
             self.sd_handles[1]=p;self.sd_pos=0;uc.mem_write(self.reg(2),struct.pack('<Q',1));self.ret(0,True)
-        elif self.sd_present and p==self.sd_drive+':/A7CRSYN.LOG':
+        elif ready and p==self.sd_drive+':/A7CRSYN.LOG':
             assert self.reg(1)==14,'Only the audited Sony Create|Truncate mode'
             self.sd_files[p]=b'';self.sd_handles[2]=p;uc.mem_write(self.reg(2),struct.pack('<Q',2));self.ret(0,True)
         else:self.ret(-2,True)
@@ -197,6 +209,18 @@ class Machine:
     def syscall(self,uc,intno,user):
         nr=uc.reg_read(UC_ARM64_REG_X8);a=[self.reg(i) for i in range(6)];result=0
         if nr==175:result=self.euid
+        elif nr==172:result=123
+        elif nr==101:
+            sec,nsec=struct.unpack('<qq',bytes(uc.mem_read(a[0],16)))
+            assert sec>=0 and 0<=nsec<1_000_000_000
+            duration=sec*1_000_000_000+nsec
+            # EINTR defaults to zero elapsed time. Tests can overwrite the
+            # remainder via the recorded address to model partial waits.
+            uc.mem_write(a[1],struct.pack('<qq',sec,nsec))
+            r=self.event('sleep','nanosleep',requested_ns=duration,remaining_address=a[1],
+                         usr_flags=self.usr_flags,virtual_ns=self.virtual_ns)
+            result=r or 0
+            if not result:self.virtual_ns+=duration
         elif nr==222:
             assert a[1]<=self.heap_size and a[2]==3 and a[3]==0x22
             r=self.event('mmap','anonymous',length=a[1]);result=self.heap if r is None else r
@@ -217,14 +241,15 @@ class Machine:
                 raw=bytearray(120);struct.pack_into('<7Q',raw,0,0xef53,self.block_size,752024,max(0,free),max(0,free-self.reserved_blocks),187680,max(0,inodes))
                 struct.pack_into('<3Q',raw,64,255,self.block_size,self.usr_flags);uc.mem_write(a[1],bytes(raw))
         elif nr==56:
-            p=self.cstr(a[1]);flags=a[2];r=self.event('open',p,flags=flags);dirs=('/usr/share/app','/usr/share/app/','/usr','/cp')
+            p=self.cstr(a[1]);flags=a[2];r=self.event('open',p,flags=flags);normalized=p.rstrip('/') or '/'
             if r is not None:result=r
             elif self.readonly(p) and flags&(3|64|512):result=-30
-            elif flags&0x10000 or p in dirs:
-                if p not in dirs:result=-20
+            elif flags&0x10000 or normalized in self.directories:
+                if normalized not in self.directories:result=-20 if p in self.files else -2
                 else:result=self.next_fd;self.next_fd+=1;self.fds[result]=[p,0,flags,None]
             elif p in self.files and flags&64 and flags&128:result=-17
             elif p in self.files and self.files[p].mode&0o170000==0o120000:result=-40
+            elif posixpath.dirname(p) not in self.directories:result=-2
             elif p not in self.files and not flags&64:result=-2
             elif p not in self.files and p.startswith('/usr/') and self.capacity()[1]<=0:result=-28
             else:
@@ -281,6 +306,7 @@ class Machine:
             if r is not None:result=r
             elif self.readonly(old,new):result=-30
             elif old not in self.files:result=-2
+            elif posixpath.dirname(new) not in self.directories:result=-2
             elif self.path_device(old)!=self.path_device(new):result=-18
             elif nr==37 and new in self.files:result=-17
             else:
@@ -294,16 +320,24 @@ class Machine:
                 self.capacity();self.event('after_'+op,old,target=new)
         else:raise AssertionError('Unmodelled syscall %d'%nr)
         self.ret(result)
-    def run(self):
+    def run(self,*,require_result=True):
         try:self.uc.emu_start(self.entry,0x30000000,timeout=120_000_000)
         except PowerCut:return {'power_cut':True,'camera_io':False,'usr_flags':self.usr_flags}
         assert self.uc.reg_read(UC_ARM64_REG_PC)==0x30000000,'Worker exceeded emulator timeout'
-        raw=self.files['/tmp/jiritsu/a7cr.sync2.result'].data
-        assert len(raw)==32 and raw[:8]==b'A7CSYN02' and zlib.crc32(raw[:28])==struct.unpack_from('<I',raw,28)[0]
-        status,changed,count=struct.unpack_from('<iII',raw,12);assert not self.fds,'Leaked emulated descriptors'
+        # Do not mistake an inherited previous-boot record for this execution.
+        written={e['path'] for e in self.events if e['op']=='after_write'}
+        raw=None
+        for path in ('/tmp/a7cr.sync2.result','/tmp/jiritsu/a7cr.sync2.result'):
+            candidate=self.files[path].data if path in self.files and path in written else b''
+            if len(candidate)==32 and candidate[:8]==b'A7CSYN02' and zlib.crc32(candidate[:28])==struct.unpack_from('<I',candidate,28)[0]:
+                raw=candidate;break
+        assert raw is not None or not require_result,'No valid result was emitted by this worker execution'
+        status,changed,count=struct.unpack_from('<iII',raw,12) if raw else (None,None,None)
+        assert not self.fds,'Leaked emulated descriptors'
         free,inodes=self.capacity()
-        return {'status':status,'changed':changed,'count':count,'crc_accelerated':self.accelerate_crc,
+        return {'status':status,'changed':changed,'count':count,'diagnostic_result_available':raw is not None,'crc_accelerated':self.accelerate_crc,
                 'crc_calls':self.crc_calls,'events':len(self.events),'camera_io':False,
+                'virtual_wait_ms':self.virtual_ns//1_000_000,'sd_scans':self.sd_scans,
                 'usr_flags':self.usr_flags,'initial_usr_flags':self.initial_usr_flags,'free_blocks':free,
                 'free_inodes':inodes,'peak_extra_blocks':self.peak_extra_blocks,'peak_extra_inodes':self.peak_extra_inodes,
                 'held_resource_inodes':len({(f.dev,f.ino) for f in self.held_files.values()}),

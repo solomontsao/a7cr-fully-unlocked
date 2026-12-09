@@ -1,0 +1,606 @@
+{
+  "schema": "a7cr-sd-factory-startup-validation-v1",
+  "ok": true,
+  "code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "source_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+  "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+  "actual_hook_bytes_match_target": true,
+  "hook_count": 2,
+  "slides": [
+    0,
+    1073741824
+  ],
+  "case_count": 34,
+  "cases": [
+    {
+      "name": "hook_0_slide_0_worker_handoff",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5048,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "all_71_transformed": true,
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "name": "hook_0_slide_40000000_worker_handoff",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5048,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "all_71_transformed": true,
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "name": "hook_1_slide_0_worker_handoff",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5048,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "all_71_transformed": true,
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "name": "hook_1_slide_40000000_worker_handoff",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5048,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "all_71_transformed": true,
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "name": "missing_symbol_retry_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "missing_symbol_retry_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "attr_init_retry_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "attr_init_retry_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "detach_retry_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "detach_retry_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "stack_retry_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "stack_retry_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "create_retry_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5080,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "all_71_transformed": true,
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "name": "create_retry_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "missing_pthread_attr_init_retry",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "missing_pthread_attr_setdetachstate_retry",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "missing_pthread_attr_setstacksize_retry",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "missing_pthread_create_retry",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "missing_pthread_attr_destroy_retry",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "concurrent_trace_write_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "concurrent_trace_write_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "concurrent_pthread_create_slide_0",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5048,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "all_71_transformed": true,
+      "checks": {
+        "language_files": 68,
+        "names": 408,
+        "exact_icons": 24,
+        "derived_icons": 0,
+        "cp_tables": 6
+      }
+    },
+    {
+      "name": "concurrent_pthread_create_slide_40000000",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "old_once_1_ignored",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "old_once_12345678_ignored",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "old_once_ffffffff_ignored",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "destroy_after_created",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "destroy_keeps_primary_error",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 2
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "trace_open_failure_nonfatal",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "trace_write_failure_nonfatal",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "trace_close_failure_nonfatal",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "trace_eintr_bounded",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "trace_short_write_bounded",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 1
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    },
+    {
+      "name": "repeated_create_failure_then_success",
+      "ok": true,
+      "state": {
+        "gate": 1,
+        "attempts": 3
+      },
+      "created_threads": 1,
+      "registers_preserved": true,
+      "actual_hook_instructions": true,
+      "worker_handoff": false
+    }
+  ],
+  "camera_io": false,
+  "crc_acceleration": false,
+  "hardware_acceptance": "pending",
+  "limits": [
+    "Actual native branches, hook stubs, atomic factory and worker instructions.",
+    "pthread and Linux/Sony calls are modeled; interleavings are deterministic.",
+    "This does not establish hook reachability on a physical boot, SDK timing or camera behavior."
+  ]
+}

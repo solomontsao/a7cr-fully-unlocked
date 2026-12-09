@@ -1,0 +1,148 @@
+{
+  "schema": "a7cr-252-independent-source-review-v1",
+  "reviewer": "sd_delivery",
+  "ok": true,
+  "scope": "Local source review, native macOS tests, independently extracted firmware and ARM64 execution; release CI and camera acceptance are separate.",
+  "reviewed_git_base": "d18beb8cd9e683bb0e3b8c4a0b741db466750534",
+  "reviewed_worktree_dirty": true,
+  "source_files": {
+    ".github/workflows/firmware-252.yml": "0a02382130084b64f72bfee595871ecb29c718f927fca8c81e4ed25ff63545bf",
+    "scripts/audit_sd_firmware_252.py": "ae6988de4007182584e72b14ba8435856eae6615dbe49b1e58b0b57e8cb4a859",
+    "scripts/extract_sd_firmware.py": "873e1070b08b17272f8d023745b749203b9c05213b3a558c9b6c278188fcea04",
+    "scripts/inspect_sd_diagnostics.py": "4c2fc8b13a7f5c424f991f9003d89f9945fe4acd474b2c875d40255c6aa087fb",
+    "scripts/inspect_sd_startup.py": "1388e354cc3a85f5cec1ad3136b3b15a2bcfdce0c4a3926c083245d51fa1801e",
+    "scripts/publish_firmware_252.py": "089f8a282913f4fe2f996440d18bde05af26e79607cc5d1d66e7f99878144c0c",
+    "scripts/reconstruct_firmware_252.py": "70ffe8be963521d25357fb51254cad42aab336d6bc5ff80837b0311c6178bb0b",
+    "scripts/verify_sd_250_252_compatibility.py": "761439f9dd4a554076c5aef1323738399a1b3b7b68382c47a5365217f9e77713",
+    "scripts/verify_sd_251_252_compatibility.py": "1bfa9c36364239e78cfef835971ea52e446ee56f5863f7a9dcdea14141673c34",
+    "scripts/verify_sd_diagnostics.py": "59b87119a5c7daf90d04de023976252666588cf1fc4efbeb599e09df318cc090",
+    "scripts/verify_sd_lut_native.py": "e4aa12aea828dd25f8b67f2619d59647ede9d52c5dfff229facc05573da9e2f2",
+    "scripts/verify_sd_publication_252.py": "ea2efa157721a8dcb7a238eb0c7bc8ac1615fcad392e516445a5c22f532e0ace",
+    "scripts/verify_sd_startup.py": "b9e1d061b7ccc292d78e18c469c0665b5ed78a9b1fdf6b242a0ff36185998fb5",
+    "scripts/verify_sd_startup_252.py": "f1b6e40426464c1bb7318e33bcfa2710aa689658a31fb85e40a264ec4a2bd0a7",
+    "tests/test_sd_251_252_compatibility.py": "011cc16ac576d8691b8b737ea9710f7c6de5b3c3daae8b3b6700ca601a9f3e4d",
+    "tests/test_sd_diagnostics_252.py": "96fe3b0aaf110b1b92da7b34a3a01c8caf11284af4c733ee39a1e79cd68b0f69",
+    "tests/test_sd_publication_252.py": "818faf7f06865d108336564bf731debb52997538f4f5c782a46c8697969e444d",
+    "tests/test_sd_startup_252.py": "7b3b521b5b14a598086c00d0f1b03cebbe4ac487f65a6636734b5d839b003874",
+    "tests/test_sd_startup_format.py": "11d258bcd2d2783ed8059f0a1839c51226f0ae7a84671e8ce5c172dadac3c045",
+    "tools/sd_lut/__init__.py": "528bdbc15ee2c1d867b4a837dc9ca8b1888d048325685849e61a0f1df430aa2c",
+    "tools/sd_lut/a7cr6.py": "5ca950159b3c44826da4bd9b31c2085fca959f10868ebdcb28351cbf10872957",
+    "tools/sd_lut/cli.py": "b75abfe0f529475bd91c3f61a6033481d5ffa38a6185edb8fd08f6a1ca4a518e",
+    "tools/sd_lut/diagnostics.py": "8222d66a8c6744226184ae754fa5c5482ab0beeb8f25b3530aa3697a58e06053",
+    "tools/sd_lut/runtime/build.py": "67d2b7b181a942f8eb5fdbf27bd7c52d90111bc5b66a817b55756f1d431a503b",
+    "tools/sd_lut/runtime/emulate.py": "8d03995267c2f57958bff7f4a5b3e03653750c0181833e23a7568fbcfbe43ea5",
+    "tools/sd_lut/runtime/factory_emulate.py": "3680e0d17653482cda620f1258edfc28c854ebfac176611ddec372ae8ab679dc",
+    "tools/sd_lut/runtime/languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+    "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
+    "tools/sd_lut/runtime/oracle.py": "097d82aeac4ac900a62e2353105d65a60378ff74e12b9591bd580a527bb7a2a9",
+    "tools/sd_lut/runtime/patch_ap.py": "96091216b5d37e62174a7037fa292e9d8e76f83cf96abfb1bda960c12c46893f",
+    "tools/sd_lut/runtime/patch_ap_252.py": "3a18b775b8849ed1b729854f91a456614fa35907c8604a4b331b4bf90ed5e293",
+    "tools/sd_lut/runtime/sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+    "tools/sd_lut/runtime/sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
+    "tools/sd_lut/runtime/sync_worker.c": "ef09931a90eea9e843174ff8b0c6c76da24726aa1834fd5f3efb51d935d9e035",
+    "tools/sd_lut/startup_diagnostics.py": "65fa1a12543065dedfc15a73ad6e740c23baedd46b517d79100ddc189dda03b5"
+  },
+  "source_unchanged_during_test": true,
+  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "dat_sha256": "31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93",
+  "appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+  "platform": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.15"
+  },
+  "pytest": {
+    "test_files": [
+      "tests/test_sd_publication_252.py",
+      "tests/test_sd_startup_252.py",
+      "tests/test_sd_251_252_compatibility.py",
+      "tests/test_sd_diagnostics_252.py",
+      "tests/test_sd_startup_format.py"
+    ],
+    "counts": {
+      "tests": 92,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "count_source": "JUnit testsuite aggregate attributes, including subtests"
+  },
+  "content_audit": {
+    "ok": true,
+    "base_version": "2.51",
+    "target_AP": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+    "all_71_resources_unchanged": true,
+    "n8_unchanged": true,
+    "outside_AP_allowlist_unchanged": true,
+    "rw_extension": {
+      "header_offset": "0xa0",
+      "previous_memsz": "0x46ea7b8",
+      "target_memsz": "0x46ea8e8",
+      "extension_bytes": 304,
+      "state_address": "0x98a1f00",
+      "state_bytes": 256,
+      "outside_original_declared_memory": true,
+      "zero_fill_only": true
+    }
+  },
+  "factory": {
+    "ok": true,
+    "cases": 34,
+    "real_resource_handoffs": 6,
+    "actual_target_hooks": true,
+    "crc_acceleration": false
+  },
+  "reconstruction": {
+    "ok": true,
+    "sha256": "31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93",
+    "bytes": 1140252120,
+    "version": "2.52",
+    "original_signature_preserved": true,
+    "camera_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "evidence": {
+    "delivery-content-audit/content-audit.json": "750010263a6e500236eb66fdc3f56123f337640b968bd68b9e46b95978113188",
+    "delivery-startup/startup-validation.json": "1ac3805ba633c8914ee2943946b3e61afe426463b7719161ffd2aa7fa59c690c",
+    "delivery-reconstruction.json": "6f6f323262d55db243954a79089cc53d6b7e79ac69fbd3cc22e488c74d71c7b3",
+    "delivery-review-tests/pytest.xml": "b44077de2f76c8694079086e1dad734d3db938ca7c0110d4d63b11c89641ac5e",
+    "delivery-review-tests/pytest.stdout.txt": "d4908e0c132343b8d8c75a5700ee84d5f9a520436aff48f42910e89f67c13a75",
+    "delivery-review-tests/build/build.json": "a4f5ddd4213f8883adcf0255acf07adac47d1b1ac160725d65e88667e40fd472",
+    "delivery-scope-metadata/pytest.xml": "884814cf37bc6f1dde22c2da01b30c0bc82fa8a0bb92b4c4c85cb44e0e72b790",
+    "delivery-scope-metadata/pytest.stdout.txt": "173b03bd1c8318efad7bcda2efbdaee692827c32c24c915fedad4d67e3c414bb"
+  },
+  "cross_review": {
+    "schema2_zero_attempt_success": "Found contradictory completed-success record with zero attempts; root tightened parser and tests. Current file hashes and passing tests are recorded above.",
+    "companion": "Extracted companion ZIP runs both CLI decoders using python -I from unrelated directory; all internal checksums verified.",
+    "publication": "Returned release ID is used throughout draft upload, verification and publication; target-tag draft reads rejected by tests; previous firmware 2.50/2.51, rc4 and BIN Studio releases snapshotted before/after.",
+    "documentation": "Reviewed CLI names, retry bounds, firmware/app version distinction and deferred hardware acceptance; reported stale 2.50 audit-base sentence to root for correction.",
+    "memory_scope": "Renamed the field to outside_original_declared_memory: original p_memsz boundary is extended by 304 bytes, while the state stays in the same rounded final mapping page."
+  },
+  "pending": [
+    "Same-commit native Windows AMD64 CI and final native macOS CI",
+    "Isolated Linux Ext2 and full CI publication preflight",
+    "Real GitHub upload/digest verification and publication by root",
+    "Physical camera boot reachability, SDK timing, resource cache, capture, SD behavior and full stock recovery"
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "metadata_revision": {
+    "kind": "terminology_only",
+    "field": "outside_original_declared_memory",
+    "meaning": "The state is outside the original p_memsz-declared memory range but remains in its same rounded final mapping page.",
+    "validation": "Re-ran validate_rw_extension against hash-verified exact 2.51 and final 2.52 AP bytes; full prior content checks remain unchanged.",
+    "firmware_bytes_changed": false,
+    "gate_tests": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tested_file": "tests/test_sd_publication_252.py",
+    "source_files": {
+      "scripts/audit_sd_firmware_252.py": "ae6988de4007182584e72b14ba8435856eae6615dbe49b1e58b0b57e8cb4a859",
+      "scripts/publish_firmware_252.py": "089f8a282913f4fe2f996440d18bde05af26e79607cc5d1d66e7f99878144c0c",
+      "tests/test_sd_publication_252.py": "818faf7f06865d108336564bf731debb52997538f4f5c782a46c8697969e444d"
+    }
+  }
+}

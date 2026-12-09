@@ -20,23 +20,26 @@ extern int a7cr_sd_write(void*,const void*,u64);
 #define MAX_BIN_SIZE 136026u
 #endif
 struct Metadata {u8 raw[128];};
-struct Context {u8 bin[MAX_BIN_SIZE];u8 scratch[65536];u8 journal[JLEN];u8 *buffer,*diag;u32 changed,bin_size,phase,target;u64 mount_flags;int mount_changed,writable;char mount_data[256];};
+struct Context {u8 bin[MAX_BIN_SIZE];u8 scratch[65536];u8 journal[JLEN];u8 *buffer,*diag;u32 changed,bin_size,phase,target;u64 mount_flags;int mount_changed,writable,bin_drive_known;char mount_data[256];};
 static u64 r64(const u8*p){return r32(p)|((u64)r32(p+4)<<32);}
 static void w64(u8*p,u64 n){w32(p,(u32)n);w32(p+4,(u32)(n>>32));}
 #define UNREACHED 0x7fffffff
 #define RUNNING 0x7ffffffe
+#define MAX_ATTEMPTS 31
+static void diagnostic_snapshot(u8*d);
 static void diag_init(u8*d){
- zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,1);w32(d+12,256);w32(d+16,0x251);
+ zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,2);w32(d+12,256);w32(d+16,0x252);
  for(u32 i=24;i<=40;i+=4)w32(d+i,UNREACHED);
  w32(d+44,0xffffffff);w32(d+48,0xffffffff);w32(d+68,'A');w64(d+112,~0ull);w64(d+120,~0ull);
  for(u32 i=0;i<18;i++)w32(d+128+4*i,UNREACHED);w32(d+128,0);
  for(u32 i=204;i<=212;i+=4)w32(d+i,UNREACHED);
+ w32(d+228,UNREACHED);w32(d+236,1);w32(d+240,RUNNING);w32(d+248,UNREACHED);
 }
 static void phase_end(struct Context*c,int status){
  u8*d=c->diag;if(r32(d+128+4*c->phase)==RUNNING)w32(d+128+4*c->phase,(u32)status);
  if(status<0&&r32(d+44)==0xffffffff){w32(d+44,c->phase);w32(d+48,c->target);if(r32(d+28)==UNREACHED)w32(d+28,(u32)status);}
 }
-static void phase(struct Context*c,u32 id){phase_end(c,0);c->phase=id;c->target=0xffffffff;w32(c->diag+128+4*id,RUNNING);}
+static void phase(struct Context*c,u32 id){phase_end(c,0);c->phase=id;c->target=0xffffffff;w32(c->diag+128+4*id,RUNNING);w32(c->diag+52,c->changed);diagnostic_snapshot(c->diag);}
 static i64 sc(i64 nr,i64 a,i64 b,i64 c,i64 d,i64 e,i64 f){
  register i64 x0 __asm__("x0")=a,x1 __asm__("x1")=b,x2 __asm__("x2")=c,x3 __asm__("x3")=d,x4 __asm__("x4")=e,x5 __asm__("x5")=f,x8 __asm__("x8")=nr;
  __asm__ volatile("svc #0":"+r"(x0):"r"(x1),"r"(x2),"r"(x3),"r"(x4),"r"(x5),"r"(x8):"memory","cc");return x0;
@@ -230,7 +233,8 @@ static int recover(struct Context*c){
 }
 static int get_bin(struct Context*c){
  char path[]="A:/A7CR6.BIN";void*handle=0;int opened=0;
- for(char drive='A';drive<='Z';drive++){path[0]=drive;handle=0;if(!a7cr_sd_open(path,1,&handle)&&handle){opened=1;w32(c->diag+68,drive);break;}}
+ w32(c->diag+244,r32(c->diag+244)+1);
+ for(char drive='A';drive<='Z';drive++){path[0]=drive;handle=0;int r=a7cr_sd_open(path,1,&handle);w32(c->diag+248,(u32)r);if(!r&&handle){opened=1;c->bin_drive_known=1;w32(c->diag+68,drive);break;}}
  if(!opened)return -130;u32 at=0,wanted=64;int status=0;
  while(at<wanted){u64 got=0;u32 take=wanted-at;if(take>8192)take=8192;int r=a7cr_sd_read(handle,c->bin+at,take,&got);
   if(r||!got||got>take){status=-131;break;}at+=got;}
@@ -300,30 +304,79 @@ static int run(struct Context*c){
 rollback:
  {phase_end(c,status);phase(c,15);int restored=recover(c);phase_end(c,restored);w32(c->diag+36,(u32)restored);return restored?restored:status;}
 }
+static void diagnostic_file(const char*path,u8*data,u32 size){
+ /* Logging is best effort and bounded, including repeated EINTR. Never use
+  * /usr or CP as a fallback, or create a parent directory for a log. */
+ i64 fd=open_file(path,1|64|512|0x800,0600);if(fd<0)return;u32 at=0;
+ for(u32 tries=0;at<size&&tries<4;tries++){i64 n=sc(64,fd,(i64)(data+at),size-at,0,0,0);if(n==-4)continue;if(n<=0||n>(i64)(size-at))break;at+=(u32)n;}
+ /* /tmp snapshots are observations, not durable transaction evidence. */
+ close_file(fd);
+}
+static void diagnostic_snapshot(u8*d){
+ w32(d+200,1);w32(d+252,sync_crc(d,252));diagnostic_file("/tmp/a7cr.sd-diagnostic",d,256);
+}
 static void diagnostic(int status,u32 changed){
  /* Fixed binary record, no pointer/address or private data output. */
  u8 out[32];zero(out,32);cp(out,(const u8*)"A7CSYN02",8);w32(out+8,2);w32(out+12,(u32)status);w32(out+16,changed);w32(out+20,COUNT);w32(out+28,sync_crc(out,28));
- const char*path="/tmp/jiritsu/a7cr.sync2.result";i64 fd=open_file(path,1|64|512,0600);if(fd>=0){transfer(fd,out,32,1);fsync_file(fd);close_file(fd);}
+ diagnostic_file("/tmp/a7cr.sync2.result",out,32);
+ diagnostic_file("/tmp/jiritsu/a7cr.sync2.result",out,32);
 }
-static void diagnostic_export(u8*d){
+static void diagnostic_export(u8*d,int drive_known){
  /* Export only AFTER the transaction and mount restoration attempt. Sony's
   * wrapper returns 1 for a short write; all log errors are nonfatal. This is
   * a bounded final snapshot, never a replacement for the durable journal. */
- char path[]="A:/A7CRSYN.LOG";path[0]=(char)r32(d+68);void*handle=0;
- int opened=a7cr_sd_open(path,14,&handle);if(!opened&&!handle)opened=-201;w32(d+204,(u32)opened);
- if(!opened){w32(d+252,sync_crc(d,252));int written=a7cr_sd_write(handle,d,256);w32(d+208,(u32)written);w32(d+212,(u32)a7cr_sd_close(handle));}
- w32(d+200,1);w32(d+252,sync_crc(d,252));
- i64 fd=open_file("/tmp/jiritsu/a7cr.sd-diagnostic",1|64|512,0600);
- if(fd>=0){transfer(fd,d,256,1);fsync_file(fd);close_file(fd);}
+ diagnostic_snapshot(d); /* Preserve completion even if a Sony log call blocks. */
+ if(!drive_known&&r32(d+140)==UNREACHED){
+  /* A failure before BIN validation may still be diagnosable on its SD.
+   * Probe ONLY the fixed BIN name read-only; no reads, execution, or arbitrary
+   * writable-volume search. This is not a transaction/get_bin attempt. */
+  char bin[]="A:/A7CR6.BIN";
+  for(char drive='A';drive<='Z';drive++){void*h=0;bin[0]=drive;if(!a7cr_sd_open(bin,1,&h)&&h){a7cr_sd_close(h);w32(d+68,drive);drive_known=1;break;}}
+ }
+ {
+  /* Preserve the published fixed A: fallback when no BIN drive is known.
+   * It is a default candidate, never evidence that A: contains the BIN. */
+  char path[]="A:/A7CRSYN.LOG";path[0]=(char)r32(d+68);void*handle=0;
+  int opened=a7cr_sd_open(path,14,&handle);if(!opened&&!handle)opened=-201;w32(d+204,(u32)opened);
+  diagnostic_snapshot(d);
+  if(!opened){w32(d+200,0);w32(d+252,sync_crc(d,252));int written=a7cr_sd_write(handle,d,256);w32(d+208,(u32)written);diagnostic_snapshot(d);w32(d+212,(u32)a7cr_sd_close(handle));}
+ }
+ diagnostic_snapshot(d);diagnostic_file("/tmp/jiritsu/a7cr.sd-diagnostic",d,256);
+}
+static int wait_for_sd(u8*d){
+ /* Never retain a temporary writable remount during relative nanosleep:
+  * preserve the original ro/rw state. The 30,000 ms field is a requested
+  * budget, not elapsed time. Bound EINTR to four syscall attempts. */
+ i64 req[2]={1,0},rem[2];w32(d+220,r32(d+220)+1);w32(d+224,r32(d+220)*1000);
+ w32(d+236,2);w32(d+228,RUNNING);diagnostic_snapshot(d);
+ for(u32 i=0;i<4;i++){
+  rem[0]=-1;rem[1]=-1;i64 r=sc(101,(i64)req,(i64)rem,0,0,0,0);w32(d+228,(u32)r);
+  if(!r)return 0;
+  if(r!=-4)return -202;
+  w32(d+232,r32(d+232)+1);diagnostic_snapshot(d);
+  if(rem[0]<0||rem[1]<0||rem[1]>=1000000000||rem[0]>req[0]||(rem[0]==req[0]&&rem[1]>req[1]))return -202;
+  req[0]=rem[0];req[1]=rem[1];
+ }
+ return -202;
 }
 __attribute__((section(".entry"))) void *a7cr_sync_entry(void*unused){
- (void)unused;u8 out[256];diag_init(out);usize size=MAX_FILE+sizeof(struct Context);i64 mem=sc(222,0,size,3,0x22,-1,0);
- if(mem<0&&mem>=-4095){w32(out+20,4);w32(out+24,(u32)-160);w32(out+28,(u32)-160);w32(out+44,0);w32(out+128,(u32)-160);w32(out+196,0);diagnostic(-160,0);diagnostic_export(out);return 0;}
- struct Context*c=(struct Context*)mem;c->buffer=(u8*)mem+sizeof(struct Context);c->changed=0;c->diag=out;c->phase=0;c->target=0xffffffff;
- c->mount_changed=0;c->writable=0;
- int status=run(c);phase_end(c,status);if(r32(out+28)==UNREACHED)w32(out+28,(u32)status);
- if(c->mount_changed){phase(c,16);int restored=set_mount(c,c->mount_flags);phase_end(c,restored);w32(out+40,(u32)restored);if(restored)status=-184;else w64(out+120,c->mount_flags);}
- else if(r32(out+20)&2)w64(out+120,c->mount_flags);
- phase(c,17);phase_end(c,0);w32(out+20,r32(out+20)|4);w32(out+24,(u32)status);w32(out+52,c->changed);
- diagnostic(status,c->changed);diagnostic_export(out);sc(215,mem,size,0,0,0,0);return 0;
+ (void)unused;u8 out[256];diag_init(out);w32(out+128,RUNNING);diagnostic_snapshot(out);
+ usize size=MAX_FILE+sizeof(struct Context);i64 mem=sc(222,0,size,3,0x22,-1,0);
+ if(mem<0&&mem>=-4095){w32(out+20,4);w32(out+24,(u32)-160);w32(out+28,(u32)-160);w32(out+44,0);w32(out+128,(u32)-160);w32(out+196,0);w32(out+236,3);w32(out+240,(u32)-160);diagnostic(-160,0);diagnostic_export(out,0);return 0;}
+ struct Context*c=(struct Context*)mem;c->buffer=(u8*)mem+sizeof(struct Context);c->diag=out;int status;
+ for(;;){
+  /* Each attempt re-inspects the mount and runs journal recovery first. Never
+   * reuse writable/recovery/target state from the previous completed attempt. */
+  u8 lifecycle[36];cp(lifecycle,out+216,36);diag_init(out);cp(out+216,lifecycle,36);
+  w32(out+216,r32(out+216)+1);w32(out+236,1);w32(out+240,RUNNING);
+  c->changed=0;c->bin_size=0;c->phase=0;c->target=0xffffffff;c->mount_changed=0;c->writable=0;c->bin_drive_known=0;
+  status=run(c);phase_end(c,status);if(r32(out+28)==UNREACHED)w32(out+28,(u32)status);
+  if(c->mount_changed){phase(c,16);int restored=set_mount(c,c->mount_flags);phase_end(c,restored);w32(out+40,(u32)restored);if(restored)status=-184;else w64(out+120,c->mount_flags);}
+  else if(r32(out+20)&2)w64(out+120,c->mount_flags);
+  w32(out+240,(u32)status);w32(out+24,(u32)status);w32(out+52,c->changed);
+  if(status!=-130||r32(out+216)>=MAX_ATTEMPTS)break;
+  status=wait_for_sd(out);if(status)break;
+ }
+ w32(out+196,0);w32(out+20,r32(out+20)|4);w32(out+236,3);w32(out+24,(u32)status);
+ diagnostic(status,c->changed);diagnostic_export(out,c->bin_drive_known);sc(215,mem,size,0,0,0,0);return 0;
 }

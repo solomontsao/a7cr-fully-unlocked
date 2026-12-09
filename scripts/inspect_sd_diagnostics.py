@@ -1,4 +1,4 @@
-"""Offline reader for the 256-byte A7CR 2.51 SD diagnostic snapshot."""
+"""Offline reader for 256-byte A7CR 2.51/2.52 SD diagnostic snapshots."""
 from pathlib import Path
 import sys
 
