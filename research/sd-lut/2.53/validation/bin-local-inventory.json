@@ -1,0 +1,163 @@
+[
+  {
+    "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+    "bytes": 136026,
+    "path": "inputs/56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3.BIN",
+    "copies_discovered": 15,
+    "user_research_copy_found": true
+  },
+  {
+    "sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+    "bytes": 136026,
+    "path": "inputs/b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c.BIN",
+    "copies_discovered": 22,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+    "bytes": 83802,
+    "path": "inputs/731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7.BIN",
+    "copies_discovered": 7,
+    "user_research_copy_found": true
+  },
+  {
+    "sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2",
+    "bytes": 136026,
+    "path": "inputs/d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "d8bc72e61bc315ccf1ebeb834daa27433aa3881d4f2917d644fe102023ca1a00",
+    "bytes": 136026,
+    "path": "inputs/d8bc72e61bc315ccf1ebeb834daa27433aa3881d4f2917d644fe102023ca1a00.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "347a6d07c4fb9a4f74fcec0f35d5bd307ba92bfd4665faf93155806f45ab25fc",
+    "bytes": 136026,
+    "path": "inputs/347a6d07c4fb9a4f74fcec0f35d5bd307ba92bfd4665faf93155806f45ab25fc.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "e2d2df7a05134c99ccdb006981121e017bbdae0a96d941475df8586d6e914ce2",
+    "bytes": 136026,
+    "path": "inputs/e2d2df7a05134c99ccdb006981121e017bbdae0a96d941475df8586d6e914ce2.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "cc7f741dfabbda12d531decd1b2f9b1250f8d48e7ca61d55719912ae788af7fe",
+    "bytes": 136026,
+    "path": "inputs/cc7f741dfabbda12d531decd1b2f9b1250f8d48e7ca61d55719912ae788af7fe.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "4c910c8d90f8701cff171089b07de7654236dec7c0d56875e9da9bd0d2f39471",
+    "bytes": 136026,
+    "path": "inputs/4c910c8d90f8701cff171089b07de7654236dec7c0d56875e9da9bd0d2f39471.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "4bfd6ae5ce7bed3e2bb0ab3e96bc99dd921d62cd945bcdc783fde44f52d66f70",
+    "bytes": 136026,
+    "path": "inputs/4bfd6ae5ce7bed3e2bb0ab3e96bc99dd921d62cd945bcdc783fde44f52d66f70.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "417e3d46e7798cbf78faafe3411af90e0e283f01970dd71a96cee3c5e87a9b5d",
+    "bytes": 136026,
+    "path": "inputs/417e3d46e7798cbf78faafe3411af90e0e283f01970dd71a96cee3c5e87a9b5d.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "31f8f19bea2f90e8ac3ae19ac0df839498c54e6e2a2cc64f4131aa7c1cd6c785",
+    "bytes": 136026,
+    "path": "inputs/31f8f19bea2f90e8ac3ae19ac0df839498c54e6e2a2cc64f4131aa7c1cd6c785.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "0c395a52aa2eb5f85919cbee1d2f5e631a2536471f826179459cf7e8d45171f3",
+    "bytes": 136026,
+    "path": "inputs/0c395a52aa2eb5f85919cbee1d2f5e631a2536471f826179459cf7e8d45171f3.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "bb56d0086a56285985b593dbf2884691978f839523c087a9156c76fc11304659",
+    "bytes": 136026,
+    "path": "inputs/bb56d0086a56285985b593dbf2884691978f839523c087a9156c76fc11304659.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "f193e93ac0bb4460f5eb0a5b27c8d0f54ae22bd81f1b3e7c8e53f4b614a6221c",
+    "bytes": 136026,
+    "path": "inputs/f193e93ac0bb4460f5eb0a5b27c8d0f54ae22bd81f1b3e7c8e53f4b614a6221c.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "8d8004cee7ae6d7cdc64682c8e9b4fa1d774db8f7d994e4e4927075819ccefd7",
+    "bytes": 136026,
+    "path": "inputs/8d8004cee7ae6d7cdc64682c8e9b4fa1d774db8f7d994e4e4927075819ccefd7.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "b12a994cce03d5e4882842e01ae6a0ace95c523c24ce83ee37cb2a071ccea73b",
+    "bytes": 136026,
+    "path": "inputs/b12a994cce03d5e4882842e01ae6a0ace95c523c24ce83ee37cb2a071ccea73b.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "1344ca778aad828f7becc52dbbf2fc23ead9707f150a9288485b6570b9844058",
+    "bytes": 136026,
+    "path": "inputs/1344ca778aad828f7becc52dbbf2fc23ead9707f150a9288485b6570b9844058.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "559a39a49f7d309f057b982979976fea7a07f43b36c057b81e22589f021a4a42",
+    "bytes": 136026,
+    "path": "inputs/559a39a49f7d309f057b982979976fea7a07f43b36c057b81e22589f021a4a42.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "65c71c8db85f7f202969436f2f90c0623ecd4c284ec2d9c33423ec2478f55b8d",
+    "bytes": 136026,
+    "path": "inputs/65c71c8db85f7f202969436f2f90c0623ecd4c284ec2d9c33423ec2478f55b8d.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "689a6d331e0f0e961764b2e0e8b600e8c50f3915dec348e9ce625c16623a4f78",
+    "bytes": 136026,
+    "path": "inputs/689a6d331e0f0e961764b2e0e8b600e8c50f3915dec348e9ce625c16623a4f78.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "c20a46ff33a5c3f94e96426f8909f645ec41f52dc56d00d4af58003f2bd7c607",
+    "bytes": 136026,
+    "path": "inputs/c20a46ff33a5c3f94e96426f8909f645ec41f52dc56d00d4af58003f2bd7c607.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": false
+  },
+  {
+    "sha256": "c76bd45a789fbde6cc0aaf6f6f36a14903b163c9fc7c20b583ecb048c43d6828",
+    "bytes": 83802,
+    "path": "inputs/c76bd45a789fbde6cc0aaf6f6f36a14903b163c9fc7c20b583ecb048c43d6828.BIN",
+    "copies_discovered": 1,
+    "user_research_copy_found": true
+  }
+]

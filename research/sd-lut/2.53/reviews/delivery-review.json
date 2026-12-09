@@ -1,0 +1,188 @@
+{
+  "schema": "a7cr-firmware-253-independent-review-v1",
+  "reviewer": "sd_delivery",
+  "ok": true,
+  "dat_sha256": "27b037f52d113d32f23a397dbaf7f063a4fbde7f79c781f73b4582021e22dadd",
+  "appFw_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "worker_code_sha256": "9e43754279f774418b9dd1e94d4e32423d3e892001452c7433e85a43e82047a2",
+  "worker_code_bytes": 25133,
+  "source_files": {
+    "scripts/audit_sd_firmware_253.py": "6b41613a483486b87b0afed0d61088b65c8581531c5acfa7216e2c5a5f153748",
+    "scripts/publish_firmware_253.py": "0d8e1780b54eb0c887d3237eedfd4eeb6d39be29b409604fe567f6e925a25133",
+    "scripts/verify_sd_publication_253.py": "695f5682b235131b5c3320a0448cd3b6def6fcab63341c4d4aef17f4b5051f11",
+    "scripts/prepare_video_native_253.py": "0b4719d000dfee82ff1b0e13151c949308ca70b228b5e4c14f0847dc40ee25bc",
+    "scripts/verify_sd_lut_native.py": "c47c1a9e2e89dbcf01be5ff0539b5b14349e83c8d60575cd679a4c7aa109d25a",
+    "scripts/verify_sd_loader_253.py": "0598b19ee56f52329a4693dd67591d78e66332f8891766ba3990942344ecc232",
+    "scripts/verify_sd_historical_253.py": "f247a69e0ebf774cad9885ce715c431e3b2288200ee6c9a77fe4d8ce8c9ef18d",
+    "scripts/extract_sd_firmware.py": "64a28968749e714eb9ef3a749812bf33a201aba808ba743a5721d751f67e8da7",
+    "scripts/reconstruct_firmware_253.py": "be7837521f85469e25bc47c130e9e66f4ca8ff155d040ad2128a33c7f2dcd76b",
+    ".github/workflows/firmware-253.yml": "4ab7d44ef929ca64e0a1ba2d6dfe4a7602cff3e3020683cd41b21791c98a8cfd",
+    "tests/test_sd_publication_253.py": "81bb1a5d4bfc66b2899307218bc1241b33f390a66c474751f76bc908c8e57b44",
+    "tests/test_sd_audit_253.py": "fb6ef61e70d55829b489ab03edc5aafafdb75a98ad6f48b29352f091876735d0",
+    "tests/test_sd_historical_253.py": "735349260f7b227d2a6ac535c8855ce7a7a50155a60e84fee3d8368e23490de9",
+    "tests/test_sd_publication_252.py": "46ad6330d9006b2c1c7167d24f495928c2374046a56e236b2d0131a20bf8683c",
+    "tools/sd_lut/runtime/patch_ap_253.py": "519eadafcc86e42096d2660da53d86b47ffffce1064579977f78e8bb5fb32087",
+    "tools/sd_lut/runtime/sync_worker.c": "c01df248d3a80304bd7830343eeca64c85756881536a8b9e36978aa2cc7e3898",
+    "tools/sd_lut/runtime/sync_factory.c": "15d588783e75fa371b126e5ec941c4fbae29728bd8f3f3180f997b8acc1298eb",
+    "tools/sd_lut/diagnostics.py": "f1469a3b00deb9fee361c9f163d62a87794437931c4ee8c4df7c04da92d8fffd",
+    "tools/sd_lut/startup_diagnostics.py": "8f4d3de6b1edafef1b06e4647081c944c08deed2e21caee538cb0c7b8e1ea34a",
+    "tools/video_lut/patch_cp.py": "5190a8a0eee6656de011bb7029d4a0c256935a6630b259daafbdc101eaa13072",
+    "tools/video_lut/assembler.py": "c297c8747953179db7550d5cc6c3358983e6ac1caf417fc8412ea41ffb92cffd",
+    "tools/video_lut/clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af",
+    "tools/video_lut/a7cr_253.json": "ac30e38fc082a0a75bc14498f5b7f4b722e2feb7bac439a67e7e4efe59aba60e",
+    "tools/video_lut/emulate.py": "df9635af0adb71a757f957a67c174e413e24614b9352406cb21b5e7637bc2acf",
+    "tools/video_lut/verify_runtime.py": "6a6dbbd318ab079d965379f251be34f805be1ae2abe3969b06afd41bd3cefec7",
+    "scripts/verify_video_lut_253.py": "30122c6ff1ba32a0e7a724862969021fc9b9c3c2e822fde4a308d0e447f5c8d2",
+    "tests/test_video_lut_runtime.py": "d6ebe191d4edffe1a104802a95119d3c05f16ea9d1b039f5834d491a863f1239",
+    "requirements-sd-lut.txt": "af1a51338f8690cca7457a6193ebefccc3e059696d3887a690a6416c01fbb9dc",
+    "docs/FIRMWARE-2.53-SD.zh-CN.md": "e0d98ac66bc7a8dfdf8b6fbbe0831525c1aac2eda5da78adaa4bf4d2cdbc4e42",
+    "docs/FIRMWARE-2.53-VALIDATION.zh-CN.md": "d9ec877d27ebb62f6fa7ced3cde80de957fe82e96a3dced7dc915d42b3156ba2",
+    "docs/RELEASE-FIRMWARE-2.53.zh-CN.md": "2d41bd7d45c474e2a8598b6e48c4b216389d9b4f18463e4973bc0ba4546d5f05",
+    "docs/AI-AGENT-PROMPT.zh-CN.md": "67c9dba249301218b7048be7d75cd6c1183655810e454117044e38b76982bd22",
+    "docs/SD-DIAGNOSTICS.zh-CN.md": "6471c43eb44aeddc4a849578726050d96b85b25c724addcb8490a8120b6d36b4",
+    "research/sd-lut/2.53/VIDEO-ANALYSIS.zh-CN.md": "2614f97c76de0c2ab7a8d6f7f64d4dfabdc64f32dc6cb8ec6b241c2d837336e6",
+    "research/sd-lut/2.53/validation/bin_model_probe.py": "d21b235039c9075498674cc1153eb2f84d5c3af51f02b1ba2d51b24736f977de"
+  },
+  "report_hashes": {
+    "content-audit.json": "34ece079fc7d6c4c3a96a88710959bd79be04435c7c6ca8855e5490abbc4672b",
+    "runtime-validation.json": "2e85449d8867e65dae66ae35459c599098bd1e77363c8210f988c63db6065b16",
+    "diagnostics-validation.json": "24b062f320b65f5a3d38eb35a503b591ead98465bb695bb763b1c5700cde8aaa",
+    "startup-validation.json": "9fc5e3ed19a263bd5b566cf1b5f24fb72ababe72998c13b3041870b1198f6272",
+    "startup-retry-validation.json": "aefb90dc5aa913158d850283199d186de400ca79453ff3072d6d534624eae939",
+    "cp-staging-validation.json": "7a2cfe58fdf593ca074b6a8bfd15e5deb5f3ce1f49ff96abb7d48803ceada1c6",
+    "compatibility-250-253.json": "217d0e36c0a0d78ba82a5c8026aedc85679994ec940bbb344d3dbed34ad65f15",
+    "compatibility-251-253.json": "e04d3eba195530c4dadcdfd837c0d37827c2328fcaf52ab4c548c0cbe92219c3",
+    "compatibility-252-253.json": "4c8347484c57bbf4af1eb20da1d0e6f39f6735f23ec928040da2d87f8c35850b",
+    "validation/cp-video-validation.json": "b454847a52362a55943a02f890f331aeba58687c897446e2eeff8c1e1288be99",
+    "validation/entry-candidate-contract.json": "2738b2729e4d081d9c47bba9f7b771fa5c0a1083d4b5b0532a38576d0eb8d490",
+    "validation/native-consumer-contract.json": "8a9cb961046fa2ed2ded868a3a089c00828ae315d6aba626aeb38cab6b953da5",
+    "validation/entry-clang-assembly.json": "8e33fb1e13a3a2207ef2e2ecbed2a72bdbc938257617c4d9d6828108183cb148",
+    "validation/bin-video-review.json": "2d93561b77fef644d57d0806860d1bd40bd0f400a7a3d4ea458cfe95f0338059"
+  },
+  "tests": {
+    "targeted_release_audit_and_recovery_gates": {
+      "tests": 136,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pytest_summary": "136 passed in 5.83s",
+    "junit_sha256": "49ae05ff7a9fde0d362de2c1ff5b73a748e46bcd16f290ccf52833626345d103",
+    "included_historical_252_gates": 52,
+    "new_253_gates": 84,
+    "bin_conversion_format_core_checks": 315,
+    "bin_result_source": "validation/bin-video-review.json"
+  },
+  "checks": [
+    {
+      "name": "BIN_encoding_and_host_model",
+      "ok": true,
+      "six_slots_preserved": true,
+      "bottom_bar_reproduced_in_host_model": false,
+      "limits": "Pointwise host proxy model excludes video ISP, DMA, frame timing and physical sensor paths."
+    },
+    {
+      "name": "AP_version_and_CP_exact_boundary",
+      "ok": true,
+      "AP_actual_changed_bytes": 16,
+      "CP_allowed_bytes": 440,
+      "CP_actual_changed_bytes": 394,
+      "CP_window_count": 12,
+      "default_70_UI_and_complete_A7L6_unchanged": true,
+      "final_audit": "content-audit.json"
+    },
+    {
+      "name": "actual_DAT_and_archived_ELF_recovery",
+      "ok": true,
+      "runtime_cases": 33,
+      "diagnostic_cases": 35,
+      "factory_cases": 34,
+      "retry_cases": 32,
+      "CP_staging_cases": 37,
+      "historical_250_251_252_cases": 15,
+      "legacy_249_cases_within_runtime": 5,
+      "crc_acceleration": false
+    },
+    {
+      "name": "native_CP_inputs",
+      "ok": true,
+      "bootstrap_verified_locally": true,
+      "input_receipt_sha256": "79e3506d8a9f1eb04156f4653bfc9b6e5106711263cf15c580b567be31bc8781",
+      "source": "Complete signed public 2.52 DAT validation, exact source CP, exact derived target CP.",
+      "Linux_preflight": "Final reconstructed/fully validated 2.53 DAT supplies target CP directly."
+    },
+    {
+      "name": "new_video_execution_gates",
+      "ok": true,
+      "production_case_count": 76,
+      "independent_case_count": 74,
+      "archived_native_cases": 52,
+      "archived_independent_assembly_cases": 12,
+      "archived_cases_claimed_as_CI_reexecution": false
+    },
+    {
+      "name": "release_inventory_and_dependencies",
+      "ok": true,
+      "required_file_count": 201,
+      "BIN_model_source_closure_included": true,
+      "only_explicit_evidence_copied": true,
+      "all_three_agent_reviews_required": true
+    },
+    {
+      "name": "final_publisher_flow",
+      "ok": true,
+      "same_commit_native_and_preflight_required": true,
+      "zero_failed_or_skipped_tests_required": true,
+      "draft_verified_by_returned_release_ID": true,
+      "immutable_previous_releases": [
+        "bin-studio-v1.0.0-rc1",
+        "firmware-v2.50",
+        "firmware-v2.51",
+        "firmware-v2.52",
+        "v1.1.0-rc4"
+      ],
+      "publication_implementation_enabled_by_root": true
+    }
+  ],
+  "closed_findings": [
+    {
+      "finding": "Preflight attempted write_bytes(File) instead of its payload.",
+      "resolution": "export_video_inputs uses .data; real read_fixture API unit test checks exact bytes and corrupt inputs. Entry independently replayed final real fixtures."
+    },
+    {
+      "finding": "Research archive omitted BIN Studio model dependencies used by its public probe.",
+      "resolution": "All tracked bin_studio source/assets/licenses and requirements-bin-studio.txt are mandatory research payloads."
+    },
+    {
+      "finding": "253 native video tests need actual CP inputs and mandatory assembly without optional skip.",
+      "resolution": "Native bootstrap validates exact public252 DAT, derives exact253 CP, sets both inputs and pinned Zig; required suites must have zero skips."
+    },
+    {
+      "finding": "Old252 packaging tests originally inspected current changed C source.",
+      "resolution": "Only historical unit fixture restores hash-pinned original252 C. Production252 remains strict and tests reject253."
+    }
+  ],
+  "nonpassing_attempts": [
+    {
+      "kind": "first targeted unit run",
+      "result": "135 passed /1 failed",
+      "cause": "Production252 gate correctly rejected changed source but the unit regex omitted its exact wording.",
+      "resolution": "Corrected regex; complete136 re-run passed. Failed receipt retained locally."
+    },
+    {
+      "kind": "initial content audit",
+      "result": "stopped before runtime fixtures",
+      "cause": "Fixed253 companion BIN had not yet been copied into research.",
+      "resolution": "Exact56d9 BIN supplied; independent new-directory full audit passed; failed output retained."
+    }
+  ],
+  "blocking_findings": [],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limits": [
+    "This review records local evidence and source inspection. Three-platform CI and published asset checks are separate mandatory release gates.",
+    "User identified default BIN and 4K60/NC/S35-off behavior. Independently decoded attachment is a phone recording; no original Sony video or device readback was obtained.",
+    "No camera/physical-SD writes, actual flicker resolution, ISP/DMA/cache coherence, power-loss durability or complete stock recovery was physically validated."
+  ]
+}

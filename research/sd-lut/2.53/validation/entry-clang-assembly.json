@@ -1,0 +1,100 @@
+{
+  "schema": "a7cr-video-independent-clang-assembly-v1",
+  "ok": true,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "assembler_source_sha256": "c297c8747953179db7550d5cc6c3358983e6ac1caf417fc8412ea41ffb92cffd",
+  "independent_clang_adapter_sha256": "7547c203d74e7ae34bd86676b364bb29298a1945096bd8d1f2cb3b4d0b052f79",
+  "case_count": 12,
+  "cases": [
+    {
+      "name": "producer_islands",
+      "offset": "0x1354dc",
+      "bytes": 12,
+      "sha256": "eaf682a9efb0b84a6c4187ff4d3c419aa34f959bc9b23c60c32e3097d301f898",
+      "ok": true
+    },
+    {
+      "name": "initial_branch",
+      "offset": "0x13552c",
+      "bytes": 2,
+      "sha256": "65bb3436546c5b0a378c955057a9ae6487c02ec215f0d354b1421cbc60c0464c",
+      "ok": true
+    },
+    {
+      "name": "native_gate",
+      "offset": "0x13555a",
+      "bytes": 4,
+      "sha256": "d69357ebdbc6f0f4c03df8f62d5fa03dd423fbe5fe432a5ca9997e63c2032a07",
+      "ok": true
+    },
+    {
+      "name": "cache_branch",
+      "offset": "0x13556c",
+      "bytes": 2,
+      "sha256": "8f2387d9577869f4ed47edab368be9466d1ef05885f9f41c59aa29d2d1e941d3",
+      "ok": true
+    },
+    {
+      "name": "settle_exits",
+      "offset": "0xb274f4",
+      "bytes": 10,
+      "sha256": "7c94f133b5315741a3232fb519537f757b1f1fd9bd8b61b3a59a6174a651d008",
+      "ok": true
+    },
+    {
+      "name": "pending_dispatch",
+      "offset": "0xb2750e",
+      "bytes": 18,
+      "sha256": "1e759de1faf62aabee50afc8fb7e8c579dc64aa908192280d60e49e78e172a4f",
+      "ok": true
+    },
+    {
+      "name": "preview_guard",
+      "offset": "0xb27520",
+      "bytes": 56,
+      "sha256": "b0ee0239a532a2056f1fc5fd416fb4c80c6a06c235acaa3685c1dee60324255e",
+      "ok": true
+    },
+    {
+      "name": "pending_tail",
+      "offset": "0xb27578",
+      "bytes": 22,
+      "sha256": "e1860a2817f6df1da667c1b10520dff58845b9a5daeecc4d46b61c917cb269a2",
+      "ok": true
+    },
+    {
+      "name": "consumer_copy",
+      "offset": "0x324f52",
+      "bytes": 108,
+      "sha256": "5b85608fe5323805188f5efb3ab648462bcaa747d142cc5d3254a264d44598a6",
+      "ok": true
+    },
+    {
+      "name": "consume",
+      "offset": "0x324ffc",
+      "bytes": 58,
+      "sha256": "f89601d2940a607f9482c821bbc633ade6c4cfce1c95e4a550490a5035df73df",
+      "ok": true
+    },
+    {
+      "name": "consumer_override_copy",
+      "offset": "0x32507a",
+      "bytes": 144,
+      "sha256": "f5fa974b6e5a2f0221d800773c65a962458ad32801e0eb8354e59bd81ec42d5a",
+      "ok": true
+    },
+    {
+      "name": "unlock_hook",
+      "offset": "0x682ce0",
+      "bytes": 4,
+      "sha256": "1621df8a356cffb53a8ab8d794977ea32bc6575436a7c6c018cf9575fe387c42",
+      "ok": true
+    }
+  ],
+  "limits": [
+    "Original independent Clang adapter is a local research tool; fixed output bytes are also decoded and executed in the independent candidate contract.",
+    "The ARM BLX unlock bytes are explicit in reviewable assembler and independently decoded/executed; no unresolved relocation is accepted."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

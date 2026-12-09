@@ -1,0 +1,496 @@
+{
+  "schema": "a7cr-video-candidate-independent-contract-v1",
+  "ok": true,
+  "source_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+  "candidate_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "case_count": 74,
+  "cases": [
+    {
+      "name": "exact_source_only_declared_ranges",
+      "ok": true,
+      "changed_bytes": 394,
+      "allowed_bytes": 440,
+      "native_gate_and_following_live_shift_preserved": true,
+      "original_unlock_target": "0x6075dc"
+    },
+    {
+      "name": "config_copy_exact_order_0",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_1",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_2",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_3",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_4",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_5",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_6",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_7",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_8",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_9",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_10",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_11",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_12",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_13",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_14",
+      "ok": true
+    },
+    {
+      "name": "config_copy_exact_order_15",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_0",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_1",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_2",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_3",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_4",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_5",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_6",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_7",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_8",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_9",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_10",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_11",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_12",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_13",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_14",
+      "ok": true
+    },
+    {
+      "name": "override_copy_exact_order_15",
+      "ok": true
+    },
+    {
+      "name": "consumer_full_upload_owner0_f3830000",
+      "ok": true,
+      "ack": 2,
+      "state_after": [
+        131,
+        131
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner0_f3930000",
+      "ok": true,
+      "ack": 4,
+      "state_after": [
+        135,
+        135
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner0_f3a30000",
+      "ok": true,
+      "ack": 8,
+      "state_after": [
+        143,
+        143
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner0_f3c30000",
+      "ok": true,
+      "ack": 32,
+      "state_after": [
+        175,
+        175
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner1_f3830000",
+      "ok": true,
+      "ack": 2,
+      "state_after": [
+        131,
+        131
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner1_f3930000",
+      "ok": true,
+      "ack": 4,
+      "state_after": [
+        135,
+        135
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner1_f3a30000",
+      "ok": true,
+      "ack": 8,
+      "state_after": [
+        143,
+        143
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "consumer_full_upload_owner1_f3c30000",
+      "ok": true,
+      "ack": 32,
+      "state_after": [
+        175,
+        175
+      ],
+      "ack_after_eight_copies_before_unlock": true,
+      "three_identical_repeats_skip_upload": true
+    },
+    {
+      "name": "host_copy_is_not_hardware_ack_bufferFalse",
+      "ok": true
+    },
+    {
+      "name": "host_copy_is_not_hardware_ack_bufferTrue",
+      "ok": true
+    },
+    {
+      "name": "absent_device_retains_pending_for_later_consumer",
+      "ok": true
+    },
+    {
+      "name": "bank_change_during_upload_o0_f0_copy1",
+      "ok": true,
+      "state_after": [
+        129,
+        131
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o0_f0_copy8",
+      "ok": true,
+      "state_after": [
+        129,
+        131
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o0_f1_copy1",
+      "ok": true,
+      "state_after": [
+        131,
+        129
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o0_f1_copy8",
+      "ok": true,
+      "state_after": [
+        131,
+        129
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o1_f0_copy1",
+      "ok": true,
+      "state_after": [
+        129,
+        131
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o1_f0_copy8",
+      "ok": true,
+      "state_after": [
+        129,
+        131
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o1_f1_copy1",
+      "ok": true,
+      "state_after": [
+        131,
+        129
+      ]
+    },
+    {
+      "name": "bank_change_during_upload_o1_f1_copy8",
+      "ok": true,
+      "state_after": [
+        131,
+        129
+      ]
+    },
+    {
+      "name": "direct_uploader_return_address_guard",
+      "ok": true
+    },
+    {
+      "name": "native_fallback_no_ack_native_dirty",
+      "ok": true
+    },
+    {
+      "name": "native_fallback_no_ack_owner_native",
+      "ok": true
+    },
+    {
+      "name": "native_fallback_no_ack_stale_bank",
+      "ok": true
+    },
+    {
+      "name": "native_fallback_no_ack_reserved_destination",
+      "ok": true
+    },
+    {
+      "name": "unsupported_owner_2_native_fallback",
+      "ok": true,
+      "no_outside_frame_read_or_ack": true
+    },
+    {
+      "name": "unsupported_owner_3_native_fallback",
+      "ok": true,
+      "no_outside_frame_read_or_ack": true
+    },
+    {
+      "name": "unsupported_owner_127_native_fallback",
+      "ok": true,
+      "no_outside_frame_read_or_ack": true
+    },
+    {
+      "name": "unsupported_owner_255_native_fallback",
+      "ok": true,
+      "no_outside_frame_read_or_ack": true
+    },
+    {
+      "name": "real_fnv_failure_slot1_old_descriptor0",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot1_old_descriptor201",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot2_old_descriptor0",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot2_old_descriptor201",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot3_old_descriptor0",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot3_old_descriptor201",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot4_old_descriptor0",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot4_old_descriptor201",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot5_old_descriptor0",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot5_old_descriptor201",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot6_old_descriptor0",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "real_fnv_failure_slot6_old_descriptor201",
+      "ok": true,
+      "a7l6_header_preserved": true,
+      "selected_payload_byte_xor": 1,
+      "checker_calls": 1,
+      "final_descriptor": 0,
+      "custom_builds": 0,
+      "native_updating_retained": 1,
+      "native_counter_advances_from_2_to_3": true
+    },
+    {
+      "name": "successful_custom_only_settle_cross_product",
+      "ok": true,
+      "vectors": 480,
+      "custom_marker_alone_is_not_sufficient": true,
+      "native_fallback_state_unchanged": true
+    }
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limits": [
+    "Executes actual candidate Thumb instructions with modeled RAM/MMIO, lock and memcpy calls.",
+    "Does not prove physical DMA/cache timing, image quality, video artifact removal or recorded-frame behavior.",
+    "The 480 settle condition vectors start at the real guard; 12 separate vectors execute the real controller and FNV checker on corrupted selected payloads."
+  ],
+  "verifier_sha256": "4d6ff32160c9050338edc2d853717a5726837617ec15a33381d27f379b5d384d"
+}

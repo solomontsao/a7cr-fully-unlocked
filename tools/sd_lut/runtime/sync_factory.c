@@ -24,7 +24,7 @@ static void snapshot(u32 phase,int status,u32 mask,int destroyed,u32 outcome){
  u32 record[16]={0};unsigned char*bytes=(unsigned char*)record;
  const char magic[8]={'A','7','C','S','T','R','T','1'};
  for(u32 i=0;i<8;i++)bytes[i]=(unsigned char)magic[i];
- record[2]=1;record[3]=64;record[4]=0x252;record[5]=a7cr_startup_state.attempts;
+ record[2]=1;record[3]=64;record[4]=0x253;record[5]=a7cr_startup_state.attempts;
  record[6]=phase;record[7]=(u32)status;record[8]=outcome==1?0:1;record[9]=mask;
  record[10]=(u32)destroyed;record[11]=outcome;record[12]=(u32)call(172,0,0,0,0);
  record[13]=outcome==1?phase:0;record[15]=sync_crc(bytes,60);

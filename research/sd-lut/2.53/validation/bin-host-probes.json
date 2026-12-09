@@ -1,0 +1,1190 @@
+{
+  "schema": "a7cr-bin-video-host-probe-v1",
+  "ok": true,
+  "source_commit": "808029f8a16a49db7727229ae33a647f2526f2eb",
+  "numpy": "2.5.5",
+  "scope": "Host proxy model only; no Sony video ISP, sensor, DMA, encoder or frame-buffer execution.",
+  "files": [
+    {
+      "path": "inputs/56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3.BIN",
+      "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "56c877cbb1976600a5bf68353be0e8506d38ad7764dfec1ef86a69960901342c",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Hasselblad X1D II",
+          "table_sha256": "bf52ee0bd47d0642b6b1480810f7a7a29a0fb49cc74bb852bb039bf870b1b6bf",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 7,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 66,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c.BIN",
+      "sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "67cf1adaee5e61f0c83ef2d46aa86ef80eb05cd722d4f1348b369a90e121a82b",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "TEST",
+          "name": "Studio Test",
+          "table_sha256": "f560fc710bbf32c0873ff987402db4a5375921c1386e248c13f239c2a8db9a19",
+          "minimum": -26,
+          "maximum": 17,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "fd62e0724dee49216596555a97c62d48bf836e51ec25937de75a3827d7d97f7e",
+          "minimum": -26,
+          "maximum": 63,
+          "saturated_coefficients": 2,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7.BIN",
+      "sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+      "bytes": 83802,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 6,
+      "payload_sha256": "56c877cbb1976600a5bf68353be0e8506d38ad7764dfec1ef86a69960901342c",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Hasselblad X1D II",
+          "table_sha256": "bf52ee0bd47d0642b6b1480810f7a7a29a0fb49cc74bb852bb039bf870b1b6bf",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 7,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 66,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2.BIN",
+      "sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "7cc5d26dea5de2673b9c0f2315368d5031df9118e17a507c3eefe41cce432b33",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "T1",
+          "name": "Future native 1",
+          "table_sha256": "9a3260e42ba55da27996a58c906bf76a80cabd0cd4dbefcb2e1d28983a350931",
+          "minimum": 1,
+          "maximum": 1,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "T2",
+          "name": "Future native 2",
+          "table_sha256": "e5aa9ff0a5bd9223a492cdd9d4eed4a2f31903357e47dc3736a496f5b0a7da2d",
+          "minimum": 2,
+          "maximum": 2,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "T3",
+          "name": "Future native 3",
+          "table_sha256": "23e0c1574ef524ca57f50ccf3496c5937467170f5190ad46357b61123683e637",
+          "minimum": 3,
+          "maximum": 3,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "T4",
+          "name": "Future native 4",
+          "table_sha256": "394c8b11db760f5a9645ef94c6e3e67257803d9126a37a46348fd4a8c2441678",
+          "minimum": 4,
+          "maximum": 4,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "T5",
+          "name": "Future native 5",
+          "table_sha256": "0a229f1a72319b3f9d7bd17941132fd9c8a02260f5b5ab2ccd74850ae959a34b",
+          "minimum": 5,
+          "maximum": 5,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "T6",
+          "name": "Future native 6",
+          "table_sha256": "a36ee7743231e080341c84e87ad7f6bd72ab431dc6551678cce180ea3d4d8dd6",
+          "minimum": 6,
+          "maximum": 6,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/d8bc72e61bc315ccf1ebeb834daa27433aa3881d4f2917d644fe102023ca1a00.BIN",
+      "sha256": "d8bc72e61bc315ccf1ebeb834daa27433aa3881d4f2917d644fe102023ca1a00",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "icon payload: bad back-reference"
+    },
+    {
+      "path": "inputs/347a6d07c4fb9a4f74fcec0f35d5bd307ba92bfd4665faf93155806f45ab25fc.BIN",
+      "sha256": "347a6d07c4fb9a4f74fcec0f35d5bd307ba92bfd4665faf93155806f45ab25fc",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "7cc5d26dea5de2673b9c0f2315368d5031df9118e17a507c3eefe41cce432b33",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Audit X1D",
+          "table_sha256": "9a3260e42ba55da27996a58c906bf76a80cabd0cd4dbefcb2e1d28983a350931",
+          "minimum": 1,
+          "maximum": 1,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Audit 5207",
+          "table_sha256": "e5aa9ff0a5bd9223a492cdd9d4eed4a2f31903357e47dc3736a496f5b0a7da2d",
+          "minimum": 2,
+          "maximum": 2,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "Audit TEL",
+          "table_sha256": "23e0c1574ef524ca57f50ccf3496c5937467170f5190ad46357b61123683e637",
+          "minimum": 3,
+          "maximum": 3,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Audit M9",
+          "table_sha256": "394c8b11db760f5a9645ef94c6e3e67257803d9126a37a46348fd4a8c2441678",
+          "minimum": 4,
+          "maximum": 4,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "Audit NC",
+          "table_sha256": "0a229f1a72319b3f9d7bd17941132fd9c8a02260f5b5ab2ccd74850ae959a34b",
+          "minimum": 5,
+          "maximum": 5,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Audit RN",
+          "table_sha256": "a36ee7743231e080341c84e87ad7f6bd72ab431dc6551678cce180ea3d4d8dd6",
+          "minimum": 6,
+          "maximum": 6,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/e2d2df7a05134c99ccdb006981121e017bbdae0a96d941475df8586d6e914ce2.BIN",
+      "sha256": "e2d2df7a05134c99ccdb006981121e017bbdae0a96d941475df8586d6e914ce2",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "icon payload: missing 0xf0 page header at 0"
+    },
+    {
+      "path": "inputs/cc7f741dfabbda12d531decd1b2f9b1250f8d48e7ca61d55719912ae788af7fe.BIN",
+      "sha256": "cc7f741dfabbda12d531decd1b2f9b1250f8d48e7ca61d55719912ae788af7fe",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "format version / fixed size mismatch"
+    },
+    {
+      "path": "inputs/4c910c8d90f8701cff171089b07de7654236dec7c0d56875e9da9bd0d2f39471.BIN",
+      "sha256": "4c910c8d90f8701cff171089b07de7654236dec7c0d56875e9da9bd0d2f39471",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7IC[0] payload crc"
+    },
+    {
+      "path": "inputs/4bfd6ae5ce7bed3e2bb0ab3e96bc99dd921d62cd945bcdc783fde44f52d66f70.BIN",
+      "sha256": "4bfd6ae5ce7bed3e2bb0ab3e96bc99dd921d62cd945bcdc783fde44f52d66f70",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7IC crc"
+    },
+    {
+      "path": "inputs/417e3d46e7798cbf78faafe3411af90e0e283f01970dd71a96cee3c5e87a9b5d.BIN",
+      "sha256": "417e3d46e7798cbf78faafe3411af90e0e283f01970dd71a96cee3c5e87a9b5d",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7NM crc"
+    },
+    {
+      "path": "inputs/31f8f19bea2f90e8ac3ae19ac0df839498c54e6e2a2cc64f4131aa7c1cd6c785.BIN",
+      "sha256": "31f8f19bea2f90e8ac3ae19ac0df839498c54e6e2a2cc64f4131aa7c1cd6c785",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "header crc32 mismatch"
+    },
+    {
+      "path": "inputs/0c395a52aa2eb5f85919cbee1d2f5e631a2536471f826179459cf7e8d45171f3.BIN",
+      "sha256": "0c395a52aa2eb5f85919cbee1d2f5e631a2536471f826179459cf7e8d45171f3",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "03f938966cd8f50710ec8b7dcd2038fd620468b8432c5fa5330328b608093845",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Hasselblad X1D II",
+          "table_sha256": "43fae937e5c2cbda397dbdccf22ad1738d754ae1ff521b375b09077a74fd5dd8",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 7,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 66,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/bb56d0086a56285985b593dbf2884691978f839523c087a9156c76fc11304659.BIN",
+      "sha256": "bb56d0086a56285985b593dbf2884691978f839523c087a9156c76fc11304659",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "look table byte 0 (0xbf) is not a signed 7-bit value"
+    },
+    {
+      "path": "inputs/f193e93ac0bb4460f5eb0a5b27c8d0f54ae22bd81f1b3e7c8e53f4b614a6221c.BIN",
+      "sha256": "f193e93ac0bb4460f5eb0a5b27c8d0f54ae22bd81f1b3e7c8e53f4b614a6221c",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "8ef27f4a883880c74ec5bebadb1b25211784545f18f23c2c8a691452c6c53939",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Hasselblad X1D II",
+          "table_sha256": "ea9a5238636c4ed0836e0fd04b099f167b591afcf7e80c0e524afd0e42cfbe53",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 66,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/8d8004cee7ae6d7cdc64682c8e9b4fa1d774db8f7d994e4e4927075819ccefd7.BIN",
+      "sha256": "8d8004cee7ae6d7cdc64682c8e9b4fa1d774db8f7d994e4e4927075819ccefd7",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "777d03fba688d854ee76b2c2afaac50e43660a70546c56f714a83840137b4814",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Hasselblad X1D II",
+          "table_sha256": "a76e6c7a571b4d550a80aa99bc0e93878ccffd23af1f9c322087da5ccc21ea1d",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 66,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/b12a994cce03d5e4882842e01ae6a0ace95c523c24ce83ee37cb2a071ccea73b.BIN",
+      "sha256": "b12a994cce03d5e4882842e01ae6a0ace95c523c24ce83ee37cb2a071ccea73b",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "look table byte 0 (0x40) is not a signed 7-bit value"
+    },
+    {
+      "path": "inputs/1344ca778aad828f7becc52dbbf2fc23ead9707f150a9288485b6570b9844058.BIN",
+      "sha256": "1344ca778aad828f7becc52dbbf2fc23ead9707f150a9288485b6570b9844058",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7IC[0] id 0x020006c6 != 0x020006c5"
+    },
+    {
+      "path": "inputs/559a39a49f7d309f057b982979976fea7a07f43b36c057b81e22589f021a4a42.BIN",
+      "sha256": "559a39a49f7d309f057b982979976fea7a07f43b36c057b81e22589f021a4a42",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7IC[0] variant 2"
+    },
+    {
+      "path": "inputs/65c71c8db85f7f202969436f2f90c0623ecd4c284ec2d9c33423ec2478f55b8d.BIN",
+      "sha256": "65c71c8db85f7f202969436f2f90c0623ecd4c284ec2d9c33423ec2478f55b8d",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7IC[0] image bank 1"
+    },
+    {
+      "path": "inputs/689a6d331e0f0e961764b2e0e8b600e8c50f3915dec348e9ce625c16623a4f78.BIN",
+      "sha256": "689a6d331e0f0e961764b2e0e8b600e8c50f3915dec348e9ce625c16623a4f78",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": false,
+      "error": "A7IC crc"
+    },
+    {
+      "path": "inputs/c20a46ff33a5c3f94e96426f8909f645ec41f52dc56d00d4af58003f2bd7c607.BIN",
+      "sha256": "c20a46ff33a5c3f94e96426f8909f645ec41f52dc56d00d4af58003f2bd7c607",
+      "bytes": 136026,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 7,
+      "payload_sha256": "7cc5d26dea5de2673b9c0f2315368d5031df9118e17a507c3eefe41cce432b33",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "Q0",
+          "name": "X0XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "table_sha256": "9a3260e42ba55da27996a58c906bf76a80cabd0cd4dbefcb2e1d28983a350931",
+          "minimum": 1,
+          "maximum": 1,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "Q1",
+          "name": "X1XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "table_sha256": "e5aa9ff0a5bd9223a492cdd9d4eed4a2f31903357e47dc3736a496f5b0a7da2d",
+          "minimum": 2,
+          "maximum": 2,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "Q2",
+          "name": "X2XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "table_sha256": "23e0c1574ef524ca57f50ccf3496c5937467170f5190ad46357b61123683e637",
+          "minimum": 3,
+          "maximum": 3,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "Q3",
+          "name": "X3XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "table_sha256": "394c8b11db760f5a9645ef94c6e3e67257803d9126a37a46348fd4a8c2441678",
+          "minimum": 4,
+          "maximum": 4,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "Q4",
+          "name": "X4XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "table_sha256": "0a229f1a72319b3f9d7bd17941132fd9c8a02260f5b5ab2ccd74850ae959a34b",
+          "minimum": 5,
+          "maximum": 5,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "Q5",
+          "name": "X5XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "table_sha256": "a36ee7743231e080341c84e87ad7f6bd72ab431dc6551678cce180ea3d4d8dd6",
+          "minimum": 6,
+          "maximum": 6,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    },
+    {
+      "path": "inputs/c76bd45a789fbde6cc0aaf6f6f36a14903b163c9fc7c20b583ecb048c43d6828.BIN",
+      "sha256": "c76bd45a789fbde6cc0aaf6f6f36a14903b163c9fc7c20b583ecb048c43d6828",
+      "bytes": 83802,
+      "confirmed_incident_input": false,
+      "valid": true,
+      "version": 6,
+      "payload_sha256": "56c877cbb1976600a5bf68353be0e8506d38ad7764dfec1ef86a69960901342c",
+      "slots": [
+        {
+          "slot": 1,
+          "code": "X1D",
+          "name": "Hasselblad X1D II",
+          "table_sha256": "bf52ee0bd47d0642b6b1480810f7a7a29a0fb49cc74bb852bb039bf870b1b6bf",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 7,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 2,
+          "code": "5207",
+          "name": "Kodak 5207 Standard Pro-S",
+          "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 66,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 3,
+          "code": "TEL",
+          "name": "LL Teal",
+          "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 8,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 4,
+          "code": "M9",
+          "name": "Leica M9 Standard",
+          "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+          "minimum": -64,
+          "maximum": 60,
+          "saturated_coefficients": 1,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 5,
+          "code": "NC",
+          "name": "CLASSIC Neg. (GFX100S II)",
+          "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+          "minimum": -64,
+          "maximum": 63,
+          "saturated_coefficients": 39,
+          "coefficient_count": 1215
+        },
+        {
+          "slot": 6,
+          "code": "RN",
+          "name": "Ricoh Negative",
+          "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+          "minimum": -63,
+          "maximum": 62,
+          "saturated_coefficients": 0,
+          "coefficient_count": 1215
+        }
+      ]
+    }
+  ],
+  "unique_file_count": 23,
+  "valid_file_count": 10,
+  "all_candidates_confirmed_incident_input": false,
+  "signed7_encoding": {
+    "accepted_byte_count": 128,
+    "rejected_byte_count": 128,
+    "sign_extension_and_roundtrip": true
+  },
+  "interpolation": {
+    "sample_count": 36873,
+    "index_min": 20,
+    "index_max": 384,
+    "weight_min": 0.0,
+    "distinct_nodes_touched": 313,
+    "max_weight_sum_error": 2.220446049250313e-16
+  },
+  "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+  "table_count_including_synthetic_extrema": 21,
+  "frame_shape": [
+    513,
+    129,
+    3
+  ],
+  "frame_crosses_preview_chunk_boundary": true,
+  "probes": [
+    {
+      "table_sha256": "bf52ee0bd47d0642b6b1480810f7a7a29a0fb49cc74bb852bb039bf870b1b6bf",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "f560fc710bbf32c0873ff987402db4a5375921c1386e248c13f239c2a8db9a19",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "fd62e0724dee49216596555a97c62d48bf836e51ec25937de75a3827d7d97f7e",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "9a3260e42ba55da27996a58c906bf76a80cabd0cd4dbefcb2e1d28983a350931",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 2.168404344971009e-19,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "e5aa9ff0a5bd9223a492cdd9d4eed4a2f31903357e47dc3736a496f5b0a7da2d",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 4.336808689942018e-19,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "23e0c1574ef524ca57f50ccf3496c5937467170f5190ad46357b61123683e637",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 8.673617379884035e-19,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "394c8b11db760f5a9645ef94c6e3e67257803d9126a37a46348fd4a8c2441678",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 8.673617379884035e-19,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "0a229f1a72319b3f9d7bd17941132fd9c8a02260f5b5ab2ccd74850ae959a34b",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 8.673617379884035e-19,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "a36ee7743231e080341c84e87ad7f6bd72ab431dc6551678cce180ea3d4d8dd6",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 1.734723475976807e-18,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "43fae937e5c2cbda397dbdccf22ad1738d754ae1ff521b375b09077a74fd5dd8",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "ea9a5238636c4ed0836e0fd04b099f167b591afcf7e80c0e524afd0e42cfbe53",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "a76e6c7a571b4d550a80aa99bc0e93878ccffd23af1f9c322087da5ccc21ea1d",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "45482ef6b8c9e4a806ecc0e8e1dd0406819f28378711aad3c471d078ab4c3dcf",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 1.1102230246251565e-16,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "e27e5eb93a24a2d866e30bf027e4f0c3da9fae8968cf5eb69446e7f668356164",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "acb141e534635dc228ada60756037d12843384f170c6cbab472a3c8d95071eb3",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 1.3877787807814457e-17,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    },
+    {
+      "table_sha256": "abf867621363b07e4939fa05d9243448a7bb7dd30c943cad03a5a00f4043170f",
+      "finite_bounded": true,
+      "permutation_max_error": 0.0,
+      "row_max_error": 0.0,
+      "repeated_frame_byte_equal": true,
+      "all_rows_equal_after_8bit_quantization": true,
+      "strength_values_checked": [
+        0,
+        0.01,
+        0.37,
+        0.5,
+        0.99,
+        1
+      ]
+    }
+  ],
+  "bottom_bar_reproduced": false,
+  "interpretation": "These inputs do not reproduce a position-locked or temporal artifact in the host model. Its pointwise stateless design cannot establish real camera video behavior.",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "public_copy_note": "Local path strings are redacted. Hashes, cases and numerical results are unchanged. Inventory inputs include old generated malformed fixtures, which are not all distributed here; new users may supply their own hash-bound inventory to the probe."
+}

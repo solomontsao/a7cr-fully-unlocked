@@ -1,0 +1,534 @@
+{
+  "schema": "a7cr-video-lut-runtime-validation-v1",
+  "ok": true,
+  "source_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+  "target_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "case_count": 76,
+  "cases": [
+    {
+      "name": "exact_branch_targets_and_preserved_shift",
+      "ok": true
+    },
+    {
+      "name": "exact_inverse_and_unchanged_payload",
+      "ok": true,
+      "target_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "changed_bytes": 394
+    },
+    {
+      "name": "legacy_252_reuploads_same_nc_three_times",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 3,
+        "queries": 3,
+        "copies": 24
+      }
+    },
+    {
+      "name": "gate_only_loses_dropped_submission",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 0,
+        "queries": 2,
+        "copies": 0
+      }
+    },
+    {
+      "name": "native_repeat_bit_bypasses_custom_ack_tag",
+      "ok": true,
+      "uploads": 3
+    },
+    {
+      "name": "slot_249_destination_0_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_249_destination_1_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_249_destination_2_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_249_destination_3_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_250_destination_0_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_250_destination_1_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_250_destination_2_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_250_destination_3_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_251_destination_0_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_251_destination_1_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_251_destination_2_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_251_destination_3_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_252_destination_0_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_252_destination_1_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_252_destination_2_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_252_destination_3_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_253_destination_0_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_253_destination_1_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_253_destination_2_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_253_destination_3_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_254_destination_0_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_254_destination_1_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_254_destination_2_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "slot_254_destination_3_delayed_once",
+      "ok": true,
+      "counts": {
+        "builds": 1,
+        "uploads": 1,
+        "queries": 5,
+        "copies": 8
+      },
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "four_destinations_ack_independently",
+      "ok": true,
+      "uploads": 4,
+      "dirty": 175
+    },
+    {
+      "name": "rapid_slot_and_destination_switch_0",
+      "ok": true,
+      "transitions": 25,
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "rapid_slot_and_destination_switch_1",
+      "ok": true,
+      "transitions": 25,
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "rapid_slot_and_destination_switch_2",
+      "ok": true,
+      "transitions": 25,
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "rapid_slot_and_destination_switch_3",
+      "ok": true,
+      "transitions": 25,
+      "hardware_bytes_match": true
+    },
+    {
+      "name": "host_buffer_copy_does_not_ack_hardware",
+      "ok": true
+    },
+    {
+      "name": "published_owner_0_flip_ignores_stale_private_ack",
+      "ok": true,
+      "native_frame_copy_executed": true,
+      "owner_flip_modeled": true
+    },
+    {
+      "name": "published_owner_1_flip_ignores_stale_private_ack",
+      "ok": true,
+      "native_frame_copy_executed": true,
+      "owner_flip_modeled": true
+    },
+    {
+      "name": "unsupported_owner_2_native_fallback_no_ack",
+      "ok": true
+    },
+    {
+      "name": "unsupported_owner_3_native_fallback_no_ack",
+      "ok": true
+    },
+    {
+      "name": "unsupported_owner_127_native_fallback_no_ack",
+      "ok": true
+    },
+    {
+      "name": "unsupported_owner_255_native_fallback_no_ack",
+      "ok": true
+    },
+    {
+      "name": "unsupported_destination_f3b30000_native_fallback_no_ack",
+      "ok": true
+    },
+    {
+      "name": "unsupported_destination_f3d30000_native_fallback_no_ack",
+      "ok": true
+    },
+    {
+      "name": "bank_changed_frame_0_after_copy_1_not_acknowledged",
+      "ok": true
+    },
+    {
+      "name": "bank_changed_frame_0_after_copy_8_not_acknowledged",
+      "ok": true
+    },
+    {
+      "name": "bank_changed_frame_1_after_copy_1_not_acknowledged",
+      "ok": true
+    },
+    {
+      "name": "bank_changed_frame_1_after_copy_8_not_acknowledged",
+      "ok": true
+    },
+    {
+      "name": "cut_after_copy_1_before_callback_keeps_pending",
+      "ok": true
+    },
+    {
+      "name": "cut_after_copy_8_before_callback_keeps_pending",
+      "ok": true
+    },
+    {
+      "name": "failed_fnv_slot_249_old_success_descriptor_not_settled",
+      "ok": true
+    },
+    {
+      "name": "failed_fnv_slot_250_old_success_descriptor_not_settled",
+      "ok": true
+    },
+    {
+      "name": "failed_fnv_slot_251_old_success_descriptor_not_settled",
+      "ok": true
+    },
+    {
+      "name": "failed_fnv_slot_252_old_success_descriptor_not_settled",
+      "ok": true
+    },
+    {
+      "name": "failed_fnv_slot_253_old_success_descriptor_not_settled",
+      "ok": true
+    },
+    {
+      "name": "failed_fnv_slot_254_old_success_descriptor_not_settled",
+      "ok": true
+    },
+    {
+      "name": "successful_takeover_mode_0_bank_1_settles_native",
+      "ok": true
+    },
+    {
+      "name": "successful_takeover_mode_1_bank_1_settles_native",
+      "ok": true
+    },
+    {
+      "name": "successful_takeover_mode_1_bank_0_settles_native",
+      "ok": true
+    },
+    {
+      "name": "empty_cache_does_not_enable_custom_upload",
+      "ok": true
+    },
+    {
+      "name": "invalid_table_does_not_enable_custom_upload",
+      "ok": true
+    },
+    {
+      "name": "unsupported_mode_does_not_enable_custom_upload",
+      "ok": true
+    },
+    {
+      "name": "effect_disabled_stays_disabled",
+      "ok": true,
+      "note": "Native consumer may upload a bank while effect enable stays zero; no claim of zero writes."
+    },
+    {
+      "name": "native_snapshot_flag_1_mode_0_domain_8_unchanged",
+      "ok": true
+    },
+    {
+      "name": "native_snapshot_flag_1_mode_0_domain_11_unchanged",
+      "ok": true
+    },
+    {
+      "name": "native_snapshot_flag_1_mode_1_domain_8_unchanged",
+      "ok": true
+    },
+    {
+      "name": "native_snapshot_flag_1_mode_1_domain_11_unchanged",
+      "ok": true
+    },
+    {
+      "name": "native_snapshot_flag_0_mode_1_domain_0_unchanged",
+      "ok": true
+    },
+    {
+      "name": "untagged_native_dirty_0_unchanged",
+      "ok": true
+    },
+    {
+      "name": "untagged_native_dirty_1_unchanged",
+      "ok": true
+    },
+    {
+      "name": "untagged_native_dirty_64_unchanged",
+      "ok": true
+    },
+    {
+      "name": "untagged_native_dirty_127_unchanged",
+      "ok": true
+    },
+    {
+      "name": "non_custom_marker_0_native_fallback_unchanged",
+      "ok": true
+    },
+    {
+      "name": "non_custom_marker_20_native_fallback_unchanged",
+      "ok": true
+    },
+    {
+      "name": "non_custom_marker_248_native_fallback_unchanged",
+      "ok": true
+    },
+    {
+      "name": "non_custom_marker_255_native_fallback_unchanged",
+      "ok": true
+    },
+    {
+      "name": "clang_assembly_matches_all_fixed_opcode_windows",
+      "ok": true
+    }
+  ],
+  "code_sha256": {
+    "patch_cp.py": "5190a8a0eee6656de011bb7029d4a0c256935a6630b259daafbdc101eaa13072",
+    "assembler.py": "c297c8747953179db7550d5cc6c3358983e6ac1caf417fc8412ea41ffb92cffd",
+    "clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af",
+    "emulate.py": "df9635af0adb71a757f957a67c174e413e24614b9352406cb21b5e7637bc2acf",
+    "verify_runtime.py": "6a6dbbd318ab079d965379f251be34f805be1ae2abe3969b06afd41bd3cefec7",
+    "a7cr_253.json": "ac30e38fc082a0a75bc14498f5b7f4b722e2feb7bac439a67e7e4efe59aba60e"
+  },
+  "actual_controller": true,
+  "actual_fnv_checker": true,
+  "actual_native_table_builder": true,
+  "actual_consumer": true,
+  "actual_uploader": true,
+  "actual_owner_getter": true,
+  "actual_native_frame_copy": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "assembly_backend": "zig",
+  "limits": [
+    "Synthetic RAM/MMIO. memcpy, locks/unlock and log calls are modeled.",
+    "Owner flips at defined publication boundaries are modeled; native getter and frame copies execute.",
+    "No physical DMA timing, cache coherence, display completion or absence of video lines is established."
+  ]
+}

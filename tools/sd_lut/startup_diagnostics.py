@@ -17,6 +17,7 @@ from .diagnostics import DiagnosticError, _read_regular_file
 MAGIC = b'A7CSTRT1'
 RECORD_SIZE = 64
 FIRMWARE_BCD = 0x252
+FIRMWARE_VERSIONS = {0x252: '2.52', 0x253: '2.53'}
 IN_PROGRESS = 0x7ffffffe
 NOT_REACHED = 0x7fffffff
 STAGES = {1: 'claimed', 2: 'resolve', 3: 'attr_init', 4: 'detach',
@@ -32,7 +33,7 @@ def parse(data):
     fields = struct.unpack_from('<14I', data, 8)
     schema, size, fw, attempt, stage, _, gate, mask, _, outcome, pid, failure, reserved, crc = fields
     result, destroyed = struct.unpack_from('<i', data, 28)[0], struct.unpack_from('<i', data, 40)[0]
-    if schema != 1 or size != RECORD_SIZE or fw != FIRMWARE_BCD:
+    if schema != 1 or size != RECORD_SIZE or fw not in FIRMWARE_VERSIONS:
         raise DiagnosticError('Unsupported startup schema, size, or firmware BCD')
     if crc != zlib.crc32(data[:60]) & 0xffffffff:
         raise DiagnosticError('Startup snapshot CRC mismatch')
@@ -62,7 +63,7 @@ def parse(data):
     return {
         'ok': True, 'record_valid': True, 'schema_version': 1, 'record_bytes': RECORD_SIZE,
         'record_sha256': hashlib.sha256(data).hexdigest(),
-        'firmware_version': '2.52', 'firmware_bcd': '0x00000252',
+        'firmware_version': FIRMWARE_VERSIONS[fw], 'firmware_bcd': f'0x{fw:08x}',
         'attempt': attempt, 'stage_id': stage, 'stage': STAGES[stage], 'result': result,
         'outcome': OUTCOMES[outcome], 'thread_created': outcome == 2,
         'retryable': outcome == 1, 'post_attempt_gate': gate, 'resolved_mask': mask,

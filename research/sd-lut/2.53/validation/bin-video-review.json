@@ -1,0 +1,187 @@
+{
+  "schema": "a7cr-bin-video-independent-review-v1",
+  "reviewer": "sd_delivery",
+  "analysis_complete": true,
+  "root_cause_established": false,
+  "production_fix_justified_from_BIN_evidence": false,
+  "source_commit": "808029f8a16a49db7727229ae33a647f2526f2eb",
+  "source_files": {
+    "bin_studio/conversion/fit.py": "3d848e6113ddff0847bf72b035d7a67389529f8b9ec9ed92748b8de9a2791406",
+    "bin_studio/conversion/__init__.py": "cbba0ce33e760b8b3fdf701414ab485313c7b355d9134018ba7fae0504c7723e",
+    "bin_studio/conversion/color.py": "c11fb5698c1d3b8af42b5700c885bb3c1a6f4f3f6b10db2beed21f9fa707cc85",
+    "bin_studio/conversion/cube.py": "0d0040540be98d7140c1ac98d689cb014a0c5e6f69436caf027754e1b04afac1",
+    "bin_studio/conversion/dcp.py": "ea67ced56256756e37905a30c87547cb9fbdcdb249b2eef159248b5ac0fff19b",
+    "bin_studio/conversion/assets/rendering-model-v1.json": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+    "bin_studio/project.py": "e8c3972ee989bc475cf202de844b0a610becb0ada38e904e4b9050244ce11765",
+    "tools/sd_lut/a7cr6.py": "5ca950159b3c44826da4bd9b31c2085fca959f10868ebdcb28351cbf10872957",
+    "tools/sd_lut/runtime/sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+    "tools/sd_lut/runtime/sync_worker.c": "8816921aabfe9a02b7cc45b9733a458d45f4857eb8b87b8c5e8b6688034b1b47",
+    "tests/test_bin_conversion.py": "5a5c346548283c4502ea7ba84810dd231ace8beba0f0f17d411e1e93e2424a17",
+    "tests/test_bin_studio_examples.py": "1439685abc1abec5351f9fa8c471bb5c1de9a22d60007aaf9fc421c645323120",
+    "tests/test_sd_lut.py": "062d2fa8931e027f476c4e1b2e8981ab888ce40b2ceeee16ba0181467474a3fb",
+    "tests/test_sd_core_v7.py": "727c28e4d2ba3edf4ff9203c42d745ee57c7e59eb45f3f98110d43cfab26ac49",
+    "docs/BIN-STUDIO-LIMITATIONS.zh-CN.md": "1c986e9e6470619c764f248a11589429f409d313c1a3c43575c0b609ed039648"
+  },
+  "confirmed": [
+    {
+      "finding": "BIN packing and constraints",
+      "detail": "Each of six slots stores 3 planes x 405 coefficients, 1215 bytes, accepted byte set 00..3f/c0..ff. Exact 128/128 acceptance/rejection and planar roundtrip passed. Physical ISP axis meanings are still provisional.",
+      "source": "tools/sd_lut/a7cr6.py:96; bin_studio/conversion/fit.py:47"
+    },
+    {
+      "finding": "No host signed-byte overflow found",
+      "detail": "Fitter clips to -64..63 before rounding; encoder checks shape, finite/integer/range before int8 cast; strength scales immutable base bytes using bounded Fraction. FNV modulo arithmetic is a checksum operation, not coefficient processing.",
+      "source": "bin_studio/conversion/fit.py:88; bin_studio/project.py:149"
+    },
+    {
+      "finding": "CP update window",
+      "detail": "Loader preserves A7L6/version bytes at 0x8000..0x8008, replaces 24 FNV bytes at 0x8008 plus 7290 LUT bytes at 0x8020, ending at exclusive 0x9c9a. The wrapper copies byte values without numerical conversion. Existing core tests verify the window and preservation outside it.",
+      "source": "tools/sd_lut/runtime/sync_core.c:147; tools/sd_lut/runtime/sync_worker.c:182"
+    },
+    {
+      "finding": "No bottom/temporal artifact in host model",
+      "detail": "21 distinct real or synthetic extreme tables; 36873 colors, positional permutation, 513x129 repeated-row frames crossing the 65536-pixel preview split, identical repeated frames and 8-bit row comparison all passed. Host model cannot simulate sensor/ISP/CP/DMA/video buffers.",
+      "evidence": "bin-host-probes.json"
+    },
+    {
+      "finding": "Local authoring examples share six LUTs",
+      "detail": "The three unique BIN identities under user Downloads/external research roots have identical 7290-byte LUT payload SHA 56c877cbb1976600a5bf68353be0e8506d38ad7764dfec1ef86a69960901342c. User subsequently identifies the published default as the incident BIN; file hash correspondence is known, but these local copies are not forensic device readbacks. Full search also located generated tests; 13 malformed test artifacts correctly rejected.",
+      "evidence": "bin-local-inventory.json; bin-host-probes.json"
+    },
+    {
+      "finding": "Video color-space menu is not video firmware adaptation",
+      "detail": "CUBE input/output space selection maps an sRGB reference through the source LUT and back to sRGB. Final fit still uses the same provisional BT.601/C2 pointwise response; it has no camera video mode, frame dimensions, frame rate, bit depth, row pitch or temporal state.",
+      "source": "bin_studio/conversion/__init__.py:66; bin_studio/conversion/fit.py:33"
+    }
+  ],
+  "unconfirmed": [
+    "User confirms 2.52, the published default BIN, 4K60, Super35 off and NC. No independent device/SD/CP readback or original Sony video was obtained in this review.",
+    "Whether the artifact is present in recorded frames, camera preview/HDMI only, or an externally filmed display is owned by the separate MOV/device-condition review.",
+    "The actual Sony video LUT reader, 405-node interpretation, vector tail/stride, CP heap ownership, DMA/output buffer geometry and synchronization are not executed by this host-model review.",
+    "Node saturation or BT.601-vs-video transfer mismatch may affect colors but does not establish the cause of a fixed bottom-position flickering line.",
+    "The existing shared one-scene A7C II response is not a measured A7CR video profile; no native fixed-point overflow or temporal pipeline conclusion follows from host float results."
+  ],
+  "test_results": [
+    {
+      "receipt": "bin-conversion-tests-final.xml",
+      "sha256": "1a70852741875c018cebc24c05d611d2f848502d416d2c14224ec312b246aa36",
+      "counts": {
+        "tests": 74,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "receipt": "bin-format-tests.xml",
+      "sha256": "1ae2b2dfbf51561947a933bf92ae92edacf23bff420b0f318b9e1c61da933c77",
+      "counts": {
+        "tests": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "receipt": "bin-core-tests.xml",
+      "sha256": "c03593a3a23be2ad9dec1b83161af8a3569c43c1870fc918774747fb99e6233d",
+      "counts": {
+        "tests": 158,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "test_total": 315,
+  "host_probe": {
+    "schema": "a7cr-bin-video-host-probe-v1",
+    "ok": true,
+    "source_commit": "808029f8a16a49db7727229ae33a647f2526f2eb",
+    "numpy": "2.5.5",
+    "scope": "Host proxy model only; no Sony video ISP, sensor, DMA, encoder or frame-buffer execution.",
+    "unique_file_count": 23,
+    "valid_file_count": 10,
+    "all_candidates_confirmed_incident_input": false,
+    "signed7_encoding": {
+      "accepted_byte_count": 128,
+      "rejected_byte_count": 128,
+      "sign_extension_and_roundtrip": true
+    },
+    "interpolation": {
+      "sample_count": 36873,
+      "index_min": 20,
+      "index_max": 384,
+      "weight_min": 0.0,
+      "distinct_nodes_touched": 313,
+      "max_weight_sum_error": 2.220446049250313e-16
+    },
+    "model_sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805",
+    "table_count_including_synthetic_extrema": 21,
+    "frame_shape": [
+      513,
+      129,
+      3
+    ],
+    "frame_crosses_preview_chunk_boundary": true,
+    "bottom_bar_reproduced": false,
+    "interpretation": "These inputs do not reproduce a position-locked or temporal artifact in the host model. Its pointwise stateless design cannot establish real camera video behavior.",
+    "camera_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Obtain identity-linked incident inputs and recorded-frame/preview distinction through parent investigation; retain exact BIN SHA, slot, mode/resolution/fps and CP payload readback when hardware is later authorized."
+    },
+    {
+      "priority": 2,
+      "action": "Do not change 1215-byte table layout, coefficient bounds, add padding, or weaken integrity checks based only on the visual symptom. A vector-tail or geometry fix needs actual Sony reader instructions or a reproducible invalid access."
+    },
+    {
+      "priority": 3,
+      "action": "If a real CP video hook/reader fault is identified, fix its mode/length/address/race invariant while retaining all six table/FNV bytes and existing transactional/recovery guarantees."
+    },
+    {
+      "priority": 4,
+      "action": "Use controlled offline-generated neutral/constant/extreme/default tables as discriminating fixtures; later hardware A/B checks need same scene and mode and cannot be replaced by host preview."
+    },
+    {
+      "priority": 5,
+      "action": "Clarify user-facing evidence limits that CUBE S-Log3 selection describes source LUT interpretation, not proof of A7CR video ISP or video-safe certification."
+    }
+  ],
+  "regression_plan": [
+    "Preserve current signed7 rejection, six FNV/table identity and CP outside-window guards for v6/v7 and all six slots.",
+    "Retain host permutation/repeated-frame/chunk-boundary probes as narrow regression checks, not hardware acceptance.",
+    "For any native reader repair: execute actual ARM instructions with guarded input/output memory, sentinel tail bytes, odd/aligned widths, last tile/row, every used video mode, and repeated frame buffer reuse; prove no read/write outside declared buffers.",
+    "Check recording startup, mode switches, slot switches, portrait metadata/display path and delayed workers independently when actual code shows those transitions matter.",
+    "After physical connection: exact incident BIN versus neutral/default, preview plus original recorded file, full height frame inspection over multiple consecutive frames, each affected resolution/fps/codec; hardware acceptance remains pending."
+  ],
+  "environment_notes": "Initial combined test attempts failed collection/import because firmware venv lacks SciPy and BIN build venv lacks Unicorn/Cryptodome. No product assertion failed; reran conversion and firmware suites in their own existing environments, all 315 tests passed. Initial receipts retained separately.",
+  "evidence": {
+    "bin_model_probe.py": "d21b235039c9075498674cc1153eb2f84d5c3af51f02b1ba2d51b24736f977de",
+    "bin-host-probes.json": "54b8b2f23cb29c73f9b698400fe68cdd399a15c438d4730bb88cfdf0cabf8c36",
+    "bin-local-inventory.json": "7e8ba44600fa33c5f2c4e8a9cde4f681351da5d9b24448ed3b7b267f4781dd0f"
+  },
+  "code_changed": false,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "user_report_update": {
+    "firmware": "2.52",
+    "BIN": "Published companion default",
+    "BIN_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+    "resolution_fps": "4K60",
+    "super35": false,
+    "slot": "5 NC",
+    "symptom_scope": "Camera display and recorded video, according to user",
+    "input_identity_basis": "User explicitly identifies published default; no device BIN or CP readback in this review",
+    "media_scope": "Supplied media is a phone recording (1.298 seconds, 39 decoded frames), showing 4K60p/STBY/PP OFF/5NC. User says the artifact is also in the original recorded video; that original Sony file was not obtained in this review."
+  },
+  "publication_copy": {
+    "kind": "path-redacted historical 2.52 host/BIN analysis",
+    "original_report_sha256": "951ffd77d774a2546c9769d4dffe9f75fc90463eead49f887114473bb147e9d7",
+    "no_results_recomputed_or_substituted": true,
+    "original_JUnit_receipts": "Local original hashes retained in test_results; native host paths are not distributed."
+  }
+}

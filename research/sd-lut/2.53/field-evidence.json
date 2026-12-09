@@ -1,0 +1,43 @@
+{
+  "schema": "a7cr-video-field-evidence-v1",
+  "camera_io": false,
+  "user_reported": {
+    "firmware": "2.52",
+    "BIN": "release default",
+    "BIN_sha256_correspondence": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+    "slot": 5,
+    "code": "NC",
+    "resolution": "4K",
+    "frame_rate": 60,
+    "S35_enabled": false,
+    "line_in_camera_monitor": true,
+    "line_in_original_recording": true
+  },
+  "supplied_media": {
+    "sha256": "d3800b2b1bf891c082f3ab0cffeb5a7aa999157eef78f72811da64d99e1c9e8e",
+    "bytes": 4096973,
+    "kind": "phone recording of camera monitor",
+    "codec": "hevc",
+    "stored_dimensions": [
+      1920,
+      1080
+    ],
+    "decoded_frames": 39,
+    "duration_seconds": 1.298333,
+    "display_rotation": "clockwise 90 degrees",
+    "observed_UI": [
+      "STBY",
+      "4K60p",
+      "PP OFF",
+      "5NC"
+    ],
+    "bottom_line_visible": true,
+    "original_Sony_recording_supplied": false
+  },
+  "limits": [
+    "Firmware and default BIN identity are user-confirmed; no device or SD readback was performed here.",
+    "Phone filming, moire, motion and rolling shutter prevent direct inference of ISP band frequency.",
+    "Presence in recorded original is a user report; only the phone clip was independently decoded.",
+    "Physical acceptance of the new firmware is pending."
+  ]
+}

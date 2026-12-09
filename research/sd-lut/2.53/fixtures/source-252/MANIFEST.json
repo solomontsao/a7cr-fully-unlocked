@@ -1,0 +1,17 @@
+{
+  "schema": "a7cr-archived-sd-worker-source-v1",
+  "source_commit": "808029f8a16a49db7727229ae33a647f2526f2eb",
+  "source_version": "2.52",
+  "files": {
+    "sync_factory.c": {
+      "sha256": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
+      "bytes": 4042
+    },
+    "sync_worker.c": {
+      "sha256": "8816921aabfe9a02b7cc45b9733a458d45f4857eb8b87b8c5e8b6688034b1b47",
+      "bytes": 25748
+    }
+  },
+  "purpose": "Actual archived C files for immutable 2.52 packaging gate fixtures; never used to recompile the historical compatibility worker.",
+  "camera_io": false
+}

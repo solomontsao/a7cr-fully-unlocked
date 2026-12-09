@@ -1,0 +1,303 @@
+{
+  "schema": "a7cr-video-runtime-implementation-review-v1",
+  "status": "PASS_OFFLINE_HARDWARE_PENDING",
+  "role": "implementation_and_actual_instruction_validation",
+  "source_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+  "target_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "actual_cp_runtime_cases": 76,
+  "pytest": {
+    "passed": 21,
+    "skipped": 0,
+    "assembler_backend": "ziglang 0.13.0 cc (Clang)",
+    "host": "macOS",
+    "native_Windows_execution": "pending CI"
+  },
+  "final_report": {
+    "path": "research/sd-lut/2.53/validation/cp-video-validation.json",
+    "sha256": "b454847a52362a55943a02f890f331aeba58687c897446e2eeff8c1e1288be99"
+  },
+  "patch_report": {
+    "base": "video-lut-evidence",
+    "path": "runtime-review/cp-patch-report.json",
+    "sha256": "fca76bbb17e8d17af4da0b2c5fcbfbe4972a5b376a74814237165aa7ee14c6f9",
+    "location_scope": "Local evidence archive, not a missing repository-relative file"
+  },
+  "changes": [
+    "Restored A7CR native repeat gate 0x1791760+0x14 bit6.",
+    "Custom LUT pending uses existing dirty bit7 and per-hardware-destination bits1/2/3/5.",
+    "Acknowledgment only after all eight synchronous native uploader copies, to matching pointers in both native parameter frames.",
+    "Copied host buffers do not acknowledge hardware; current published owner governs duplicate filtering.",
+    "Custom takeover additionally requires valid 249..254 marker and fresh FNV-verified descriptor 0x0201 before clearing native update state.",
+    "Invalid owner values use the original consumer upload fallback without custom acknowledgments.",
+    "No LUT bytes, CP file length, loader extent, SD transaction or RAM allocation changed."
+  ],
+  "limitations": [
+    "Synthetic RAM/MMIO. memcpy, locks/unlock and log calls are modeled.",
+    "Owner flips at defined publication boundaries are modeled; native getter and frame copies execute.",
+    "No physical DMA timing, cache coherence, display completion or absence of video lines is established."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "superseded_evidence": {
+    "note": "Earlier 5c73 candidate, 75-case reports and pre-final tool code hashes are historical only. Final CP is 1be9 and final report is the 76-case file above."
+  },
+  "ok": true,
+  "reviewer": "sd_lifecycle",
+  "appFw_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+  "worker_code_sha256": "9e43754279f774418b9dd1e94d4e32423d3e892001452c7433e85a43e82047a2",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "source_files": {
+    "tools/video_lut/__init__.py": "251c9afffff800f182aa2a81ec4090552c7cab1bef525049d083ab063fde4af0",
+    "tools/video_lut/assembler.py": "c297c8747953179db7550d5cc6c3358983e6ac1caf417fc8412ea41ffb92cffd",
+    "tools/video_lut/clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af",
+    "tools/video_lut/emulate.py": "df9635af0adb71a757f957a67c174e413e24614b9352406cb21b5e7637bc2acf",
+    "tools/video_lut/patch_cp.py": "5190a8a0eee6656de011bb7029d4a0c256935a6630b259daafbdc101eaa13072",
+    "tools/video_lut/verify_runtime.py": "6a6dbbd318ab079d965379f251be34f805be1ae2abe3969b06afd41bd3cefec7",
+    "tools/video_lut/a7cr_253.json": "ac30e38fc082a0a75bc14498f5b7f4b722e2feb7bac439a67e7e4efe59aba60e",
+    "tests/test_video_lut_runtime.py": "d6ebe191d4edffe1a104802a95119d3c05f16ea9d1b039f5834d491a863f1239",
+    "scripts/verify_video_lut_253.py": "30122c6ff1ba32a0e7a724862969021fc9b9c3c2e822fde4a308d0e447f5c8d2",
+    "requirements-sd-lut.txt": "af1a51338f8690cca7457a6193ebefccc3e059696d3887a690a6416c01fbb9dc",
+    "scripts/prepare_video_native_253.py": "0b4719d000dfee82ff1b0e13151c949308ca70b228b5e4c14f0847dc40ee25bc",
+    "scripts/verify_sd_lut_native.py": "c47c1a9e2e89dbcf01be5ff0539b5b14349e83c8d60575cd679a4c7aa109d25a",
+    "scripts/verify_sd_publication_253.py": "695f5682b235131b5c3320a0448cd3b6def6fcab63341c4d4aef17f4b5051f11",
+    "scripts/publish_firmware_253.py": "0d8e1780b54eb0c887d3237eedfd4eeb6d39be29b409604fe567f6e925a25133",
+    "scripts/extract_sd_firmware.py": "64a28968749e714eb9ef3a749812bf33a201aba808ba743a5721d751f67e8da7",
+    ".github/workflows/firmware-253.yml": "4ab7d44ef929ca64e0a1ba2d6dfe4a7602cff3e3020683cd41b21791c98a8cfd"
+  },
+  "blocking_findings": [],
+  "release_binding_scope": "Final AP/worker/CP package identities plus CP implementation validation and independent review of delivery pipeline. Physical camera acceptance remains pending.",
+  "publication_chain_review": {
+    "schema": "a7cr-253-delivery-cross-review-v1",
+    "ok": true,
+    "reviewer": "sd_lifecycle",
+    "case_count": 37,
+    "cases": [
+      {
+        "name": "real_native_input_receipt",
+        "ok": true,
+        "expected_acceptance": true
+      },
+      {
+        "name": "native_input_rejects_dat",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_plaintext",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_version",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_source_cp",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_target_cp",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_patch_target",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_window_count",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_inverse",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_payload",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_loader",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_new_ram",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_input_rejects_hardware_claim",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "real_runtime_receipt",
+        "ok": true,
+        "expected_acceptance": true
+      },
+      {
+        "name": "runtime_rejects_source",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_target",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_cases",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_count",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_false_case",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_actual_path",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_stale_code",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_assembly",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_camera_io",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "runtime_rejects_hardware_claim",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_synthetic_complete_receipt",
+        "ok": true,
+        "expected_acceptance": true
+      },
+      {
+        "name": "native_validator_rejects_commit",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_dirty",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_architecture",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_skipped",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_failure",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_empty_tests",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_missing_test_file",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_video_input",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_video_report",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_worker",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "native_validator_rejects_readiness",
+        "ok": true,
+        "expected_acceptance": false
+      },
+      {
+        "name": "single_upload_call_follows_preflight_and_both_native_loop",
+        "ok": true,
+        "lines": {
+          "validate_preflight": [
+            578
+          ],
+          "validate_native": [
+            588
+          ],
+          "upload_and_publish": [
+            651
+          ]
+        },
+        "method": "source/AST review; no upload invoked"
+      }
+    ],
+    "source_files": {
+      "scripts/prepare_video_native_253.py": "0b4719d000dfee82ff1b0e13151c949308ca70b228b5e4c14f0847dc40ee25bc",
+      "scripts/verify_sd_lut_native.py": "c47c1a9e2e89dbcf01be5ff0539b5b14349e83c8d60575cd679a4c7aa109d25a",
+      "scripts/verify_sd_publication_253.py": "695f5682b235131b5c3320a0448cd3b6def6fcab63341c4d4aef17f4b5051f11",
+      "scripts/publish_firmware_253.py": "0d8e1780b54eb0c887d3237eedfd4eeb6d39be29b409604fe567f6e925a25133",
+      "scripts/extract_sd_firmware.py": "64a28968749e714eb9ef3a749812bf33a201aba808ba743a5721d751f67e8da7",
+      ".github/workflows/firmware-253.yml": "4ab7d44ef929ca64e0a1ba2d6dfe4a7602cff3e3020683cd41b21791c98a8cfd"
+    },
+    "scope": "Offline validator mutation probes and source control-flow review; synthetic native receipt does not claim native OS execution.",
+    "production_reports_unchanged": true,
+    "network_calls": false,
+    "camera_io": false,
+    "hardware_acceptance": "pending",
+    "release_enable_switch_reviewed": true,
+    "checks": [
+      "Native bootstrap downloads the fixed public 2.52 DAT, then extract() validates container CRC, RSA, every block, FDAT header/extents and final re-read before accepting pinned DAT/plaintext identities.",
+      "The bootstrap requires CP SHA09c23, applies the bounded reversible patch, and requires final CP SHA1be9; it never reads a camera.",
+      "Mac/Windows native runners set both actual-CP fixture variables and fixed Zig backend. Their JUnit and publisher validators reject any failures, errors or skipped cases.",
+      "Linux preflight uses File.data from independently audited final DAT fixtures, not a generated replacement CP, then reruns production76 and independent74 instruction cases.",
+      "Native-reference52 and independent-Clang12 remain explicitly archived evidence. Neither is advertised as re-executed by CI.",
+      "Publisher requires matching commit, clean source, exact final identities and current source hashes. Its sole upload path is reached only after preflight, both native records, and staged DAT/package validation.",
+      "Publication creates a draft research prerelease, verifies every uploaded asset size/digest/state and exact immutable release ID, preserves old release identities, and only then publishes the draft."
+    ],
+    "resolved_shared_finding": {
+      "found_by": "root",
+      "issue": "read_fixture returns File wrappers; export must write File.data",
+      "resolution": "delivery added export_video_inputs and regression tests for actual File payload extraction and corrupt fixture rejection",
+      "independently_rechecked": true
+    },
+    "remaining_scope": "Actual GitHub native and Linux job execution still occurs after this source review; no network mutation or publication was invoked by sd_lifecycle."
+  }
+}

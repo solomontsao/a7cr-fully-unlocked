@@ -14,9 +14,19 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **[下载 A7CR BIN Studio 1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)** · **[完整使用说明](docs/BIN-STUDIO.zh-CN.md)** · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md)
 
-独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。推荐配合 2.51 固件，制卡与冷启动步骤见同版指南。
+独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。推荐配合 2.53 研究固件，制卡、冷启动与视频待验收步骤见同版指南。
 
 转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 不修改既有 Firmware Studio 1.1.0-rc4 或固件 2.51，硬件效果验收仍待连接相机完成。
+
+## 2.53：自定义滤镜视频 LUT 上传时序修复
+
+**[下载 2.53 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.53-SD.zh-CN.md)** · [视频问题与上游对照](research/sd-lut/2.53/VIDEO-ANALYSIS.zh-CN.md) · [发布验收记录](docs/FIRMWARE-2.53-VALIDATION.zh-CN.md)
+
+针对用户确认的 **2.52 + 默认 BIN、NC 槽、4K/60、S35 关闭**、机身屏幕和原视频均有底部闪线的现场问题，恢复 A7CR 原生 LUT 上传条件，并在四个硬件目标完成上传后确认当前 bank，避免重复上传、提前消费或误用旧状态。只在通过校验的自定义外观接管后结束对应原生更新状态；无效输入保留原生路径。实际指令、旧版负控、上传/解锁顺序及独立交叉审阅支持本修复方向。
+
+默认六槽色表、BIN、70 项 UI 资源不变；无需降低 NC 强度或重新制作合规 BIN。CP 代码使用固定审阅窗口，AP 仅更新诊断版本标识，继承 2.52 的 SD 启动/CP 暂存修复和现有事务、容量与恢复机制。日志解析工具兼容 2.51 / 2.52 / 2.53。Mac / Windows App 仍使用 Firmware Studio 1.1.0-rc4 与 BIN Studio 1.0.0-rc1，本次机身代码修复通过 **2.53 DAT** 交付。
+
+**研究预发布；横线是否在真机消失、快速切槽、监看与原始录制画面仍待复验。** 指令仿真没有模拟真实 ISP/DMA 或帧边界，不能以离线通过替代画质验收。已有指定 updater pin 的 2.52 机身，重新读取备份并核验后按指南升级；2.52 及更早 Release 保留。
 
 ## 2.52：修复换 BIN 的 CP 暂存失败与 SD 启动加载
 

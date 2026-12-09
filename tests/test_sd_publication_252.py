@@ -379,6 +379,17 @@ def packaging_tree(tmp_path):
         target = tree / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    # The live tree may build 2.53, while this historical publisher must still
+    # reject it. Restore only the two truly archived 2.52 C inputs in this test
+    # fixture; do not relax the production source-hash gate.
+    previous = json.loads((tree / 'research/sd-lut/2.52/build-report.json').read_text())
+    for name in ('sync_factory.c', 'sync_worker.c'):
+        target = tree / 'tools/sd_lut/runtime' / name
+        expected = previous['worker']['sources'][name]
+        if pub.digest(target) != expected:
+            archived = pub.ROOT / 'research/sd-lut/2.53/fixtures/source-252' / name
+            assert archived.is_file() and pub.digest(archived) == expected
+            shutil.copyfile(archived, target)
     return tree
 
 

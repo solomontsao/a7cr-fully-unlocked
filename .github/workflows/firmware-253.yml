@@ -1,0 +1,97 @@
+name: Verify and publish A7CR firmware 2.53
+on:
+  push:
+    branches: [release-firmware-253]
+permissions:
+  contents: read
+concurrency:
+  group: firmware-253-publication
+  cancel-in-progress: false
+jobs:
+  native:
+    name: 2.53 ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            python-architecture: arm64
+          - os: windows-2022
+            python-architecture: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      A7CR_THUMB_ASSEMBLER: zig
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: ${{ matrix.python-architecture }}
+      - run: python -m pip install -r requirements-sd-lut.txt
+      - name: Check tracked release files and independent evidence before native tests
+        run: python scripts/publish_firmware_253.py --check-packaging
+      - run: python scripts/verify_sd_lut_native.py --firmware-version 2.53 --output validation-native-253
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sd-lut-253-${{ matrix.os }}
+          path: validation-native-253
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: native
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      A7CR_THUMB_ASSEMBLER: zig
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - run: python -m pip install -r requirements-sd-lut.txt
+      - name: Check tracked release files and independent evidence before deep validation
+        run: python scripts/publish_firmware_253.py --check-packaging
+      - name: Verify real Ext2 semantics on a new temporary loop image
+        run: sudo "$(command -v python)" scripts/verify_sd_ext2_transactions.py --output "$RUNNER_TEMP/sd-253-ext2.json"
+      - name: Reconstruct exact DAT and audit real resource execution
+        run: python scripts/verify_sd_publication_253.py --ext2-result "$RUNNER_TEMP/sd-253-ext2.json" --output "$RUNNER_TEMP/sd-253-preflight"
+      - name: Upload verified draft then publish research prerelease
+        run: python scripts/publish_firmware_253.py --preflight "$RUNNER_TEMP/sd-253-preflight" --output "$RUNNER_TEMP/a7cr-253"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: firmware-253-publication
+          path: |
+            ${{ runner.temp }}/a7cr-253/published-assets.json
+            ${{ runner.temp }}/a7cr-253/validation
+            ${{ runner.temp }}/sd-253-preflight/preflight.json
+            ${{ runner.temp }}/sd-253-ext2.json
+            ${{ runner.temp }}/sd-253-preflight/ext2-transactions.json
+            ${{ runner.temp }}/sd-253-preflight/pytest.xml
+            ${{ runner.temp }}/sd-253-preflight/pytest.stdout.txt
+            ${{ runner.temp }}/sd-253-preflight/pytest.stderr.txt
+            ${{ runner.temp }}/sd-253-preflight/audit/content-audit.json
+            ${{ runner.temp }}/sd-253-preflight/runtime/runtime-validation.json
+            ${{ runner.temp }}/sd-253-preflight/diagnostics-validation.json
+            ${{ runner.temp }}/sd-253-preflight/compatibility-250-253.json
+            ${{ runner.temp }}/sd-253-preflight/compatibility-251-253.json
+            ${{ runner.temp }}/sd-253-preflight/compatibility-252-253.json
+            ${{ runner.temp }}/sd-253-preflight/cp-video-validation.json
+            ${{ runner.temp }}/sd-253-preflight/entry-candidate-contract.json
+            ${{ runner.temp }}/sd-253-preflight/native-consumer-contract.json
+            ${{ runner.temp }}/sd-253-preflight/startup-validation.json
+            ${{ runner.temp }}/sd-253-preflight/retry-validation.json
+            ${{ runner.temp }}/sd-253-preflight/cp-staging-validation.json
+            ${{ runner.temp }}/a7cr-253/draft-upload-request.json
+            ${{ runner.temp }}/a7cr-253/release-create.json
+          if-no-files-found: warn
+          retention-days: 14

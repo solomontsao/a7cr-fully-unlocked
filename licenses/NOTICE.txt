@@ -35,3 +35,12 @@ official vendor data and retain their original rights. Their inclusion here is
 for the user's requested local internal evaluation. No claim of Sony or Apple
 certification, endorsement or release approval is made. No research private
 signing key, camera-specific backup or personal image is bundled in the app.
+
+A7CR 2.53 video LUT synchronization adaptation:
+The bounded Thumb upload-gate/pending-ACK design and custom-preview settlement
+were cross-checked against QAQLeonard/a7c2-tools commit
+af4228d38fb7aa0577d13b38fd986622dff9f009 (uploadpending v3; PRs 25 and 56).
+A7CR addresses, owner frames, code extents and guards were independently
+verified against the exact A7CR binaries. The upstream notice above remains
+included. The Clang assembly adapter is adapted from the user's supplied A7CR
+research; source is included. No private signing key or personal video is shipped.

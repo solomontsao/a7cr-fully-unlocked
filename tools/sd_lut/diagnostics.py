@@ -1,4 +1,4 @@
-"""Read bounded 2.51/2.52 A7CSDG01 snapshots; never access camera APIs.
+"""Read bounded 2.51/2.52/2.53 A7CSDG01 snapshots; never access camera APIs.
 
 2.51 exports on exit; 2.52 also records stages in /tmp. Neither is the durable
 recovery journal nor proof of a recent boot,
@@ -23,7 +23,8 @@ MAGIC = b"A7CSDG01"
 SCHEMA_VERSION = 1
 RECORD_SIZE = 256
 FIRMWARE_BCD = 0x251
-SUPPORTED_SCHEMAS = {1: 0x251, 2: 0x252}
+SUPPORTED_SCHEMAS = {1: frozenset((0x251,)), 2: frozenset((0x252, 0x253))}
+FIRMWARE_VERSIONS = {0x251: "2.51", 0x252: "2.52", 0x253: "2.53"}
 TARGET_COUNT = 71
 NOT_REACHED = 0x7FFFFFFF
 IN_PROGRESS = 0x7FFFFFFE
@@ -114,7 +115,7 @@ def parse(data):
         raise DiagnosticError("Unsupported diagnostic schema or record size")
     if zlib.crc32(data[:252]) & 0xFFFFFFFF != u32(252):
         raise DiagnosticError("Diagnostic CRC mismatch")
-    if firmware != SUPPORTED_SCHEMAS[schema]:
+    if firmware not in SUPPORTED_SCHEMAS[schema]:
         raise DiagnosticError("Unsupported diagnostic firmware BCD for this schema")
     flags = u32(20)
     if flags & ~7:
@@ -232,7 +233,7 @@ def parse(data):
         "ok": True, "record_valid": True,
         "schema_version": schema, "record_bytes": RECORD_SIZE,
         "record_sha256": hashlib.sha256(data).hexdigest(),
-        "firmware_bcd": f"0x{firmware:08x}", "firmware_version": "2.51" if schema == 1 else "2.52",
+        "firmware_bcd": f"0x{firmware:08x}", "firmware_version": FIRMWARE_VERSIONS[firmware],
         "flags": {"raw": flags, "valid_bin": valid_bin, "mount_known": mount_known,
                   "worker_finished": worker_finished},
         "transaction_ok": worker_finished and final == 0,

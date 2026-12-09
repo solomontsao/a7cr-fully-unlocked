@@ -1,0 +1,247 @@
+{
+  "schema": "a7cr-firmware-253-independent-review-v1",
+  "reviewer": "sd_entry",
+  "ok": true,
+  "worker_code_sha256": "9e43754279f774418b9dd1e94d4e32423d3e892001452c7433e85a43e82047a2",
+  "worker_code_bytes": 25133,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "appFw_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+  "base_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+  "base_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+  "upstream_commit": "af4228d38fb7aa0577d13b38fd986622dff9f009",
+  "source_hashes": {
+    "tools/video_lut/assembler.py": "c297c8747953179db7550d5cc6c3358983e6ac1caf417fc8412ea41ffb92cffd",
+    "tools/video_lut/a7cr_253.json": "ac30e38fc082a0a75bc14498f5b7f4b722e2feb7bac439a67e7e4efe59aba60e",
+    "tools/video_lut/patch_cp.py": "5190a8a0eee6656de011bb7029d4a0c256935a6630b259daafbdc101eaa13072",
+    "tools/video_lut/emulate.py": "df9635af0adb71a757f957a67c174e413e24614b9352406cb21b5e7637bc2acf",
+    "tools/sd_lut/runtime/patch_ap_253.py": "519eadafcc86e42096d2660da53d86b47ffffce1064579977f78e8bb5fb32087",
+    "tools/sd_lut/runtime/sync_factory.c": "15d588783e75fa371b126e5ec941c4fbae29728bd8f3f3180f997b8acc1298eb",
+    "tools/sd_lut/runtime/sync_worker.c": "c01df248d3a80304bd7830343eeca64c85756881536a8b9e36978aa2cc7e3898",
+    "tools/sd_lut/runtime/sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
+    "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
+    "research/sd-lut/2.53/validation/verify_a7cr_candidate_contract.py": "4d6ff32160c9050338edc2d853717a5726837617ec15a33381d27f379b5d384d",
+    "research/sd-lut/2.53/validation/verify_a7cr_consumer_contract.py": "485d4956194c36ffef1307609ae3ae89db208b8b5b9d51cd03ab530e111433f9",
+    "research/sd-lut/2.53/validation/ENTRY-CONTRACT.zh-CN.md": "43435c66d5e161db37d52453b4d9ad212b74c0029f3cd0a8ddac273bacbf0f94",
+    "research/sd-lut/2.53/VIDEO-ANALYSIS.zh-CN.md": "2614f97c76de0c2ab7a8d6f7f64d4dfabdc64f32dc6cb8ec6b241c2d837336e6",
+    "scripts/audit_sd_firmware_253.py": "6b41613a483486b87b0afed0d61088b65c8581531c5acfa7216e2c5a5f153748",
+    "scripts/extract_sd_firmware.py": "64a28968749e714eb9ef3a749812bf33a201aba808ba743a5721d751f67e8da7",
+    "scripts/verify_sd_historical_253.py": "f247a69e0ebf774cad9885ce715c431e3b2288200ee6c9a77fe4d8ce8c9ef18d",
+    "research/sd-lut/2.53/build-report.json": "22feb1764f560e5dcdec699ac3a2a9df4f3950e6f3be17e00c8748bd4f26b1af",
+    "tools/video_lut/verify_runtime.py": "6a6dbbd318ab079d965379f251be34f805be1ae2abe3969b06afd41bd3cefec7",
+    "scripts/publish_firmware_253.py": "0d8e1780b54eb0c887d3237eedfd4eeb6d39be29b409604fe567f6e925a25133",
+    "scripts/verify_sd_publication_253.py": "695f5682b235131b5c3320a0448cd3b6def6fcab63341c4d4aef17f4b5051f11",
+    "scripts/prepare_video_native_253.py": "0b4719d000dfee82ff1b0e13151c949308ca70b228b5e4c14f0847dc40ee25bc",
+    "scripts/verify_sd_lut_native.py": "c47c1a9e2e89dbcf01be5ff0539b5b14349e83c8d60575cd679a4c7aa109d25a",
+    ".github/workflows/firmware-253.yml": "4ab7d44ef929ca64e0a1ba2d6dfe4a7602cff3e3020683cd41b21791c98a8cfd",
+    "tools/video_lut/clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af",
+    "tests/test_sd_publication_253.py": "81bb1a5d4bfc66b2899307218bc1241b33f390a66c474751f76bc908c8e57b44",
+    "tests/test_sd_audit_253.py": "fb6ef61e70d55829b489ab03edc5aafafdb75a98ad6f48b29352f091876735d0",
+    "tests/test_sd_historical_253.py": "735349260f7b227d2a6ac535c8855ce7a7a50155a60e84fee3d8368e23490de9",
+    "requirements-sd-lut.txt": "af1a51338f8690cca7457a6193ebefccc3e059696d3887a690a6416c01fbb9dc",
+    "licenses/NOTICE.txt": "2d551f725e590c7429f29dacd20f7e1a2b818effa052941ad8ca1c35f8ccae99"
+  },
+  "report_hashes": {
+    "entry-candidate-contract.json": "2738b2729e4d081d9c47bba9f7b771fa5c0a1083d4b5b0532a38576d0eb8d490",
+    "native-consumer-contract.json": "8a9cb961046fa2ed2ded868a3a089c00828ae315d6aba626aeb38cab6b953da5",
+    "entry-clang-assembly.json": "8e33fb1e13a3a2207ef2e2ecbed2a72bdbc938257617c4d9d6828108183cb148",
+    "content-audit.json": "34ece079fc7d6c4c3a96a88710959bd79be04435c7c6ca8855e5490abbc4672b",
+    "compatibility-250-253.json": "217d0e36c0a0d78ba82a5c8026aedc85679994ec940bbb344d3dbed34ad65f15",
+    "compatibility-251-253.json": "e04d3eba195530c4dadcdfd837c0d37827c2328fcaf52ab4c548c0cbe92219c3",
+    "compatibility-252-253.json": "4c8347484c57bbf4af1eb20da1d0e6f39f6735f23ec928040da2d87f8c35850b"
+  },
+  "checks": [
+    {
+      "name": "final_candidate_real_instruction_contract",
+      "ok": true,
+      "case_count": 74,
+      "settle_vectors": 480,
+      "fnv_corrupt_payload_vectors": 12,
+      "invalid_owner_vectors": 4,
+      "production_emulator_imported": false
+    },
+    {
+      "name": "native_consumer_baseline_archived",
+      "ok": true,
+      "case_count": 52,
+      "private_reference_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+      "reference_is_fully_stock": false,
+      "ci_replays_this_archive": false
+    },
+    {
+      "name": "independent_clang_reassembly",
+      "ok": true,
+      "case_count": 12,
+      "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "ci_replays_this_archive": false
+    },
+    {
+      "name": "ap_exact_diagnostic_version_only_delta",
+      "ok": true,
+      "actual_changed_bytes": 16,
+      "changed_offsets": [
+        "0x3e90307",
+        "0x3e96081",
+        "0x3e989e1",
+        "0x3e9b1ac",
+        "0x3e9b2f0",
+        "0x3e9b2f1",
+        "0x3e9b2f4",
+        "0x3e9b2f5",
+        "0x3e9b2f6",
+        "0x3e9b2f7",
+        "0x3e9b2f8",
+        "0x3e9b2f9",
+        "0x3e9b2fc",
+        "0x3e9b2fd",
+        "0x3e9b2fe",
+        "0x3e9b2ff"
+      ],
+      "constant_loads": [
+        {
+          "instruction": "0x3e96080",
+          "source": {
+            "offset": "0x2f0",
+            "data_hex": "0400000060ffffff"
+          },
+          "target": {
+            "offset": "0x2f8",
+            "data_hex": "0400000060ffffff"
+          }
+        },
+        {
+          "instruction": "0x3e989e0",
+          "source": {
+            "offset": "0x2f8",
+            "data_hex": "5202000000000000"
+          },
+          "target": {
+            "offset": "0x2f0",
+            "data_hex": "5302000000000000"
+          }
+        }
+      ],
+      "elf_headers_unchanged": true,
+      "code_matches_actual_elf_section": true,
+      "factory_and_worker_c_only_change_252_to_253": true
+    },
+    {
+      "name": "documentation_scope_review",
+      "ok": true,
+      "actual_cp_changed_bytes": 394,
+      "allowed_cp_range_bytes": 440,
+      "mode0_empty_cache_exception_correct": true,
+      "phone_video_is_not_sony_original": true,
+      "hardware_status_pending": true
+    },
+    {
+      "name": "final_dat_plaintext_content_audit_and_extracted_cp_replay",
+      "ok": true,
+      "tar_members": 142,
+      "n8_changed_files": [
+        "/cpapp-b.bin"
+      ],
+      "n15_changed_files": [
+        "/lib/appFw.so"
+      ],
+      "exact_actual_cp_replay_cases": 74,
+      "replay_report_byte_identical_to_archived_final_candidate_report": true,
+      "unchanged_ui_resources": 70,
+      "unchanged_a7l6_bytes": 7322,
+      "language_files": 68,
+      "names": 408,
+      "exact_icons": 24,
+      "cp_tables": 6,
+      "historical_workers_bound_to_actual_249_250_251_252_aps": true
+    },
+    {
+      "name": "historical_250_251_252_bidirectional_journal_recovery",
+      "ok": true,
+      "case_count": 15,
+      "cases_per_version": 5,
+      "legacy_recompiled": false,
+      "crc_acceleration": false,
+      "all_71_targets_byte_exact": true
+    },
+    {
+      "name": "production_manifest_target_and_window_bounds_frozen",
+      "ok": true,
+      "target_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "allowed_windows": 12,
+      "allowed_bytes": 440,
+      "semantics": "Strict pinned TARGET_SHA256 and named WINDOW_BOUNDS added; firmware bytes unchanged."
+    },
+    {
+      "name": "enabled_publication_chain_independent_review_and_regression",
+      "ok": true,
+      "publisher_enabled": true,
+      "workflow_native_then_linux_deep_gate": true,
+      "same_clean_commit_required": true,
+      "native_input_dat_and_cp_hashes_required": true,
+      "runtime_and_independent_cp_named_cases": [
+        76,
+        74
+      ],
+      "archived_receipts_not_represented_as_reexecuted": [
+        52,
+        12
+      ],
+      "previous_releases_protected": true,
+      "immutable_draft_id_and_server_digest_verified": true,
+      "gate_tests": {
+        "tests": 84,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "negative_video_receipt_probes": 9,
+      "positive_actual_video_receipts_accepted": true,
+      "local_platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python": "3.12.15"
+      },
+      "local_junit_sha256": "fc295c2d6e4c30e9d92d9fa75e23e24c39663d72d08e646c92c81f351bf01489",
+      "no_network_publication_executed_by_reviewer": true
+    }
+  ],
+  "closed_findings": [
+    {
+      "finding": "A7CR producer island contains only twelve free bytes; copying fourteen would overwrite live LSLS.",
+      "resolution": "Final candidate preserves 0x1354e8 8901; native and candidate replay passed."
+    },
+    {
+      "finding": "Upstream settle marker alone can accept fallback after FNV failure.",
+      "resolution": "A7CR guard requires descriptor 0201; twelve real corrupt-payload/stale-descriptor cases execute checker and retain native update state."
+    },
+    {
+      "finding": "Invalid native owner could read outside the two known frames.",
+      "resolution": "Bounded owner 0/1 wrapper; four invalid values have no owner-frame read or ACK."
+    },
+    {
+      "finding": "Clang BLX extraction could retain unresolved relocation.",
+      "resolution": "Exact 42d0e0 BLX bytes are explicit and independently decoded and executed to 6075dc."
+    },
+    {
+      "finding": "Replacing native copy unroll must preserve source read order and all stack destinations.",
+      "resolution": "Both final loops matched original read/write order and resulting bytes in 32 random-seed cases."
+    },
+    {
+      "finding": "Preflight wrote read_fixture File wrappers directly with Path.write_bytes, causing TypeError before actual-CP tests.",
+      "resolution": "Extracted export_video_inputs uses .data. Independently reproduced old TypeError with final target fixture; fixed helper exported exact 09c23/1be9 CP bytes. Added regression uses real read_fixture and rejects damaged fixture payloads."
+    }
+  ],
+  "blocking_findings": [],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limits": [
+    "Actual A7CR 4K60 image quality and flickering-line removal remain untested on hardware.",
+    "Synthetic RAM/MMIO and explicit lock/memcpy/config-writer boundaries do not establish DMA/cache coherence or display-frame completion.",
+    "Known dirty-field consumers and direct branch references were examined; no formal proof excludes all indirect aliases across closed firmware modules.",
+    "The baseline native-reference report and independent local-Clang report are archived observations; only the public-input 74-case verifier is proposed for CI replay."
+  ],
+  "dat_sha256": "27b037f52d113d32f23a397dbaf7f063a4fbde7f79c781f73b4582021e22dadd",
+  "plaintext_sha256": "23bc1440056079abe6fe22666556bcbd5c4f339e56a8190295bb29fbaf04cfbc",
+  "final_source_refresh": [],
+  "production_source_frozen": true,
+  "publication_enabled": true
+}

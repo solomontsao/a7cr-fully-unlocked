@@ -28,7 +28,7 @@ static void w64(u8*p,u64 n){w32(p,(u32)n);w32(p+4,(u32)(n>>32));}
 #define MAX_ATTEMPTS 31
 static void diagnostic_snapshot(u8*d);
 static void diag_init(u8*d){
- zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,2);w32(d+12,256);w32(d+16,0x252);
+ zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,2);w32(d+12,256);w32(d+16,0x253);
  for(u32 i=24;i<=40;i+=4)w32(d+i,UNREACHED);
  w32(d+44,0xffffffff);w32(d+48,0xffffffff);w32(d+68,'A');w64(d+112,~0ull);w64(d+120,~0ull);
  for(u32 i=0;i<18;i++)w32(d+128+4*i,UNREACHED);w32(d+128,0);

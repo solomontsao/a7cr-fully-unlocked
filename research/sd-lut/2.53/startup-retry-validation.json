@@ -1,0 +1,6286 @@
+{
+  "schema": "a7cr-sd-startup-retry-validation-v1",
+  "ok": true,
+  "code_sha256": "9e43754279f774418b9dd1e94d4e32423d3e892001452c7433e85a43e82047a2",
+  "source_appFw_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+  "target_binding": {
+    "appFw_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+    "worker_byte_match": true,
+    "all_71_resources_match": true
+  },
+  "cases": [
+    {
+      "name": "bin_first_attempt",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4803,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "a591db0f8491337b7c0d1bbca54f7170e3183b05b971a1e364334456d9aeb3b9",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 20
+    },
+    {
+      "name": "bin_second_attempt",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4852,
+        "camera_io": false,
+        "virtual_wait_ms": 1000,
+        "sd_scans": 2,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "f3e3b6ac24745c3a8744f378031d819dc8b60216c37f5672dacd8403f17ac3f9",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 2,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 2,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 24
+    },
+    {
+      "name": "bin_last_attempt",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 6273,
+        "camera_io": false,
+        "virtual_wait_ms": 30000,
+        "sd_scans": 31,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "81640b70f078ce03e308f5951116ac93c4c7d8efbf6b4243281147858526fce7",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 31,
+          "attempt_limit": 31,
+          "wait_count": 30,
+          "wait_limit": 30,
+          "requested_wait_ms": 30000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 31,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 140
+    },
+    {
+      "name": "no_card_bounded",
+      "ok": true,
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1544,
+        "camera_io": false,
+        "virtual_wait_ms": 30000,
+        "sd_scans": 31,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "4e3bc2838934960e83f0cb5d711db2328dcdbc2264ceb4525c90c2f0d81dcf47",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -130,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 31,
+          "attempt_limit": 31,
+          "wait_count": 30,
+          "wait_limit": 30,
+          "requested_wait_ms": 30000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": -130,
+          "bin_scan_count": 31,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 127
+    },
+    {
+      "name": "bin_after_deadline_not_loaded",
+      "ok": true,
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1544,
+        "camera_io": false,
+        "virtual_wait_ms": 30000,
+        "sd_scans": 31,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "4e3bc2838934960e83f0cb5d711db2328dcdbc2264ceb4525c90c2f0d81dcf47",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -130,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 31,
+          "attempt_limit": 31,
+          "wait_count": 30,
+          "wait_limit": 30,
+          "requested_wait_ms": 30000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": -130,
+          "bin_scan_count": 31,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 127
+    },
+    {
+      "name": "invalid_bin_no_retry",
+      "ok": true,
+      "result": {
+        "status": -131,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 75,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "1dc6bcdbfb93225ba35908e8de9ce5da37e6f6d456406129126ffba724657d3e",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -131,
+        "primary_status": -131,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -131,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -131,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": -131,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 8
+    },
+    {
+      "name": "sd_read_failure_no_retry",
+      "ok": true,
+      "result": {
+        "status": -131,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 57,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "1dc6bcdbfb93225ba35908e8de9ce5da37e6f6d456406129126ffba724657d3e",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -131,
+        "primary_status": -131,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -131,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -131,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": -131,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 8
+    },
+    {
+      "name": "capacity_failure_no_retry",
+      "ok": true,
+      "result": {
+        "status": -190,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 656,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 0,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "85a1185da571924f0870140ab37700784ca1a1ce81a3e26dfc2ab5b6e7292180",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -190,
+        "primary_status": -190,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 6,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 6,
+          "stage": "space_before",
+          "result": -190,
+          "target": null
+        },
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 0,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": -190,
+            "state": "failed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": -190,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 11
+    },
+    {
+      "name": "recovery_failure_no_retry",
+      "ok": true,
+      "result": {
+        "status": -120,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 56,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "0f99f8981b4609e0772ae557d627826f5b12bb0d6aa0c8d6d3fb4c85c1c1e9f7",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -120,
+        "primary_status": -120,
+        "initial_recovery_status": -120,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 2,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 2,
+          "stage": "startup_recovery",
+          "result": -120,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": -120,
+            "state": "failed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": -120,
+          "bin_scan_count": 0,
+          "last_bin_open_result": 2147483647,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 7
+    },
+    {
+      "name": "recovery_restored_before_wait",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 5891,
+        "camera_io": false,
+        "virtual_wait_ms": 1000,
+        "sd_scans": 2,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59852,
+        "free_inodes": 10002,
+        "peak_extra_blocks": 28351,
+        "peak_extra_inodes": 72,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "d975f2eb6b7c7943c770717048e361e66176eb0d8c5b90bcd3a5aaba4b6bc40c",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59852,
+          "required_blocks": 29579,
+          "free_inodes": 10002,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 2,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 2,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 25
+    },
+    {
+      "name": "restore_failure_no_retry",
+      "ok": true,
+      "result": {
+        "status": -184,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1108,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3088,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59852,
+        "free_inodes": 10002,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "7b3fcffb6d43ddc875f5db80f220c9da1907d23f1a1ebdb64281da5aaaa26ccc",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -184,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": -182,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": -182,
+            "state": "failed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": -184,
+          "bin_scan_count": 1,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 8
+    },
+    {
+      "name": "recovery_rechecked_after_wait",
+      "ok": true,
+      "result": {
+        "status": -120,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 105,
+        "camera_io": false,
+        "virtual_wait_ms": 1000,
+        "sd_scans": 2,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59689,
+        "free_inodes": 9999,
+        "peak_extra_blocks": 1,
+        "peak_extra_inodes": 1,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "c4c3c633575d137eafa87f7585deaea13c099f6b0643aecd52e0791c76720854",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -120,
+        "primary_status": -120,
+        "initial_recovery_status": -120,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 2,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 2,
+          "stage": "startup_recovery",
+          "result": -120,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": -120,
+            "state": "failed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 2,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": -120,
+          "bin_scan_count": 1,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 11
+    },
+    {
+      "name": "wait_eintr_then_success",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4857,
+        "camera_io": false,
+        "virtual_wait_ms": 250,
+        "sd_scans": 2,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "b2497c61ed151d28ce2a5fbaec3150995533bd2ecd85c4ff26e1e537449712fe",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 2,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": 0,
+          "wait_interrupts": 1,
+          "last_attempt_status": 0,
+          "bin_scan_count": 2,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 25
+    },
+    {
+      "name": "wait_eintr_exhausted",
+      "ok": true,
+      "result": {
+        "status": -202,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 98,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "479ce0192961818a08b90e29e76a5a68b6e10d554f1fe0a2bfba6f7af1a2946b",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -202,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": -4,
+          "wait_interrupts": 4,
+          "last_attempt_status": -130,
+          "bin_scan_count": 1,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 12
+    },
+    {
+      "name": "wait_error_stops",
+      "ok": true,
+      "result": {
+        "status": -202,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 79,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "3c30c7a83c7921f6d9e217c9b562bcb192d1ab40a198052236da699718ebb87b",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -202,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": -22,
+          "wait_interrupts": 0,
+          "last_attempt_status": -130,
+          "bin_scan_count": 1,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 8
+    },
+    {
+      "name": "wait_invalid_remainder_stops",
+      "ok": true,
+      "result": {
+        "status": -202,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 83,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "2589713632a98096bdb47c8a6be2f2b1926d70b24f2794125f7236330977bb88",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -202,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": -4,
+          "wait_interrupts": 1,
+          "last_attempt_status": -130,
+          "bin_scan_count": 1,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 9
+    },
+    {
+      "name": "missing_jiritsu_parent",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4797,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "a591db0f8491337b7c0d1bbca54f7170e3183b05b971a1e364334456d9aeb3b9",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 20
+    },
+    {
+      "name": "tmp_logs_denied_nonfatal",
+      "ok": true,
+      "result": {
+        "status": null,
+        "changed": null,
+        "count": null,
+        "diagnostic_result_available": false,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4734,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": null,
+      "valid_stage_snapshots": 0
+    },
+    {
+      "name": "tmp_log_eintr_bounded",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4843,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": null,
+      "valid_stage_snapshots": 0
+    },
+    {
+      "name": "staged_snapshot_before_mount",
+      "ok": true,
+      "result": {
+        "power_cut": true,
+        "camera_io": false,
+        "usr_flags": 3089
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "97a18a32d9af6a73bc05d4a17f1c462649145fbff498c9c03d290d6b62f25519",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 0,
+          "valid_bin": false,
+          "mount_known": false,
+          "worker_finished": false
+        },
+        "transaction_ok": false,
+        "final_status": 2147483647,
+        "primary_status": 2147483647,
+        "initial_recovery_status": 2147483647,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": false,
+          "original_flags": null,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 2147483646,
+            "state": "in_progress"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 2147483647,
+            "state": "not_reached"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 2147483647,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "running",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 2147483646,
+          "bin_scan_count": 0,
+          "last_bin_open_result": 2147483647,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 2
+    },
+    {
+      "name": "staged_snapshot_before_bin",
+      "ok": true,
+      "result": {
+        "power_cut": true,
+        "camera_io": false,
+        "usr_flags": 3089
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "2748f9da11f30b77a8bbd2bd794c9ef2a964b1bc08ce235cfdbafc3b52deef0c",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 2,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": false
+        },
+        "transaction_ok": false,
+        "final_status": 2147483647,
+        "primary_status": 2147483647,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 2147483646,
+            "state": "in_progress"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 2147483647,
+            "state": "not_reached"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 2147483647,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "running",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 2147483646,
+          "bin_scan_count": 0,
+          "last_bin_open_result": 2147483647,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 4
+    },
+    {
+      "name": "staged_snapshot_before_preflight",
+      "ok": true,
+      "result": {
+        "power_cut": true,
+        "camera_io": false,
+        "usr_flags": 3089
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "42a8a8d9991cd5ac9303abee40d36eb69b9418048d57dbd98fc87c1109fa9848",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 3,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": false
+        },
+        "transaction_ok": false,
+        "final_status": 2147483647,
+        "primary_status": 2147483647,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483646,
+            "state": "in_progress"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 2147483647,
+            "state": "not_reached"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 2147483647,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "running",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 2147483646,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 5
+    },
+    {
+      "name": "staged_snapshot_before_commit",
+      "ok": true,
+      "result": {
+        "power_cut": true,
+        "camera_io": false,
+        "usr_flags": 3088
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "439153c72c77dc76fa3d6201957d02580e8318b27fd9061aa31c70dc6e554686",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 3,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": false
+        },
+        "transaction_ok": false,
+        "final_status": 2147483647,
+        "primary_status": 2147483647,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483646,
+            "state": "in_progress"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 2147483647,
+            "state": "not_reached"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 2147483647,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "running",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 2147483646,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 12
+    },
+    {
+      "name": "waiting_snapshot",
+      "ok": true,
+      "result": {
+        "power_cut": true,
+        "camera_io": false,
+        "usr_flags": 3089
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "42e0c894b112bc61b7e4068109b17de8538b3e1f35c59d46a866cc9210d774ca",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 2,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": false
+        },
+        "transaction_ok": false,
+        "final_status": -130,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 2147483647,
+            "state": "not_reached"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 2147483647,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "waiting",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 1,
+          "wait_limit": 30,
+          "requested_wait_ms": 1000,
+          "last_wait_result": 2147483646,
+          "wait_interrupts": 0,
+          "last_attempt_status": -130,
+          "bin_scan_count": 1,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 5
+    },
+    {
+      "name": "allocation_snapshot",
+      "ok": true,
+      "result": {
+        "power_cut": true,
+        "camera_io": false,
+        "usr_flags": 3089
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "0d8b79e4a55bf5686e33578336109beaf1118140588bacf4ac41439c7ec70ee7",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 0,
+          "valid_bin": false,
+          "mount_known": false,
+          "worker_finished": false
+        },
+        "transaction_ok": false,
+        "final_status": 2147483647,
+        "primary_status": 2147483647,
+        "initial_recovery_status": 2147483647,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": false,
+          "original_flags": null,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 2147483646,
+            "state": "in_progress"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 2147483647,
+            "state": "not_reached"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 2147483647,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "running",
+          "attempt_count": 0,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 2147483646,
+          "bin_scan_count": 0,
+          "last_bin_open_result": 2147483647,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 1
+    },
+    {
+      "name": "mount_failure_sd_probe",
+      "ok": true,
+      "result": {
+        "status": -181,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 48,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "ca3b233d7dac8cbae9da93e7b05b588fe4619b956a8532f69e68e5e3a72872f6",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 4,
+          "valid_bin": false,
+          "mount_known": false,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -181,
+        "primary_status": -181,
+        "initial_recovery_status": 2147483647,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 1,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 1,
+          "stage": "mount_inspect",
+          "result": -181,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "C"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": false,
+          "original_flags": null,
+          "final_flags": null
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": -181,
+            "state": "failed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": -181,
+          "bin_scan_count": 0,
+          "last_bin_open_result": 2147483647,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 6
+    },
+    {
+      "name": "no_bin_no_arbitrary_sd_log",
+      "ok": true,
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1544,
+        "camera_io": false,
+        "virtual_wait_ms": 30000,
+        "sd_scans": 31,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "4e3bc2838934960e83f0cb5d711db2328dcdbc2264ceb4525c90c2f0d81dcf47",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -130,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": -2,
+          "write_result": 2147483647,
+          "close_result": 2147483647,
+          "write_result_recorded": false,
+          "close_result_recorded": false
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 31,
+          "attempt_limit": 31,
+          "wait_count": 30,
+          "wait_limit": 30,
+          "requested_wait_ms": 30000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": -130,
+          "bin_scan_count": 31,
+          "last_bin_open_result": -2,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 127
+    },
+    {
+      "name": "log_failure_does_not_change_transaction",
+      "ok": true,
+      "result": {
+        "status": null,
+        "changed": null,
+        "count": null,
+        "diagnostic_result_available": false,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4731,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": null,
+      "valid_stage_snapshots": 0
+    },
+    {
+      "name": "readonly_mount_waits",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4901,
+        "camera_io": false,
+        "virtual_wait_ms": 2000,
+        "sd_scans": 3,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "bd6bca6ffed12baf527ae6137525f6c8a713978f637a8114fac2142ddf203f62",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 3,
+          "attempt_limit": 31,
+          "wait_count": 2,
+          "wait_limit": 30,
+          "requested_wait_ms": 2000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 3,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 28
+    },
+    {
+      "name": "rw_mount_waits",
+      "ok": true,
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4885,
+        "camera_io": false,
+        "virtual_wait_ms": 2000,
+        "sd_scans": 3,
+        "usr_flags": 3088,
+        "initial_usr_flags": 3088,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "16e7d2444cf998ca31a1e41a0c96ea2a79012e3264db20f1c52fe8d1ae9cbdea",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3088,
+          "final_flags": 3088
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 3,
+          "attempt_limit": 31,
+          "wait_count": 2,
+          "wait_limit": 30,
+          "requested_wait_ms": 2000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 3,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 27
+    },
+    {
+      "name": "sd_open_positive_error_bounded",
+      "ok": true,
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1550,
+        "camera_io": false,
+        "virtual_wait_ms": 30000,
+        "sd_scans": 31,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "4f072076fcc19b9e248bebff886cea729bcfeed44b05b95a3bd91dee39a4172b",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 6,
+          "valid_bin": false,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": false,
+        "final_status": -130,
+        "primary_status": -130,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 2147483647,
+        "failure_stage": 3,
+        "failure_target": 4294967295,
+        "first_failure": {
+          "stage_id": 3,
+          "stage": "bin_validate",
+          "result": -130,
+          "target": null
+        },
+        "changed_targets": 0,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": false,
+          "format_version": 0,
+          "size": 0,
+          "whole_crc32": "00000000",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": false,
+          "block_size": 0,
+          "free_blocks": 0,
+          "required_blocks": 0,
+          "free_inodes": 0,
+          "required_inodes": 0
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": -130,
+            "state": "failed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 31,
+          "attempt_limit": 31,
+          "wait_count": 30,
+          "wait_limit": 30,
+          "requested_wait_ms": 30000,
+          "last_wait_result": 0,
+          "wait_interrupts": 0,
+          "last_attempt_status": -130,
+          "bin_scan_count": 31,
+          "last_bin_open_result": 7,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 128
+    },
+    {
+      "name": "result_is_not_stale",
+      "ok": true,
+      "result": {
+        "status": null,
+        "changed": null,
+        "count": null,
+        "diagnostic_result_available": false,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4797,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28513,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 2,
+        "record_bytes": 256,
+        "record_sha256": "a591db0f8491337b7c0d1bbca54f7170e3183b05b971a1e364334456d9aeb3b9",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 7,
+          "size": 136026,
+          "whole_crc32": "adde4b8c",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29579,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+        }
+      },
+      "valid_stage_snapshots": 20
+    }
+  ],
+  "camera_io": false,
+  "crc_acceleration": false,
+  "hardware_acceptance": "pending",
+  "attempt_limit": 31,
+  "wait_limit": 30,
+  "wait_ms": 1000,
+  "scope": "Actual ARM64 and extracted resource bytes; modeled Linux/Sony calls, virtual waits, no physical persistence or SDK latency guarantee"
+}
