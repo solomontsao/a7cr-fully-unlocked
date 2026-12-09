@@ -1,8 +1,8 @@
 {
   "ok": true,
   "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
-  "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
-  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "target_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+  "worker_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
   "camera_io": false,
   "hardware_acceptance": "pending",
   "schema": "a7cr-sd-wrapper-execution-v252",

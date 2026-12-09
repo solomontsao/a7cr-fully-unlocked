@@ -3,7 +3,7 @@
   "ok": true,
   "case_count": 5,
   "source_appFw_sha256": "a6da67ae993a7d9589f9cfe90f3a78060bae9c0d9643f2560e8bf49565b2756e",
-  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "worker_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
   "legacy_250_elf_sha256": "f7f4bf44ede0dbd9e38d0f165f920ef44447469c99afb21d8bf7850047644ffc",
   "legacy_250_code_sha256": "e5b71ff907c87c19505d815450f2d1d1a924fc2f4d000bb1fef8616e1d7f2595",
   "legacy_code_matches_published_AP": true,

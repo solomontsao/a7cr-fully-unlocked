@@ -6,16 +6,9 @@ permissions:
   contents: read
 concurrency:
   group: firmware-252-publication
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  hold:
-    name: Hold publication for the new CP staging report
-    runs-on: ubuntu-22.04
-    steps:
-      - name: Keep publication disabled during repair and validation
-        run: exit 0
   native:
-    if: ${{ false }}
     name: 2.52 ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -47,7 +40,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   publish:
-    if: ${{ false }}
     needs: native
     runs-on: ubuntu-22.04
     timeout-minutes: 90
@@ -91,6 +83,7 @@ jobs:
             ${{ runner.temp }}/sd-252-preflight/compatibility-251-252.json
             ${{ runner.temp }}/sd-252-preflight/startup-validation.json
             ${{ runner.temp }}/sd-252-preflight/retry-validation.json
+            ${{ runner.temp }}/sd-252-preflight/cp-staging-validation.json
             ${{ runner.temp }}/a7cr-252/draft-upload-request.json
             ${{ runner.temp }}/a7cr-252/release-create.json
           if-no-files-found: warn

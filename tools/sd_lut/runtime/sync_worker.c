@@ -49,7 +49,9 @@ static i64 close_file(i64 fd){return sc(57,fd,0,0,0,0,0);}
 static i64 fsync_file(i64 fd){return sc(82,fd,0,0,0,0,0);}
 static i64 remove_file(const char*p){return sc(35,AT_FDCWD,(i64)p,0,0,0,0);}
 static i64 rename_file(const char*a,const char*b){return sc(38,AT_FDCWD,(i64)a,AT_FDCWD,(i64)b,0,0);}
-static int directory_sync(int which){const char*p=which==70?"/cp":"/usr/share/app";i64 fd=open_file(p,0x10000,0);if(fd<0)return -101;i64 r=fsync_file(fd),c=close_file(fd);return r||c?-102:0;}
+/* Every transaction sidecar, including CP's backup/stage, belongs here.
+ * CP is updated in place: its regular-file fsync/readback is separate. */
+static int app_directory_sync(void){i64 fd=open_file("/usr/share/app",0x10000,0);if(fd<0)return -101;i64 r=fsync_file(fd),c=close_file(fd);return r||c?-102:0;}
 static int str_eq(const char*a,const char*b){return slen(a)==slen(b)&&eq((const u8*)a,(const u8*)b,slen(a));}
 static int mount_state(struct Context*c,u64*flags,char*data){
  /* /proc pseudo files report st_size=0. Read the stream until EOF instead. */
@@ -178,7 +180,7 @@ static int transform(struct Context*c,u32 i,u32 n){
  return i<68?sync_names(c->buffer,n,MAX_FILE,c->bin):i<70?sync_bank(c->buffer,n,MAX_FILE,c->bin,i-68):sync_cp_window(c->buffer,n,c->bin);
 }
 static int restore_or_commit(struct Context*c,u32 i,const char*source,const char*live){
- if(i!=70)return rename_file(source,live)||directory_sync(i)?-163:0;
+ if(i!=70)return rename_file(source,live)||app_directory_sync()?-163:0;
  struct Metadata m;int n=read_file(source,c->buffer,MAX_FILE,&m);if(n!=7322||!eq(c->buffer,(const u8*)"A7L6",4)||r32(c->buffer+4)!=0x10006)return -164;
  i64 fd=open_file(live,2,0);if(fd<0)return -165;u8 header[8];int status=0;
  if(sc(67,fd,(i64)header,8,0x8000,0,0)!=8||!eq(header,c->buffer,8))status=-166;
@@ -189,7 +191,7 @@ static int restore_or_commit(struct Context*c,u32 i,const char*source,const char
 static int cleanup(struct Context*c){
  for(u32 i=0;i<COUNT;i++)if(entry_changed(c->journal+28+16*i))for(u32 k=1;k<=2;k++){char p[180];path_for(i,k,p);i64 r=remove_file(p);if(r&&r!=-2)return -127;}
  i64 r=remove_file(JOURNAL ".commit");if(r&&r!=-2)return -128;
- if(directory_sync(0)||remove_file(JOURNAL)||directory_sync(0))return -126;return 0;
+ if(app_directory_sync()||remove_file(JOURNAL)||app_directory_sync())return -126;return 0;
 }
 static int sidecars_absent(void){
  for(u32 i=0;i<COUNT;i++)for(u32 k=1;k<=2;k++){char p[180];path_for(i,k,p);i64 fd=open_file(p,0,0);if(fd>=0){close_file(fd);return -142;}if(fd!=-2)return -143;}
@@ -204,7 +206,7 @@ static int uninstalled_prepare(struct Context*c){
  if(n==JLEN&&sync_crc(c->scratch,JLEN-4)!=r32(c->scratch+JLEN-4))return -193;
  int status=ensure_writable(c);if(status)return status;
  /* No main journal means no target was ever committed by this preparation. */
- return remove_file(PREPARE)||directory_sync(0)?-193:0;
+ return remove_file(PREPARE)||app_directory_sync()?-193:0;
 }
 static int recover(struct Context*c){
  struct Metadata meta;int n=read_file(JOURNAL,c->journal,JLEN,&meta);if(n==-2)return uninstalled_prepare(c);
@@ -212,7 +214,7 @@ static int recover(struct Context*c){
  struct Metadata prep;int pn=read_file(PREPARE,c->scratch,JLEN,&prep);
  if(pn!=-2&&(pn!=JLEN||!eq(c->scratch,c->journal,JLEN)||!eq(meta.raw,prep.raw,16)))return -193;
  int mounted=ensure_writable(c);if(mounted)return mounted;
- if(pn==JLEN&&(remove_file(PREPARE)||directory_sync(0)))return -193;
+ if(pn==JLEN&&(remove_file(PREPARE)||app_directory_sync()))return -193;
  /* Last four bytes are checksum; entries start at 28, leaving four at end. */
  for(u32 pass=0;pass<2;pass++)for(u32 i=0;i<COUNT;i++){
   const u8*e=c->journal+28+16*i;u32 oldn=r32(e),oldcrc=r32(e+4),newn=r32(e+8),newcrc=r32(e+12);
@@ -274,7 +276,7 @@ static int run(struct Context*c){
  phase(c,9);status=create_file(c,PREPARE,c->journal,JLEN,0);if(status)return status;
  /* linkat atomically installs the durable inode and refuses an existing name. */
  if(sc(37,AT_FDCWD,(i64)PREPARE,AT_FDCWD,(i64)JOURNAL,0,0)){remove_file(PREPARE);return -194;}
- if(directory_sync(0)||remove_file(PREPARE)||directory_sync(0))return -144;
+ if(app_directory_sync()||remove_file(PREPARE)||app_directory_sync())return -144;
  phase(c,10);for(u32 i=0;i<COUNT;i++){
   const u8*e=c->journal+28+16*i;if(!entry_changed(e))continue;
   c->target=i;
@@ -283,7 +285,7 @@ static int run(struct Context*c){
   status=i==70?create_file(c,back,c->buffer,n,&meta):link_backup(c,live,back,n,&meta);if(status)goto rollback;
   n=transform(c,i,n);if(n<0||(u32)n!=r32(e+8)||sync_crc(c->buffer,n)!=r32(e+12)){status=-146;goto rollback;}
   status=create_file(c,stage,c->buffer,n,&meta);if(status)goto rollback;
-  if(directory_sync(0)||directory_sync(i)){status=-147;goto rollback;}
+  if(app_directory_sync()){status=-147;goto rollback;}
  }
  phase(c,11);for(u32 i=0;i<COUNT;i++)if(entry_changed(c->journal+28+16*i)){
   c->target=i;
@@ -299,7 +301,7 @@ static int run(struct Context*c){
  phase(c,13);w32(c->journal+24,1);w32(c->journal+JLEN-4,sync_crc(c->journal,JLEN-4));
  status=create_file(c,JOURNAL ".commit",c->journal,JLEN,0);if(status)goto rollback;
  if(rename_file(JOURNAL ".commit",JOURNAL)){status=-150;goto rollback;}
- if(directory_sync(0))return -152;
+ if(app_directory_sync())return -152;
  phase(c,14);return cleanup(c);
 rollback:
  {phase_end(c,status);phase(c,15);int restored=recover(c);phase_end(c,restored);w32(c->diag+36,(u32)restored);return restored?restored:status;}

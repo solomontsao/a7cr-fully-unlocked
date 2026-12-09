@@ -6,12 +6,12 @@
     "machine": "arm64",
     "entry": "0x3e96000",
     "cave_end": "0x3e9e000",
-    "code_bytes": 25185,
-    "code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+    "code_bytes": 25133,
+    "code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
     "symbols": {
       "a7cr_sync_entry": "0x3e96000",
-      "a7cr_sync_start": "0x3e971a8",
-      "a7cr_languages": "0x3e9b739",
+      "a7cr_sync_start": "0x3e9719c",
+      "a7cr_languages": "0x3e9b705",
       "a7cr_startup_state": "0x98a1f00",
       "a7cr_once": "0x98a1f00"
     },
@@ -23,7 +23,7 @@
     },
     "sources": {
       "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
-      "sync_worker.c": "ef09931a90eea9e843174ff8b0c6c76da24726aa1834fd5f3efb51d935d9e035",
+      "sync_worker.c": "8816921aabfe9a02b7cc45b9733a458d45f4857eb8b87b8c5e8b6688034b1b47",
       "sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
       "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
       "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb"
@@ -387,7 +387,11 @@
       "sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0"
     }
   },
-  "target_binding": null,
+  "target_binding": {
+    "ap_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+    "worker_byte_match": true,
+    "all_71_default_files_match": true
+  },
   "legacy_249_binding": {
     "elf_sha256": "02faef48aab8f43da2ada55626a9a26bc85acf9fe3c9af00b6dc260b89b2ce9a",
     "published_249_code_sha256": "3c628a9ac26f1773b46e31beb813db929a87fe8b58a72ae753a93d741830a3c0",
@@ -466,7 +470,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 5016,
+        "events": 4803,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -497,7 +501,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 5010,
+        "events": 4797,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -528,7 +532,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 2228,
+        "events": 2222,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -590,7 +594,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 5016,
+        "events": 4803,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -669,7 +673,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 5010,
+        "events": 4797,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -827,7 +831,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 5010,
+        "events": 4797,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -906,7 +910,7 @@
         "diagnostic_result_available": true,
         "crc_accelerated": false,
         "crc_calls": 0,
-        "events": 5016,
+        "events": 4803,
         "camera_io": false,
         "virtual_wait_ms": 0,
         "sd_scans": 1,
@@ -1563,7 +1567,7 @@
       "sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0"
     }
   },
-  "seconds": 84.01789200000349,
+  "seconds": 76.39308129200072,
   "camera_io": false,
   "crc_acceleration": false,
   "hardware_acceptance": "pending",

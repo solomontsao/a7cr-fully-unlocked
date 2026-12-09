@@ -1,0 +1,309 @@
+{
+  "schema": "a7cr-cp-stage251-independent-negative-control-v1",
+  "ok": true,
+  "legacy_elf_sha256": "9aa637a5224c5278d2b76da6d46e53c93bde6bda056249044ec5d3656bc759bb",
+  "legacy_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+  "input_kind": "synthetic71 resources and independently generated legal v7 BIN; not the field-report BIN/log",
+  "bin_sha256": "d77fb8020d52173a79c8e83610b1ff317bebb7126c13513472a2cdc33a5729c2",
+  "cases": [
+    {
+      "name": "/cp open",
+      "ok": true,
+      "injected": {
+        "op": "open",
+        "path": "/cp",
+        "flags": 196608
+      },
+      "injected_return": -22,
+      "result": {
+        "status": -147,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4274,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "first_failure": {
+        "stage_id": 10,
+        "stage": "stage_files",
+        "result": -147,
+        "target": {
+          "index": 70,
+          "kind": "cp",
+          "path": "/cp/cpapp-b.bin"
+        }
+      },
+      "primary_status": -147,
+      "rollback_status": 0,
+      "restore_mount_status": 0,
+      "all71_original_bytes_preserved": true,
+      "cp_pwrite_calls": 0,
+      "cp_directory_was_called": true
+    },
+    {
+      "name": "/cp fsync",
+      "ok": true,
+      "injected": {
+        "op": "fsync",
+        "path": "/cp"
+      },
+      "injected_return": -22,
+      "result": {
+        "status": -147,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4276,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "first_failure": {
+        "stage_id": 10,
+        "stage": "stage_files",
+        "result": -147,
+        "target": {
+          "index": 70,
+          "kind": "cp",
+          "path": "/cp/cpapp-b.bin"
+        }
+      },
+      "primary_status": -147,
+      "rollback_status": 0,
+      "restore_mount_status": 0,
+      "all71_original_bytes_preserved": true,
+      "cp_pwrite_calls": 0,
+      "cp_directory_was_called": true
+    },
+    {
+      "name": "/cp close",
+      "ok": true,
+      "injected": {
+        "op": "close",
+        "path": "/cp"
+      },
+      "injected_return": -5,
+      "result": {
+        "status": -147,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4276,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "first_failure": {
+        "stage_id": 10,
+        "stage": "stage_files",
+        "result": -147,
+        "target": {
+          "index": 70,
+          "kind": "cp",
+          "path": "/cp/cpapp-b.bin"
+        }
+      },
+      "primary_status": -147,
+      "rollback_status": 0,
+      "restore_mount_status": 0,
+      "all71_original_bytes_preserved": true,
+      "cp_pwrite_calls": 0,
+      "cp_directory_was_called": true
+    },
+    {
+      "name": "/usr/share/app open",
+      "ok": true,
+      "injected": {
+        "op": "open",
+        "path": "/usr/share/app",
+        "flags": 196608
+      },
+      "injected_return": -22,
+      "result": {
+        "status": -147,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4271,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "first_failure": {
+        "stage_id": 10,
+        "stage": "stage_files",
+        "result": -147,
+        "target": {
+          "index": 70,
+          "kind": "cp",
+          "path": "/cp/cpapp-b.bin"
+        }
+      },
+      "primary_status": -147,
+      "rollback_status": 0,
+      "restore_mount_status": 0,
+      "all71_original_bytes_preserved": true,
+      "cp_pwrite_calls": 0,
+      "cp_directory_was_called": false
+    },
+    {
+      "name": "/usr/share/app fsync",
+      "ok": true,
+      "injected": {
+        "op": "fsync",
+        "path": "/usr/share/app"
+      },
+      "injected_return": -22,
+      "result": {
+        "status": -147,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4273,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "first_failure": {
+        "stage_id": 10,
+        "stage": "stage_files",
+        "result": -147,
+        "target": {
+          "index": 70,
+          "kind": "cp",
+          "path": "/cp/cpapp-b.bin"
+        }
+      },
+      "primary_status": -147,
+      "rollback_status": 0,
+      "restore_mount_status": 0,
+      "all71_original_bytes_preserved": true,
+      "cp_pwrite_calls": 0,
+      "cp_directory_was_called": false
+    },
+    {
+      "name": "/usr/share/app close",
+      "ok": true,
+      "injected": {
+        "op": "close",
+        "path": "/usr/share/app"
+      },
+      "injected_return": -5,
+      "result": {
+        "status": -147,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4273,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 711,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "first_failure": {
+        "stage_id": 10,
+        "stage": "stage_files",
+        "result": -147,
+        "target": {
+          "index": 70,
+          "kind": "cp",
+          "path": "/cp/cpapp-b.bin"
+        }
+      },
+      "primary_status": -147,
+      "rollback_status": 0,
+      "restore_mount_status": 0,
+      "all71_original_bytes_preserved": true,
+      "cp_pwrite_calls": 0,
+      "cp_directory_was_called": false
+    }
+  ],
+  "same_diagnostic_has_multiple_causes": true,
+  "baseline_commit_order": {
+    "pwrite": 3466,
+    "file_fsync": 3467,
+    "close": 3468,
+    "readback": 3470,
+    "commit_marker_rename": 3906,
+    "cp_size_unchanged": true,
+    "cp_bytes_outside_payload_unchanged": true,
+    "pwrite_window": [
+      "0x8008",
+      "0x9c9a"
+    ]
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limitations": [
+    "Actual historical ARM64 instructions; filesystem/syscalls modeled, CRC executed.",
+    "These six256B files are generated by fault injection. The separate report reconstruction matches its stated SHA but is not an independently obtained camera log.",
+    "A modelled fsync success does not prove firmware filesystem/device durability."
+  ]
+}

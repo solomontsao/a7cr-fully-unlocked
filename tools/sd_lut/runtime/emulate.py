@@ -61,7 +61,8 @@ class Machine:
                  free_blocks=None, free_inodes=None, block_size=1024, mount_data=None,
                  euid=0, egid=0, reserved_blocks=0, held_paths=(),
                  sd_present=True, sd_drive='A', sd_files=None,
-                 directories=None, sd_ready_after_scans=0):
+                 directories=None, sd_ready_after_scans=0,
+                 directory_open_errors=None, directory_fsync_errors=None):
         origin=getattr(files,'capacity_origin',None)
         self.files=FileSystem(copy.deepcopy(files));self.bin=bin_data;self.sd_pos=0
         assert len(sd_drive)==1 and 'A'<=sd_drive<='Z'
@@ -73,6 +74,12 @@ class Machine:
         # workers; current worker tests also exercise a genuinely absent parent.
         self.directories=set(directories if directories is not None else
             ('/','/usr','/usr/share','/usr/share/app','/cp','/proc','/proc/self','/tmp','/tmp/jiritsu'))
+        # Model filesystem-specific directory capabilities independently from
+        # ordinary files: FAT/device mount points need not allow dir fsync.
+        self.directory_open_errors=dict(directory_open_errors or {})
+        self.directory_fsync_errors=dict(directory_fsync_errors or {})
+        assert all(isinstance(value,int) and value<0 for errors in
+                   (self.directory_open_errors,self.directory_fsync_errors) for value in errors.values())
         for path,f in self.files.items():
             if f.dev is None:f.dev=self.path_device(path)
         self.fds={};self.next_fd=20;self.next_ino=max((f.ino for f in files.values()),default=0)+1
@@ -246,6 +253,7 @@ class Machine:
             elif self.readonly(p) and flags&(3|64|512):result=-30
             elif flags&0x10000 or normalized in self.directories:
                 if normalized not in self.directories:result=-20 if p in self.files else -2
+                elif normalized in self.directory_open_errors:result=self.directory_open_errors[normalized]
                 else:result=self.next_fd;self.next_fd+=1;self.fds[result]=[p,0,flags,None]
             elif p in self.files and flags&64 and flags&128:result=-17
             elif p in self.files and self.files[p].mode&0o170000==0o120000:result=-40
@@ -294,7 +302,9 @@ class Machine:
                 if nr==52:f.mode=(f.mode&0xf000)|a[1]
                 else:f.uid=a[1];f.gid=a[2]
                 self.changed_metadata(f)
-        elif nr==82:result=self.event('fsync',self.fds[a[0]][0]) or 0
+        elif nr==82:
+            path,_,_,file=self.fds[a[0]];r=self.event('fsync',path)
+            result=r if r is not None else self.directory_fsync_errors.get(path.rstrip('/') or '/',0) if file is None else 0
         elif nr==35:
             p=self.cstr(a[1]);r=self.event('unlink',p)
             if r is not None:result=r

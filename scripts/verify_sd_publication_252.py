@@ -20,7 +20,8 @@ from verify_sd_250_252_compatibility import verify as verify_250_compatibility
 from verify_sd_251_252_compatibility import verify as verify_251_compatibility
 from verify_sd_startup_252 import verify as verify_startup
 from verify_sd_startup import verify as verify_retry
-from publish_firmware_252 import validate_ext2,validate_diagnostics,validate_previous_compatibility,validate_startup,validate_retry,validate_packaging_readiness
+from verify_sd_cp_staging import verify as verify_cp_staging
+from publish_firmware_252 import validate_ext2,validate_diagnostics,validate_previous_compatibility,validate_startup,validate_retry,validate_cp_staging,validate_packaging_readiness
 
 REPO='solomontsao/a7cr-fully-unlocked'
 
@@ -98,6 +99,12 @@ def main(output,base=None,ext2_result=None):
     validate_retry(retry,expected,report['content_audit']['target_appFw_sha256'])
     (output/'retry-validation.json').write_text(json.dumps(retry,indent=2)+'\n',encoding='utf-8')
     report['retry_validation']=retry
+    cp=verify_cp_staging(output/'audit/runtime-fixtures',output/'cp-staging',
+                         target_fixtures=output/'audit/target-fixtures',
+                         worker=output/'runtime/build/sync-worker.elf')
+    validate_cp_staging(cp,expected,report['content_audit']['target_appFw_sha256'])
+    (output/'cp-staging-validation.json').write_text(json.dumps(cp,indent=2)+'\n',encoding='utf-8')
+    report['cp_staging_validation']=cp
     report['legacy_249_binding']=binding
     report['runtime_target_binding']=runtime['target_binding']
     report['runtime_code_sha256']=expected;report['ok']=True

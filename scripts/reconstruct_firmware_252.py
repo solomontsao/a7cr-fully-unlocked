@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / 'engine'))
 from firmware import KEY_AES, KEY_K8, BATCH, TAIL, _container, inspect_dat
 
 BASE_SHA = '248f4032381a81dd64796dabc6a1cf3f44d339856f5dd0bd603b7c7ab2e311d7'
-TARGET_SHA = '31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93'
+TARGET_SHA = 'a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3'
 TARGET_SIZE = 1140252120
 DATA = ROOT / 'research/sd-lut/2.52/reconstruction'
 

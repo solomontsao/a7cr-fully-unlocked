@@ -3,9 +3,9 @@
   "version": "2.52",
   "base_version": "2.51",
   "base_plaintext_sha256": "f0f1efb7c7ac1b22da343ec4ef8442a89c81adbda38450c8218e022924672385",
-  "target_plaintext_sha256": "a1fbd9914801a982191bb84da365fda5b7721de3b06e1a7403083a86f5595d6e",
+  "target_plaintext_sha256": "1bbdfbe5687e8cccd0c0db991f06f18aa644d0420e4081ef38a1b041feb6bf73",
   "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
-  "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+  "target_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
   "tar_members": 142,
   "changed_members": [
     "0700_part_image/dev/nflasha15",
@@ -32,12 +32,12 @@
     "machine": "arm64",
     "entry": "0x3e96000",
     "cave_end": "0x3e9e000",
-    "code_bytes": 25185,
-    "code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+    "code_bytes": 25133,
+    "code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
     "symbols": {
       "a7cr_sync_entry": "0x3e96000",
-      "a7cr_sync_start": "0x3e971a8",
-      "a7cr_languages": "0x3e9b739",
+      "a7cr_sync_start": "0x3e9719c",
+      "a7cr_languages": "0x3e9b705",
       "a7cr_startup_state": "0x98a1f00",
       "a7cr_once": "0x98a1f00"
     },
@@ -49,7 +49,7 @@
     },
     "sources": {
       "sync_core.c": "5d7b7079aba849fd26565cea5a705fb67cde553dc81eb005906a60cc2a1e7af8",
-      "sync_worker.c": "ef09931a90eea9e843174ff8b0c6c76da24726aa1834fd5f3efb51d935d9e035",
+      "sync_worker.c": "8816921aabfe9a02b7cc45b9733a458d45f4857eb8b87b8c5e8b6688034b1b47",
       "sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
       "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
       "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb"
@@ -106,12 +106,5 @@
     "AP_inode": 171602
   },
   "camera_io": false,
-  "hardware_acceptance": "pending",
-  "metadata_revision": {
-    "kind": "terminology_only",
-    "field": "outside_original_declared_memory",
-    "meaning": "The state is outside the original p_memsz-declared memory range but remains in its same rounded final mapping page.",
-    "validation": "Re-ran validate_rw_extension against hash-verified exact 2.51 and final 2.52 AP bytes; full prior content checks remain unchanged.",
-    "firmware_bytes_changed": false
-  }
+  "hardware_acceptance": "pending"
 }

@@ -19,8 +19,8 @@ from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE
 from unicorn.arm64_const import *
 
 BASE_SHA = '69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b'
-TARGET_SHA = '60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98'
-CODE_SHA = '40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8'
+TARGET_SHA = '6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a'
+CODE_SHA = 'd51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485'
 BASE_CODE_SHA = '05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902'
 START, END = 0x3e96000, 0x3e9e000
 CALLS = (0x3e958b8, 0x3e959cc)
@@ -148,8 +148,8 @@ def verify(base_path, ap_path, worker_path, output):
     worker = ELFFile(io.BytesIO(raw_elf)); section = worker.get_section_by_name('.code'); code = section.data()
     symbols = {s.name: s['st_value'] for s in worker.get_section_by_name('.symtab').iter_symbols()}
     assert worker['e_machine'] == 'EM_AARCH64' and worker['e_entry'] == section['sh_addr'] == START
-    assert len(code) == 25185 and digest(code) == CODE_SHA and target[START:START + len(code)] == code
-    assert symbols['a7cr_sync_start'] == 0x3e971a8 and symbols['a7cr_once'] == symbols['a7cr_startup_state'] == 0x98a1f00
+    assert len(code) == 25133 and digest(code) == CODE_SHA and target[START:START + len(code)] == code
+    assert symbols['a7cr_sync_start'] == 0x3e9719c and symbols['a7cr_once'] == symbols['a7cr_startup_state'] == 0x98a1f00
     assert digest(base[START:START + 23644]) == BASE_CODE_SHA
     padded = code + bytes(-len(code) % 4)
     padded += bytes.fromhex('1f2003d5') * ((END - START - len(padded)) // 4)
@@ -181,11 +181,11 @@ def verify(base_path, ap_path, worker_path, output):
     assert all(i == 1 or s['p_type'] != 'PT_LOAD' or s['p_vaddr'] + s['p_memsz'] <= state or s['p_vaddr'] >= new_end for i, s in enumerate(new_segments))
     assert any(s['p_type'] == 'PT_LOAD' and s['p_flags'] == 5 and s['p_vaddr'] <= START and END <= s['p_vaddr'] + s['p_filesz'] for s in new_segments)
     assert external_calls(base) == [(a, 0x3e96fc0) for a in CALLS]
-    assert external_calls(target) == [(a, 0x3e971a8) for a in CALLS]
+    assert external_calls(target) == [(a, 0x3e9719c) for a in CALLS]
     for native, stub in ((0x337b04c, 0x3e95834), (0x34a93f0, 0x3e95948)):
         assert branch(base, native) == branch(target, native) == stub
     for a in CALLS:
-        assert branch(base, a) == 0x3e96fc0 and branch(target, a) == 0x3e971a8
+        assert branch(base, a) == 0x3e96fc0 and branch(target, a) == 0x3e9719c
     relocations = {}
     for s in new_elf.iter_sections():
         if s['sh_type'] == 'SHT_RELA':
@@ -228,7 +228,7 @@ def verify(base_path, ap_path, worker_path, output):
                      'p_filesz_and_other_program_headers_unchanged': True,
                      'zero_initialization_basis': 'ELF PT_LOAD p_memsz exceeds p_filesz; actual Sony loader acceptance remains hardware-pending.'},
                   hooks={'original_native_sites_unchanged': ['0x337b04c', '0x34a93f0'],
-                     'factory_before': '0x3e96fc0', 'factory_after': '0x3e971a8',
+                     'factory_before': '0x3e96fc0', 'factory_after': '0x3e9719c',
                      'external_direct_branches_into_worker': [[hex(a), hex(b)] for a, b in external_calls(target)],
                      'legacy_250_worker_unchanged': base[0x3e90310:0x3e95834] == target[0x3e90310:0x3e95834]},
                   wrappers=wrapper_bytes, wrapper_and_error_mapper_page_sha256=digest(target[0x367f000:0x3680000]),

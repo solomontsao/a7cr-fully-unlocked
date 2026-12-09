@@ -5,6 +5,7 @@ ID, including upload verification; draft tag lookups are never required.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -26,12 +27,26 @@ REQUIRED_NATIVE_TESTS={
  'tests/test_sd_startup.py','tests/test_sd_startup_252.py',
  'tests/test_sd_diagnostics.py','tests/test_sd_diagnostics_format.py','tests/test_sd_diagnostics_252.py',
  'tests/test_sd_250_251_compatibility.py','tests/test_sd_251_252_compatibility.py',
+ 'tests/test_sd_cp_staging.py',
  'tests/test_sd_publication.py','tests/test_sd_publication_249.py','tests/test_sd_publication_250.py',
  'tests/test_sd_publication_251.py','tests/test_sd_publication_252.py','tests/test_firmware.py'}
 COUNT_SOURCE='JUnit testsuite aggregate attributes, including subtests'
 DIAGNOSTIC_SCHEMA='a7cr-sd-diagnostics-validation-v1'
 STARTUP_SCHEMA='a7cr-sd-factory-startup-validation-v1'
 RETRY_SCHEMA='a7cr-sd-startup-retry-validation-v1'
+CP_SCHEMA='a7cr-cp-staging-validation-v1'
+CP_CASES=frozenset(
+ {f'v{version}_{scope}_{fault}' for version in (6,7)
+  for scope in ('all71','cp_only','cp_unchanged')
+  for fault in ('dir_open_einval','dir_open_eloop','dir_fsync_einval')}
+ | {f'legacy251_v{version}_{fault}' for version in (6,7)
+    for fault in ('dir_open_einval','dir_open_eloop','dir_fsync_einval')}
+ | {'usr_stage_dir_open_einval','usr_stage_dir_fsync_eio','usr_stage_dir_close_eio',
+    'cp_file_fsync_once_rollback','cp_file_fsync_always_retains_journal',
+    'cp_file_pwrite_once_rollback','cp_file_short_then_error_rollback',
+    'cp_file_readback_failure_rollback','cp_file_close_once_rollback',
+    'power_cut_cp_stage_then_recovery','power_cut_cp_partial_then_recovery',
+    'power_cut_cp_full_then_recovery','power_cut_committed_then_recovery'})
 # Independently reviewed case sets; empty means publication is disabled.
 STARTUP_CASES=frozenset(
  {f'hook_{hook}_slide_{slide:x}_worker_handoff' for hook in (0,1) for slide in (0,0x40000000)}
@@ -109,15 +124,28 @@ WRAPPER_CASES=frozenset((name,slide) for name in (
  'read_full','read_short','read_eof','read_error_82',
  'write_full','write_short','write_zero','write_error_82','close_full','close_error_51')
  for slide in ('0x0','0x40000000'))
+CP_FIELD_FILES=frozenset({
+ 'README.md','probe_251.py','reconstruct_report_log.py','MANIFEST.json',
+ 'reported-log-reconstruction.json','reconstructed-report-log.bin',
+ 'legacy251-negative-controls.json','cp-open-251-diagnostic.bin','cp-fsync-251-diagnostic.bin',
+ 'cp-close-251-diagnostic.bin','usr-open-251-diagnostic.bin','usr-fsync-251-diagnostic.bin',
+ 'usr-close-251-diagnostic.bin'})
+CP_FIELD_PREFIX='research/sd-lut/2.52/validation/cp-field-evidence/'
+CP_FIELD_REPORT_SHA='62108612543150214daa7bcfde5f0abd8e6774f80dde92a6323181ca3857e53b'
+CP_FIELD_LOG_SHA='5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e'
+LIFECYCLE_BINDING='research/sd-lut/2.52/validation/lifecycle-target-binding.json'
 RESEARCH_REQUIRED_FILES|=set(REVIEW_RECORDS)|set(VALIDATION_RECORDS)|set(COMPANION_TOOLS)|{
  'research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py',
  'research/sd-lut/2.52/validation/AP-SPACE-SD-ABI.zh-CN.md',
- 'docs/RELEASE-FIRMWARE-2.52.zh-CN.md','docs/FIRMWARE-2.52-VALIDATION.zh-CN.md','docs/AI-AGENT-PROMPT.zh-CN.md',
+ '.gitattributes','docs/RELEASE-FIRMWARE-2.52.zh-CN.md','docs/FIRMWARE-2.52-VALIDATION.zh-CN.md','docs/AI-AGENT-PROMPT.zh-CN.md',
  'research/sd-lut/2.52/README.md','research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md',
+ 'research/sd-lut/2.52/CP-STAGING-ANALYSIS.zh-CN.md',
+ 'research/sd-lut/2.52/field-report-251-cp-original.zh-CN.md',
  'research/sd-lut/2.52/field-report-original.zh-CN.md',
  'research/sd-lut/2.52/build-report.json','research/sd-lut/2.52/firmware-validation.json',
  'research/sd-lut/2.52/content-audit.json','research/sd-lut/2.52/runtime-validation.json',
  'research/sd-lut/2.52/diagnostics-validation.json','research/sd-lut/2.52/startup-validation.json',
+ 'research/sd-lut/2.52/cp-staging-validation.json','scripts/verify_sd_cp_staging.py',
  'research/sd-lut/2.52/startup-retry-validation.json',
  'research/sd-lut/2.52/compatibility-250-252.json','research/sd-lut/2.52/compatibility-251-252.json',
  'research/sd-lut/2.52/reconstruction/manifest.json','research/sd-lut/2.52/reconstruction/framed-xor.xz',
@@ -127,10 +155,111 @@ RESEARCH_REQUIRED_FILES|=set(REVIEW_RECORDS)|set(VALIDATION_RECORDS)|set(COMPANI
  'tools/sd_lut/runtime/sync_worker.c','tools/sd_lut/runtime/sync_factory.c','tools/sd_lut/runtime/sync_core.c',
  'tools/sd_lut/runtime/patch_ap.py','tools/sd_lut/runtime/patch_ap_252.py',
  'tools/sd_lut/runtime/emulate.py','tools/sd_lut/runtime/factory_emulate.py','tools/sd_lut/runtime/oracle.py'}
+RESEARCH_REQUIRED_FILES|={CP_FIELD_PREFIX+name for name in CP_FIELD_FILES}|{LIFECYCLE_BINDING}
 
 
 def require(ok,message):
     if not ok:raise ValueError(message)
+
+
+def validate_cp_field_evidence(root=None):
+    """Bind reconstructed report bytes and model probes without changing origin."""
+    root=Path(ROOT if root is None else root)
+    folder=root/CP_FIELD_PREFIX
+    manifest=json.loads((folder/'MANIFEST.json').read_text(encoding='utf-8'))
+    require(manifest.get('schema')=='a7cr-cp-field-evidence-manifest-v1' and manifest.get('ok') is True
+            and manifest.get('source_report')=='../../field-report-251-cp-original.zh-CN.md'
+            and manifest.get('source_report_sha256')==digest(root/'research/sd-lut/2.52/field-report-251-cp-original.zh-CN.md')==CP_FIELD_REPORT_SHA
+            and manifest.get('reported_log_sha256')==manifest.get('reconstructed_log_sha256')==CP_FIELD_LOG_SHA
+            and manifest.get('original_device_log_received') is False
+            and manifest.get('proves_camera_provenance') is False
+            and manifest.get('legacy_worker_code_sha256')==PREVIOUS_CODE_SHA
+            and manifest.get('legacy_worker_elf_sha256')==PREVIOUS_ELF_SHA
+            and manifest.get('negative_control_count')==6,
+            'CP field evidence identity or origin differs')
+    rows=manifest.get('files',{})
+    require(set(rows)==CP_FIELD_FILES-{'MANIFEST.json'},'CP field evidence manifest inventory differs')
+    for name,row in rows.items():
+        source=folder/name
+        require(source.is_file() and not source.is_symlink()
+                and row.get('bytes')==source.stat().st_size and row.get('sha256')==digest(source),
+                'CP field evidence payload differs: '+name)
+    reconstructed=json.loads((folder/'reported-log-reconstruction.json').read_text(encoding='utf-8'))
+    require(reconstructed.get('schema')=='a7cr-field-report-log-reconstruction-v1'
+            and reconstructed.get('ok') is True and reconstructed.get('bytes')==256
+            and reconstructed.get('report_file_sha256')==CP_FIELD_REPORT_SHA
+            and reconstructed.get('reported_log_sha256')==reconstructed.get('reconstructed_log_sha256')==CP_FIELD_LOG_SHA
+            and reconstructed.get('exact_sha_match') is True
+            and reconstructed.get('independent_original_log_received') is False
+            and reconstructed.get('proves_camera_provenance') is False,
+            'A reconstructed report log must not be relabeled as an independently received camera log')
+    from tools.sd_lut.diagnostics import parse
+    record=parse((folder/'reconstructed-report-log.bin').read_bytes())
+    require(record['record_sha256']==CP_FIELD_LOG_SHA and record['firmware_version']=='2.51'
+            and record['final_status']==record['primary_status']==-147
+            and record['failure_stage']==10 and record['failure_target']==70,
+            'Reconstructed field record does not match the reported failure')
+    controls=json.loads((folder/'legacy251-negative-controls.json').read_text(encoding='utf-8'))
+    cases=controls.get('cases',[])
+    require(controls.get('schema')=='a7cr-cp-stage251-independent-negative-control-v1'
+            and controls.get('ok') is True and controls.get('legacy_elf_sha256')==PREVIOUS_ELF_SHA
+            and controls.get('legacy_code_sha256')==PREVIOUS_CODE_SHA
+            and controls.get('same_diagnostic_has_multiple_causes') is True
+            and controls.get('camera_io') is False and controls.get('hardware_acceptance')=='pending'
+            and len(cases)==6 and {c.get('name') for c in cases}==
+                {path+' '+op for path in ('/cp','/usr/share/app') for op in ('open','fsync','close')},
+            'CP field evidence needs six distinct archived-worker negative controls')
+    for case in cases:
+        failure=case.get('first_failure') or {};result=case.get('result') or {}
+        require(case.get('ok') is True and result.get('status')==-147 and result.get('crc_accelerated') is False
+                and failure.get('stage_id')==10 and (failure.get('target') or {}).get('index')==70
+                and case.get('rollback_status')==case.get('restore_mount_status')==0
+                and case.get('all71_original_bytes_preserved') is True,
+                'Archived-worker negative control did not reproduce and recover the modeled failure')
+    return {'ok':True,'manifest_sha256':digest(folder/'MANIFEST.json'),
+            'report_sha256':CP_FIELD_REPORT_SHA,'reconstructed_log_sha256':CP_FIELD_LOG_SHA,
+            'negative_control_count':6,'original_device_log_received':False,
+            'proves_camera_provenance':False,'camera_io':False}
+
+
+def validate_lifecycle_binding(root,worker_sha,target_ap):
+    """Verify post-execution identity binding without substituting case results."""
+    root=Path(root);folder=root/'research/sd-lut/2.52'
+    binding=json.loads((root/LIFECYCLE_BINDING).read_text(encoding='utf-8'))
+    resources=binding.get('resources',{})
+    resource_sha=hashlib.sha256(json.dumps(resources,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(binding.get('schema')=='a7cr-252-post-execution-target-binding-v1'
+            and binding.get('ok') is True and binding.get('code_sha256')==worker_sha
+            and binding.get('source_appFw_sha256')==PREVIOUS_AP_SHA
+            and binding.get('target_appFw_sha256')==target_ap
+            and binding.get('resource_count')==len(resources)==71
+            and binding.get('canonical_resource_manifest_sha256')==resource_sha
+            and binding.get('all_71_resources_match') is True
+            and binding.get('binding_performed_after_execution') is True
+            and binding.get('camera_io') is False and binding.get('hardware_acceptance')=='pending',
+            'Lifecycle final target/resource binding is missing, inconsistent or stale')
+    expected={'cp-staging-validation.json':37,'startup-retry-validation.json':32,'diagnostics-validation.json':35}
+    checks=binding.get('checks',[])
+    require(len(checks)==3 and {row.get('report') for row in checks}==set(expected),
+            'Lifecycle binding omits or duplicates an execution receipt')
+    for row in checks:
+        name=row['report'];report=json.loads((folder/name).read_text(encoding='utf-8'))
+        reference=report.pop('target_binding_verification',{})
+        require(reference.get('artifact')=='validation/lifecycle-target-binding.json'
+                and reference.get('sha256')==digest(root/LIFECYCLE_BINDING)
+                and reference.get('performed_after_execution') is True
+                and row.get('worker_byte_match') is True
+                and row.get('case_count')==len(report.get('cases',[]))==expected[name]
+                and report.get('code_sha256')==worker_sha and report.get('crc_acceleration') is False
+                and report.get('target_binding')=={'appFw_sha256':target_ap,'worker_byte_match':True,'all_71_resources_match':True},
+                'Lifecycle report does not reference its exact final binding: '+name)
+        if name=='diagnostics-validation.json':report.pop('target_binding')
+        else:report['target_binding']=None
+        original_sha=hashlib.sha256((json.dumps(report,indent=2)+'\n').encode()).hexdigest()
+        require(original_sha==reference.get('execution_receipt_sha256')==row.get('execution_receipt_sha256'),
+                'Lifecycle execution receipt changed during target binding: '+name)
+    return {'ok':True,'sha256':digest(root/LIFECYCLE_BINDING),'execution_count':104,
+            'canonical_resource_manifest_sha256':resource_sha,'camera_io':False}
 
 
 def validate_packaging_readiness(root=None,tracked_files=None):
@@ -160,6 +289,13 @@ def validate_packaging_readiness(root=None,tracked_files=None):
     worker=metadata['worker']['code_sha256'];target_ap=metadata['appFw_sha256']
     require(re.fullmatch('[0-9a-f]{64}',worker) and re.fullmatch('[0-9a-f]{64}',target_ap),
             'Packaging readiness: worker/AP identities are missing')
+    sources=metadata['worker'].get('sources',{})
+    require(set(sources)=={'sync_core.c','sync_worker.c','sync_factory.c','languages.c','link.ld'}
+            and all(digest(root/'tools/sd_lut/runtime'/name)==sha for name,sha in sources.items()),
+            'Packaging readiness: worker source files differ from the signed candidate')
+    validate_cp_staging(read('research/sd-lut/2.52/cp-staging-validation.json'),worker,target_ap)
+    field_evidence=validate_cp_field_evidence(root)
+    lifecycle_binding=validate_lifecycle_binding(root,worker,target_ap)
     legacy=read('research/sd-lut/2.52/fixtures/legacy-251-worker.json')
     archived=root/'research/sd-lut/2.52/fixtures/legacy-251-worker.elf'
     require(legacy.get('artifact')==archived.name and legacy.get('bytes')==archived.stat().st_size==169648
@@ -217,6 +353,9 @@ def validate_packaging_readiness(root=None,tracked_files=None):
     return {'schema':'a7cr-252-packaging-readiness-v1','ok':True,
             'required_files':sorted(RESEARCH_REQUIRED_FILES),'tracked_inventory_checked':True,
             'worker_code_sha256':worker,'dat_sha256':TARGET_SHA,'target_appFw_sha256':target_ap,
+            'worker_sources':sources,
+            'cp_field_evidence':field_evidence,
+            'lifecycle_binding':lifecycle_binding,
             'reviews':reviews,'validation':validation,'camera_io':False,'hardware_acceptance':'pending'}
 
 
@@ -294,6 +433,53 @@ def validate_retry(report,worker_sha,target_ap):
             and report.get('wait_ms')==1000,'Retry bound differs from the reviewed 31 attempts / 30 waits')
 
 
+def validate_cp_staging(report,worker_sha,target_ap):
+    validate_scope(report,worker_sha,CP_SCHEMA,'CP staging')
+    validate_cases(report,CP_CASES,'CP staging')
+    binding=report.get('target_binding') or {}
+    require(binding.get('appFw_sha256')==target_ap and binding.get('worker_byte_match') is True
+            and binding.get('all_71_resources_match') is True,'CP staging is not bound to target DAT')
+    require(report.get('case_count')==37 and report.get('legacy_251_elf_sha256')==PREVIOUS_ELF_SHA
+            and report.get('legacy_251_code_sha256')==PREVIOUS_CODE_SHA
+            and report.get('legacy_recompiled') is False
+            and report.get('code_matches_published_AP') is True,
+            'CP regression must reproduce the modeled failure using the exact archived 2.51 worker')
+    for case in report['cases']:
+        name=case['name'];result=case.get('result') or {};diagnostic=case.get('diagnostic') or {}
+        calls=case.get('cp_directory_calls')
+        require(type(calls) is int and calls>=0,'CP directory call evidence is missing')
+        if name.startswith('legacy251_'):
+            require(result.get('status')==-147 and diagnostic.get('failure_stage')==10
+                    and diagnostic.get('failure_target')==70 and calls>0
+                    and diagnostic.get('rollback_status')==diagnostic.get('restore_mount_status')==0,
+                    'Archived 2.51 did not reproduce stage_files target 70 / -147')
+            continue
+        require(calls==0,'Fixed worker still depends on CP directory operations')
+        if name.startswith(('v6_','v7_')):
+            changed=71 if '_all71_' in name else 1 if '_cp_only_' in name else 70
+            require(result.get('status')==0 and result.get('changed')==changed
+                    and case.get('cp_file_barriers_preserved') is True,
+                    'CP directory rejection must preserve all expected updates and file barriers')
+        elif name.startswith('usr_stage_'):
+            require(result.get('status')==-147 and diagnostic.get('failure_stage')==10
+                    and diagnostic.get('failure_target')==70 and diagnostic.get('rollback_status')==0,
+                    'Required /usr staging directory failure was ignored')
+        elif name.startswith('cp_file_'):
+            retained=name=='cp_file_fsync_always_retains_journal'
+            require(result.get('status')==(-125 if retained else -148)
+                    and diagnostic.get('primary_status')==-148 and diagnostic.get('failure_stage')==11
+                    and diagnostic.get('failure_target')==70
+                    and diagnostic.get('rollback_status')==(-125 if retained else 0)
+                    and case.get('journal_retained') is retained,
+                    'CP file barrier failure or recovery evidence differs')
+        else:
+            require(name.startswith('power_cut_') and result.get('status')==-130
+                    and diagnostic.get('initial_recovery_status')==0
+                    and case.get('power_cut') is True and case.get('recovery_without_BIN') is True
+                    and case.get('committed_state_kept') is (name=='power_cut_committed_then_recovery'),
+                    'CP interrupted transaction did not recover its exact prior or committed state')
+
+
 def validate_previous_compatibility(report,worker_sha,version='2.51'):
     number=version.replace('.','');identity=HISTORICAL[version]
     require(report.get('schema')==f'a7cr-{number}-252-journal-compatibility-v1'
@@ -345,6 +531,7 @@ def validate_preflight(report,commit,worker_sha):
     validate_diagnostics(report['diagnostics_validation'],worker_sha)
     validate_startup(report['startup_validation'],worker_sha,audit['target_appFw_sha256'])
     validate_retry(report['retry_validation'],worker_sha,audit['target_appFw_sha256'])
+    validate_cp_staging(report['cp_staging_validation'],worker_sha,audit['target_appFw_sha256'])
     for version,identity in HISTORICAL.items():
         key=version.replace('.','')
         validate_previous_compatibility(report[f'previous_{key}_compatibility'],worker_sha,version)
@@ -438,7 +625,7 @@ def upload_and_publish(output,files,commit,notes,previous):
     require(api(f'repos/{REPO}/git/ref/tags/{TAG}')['object']=={'sha':commit,'type':'commit',
             'url':f'https://api.github.com/repos/{REPO}/git/commits/{commit}'},'Created tag points elsewhere')
     payload={'tag_name':TAG,'target_commitish':commit,
-             'name':'A7CR 2.52 — observable startup and bounded SD readiness retries',
+             'name':'A7CR 2.52 — CP staging fix and SD startup recovery',
              'body':notes,'draft':True,'prerelease':True,'make_latest':'false'}
     request=Path(output)/'release-create.json'
     request.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -521,7 +708,8 @@ def main(output,preflight):
                         ('ci-compatibility-250-252.json',preflight/'compatibility-250-252.json'),
                         ('ci-compatibility-251-252.json',preflight/'compatibility-251-252.json'),
                         ('ci-startup-validation.json',preflight/'startup-validation.json'),
-                        ('ci-retry-validation.json',preflight/'retry-validation.json')]:
+                        ('ci-retry-validation.json',preflight/'retry-validation.json'),
+                        ('ci-cp-staging-validation.json',preflight/'cp-staging-validation.json')]:
         shutil.copyfile(source,evidence/name)
     for name in ['pytest.xml','pytest.stdout.txt','pytest.stderr.txt']:
         shutil.copyfile(preflight/name,evidence/('linux-'+name))
@@ -533,6 +721,7 @@ def main(output,preflight):
              'previous_251_compatibility':preflight_report['previous_251_compatibility'],
              'startup_validation':preflight_report['startup_validation'],
              'retry_validation':preflight_report['retry_validation'],
+             'cp_staging_validation':preflight_report['cp_staging_validation'],
              'packaging_readiness':packaging,
              'previous_releases':previous,
              'camera_io':False,'hardware_acceptance':'pending','app_version':'1.1.0-rc4','app_assets_changed':False}

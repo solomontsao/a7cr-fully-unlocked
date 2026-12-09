@@ -19,7 +19,7 @@ PINNED={'2.47':('4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bd
 PINNED['2.51']=('c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c','f0f1efb7c7ac1b22da343ec4ef8442a89c81adbda38450c8218e022924672385')
 
 # Pinned only after the final 2.52 container and plaintext were fully validated.
-PINNED['2.52']=('31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93','a1fbd9914801a982191bb84da365fda5b7721de3b06e1a7403083a86f5595d6e')
+PINNED['2.52']=('a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3','1bbdfbe5687e8cccd0c0db991f06f18aa644d0420e4081ef38a1b041feb6bf73')
 
 def extract(dat,output):
     dat,output=Path(dat),Path(output)

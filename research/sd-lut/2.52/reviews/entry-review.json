@@ -4,10 +4,11 @@
   "date": "2026-12-09",
   "reviewer": "sd_entry",
   "independent_review_subjects": [
-    "worker lifecycle",
-    "filesystem emulator",
+    "worker lifecycle and CP stage directory ownership",
+    "filesystem emulator and failure injection",
     "schema-2 parser",
-    "diagnostic documentation"
+    "diagnostic documentation",
+    "actual final AP layout and Sony SD wrapper instructions"
   ],
   "self_implemented_subjects": [
     "pthread factory",
@@ -15,17 +16,20 @@
     "startup decoder",
     "factory harness"
   ],
-  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
-  "worker_code_bytes": 25185,
+  "worker_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
+  "worker_code_bytes": 25133,
+  "target_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+  "dat_sha256": "a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+  "dat_bytes": 1140252120,
   "source_sha256": {
-    "tools/sd_lut/runtime/sync_worker.c": "ef09931a90eea9e843174ff8b0c6c76da24726aa1834fd5f3efb51d935d9e035",
-    "tools/sd_lut/runtime/emulate.py": "8d03995267c2f57958bff7f4a5b3e03653750c0181833e23a7568fbcfbe43ea5",
+    "tools/sd_lut/runtime/sync_worker.c": "8816921aabfe9a02b7cc45b9733a458d45f4857eb8b87b8c5e8b6688034b1b47",
+    "tools/sd_lut/runtime/emulate.py": "2a1568b9f197024f6fcfa0bd96a8a8efdd4ebbb4cd902b0fc334548fc2b6ebe6",
     "tools/sd_lut/diagnostics.py": "8222d66a8c6744226184ae754fa5c5482ab0beeb8f25b3530aa3697a58e06053",
     "scripts/verify_sd_startup.py": "b9e1d061b7ccc292d78e18c469c0665b5ed78a9b1fdf6b242a0ff36185998fb5",
     "tests/test_sd_startup.py": "05d5e4b7ed3ac4f7e3437f4c0834bf271797466d4ae461df7f6e7c734a319837",
     "tests/test_sd_diagnostics_252.py": "96fe3b0aaf110b1b92da7b34a3a01c8caf11284af4c733ee39a1e79cd68b0f69",
-    "docs/SD-DIAGNOSTICS.zh-CN.md": "e3217933bb30d6ad84759720d8b4b66e59880c3928d57a941ab67bc5a0749832",
-    "docs/FIRMWARE-2.52-SD.zh-CN.md": "0c65f9377b55332d0874267c698f902a4b06cc8acee551cb50fd68e971dff07a",
+    "docs/SD-DIAGNOSTICS.zh-CN.md": "0250b3c7cb5ffe71a65f81c62e160227e68371c008993242dd5e380124519f77",
+    "docs/FIRMWARE-2.52-SD.zh-CN.md": "b3f87b0e9688ceba3b0aa76d15fedebb7c7c46e84151310f8c5e64d681a51cab",
     "tools/sd_lut/runtime/sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
     "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
     "tools/sd_lut/runtime/build.py": "67d2b7b181a942f8eb5fdbf27bd7c52d90111bc5b66a817b55756f1d431a503b",
@@ -37,38 +41,63 @@
     "tests/test_sd_factory_integration.py": "bd8a035a07b9261c60d9f9684e558e72a772d01a9a2f4182ff653d0800ec11ad",
     "tests/test_sd_startup_format.py": "11d258bcd2d2783ed8059f0a1839c51226f0ae7a84671e8ce5c172dadac3c045",
     "scripts/inspect_sd_diagnostics.py": "4c2fc8b13a7f5c424f991f9003d89f9945fe4acd474b2c875d40255c6aa087fb",
-    "research/sd-lut/2.52/build-report.json": "4c43315f7fa1385311d38a38752347dafa2c059a9fff0343e77e429c5f7f8156",
-    "research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py": "6cc49de3d9775dac7bc14ee815cedb06f8981d2a17aa3aa41501d745cf5dc7cc",
-    "research/sd-lut/2.52/validation/AP-SPACE-SD-ABI.zh-CN.md": "97315cdcfca41753414a6e42e9986894c79af4f5d900dcaac3d7821f7d981712",
-    "research/sd-lut/2.52/validation/ap-space-sd-abi.json": "82a7f9b0890e5f0867a1eae4c09da7aa83686d196593b345d0af72a12bd269dd",
-    "research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json": "c56ba3dee40685d0bc2fc8fc5ed85860f380857909a0ba57b331a73ed6bbfdb2"
+    "research/sd-lut/2.52/build-report.json": "ea01e2eb56a71f90ea3499ed7b0a5eb3feb97c24e3e90eef4b6caac6610a2370",
+    "research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py": "3cfef0210faeed869e900e00d41378de4c349e7a0e4aa3ce3754f2259ab53ff9",
+    "research/sd-lut/2.52/validation/AP-SPACE-SD-ABI.zh-CN.md": "b367acd4292fc0a88da7256b7cb9d45bbe9f90443602087ced4f8ef6b911ba4c",
+    "research/sd-lut/2.52/validation/ap-space-sd-abi.json": "98ab015c919ad0f492e6dc234a1b558e33dd8dabf1f0f41faf51077aca1c0fdb",
+    "research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json": "f902db4c2772adb76bd429fd7732751d124ba8fd12544662237e578ce7cde697",
+    "scripts/verify_sd_startup_252.py": "f1b6e40426464c1bb7318e33bcfa2710aa689658a31fb85e40a264ec4a2bd0a7",
+    "tests/test_sd_startup_252.py": "7b3b521b5b14a598086c00d0f1b03cebbe4ac487f65a6636734b5d839b003874",
+    "tests/test_sd_diagnostics_format.py": "a5f180e108acc2eaaad18378248e379c0538d78d6b3485e8e5ef50cecfa67522",
+    "scripts/verify_sd_cp_staging.py": "a4a3f7b7eb8a66fb388de0e68da533cbda083f92eaa97961e53c45f2deedf966",
+    "tests/test_sd_cp_staging.py": "64285996ebaef2715125875f570da3680394171900b8a184e710e954f5194ed4",
+    "research/sd-lut/2.52/startup-validation.json": "a01e2e8cf1bde47f4c4ce87b05be7bc9b10baf7ca7db8bf6f116c3c2d8b02ae6",
+    "research/sd-lut/2.52/cp-staging-validation.json": "40a6cae5a959677aa5711d527006736935a1d1ef4a08c062f3c6a78735608a01",
+    "research/sd-lut/2.52/validation/cp-field-evidence/MANIFEST.json": "e560d130caa59edd0ef5d1c4113e96be8374cec58e3a6f2655e41961d7e5dedb",
+    "research/sd-lut/2.52/validation/cp-field-evidence/README.md": "379a86265d439c5e8ce189d81a911ef6bd0cc6324e29a8ad2ea83a1201825cd0",
+    "research/sd-lut/2.52/field-report-251-cp-original.zh-CN.md": "62108612543150214daa7bcfde5f0abd8e6774f80dde92a6323181ca3857e53b"
   },
   "test_runs": [
     {
-      "command": "python -m pytest -q tests/test_sd_factory.py tests/test_sd_factory_integration.py tests/test_sd_startup_format.py tests/test_sd_startup.py tests/test_sd_diagnostics_252.py tests/test_sd_startup_252.py tests/test_sd_diagnostics_format.py",
-      "passed": 193,
+      "command": "python -m pytest -q tests/test_sd_factory.py tests/test_sd_factory_integration.py tests/test_sd_startup_format.py tests/test_sd_startup.py tests/test_sd_diagnostics_252.py tests/test_sd_startup_252.py tests/test_sd_diagnostics_format.py tests/test_sd_cp_staging.py",
+      "passed": 197,
       "failed": 0,
-      "seconds": 9.95,
+      "skipped": 0,
+      "seconds": 19.15,
       "exit_code": 0,
-      "compiled_worker_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
-      "scope_note": "This broad run preceded the last parser-only zero-attempt/success constraint; the final120-test follow-up below validates that delta. C code is unchanged."
+      "compiled_worker_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
+      "compiled_worker_bytes": 25133,
+      "crc_acceleration": false,
+      "internal_named_case_counts": {
+        "lifecycle": 32,
+        "factory": 34,
+        "cp_staging": 37
+      },
+      "junit_sha256": "1c2fbeb6f671ebea16ed1edea9aace91af04b8dcf3076d6084ff3f01d8672d32",
+      "scope_note": "Final post-CP C was compiled once by this pytest session. Internal named cases execute inside the counted pytest tests, so their counts are not added to 197."
     },
     {
-      "command": "python -m pytest -q tests/test_sd_factory.py",
-      "passed": 32,
+      "command": "scripts.verify_sd_startup_252.exercise(final_elf, published251_resources, ap=final_ap, accelerate_crc=False)",
+      "passed": 34,
       "failed": 0,
-      "seconds": 0.77,
-      "exit_code": 0,
-      "purpose": "After adding explicit no SDK/sleep/remount/fsync and fixed O_NONBLOCK|O_NOFOLLOW startup path assertions"
+      "seconds": 19.189,
+      "compiled_worker_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
+      "actual_final_ap_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+      "worker_handoffs": 6,
+      "all_71_actual_resources_byte_pinned": true,
+      "final_target_reextraction_exactly_matches_executed_inputs": true,
+      "report": "startup-validation.json"
     },
     {
-      "command": "python -m pytest -q tests/test_sd_diagnostics_252.py tests/test_sd_diagnostics_format.py tests/test_sd_startup.py",
-      "passed": 120,
+      "command": "python research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py --base-ap <251-AP> --ap <final252-AP> --worker-elf <final252-ELF> --output <new-output>",
+      "passed": 28,
       "failed": 0,
-      "seconds": 3.83,
-      "exit_code": 0,
-      "purpose": "Final parser zero-attempt/success contract and real compiled worker snapshot compatibility",
-      "compiled_worker_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8"
+      "actual_final_ap_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+      "reports": [
+        "validation/ap-space-sd-abi.json",
+        "validation/sony-sd-wrapper-execution.json"
+      ],
+      "scope_note": "Actual final AP wrappers/error mapper; only imported Fsys calls modeled. No production patcher import."
     }
   ],
   "closed_findings": [
@@ -77,7 +106,8 @@
       "initial_observation": "Intermediate phase 5..14 snapshots incorrectly kept changed_targets=0 after preflight found changes.",
       "fix": "phase() copies c->changed to diagnostic offset52 before snapshot.",
       "verification": "staged_snapshot_before_commit now asserts changed_targets=71 and passed in the 32-case lifecycle exercise.",
-      "status": "closed"
+      "status": "closed",
+      "current_confirmation": "The final d51e worker/parser was independently rerun in the 197-passed suite; the described invariant remains covered."
     },
     {
       "id": "finished-attempt-sentinel",
@@ -95,14 +125,16 @@
           "reason": "A finished worker needs its completed attempt result"
         }
       ],
-      "status": "closed"
+      "status": "closed",
+      "current_confirmation": "The final d51e worker/parser was independently rerun in the 197-passed suite; the described invariant remains covered."
     },
     {
       "id": "original-rw-wording",
       "initial_observation": "Comment implied all sleeps hold /usr read-only, although restoring an originally rw mount correctly leaves rw.",
       "fix": "Comment states temporary writable remounts are removed and original ro/rw state is restored.",
       "verification": "readonly_mount_waits and rw_mount_waits passed; user guide describes original state restoration.",
-      "status": "closed"
+      "status": "closed",
+      "current_confirmation": "The final d51e worker/parser was independently rerun in the 197-passed suite; the described invariant remains covered."
     },
     {
       "id": "zero-attempt-success",
@@ -136,7 +168,21 @@
           "reason": "A successful worker requires a validated BIN and mount"
         }
       ],
-      "status": "closed"
+      "status": "closed",
+      "current_confirmation": "The final d51e worker/parser was independently rerun in the 197-passed suite; the described invariant remains covered."
+    },
+    {
+      "id": "cp-stage-directory-ownership",
+      "initial_observation": "The historical target70 stage called /usr directory sync and then /cp directory sync although both CP backup and stage paths are under /usr/share/app. Either call can produce the same -147 diagnostic.",
+      "fix": "Use only app_directory_sync for sidecar persistence, keeping CP in-place file fsync/close/readback and every necessary /usr directory/journal barrier.",
+      "verification": {
+        "legacy_251_negative_controls": 6,
+        "independent_new_worker_fault_probes": 11,
+        "owner_cp_cases_independently_executed": 37,
+        "exact_cp_commit_restore_branch_source_unchanged": true
+      },
+      "status": "closed",
+      "qualification": "The exact filesystem syscall or errno of the reported device run is unknown; no claim of physical storage persistence."
     }
   ],
   "verified_invariants": [
@@ -149,9 +195,15 @@
     "Startup64B offsets, stages, CRC, failure cause and post-attempt gate wording match code and docs.",
     "Factory missing-symbol/init/detach/stack/create failures release for a later hook; successful create remains latched despite destroy failure.",
     "CAS loser performs no diagnostic I/O, including while winner is paused during snapshot write.",
-    "Old once nonzero does not affect new dedicated startup allocation."
+    "Old once nonzero does not affect new dedicated startup allocation.",
+    "CP backup/stage reside under /usr/share/app; /usr sidecar and journal directory fsync barriers remain mandatory.",
+    "CP payload pwrite offsets stay in [0x8008,0x9c9a), with the existing 8-byte header and filename/inode/length preserved.",
+    "CP commit and rollback keep file fsync, close and full-window readback; errors remain fatal and recovery failure retains the journal."
   ],
   "actual_ap_patch_check": {
+    "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+    "appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+    "changed_bytes": 23713,
     "patched_ap_ranges": [
       [
         "0xa0",
@@ -174,109 +226,231 @@
         "0x3e9e000"
       ]
     ],
+    "only_allowed_ranges_changed": true,
     "external_branches": [
       [
         "0x3e958b8",
-        "0x3e971a8"
+        "0x3e9719c"
       ],
       [
         "0x3e959cc",
-        "0x3e971a8"
+        "0x3e9719c"
       ]
     ],
     "startup_memory": {
-      "state_address": "0x98a1f00",
-      "state_bytes": 256,
-      "original_memory_end": "0x98a1ed0",
-      "extended_memory_end": "0x98a2000",
+      "address": "0x98a1f00",
+      "bytes": 256,
+      "alignment_gap_bytes": 48,
+      "additional_p_memsz_bytes": 304,
       "p_memsz_file_offset": "0xa0",
       "p_memsz_before": "0x46ea7b8",
       "p_memsz_after": "0x46ea8e8",
-      "additional_bytes": 304,
-      "loader_zero_initialized": true,
-      "original_sections_unchanged": true,
+      "original_end": "0x98a1ed0",
+      "extended_end": "0x98a2000",
+      "outside_all_original_allocated_sections": true,
       "same_final_4k_page": true,
-      "file_size_unchanged": true
+      "p_filesz_and_other_program_headers_unchanged": true,
+      "zero_initialization_basis": "ELF PT_LOAD p_memsz exceeds p_filesz; actual Sony loader acceptance remains hardware-pending."
     },
-    "thread_factory_abi_preserved": true,
-    "language_table_bytes_preserved": true,
     "legacy_250_worker_bytes_preserved": true,
-    "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
-    "appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+    "existing_251_worker_replaced_not_zero_cave": true,
+    "actual_native_hook_execution_cases": [
+      {
+        "name": "hook_0_slide_0_worker_handoff",
+        "state": {
+          "gate": 1,
+          "attempts": 1
+        },
+        "created_threads": 1,
+        "registers_preserved": true,
+        "worker_handoff": true
+      },
+      {
+        "name": "hook_0_slide_40000000_worker_handoff",
+        "state": {
+          "gate": 1,
+          "attempts": 1
+        },
+        "created_threads": 1,
+        "registers_preserved": true,
+        "worker_handoff": true
+      },
+      {
+        "name": "hook_1_slide_0_worker_handoff",
+        "state": {
+          "gate": 1,
+          "attempts": 1
+        },
+        "created_threads": 1,
+        "registers_preserved": true,
+        "worker_handoff": true
+      },
+      {
+        "name": "hook_1_slide_40000000_worker_handoff",
+        "state": {
+          "gate": 1,
+          "attempts": 1
+        },
+        "created_threads": 1,
+        "registers_preserved": true,
+        "worker_handoff": true
+      }
+    ],
     "camera_io": false
   },
-  "actual_ap_hook_cases": [
-    {
-      "slide": "0x0",
-      "state": {
-        "gate": 1,
-        "attempts": 1
+  "ap_space_sdk_followup": {
+    "ok": true,
+    "target_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+    "worker_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
+    "changed_bytes": 23713,
+    "wrapper_cases_passed": 28,
+    "all_four_wrappers_identical_to_251": true,
+    "production_patcher_imported": false,
+    "old_cave_zero_assumption_used": false,
+    "reports": [
+      "validation/ap-space-sd-abi.json",
+      "validation/sony-sd-wrapper-execution.json"
+    ],
+    "hardware_acceptance": "pending"
+  },
+  "cp_field_evidence": {
+    "public_archive": "validation/cp-field-evidence/",
+    "manifest_sha256": "e560d130caa59edd0ef5d1c4113e96be8374cec58e3a6f2655e41961d7e5dedb",
+    "original_device_log_received": false,
+    "reported_log_reconstructed_sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e",
+    "meaning": "Reconstructed bytes match the MD report hash; this is internal report consistency, not independent proof of camera provenance.",
+    "legacy251_negative_controls": 6,
+    "negative_control_result": "Both /usr and /cp directory open/fsync/close failures independently yield stage10/target70/-147; /usr-first failure skips /cp by short-circuit evaluation.",
+    "independent_candidate_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
+    "independent_probe_count": 11,
+    "independent_probes": [
+      {
+        "name": "cp_directory_open_unsupported",
+        "ok": true,
+        "status": 0,
+        "cp_directory_calls": 0
       },
-      "thread_created": true,
-      "old_once_unchanged": true
-    },
-    {
-      "slide": "0x40000000",
-      "state": {
-        "gate": 1,
-        "attempts": 1
+      {
+        "name": "cp_directory_fsync_unsupported",
+        "ok": true,
+        "status": 0,
+        "cp_directory_calls": 0
       },
-      "thread_created": true,
-      "old_once_unchanged": true
-    }
-  ],
+      {
+        "name": "cp_directory_close_unsupported",
+        "ok": true,
+        "status": 0,
+        "cp_directory_calls": 0
+      },
+      {
+        "name": "usr_directory_open_still_required",
+        "ok": true,
+        "status": -147
+      },
+      {
+        "name": "usr_directory_fsync_still_required",
+        "ok": true,
+        "status": -147
+      },
+      {
+        "name": "usr_directory_close_still_required",
+        "ok": true,
+        "status": -147
+      },
+      {
+        "name": "cp_file_fsync_still_required",
+        "ok": true,
+        "status": -148,
+        "rollback_status": 0
+      },
+      {
+        "name": "cp_file_close_still_required",
+        "ok": true,
+        "status": -148,
+        "rollback_status": 0
+      },
+      {
+        "name": "cp_file_read_still_required",
+        "ok": true,
+        "status": -148,
+        "rollback_status": 0
+      },
+      {
+        "name": "persistent_cp_fsync_failure_retains_journal",
+        "ok": true,
+        "status": -125,
+        "rollback_status": -125,
+        "journal_retained": true
+      },
+      {
+        "name": "partial_cp_powercut_restored_with_file_sync",
+        "ok": true,
+        "status": -130,
+        "order": {
+          "pwrite": 2091,
+          "file_fsync": 2092,
+          "close": 2093,
+          "readback": 2095,
+          "cleanup": 2098
+        }
+      }
+    ],
+    "durability_reasoning": [
+      "CP staging creates only /usr sidecars; their file fsync and /usr directory sync remain.",
+      "/cp filename/inode/length are not created, renamed, removed or expanded; CP writes stay within the existing fixed payload window.",
+      "The removed /cp directory sync ran before any CP pwrite, so was not a barrier for subsequent CP data changes.",
+      "CP commit and restoration keep pwrite, file fsync, close and readback; failure paths remain fatal and recovery journal is retained when recovery fails."
+    ],
+    "filesystem_contract_sources": [
+      {
+        "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+        "claim": "File fsync covers modified file data and metadata; separate directory fsync is needed for changed directory entries."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/pwrite.2.html",
+        "claim": "pwrite writes at a specified file offset and can return short counts."
+      }
+    ],
+    "proves_physical_power_loss_durability": false
+  },
+  "final_freeze_review": {
+    "worker_changed_for_cp_fix_since_previous_candidate": true,
+    "factory_source_unchanged_since_prior_review": true,
+    "final_dat_document_identity": "a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+    "base_dat_document_identity": "c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+    "document_identity_matches_build_report": true,
+    "dat_bytes_independently_rehashed_in_this_followup": true,
+    "reviewed_doc_contracts": [
+      "Startup64B offsets, failure phase and intended post-attempt gate wording",
+      "Schema2 stages and finite waiting budget",
+      "CP sidecar directory ownership and preserved file fsync/readback",
+      "Final DAT identity and pending hardware scope",
+      "Portable one-line CP evidence commands and exact MANIFEST.json case"
+    ],
+    "cli_docstring_versions": "2.51/2.52",
+    "blocking_findings": []
+  },
+  "superseded_pre_cp_candidate": {
+    "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+    "worker_code_bytes": 25185,
+    "appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
+    "dat_sha256": "31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93",
+    "test_run_pass_counts": [
+      193,
+      32,
+      120
+    ],
+    "status": "Superseded by the CP staging repair. These historical tests are not relabeled as final d51e results."
+  },
   "blocking_findings": [],
   "camera_io": false,
   "hardware_acceptance": "pending",
   "limitations": [
     "ARM64 instructions execute in Unicorn; Linux calls, Sony calls, pthread scheduling and waits are modeled.",
-    "The exact AP patch is checked in memory; the Sony dynamic loader has not yet been observed mapping the extended PT_LOAD on hardware.",
-    "This review uses synthetic71 resources for unit tests; root owns independent real71-resource execution and signed DAT/reconstruction acceptance.",
-    "No camera installation, physical SD access, cold-start timing, menu cache, photography, power-cut persistence or full recovery was tested.",
-    "Field-report BIN identity is unavailable in full; locally found default BIN is not assumed to be the reported failing BIN.",
-    "The three field hypotheses are not claimed as an exhaustive or proven single hardware root cause."
-  ],
-  "final_freeze_review": {
-    "c_code_unchanged": true,
-    "changed_reviewed_files": [
-      {
-        "path": "tools/sd_lut/diagnostics.py",
-        "before": "6516adf332bd45a9e5c1d0775a0c662b4c9935aaf44e47d424498190157b13a5",
-        "after": "8222d66a8c6744226184ae754fa5c5482ab0beeb8f25b3530aa3697a58e06053"
-      },
-      {
-        "path": "tests/test_sd_diagnostics_252.py",
-        "before": "66648166c71e892923d41d750912f51e97541035bd3478c7ab50e7aa59a6b8f2",
-        "after": "96fe3b0aaf110b1b92da7b34a3a01c8caf11284af4c733ee39a1e79cd68b0f69"
-      },
-      {
-        "path": "docs/FIRMWARE-2.52-SD.zh-CN.md",
-        "before": "690a8899611c2f268b6dfe5ad7bce47aad8c1414037b46ac2e286c7da5ce5744",
-        "after": "0c65f9377b55332d0874267c698f902a4b06cc8acee551cb50fd68e971dff07a"
-      }
-    ],
-    "final_dat_document_identity": "31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93",
-    "base_dat_document_identity": "c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
-    "document_identity_matches_build_report": true,
-    "dat_bytes_independently_rehashed_in_this_followup": false,
-    "cli_docstring_versions": "2.51/2.52",
-    "blocking_findings": []
-  },
-  "ap_space_sdk_followup": {
-    "ok": true,
-    "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
-    "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
-    "changed_bytes": 23775,
-    "wrapper_cases_passed": 28,
-    "all_four_wrappers_identical_to_251": true,
-    "production_patcher_imported": false,
-    "old_cave_zero_assumption_used": false,
-    "incorrect_base_rejected_without_output": true,
-    "reports": [
-      "validation/ap-space-sd-abi.json",
-      "validation/sony-sd-wrapper-execution.json"
-    ],
-    "hardware_acceptance": "pending",
-    "scope": "Actual final AP wrapper/error-mapper instructions with imported Fsys calls modeled; final ELF code-byte binding and independent memory/diff assertions. No C/DAT changes."
-  }
+    "ELF zero initialization is specified and emulated; actual Sony loader acceptance of this final PT_LOAD extension is not observed.",
+    "The 34 final-AP factory cases use byte-pinned actual71 resources; other unit and CP probes use synthetic71 resources. These scopes are distinct.",
+    "No camera installation, physical SD access, cold-start timing, menu cache, photography, physical power-cut persistence or complete device recovery was tested.",
+    "The supplied MD fields reconstruct to its reported log SHA, but no separate original log or actual failing BIN was received.",
+    "Removing the misplaced /cp directory sync does not identify the exact failing syscall in the original device run; the same -147 also has /usr failure causes."
+  ]
 }

@@ -1,0 +1,220 @@
+{
+  "schema": "a7cr-field-report-log-reconstruction-v1",
+  "ok": true,
+  "origin": "Reconstructed bytes from supplied Markdown plus schema1 SD constants; not an independently obtained original device log.",
+  "report_file_sha256": "62108612543150214daa7bcfde5f0abd8e6774f80dde92a6323181ca3857e53b",
+  "bytes": 256,
+  "reported_log_sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e",
+  "reconstructed_log_sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e",
+  "exact_sha_match": true,
+  "reported_fields": [
+    "firmware0x251",
+    "flags7",
+    "final/primary-147",
+    "recovery/rollback/restore0",
+    "stage10 target70 changed71",
+    "v7 136026 CRCf7109ffe driveA",
+    "capacity1024/59690/29579/186512/74",
+    "mount0xc11/0xc11",
+    "all18 stages"
+  ],
+  "schema_inferred_fields": {
+    "magic": "A7CSDG01",
+    "schema": 1,
+    "length": 256,
+    "sink": 0,
+    "sd_open": 0,
+    "sd_write": 2147483647,
+    "sd_close": 2147483647,
+    "reserved216_251": "all zero",
+    "record_crc32": "d3c07bc8"
+  },
+  "independent_original_log_received": false,
+  "proves_camera_provenance": false,
+  "conclusion": "The bytes reconstructed from the report match the SHA stated by the report.",
+  "decoder": {
+    "ok": true,
+    "record_valid": true,
+    "schema_version": 1,
+    "record_bytes": 256,
+    "record_sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e",
+    "firmware_bcd": "0x00000251",
+    "firmware_version": "2.51",
+    "flags": {
+      "raw": 7,
+      "valid_bin": true,
+      "mount_known": true,
+      "worker_finished": true
+    },
+    "transaction_ok": false,
+    "final_status": -147,
+    "primary_status": -147,
+    "initial_recovery_status": 0,
+    "rollback_status": 0,
+    "restore_mount_status": 0,
+    "failure_stage": 10,
+    "failure_target": 70,
+    "first_failure": {
+      "stage_id": 10,
+      "stage": "stage_files",
+      "result": -147,
+      "target": {
+        "index": 70,
+        "kind": "cp",
+        "path": "/cp/cpapp-b.bin"
+      }
+    },
+    "changed_targets": 71,
+    "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+    "targets": 71,
+    "bin": {
+      "validated": true,
+      "format_version": 7,
+      "size": 136026,
+      "whole_crc32": "f7109ffe",
+      "drive": "A"
+    },
+    "capacity": {
+      "available": true,
+      "block_size": 1024,
+      "free_blocks": 59690,
+      "required_blocks": 29579,
+      "free_inodes": 186512,
+      "required_inodes": 74
+    },
+    "mount": {
+      "known": true,
+      "original_flags": 3089,
+      "final_flags": 3089
+    },
+    "stages": [
+      {
+        "id": 0,
+        "name": "allocation",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 1,
+        "name": "mount_inspect",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 2,
+        "name": "startup_recovery",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 3,
+        "name": "bin_validate",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 4,
+        "name": "preflight",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 5,
+        "name": "sidecars",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 6,
+        "name": "space_before",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 7,
+        "name": "remount",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 8,
+        "name": "space_after",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 9,
+        "name": "journal_prepare",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 10,
+        "name": "stage_files",
+        "result": -147,
+        "state": "failed"
+      },
+      {
+        "id": 11,
+        "name": "commit_files",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 12,
+        "name": "verify_live",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 13,
+        "name": "commit_marker",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 14,
+        "name": "cleanup",
+        "result": 2147483647,
+        "state": "not_reached"
+      },
+      {
+        "id": 15,
+        "name": "rollback",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 16,
+        "name": "restore_mount",
+        "result": 0,
+        "state": "passed"
+      },
+      {
+        "id": 17,
+        "name": "finished",
+        "result": 0,
+        "state": "passed"
+      }
+    ],
+    "sink": "sd",
+    "sd_io": {
+      "open_result": 0,
+      "write_result": 2147483647,
+      "close_result": 2147483647,
+      "write_result_recorded": false,
+      "close_result_recorded": false
+    },
+    "lifecycle": null,
+    "camera_io": false,
+    "evidence_limits": {
+      "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+      "timing": "Snapshot after transaction exit and the mount-restoration attempt; not a live progress or power-loss log.",
+      "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+      "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+      "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+      "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts."
+    }
+  },
+  "camera_io": false
+}

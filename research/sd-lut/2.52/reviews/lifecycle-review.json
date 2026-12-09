@@ -1,134 +1,150 @@
 {
   "schema": "a7cr-252-multi-agent-cross-review-v1",
   "reviewer": "sd_lifecycle",
-  "reviewed_subsystem": "factory, owned startup state, ELF patch, hook-thread-worker emulator, startup decoder",
+  "review_kind": "Independent entry cross-review plus author CP implementation regressions; CP code independently reviewed by sd_entry",
   "ok": true,
   "blocking_findings": [],
-  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
-  "worker_code_bytes": 25185,
+  "worker_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
+  "worker_code_bytes": 25133,
+  "patched_AP_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
   "source_sha256": {
-    "tools/sd_lut/runtime/sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
-    "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
-    "tools/sd_lut/runtime/build.py": "67d2b7b181a942f8eb5fdbf27bd7c52d90111bc5b66a817b55756f1d431a503b",
-    "tools/sd_lut/runtime/patch_ap_252.py": "3a18b775b8849ed1b729854f91a456614fa35907c8604a4b331b4bf90ed5e293",
-    "tools/sd_lut/runtime/factory_emulate.py": "3680e0d17653482cda620f1258edfc28c854ebfac176611ddec372ae8ab679dc",
-    "tools/sd_lut/startup_diagnostics.py": "65fa1a12543065dedfc15a73ad6e740c23baedd46b517d79100ddc189dda03b5",
-    "scripts/inspect_sd_startup.py": "1388e354cc3a85f5cec1ad3136b3b15a2bcfdce0c4a3926c083245d51fa1801e",
-    "scripts/verify_sd_startup_252.py": "f1b6e40426464c1bb7318e33bcfa2710aa689658a31fb85e40a264ec4a2bd0a7",
-    "tests/test_sd_factory.py": "81bed52d1f8a1b4a11d7b1c75d866bbaa649e095354e0ac02c1c7024e0fc970a",
-    "tests/test_sd_factory_integration.py": "bd8a035a07b9261c60d9f9684e558e72a772d01a9a2f4182ff653d0800ec11ad",
-    "tests/test_sd_startup_252.py": "7b3b521b5b14a598086c00d0f1b03cebbe4ac487f65a6636734b5d839b003874",
-    "tests/test_sd_startup_format.py": "11d258bcd2d2783ed8059f0a1839c51226f0ae7a84671e8ce5c172dadac3c045",
-    "tools/sd_lut/runtime/sync_worker.c": "ef09931a90eea9e843174ff8b0c6c76da24726aa1834fd5f3efb51d935d9e035",
-    "tools/sd_lut/runtime/emulate.py": "8d03995267c2f57958bff7f4a5b3e03653750c0181833e23a7568fbcfbe43ea5",
+    "scripts/verify_sd_cp_staging.py": "a4a3f7b7eb8a66fb388de0e68da533cbda083f92eaa97961e53c45f2deedf966",
+    "scripts/verify_sd_diagnostics.py": "59b87119a5c7daf90d04de023976252666588cf1fc4efbeb599e09df318cc090",
     "scripts/verify_sd_startup.py": "b9e1d061b7ccc292d78e18c469c0665b5ed78a9b1fdf6b242a0ff36185998fb5",
-    "tests/test_sd_startup.py": "05d5e4b7ed3ac4f7e3437f4c0834bf271797466d4ae461df7f6e7c734a319837"
+    "tests/test_sd_cp_staging.py": "64285996ebaef2715125875f570da3680394171900b8a184e710e954f5194ed4",
+    "tests/test_sd_factory_integration.py": "bd8a035a07b9261c60d9f9684e558e72a772d01a9a2f4182ff653d0800ec11ad",
+    "tests/test_sd_startup.py": "05d5e4b7ed3ac4f7e3437f4c0834bf271797466d4ae461df7f6e7c734a319837",
+    "tools/sd_lut/diagnostics.py": "8222d66a8c6744226184ae754fa5c5482ab0beeb8f25b3530aa3697a58e06053",
+    "tools/sd_lut/runtime/build.py": "67d2b7b181a942f8eb5fdbf27bd7c52d90111bc5b66a817b55756f1d431a503b",
+    "tools/sd_lut/runtime/emulate.py": "2a1568b9f197024f6fcfa0bd96a8a8efdd4ebbb4cd902b0fc334548fc2b6ebe6",
+    "tools/sd_lut/runtime/factory_emulate.py": "3680e0d17653482cda620f1258edfc28c854ebfac176611ddec372ae8ab679dc",
+    "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
+    "tools/sd_lut/runtime/patch_ap_252.py": "3a18b775b8849ed1b729854f91a456614fa35907c8604a4b331b4bf90ed5e293",
+    "tools/sd_lut/runtime/sync_factory.c": "798f40bb5bab76f2151aa88a9985d6ca63b75c9baf7f6657117dfa45c67981e2",
+    "tools/sd_lut/runtime/sync_worker.c": "8816921aabfe9a02b7cc45b9733a458d45f4857eb8b87b8c5e8b6688034b1b47",
+    "tools/sd_lut/startup_diagnostics.py": "65fa1a12543065dedfc15a73ad6e740c23baedd46b517d79100ddc189dda03b5"
   },
-  "tests": [
-    {
-      "command": "python -m pytest tests/test_sd_factory.py tests/test_sd_factory_integration.py tests/test_sd_startup_252.py tests/test_sd_startup_format.py tests/test_sd_startup.py -q",
-      "passed": 78,
-      "elapsed_seconds": 9.03,
-      "scope": "Compiled ARM64, synthetic resources; startup release verifier executes actual CRC in six worker handoffs; pthread/Linux/Sony calls modeled"
-    },
-    {
-      "command": "python -m pytest tests/test_sd_startup.py tests/test_sd_runtime.py tests/test_sd_publication_251.py -q",
-      "passed": 114,
-      "elapsed_seconds": 22.08,
-      "scope": "Prior regression run before addition of one further short-write test; worker code same 40b1be49...; compiled ARM64 with test-specific CRC acceleration"
-    },
-    {
-      "command": "verify_sd_startup.exercise on published 2.51 target-fixtures",
-      "passed_cases": 32,
-      "crc_acceleration": true,
-      "scope": "All 71 hash-checked extracted resource files; not the unavailable field BIN"
+  "historical_candidate": {
+    "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+    "status": "Superseded unpublished candidate; earlier receipt must not be used for this worker",
+    "review_archive": {
+      "storage": "local superseded evidence archive; not uploaded to the repository",
+      "base": "firmware-252-evidence",
+      "path": "reviews/lifecycle-review.json"
     }
-  ],
-  "independent_probes": {
-    "artifact": "reviews/entry-order-probes.json",
-    "sha256": "f70439c58671a1932144a377773aa87b6a5782ea03a29264fcb92b4c5c580bd5",
-    "source_AP_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
-    "patched_AP_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
-    "only_allowed_patch_ranges": true,
-    "failure_snapshot_before_release": [
-      {
-        "record_post_gate": 0,
-        "observed_live_gate_before_release": 1,
-        "stage": "create"
-      }
-    ],
-    "actual_patched_hooks": [
-      {
-        "hook": 0,
-        "slide": 0,
-        "actual_patched_AP": true,
-        "one_thread_only": true
-      },
-      {
-        "hook": 1,
-        "slide": 0,
-        "actual_patched_AP": true,
-        "one_thread_only": true
-      },
-      {
-        "hook": 0,
-        "slide": 1073741824,
-        "actual_patched_AP": true,
-        "one_thread_only": true
-      },
-      {
-        "hook": 1,
-        "slide": 1073741824,
-        "actual_patched_AP": true,
-        "one_thread_only": true
-      }
-    ]
+  },
+  "artifacts": {
+    "cp-staging/legacy-251-negative-control.json": {
+      "sha256": "b52eae0401723f3b113ff34c07633d52c6b6aeb1442de35ef8a0fdc6c71ac450"
+    },
+    "cp-staging/current-real-resources-smoke.json": {
+      "sha256": "893681cf4fede634b5a90f5f32643dc88c3880787f07c8db4e83c0801149fd9e"
+    },
+    "reviews/entry-order-probes-cp-staging.json": {
+      "sha256": "0feaa490feaa3909e91fb1abb589c2327db6d3cc719ebc7f42189a2da5cc3e59"
+    },
+    "cp-staging-review/candidate-cp-durability-review.json": {
+      "sha256": "aa7fd9210548e71cddb4d0df210a24cb85d8fea98d349ac8293f97762408de87"
+    }
   },
   "verified_claims": [
     {
-      "claim": "Startup state has a dedicated declared loader-zeroed RW allocation",
-      "evidence": "Actual published AP memory_layout checks: p_memsz extends exactly 304 bytes (48 bytes alignment + 256 bytes state), original allocatable sections end before new state, no PT_LOAD overlap, file length unchanged, extension stays in the same last 4 KiB page."
+      "claim": "Legacy 2.51 has a sufficient reproducible failure path matching the report",
+      "evidence": "Actual archived ELF with byte-exact published code, not recompiled; v6/v7 with /cp directory open=-EINVAL/open=-ELOOP/fsync=-EINVAL each produces -147, stage10, target70, rollback0, mount-restore0, no CP live pwrite and original 71 bytes preserved."
     },
     {
-      "claim": "Failure can retry, success cannot create a duplicate worker",
-      "evidence": "ARM CAS executes in the compiled factory; attr/symbol/create failures reset after final snapshot; success remains gate=1 even when attr_destroy returns an error; second hook and deterministic paused-winner interleavings create one thread."
+      "claim": "New staging uses only the actual /usr/share/app parent",
+      "evidence": "18 new success cases cover v6/v7, all71/CP-only/CP-unchanged and three unavailable /cp-directory policies. Every case reports zero /cp-directory calls and the exact expected transformed resources."
     },
     {
-      "claim": "Failure log precedes release in the compiled instruction path",
-      "evidence": "Independent after_write fault probe observed recorded intended post-gate=0 while actual gate=1, then gate=0 after factory returned; second native hook subsequently created exactly one thread."
+      "claim": "Required transaction barriers were retained",
+      "evidence": "/usr directory open/fsync/close faults at target70 still return -147 and rollback. CP file pwrite, partial-write, fsync, close and readback failures still trigger rollback; repeated CP file-fsync failure retains the journal. Success events keep pwrite->file fsync->close->readback before commit marker."
     },
     {
-      "claim": "Diagnostic failures do not change thread creation and have bounded writes",
-      "evidence": "Open/write/close faults leave one created thread; EINTR and one-byte short writes cause at most four writes per snapshot; open uses O_NONBLOCK and O_NOFOLLOW, no fsync or SD operation on factory path."
+      "claim": "Recovery remains applicable after the directory fix",
+      "evidence": "Four modeled interruption points: CP stage creation, partial CP pwrite, complete CP pwrite before marker, and committed marker. Next worker without BIN restores old bytes or keeps committed bytes as appropriate, removes sidecars and restores mount flags without opening /cp as a directory."
     },
     {
-      "claim": "Both original hooks, register preservation, ASLR and callback handoff are executed",
-      "evidence": "Tests execute native branch/hook/factory and queued real worker under two slides, validate general/vector/status registers, six handoffs in release verifier, v6/v7 integration and late-card success. Independent probe binds hook bytes to the actual patched 2.51 AP."
-    },
-    {
-      "claim": "Startup decoder preserves evidence limits",
-      "evidence": "Independent byte vectors reject corrupt/repaired-inconsistent records; parser reports creation separately from worker success and explicitly notes missing/stale snapshots and intended post-attempt gate."
+      "claim": "Updated addresses remain valid for both hooks",
+      "evidence": "Actual patched AP still restricts changes to allowed ranges, has same size and exact +304-byte RW extension. Both hooks at two slides create one thread; failed-create snapshot is written before gate release and second hook succeeds."
     }
   ],
-  "resolved_review_notes": [
-    {
-      "id": "R1",
-      "finding": "Worker wait comment implied /usr must always be ro",
-      "resolution": "Clarified that original ro/rw state is restored; original rw remains rw. Both cases have compiled-worker tests."
-    },
-    {
-      "id": "R2",
-      "finding": "Mid-stage changed_targets remained zero after successful preflight",
-      "resolution": "Worker phase snapshot now copies c->changed; commit-stage fixture asserts all expected changed targets."
-    }
-  ],
-  "limits": [
-    "No camera, physical card, USB, driver, or host mount operation was performed.",
-    "Unicorn maps zeroed memory; actual Sony ELF loader behavior is statically audited, not executed on a camera.",
-    "pthread scheduling and filesystem/Sony interfaces are modeled. Deterministic interleaving is not a stress test of the physical scheduler.",
-    "Waiting budget counts requested nanosleeps and cannot bound a blocking Sony call.",
-    "The report does not establish physical hook reachability on cold boot, UI labels, image output, capture or power-loss persistence."
+  "evidence_boundaries": [
+    "The Markdown contains a decoder result rather than the raw physical log and cannot distinguish /usr directory failure from /cp open/fsync/close failure in the combined -147 branch.",
+    "No claim is made that every FAT directory fsync fails. Directory capability is explicitly modeled.",
+    "The archived/current workers execute actual ARM64 instructions. Linux/Sony interfaces and scheduler remain modeled.",
+    "PowerCut preserves completed model writes, not torn flash sectors or physical filesystem persistence.",
+    "No camera, USB driver, host mount or physical SD-card operation was performed.",
+    "Final CP37, retry32 and diagnostics35 receipts execute actual ARM64 CRC without acceleration on actual extracted resource bytes. CP37 includes six actual archived-2.51 negative controls, explicitly identified per case.",
+    "Final AP and all 71 resources were verified byte-for-byte against executed candidates after the runs; the final DAT was independently SHA-256 checked against the delivered candidate.",
+    "No hardware acceptance is claimed: physical boot reachability, Sony SDK timing, filesystem durability, UI and capture remain pending."
   ],
   "camera_io": false,
-  "hardware_acceptance": "pending"
+  "hardware_acceptance": "pending",
+  "reviewed_subsystem": "entry/factory cross-review; CP staging fix, bounded retry, and diagnostics final actual-CRC verification",
+  "final_DAT_sha256": "a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+  "final_AP_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+  "preliminary_validation": [
+    {
+      "command": "python -m pytest tests/test_sd_cp_staging.py tests/test_sd_startup.py tests/test_sd_runtime.py tests/test_sd_publication_251.py tests/test_sd_factory_integration.py -q",
+      "passed": 123,
+      "elapsed_seconds": 32.16,
+      "scope": "Compiled actual ARM64, synthetic resource fixtures, test-specific CRC acceleration"
+    },
+    {
+      "command": "verify_sd_cp_staging.exercise on published 2.51 target-fixtures",
+      "passed_cases": 37,
+      "crc_acceleration": true,
+      "scope": "All 71 hash-checked extracted resource files; synthetic valid changed v6/v7 BINs, not the unavailable field BIN"
+    }
+  ],
+  "tests": [
+    {
+      "command": "python scripts/verify_sd_cp_staging.py --fixtures \"$A7CR_SOURCE_FIXTURES\" --output \"$A7CR_EVIDENCE/cp-staging\" --worker \"$A7CR_FROZEN_WORKER\"",
+      "artifact": "research/sd-lut/2.52/cp-staging-validation.json",
+      "sha256": "40a6cae5a959677aa5711d527006736935a1d1ef4a08c062f3c6a78735608a01",
+      "passed_cases": 37,
+      "crc_acceleration": false,
+      "all_71_real_resources": true,
+      "target_bound_after_execution": true
+    },
+    {
+      "command": "python scripts/verify_sd_startup.py --fixtures \"$A7CR_SOURCE_FIXTURES\" --output \"$A7CR_EVIDENCE/startup-retry\" --worker \"$A7CR_FROZEN_WORKER\"",
+      "artifact": "research/sd-lut/2.52/startup-retry-validation.json",
+      "sha256": "d60fd0008e7b4565308b34c35440dc4b930a84f7d26f1f091d820bb5fe37111f",
+      "passed_cases": 32,
+      "crc_acceleration": false,
+      "all_71_real_resources": true,
+      "target_bound_after_execution": true
+    },
+    {
+      "command": "python scripts/verify_sd_diagnostics.py --fixtures \"$A7CR_SOURCE_FIXTURES\" --output \"$A7CR_EVIDENCE/diagnostics\" --worker \"$A7CR_FROZEN_WORKER\"",
+      "artifact": "research/sd-lut/2.52/diagnostics-validation.json",
+      "sha256": "c6a7f39379e1c84304c7aa2d37c5cff827e3ce901d2de232fa2ee72c87ac7f33",
+      "passed_cases": 35,
+      "crc_acceleration": false,
+      "all_71_real_resources": true,
+      "target_bound_after_execution": true
+    }
+  ],
+  "final_case_count": 104,
+  "final_execution_crc_acceleration": false,
+  "final_target_binding": {
+    "artifact": "validation/lifecycle-target-binding.json",
+    "sha256": "94146dce578209237ed2bd50975c4083630b68dfb8d338e7a1f31e70125290b0",
+    "source_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
+    "target_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+    "resource_count": 71,
+    "canonical_resource_manifest_sha256": "eca27afa4ffdd15ca0b937390e75ec0d3d864b8cd4188d64c4c9839011964ff1",
+    "all_71_resources_match": true,
+    "worker_matches_all_three_executed_ELFs": true,
+    "performed_after_execution": true,
+    "original_execution_receipts_preserved": true,
+    "note": "Post-execution identity verification supplements completed actual-CRC runs; it does not replace or regenerate their cases."
+  },
+  "artifacts_base": {
+    "storage": "local evidence archive outside the repository",
+    "base": "firmware-252-evidence",
+    "applies_to": "Relative keys in artifacts only; final validation reports in tests retain their repository paths."
+  }
 }

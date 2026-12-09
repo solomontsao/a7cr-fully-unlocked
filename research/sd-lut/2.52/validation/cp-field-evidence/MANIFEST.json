@@ -1,0 +1,69 @@
+{
+  "schema": "a7cr-cp-field-evidence-manifest-v1",
+  "ok": true,
+  "source_report": "../../field-report-251-cp-original.zh-CN.md",
+  "source_report_sha256": "62108612543150214daa7bcfde5f0abd8e6774f80dde92a6323181ca3857e53b",
+  "reported_log_sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e",
+  "reconstructed_log_sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e",
+  "original_device_log_received": false,
+  "proves_camera_provenance": false,
+  "legacy_worker_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
+  "legacy_worker_elf_sha256": "9aa637a5224c5278d2b76da6d46e53c93bde6bda056249044ec5d3656bc759bb",
+  "negative_control_count": 6,
+  "files": {
+    "README.md": {
+      "bytes": 3162,
+      "sha256": "379a86265d439c5e8ce189d81a911ef6bd0cc6324e29a8ad2ea83a1201825cd0"
+    },
+    "cp-close-251-diagnostic.bin": {
+      "bytes": 256,
+      "sha256": "30929397040f4fc9f545c3371e8ad5690abdb16c05be1ef2783c3d64f55a9366"
+    },
+    "cp-fsync-251-diagnostic.bin": {
+      "bytes": 256,
+      "sha256": "30929397040f4fc9f545c3371e8ad5690abdb16c05be1ef2783c3d64f55a9366"
+    },
+    "cp-open-251-diagnostic.bin": {
+      "bytes": 256,
+      "sha256": "30929397040f4fc9f545c3371e8ad5690abdb16c05be1ef2783c3d64f55a9366"
+    },
+    "legacy251-negative-controls.json": {
+      "bytes": 9104,
+      "sha256": "b5a1e3798dee03f4a0af8df5ca45474f006a2aa23bdb84be8598c7844ef419df"
+    },
+    "probe_251.py": {
+      "bytes": 5328,
+      "sha256": "3ea8dfd00472c4210a461cee4426f2c431ba88d0ffaa88bfb21529cb2155b33a"
+    },
+    "reconstruct_report_log.py": {
+      "bytes": 4958,
+      "sha256": "d69fabe19730a619628bf1eb72ab36fdf14abf7d375408ec1b1e8e9e8e2df011"
+    },
+    "reconstructed-report-log.bin": {
+      "bytes": 256,
+      "sha256": "5470a089d9cdbe97f0f043de6ce2184ef0298076276deda51f8d48b258c98e3e"
+    },
+    "reported-log-reconstruction.json": {
+      "bytes": 5795,
+      "sha256": "46a10f05d88ecabc7bbd7867a60ac0832eda9a037f47dccf37e0ead037de3fe6"
+    },
+    "usr-close-251-diagnostic.bin": {
+      "bytes": 256,
+      "sha256": "30929397040f4fc9f545c3371e8ad5690abdb16c05be1ef2783c3d64f55a9366"
+    },
+    "usr-fsync-251-diagnostic.bin": {
+      "bytes": 256,
+      "sha256": "30929397040f4fc9f545c3371e8ad5690abdb16c05be1ef2783c3d64f55a9366"
+    },
+    "usr-open-251-diagnostic.bin": {
+      "bytes": 256,
+      "sha256": "30929397040f4fc9f545c3371e8ad5690abdb16c05be1ef2783c3d64f55a9366"
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "limitations": [
+    "Reconstructed record matches the report SHA; it is not a separately obtained original device log.",
+    "Six other binary records are fault-model outputs on the actual historical ARM64 worker, with synthetic resources and modeled syscalls."
+  ]
+}

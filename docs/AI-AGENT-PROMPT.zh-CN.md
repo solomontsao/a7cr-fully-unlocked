@@ -185,9 +185,9 @@ Zadig：https://zadig.akeo.ie/
 本地重建可能因工具链、时间戳、签名产生不同二进制SHA，应核验实际内容并如实解释，不把新构建冒充下载原件。历史Mac1.0rc1、Windowsrc1/rc2的测试数字不能当作当前自动通过。
 软件全部完成但没有相机结果时写明“软件/离线复现完成，真机升级和完整恢复待验收”；若软件安装/权限验收仍缺条件，也须具体列出，不套用全部完成。
 
-新增：2.52 SD 启动重试、诊断、事务同步与 v6/v7 四视图工具
+新增：2.52 CP 暂存修复、SD 启动重试、诊断与 v6/v7 四视图工具
 
-先读 docs/FIRMWARE-2.52-SD.zh-CN.md、docs/SD-DIAGNOSTICS.zh-CN.md、docs/FIRMWARE-2.52-VALIDATION.zh-CN.md、research/sd-lut/2.52/README.md。固定firmware-v2.52 tag；实际受测commit、原生平台、测试数、worker身份以同次Release的PUBLICATION.json与VALIDATION.zip为准，本机必须实跑而非照抄PASS。2.52 DAT=1140252120 B，SHA256=31c0a730ed50c7f9d0ec5a8fba7b1af2b37c60ca050b7e254f74bf1e2951ec93；worker=40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8。配套v7 BIN=136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.52/sd/A7CR6.BIN。发布页firmware-v2.52，App仍为1.1.0-rc4，不重打包旧DMG/EXE。
+先读 docs/FIRMWARE-2.52-SD.zh-CN.md、docs/SD-DIAGNOSTICS.zh-CN.md、docs/FIRMWARE-2.52-VALIDATION.zh-CN.md、research/sd-lut/2.52/README.md。固定firmware-v2.52 tag；实际受测commit、原生平台、测试数、worker身份以同次Release的PUBLICATION.json与VALIDATION.zip为准，本机必须实跑而非照抄PASS。2.52 DAT=1140252120 B，SHA256=a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3；worker=d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485。配套v7 BIN=136026 B，SHA256=56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3，路径research/sd-lut/2.52/sd/A7CR6.BIN。发布页firmware-v2.52，App仍为1.1.0-rc4，不重打包旧DMG/EXE。
 
 默认完成不触相机的工作：使用独立的2.52源码或研究ZIP目录，不把2.52依赖混入rc4应用构建目录。在该根目录先创建新的专用Python 3.12虚拟环境；示例使用仓库已忽略的.venv/和build/，避免生成物触发source_dirty，环境与结果路径均须是新的：
 
@@ -228,7 +228,9 @@ python scripts/inspect_sd_lut.py validate build/Custom-A7CR6.BIN
 恢复原厂2.01沿用原厂updater核验→版本准备→Sony原始DAT卡更新→冷启动→1050文件和整机验收；更新updater、复制卡或文件匹配都不单独等于完整恢复。待我连接相机后逐项记录，不提前声明真机验收通过。公开交付中报告实际Mac/Windows结果、固件/工具SHA、source_commit和所有未执行项目。
 
 
-2.52基于精确2.51修复启动和等卡时序，保留2.50事务/容量公式。先读research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md：原2.50现场报告是输入证据，不是所有推断均已证实。不要把71个目标后来可读、事后无journal或无日志当成穷尽排除，不能凭此放宽挂载/资源/容量校验。报告最后BIN只有缩写hash，公开测试未冒称逐字节绑定该现场BIN。
+2.52基于精确2.51修复CP暂存、启动和等卡时序，保留2.50事务/容量公式。先读research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md与CP-STAGING-ANALYSIS.zh-CN.md：现场报告是输入证据，不是所有推断均已证实。不要把71个目标后来可读、事后无journal或无日志当成穷尽排除，不能凭此放宽挂载/资源/容量校验。2.50报告最后BIN只有缩写hash，2.51报告BIN只有CRC且未附原文件，公开测试未冒称逐字节绑定这些现场BIN。
+
+2.51的stage_files/target70/-147能由实际旧worker复现：CP sidecar都在/usr/share/app，额外同步/cp目录没有目录项变更却可能失败；但同一错误也可来自/usr第一项同步，不能断言日志唯一确定syscall。2.52只同步真正的/usr/share/app父目录；绝不可因此跳过CP普通文件pwrite后的fsync、close、完整7322B窗口回读、journal标记或恢复。运行scripts/verify_sd_cp_staging.py对应37例及发布门禁，保持v6/v7×全部71项/仅CP/CP不变、旧251负控、/usr目录与CP文件错误继续失败、4个中断恢复场景。原报告256B日志可按字段重建到同SHA，只能称内部一致性验证，不能称直接读取的机身日志。不需为本缺陷重新制作合规BIN，留原现场BIN用于升版后真机对照。
 
 工厂失败后先保存64B启动快照再复位CAS门闩，成功create保持单worker；destroy失败不能再次启动。独占状态位于0x98a1f00，新增RW PT_LOAD尾部256B状态，原p_memsz精确增加304B；AP文件大小/p_filesz不变。授权AP字节只含header[0xa0,0xa8)、IC06 marker、原stub两BL和既有worker区[0x3e96000,0x3e9e000)。不得扩大白名单。真实hook测试要保留寄存器/ASLR验证并执行pthread回调到真实worker；不要将只测worker entry冒充完整启动链。
 

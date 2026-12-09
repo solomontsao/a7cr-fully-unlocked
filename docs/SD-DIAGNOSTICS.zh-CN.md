@@ -151,6 +151,12 @@ SDK 返回值允许正数或负数，`0` 表示对应调用返回成功。SD 写
 
 没有取得有效容量数据时，块大小及四个容量计数全为零。挂载状态未知时原始与最终 flags 都使用未知哨兵；原状态已知而最终状态无法确认时，仅最终 flags 可以为未知。日志不读取 `boot_id` 或 `uptime`，不依赖 `/proc` 文件的 `stat()` 长度来生成启动身份。
 
+## stage_files / target 70 / -147 的版本差异
+
+target 70 是 CP 固定窗口目标。2.51 在暂存结束先同步 `/usr/share/app`，随后同步 `/cp`，两者 open/fsync/close 失败都合并为 `-147`，所以该记录不能唯一指出失败调用。CP 的 stage/back 文件都位于 `/usr/share/app`，当时 `/cp` 没有目录项改动；2.52 删除这次多余的 `/cp` 目录同步，只保留实际父目录同步。CP 普通文件提交/恢复时的 pwrite、文件 fsync、close 和完整窗口回读不变，错误仍停止并尝试恢复。详见 [专项分析](../research/sd-lut/2.52/CP-STAGING-ANALYSIS.zh-CN.md)。
+
+观察新旧日志时必须同时核对固件版本和 schema。2.52 若仍报 `-147`，应调查实际 `/usr` 暂存/目录同步路径；`-148` 指向提交失败，需连同 rollback、recovery、restore 三个独立结果分析。不能仅凭 target70 或 rollback=0 宣称已核验全部机内资源。
+
 ## 2.52：schema 2 的等待与阶段字段
 
 schema 2 与 BCD `0x252` 必须成对；schema 1 仍只接受 `0x251`，旧保留区仍须为零。0..215 的字段布局不变。未完成快照的 final/primary 可以使用未到达或执行中哨兵，不能当作成功。

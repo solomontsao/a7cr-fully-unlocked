@@ -1,14 +1,14 @@
 {
   "ok": true,
   "base_appFw_sha256": "69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b",
-  "target_appFw_sha256": "60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98",
-  "worker_code_sha256": "40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8",
+  "target_appFw_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+  "worker_code_sha256": "d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485",
   "camera_io": false,
   "hardware_acceptance": "pending",
   "schema": "a7cr-sd-ap-space-sdk-abi-v252",
   "wrapper_case_count": 28,
   "appFw_bytes": 99960744,
-  "changed_bytes": 23775,
+  "changed_bytes": 23713,
   "allowed_changed_ranges": [
     [
       "0xa0",
@@ -41,7 +41,7 @@
     "base_contains_published_251_worker": true,
     "base_is_zero_cave": false,
     "base_code_sha256": "05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902",
-    "target_code_bytes": 25185,
+    "target_code_bytes": 25133,
     "target_code_exact_elf_match": true,
     "mapped_rx": true,
     "constrained_padding": true
@@ -67,15 +67,15 @@
       "0x34a93f0"
     ],
     "factory_before": "0x3e96fc0",
-    "factory_after": "0x3e971a8",
+    "factory_after": "0x3e9719c",
     "external_direct_branches_into_worker": [
       [
         "0x3e958b8",
-        "0x3e971a8"
+        "0x3e9719c"
       ],
       [
         "0x3e959cc",
-        "0x3e971a8"
+        "0x3e9719c"
       ]
     ],
     "legacy_250_worker_unchanged": true
@@ -135,8 +135,8 @@
     }
   ],
   "wrapper_and_error_mapper_page_sha256": "fb5ed33e594b811834bf0919c942720ba45deee80ab7ef5b1fee7d082b62f4e2",
-  "worker_elf_sha256": "feac6dc344d8b83ac50b82cf444bfcd63e3c1b4c3b3535833a637752830af09d",
-  "verifier_sha256": "6cc49de3d9775dac7bc14ee815cedb06f8981d2a17aa3aa41501d745cf5dc7cc",
+  "worker_elf_sha256": "7703cdb97dedf6f672018e97cbd38c1ea4f2c7830d1af10dd16aa80e71009cef",
+  "verifier_sha256": "3cfef0210faeed869e900e00d41378de4c349e7a0e4aa3ce3754f2259ab53ff9",
   "limitations": [
     "The 2.52 region replaces an already published 2.51 worker; it is not a new zero-filled cave.",
     "Direct branch scans do not rule out arbitrarily computed pointers or separately loaded modules.",

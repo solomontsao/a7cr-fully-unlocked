@@ -44,6 +44,39 @@ def startup():
     return report
 
 
+def cp_staging():
+    report = executable(pub.CP_SCHEMA, pub.CP_CASES)
+    report.update(case_count=37, target_binding={'appFw_sha256': TARGET_AP,
+                                               'worker_byte_match': True,
+                                               'all_71_resources_match': True},
+                  legacy_251_elf_sha256=pub.PREVIOUS_ELF_SHA,
+                  legacy_251_code_sha256=pub.PREVIOUS_CODE_SHA,
+                  legacy_recompiled=False, code_matches_published_AP=True)
+    for case in report['cases']:
+        name = case['name']
+        case.update(cp_directory_calls=0, result={'status': 0}, diagnostic={})
+        if name.startswith('legacy251_'):
+            case.update(cp_directory_calls=1, result={'status': -147},
+                        diagnostic={'failure_stage': 10, 'failure_target': 70,
+                                    'rollback_status': 0, 'restore_mount_status': 0})
+        elif name.startswith(('v6_', 'v7_')):
+            changed = 71 if '_all71_' in name else 1 if '_cp_only_' in name else 70
+            case.update(result={'status': 0, 'changed': changed}, cp_file_barriers_preserved=True)
+        elif name.startswith('usr_stage_'):
+            case.update(result={'status': -147}, diagnostic={'failure_stage': 10,
+                        'failure_target': 70, 'rollback_status': 0})
+        elif name.startswith('cp_file_'):
+            retained = name == 'cp_file_fsync_always_retains_journal'
+            case.update(result={'status': -125 if retained else -148}, journal_retained=retained,
+                        diagnostic={'primary_status': -148, 'failure_stage': 11,
+                                    'failure_target': 70, 'rollback_status': -125 if retained else 0})
+        else:
+            case.update(result={'status': -130}, diagnostic={'initial_recovery_status': 0},
+                        power_cut=True, recovery_without_BIN=True,
+                        committed_state_kept=name == 'power_cut_committed_then_recovery')
+    return report
+
+
 def compatibility(version):
     n = version.replace('.', '')
     identity = pub.HISTORICAL[version]
@@ -96,6 +129,7 @@ def preflight():
             'diagnostics_validation': executable(pub.DIAGNOSTIC_SCHEMA, pub.DIAGNOSTIC_CASES),
             'startup_validation': startup(),
             'retry_validation': executable(pub.RETRY_SCHEMA, pub.RETRY_CASES),
+            'cp_staging_validation': cp_staging(),
             'previous_250_compatibility': compatibility('2.50'),
             'previous_251_compatibility': compatibility('2.51'),
             'regression': {'test_files': sorted(pub.REQUIRED_NATIVE_TESTS), 'test_count_source': pub.COUNT_SOURCE,
@@ -112,7 +146,7 @@ def test_final_preflight_requires_new_gates_and_preserves_all_old_gates():
         changed = copy.deepcopy(report)
         changed[field] = value
         with pytest.raises(ValueError): pub.validate_preflight(changed, COMMIT, CODE)
-    for gate in ('startup_validation', 'retry_validation', 'diagnostics_validation',
+    for gate in ('startup_validation', 'retry_validation', 'diagnostics_validation', 'cp_staging_validation',
                  'previous_250_compatibility', 'previous_251_compatibility'):
         changed = copy.deepcopy(report)
         changed[gate]['cases'].pop()
@@ -179,6 +213,42 @@ def test_retry_receipt_must_bind_target_and_exact_wait_limit():
     with pytest.raises(ValueError): pub.validate_retry(report, CODE, TARGET_AP)
 
 
+def test_cp_staging_gate_requires_37_named_cases_and_exact_historical_worker():
+    report = cp_staging()
+    pub.validate_cp_staging(report, CODE, TARGET_AP)
+    for field, value in [('schema', 'unknown'), ('code_sha256', '0' * 64),
+                         ('source_appFw_sha256', '0' * 64), ('case_count', 36),
+                         ('legacy_251_elf_sha256', '0' * 64), ('legacy_251_code_sha256', '0' * 64),
+                         ('legacy_recompiled', True), ('code_matches_published_AP', False),
+                         ('crc_acceleration', True), ('camera_io', True),
+                         ('hardware_acceptance', 'complete')]:
+        changed = copy.deepcopy(report)
+        changed[field] = value
+        with pytest.raises(ValueError): pub.validate_cp_staging(changed, CODE, TARGET_AP)
+    for mode in ('missing', 'duplicate', 'failed', 'wrong_target'):
+        changed = copy.deepcopy(report)
+        if mode == 'missing': changed['cases'].pop()
+        elif mode == 'duplicate': changed['cases'][1] = copy.deepcopy(changed['cases'][0])
+        elif mode == 'failed': changed['cases'][0]['ok'] = False
+        else: changed['target_binding']['appFw_sha256'] = '0' * 64
+        with pytest.raises(ValueError): pub.validate_cp_staging(changed, CODE, TARGET_AP)
+
+
+@pytest.mark.parametrize('name,field,value', [
+    ('legacy251_v7_dir_open_einval', 'cp_directory_calls', 0),
+    ('legacy251_v6_dir_fsync_einval', 'result', {'status': 0}),
+    ('v7_cp_only_dir_open_eloop', 'cp_directory_calls', 1),
+    ('v6_all71_dir_fsync_einval', 'cp_file_barriers_preserved', False),
+    ('usr_stage_dir_fsync_eio', 'result', {'status': 0}),
+    ('cp_file_fsync_always_retains_journal', 'journal_retained', False),
+    ('power_cut_committed_then_recovery', 'committed_state_kept', False),
+])
+def test_cp_staging_gate_requires_real_failure_and_preserved_barriers(name, field, value):
+    report = cp_staging()
+    next(case for case in report['cases'] if case['name'] == name)[field] = value
+    with pytest.raises(ValueError): pub.validate_cp_staging(report, CODE, TARGET_AP)
+
+
 def test_native_gate_includes_startup_retry_and_new_parser_tests():
     result = {'ok': True, 'os': 'Windows', 'architecture': 'AMD64', 'firmware_version': '2.52',
               'source_commit': COMMIT, 'source_dirty': False, 'camera_io': False,
@@ -190,7 +260,8 @@ def test_native_gate_includes_startup_retry_and_new_parser_tests():
                                       'worker_code_sha256': CODE, 'dat_sha256': pub.TARGET_SHA}}
     pub.validate_native(result, 'Windows', COMMIT, CODE)
     for test in ('tests/test_sd_startup.py', 'tests/test_sd_startup_252.py', 'tests/test_sd_diagnostics_252.py',
-                 'tests/test_sd_factory_integration.py', 'tests/test_sd_startup_format.py'):
+                 'tests/test_sd_factory_integration.py', 'tests/test_sd_startup_format.py',
+                 'tests/test_sd_cp_staging.py'):
         changed = copy.deepcopy(result)
         changed['test_files'].remove(test)
         with pytest.raises(ValueError): pub.validate_native(changed, 'Windows', COMMIT, CODE)
@@ -321,9 +392,12 @@ def test_packaging_readiness_requires_real_complete_archived_and_reviewed_inputs
 
 @pytest.mark.parametrize('missing', [
     'research/sd-lut/2.52/fixtures/legacy-251-worker.json',
+    'research/sd-lut/2.52/cp-staging-validation.json',
     'research/sd-lut/2.52/validation/ap-space-sd-abi.json',
     'research/sd-lut/2.52/validation/sony-sd-wrapper-execution.json',
     'research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py',
+    'research/sd-lut/2.52/validation/lifecycle-target-binding.json',
+    'research/sd-lut/2.52/validation/cp-field-evidence/MANIFEST.json',
     'research/sd-lut/2.52/reviews/delivery-review.json',
     'research/sd-lut/2.52/reviews/entry-review.json',
     'research/sd-lut/2.52/reviews/lifecycle-review.json',
@@ -375,6 +449,13 @@ def test_packaging_binds_actual_independent_verifier_source(packaging_tree):
         pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
 
 
+def test_packaging_rejects_worker_sources_newer_than_signed_candidate(packaging_tree):
+    path = packaging_tree / 'tools/sd_lut/runtime/sync_worker.c'
+    path.write_text(path.read_text() + '\n/* changed after signing */\n')
+    with pytest.raises(ValueError, match='worker source files differ from the signed candidate'):
+        pub.validate_packaging_readiness(packaging_tree, pub.RESEARCH_REQUIRED_FILES)
+
+
 def test_preflight_stops_before_expensive_work_when_packaging_is_missing(tmp_path, monkeypatch):
     import verify_sd_publication_252 as pre
     def missing(): raise ValueError('Packaging readiness: missing required evidence')
@@ -399,10 +480,55 @@ def test_validation_archive_contains_three_reviews_and_ignores_generated_files(p
     pub.zip_files(archive_path, [(p, p.relative_to(evidence).as_posix())
                                 for p in evidence.rglob('*') if p.is_file()])
     expected = {'reviews/' + Path(name).name for name in pub.REVIEW_RECORDS}
-    expected |= {'independent-review/' + Path(name).name for name in pub.RESEARCH_REQUIRED_FILES
+    expected |= {'independent-review/' + Path(name).relative_to('research/sd-lut/2.52/validation').as_posix()
+                 for name in pub.RESEARCH_REQUIRED_FILES
                  if name.startswith('research/sd-lut/2.52/validation/')}
     with zipfile.ZipFile(archive_path) as archive:
-        assert set(archive.namelist()) == expected and len(expected) == 7
+        assert set(archive.namelist()) == expected and len(expected) == 21
         assert all('__pycache__' not in name and not name.endswith('.pyc') for name in archive.namelist())
         for name in pub.REVIEW_RECORDS:
             assert archive.read('reviews/' + Path(name).name) == (packaging_tree / name).read_bytes()
+
+
+def test_cp_field_evidence_keeps_reconstruction_origin_and_real_negative_controls(packaging_tree):
+    result = pub.validate_cp_field_evidence(packaging_tree)
+    assert result['ok'] and result['negative_control_count'] == 6
+    assert result['original_device_log_received'] is False and result['proves_camera_provenance'] is False
+
+
+@pytest.mark.parametrize('mode', ['tampered_payload', 'camera_origin', 'duplicate_controls'])
+def test_cp_field_evidence_rejects_changed_payload_or_overstated_source(packaging_tree, mode):
+    folder = packaging_tree / pub.CP_FIELD_PREFIX
+    if mode == 'tampered_payload':
+        with (folder / 'cp-open-251-diagnostic.bin').open('ab') as stream:
+            stream.write(b'changed')
+    else:
+        name = 'reported-log-reconstruction.json' if mode == 'camera_origin' else 'legacy251-negative-controls.json'
+        path = folder / name
+        record = json.loads(path.read_text())
+        if mode == 'camera_origin':
+            record['independent_original_log_received'] = True
+        else:
+            record['cases'][1] = copy.deepcopy(record['cases'][0])
+        path.write_text(json.dumps(record))
+        manifest = json.loads((folder / 'MANIFEST.json').read_text())
+        manifest['files'][name] = {'bytes': path.stat().st_size, 'sha256': pub.digest(path)}
+        (folder / 'MANIFEST.json').write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match='CP field evidence|reconstructed report log'):
+        pub.validate_cp_field_evidence(packaging_tree)
+
+
+def test_lifecycle_binding_preserves_original_execution_receipts(packaging_tree):
+    metadata = json.loads((packaging_tree / 'research/sd-lut/2.52/build-report.json').read_text())
+    result = pub.validate_lifecycle_binding(packaging_tree, metadata['worker']['code_sha256'], metadata['appFw_sha256'])
+    assert result['ok'] and result['execution_count'] == 104
+
+
+def test_lifecycle_binding_rejects_case_changes_after_execution(packaging_tree):
+    metadata = json.loads((packaging_tree / 'research/sd-lut/2.52/build-report.json').read_text())
+    path = packaging_tree / 'research/sd-lut/2.52/startup-retry-validation.json'
+    report = json.loads(path.read_text())
+    report['cases'][0]['added_after_execution'] = True
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match='execution receipt changed'):
+        pub.validate_lifecycle_binding(packaging_tree, metadata['worker']['code_sha256'], metadata['appFw_sha256'])

@@ -5,13 +5,13 @@
 | 对象 | SHA-256 |
 |---|---|
 | 2.51 AP，99,960,744B | `69020e22819290cfe0c4d2b799ebd43089846325c0f3574a278061ccaef3956b` |
-| 2.52 AP，99,960,744B | `60939dab8d2d8d8b691e303517df31a7e9a95396de478ff968de77f6098a3a98` |
-| 最终 worker `.code`，25,185B | `40b1be49dadbc1e659a43fc9ec0544dd40a230295ea6d45ab2f51eae1566d9c8` |
+| 2.52 AP，99,960,744B | `6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a` |
+| 最终 worker `.code`，25,133B | `d51e166e26644167ba27bce1877a1f0f45a1d2a72ad6fe2889c72db489742485` |
 | 被替换的 2.51 worker `.code`，23,644B | `05d19fe16e530be013ed176c471e53d9fe37561019a41dc642cf70aa10e54902` |
 
 ## AP 差异及入口
 
-两个 AP 长度相同，实际改变 23,775 字节，全部位于下面五个允许区间。**2.52 复用已经放置 2.51 worker 的区域，不能使用“原区域全零”的旧前提。** 验证脚本先绑定 2.51 worker 摘要，再将最终 ELF 的 `.code` 与最终 AP 逐字节比对，并核对尾部对齐及 NOP 填充。
+两个 AP 长度相同，实际改变 23,713 字节，全部位于下面五个允许区间。**2.52 复用已经放置 2.51 worker 的区域，不能使用“原区域全零”的旧前提。** 验证脚本先绑定 2.51 worker 摘要，再将最终 ELF 的 `.code` 与最终 AP 逐字节比对，并核对尾部对齐及 NOP 填充。
 
 | 文件区间，右端不含 | 用途 |
 |---|---|
@@ -21,7 +21,7 @@
 | `[0x3e959cc,0x3e959d0)` | 第二条工厂 BL |
 | `[0x3e96000,0x3e9e000)` | 新 worker 与受约束填充，32KiB RX 映射 |
 
-原生入口 `0x337b04c`、`0x34a93f0` 仍分别跳往原寄存器保护 stub `0x3e95834`、`0x3e95948`。stub 中仅两条 BL 改变：工厂由 `0x3e96fc0` 改为 `0x3e971a8`。对整个 RX `PT_LOAD` 的直接 B/BL 扫描显示，区间外进入当前 worker 的引用恰为这两条工厂调用。旧 2.50 worker `[0x3e90310,0x3e95834)` 保持不变。
+原生入口 `0x337b04c`、`0x34a93f0` 仍分别跳往原寄存器保护 stub `0x3e95834`、`0x3e95948`。stub 中仅两条 BL 改变：工厂由 `0x3e96fc0` 改为 `0x3e9719c`。对整个 RX `PT_LOAD` 的直接 B/BL 扫描显示，区间外进入当前 worker 的引用恰为这两条工厂调用。旧 2.50 worker `[0x3e90310,0x3e95834)` 保持不变。
 
 该扫描不会排除任意计算指针、未知索引运算或另一个动态模块产生的访问，不能作为形式化的全系统无引用证明。寄存器、并发、重试及完整 hook → worker 交接另由本版 `startup-validation.json` 与多智能体 review 覆盖。
 
@@ -51,11 +51,7 @@ flags 14 的 `Create|Truncate`、flags 22 的 `Create|Append` 提供者语义来
 安装仓库 `requirements-sd-lut.txt` 所列研究依赖，提供精确 2.51/2.52 AP 与当前 2.52 编译 ELF。脚本会固定摘要并拒绝既有输出目录；不会生成或修改固件。
 
 ```sh
-python research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py \
-  --base-ap /path/to/extracted-251/appFw.so \
-  --ap /path/to/extracted-252/appFw.so \
-  --worker-elf /path/to/compiled-252/sync-worker.elf \
-  --output /path/to/new-ap-sdk-audit
+python research/sd-lut/2.52/validation/verify_ap_space_sd_abi.py --base-ap /path/to/extracted-251/appFw.so --ap /path/to/extracted-252/appFw.so --worker-elf /path/to/compiled-252/sync-worker.elf --output build/new-ap-sdk-audit
 ```
 
 Windows 可使用 `py -3.12`，并将路径换成本机路径。输出为[AP 布局与接口报告](ap-space-sd-abi.json)及[28 项包装函数执行记录](sony-sd-wrapper-execution.json)。`ok=true` 仅表示这些固定字节和离线指令检查通过，不表示真机通过。
