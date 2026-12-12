@@ -1,0 +1,12 @@
+{
+  "independently_reparsed": true,
+  "bytes": 191452,
+  "active_mask": 1,
+  "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+  "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+  "project_roundtrip_byte_exact": true,
+  "legacy_export_rejected": true,
+  "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+  "site_import_disabled": true,
+  "third_party_dependencies_required": false
+}

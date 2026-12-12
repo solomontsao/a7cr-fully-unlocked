@@ -1,0 +1,167 @@
+{
+  "schema": "a7cr-bin-studio-native-artifact-review-v1",
+  "reviewer": "native-macos-review",
+  "ok": true,
+  "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+  "source_git_tree": "79b5665b82d609b7c2fb8c02ee85c405c144eb34",
+  "build_run_id": 48932767329,
+  "artifacts": {
+    "macos": {
+      "id": 16599500096,
+      "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+    },
+    "windows": {
+      "id": 16599385795,
+      "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0"
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "reviewed_utc": "2026-12-12T04:56:23.092190+00:00",
+  "review_scope": "Actual GitHub macOS artifact, source closure, native payload and frozen UI; complete two-platform artifact identity binding",
+  "build_origin": {
+    "platform": "macOS-arm64",
+    "github_job_id": 150498814257,
+    "python": "3.12.10",
+    "qt_platform": "cocoa",
+    "local_rebuild_substituted": false
+  },
+  "artifact_transport": {
+    "downloaded_via": "GitHub artifact connector, temporary URL, ordinary TLS verification",
+    "distribution_digest_verified": true,
+    "diagnostics_digest_verified": true,
+    "diagnostics_match_embedded_validation_bytes": true
+  },
+  "source_zip": {
+    "files": 99,
+    "all_fixed_git_blobs_verified": true,
+    "sha256": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+    "source_only_same_tree_mapping_commit": "f2330561a07220e02c63efbd1c2ef49b20d9b0e6"
+  },
+  "ci_tests": {
+    "tests": 273,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_source_zip_tests": {
+    "tests": 273,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_testcase_elements": 273
+  },
+  "actual_CI_app_executed_locally": true,
+  "independent_frozen_GUI_checks": {
+    "window_created": true,
+    "six_slots_visible": true,
+    "metadata_and_four_icons_updated": true,
+    "cube_conversion_completed": true,
+    "dcp_conversion_completed": true,
+    "failed_import_preserved_slot": true,
+    "project_saved_and_reopened": true,
+    "bin_exported_and_reparsed": true,
+    "preview_rendered": true,
+    "native_recipe_imported": true,
+    "native_full_strength_reset_restore": true,
+    "native_project_roundtrip_exact": true,
+    "legacy_export_rejected_native": true,
+    "native_export_roundtrip_exact": true,
+    "native_preview_scope_visible": true,
+    "screenshot_saved": true
+  },
+  "independent_qt_platform": "cocoa",
+  "native_payload": {
+    "independently_reparsed": true,
+    "bytes": 191452,
+    "active_mask": 1,
+    "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+    "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+    "project_roundtrip_byte_exact": true,
+    "legacy_export_rejected": true
+  },
+  "dmg": {
+    "sha256": "19e2f93400a048f60971d563644041ad823cec03d21a7f998e339ae5809f7000",
+    "hdiutil_verify_passed": true,
+    "mounted_read_only": true,
+    "all_530_manifest_entries_match_CI": true,
+    "mounted_app_ran_without_rebuild": true,
+    "detached_after_review": true
+  },
+  "bundled_assets": {
+    "tools/native_recipe/assets/parameter0.json": {
+      "bytes": 8503,
+      "sha256": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8"
+    },
+    "bin_studio/assets/default-A7CR6.BIN": {
+      "bytes": 136026,
+      "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
+    },
+    "bin_studio/conversion/assets/rendering-model-v1.json": {
+      "bytes": 3829,
+      "sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805"
+    }
+  },
+  "runtime_binaries": {
+    "count": 213,
+    "architecture": "arm64",
+    "dependency_paths_checked": true,
+    "adhoc_codesign_verified": true,
+    "developer_id_signed": false,
+    "apple_notarized": false
+  },
+  "fixed_export_copy": {
+    "visual_review_of_CI_screenshot": true,
+    "visual_review_of_local_execution_of_CI_app": true,
+    "v8_offline_only_notice_visible": true,
+    "existing_253_v6_v7_notice_visible": true,
+    "clear_native_recipe_wording_visible": true,
+    "v8_export_no_longer_suggests_card_copy": true
+  },
+  "model_gate": {
+    "native_fit_rejected": true,
+    "original_unchanged": true,
+    "output_absent": true,
+    "headless_invalid_Qt_platform": true
+  },
+  "publisher": {
+    "source_sha256": "73ea84bb9c4b5f59aea8df75cd4dc2fdeb5e68b5b0b9afab65d4dacaf11b3a3a",
+    "independent_archive_payload_parse": true,
+    "standard_library_only_verified": true,
+    "native_project_recreates_exact_bin": true,
+    "legacy_export_rejected": true,
+    "new_five_payload_regressions_in_273_test_suite": true
+  },
+  "evidence": {
+    "native-macos-evidence.json": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-evidence.json",
+      "sha256": "9f98fe7859963390bb47c08ad786e010f94088a6d6008c6a8ea3709c6cdcd16b"
+    },
+    "native-macos-github-status.json": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-github-status.json",
+      "sha256": "93716b10b9985bd50af50dc4d8a3ededb7e2a98a582f00198098598d6b4a15da"
+    },
+    "native-macos-source-tests.xml": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-source-tests.xml",
+      "sha256": "03816698e1ed957a24d1b78dd4447578fd94a9142b55c51a42b219bc1e536741"
+    },
+    "native-macos-ci-gui.png": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-ci-gui.png",
+      "sha256": "cd12d2cc00c7b5d7aab9da025c777c883dc8eacb8f87adf1339c6d31136bb4fc"
+    },
+    "native-macos-stdlib-reparse.json": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-stdlib-reparse.json",
+      "sha256": "8674af6c1f81bbcbc124afbb66e3e44e2b0af2dcc0fc46ceeb657ac65817839a"
+    }
+  },
+  "scope_limits": [
+    "Windows distribution identity and its successful native CI job are bound here; this reviewer did not execute Windows binaries.",
+    "Source unit tests use offscreen Qt; actual frozen App checks use native cocoa.",
+    "This acceptance covers offline BIN Studio only, not CP producer integration, v8 firmware, native pixel renderer or camera appearance.",
+    "Mac signature is ad-hoc, not Developer ID or notarization."
+  ],
+  "unresolved_desktop_artifact_blockers": [],
+  "publication_called": false
+}

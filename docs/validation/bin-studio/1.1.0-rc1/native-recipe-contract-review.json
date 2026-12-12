@@ -1,0 +1,210 @@
+{
+  "schema": "a7cr-bin-studio-native-artifact-review-v1",
+  "reviewer": "native-recipe-contract-review",
+  "ok": true,
+  "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+  "source_git_tree": "79b5665b82d609b7c2fb8c02ee85c405c144eb34",
+  "build_run_id": 48932767329,
+  "artifacts": {
+    "macos": {
+      "id": 16599500096,
+      "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+    },
+    "windows": {
+      "id": 16599385795,
+      "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0"
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "reviewed_utc": "2026-12-12T05:04:15.543769+00:00",
+  "review_scope": "Actual Mac and Windows frozen BIN/project payloads, portable ABI, strength/reset/legacy boundaries and compiled CP data eligibility",
+  "archive_checks": {
+    "macos": {
+      "bytes": 66052405,
+      "digest_verified": true,
+      "validation_member": "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64-validation.zip",
+      "validation_sha256": "094a3b882c7826760db08ee66f36b38a6be6d93525f17d2f2c4adbbb9e958be6",
+      "source_zip_sha256": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+      "contract_files_match_source_archive": true
+    },
+    "windows": {
+      "bytes": 166205464,
+      "digest_verified": true,
+      "validation_member": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-validation.zip",
+      "validation_sha256": "bc0eba3b7fbf16f047c3901dcd495989de2ed905d4760528dfc8991e10844be7",
+      "source_zip_sha256": "b2e22d49780edb1eeb89646c9f9088659a921c7e9962ba1ec562ec25da144987",
+      "contract_files_match_source_archive": true
+    }
+  },
+  "contract_source_sha256": {
+    "bin_studio/project.py": "d0c3d2c254a8546b5f166f612424936c9034d1f7503c1640fc6eaced287883ab",
+    "bin_studio/native.py": "c8aa076554f856319935e3543a6d8204a77a77e0662af38b14c2bce77a998434",
+    "tools/native_recipe/schema.py": "716b7710d80d69e3facc88d5ae67e652db8c3a9292466e7fda64621589a0ebc9",
+    "tools/native_recipe/assets/parameter0.json": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8",
+    "tools/native_recipe/cp_pack.py": "0bc24354e5f16f442dbdea7d5c8e52d96f0d979d0968428dae296e43802fbfad",
+    "tools/native_recipe/cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+    "tools/native_recipe/cp_runtime.py": "a0e596808c79b6522cf55e2f6813765e248949b42aa0e40c62c6ddcd92585096",
+    "tools/native_recipe/cp_runtime_probe.py": "81132c88f8e2301b8c6b08bb92a9dc3694eb6743c510cd1238f4aaa9def1e7cb",
+    "tools/sd_lut/native_bin.py": "9c1e77b29886f9eaece5363ac6ac29d3c123bd3e195be61fcb23756ba1d04c88",
+    "tools/sd_lut/a7cr6.py": "5ca950159b3c44826da4bd9b31c2085fca959f10868ebdcb28351cbf10872957"
+  },
+  "source_CP_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "controller_source_sha256": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+  "controller_code_sha256": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228",
+  "controller_bytes": 2174,
+  "frozen_outputs": [
+    {
+      "platform": "macos",
+      "member": "package/frozen/\u4e2d\u6587 self-test output/native-A7CR6.BIN",
+      "bin_bytes": 191452,
+      "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+      "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+      "active_mask": 1,
+      "ABI_sha256": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+      "native_record_bytes": 9216,
+      "inactive_records_all_zero": true,
+      "project_recreates_bin_exactly": true,
+      "half_strength_independent_integer_check": true,
+      "zero_strength_native_reset_and_zero_residual": true,
+      "full_strength_imported_record_and_residual_exact": true,
+      "restored_half_strength_original_bin_exact": true,
+      "legacy_export_rejects_native_even_at_zero_strength": true,
+      "explicit_clear_legacy_exports": [
+        {
+          "version": 6,
+          "bytes": 83802,
+          "native_recipes_absent": true
+        },
+        {
+          "version": 7,
+          "bytes": 136026,
+          "native_recipes_absent": true
+        }
+      ],
+      "cp_pack_bytes": 70272,
+      "cp_pack_sha256": "c6ee4e5f381c8cd4245b9e2fa0776ec351a0bc6400d4f0c4327e54f01c6d17f0",
+      "cp_pack_mask": 1,
+      "compiled_controller_validated": true,
+      "controller_slot_domain_cases": 12,
+      "active_components_share_one_slot": true,
+      "residual_points_to_exact_exported_grid": true,
+      "basis_change_revokes_all_components": true,
+      "valid_reset_disables_all_components": true,
+      "empty_legacy_window_disables_all_components": true,
+      "malformed_inputs_rejected": [
+        "whole_package_digest",
+        "native_ABI_with_repaired_package_digest",
+        "native_padding_with_repaired_package_digest",
+        "disabled_record_with_repaired_package_digest"
+      ]
+    },
+    {
+      "platform": "windows",
+      "member": "installer/installed-frozen/\u4e2d\u6587 self-test output/native-A7CR6.BIN",
+      "bin_bytes": 191452,
+      "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+      "project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+      "active_mask": 1,
+      "ABI_sha256": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+      "native_record_bytes": 9216,
+      "inactive_records_all_zero": true,
+      "project_recreates_bin_exactly": true,
+      "half_strength_independent_integer_check": true,
+      "zero_strength_native_reset_and_zero_residual": true,
+      "full_strength_imported_record_and_residual_exact": true,
+      "restored_half_strength_original_bin_exact": true,
+      "legacy_export_rejects_native_even_at_zero_strength": true,
+      "explicit_clear_legacy_exports": [
+        {
+          "version": 6,
+          "bytes": 83802,
+          "native_recipes_absent": true
+        },
+        {
+          "version": 7,
+          "bytes": 136026,
+          "native_recipes_absent": true
+        }
+      ],
+      "cp_pack_bytes": 70272,
+      "cp_pack_sha256": "c6ee4e5f381c8cd4245b9e2fa0776ec351a0bc6400d4f0c4327e54f01c6d17f0",
+      "cp_pack_mask": 1,
+      "compiled_controller_validated": true,
+      "controller_slot_domain_cases": 12,
+      "active_components_share_one_slot": true,
+      "residual_points_to_exact_exported_grid": true,
+      "basis_change_revokes_all_components": true,
+      "valid_reset_disables_all_components": true,
+      "empty_legacy_window_disables_all_components": true,
+      "malformed_inputs_rejected": [
+        "whole_package_digest",
+        "native_ABI_with_repaired_package_digest",
+        "native_padding_with_repaired_package_digest",
+        "disabled_record_with_repaired_package_digest"
+      ]
+    },
+    {
+      "platform": "windows",
+      "member": "package/frozen/\u4e2d\u6587 self-test output/native-A7CR6.BIN",
+      "bin_bytes": 191452,
+      "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+      "project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+      "active_mask": 1,
+      "ABI_sha256": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+      "native_record_bytes": 9216,
+      "inactive_records_all_zero": true,
+      "project_recreates_bin_exactly": true,
+      "half_strength_independent_integer_check": true,
+      "zero_strength_native_reset_and_zero_residual": true,
+      "full_strength_imported_record_and_residual_exact": true,
+      "restored_half_strength_original_bin_exact": true,
+      "legacy_export_rejects_native_even_at_zero_strength": true,
+      "explicit_clear_legacy_exports": [
+        {
+          "version": 6,
+          "bytes": 83802,
+          "native_recipes_absent": true
+        },
+        {
+          "version": 7,
+          "bytes": 136026,
+          "native_recipes_absent": true
+        }
+      ],
+      "cp_pack_bytes": 70272,
+      "cp_pack_sha256": "c6ee4e5f381c8cd4245b9e2fa0776ec351a0bc6400d4f0c4327e54f01c6d17f0",
+      "cp_pack_mask": 1,
+      "compiled_controller_validated": true,
+      "controller_slot_domain_cases": 12,
+      "active_components_share_one_slot": true,
+      "residual_points_to_exact_exported_grid": true,
+      "basis_change_revokes_all_components": true,
+      "valid_reset_disables_all_components": true,
+      "empty_legacy_window_disables_all_components": true,
+      "malformed_inputs_rejected": [
+        "whole_package_digest",
+        "native_ABI_with_repaired_package_digest",
+        "native_padding_with_repaired_package_digest",
+        "disabled_record_with_repaired_package_digest"
+      ]
+    }
+  ],
+  "all_three_frozen_BINs_identical": true,
+  "all_three_CP_packs_identical": true,
+  "desktop_binaries_executed_by_this_review": false,
+  "production_hook_installed": false,
+  "capability_descriptor_release_allowed": false,
+  "installed_firmware_generated": false,
+  "publication_called": false,
+  "scope_limits": [
+    "The compiled controller runs with explicit synthetic context and literal basis, not a live camera producer.",
+    "The real async producer, paired collector, residual hook and native-default recovery are not installed.",
+    "CP pack compilation is a data contract; it does not authorize a capability descriptor or v8 DAT.",
+    "This review does not validate native pixel rendering, joint fitting, image quality or hardware scheduling.",
+    "Desktop execution acceptance is supplied separately by the native Mac and Windows reviewers."
+  ],
+  "unresolved_desktop_contract_blockers": []
+}

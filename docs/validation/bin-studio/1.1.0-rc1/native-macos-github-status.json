@@ -1,0 +1,243 @@
+{
+  "observed_utc": "2026-12-12T04:55:02.714Z",
+  "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+  "build_run_id": 48932767329,
+  "jobs": [
+    {
+      "id": 150498814257,
+      "name": "macos",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48932767329,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact source bytes on checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install locked native build dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build and verify actual App and DMG",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Preserve diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Retain reviewed distribution candidates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 150498814477,
+      "name": "windows",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48932767329,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact source bytes on checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install locked native build dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Fetch hash-pinned NSIS compiler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build and verify actual EXE, portable ZIP, installer and uninstaller",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Preserve diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Retain reviewed distribution candidates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16599500096,
+      "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "size_in_bytes": 66052405,
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16599500096",
+      "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16599500096/zip",
+      "expired": false,
+      "created_at": "2026-12-12T04:50:35Z",
+      "expires_at": "2027-01-11T04:50:33Z",
+      "updated_at": "2026-12-12T04:50:35Z",
+      "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b",
+      "workflow_run": {
+        "id": 48932767329,
+        "repository_id": 1424394976,
+        "head_repository_id": 1424394976,
+        "head_branch": "feat/native-recipe-bin",
+        "head_sha": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97"
+      }
+    },
+    {
+      "id": 16599485867,
+      "name": "bin-studio-windows-diagnostics-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "size_in_bytes": 369025,
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16599485867",
+      "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16599485867/zip",
+      "expired": false,
+      "created_at": "2026-12-12T04:53:31Z",
+      "expires_at": "2027-01-11T04:53:30Z",
+      "updated_at": "2026-12-12T04:53:31Z",
+      "digest": "sha256:2dde5b406d0d32030dc221ee54ccded78e272304537f8e5b800cd79743868ffd",
+      "workflow_run": {
+        "id": 48932767329,
+        "repository_id": 1424394976,
+        "head_repository_id": 1424394976,
+        "head_branch": "feat/native-recipe-bin",
+        "head_sha": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97"
+      }
+    },
+    {
+      "id": 16599385795,
+      "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "size_in_bytes": 166205464,
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16599385795",
+      "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16599385795/zip",
+      "expired": false,
+      "created_at": "2026-12-12T04:53:33Z",
+      "expires_at": "2027-01-11T04:53:31Z",
+      "updated_at": "2026-12-12T04:53:33Z",
+      "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0",
+      "workflow_run": {
+        "id": 48932767329,
+        "repository_id": 1424394976,
+        "head_repository_id": 1424394976,
+        "head_branch": "feat/native-recipe-bin",
+        "head_sha": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97"
+      }
+    },
+    {
+      "id": 16598139967,
+      "name": "bin-studio-macos-diagnostics-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "size_in_bytes": 314232,
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16598139967",
+      "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16598139967/zip",
+      "expired": false,
+      "created_at": "2026-12-12T04:50:33Z",
+      "expires_at": "2027-01-11T04:50:31Z",
+      "updated_at": "2026-12-12T04:50:33Z",
+      "digest": "sha256:5d1cb028a42464bbabc47d3e21dd56722b407ef123811c076e68a80c05806e0c",
+      "workflow_run": {
+        "id": 48932767329,
+        "repository_id": 1424394976,
+        "head_repository_id": 1424394976,
+        "head_branch": "feat/native-recipe-bin",
+        "head_sha": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97"
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "a7cr-native-macos-artifact-review/1",
+  "ok": true,
+  "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+  "git_tree": "79b5665b82d609b7c2fb8c02ee85c405c144eb34",
+  "build_run_id": 48932767329,
+  "build_job_id": 150498814257,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "publication_called": false,
+  "review_started_utc": "2026-12-12T04:54:13.565504+00:00",
+  "downloaded_artifacts": {
+    "macos-distribution.zip": {
+      "id": 16599500096,
+      "bytes": 66052405,
+      "sha256": "b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+    },
+    "macos-diagnostics.zip": {
+      "id": 16598139967,
+      "bytes": 314232,
+      "sha256": "5d1cb028a42464bbabc47d3e21dd56722b407ef123811c076e68a80c05806e0c"
+    }
+  },
+  "source_zip": {
+    "files": 99,
+    "all_fixed_git_blobs_verified": true,
+    "sha256": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+    "source_only_same_tree_mapping_commit": "f2330561a07220e02c63efbd1c2ef49b20d9b0e6"
+  },
+  "publication_inspection": {
+    "tests": {
+      "tests": 273,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pytest_summary": "273 passed in 33.33s",
+    "native_payload_verification": {
+      "independently_reparsed": true,
+      "bytes": 191452,
+      "active_mask": 1,
+      "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+      "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+      "project_roundtrip_byte_exact": true,
+      "legacy_export_rejected": true
+    }
+  },
+  "distribution_sha256": {
+    "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64-validation.zip": "094a3b882c7826760db08ee66f36b38a6be6d93525f17d2f2c4adbbb9e958be6",
+    "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64.dmg": "19e2f93400a048f60971d563644041ad823cec03d21a7f998e339ae5809f7000",
+    "A7CR-BIN-Studio-1.1.0-rc1-source.zip": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+    "BIN-STUDIO-USAGE.zh-CN.txt": "fe1f6b80cf569b4dbf3881f88cdfd32f7a8831ab12a8a6f9716ba0869fb18320"
+  },
+  "ci_package": {
+    "ok": true,
+    "version": "1.1.0-rc1",
+    "platform": "macOS-arm64",
+    "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+    "source_dirty": false,
+    "native_runtime_files": 213,
+    "frozen_workflow": {
+      "ok": true,
+      "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "native_recipe_imported": true,
+        "native_full_strength_reset_restore": true,
+        "native_project_roundtrip_exact": true,
+        "legacy_export_rejected_native": true,
+        "native_export_roundtrip_exact": true,
+        "native_preview_scope_visible": true,
+        "screenshot_saved": true
+      },
+      "frozen": true,
+      "build_info": {
+        "app_version": "1.1.0-rc1",
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "source_dirty": false,
+        "platform": "macOS-arm64",
+        "python": "3.12.10",
+        "camera_io": false
+      },
+      "qt_platform": "cocoa",
+      "screenshot_dimensions": [
+        1040,
+        740
+      ],
+      "export_format": 7,
+      "export_bytes": 136026,
+      "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "project_roundtrip_byte_exact": true,
+      "existing_output_preserved": true,
+      "existing_output_exit_code": 2,
+      "empty_cwd_and_clean_environment": true,
+      "camera_io": false,
+      "hardware_acceptance": "pending",
+      "native_export_format": 8,
+      "native_export_bytes": 191452,
+      "native_export_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+      "native_active_mask": 1,
+      "native_project_roundtrip_byte_exact": true,
+      "native_legacy_downgrade_rejected": true
+    },
+    "camera_io": false,
+    "hardware_acceptance": "pending",
+    "developer_id_signed": false,
+    "apple_notarized": false,
+    "authenticode_signed": false,
+    "dmg_verified": true,
+    "dmg_application_byte_exact": true
+  },
+  "diagnostics_identical_to_distribution_validation": true,
+  "mounted_dmg": {
+    "read_only": true,
+    "all_manifest_entries_exact": true,
+    "manifest_entries": 530,
+    "applications_link_exact": true
+  },
+  "bundled_assets": {
+    "tools/native_recipe/assets/parameter0.json": {
+      "bytes": 8503,
+      "sha256": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8"
+    },
+    "bin_studio/assets/default-A7CR6.BIN": {
+      "bytes": 136026,
+      "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
+    },
+    "bin_studio/conversion/assets/rendering-model-v1.json": {
+      "bytes": 3829,
+      "sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805"
+    }
+  },
+  "local_execution_of_actual_CI_app": {
+    "ok": true,
+    "version": "1.1.0-rc1",
+    "platform": "macOS-arm64",
+    "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+    "source_dirty": false,
+    "native_runtime_files": 213,
+    "frozen_workflow": {
+      "ok": true,
+      "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "gui_checks": {
+        "window_created": true,
+        "six_slots_visible": true,
+        "metadata_and_four_icons_updated": true,
+        "cube_conversion_completed": true,
+        "dcp_conversion_completed": true,
+        "failed_import_preserved_slot": true,
+        "project_saved_and_reopened": true,
+        "bin_exported_and_reparsed": true,
+        "preview_rendered": true,
+        "native_recipe_imported": true,
+        "native_full_strength_reset_restore": true,
+        "native_project_roundtrip_exact": true,
+        "legacy_export_rejected_native": true,
+        "native_export_roundtrip_exact": true,
+        "native_preview_scope_visible": true,
+        "screenshot_saved": true
+      },
+      "frozen": true,
+      "build_info": {
+        "app_version": "1.1.0-rc1",
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "source_dirty": false,
+        "platform": "macOS-arm64",
+        "python": "3.12.10",
+        "camera_io": false
+      },
+      "qt_platform": "cocoa",
+      "screenshot_dimensions": [
+        2440,
+        1698
+      ],
+      "export_format": 7,
+      "export_bytes": 136026,
+      "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+      "project_roundtrip_byte_exact": true,
+      "existing_output_preserved": true,
+      "existing_output_exit_code": 2,
+      "empty_cwd_and_clean_environment": true,
+      "camera_io": false,
+      "hardware_acceptance": "pending",
+      "native_export_format": 8,
+      "native_export_bytes": 191452,
+      "native_export_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+      "native_active_mask": 1,
+      "native_project_roundtrip_byte_exact": true,
+      "native_legacy_downgrade_rejected": true
+    },
+    "camera_io": false,
+    "hardware_acceptance": "pending",
+    "developer_id_signed": false,
+    "apple_notarized": false,
+    "authenticode_signed": false,
+    "dmg_verified": false,
+    "dmg_application_byte_exact": false
+  },
+  "actual_CI_app_model_gate": {
+    "native_fit_rejected": true,
+    "original_unchanged": true,
+    "output_absent": true,
+    "headless_invalid_Qt_platform": true
+  },
+  "dmg_detached": true,
+  "independent_source_tests": {
+    "tests": 273,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_testcase_elements": 273
+  },
+  "publisher_sha256": "73ea84bb9c4b5f59aea8df75cd4dc2fdeb5e68b5b0b9afab65d4dacaf11b3a3a",
+  "gui_source_sha256": "c932df830430eb0a07356662f4f1fe914dcd9512ad84c4f57b74e5d02562ac10"
+}
