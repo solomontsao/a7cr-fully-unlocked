@@ -23,6 +23,12 @@ the code actually reviewed. Earlier evidence under `../format`, `../native`
 and `../studio` retains its original scope and source identity; newer tests do
 not retroactively change those historical results.
 
+The [cross-platform CI record](ci/README.md) preserves the exact original
+macOS and Windows artifact ZIPs, source and machine-code identities, independent
+reviews and a separate Windows faulthandler control experiment. Each platform
+ran the same 207 cases in ten modules with no failures, errors or skips. The
+original Windows stderr and its diagnostic limits remain explicitly recorded.
+
 Full native workers and real forced recovery scheduling, cross-queue collector
 exclusion, and all reader entry paths remain unaccepted. No new DAT is emitted,
 and no fixture-generated capability is installed. Camera, physical SD, ISP/DMA,

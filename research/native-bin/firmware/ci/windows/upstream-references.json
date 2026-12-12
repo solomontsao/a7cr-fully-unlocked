@@ -1,0 +1,44 @@
+{
+  "unicorn-2.1.4-translate-all.c": {
+    "url": "https://raw.githubusercontent.com/unicorn-engine/unicorn/2.1.4/qemu/accel/tcg/translate-all.c",
+    "bytes": 66341,
+    "sha256": "d9e5abf75d9305ff96f50f8626f956893aba6c1c1b6b9a1bc365481a0015c19a",
+    "relevant_lines": {
+      "AddVectoredExceptionHandler": [
+        991
+      ],
+      "MEM_RESERVE": [
+        923,
+        998
+      ],
+      "MEM_COMMIT": [
+        893,
+        923
+      ],
+      "EXCEPTION_CONTINUE_EXECUTION": [
+        894
+      ],
+      "EXCEPTION_CONTINUE_SEARCH": [
+        896,
+        900
+      ]
+    }
+  },
+  "cpython-3.12.10-faulthandler.c": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Modules/faulthandler.c",
+    "bytes": 40724,
+    "sha256": "1bab01c2c2e5a91420b2e46eb7adb2e9e936f86eb7cd46cdac2db1c2148a9def",
+    "relevant_lines": {
+      "AddVectoredExceptionHandler": [
+        489
+      ],
+      "MEM_RESERVE": [],
+      "MEM_COMMIT": [],
+      "EXCEPTION_CONTINUE_EXECUTION": [],
+      "EXCEPTION_CONTINUE_SEARCH": [
+        370,
+        405
+      ]
+    }
+  }
+}

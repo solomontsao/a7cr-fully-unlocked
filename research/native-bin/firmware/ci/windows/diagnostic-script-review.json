@@ -1,0 +1,57 @@
+{
+  "acceptance_pending": [
+    "Actual controlled Windows CI artifact and complete stderr.",
+    "The original 461 diagnostic events are not individually attributed by this review or the portable probe.",
+    "Firmware joint runtime, hardware lifecycle and camera behavior remain outside this diagnostic acceptance."
+  ],
+  "blocking_findings": [],
+  "camera_io": false,
+  "capability_descriptor_issued": false,
+  "current_production_files_match_frozen_receipt": true,
+  "dat_built": false,
+  "decision": "ready_for_controlled_native_windows_ci",
+  "diagnostic_source_sha256": {
+    ".github/workflows/native-windows-diagnostics.yml": "42d213c55c23de7f52563c16a540a800932cb3616253d774a7ba30f02bd8325a",
+    "scripts/diagnose_native_windows.py": "468eccd51a6be8e0c263db197ca75861ef685d235d5f12d466449e42bdb8e104"
+  },
+  "frozen_source_commit": "535e6e309440bea3d90076238e61ee8eb582fbe9",
+  "frozen_source_files": 43,
+  "independent_portable_smoke": {
+    "command": "python scripts/diagnose_native_windows.py --probe-only --output <new-evidence-directory>",
+    "comparison_json_sha256": "2d2c766038ef2fab8a2bb473130fc181f444f882ae7d8009fb25f0d168d023be",
+    "full_suite_executed": false,
+    "identical_emulated_results": true,
+    "off_access_violation_diagnostics": 0,
+    "off_unmapped_read_errno": 6,
+    "on_access_violation_diagnostics": 0,
+    "on_unmapped_read_errno": 6,
+    "platform": "Darwin",
+    "python": "3.12.15",
+    "smoke_json_sha256": "427980b7fc4b695587cb2f4b326938a393c9c20cd05a2ac39dd20fb730c7413a",
+    "windows_acceptance": false
+  },
+  "joint_runtime_accepted": false,
+  "original_windows_artifact": {
+    "artifact_id": 16603380450,
+    "job_id": 150529829591,
+    "peer_review_file": "windows-peer-review.json",
+    "peer_review_sha256": "fc8d47a27e089e61d3a2e1648c464e6a397b1737dc61e4df4c7cff724ff976cd",
+    "run_id": 48942274846,
+    "sha256": "306f02e9c82f80c7c3f0aa742a31cd9313475d261bfc14f1ff6e47c367a0ad03"
+  },
+  "physical_sd_io": false,
+  "reviewed_controls": [
+    "Full diagnosis requires actual Windows x64 and Python 3.12.10.",
+    "Fresh child processes enable or disable faulthandler before constructing one Unicorn 2.1.4 instance.",
+    "The same fixed Thumb execution must produce identical registers and 64 memory bytes; the unmapped guest load must still raise UcError 6 in both modes.",
+    "Full diagnosis requires an AV diagnostic in the enabled probe, zero AV diagnostics in the disabled probe and zero in the unchanged 207-test suite.",
+    "The original 43 files are compared with fixed commit blobs and the baseline receipt; all 207 unique test identities, ten modules, zero skips and seven component hashes are required.",
+    "pytest is invoked with direct argv -p no:faulthandler; environment controls do not rely on PYTEST_ADDOPTS.",
+    "Raw process streams, timeout state and exit codes are retained. Failure leaves an explicit failed diagnostic receipt.",
+    "Finally checks require the two diagnostic files and HEAD to remain unchanged and match their Git blobs, and the 43-file source manifest to remain unchanged.",
+    "The workflow has read-only contents permission, pinned actions and a separate diagnostics branch; uploaded evidence excludes reconstructed CP/DAT files."
+  ],
+  "reviewer": "native-runtime-independent-review",
+  "schema": "a7cr-native-windows-diagnostic-script-peer-review/1",
+  "scope": "Read-only review of the two diagnostic files; no firmware source, assertion, dependency or original artifact was changed by this review."
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "a7cr-native-firmware-macos-peer-review/1",
+  "reviewer": "format_runtime",
+  "passed": true,
+  "github": {
+    "repository": "solomontsao/a7cr-fully-unlocked",
+    "run_id": 48942274846,
+    "job_id": 150529829420,
+    "job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48942274846/job/150529829420",
+    "job_name": "CP components on macos-15",
+    "job_conclusion": "success",
+    "artifact_id": 16603292444,
+    "artifact_name": "native-firmware-macos-15-535e6e309440bea3d90076238e61ee8eb582fbe9",
+    "artifact_bytes": 15322,
+    "artifact_sha256": "944fbede6d4e8aa7ad5db2704cb9cbbb576f5ea3ff0860ce56af80942c17e251",
+    "artifact_and_job_api_independently_checked": true,
+    "public_source_commit": "535e6e309440bea3d90076238e61ee8eb582fbe9",
+    "public_source_tree": "f3c45aef5e61bf5b71ccb6322f3ef36d9e3caf6c"
+  },
+  "local": {
+    "head": "8a21e446a5b45f7de33044cc9531e8a48f11a643",
+    "tree": "f3c45aef5e61bf5b71ccb6322f3ef36d9e3caf6c",
+    "clean_before_and_after": true,
+    "source_files_match_HEAD": true,
+    "equivalent_tree_to_public_commit": true,
+    "same_commit_id": false,
+    "source_manifest_files": 43,
+    "source_manifest_exact_match": true,
+    "source_stable_during_peer_review": true,
+    "components_rebuilt_with": "Zig 0.13.0"
+  },
+  "zip": {
+    "crc_check_passed": true,
+    "exact_expected_members": true,
+    "unique_members": true,
+    "extracted_files_exact_match": true,
+    "members": {
+      "verification.json": {
+        "bytes": 7006,
+        "sha256": "d83f44533a8e1ea01aab8c0514e8e6fbdf2071dad6789a19d93a4d9de7a03fc4"
+      },
+      "tests.xml": {
+        "bytes": 28497,
+        "sha256": "f9c616baef35dc428bf63e34d26df5103951f7964f4b7ad501230b4fd643fcb2"
+      },
+      "tests.stdout.txt": {
+        "bytes": 272,
+        "sha256": "fd19cfa23657f2c04ae47b3b05cb119e1c1139fd8068eeb3f07acc4cfa07f0ec"
+      },
+      "layout.json": {
+        "bytes": 26156,
+        "sha256": "3cf4ed6984f574695f0a7ac6c5a23bb5c7d7611d27fe70a6c64616eb49b9c89d"
+      },
+      "tests.stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inputs/inputs.json": {
+        "bytes": 6597,
+        "sha256": "79e3506d8a9f1eb04156f4653bfc9b6e5106711263cf15c580b567be31bc8781"
+      }
+    }
+  },
+  "tests": {
+    "counts": {
+      "tests": 207,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "required_module_count": 10,
+    "module_counts": {
+      "tests.test_native_cp_absolute": 3,
+      "tests.test_native_cp_bundle": 14,
+      "tests.test_native_cp_commit": 39,
+      "tests.test_native_cp_gamma": 2,
+      "tests.test_native_cp_lifecycle": 3,
+      "tests.test_native_cp_memory": 3,
+      "tests.test_native_cp_policy": 32,
+      "tests.test_native_cp_protection": 3,
+      "tests.test_native_cp_residual": 43,
+      "tests.test_native_cp_runtime": 65
+    },
+    "unique_testcases": 207,
+    "stdout_count_matches": true,
+    "stderr_empty": true,
+    "junit_hostname": "offline-verification-host"
+  },
+  "ci_host": {
+    "platform": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "dependencies": {
+      "pytest": "9.2.0",
+      "unicorn": "2.1.4",
+      "capstone": "5.0.6",
+      "pyelftools": "0.32",
+      "ziglang": "0.13.0"
+    },
+    "firmware_cpu_execution": "Unicorn 2.1.4 ARM/Thumb instruction emulation",
+    "camera_hardware_execution": false
+  },
+  "cp_reconstruction": {
+    "source_release": "firmware-v2.52",
+    "dat_sha256": "a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+    "plaintext_sha256": "1bbdfbe5687e8cccd0c0db991f06f18aa644d0420e4081ef38a1b041feb6bf73",
+    "source_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+    "target_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "cp_bytes": 18085024,
+    "patch_manifest_sha256": "ac30e38fc082a0a75bc14498f5b7f4b722e2feb7bac439a67e7e4efe59aba60e",
+    "patch_window_count": 12,
+    "source_pin_matches_committed_extractor": true,
+    "local_cp_restore_apply_roundtrip_exact": true,
+    "entire_patch_report_matches_local_execution": true,
+    "full_dat_extraction_repeated_in_peer_review": false
+  },
+  "component_code_sha256": {
+    "runtime": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228",
+    "policy": "fc3b33e3c14643bbf8fb53e99a2c558bb9962b9729707d94a6fdfdf263832cab",
+    "absolute": "96c15b122a1583ed1d44f35f0764af90dcf70d22929a7bc6274b81c46a8622dd",
+    "gamma": "0d1995f09a228e4622dbeab670dd9d260b17850eed64f82db28a64953325290b",
+    "lifecycle": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a",
+    "commit": "f554552bc4eea8bcb89b0d36db1549d545a7950db0c99965ee7d942f63e15e71",
+    "residual": "3aa8f73c36162877e63c0a8186146b95eb2a90523c6f7179abeb06ed3fb90fd6"
+  },
+  "component_layout_exact_match_to_local_rebuild": true,
+  "total_component_code_bytes": 10658,
+  "reserved_code_bytes": 16384,
+  "ci_source_clean": true,
+  "ci_source_stable": true,
+  "camera_io": false,
+  "dat_built": false,
+  "capability_descriptor_issued": false,
+  "joint_runtime_accepted": false,
+  "hardware_acceptance": "pending",
+  "blocking_findings": [],
+  "retained_installation_blockers": [
+    "real parent admission and forced native recovery scheduling",
+    "complete native worker execution and cache reuse",
+    "cross-queue collector and all reader exclusion"
+  ]
+}

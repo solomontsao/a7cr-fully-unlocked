@@ -1,0 +1,115 @@
+{
+  "children": {
+    "off": {
+      "process": {
+        "command": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "D:\\a\\a7cr-fully-unlocked\\a7cr-fully-unlocked\\scripts\\diagnose_native_windows.py",
+          "--child-probe",
+          "off"
+        ],
+        "returncode": 0,
+        "stderr_access_violation_count": 0,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1001,
+        "stdout_sha256": "d8d78310c4370707566998a38ce9df4c787aa8f61245eed9a20433a7387d1d29",
+        "timed_out": false
+      },
+      "result": {
+        "faulthandler_enabled": false,
+        "instances": 1,
+        "invalid_emulated_access": {
+          "errno": 6,
+          "exception": "UcError",
+          "message": "Invalid memory read (UC_ERR_READ_UNMAPPED)"
+        },
+        "invalid_program_hex": "08687047",
+        "memory_hex": "1000000015000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "memory_sha256": "c4f971e312acdbeb7bd4d35e510ac5359919d4d8bd6789bd78007c03adf92317",
+        "mode": "off",
+        "program_hex": "0720092142181a6005325a607047",
+        "program_sha256": "a233b306d6aaa20cd3919c800033df507e16c9399c4ab038ef29b1ddd5ed6f6d",
+        "registers": {
+          "CPSR": 243,
+          "LR": 4353,
+          "PC": 4352,
+          "R0": 7,
+          "R1": 9,
+          "R10": 305397770,
+          "R11": 305397771,
+          "R12": 305397772,
+          "R2": 21,
+          "R3": 8192,
+          "R4": 305397764,
+          "R5": 305397765,
+          "R6": 305397766,
+          "R7": 305397767,
+          "R8": 305397768,
+          "R9": 305397769,
+          "SP": 12032
+        },
+        "registers_sha256": "6f9393dffe06c7f9fcc3395b534de0bacb5f8d6ba41d9be99dec5d40567789f1",
+        "schema": "a7cr-unicorn-faulthandler-child/1",
+        "unicorn": "2.1.4"
+      }
+    },
+    "on": {
+      "process": {
+        "command": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "D:\\a\\a7cr-fully-unlocked\\a7cr-fully-unlocked\\scripts\\diagnose_native_windows.py",
+          "--child-probe",
+          "on"
+        ],
+        "returncode": 0,
+        "stderr_access_violation_count": 1,
+        "stderr_bytes": 552,
+        "stderr_sha256": "7f0dbd2cbf1a6c3cd4f099805432b3a48390c3451fdd586e5de52cd13ecb77d7",
+        "stdout_bytes": 999,
+        "stdout_sha256": "575df46f397959c917740bdd24767eb87f91719b8bcc86514bea930a4edc5ded",
+        "timed_out": false
+      },
+      "result": {
+        "faulthandler_enabled": true,
+        "instances": 1,
+        "invalid_emulated_access": {
+          "errno": 6,
+          "exception": "UcError",
+          "message": "Invalid memory read (UC_ERR_READ_UNMAPPED)"
+        },
+        "invalid_program_hex": "08687047",
+        "memory_hex": "1000000015000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "memory_sha256": "c4f971e312acdbeb7bd4d35e510ac5359919d4d8bd6789bd78007c03adf92317",
+        "mode": "on",
+        "program_hex": "0720092142181a6005325a607047",
+        "program_sha256": "a233b306d6aaa20cd3919c800033df507e16c9399c4ab038ef29b1ddd5ed6f6d",
+        "registers": {
+          "CPSR": 243,
+          "LR": 4353,
+          "PC": 4352,
+          "R0": 7,
+          "R1": 9,
+          "R10": 305397770,
+          "R11": 305397771,
+          "R12": 305397772,
+          "R2": 21,
+          "R3": 8192,
+          "R4": 305397764,
+          "R5": 305397765,
+          "R6": 305397766,
+          "R7": 305397767,
+          "R8": 305397768,
+          "R9": 305397769,
+          "SP": 12032
+        },
+        "registers_sha256": "6f9393dffe06c7f9fcc3395b534de0bacb5f8d6ba41d9be99dec5d40567789f1",
+        "schema": "a7cr-unicorn-faulthandler-child/1",
+        "unicorn": "2.1.4"
+      }
+    }
+  },
+  "controlled_av_reproduced": true,
+  "identical_emulated_results": true,
+  "original_461_events_individually_attributed": false
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+    "D:\\a\\a7cr-fully-unlocked\\a7cr-fully-unlocked\\scripts\\diagnose_native_windows.py",
+    "--child-probe",
+    "off"
+  ],
+  "returncode": 0,
+  "stderr_access_violation_count": 0,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 1001,
+  "stdout_sha256": "d8d78310c4370707566998a38ce9df4c787aa8f61245eed9a20433a7387d1d29",
+  "timed_out": false
+}

@@ -1,0 +1,7 @@
+Windows fatal exception: access violation
+
+Current thread 0x00001c74 (most recent call first):
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 831 in mem_map
+  File "D:\a\a7cr-fully-unlocked\a7cr-fully-unlocked\scripts\diagnose_native_windows.py", line 100 in child_probe
+  File "D:\a\a7cr-fully-unlocked\a7cr-fully-unlocked\scripts\diagnose_native_windows.py", line 328 in main
+  File "D:\a\a7cr-fully-unlocked\a7cr-fully-unlocked\scripts\diagnose_native_windows.py", line 347 in <module>

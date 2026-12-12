@@ -1,0 +1,226 @@
+{
+  "schema": "a7cr-native-video-inputs-v253",
+  "ok": true,
+  "source_release": "firmware-v2.52",
+  "extraction": {
+    "ok": true,
+    "version": "2.52",
+    "dat_sha256": "a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+    "plaintext_sha256": "1bbdfbe5687e8cccd0c0db991f06f18aa644d0420e4081ef38a1b041feb6bf73",
+    "plaintext_bytes": 1135797248,
+    "camera_io": false
+  },
+  "source_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+  "target_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "CP_bytes": 18085024,
+  "patch": {
+    "schema": "a7cr-cp-video-patch-v1",
+    "ok": true,
+    "source_version": "2.52",
+    "target_version": "2.53",
+    "source_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+    "target_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "file_bytes": 18085024,
+    "manifest_sha256": "ac30e38fc082a0a75bc14498f5b7f4b722e2feb7bac439a67e7e4efe59aba60e",
+    "window_count": 12,
+    "windows": [
+      {
+        "name": "producer_islands",
+        "offset": 1266908,
+        "bytes": 12,
+        "before": "00bf00bf00bf00bf00bf00bf",
+        "after": "04e0f2f11698eff141fd42e0"
+      },
+      {
+        "name": "initial_branch",
+        "offset": 1266988,
+        "bytes": 2,
+        "before": "1fd1",
+        "after": "d9d1"
+      },
+      {
+        "name": "native_gate",
+        "offset": 1267034,
+        "bytes": 4,
+        "before": "f1f1d89f",
+        "after": "41f26070"
+      },
+      {
+        "name": "cache_branch",
+        "offset": 1267052,
+        "bytes": 2,
+        "before": "24e0",
+        "after": "b7e7"
+      },
+      {
+        "name": "settle_exits",
+        "offset": 11695348,
+        "bytes": 10,
+        "before": "00000000000000000000",
+        "after": "0ef61f9848460ef60598"
+      },
+      {
+        "name": "pending_dispatch",
+        "offset": 11695374,
+        "bytes": 18,
+        "before": "d4bbb5f8880140f20121884234d100f02cb8",
+        "after": "dcbbb5f88811a1f20121b1bb00f02db800bf"
+      },
+      {
+        "name": "preview_guard",
+        "offset": 11695392,
+        "bytes": 56,
+        "before": "002c11d19af82e00a0f1f90005280ed8d9f804008079012806d008d8d8f80c00d0f8b006002802d048460df6dd9f0df6f29f000000000000",
+        "after": "002ce9d19af82e00f9380528e2d8b5f8880140f201218842dcd1d9f804008079012806d0d6d8d8f80c00d0f8b0060028d0d0fdf7c89d00bf"
+      },
+      {
+        "name": "pending_tail",
+        "offset": 11695480,
+        "bytes": 22,
+        "before": "d8f80c00d0f8b00600bf0ef6039841f260700df6e89f",
+        "after": "95f8241041f0800185f824100df6f39f0ef6169800bf"
+      },
+      {
+        "name": "consumer_copy",
+        "offset": 3297106,
+        "bytes": 108,
+        "before": "30788df80c0070788df80d00f0788df80e0030798df80f0070798df81000b0798df81100f0798df81200307a8df81300707a8df81400b07a8df81500f07a8df81600307b8df81700707b8df81800b07b8df81900f07b8df81a00307c8df81b00707c8df81c00b07c8df81d00",
+        "after": "03a90022022a02d0b05c01f8010b0132132af7d32ae074b9b5f88811a1f2012149b941f26071c0f27911097d490602d4812180f824107047010638d500f0b3f800f2646595f82400010630d5296a726991422cd16168c1f30251032927d0042925d802228a4010423cd121e0"
+      },
+      {
+        "name": "consume",
+        "offset": 3297276,
+        "bytes": 58,
+        "before": "d8b17069c8b19af8041019b14aa017f3e5f1706900218df80410029001a920465df30cfe9af8040038b1626802994ff22210c0f2f80017f3d1f1",
+        "after": "d8b1c4e700227069b8b100210191029001a92046144603e0f4e700bf00bf00bf5df30cfe09e000bf00bf00bf00bf00bf00bf00bf00bf00bf00bf"
+      },
+      {
+        "name": "consumer_override_copy",
+        "offset": 3297402,
+        "bytes": 144,
+        "before": "90f895108df80c1090f896108df80d1090f898108df80e1090f899108df80f1090f89a108df8101090f89b108df8111090f89c108df8121090f89d108df8131090f89e108df8141090f89f108df8151090f8a0108df8161090f8a1108df8171090f8a2108df8181090f8a3108df8191090f8a4108df81a1090f8a5108df81b1090f8a61090f897008df81c108df81d00",
+        "after": "90f895108df80c1090f896108df80d1000f298000df10e010f2210f8013b01f8013b013af9d110f8100c8df81d002fe0d0b50998aff28f01884214d1059e96b143f68832c0f200220223107e010605d551696c68a14201d13043107641f6fc142244013bf1d1daf17cead0bdd8e90201002280f8282081f8272002f0009a4cf23730c0f2ac100078012886d81ff37fb9"
+      },
+      {
+        "name": "unlock_hook",
+        "offset": 6827232,
+        "bytes": 4,
+        "before": "7cf67cec",
+        "after": "a2f4e3f9"
+      }
+    ],
+    "changed_byte_count": 394,
+    "changed_ranges": [
+      {
+        "offset": 1266908,
+        "bytes": 12
+      },
+      {
+        "offset": 1266988,
+        "bytes": 1
+      },
+      {
+        "offset": 1267034,
+        "bytes": 4
+      },
+      {
+        "offset": 1267052,
+        "bytes": 2
+      },
+      {
+        "offset": 3297106,
+        "bytes": 51
+      },
+      {
+        "offset": 3297158,
+        "bytes": 11
+      },
+      {
+        "offset": 3297170,
+        "bytes": 5
+      },
+      {
+        "offset": 3297176,
+        "bytes": 1
+      },
+      {
+        "offset": 3297178,
+        "bytes": 36
+      },
+      {
+        "offset": 3297278,
+        "bytes": 30
+      },
+      {
+        "offset": 3297312,
+        "bytes": 22
+      },
+      {
+        "offset": 3297418,
+        "bytes": 2
+      },
+      {
+        "offset": 3297421,
+        "bytes": 3
+      },
+      {
+        "offset": 3297425,
+        "bytes": 15
+      },
+      {
+        "offset": 3297441,
+        "bytes": 105
+      },
+      {
+        "offset": 6827232,
+        "bytes": 4
+      },
+      {
+        "offset": 11695348,
+        "bytes": 10
+      },
+      {
+        "offset": 11695374,
+        "bytes": 1
+      },
+      {
+        "offset": 11695379,
+        "bytes": 2
+      },
+      {
+        "offset": 11695384,
+        "bytes": 8
+      },
+      {
+        "offset": 11695394,
+        "bytes": 1
+      },
+      {
+        "offset": 11695400,
+        "bytes": 46
+      },
+      {
+        "offset": 11695447,
+        "bytes": 1
+      },
+      {
+        "offset": 11695480,
+        "bytes": 1
+      },
+      {
+        "offset": 11695482,
+        "bytes": 20
+      }
+    ],
+    "inverse_matches_source": true,
+    "outside_windows_unchanged": true,
+    "six_table_payload_unchanged": true,
+    "six_table_payload_sha256": "3d45bbc090d80efc4025f9f4114c92b3b88623c039233148bae5dc01bdf8ac8f",
+    "loader_descriptor_unchanged": true,
+    "new_ram_or_loaded_extent": false,
+    "camera_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

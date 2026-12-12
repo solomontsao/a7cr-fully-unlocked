@@ -59,15 +59,19 @@ py -3.12 -m venv .venv-firmware
 
 脚本检查固定的 pytest、Unicorn、Capstone、pyelftools、Zig 版本，执行全部指定 CP 测试；任一失败、错误或跳过都会终止。`verification.json` 记录实际平台、源码文件摘要、Git HEAD、工作区是否修改以及计数；`tests.xml` 与 stdout／stderr 保留明细。组件用例、完整函数执行次数与 pytest 项数是不同单位，不能相加当覆盖率。
 
-如只需复核共同布局，可使用同一虚拟环境运行：
+如只需复核共同布局，macOS 使用同一虚拟环境运行：
 
 ```text
-python -m tools.native_recipe.cp_bundle --cp <精确2.53-CP路径> --json <新的layout.json路径>
+.venv-firmware/bin/python -m tools.native_recipe.cp_bundle --cp <精确2.53-CP路径> --json <新的layout.json路径>
 ```
+
+Windows 将命令开头替换为 `.\.venv-firmware\Scripts\python.exe`。
 
 此命令只输出 JSON。组合布局里所有 callback 都链接到实际组件，区间碰撞、未放入代码片段、覆盖旧载荷／native pack／能力描述符都会拒绝。`installable=false`、`joint_runtime_accepted=false` 是实际验收状态，不能自行改为 true 来启用安装。
 
 双平台工作流为 [native-firmware-components.yml](../.github/workflows/native-firmware-components.yml)。它在 macOS arm64 和 Windows x64 宿主运行相同的 ARM 指令模拟；宿主原生运行不等于相机硬件运行。该工作流没有发布 DAT 的步骤。
+
+固定提交 `535e6e3` 已在 [run 48942274846](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48942274846) 的两平台各通过全部 207 项测试，零失败、错误、跳过；43 份受测源码与七个组件机器码摘要一致。Windows 原始 stderr 出现模拟器宿主异常诊断，随后以未变更的源码及依赖完成独立开关对照和同套测试复跑。原始日志、对照结果、解释范围及多智能体复核均保存在 [CI 证据与复跑说明](../research/native-bin/firmware/ci/README.md)，没有把诊断控制当作整机验收。
 
 ## 尚未闭合的三个边界
 

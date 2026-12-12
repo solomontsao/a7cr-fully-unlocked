@@ -1,0 +1,192 @@
+{
+  "schema": "a7cr-windows-firmware-artifact-peer-review/1",
+  "reviewer": "native-runtime-independent-review",
+  "date": "2026-12-12",
+  "verdict": "source, reconstructed input, 207-test contract and seven code identities verified; stderr attribution pending controlled Windows diagnosis",
+  "artifact": {
+    "id": 16603380450,
+    "run_id": 48942274846,
+    "job_id": 150529829591,
+    "source_commit": "535e6e309440bea3d90076238e61ee8eb582fbe9",
+    "source_tree": "f3c45aef5e61bf5b71ccb6322f3ef36d9e3caf6c",
+    "bytes": 32249,
+    "sha256": "306f02e9c82f80c7c3f0aa742a31cd9313475d261bfc14f1ff6e47c367a0ad03",
+    "expected_identity_supplied_by_parent": true,
+    "zip_crc_all_members_valid": true,
+    "unique_expected_members": 6,
+    "all_extracted_members_byte_identical": true
+  },
+  "members": {
+    "inputs/inputs.json": {
+      "bytes": 6823,
+      "sha256": "d338de937ab33f23d23151aa9e63d53e1d8b827e260f489d65b6f62db6559d49"
+    },
+    "layout.json": {
+      "bytes": 27069,
+      "sha256": "7e8ceba9b88cbd6e03bb2590e138021f7337078fdd81f988185245c2cc499f71"
+    },
+    "tests.stderr.txt": {
+      "bytes": 2005326,
+      "sha256": "06a658920b8e94d8da621bcf541174f4ac84a9398d9968c758ebde17bc28e60a"
+    },
+    "tests.stdout.txt": {
+      "bytes": 276,
+      "sha256": "869d9662f3828211e50be618b3692c3240d4dabe9a7b3509e253b20a5ac1e7aa"
+    },
+    "tests.xml": {
+      "bytes": 28493,
+      "sha256": "934e376d5c972e08f759809d32ec40ce499b22fe88c28610da91bb45987ec656"
+    },
+    "verification.json": {
+      "bytes": 7115,
+      "sha256": "d537ce87288c66b29bfb420cda5d37bae23c0bfc200ccace583b06f7a92fb348"
+    }
+  },
+  "source": {
+    "local_HEAD": "8a21e446a5b45f7de33044cc9531e8a48f11a643",
+    "local_tree": "f3c45aef5e61bf5b71ccb6322f3ef36d9e3caf6c",
+    "commit_ids_differ_but_expected_tree_matches": true,
+    "manifest_files_compared_to_HEAD_git_blobs_and_worktree": 43,
+    "all_manifest_bytes_match": true,
+    "manifest_equal_to_local_final": true,
+    "CI_receipt_working_tree_dirty": false,
+    "CI_receipt_source_stable": true
+  },
+  "execution": {
+    "reported_platform": "Windows",
+    "reported_machine": "AMD64",
+    "python": "3.12.10",
+    "dependencies": {
+      "pytest": "9.2.0",
+      "unicorn": "2.1.4",
+      "capstone": "5.0.6",
+      "pyelftools": "0.32",
+      "ziglang": "0.13.0"
+    },
+    "counts": {
+      "tests": 207,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "JUnit_case_elements": 207,
+    "module_counts": {
+      "tests.test_native_cp_runtime": 65,
+      "tests.test_native_cp_memory": 3,
+      "tests.test_native_cp_protection": 3,
+      "tests.test_native_cp_policy": 32,
+      "tests.test_native_cp_gamma": 2,
+      "tests.test_native_cp_absolute": 3,
+      "tests.test_native_cp_lifecycle": 3,
+      "tests.test_native_cp_commit": 39,
+      "tests.test_native_cp_residual": 43,
+      "tests.test_native_cp_bundle": 14
+    },
+    "module_set_exact": true,
+    "stdout_summary": "207 passed in 116.85s (0:01:56)",
+    "executed_on_local_reviewer_machine": false,
+    "reviewed_actual_downloaded_Windows2022_CI_artifact": true
+  },
+  "input_reconstruction": {
+    "source_release": "firmware-v2.52",
+    "extraction": {
+      "ok": true,
+      "version": "2.52",
+      "dat_sha256": "a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+      "plaintext_sha256": "1bbdfbe5687e8cccd0c0db991f06f18aa644d0420e4081ef38a1b041feb6bf73",
+      "plaintext_bytes": 1135797248,
+      "camera_io": false
+    },
+    "source_cp_sha256": "09c23cdd04585fe35d108bb05932b7b968a944cda70c33d95e61f271aab893e0",
+    "target_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "CP_bytes": 18085024,
+    "all_expected_pins_match": true,
+    "reconstruction_not_rerun_locally_for_this_review": true
+  },
+  "code_and_layout": {
+    "seven_component_sha256": {
+      "runtime": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228",
+      "policy": "fc3b33e3c14643bbf8fb53e99a2c558bb9962b9729707d94a6fdfdf263832cab",
+      "absolute": "96c15b122a1583ed1d44f35f0764af90dcf70d22929a7bc6274b81c46a8622dd",
+      "gamma": "0d1995f09a228e4622dbeab670dd9d260b17850eed64f82db28a64953325290b",
+      "lifecycle": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a",
+      "commit": "f554552bc4eea8bcb89b0d36db1549d545a7950db0c99965ee7d942f63e15e71",
+      "residual": "3aa8f73c36162877e63c0a8186146b95eb2a90523c6f7179abeb06ed3fb90fd6"
+    },
+    "all_seven_equal_local_final": true,
+    "layout_json_semantically_equal_local_final": true,
+    "layout_raw_digest_matches_windows_receipt": true,
+    "raw_layout_difference_from_local_is_CRLF_only": true,
+    "component_code_bytes": 10658,
+    "fragments": 46,
+    "installable": false
+  },
+  "stderr_observation": {
+    "bytes": 2005326,
+    "sha256": "06a658920b8e94d8da621bcf541174f4ac84a9398d9968c758ebde17bc28e60a",
+    "Windows_access_violation_diagnostics": 461,
+    "first_Python_frame_counts": {
+      "mem_map": 450,
+      "emu_start": 11
+    },
+    "unexpected_first_frame_categories": 0,
+    "process_completed_all_207_tests": true,
+    "empty_or_clean_stderr_claimed": false,
+    "fixed_version_upstream_sources": {
+      "unicorn-2.1.4-translate-all.c": {
+        "url": "https://raw.githubusercontent.com/unicorn-engine/unicorn/2.1.4/qemu/accel/tcg/translate-all.c",
+        "bytes": 66341,
+        "sha256": "d9e5abf75d9305ff96f50f8626f956893aba6c1c1b6b9a1bc365481a0015c19a",
+        "relevant_lines": {
+          "AddVectoredExceptionHandler": [
+            991
+          ],
+          "MEM_RESERVE": [
+            923,
+            998
+          ],
+          "MEM_COMMIT": [
+            893,
+            923
+          ],
+          "EXCEPTION_CONTINUE_EXECUTION": [
+            894
+          ],
+          "EXCEPTION_CONTINUE_SEARCH": [
+            896,
+            900
+          ]
+        }
+      },
+      "cpython-3.12.10-faulthandler.c": {
+        "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Modules/faulthandler.c",
+        "bytes": 40724,
+        "sha256": "1bab01c2c2e5a91420b2e46eb7adb2e9e936f86eb7cd46cdac2db1c2148a9def",
+        "relevant_lines": {
+          "AddVectoredExceptionHandler": [
+            489
+          ],
+          "MEM_RESERVE": [],
+          "MEM_COMMIT": [],
+          "EXCEPTION_CONTINUE_EXECUTION": [],
+          "EXCEPTION_CONTINUE_SEARCH": [
+            370,
+            405
+          ]
+        }
+      }
+    },
+    "related_issue": "https://github.com/unicorn-engine/unicorn/issues/2264",
+    "mechanism": "Unicorn 2.1.4 reserves its JIT buffer and installs a lower-priority VEH that commits only faults inside its buffer; CPython 3.12.10 logs an access violation before continuing the handler search. This explains how diagnostics can occur without process termination.",
+    "limits": "These Python stacks contain no native fault addresses. Matching an upstream mechanism and observing successful tests does not prove every one of the 461 faults belonged to the JIT allocation range.",
+    "controlled_on_off_and_full_suite_diagnostic": "pending separate Windows run; original artifact retained"
+  },
+  "scope": {
+    "firmware_source_modified_by_review": false,
+    "camera_io": false,
+    "hardware_execution": false,
+    "capability_descriptor_issued": false,
+    "DAT_built": false,
+    "joint_runtime_accepted": false
+  }
+}

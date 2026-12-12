@@ -1,0 +1,343 @@
+{
+  "archived_file_sha256": {
+    ".gitattributes": "4217a9f6f7c20ff00d1c0431bbf854092f42461ca454a66da3b6d0a6ee7fb71a",
+    "README.md": "ea1dd047f42c33406eef67092b763b4e44ddf06d3588089aecfe3767266e741f",
+    "macos/artifact.zip": "944fbede6d4e8aa7ad5db2704cb9cbbb576f5ea3ff0860ce56af80942c17e251",
+    "macos/inputs.json": "79e3506d8a9f1eb04156f4653bfc9b6e5106711263cf15c580b567be31bc8781",
+    "macos/layout.json": "3cf4ed6984f574695f0a7ac6c5a23bb5c7d7611d27fe70a6c64616eb49b9c89d",
+    "macos/peer-review.json": "bef3e1608108b0603589c7a08eb7912cb5d70aa08feb82d05aa6aab6d3df682e",
+    "macos/tests.stdout.txt": "fd19cfa23657f2c04ae47b3b05cb119e1c1139fd8068eeb3f07acc4cfa07f0ec",
+    "macos/tests.xml": "f9c616baef35dc428bf63e34d26df5103951f7964f4b7ad501230b4fd643fcb2",
+    "macos/verification.json": "d83f44533a8e1ea01aab8c0514e8e6fbdf2071dad6789a19d93a4d9de7a03fc4",
+    "publication-doc-review.json": "caa04d6a899c3ecf33995c821224d7492d86c2e0430196df758173b7fb2a59a7",
+    "windows/artifact.zip": "306f02e9c82f80c7c3f0aa742a31cd9313475d261bfc14f1ff6e47c367a0ad03",
+    "windows/diagnostic-script-review.json": "85a9310809b47b7ef47e8efc10c3f277dec00a3ea77fc1fea2b063820df3bf2a",
+    "windows/diagnostic/artifact.zip": "1676a2c9c38a4650d0337bc235e54eb3524aa4dff9978adfd4a8861538265766",
+    "windows/diagnostic/baseline-verification.json": "d2ff7e6580dffebd47f8fe812becab95e548d6cd124f1a99763c9871419a0175",
+    "windows/diagnostic/diagnostic.json": "0f71686dfc0857ea175e17444f2ed170fd463cc91231aeb86a361e588907585a",
+    "windows/diagnostic/inputs.json": "d338de937ab33f23d23151aa9e63d53e1d8b827e260f489d65b6f62db6559d49",
+    "windows/diagnostic/layout.json": "d619d1fc0cdc4f08e0e36f7bc2ae468fb5ca5777c77b61192d0bf478f65ba9df",
+    "windows/diagnostic/peer-review.json": "2881c6c1cd3663d212a2ac237f92f8ba11ea83f5c727993e35f22d961e663769",
+    "windows/diagnostic/probe-comparison.json": "93fd5827274fa391acf769f148a8eb78312e7508b3485e01f4de814c167a8e72",
+    "windows/diagnostic/probe-off.json": "57cb187cf4ef3c8b78f8fce1df5a3293efb74ee6e6930ddcd4eb10457de11221",
+    "windows/diagnostic/probe-off.process.json": "77c214f6bbf72052e0f6a92a8c5f05b751632f9e87d189b54bb33011d0a0ae9e",
+    "windows/diagnostic/probe-off.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "windows/diagnostic/probe-off.stdout.txt": "d8d78310c4370707566998a38ce9df4c787aa8f61245eed9a20433a7387d1d29",
+    "windows/diagnostic/probe-on.json": "d4c7e50cc03aa540c9db2bf5500da04d0169c2dba28c3bb69c38e58f7f86d28a",
+    "windows/diagnostic/probe-on.process.json": "5712466b2f4707149f2786097785f7624c57fb599cbfe97b6631b94bdfbedf84",
+    "windows/diagnostic/probe-on.stderr.txt": "7f0dbd2cbf1a6c3cd4f099805432b3a48390c3451fdd586e5de52cd13ecb77d7",
+    "windows/diagnostic/probe-on.stdout.txt": "575df46f397959c917740bdd24767eb87f91719b8bcc86514bea930a4edc5ded",
+    "windows/diagnostic/source-after.json": "3d4131f4315a841cd16bcc4f1daa450b73d11fab0a2d5776e8b4728a7d5d064e",
+    "windows/diagnostic/source-before.json": "3d4131f4315a841cd16bcc4f1daa450b73d11fab0a2d5776e8b4728a7d5d064e",
+    "windows/diagnostic/tests.process.json": "658396fb035714cf95f770823376d57abbd69ff6def6f35fef626a1800d0e163",
+    "windows/diagnostic/tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "windows/diagnostic/tests.stdout.txt": "2e569eb77a62368c442b4c340f02ee4f5ff9d2f0bc4dbbfdd260ed45077720bb",
+    "windows/diagnostic/tests.xml": "8366b9a83771180269792f07ef9afcee77555df1319a671138ad543a86178142",
+    "windows/diagnostic/windows-diagnostic-api-evidence.json": "b61595896c5159f9d7e13ed70e3bf0e715b1b2867675ae0f2d0cc0da2c191e35",
+    "windows/inputs.json": "d338de937ab33f23d23151aa9e63d53e1d8b827e260f489d65b6f62db6559d49",
+    "windows/layout.json": "7e8ceba9b88cbd6e03bb2590e138021f7337078fdd81f988185245c2cc499f71",
+    "windows/peer-review.json": "fc8d47a27e089e61d3a2e1648c464e6a397b1737dc61e4df4c7cff724ff976cd",
+    "windows/tests.stdout.txt": "869d9662f3828211e50be618b3692c3240d4dabe9a7b3509e253b20a5ac1e7aa",
+    "windows/tests.xml": "934e376d5c972e08f759809d32ec40ce499b22fe88c28610da91bb45987ec656",
+    "windows/upstream-references.json": "0c2880c5b2e434038e7f1aaa22c2335693c76522ca424bb08a759dcaa0a18dcd",
+    "windows/verification.json": "d537ce87288c66b29bfb420cda5d37bae23c0bfc200ccace583b06f7a92fb348"
+  },
+  "artifacts": [
+    {
+      "artifact_id": 16603292444,
+      "bytes": 15322,
+      "job_conclusion": "success",
+      "job_id": 150529829420,
+      "job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48942274846/job/150529829420",
+      "members": {
+        "inputs/inputs.json": {
+          "bytes": 6597,
+          "sha256": "79e3506d8a9f1eb04156f4653bfc9b6e5106711263cf15c580b567be31bc8781"
+        },
+        "layout.json": {
+          "bytes": 26156,
+          "sha256": "3cf4ed6984f574695f0a7ac6c5a23bb5c7d7611d27fe70a6c64616eb49b9c89d"
+        },
+        "tests.stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tests.stdout.txt": {
+          "bytes": 272,
+          "sha256": "fd19cfa23657f2c04ae47b3b05cb119e1c1139fd8068eeb3f07acc4cfa07f0ec"
+        },
+        "tests.xml": {
+          "bytes": 28497,
+          "sha256": "f9c616baef35dc428bf63e34d26df5103951f7964f4b7ad501230b4fd643fcb2"
+        },
+        "verification.json": {
+          "bytes": 7006,
+          "sha256": "d83f44533a8e1ea01aab8c0514e8e6fbdf2071dad6789a19d93a4d9de7a03fc4"
+        }
+      },
+      "path": "macos/artifact.zip",
+      "pytest_stderr_access_violation_count": 0,
+      "pytest_stderr_bytes": 0,
+      "run_id": 48942274846,
+      "sha256": "944fbede6d4e8aa7ad5db2704cb9cbbb576f5ea3ff0860ce56af80942c17e251"
+    },
+    {
+      "artifact_id": 16603380450,
+      "bytes": 32249,
+      "job_conclusion": "success",
+      "job_id": 150529829591,
+      "job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48942274846/job/150529829591",
+      "members": {
+        "inputs/inputs.json": {
+          "bytes": 6823,
+          "sha256": "d338de937ab33f23d23151aa9e63d53e1d8b827e260f489d65b6f62db6559d49"
+        },
+        "layout.json": {
+          "bytes": 27069,
+          "sha256": "7e8ceba9b88cbd6e03bb2590e138021f7337078fdd81f988185245c2cc499f71"
+        },
+        "tests.stderr.txt": {
+          "bytes": 2005326,
+          "sha256": "06a658920b8e94d8da621bcf541174f4ac84a9398d9968c758ebde17bc28e60a"
+        },
+        "tests.stdout.txt": {
+          "bytes": 276,
+          "sha256": "869d9662f3828211e50be618b3692c3240d4dabe9a7b3509e253b20a5ac1e7aa"
+        },
+        "tests.xml": {
+          "bytes": 28493,
+          "sha256": "934e376d5c972e08f759809d32ec40ce499b22fe88c28610da91bb45987ec656"
+        },
+        "verification.json": {
+          "bytes": 7115,
+          "sha256": "d537ce87288c66b29bfb420cda5d37bae23c0bfc200ccace583b06f7a92fb348"
+        }
+      },
+      "path": "windows/artifact.zip",
+      "pytest_stderr_access_violation_count": 461,
+      "pytest_stderr_bytes": 2005326,
+      "run_id": 48942274846,
+      "sha256": "306f02e9c82f80c7c3f0aa742a31cd9313475d261bfc14f1ff6e47c367a0ad03"
+    },
+    {
+      "artifact_id": 16604232303,
+      "bytes": 30244,
+      "job_conclusion": "success",
+      "job_id": 150535573682,
+      "job_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48944052531/job/150535573682",
+      "members": {
+        "baseline-verification.json": {
+          "bytes": 7005,
+          "sha256": "d2ff7e6580dffebd47f8fe812becab95e548d6cd124f1a99763c9871419a0175"
+        },
+        "diagnostic.json": {
+          "bytes": 15983,
+          "sha256": "0f71686dfc0857ea175e17444f2ed170fd463cc91231aeb86a361e588907585a"
+        },
+        "inputs.json": {
+          "bytes": 6823,
+          "sha256": "d338de937ab33f23d23151aa9e63d53e1d8b827e260f489d65b6f62db6559d49"
+        },
+        "layout.json": {
+          "bytes": 27069,
+          "sha256": "d619d1fc0cdc4f08e0e36f7bc2ae468fb5ca5777c77b61192d0bf478f65ba9df"
+        },
+        "probe-comparison.json": {
+          "bytes": 4233,
+          "sha256": "93fd5827274fa391acf769f148a8eb78312e7508b3485e01f4de814c167a8e72"
+        },
+        "probe-off.json": {
+          "bytes": 1153,
+          "sha256": "57cb187cf4ef3c8b78f8fce1df5a3293efb74ee6e6930ddcd4eb10457de11221"
+        },
+        "probe-off.process.json": {
+          "bytes": 529,
+          "sha256": "77c214f6bbf72052e0f6a92a8c5f05b751632f9e87d189b54bb33011d0a0ae9e"
+        },
+        "probe-off.stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probe-off.stdout.txt": {
+          "bytes": 1001,
+          "sha256": "d8d78310c4370707566998a38ce9df4c787aa8f61245eed9a20433a7387d1d29"
+        },
+        "probe-on.json": {
+          "bytes": 1151,
+          "sha256": "d4c7e50cc03aa540c9db2bf5500da04d0169c2dba28c3bb69c38e58f7f86d28a"
+        },
+        "probe-on.process.json": {
+          "bytes": 529,
+          "sha256": "5712466b2f4707149f2786097785f7624c57fb599cbfe97b6631b94bdfbedf84"
+        },
+        "probe-on.stderr.txt": {
+          "bytes": 552,
+          "sha256": "7f0dbd2cbf1a6c3cd4f099805432b3a48390c3451fdd586e5de52cd13ecb77d7"
+        },
+        "probe-on.stdout.txt": {
+          "bytes": 999,
+          "sha256": "575df46f397959c917740bdd24767eb87f91719b8bcc86514bea930a4edc5ded"
+        },
+        "source-after.json": {
+          "bytes": 4670,
+          "sha256": "3d4131f4315a841cd16bcc4f1daa450b73d11fab0a2d5776e8b4728a7d5d064e"
+        },
+        "source-before.json": {
+          "bytes": 4670,
+          "sha256": "3d4131f4315a841cd16bcc4f1daa450b73d11fab0a2d5776e8b4728a7d5d064e"
+        },
+        "tests.process.json": {
+          "bytes": 964,
+          "sha256": "658396fb035714cf95f770823376d57abbd69ff6def6f35fef626a1800d0e163"
+        },
+        "tests.stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tests.stdout.txt": {
+          "bytes": 276,
+          "sha256": "2e569eb77a62368c442b4c340f02ee4f5ff9d2f0bc4dbbfdd260ed45077720bb"
+        },
+        "tests.xml": {
+          "bytes": 28494,
+          "sha256": "8366b9a83771180269792f07ef9afcee77555df1319a671138ad543a86178142"
+        }
+      },
+      "path": "windows/diagnostic/artifact.zip",
+      "pytest_stderr_access_violation_count": 0,
+      "pytest_stderr_bytes": 0,
+      "run_id": 48944052531,
+      "sha256": "1676a2c9c38a4650d0337bc235e54eb3524aa4dff9978adfd4a8861538265766"
+    }
+  ],
+  "case_identity_sha256": "3ed0b47094cf03e2db575f06258a23a9ac4e6fa15135607be4042af5f7a87de5",
+  "component_code_bytes": 10658,
+  "component_code_sha256": {
+    "absolute": "96c15b122a1583ed1d44f35f0764af90dcf70d22929a7bc6274b81c46a8622dd",
+    "commit": "f554552bc4eea8bcb89b0d36db1549d545a7950db0c99965ee7d942f63e15e71",
+    "gamma": "0d1995f09a228e4622dbeab670dd9d260b17850eed64f82db28a64953325290b",
+    "lifecycle": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a",
+    "policy": "fc3b33e3c14643bbf8fb53e99a2c558bb9962b9729707d94a6fdfdf263832cab",
+    "residual": "3aa8f73c36162877e63c0a8186146b95eb2a90523c6f7179abeb06ed3fb90fd6",
+    "runtime": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228"
+  },
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "date": "2026-12-12",
+  "delivery": "firmware component source, offline verification tools, documentation and original CI evidence",
+  "dependencies": {
+    "capstone": "5.0.6",
+    "pyelftools": "0.32",
+    "pytest": "9.2.0",
+    "unicorn": "2.1.4",
+    "ziglang": "0.13.0"
+  },
+  "diagnostic_source_commit": "805879a0875f9277888826f7d0478b85df24850c",
+  "diagnostic_source_sha256": {
+    ".github/workflows/native-windows-diagnostics.yml": "42d213c55c23de7f52563c16a540a800932cb3616253d774a7ba30f02bd8325a",
+    "scripts/diagnose_native_windows.py": "468eccd51a6be8e0c263db197ca75861ef685d235d5f12d466449e42bdb8e104"
+  },
+  "diagnostic_source_tree": "72c32814aed4e98af5be822221392cc7e5e4123e",
+  "firmware_source_commit": "535e6e309440bea3d90076238e61ee8eb582fbe9",
+  "firmware_source_tree": "f3c45aef5e61bf5b71ccb6322f3ef36d9e3caf6c",
+  "linked_fragments": 46,
+  "peer_review_sha256": {
+    "macos/peer-review.json": "bef3e1608108b0603589c7a08eb7912cb5d70aa08feb82d05aa6aab6d3df682e",
+    "publication-doc-review.json": "caa04d6a899c3ecf33995c821224d7492d86c2e0430196df758173b7fb2a59a7",
+    "windows/diagnostic-script-review.json": "85a9310809b47b7ef47e8efc10c3f277dec00a3ea77fc1fea2b063820df3bf2a",
+    "windows/diagnostic/peer-review.json": "2881c6c1cd3663d212a2ac237f92f8ba11ea83f5c727993e35f22d961e663769",
+    "windows/peer-review.json": "fc8d47a27e089e61d3a2e1648c464e6a397b1737dc61e4df4c7cff724ff976cd"
+  },
+  "publication_checks": {
+    "all_zip_CRCs_valid": true,
+    "documentation_peer_review_complete": true,
+    "expanded_CI_files_identical_to_ZIP_members": true,
+    "independent_Mac_Windows_and_diagnostic_reviews_complete": true,
+    "original_windows_stderr_retained_in_artifact": true,
+    "raw_mac_windows_layout_difference_CRLF_only": true,
+    "source_and_code_equal_across_runs": true,
+    "three_artifact_digests_and_sizes_verified": true
+  },
+  "remaining_blockers": [
+    "Real parent admission, full native worker execution/cache reuse, forced native recovery scheduling and completion hooks.",
+    "Exclusion across the distinct producer and collector queues.",
+    "All reader entry paths, publication ordering and hardware frame boundary.",
+    "Explicit ABI/runtime-contract migration before issuing capabilities."
+  ],
+  "repository": "solomontsao/a7cr-fully-unlocked",
+  "same_207_unique_test_identities_across_three_runs": true,
+  "schema": "a7cr-native-firmware-component-publication-evidence/1",
+  "scope": {
+    "camera_io": false,
+    "capability_descriptor_issued": false,
+    "dat_built": false,
+    "desktop_packages_rebuilt": false,
+    "hardware_acceptance": "pending",
+    "installable": false,
+    "joint_runtime_accepted": false,
+    "physical_sd_io": false
+  },
+  "source_bytes_match_publication_checkout": true,
+  "source_manifest_files": 43,
+  "source_sha256": {
+    ".github/workflows/native-firmware-components.yml": "915ae9684cb6c27a82bd7951aa01585da6c6a87b100c6a2cfb7f3bc59d662ae1",
+    "requirements-sd-lut.txt": "af1a51338f8690cca7457a6193ebefccc3e059696d3887a690a6416c01fbb9dc",
+    "scripts/prepare_video_native_253.py": "0b4719d000dfee82ff1b0e13151c949308ca70b228b5e4c14f0847dc40ee25bc",
+    "scripts/verify_native_firmware.py": "83f3120f720b3ba0dd18084b43d9b41d8a4aeb2ee9a292de5f1c287e67ac7dda",
+    "tests/fixtures/native-source.json": "6a4660fcc58f889d6e0352330870b71845f7e751761b28b5b0050390e6adeca1",
+    "tests/test_native_cp_absolute.py": "b2c42e4967223c79209b2439eeaa8640927cc94ebea6cb7f793f4e51dcf75d28",
+    "tests/test_native_cp_bundle.py": "9e801ef128e24084187c524e0ada49d97720e8db1acd3b76221a1c96d604f7c0",
+    "tests/test_native_cp_commit.py": "3342f4334fcf17b8662e2383ce5ff2437f1be5b96d0b597ab110a939db4585cf",
+    "tests/test_native_cp_gamma.py": "caf5914758c696064316c32188e27f629f7b6f3e1053fcc7fd4ebb7844a32c91",
+    "tests/test_native_cp_lifecycle.py": "fc7ac98cdf4c8b3c64efcf7b1a584ffe967d8d51c24d19ca12e7d45bb44d6900",
+    "tests/test_native_cp_memory.py": "b75c6ccde0a5869a48c0942fafe291747b52f1fe4715d11a48c03ed2f5c48079",
+    "tests/test_native_cp_policy.py": "f32a659baae82fdee62ae82ef71e666f8154ec17c9b557619252227eabf4a8b3",
+    "tests/test_native_cp_protection.py": "2d48e0bb78fd3fed4375a699d521fc2d23b9ff5209d5b4d06aac65a4069451f7",
+    "tests/test_native_cp_residual.py": "7ecb1f90322eb793ef92973ce82611e282694db783cff609bbb77bc4b402539b",
+    "tests/test_native_cp_runtime.py": "c562c83e8e6bb58853610d22646ad31f81424dfbe1a09fcfe6c624b234bec87f",
+    "tools/native_recipe/__init__.py": "3da0eff96d72d7d4a295c631fd33017525526ee292c2c7ce2ac45a69bb4b395d",
+    "tools/native_recipe/assets/parameter0.json": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8",
+    "tools/native_recipe/cp_absolute.c": "924902ab364f214f521d857ea1e9ba010a782c68801798398bae6f1ac3448968",
+    "tools/native_recipe/cp_absolute.py": "d2fc0b76ce6026e6726e3b32561cabd36e43bd13f0cf992d180de307f44dde2b",
+    "tools/native_recipe/cp_absolute_commit_probe.py": "6eaef4a9078023912695d2167faf222c321daa69219aaa3264c927a7a5766590",
+    "tools/native_recipe/cp_absolute_probe.py": "be98b41d3bf2b6edf783bb361deff8d76848fb4ff9d757118ef70dc5cdf30d69",
+    "tools/native_recipe/cp_audit.py": "c6f04d56f8071b4262e9017f3a67169b4fa063a29e86f28a419c97caa997aad4",
+    "tools/native_recipe/cp_bundle.py": "835cb4255a0145486e600649fd314347a22eb87dd0305fe0a254aa925f95e41d",
+    "tools/native_recipe/cp_commit.c": "db2173995a130da742e490f0012be8cfe965e5fdb417bee8666c1f6a8f777a7a",
+    "tools/native_recipe/cp_commit.py": "5c734b15b7be601adf76cfb85484420cb3341d9080ef5aad68a6a180f5138532",
+    "tools/native_recipe/cp_commit_probe.py": "c40af58068b20e66f70a6079c3dc2da555fb81731304b4f4600bba7f6c836fc9",
+    "tools/native_recipe/cp_consumers.py": "f9d2ab541c03e041763a94720bc7e565ab0d3292301b5c4597cd424519a8e05b",
+    "tools/native_recipe/cp_gamma.py": "620b6eebf0d454744320c0d990d7e8fa0c53498025af1090f08288a481acc4e1",
+    "tools/native_recipe/cp_gamma_probe.py": "56347a8e8d2fc3d8bcc506e50e23d7c7c6f1174ee0ac94d42a4f636343905f5a",
+    "tools/native_recipe/cp_lifecycle.c": "c347ede2dedc25b22bd2b05c53a9a962e8e9590381149e1daed985301af9b71e",
+    "tools/native_recipe/cp_lifecycle.py": "370dba6febb2332d3b681dcada5c7b13f2e08774bfa52d3f3094fdbb74050970",
+    "tools/native_recipe/cp_lifecycle_probe.py": "30e8274b54caf0968056e0b80df9ace2b4a6d5f8bfccd7ba17953139ac6a684b",
+    "tools/native_recipe/cp_memory.py": "f3aca04e4d4d841468a8995daea415243f21882ff1129d2aec34a8a97f4cccba",
+    "tools/native_recipe/cp_pack.py": "0bc24354e5f16f442dbdea7d5c8e52d96f0d979d0968428dae296e43802fbfad",
+    "tools/native_recipe/cp_policy.c": "9b29f0636a70407903a5acd4cc1c551f20605a831bb7d2dbf8c77384e8d67aa4",
+    "tools/native_recipe/cp_policy.py": "3749ffcc472cfa94671ae486911af82aa8bdbdbe848839c79673d7929c264bad",
+    "tools/native_recipe/cp_probe.py": "a7701208381e5f935305f697fdc2730a03fb1bd0adb59219045127a8295b4794",
+    "tools/native_recipe/cp_residual.py": "2ed18ee886cbc095db198234ab989aab68a72f35cd9d883d82a2904f5e5848de",
+    "tools/native_recipe/cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+    "tools/native_recipe/cp_runtime.py": "a0e596808c79b6522cf55e2f6813765e248949b42aa0e40c62c6ddcd92585096",
+    "tools/native_recipe/cp_runtime_probe.py": "81132c88f8e2301b8c6b08bb92a9dc3694eb6743c510cd1238f4aaa9def1e7cb",
+    "tools/native_recipe/schema.py": "716b7710d80d69e3facc88d5ae67e652db8c3a9292466e7fda64621589a0ebc9",
+    "tools/video_lut/clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af"
+  },
+  "test_module_count": 10,
+  "tests_per_run": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 207
+  },
+  "windows_diagnostic": {
+    "default_verifier_changed": false,
+    "identical_registers_and_memory": true,
+    "invalid_emulated_access_errno": 6,
+    "off_access_violation_diagnostics": 0,
+    "on_access_violation_diagnostics": 1,
+    "original_461_events_individually_attributed": false,
+    "original_artifacts_preserved": true,
+    "passed": true
+  }
+}

@@ -53,7 +53,10 @@ observes 41 wrapper calls. These are repeated execution and extra observations
 of the same cases, not additional independent cases. The Mac and Windows
 273-test results likewise run the same desktop suite on separate platforms.
 
-Reproduction uses an explicitly supplied, hash-pinned A7CR 2.53 CP file.
+Individual historical probes use an explicitly supplied, hash-pinned A7CR
+2.53 CP file. The newer `scripts/verify_native_firmware.py` also supports
+downloading the fixed public 2.52 DAT and reconstructing that exact CP when
+`--cp` is omitted; see the [firmware guide](../../docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md).
 Scripts do not discover cameras, scan SD cards or extract credentials.
 Individual READMEs identify the compiler/emulator dependencies and any
 constructed inputs or stubbed native functions. Real-device scheduling,

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+    "-m",
+    "pytest",
+    "-p",
+    "no:faulthandler",
+    "-q",
+    "--tb=short",
+    "--junitxml=D:\\a\\_temp\\native-windows-diagnostics\\tests.xml",
+    "tests/test_native_cp_runtime.py",
+    "tests/test_native_cp_memory.py",
+    "tests/test_native_cp_protection.py",
+    "tests/test_native_cp_policy.py",
+    "tests/test_native_cp_gamma.py",
+    "tests/test_native_cp_absolute.py",
+    "tests/test_native_cp_lifecycle.py",
+    "tests/test_native_cp_commit.py",
+    "tests/test_native_cp_residual.py",
+    "tests/test_native_cp_bundle.py"
+  ],
+  "returncode": 0,
+  "stderr_access_violation_count": 0,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 276,
+  "stdout_sha256": "2e569eb77a62368c442b4c340f02ee4f5ff9d2f0bc4dbbfdd260ed45077720bb",
+  "timed_out": false
+}
