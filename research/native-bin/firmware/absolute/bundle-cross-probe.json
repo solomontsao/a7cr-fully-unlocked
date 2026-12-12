@@ -1,0 +1,105 @@
+{
+  "schema": "a7cr-bundle-cross-probe/1",
+  "passed": true,
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "reviewed_source_sha256": {
+    "tools/native_recipe/cp_bundle.py": "af1a1fff4e2465bf35ebe757177f3ff07b42f6a9d7d04d5e6c78e1118c576f64",
+    "tests/test_native_cp_bundle.py": "9e801ef128e24084187c524e0ada49d97720e8db1acd3b76221a1c96d604f7c0",
+    "tools/native_recipe/cp_commit.c": "adae966bf5ce77969e4154808107ba5a04d9aba5cbbca269839357f1d64bedc6",
+    "tools/native_recipe/cp_commit.py": "ab4b0b2de50f13c7706fce1cefddb1bd89b6131f203c1bf97e3e3124f96520df",
+    "tools/native_recipe/cp_lifecycle.c": "bc1f609fd17a56e3ea5b0b0049c666e1d0d88b5a9c586768ea2180ddff89a393",
+    "tools/native_recipe/cp_lifecycle.py": "370dba6febb2332d3b681dcada5c7b13f2e08774bfa52d3f3094fdbb74050970",
+    "tools/video_lut/clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af"
+  },
+  "images": 7,
+  "fragments": 46,
+  "code_bytes": 10466,
+  "all_image_code_present_in_fragments": true,
+  "no_code_overlap": true,
+  "machine_code_callback_edges": [
+    {
+      "component": "policy",
+      "target": "0x124000",
+      "sites": [
+        "0x124c44"
+      ]
+    },
+    {
+      "component": "absolute",
+      "target": "0x12717e",
+      "sites": [
+        "0x1256bc",
+        "0x12570e",
+        "0x12575c"
+      ]
+    },
+    {
+      "component": "gamma",
+      "target": "0x1273e8",
+      "sites": [
+        "0x126026"
+      ]
+    },
+    {
+      "component": "residual",
+      "target": "0x12762a",
+      "sites": [
+        "0x127c14"
+      ]
+    },
+    {
+      "component": "residual",
+      "target": "0x1276b0",
+      "sites": [
+        "0x127c9c"
+      ]
+    }
+  ],
+  "malformed_layout_controls": [
+    {
+      "name": "wrong_whole_cp_sha",
+      "rejected": true,
+      "reason": "Exact A7CR 2.53 source required for ownership audit"
+    },
+    {
+      "name": "missing_linked_Gamma_code",
+      "rejected": true,
+      "reason": "Linked image is absent from its component fragments: gamma"
+    },
+    {
+      "name": "capability_write",
+      "rejected": true,
+      "reason": "Component modifies payload or capability: memory"
+    },
+    {
+      "name": "native_pack_write",
+      "rejected": true,
+      "reason": "Component modifies payload or capability: memory"
+    },
+    {
+      "name": "legacy_grid_write",
+      "rejected": true,
+      "reason": "Component modifies payload or capability: memory"
+    },
+    {
+      "name": "component_overlap",
+      "rejected": true,
+      "reason": "Component overlap: memory and runtime"
+    },
+    {
+      "name": "past_cp_end",
+      "rejected": true,
+      "reason": "Invalid component span: memory"
+    },
+    {
+      "name": "component_code_outside_window",
+      "rejected": true,
+      "reason": "Component is outside the common code reservation: policy"
+    }
+  ],
+  "parent_entry_guard_absent": true,
+  "capability_descriptor_issued": false,
+  "cp_file_written": false,
+  "joint_runtime_accepted": false,
+  "camera_io": false
+}

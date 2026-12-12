@@ -6,7 +6,7 @@
 
 ```text
 继续 A7CR 原生配方＋残差 SD BIN 开发。先读取 docs/NATIVE-SD-BIN-STATUS.zh-CN.md 与 research/native-bin/README.md，核对实际分支、来源、构建与全部未闭合项。桌面1.1.0-rc1候选固定c9b0e8baebdc907a60d23b97a59d4b7501f0ce97、原生run48932767329；它支持离线v8和旧v6/v7，不包含v8 DAT。逐个核对同版PUBLICATION、SHA256SUMS和三份review，不用后续main冒称原包源码。
-并行审查格式/AP恢复、CP异步生命周期与共同提交、Mac/Windows编辑和拟合，并交叉验收。Gamma、CC1、矩阵与残差必须属于同一代输入并统一提交或完整原生回退；busy=0、入队返回、prepared旧标志和token撤销均不能当作整套成功。不得拼接独立probe重叠测试地址、安装合成能力描述符或用成功桩代替真实worker。先关闭source lifetime、输出/内部bank恢复、残差绑定与硬件publication缺口，再构建新DAT。
+并行审查格式/AP恢复、CP异步生命周期与共同提交、Mac/Windows编辑和拟合，并交叉验收。先读docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md与research/native-bin/firmware/README.md；使用scripts/verify_native_firmware.py在本机复跑固定源CP全部组件测试，拒绝跳过和测试期间源码变化，不照抄旧PASS。现有cp_bundle已共同链接实际组件，但installable=false；绝对消费者、独立Gamma默认表、实际代次队列和残差/收集前适配不能等同完整runtime。Gamma、CC1、矩阵与残差必须属于同一有效代次并统一提交或完整原生回退；busy=0、入队返回、prepared旧标志和token撤销均不能当作整套成功。不得安装合成能力描述符或用成功桩代替真实worker。先完成真实nc_begin挂接、完整worker/强制原生重排、不同producer/collector队列与全部reader入口的排他；核对旧v8 ABI中basis equality与新绝对消费者的语义迁移，再构建新DAT。
 现有DCP/CUBE网格转换可继续用；原生联合拟合必须有经过审查的A7CR像素模型、阶段证据、配对标定与独立留出样本。模型缺失时保留明确不可用状态，不能以旧网格或合成模型冒充。保持旧BIN兼容，记录源码测试、真实OS包执行、指令回放及相机结果的不同范围。
 相机与物理SD读写、安装、实拍与完整原厂恢复等待我连接后安排。当前先完成有证据支持的离线开发、测试、真实平台打包、文档与明确授权范围内的仓库发布；缺乏必要输入时说明具体缺口并保存可继续的代码和证据。
 ```

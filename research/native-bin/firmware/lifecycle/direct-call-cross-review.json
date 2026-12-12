@@ -1,0 +1,59 @@
+{
+  "schema": "a7cr-native-direct-call-cross-review/1",
+  "passed": true,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "call_sites": [
+    {
+      "va": "0x23e5d2",
+      "component": "primary_cc1"
+    },
+    {
+      "va": "0x23e760",
+      "component": "secondary_cc1"
+    },
+    {
+      "va": "0x23e9d4",
+      "component": "primary_cc1"
+    },
+    {
+      "va": "0x23efd0",
+      "component": "primary_cc1"
+    },
+    {
+      "va": "0x23f0ce",
+      "component": "secondary_cc1"
+    },
+    {
+      "va": "0x251392",
+      "component": "primary_cc1"
+    },
+    {
+      "va": "0x2514a6",
+      "component": "primary_cc1"
+    },
+    {
+      "va": "0x251c88",
+      "component": "matrix"
+    },
+    {
+      "va": "0x251dce",
+      "component": "matrix"
+    },
+    {
+      "va": "0x74e748",
+      "component": "primary_cc1"
+    },
+    {
+      "va": "0x750584",
+      "component": "matrix"
+    },
+    {
+      "va": "0x75fd02",
+      "component": "primary_cc1"
+    }
+  ],
+  "count": 12,
+  "all_declared_direct_encodings_covered": true,
+  "complete_indirect_call_graph_proven": false,
+  "camera_io": false
+}

@@ -36,6 +36,14 @@ performed in these probes.
   native CI run, artifact digests and three independent review records in the
   BIN Studio publication. It cannot establish firmware activation or color
   accuracy.
+- [Firmware component checkpoint](firmware/README.md) adds absolute consumers,
+  real admission/acquire call-site integration, a Gamma table independent of
+  AP pack clearing, explicit package modes, epoch-carrying queue records,
+  residual/collector adapters and common linkage with read-only mappings.
+  The new source and tests are separately reviewed; full worker recovery,
+  cross-queue collection and all reader paths remain unaccepted. The older
+  70-test/41-case/94-execution counts below describe their original checkpoint,
+  not the new firmware component suite.
 
 Counts use different units and are not a combined coverage total. The 70
 controller/memory/Gamma pytest cases consist of the earlier 68 plus two Gamma

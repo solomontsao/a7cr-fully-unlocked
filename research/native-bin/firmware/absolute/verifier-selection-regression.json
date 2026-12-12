@@ -1,0 +1,42 @@
+{
+  "schema": "a7cr-verifier-selection-regression/1",
+  "original_issue": "PYTEST_ADDOPTS selected one test; old verifier still accepted it as a complete run",
+  "original_verifier_source_sha256": "dafee0162868fdef713332b524bee064203df8fbd2ce8ad94078f649e0bad77a",
+  "original_receipt_sha256": "54e5b992fe9fae68ea5acbad06c776c9641b1dd3bba94401f478c348de61b94e",
+  "original_result": {
+    "passed": true,
+    "counts": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_files_claimed": [
+      "tests/test_native_cp_runtime.py",
+      "tests/test_native_cp_memory.py",
+      "tests/test_native_cp_protection.py",
+      "tests/test_native_cp_policy.py",
+      "tests/test_native_cp_gamma.py",
+      "tests/test_native_cp_absolute.py",
+      "tests/test_native_cp_lifecycle.py",
+      "tests/test_native_cp_commit.py",
+      "tests/test_native_cp_residual.py",
+      "tests/test_native_cp_bundle.py"
+    ]
+  },
+  "external_environment": {
+    "PYTEST_ADDOPTS": "-k test_common_linkage_preserves_fixed_payloads_and_no_capability"
+  },
+  "fixed_rejection_probe": "verifier-rejection-probe-v2.json",
+  "fixed_actual_full_runner": "verifier-final/verification.json",
+  "camera_io": false,
+  "joint_runtime_accepted": false,
+  "fixed_actual_counts": {
+    "tests": 207,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fixed_actual_runner_sha256": "d2ff7e6580dffebd47f8fe812becab95e548d6cd124f1a99763c9871419a0175",
+  "resolved": true
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "a7cr-verifier-rejection-probe/1",
+  "passed": true,
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "verifier_source_sha256": "83f3120f720b3ba0dd18084b43d9b41d8a4aeb2ee9a292de5f1c287e67ac7dda",
+  "negative_controls": [
+    {
+      "scenario": "one_module_only",
+      "rejected": true,
+      "reason": "Firmware component tests did not all execute successfully: {'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 0}"
+    },
+    {
+      "scenario": "one_required_module_missing",
+      "rejected": true,
+      "reason": "Firmware component tests did not all execute successfully: {'tests': 9, 'failures': 0, 'errors': 0, 'skipped': 0}"
+    },
+    {
+      "scenario": "one_skip",
+      "rejected": true,
+      "reason": "Firmware component tests did not all execute successfully: {'tests': 10, 'failures': 0, 'errors': 0, 'skipped': 1}"
+    },
+    {
+      "scenario": "child_nonzero",
+      "rejected": true,
+      "reason": "Firmware component tests did not all execute successfully: {'tests': 10, 'failures': 0, 'errors': 0, 'skipped': 0}"
+    },
+    {
+      "scenario": "no_xml",
+      "rejected": true,
+      "reason": "Required test report was not produced; inspect tests.stderr.txt"
+    },
+    {
+      "scenario": "zero_tests",
+      "rejected": true,
+      "reason": "Firmware component tests did not all execute successfully: {'tests': 0, 'failures': 0, 'errors': 0, 'skipped': 0}"
+    },
+    {
+      "scenario": "source_changed",
+      "rejected": true,
+      "reason": "Source changed during verification; rerun against a fixed checkout"
+    }
+  ],
+  "sanitized_child_environments": 7,
+  "actual_firmware_tests_executed": false,
+  "actual_success_receipt_emitted": false,
+  "test_process_substitution": "malformed JUnit rejection controls only",
+  "source_change_control": "two explicit manifest snapshots and a non-runtime dummy layout; no file mutation",
+  "joint_runtime_accepted": false,
+  "camera_io": false
+}

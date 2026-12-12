@@ -13,7 +13,8 @@ import json
 from pathlib import Path
 import struct
 
-from .cp_gamma import build_gamma, prototype_patches, NATIVE_GAMMA_BUILDER, SELECTOR_CALL
+from .cp_gamma import (build_gamma, prototype_patches, NATIVE_GAMMA_BUILDER, SELECTOR_CALL,
+                       SHADOW_TABLE_VA, SHADOW_TABLE_FILE)
 from .cp_pack import (CP_BASE, CP_SHA256, PROPOSED_VA, compile_pack, source_records,
                       NATIVE_ROUTES_VA, RECORDS_OFFSET, RECORD_BYTES, GAMMA_OFFSET)
 from .cp_runtime import build_runtime, TOKEN_BYTES
@@ -98,9 +99,12 @@ def probe_gamma(cp):
                 u.mem_write(CP_BASE+at, raw)
             u.mem_write(gate_at, gate)
         if mode == 'reference':
-            # An oracle made from original native instructions: only the
-            # native ST route's two data indices point at this authored row.
-            u.mem_write(NATIVE_ROUTES_VA, struct.pack('<2I', 52+slot*2, 53+slot*2))
+            # Original selector and builder, with only the native ST rows'
+            # table data replaced. Native 52-row bounds remain untouched.
+            first, second = struct.unpack_from('<2I', routes)
+            authored = patches[SHADOW_TABLE_FILE][52*28+slot*56:52*28+(slot+1)*56]
+            u.mem_write(SHADOW_TABLE_VA+first*28, authored[:28])
+            u.mem_write(SHADOW_TABLE_VA+second*28, authored[28:])
         if failure == 'no_token':
             m.call('nr_end', token)
         elif failure == 'wrong_owner':
@@ -133,6 +137,15 @@ def probe_gamma(cp):
             u.mem_write(0x1794E60+0x196, b'\x01')
         elif failure == 'cc1_override':
             m.configure_basis(recipes[slot], override=True)
+        elif failure in ('zero_pack', 'bad_pack', 'inactive_pack'):
+            if failure == 'zero_pack':
+                u.mem_write(PROPOSED_VA, bytes(len(pack)))
+            elif failure == 'bad_pack':
+                u.mem_write(PROPOSED_VA, b'BADMAGIC')
+            else:
+                reset_pack, _ = compile_pack(cp, [None]*6, [bytes([3])*1215]*6)
+                u.mem_write(PROPOSED_VA, reset_pack)
+            assert m.prepare() == 0
         return m
 
     def run(m):
@@ -182,13 +195,30 @@ def probe_gamma(cp):
             external_writes.update(actual['writes'])
             reference = run(machine(slot, domain, 'reference'))
             baseline = run(machine(slot, domain, 'baseline'))
-            assert actual['output'] == reference['output'] and actual['aux'] == reference['aux']
+            # The original builder includes its selected table row in four
+            # output words. This reference substitutes ST table *data*, so its
+            # row remains 0/10 while the adapter selects 52..63. Check all four
+            # identities explicitly, relocate only those words, then compare
+            # every byte of both 4 KiB output buffers (no masked intervals).
+            original_row = struct.unpack_from('<I', routes, domain*4)[0]
+            custom_row = 52+slot*2+domain
+            row_fields = {'output': (0x10, 0x14), 'aux': (0x18, 0x20)}
+            for name, offsets in row_fields.items():
+                expected = bytearray(reference[name])
+                for offset in offsets:
+                    assert struct.unpack_from('<I', expected, offset)[0] == original_row
+                    assert struct.unpack_from('<I', actual[name], offset)[0] == custom_row
+                    struct.pack_into('<I', expected, offset, custom_row)
+                assert actual[name] == expected
             assert (actual['output'], actual['aux']) != (baseline['output'], baseline['aux'])
             assert actual['callbacks'] == [[input_at, domain, 0, 4]]
             start = PROPOSED_VA+RECORDS_OFFSET+slot*RECORD_BYTES+GAMMA_OFFSET
             # nr_component also reads literal bases. Require actual curve reads.
             assert any(start <= at < start+14*576 for at, size in actual['reads'])
-            cases.append(dict(slot=slot+1, domain=domain, native_reference_exact=True,
+            cases.append(dict(slot=slot+1, domain=domain,
+                native_payload_exact_after_row_relocation=True,
+                row_metadata={'native': original_row, 'custom': custom_row,
+                              'output_offsets': [0x10, 0x14], 'aux_offsets': [0x18, 0x20]},
                 differs_from_native_default=True, output_sha256=hashlib.sha256(actual['output']).hexdigest(),
                 aux_sha256=hashlib.sha256(actual['aux']).hexdigest()))
     failures = []
@@ -203,12 +233,50 @@ def probe_gamma(cp):
             assert actual['token'] == bytes(TOKEN_BYTES)
             failures.append(dict(reason=failure, domain=domain, native_fallback_exact=True,
                                  token_revoked=True))
-    return dict(schema='a7cr-native-gamma-consumer-probe/1', source_sha256=CP_SHA256,
+    package_fallbacks = []
+    for failure in ('zero_pack', 'bad_pack', 'inactive_pack'):
+        for slot in range(6):
+            for domain in (0, 1):
+                actual = run(machine(slot, domain, failure=failure))
+                baseline = run(machine(slot, domain, 'baseline', failure=failure))
+                assert actual['output'] == baseline['output'] and actual['aux'] == baseline['aux']
+                assert actual['token'] == bytes(TOKEN_BYTES)
+                package_fallbacks.append(dict(reason=failure, slot=slot+1, domain=domain,
+                    native_fallback_exact=True, token_revoked=True))
+    transitions = []
+    for slot in range(6):
+        for domain in (0, 1):
+            m = machine(slot, domain)
+            first = run(m)
+            # Exercise the AP's old-BIN pack clear and the next native install
+            # in the same simulated memory. Do not reset output/aux buffers;
+            # stale custom output would fail the full fallback comparison.
+            table_before = bytes(m.u.mem_read(SHADOW_TABLE_VA, 64*28))
+            m.call('nr_end', token)
+            m.u.mem_write(PROPOSED_VA, bytes(len(pack)))
+            assert m.prepare() == 0
+            old = run(m)
+            baseline = run(machine(slot, domain, 'baseline', failure='zero_pack'))
+            assert (old['output'], old['aux']) == (baseline['output'], baseline['aux'])
+            assert old['token'] == bytes(TOKEN_BYTES)
+            m.u.mem_write(PROPOSED_VA, pack)
+            assert m.prepare() == 1
+            again = run(m)
+            assert (again['output'], again['aux']) == (first['output'], first['aux'])
+            assert bytes(m.u.mem_read(SHADOW_TABLE_VA, 64*28)) == table_before
+            transitions.append(dict(slot=slot+1, domain=domain,
+                sequence=['native_pack', 'zero_pack', 'native_pack'],
+                native_fallback_exact=True, custom_reentry_exact=True,
+                shadow_table_preserved=True, output_buffers_reset_between_generations=False))
+    return dict(schema='a7cr-native-gamma-consumer-probe/2', source_sha256=CP_SHA256,
         controller_source_sha256=runtime.source_sha256, wrapper_bytes=len(wrapper.code),
         wrapper_sha256=hashlib.sha256(wrapper.code).hexdigest(),
         callback_bytes=len(gate), callback_sha256=hashlib.sha256(gate).hexdigest(),
         native_builder='0x42be40', native_selector='0x42b340',
-        slot_domain_cases=cases, fallback_cases=failures, passed=True,
+        slot_domain_cases=cases, fallback_cases=failures, package_fallback_cases=package_fallbacks, passed=True,
+        pack_transition_cases=transitions,
+        gamma_table_outside_ap_mutable_window=True, native_selector_bounds_preserved=True,
+        shadow_table_va=hex(SHADOW_TABLE_VA),
         register_and_stack_preservation=True, native_gamma_callees_stubbed=False,
         native_selector_return_preserved=True,
         observed_writes_outside_synthetic_context=[dict(address=hex(at), bytes=size)

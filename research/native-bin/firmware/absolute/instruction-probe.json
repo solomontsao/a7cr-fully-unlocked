@@ -1,0 +1,549 @@
+{
+  "schema": "a7cr-absolute-consumer-instruction-probe/1",
+  "passed": true,
+  "source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "component_source_sha256": "924902ab364f214f521d857ea1e9ba010a782c68801798398bae6f1ac3448968",
+  "code_sha256": "a87be9b9bfdd6c91e17e403a18797a29dc619924223e5ed0b8d2e82b1edb02d1",
+  "code_bytes": 1942,
+  "entries": {
+    "finish": "0x125000",
+    "primary_clone": "0x1254d0",
+    "secondary_clone": "0x1255c0",
+    "matrix": "0x1256a4",
+    "primary_cc1": "0x1256f8",
+    "secondary_cc1": "0x125748"
+  },
+  "counts": {
+    "matrix": 324,
+    "primary_cc1": 58,
+    "secondary_cc1": 72,
+    "fallback": 69,
+    "native_only": 19,
+    "race": 54,
+    "sticky_result": 7,
+    "caller_patch": 12
+  },
+  "case_count": 596,
+  "native_only_count_is_fallback_subset": true,
+  "zero_native_pack_fallback_cases": 6,
+  "race_cases": [
+    {
+      "stage": 1,
+      "slot": 1,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 1,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 1,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 1,
+      "slot": 2,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 2,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 2,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 1,
+      "slot": 3,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 3,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 3,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 1,
+      "slot": 4,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 4,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 4,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 1,
+      "slot": 5,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 5,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 5,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 1,
+      "slot": 6,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 6,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 1,
+      "slot": 6,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 2,
+      "slot": 1,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 1,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 1,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 2,
+      "slot": 2,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 2,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 2,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 2,
+      "slot": 3,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 3,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 3,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 2,
+      "slot": 4,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 4,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 4,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 2,
+      "slot": 5,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 5,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 5,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 2,
+      "slot": 6,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 6,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 2,
+      "slot": 6,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 3,
+      "slot": 1,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 1,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 1,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 3,
+      "slot": 2,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 2,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 2,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 3,
+      "slot": 3,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 3,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 3,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 3,
+      "slot": 4,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 4,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 4,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 3,
+      "slot": 5,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 5,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 5,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    },
+    {
+      "stage": 3,
+      "slot": 6,
+      "timing": "first_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 6,
+      "timing": "mid_read",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": true
+    },
+    {
+      "stage": 3,
+      "slot": 6,
+      "timing": "after_native",
+      "authored_output_matches_frozen_native_oracle": true,
+      "backup_matches_actual_native_call": true,
+      "native_output_changed": false
+    }
+  ],
+  "caller_patches": [
+    {
+      "address": "0x251c88",
+      "component": "matrix",
+      "before": "fff00ff3",
+      "after": "d3f60cfd"
+    },
+    {
+      "address": "0x251dce",
+      "component": "matrix",
+      "before": "fff06cf2",
+      "after": "d3f669fc"
+    },
+    {
+      "address": "0x750584",
+      "component": "matrix",
+      "before": "00f091fe",
+      "after": "d5f58ef0"
+    },
+    {
+      "address": "0x23e5d2",
+      "component": "primary_cc1",
+      "before": "12f193f7",
+      "after": "e7f691f8"
+    },
+    {
+      "address": "0x23e9d4",
+      "component": "primary_cc1",
+      "before": "12f192f5",
+      "after": "e6f690fe"
+    },
+    {
+      "address": "0x23efd0",
+      "component": "primary_cc1",
+      "before": "12f194f2",
+      "after": "e6f692fb"
+    },
+    {
+      "address": "0x251392",
+      "component": "primary_cc1",
+      "before": "00f1b3f0",
+      "after": "d4f6b1f9"
+    },
+    {
+      "address": "0x2514a6",
+      "component": "primary_cc1",
+      "before": "00f129f0",
+      "after": "d4f627f9"
+    },
+    {
+      "address": "0x74e748",
+      "component": "primary_cc1",
+      "before": "02f0d8fe",
+      "after": "d6f5d6f7"
+    },
+    {
+      "address": "0x75fd02",
+      "component": "primary_cc1",
+      "before": "f1f7fbfb",
+      "after": "c5f5f9f4"
+    },
+    {
+      "address": "0x23e760",
+      "component": "secondary_cc1",
+      "before": "13f178f0",
+      "after": "e6f6f2ff"
+    },
+    {
+      "address": "0x23f0ce",
+      "component": "secondary_cc1",
+      "before": "12f1c1f3",
+      "after": "e6f63bfb"
+    }
+  ],
+  "binding_bytes": 16,
+  "wrapper_stack_bytes": 88,
+  "maximum_observed_stack_bytes": 152,
+  "BSS_bytes": 0,
+  "native_consumer_or_adjustment_callees_stubbed": false,
+  "all_native_returns_and_callee_registers_preserved": true,
+  "immutable_record_binding_and_tail_pages_enforced": true,
+  "live_banks_read_during_absolute_reconstruction": false,
+  "acquire": "Explicit per-invocation context/parameter/stage/domain lease in synthetic RAM",
+  "full_worker_or_joint_commit_accepted": false,
+  "capability_descriptor_release_allowed": false,
+  "camera_io": false
+}

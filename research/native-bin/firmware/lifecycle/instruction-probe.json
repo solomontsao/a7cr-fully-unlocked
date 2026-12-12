@@ -1,0 +1,865 @@
+{
+  "schema": "a7cr-native-cp-lifecycle-probe/1",
+  "passed": true,
+  "camera_io": false,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "code_bytes": 2792,
+  "code_sha256": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a",
+  "source_sha256": "c347ede2dedc25b22bd2b05c53a9a962e8e9590381149e1daed985301af9b71e",
+  "state_va": "0x111d00",
+  "state_bytes": 128,
+  "case_count": 35,
+  "cases": [
+    {
+      "case": "native_queue_records_own_epoch_and_duplicate_does_not_overwrite_descriptor",
+      "queue_records": [
+        [
+          8850065,
+          0,
+          1206365,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          8850065,
+          0,
+          1206785,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 2,
+        "colour": 2,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 0,
+        "denied": 1,
+        "deferred_request": 4951,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      }
+    },
+    {
+      "case": "delayed_gamma_entered_real_body_never_claimed_returned",
+      "events": [
+        {
+          "kind": "native_send",
+          "handle": 1,
+          "record": "910a8700000000005d68120000000000000000000100000000000000"
+        },
+        {
+          "kind": "real_worker_entry",
+          "pc": 3479424,
+          "vector": 25614860,
+          "output": 33815544
+        },
+        {
+          "kind": "pause_inside_real_worker",
+          "pc": 3479432
+        }
+      ],
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 3,
+        "colour": 5,
+        "gamma_bank": 1,
+        "colour_bank": 4294967295,
+        "failed": 1,
+        "denied": 1,
+        "deferred_request": 4951,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "worker_body_replaced": false
+    },
+    {
+      "case": "delayed_colour_entered_real_body_never_claimed_returned",
+      "events": [
+        {
+          "kind": "native_send",
+          "handle": 2,
+          "record": "910a870000000000016a120000000000000000000100000000000000"
+        },
+        {
+          "kind": "real_worker_entry",
+          "pc": 2346768,
+          "vector": 19440440,
+          "output": 33568024
+        },
+        {
+          "kind": "pause_inside_real_worker",
+          "pc": 2346784
+        }
+      ],
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 5,
+        "colour": 3,
+        "gamma_bank": 4294967295,
+        "colour_bank": 0,
+        "failed": 1,
+        "denied": 1,
+        "deferred_request": 4951,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "worker_body_replaced": false
+    },
+    {
+      "case": "queue_rejection_real_completion_then_reordered_stale_callback",
+      "old_epoch": 1,
+      "new_epoch": 2,
+      "state": {
+        "magic": 827085390,
+        "serial": 2,
+        "epoch": 2,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 1,
+        "gamma": 2,
+        "colour": 0,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 0,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 1,
+        "recovery_pending": 1,
+        "native_only": 1,
+        "lock": 0
+      },
+      "events": [
+        {
+          "kind": "native_send",
+          "handle": 1,
+          "record": "910a8700000000005d68120000000000000000000100000000000000"
+        },
+        {
+          "kind": "original_completion",
+          "component": 2
+        },
+        {
+          "kind": "native_send",
+          "handle": 2,
+          "record": "910a870000000000016a120000000000000000000100000000000000"
+        },
+        {
+          "kind": "original_completion",
+          "component": 3
+        },
+        {
+          "kind": "native_send",
+          "handle": 1,
+          "record": "910a8700000000005d68120000000000000000000200000000000000"
+        },
+        {
+          "kind": "native_receiver_completed_one_callback"
+        }
+      ],
+      "busy_zero_does_not_mean_worker_completed": true
+    },
+    {
+      "case": "existing_native_job_and_epoch_saturation_refuse_admission"
+    },
+    {
+      "case": "native_parent_health_first",
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 1,
+        "gamma": 0,
+        "colour": 0,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 0,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "actual_health_counter": 789,
+      "stopped_at": "4D7804",
+      "complete_parent_execution": false,
+      "events": [
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 12775492
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 11576062
+        }
+      ]
+    },
+    {
+      "case": "native_parent_health_repeat_same",
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 2,
+        "colour": 2,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 0,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "actual_health_counter": 789,
+      "stopped_at": "4D7804",
+      "complete_parent_execution": false,
+      "events": [
+        {
+          "kind": "native_send",
+          "handle": 1,
+          "record": "910a8700000000005d68120000000000000000000100000000000000"
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 12775492
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 11576062
+        }
+      ]
+    },
+    {
+      "case": "native_parent_health_changed_valid",
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 2,
+        "colour": 2,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 1,
+        "denied": 1,
+        "deferred_request": 4952,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "actual_health_counter": 789,
+      "stopped_at": "4D7804",
+      "complete_parent_execution": false,
+      "events": [
+        {
+          "kind": "native_send",
+          "handle": 1,
+          "record": "910a8700000000005d68120000000000000000000100000000000000"
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 12775492
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 11576062
+        }
+      ]
+    },
+    {
+      "case": "native_parent_health_existing_busy",
+      "state": {
+        "magic": 827085390,
+        "serial": 0,
+        "epoch": 0,
+        "owner": 0,
+        "request": 0,
+        "dispatch_open": 0,
+        "gamma": 0,
+        "colour": 0,
+        "gamma_bank": 0,
+        "colour_bank": 0,
+        "failed": 0,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "actual_health_counter": 789,
+      "stopped_at": "4D7804",
+      "complete_parent_execution": false,
+      "events": [
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 12775492
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 11576062
+        }
+      ]
+    },
+    {
+      "case": "stale_parent_request_preserves_original_reject_and_epilogue",
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 1,
+        "gamma": 0,
+        "colour": 0,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 0,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      },
+      "events": [
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 8025760
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 11813848
+        },
+        {
+          "kind": "modeled_parent_helper",
+          "pc": 11809914
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": false,
+      "old_selector": 0,
+      "virtual_member": false,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": false,
+      "old_selector": 0,
+      "virtual_member": true,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": false,
+      "old_selector": 1,
+      "virtual_member": false,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": false,
+      "old_selector": 1,
+      "virtual_member": true,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": true,
+      "old_selector": 0,
+      "virtual_member": false,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": true,
+      "old_selector": 0,
+      "virtual_member": true,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": true,
+      "old_selector": 1,
+      "virtual_member": false,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 0,
+      "active": true,
+      "old_selector": 1,
+      "virtual_member": true,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 2
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": false,
+      "old_selector": 0,
+      "virtual_member": false,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": false,
+      "old_selector": 0,
+      "virtual_member": true,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": false,
+      "old_selector": 1,
+      "virtual_member": false,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": false,
+      "old_selector": 1,
+      "virtual_member": true,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": true,
+      "old_selector": 0,
+      "virtual_member": false,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": true,
+      "old_selector": 0,
+      "virtual_member": true,
+      "resulting_selector": 0,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": true,
+      "old_selector": 1,
+      "virtual_member": false,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "native_bank_tail",
+      "component": 1,
+      "active": true,
+      "old_selector": 1,
+      "virtual_member": true,
+      "resulting_selector": 1,
+      "tail_slice_only": true,
+      "worker_return_proven": false,
+      "events": [
+        {
+          "kind": "original_completion",
+          "component": 3
+        }
+      ]
+    },
+    {
+      "case": "terminal_duplicate_rejects_without_new_worker_or_descriptor_write",
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 5,
+        "colour": 5,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 1,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      }
+    },
+    {
+      "case": "recovery_pending_is_not_a_scheduler_or_stage_success",
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 0,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 5,
+        "colour": 5,
+        "gamma_bank": 4294967295,
+        "colour_bank": 4294967295,
+        "failed": 1,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 1,
+        "native_only": 0,
+        "lock": 0
+      },
+      "new_worker_records": 0,
+      "automatic_recovery": false
+    },
+    {
+      "case": "owner_request_change_before_parent_observer_cannot_revive_publication",
+      "constructed_terminal_state": true,
+      "worker_return_proven": false,
+      "publication_attempts_rejected": true,
+      "state": {
+        "magic": 827085390,
+        "serial": 1,
+        "epoch": 1,
+        "owner": 24370584,
+        "request": 4951,
+        "dispatch_open": 0,
+        "gamma": 4,
+        "colour": 4,
+        "gamma_bank": 1,
+        "colour_bank": 1,
+        "failed": 1,
+        "denied": 0,
+        "deferred_request": 0,
+        "rejected_callbacks": 0,
+        "recovery_pending": 0,
+        "native_only": 0,
+        "lock": 0
+      }
+    },
+    {
+      "case": "short_state_critical_sections_restore_both_irq_masks_and_bound_writes",
+      "state_bytes": 128,
+      "writes_outside_state_and_stack": false,
+      "native_calls_under_lock": false
+    },
+    {
+      "case": "original_4DA0D8_event_3A_does_not_establish_exclusion",
+      "mode": 0,
+      "waits": [],
+      "diagnostic_calls": 0,
+      "continued_at": "4DA188",
+      "worker_completion_claimed": false
+    },
+    {
+      "case": "original_4DA0D8_event_3A_does_not_establish_exclusion",
+      "mode": 1,
+      "waits": [],
+      "diagnostic_calls": 0,
+      "continued_at": "4DA188",
+      "worker_completion_claimed": false
+    },
+    {
+      "case": "original_4DA0D8_event_3A_does_not_establish_exclusion",
+      "mode": 2,
+      "waits": [],
+      "diagnostic_calls": 0,
+      "continued_at": "4DA188",
+      "worker_completion_claimed": false
+    },
+    {
+      "case": "original_4DA0D8_event_3A_does_not_establish_exclusion",
+      "mode": 3,
+      "waits": [
+        {
+          "event": 58,
+          "mask": 2048,
+          "mode": 2,
+          "timeout": 1,
+          "result": 0
+        }
+      ],
+      "diagnostic_calls": 0,
+      "continued_at": "4DA188",
+      "worker_completion_claimed": false
+    },
+    {
+      "case": "original_4DA0D8_event_3A_does_not_establish_exclusion",
+      "mode": 3,
+      "waits": [
+        {
+          "event": 58,
+          "mask": 2048,
+          "mode": 2,
+          "timeout": 1,
+          "result": 1
+        }
+      ],
+      "diagnostic_calls": 1,
+      "continued_at": "4DA188",
+      "worker_completion_claimed": false
+    }
+  ],
+  "source_spans": [
+    {
+      "name": "request_check",
+      "start_va": "0x4d76cc",
+      "end_va_exclusive": "0x4d76dc",
+      "sha256": "c0c1a0c9d78b21475d7ad25a8c2d4f8eb4fbbcd8a96006722fdc2e87d12c2fab",
+      "bytes": 16
+    },
+    {
+      "name": "health_counter",
+      "start_va": "0x4d77f6",
+      "end_va_exclusive": "0x4d7804",
+      "sha256": "bab2c06afb81852b1a92a29b0f4d20fdffe20e554291a0f760d9acb771fa2719",
+      "bytes": 14
+    },
+    {
+      "name": "parent_queue",
+      "start_va": "0x4d71b6",
+      "end_va_exclusive": "0x4d71e0",
+      "sha256": "ea3394758b3b12bae7f593ecce46d73467098b9d82087aa45589a1e4970e09eb",
+      "bytes": 42
+    },
+    {
+      "name": "collector_queue",
+      "start_va": "0xb2df18",
+      "end_va_exclusive": "0xb2df46",
+      "sha256": "a74dd5bc02ce58aa7b017dde37b12d895566f53fad7109587f5d0db516ce4770",
+      "bytes": 46
+    },
+    {
+      "name": "timer_rearm",
+      "start_va": "0x4dc7ca",
+      "end_va_exclusive": "0x4dc824",
+      "sha256": "933cae71e34154a6e21dbf1051fb7801823a36599a39801775541744574d5d01",
+      "bytes": 90
+    },
+    {
+      "name": "gamma_bank_tail",
+      "start_va": "0x8c6fce",
+      "end_va_exclusive": "0x8c6ff6",
+      "sha256": "0dc04fe08b7c326cc947c5e2dc03b7c4a51e96ef4c2e571920a02eadfe773cf0",
+      "bytes": 40
+    },
+    {
+      "name": "colour_bank_tail",
+      "start_va": "0x74c4e2",
+      "end_va_exclusive": "0x74c508",
+      "sha256": "24a12ba57724c988b3e23d3a24e9add75bb94f592bd64effdf77f4a1ec5c56af",
+      "bytes": 38
+    },
+    {
+      "name": "event_3a_gate",
+      "start_va": "0x4da130",
+      "end_va_exclusive": "0x4da188",
+      "sha256": "a21d52aefd12c84d020ed60baa1f18c648680edfb5af99913156f5bb17852a89",
+      "bytes": 88
+    }
+  ],
+  "native_queues": {
+    "producer": "0x1A69478",
+    "collector": "0x1A694F8",
+    "same_queue": false
+  },
+  "actual_instructions": [
+    "8C6F1A",
+    "74C42E",
+    "61E824",
+    "51013C",
+    "510240",
+    "870A90",
+    "63728C",
+    "4DE3AC",
+    "8C6F9E",
+    "74C4B2",
+    "351780 entry",
+    "23CF10 entry",
+    "4D76A0 parent prefix/reject epilogue",
+    "4D77F6 health counter",
+    "8C6FCE Gamma tail",
+    "74C4E2 colour tail",
+    "4DA0D8 event-3A gate"
+  ],
+  "modeled_boundaries": [
+    "5ECD9C RTOS message send: copy exact 28 bytes or reject",
+    "5EDBB0 RTOS message receive: copy captured exact 28 bytes",
+    "C2F044 event clear / B0A2FE eligibility in parent-prefix fixture",
+    "7A76A0 clock / B443D8 and B4347A diagnostics in stale-parent fixture",
+    "5EA744 bounded event-3A wait / B443D8 diagnostic in 4DA0D8 fixture"
+  ],
+  "full_worker_returns_proven": false,
+  "recipe_stage_success_claimed": false,
+  "parent_direct_return_guard_enabled": false,
+  "parent_observer_tested": true,
+  "production_parent_patch_enabled": false,
+  "producer_integration_accepted": false,
+  "forced_native_recovery_proven": false,
+  "collector_reader_exclusion_proven": false,
+  "capability_descriptor_release_allowed": false
+}

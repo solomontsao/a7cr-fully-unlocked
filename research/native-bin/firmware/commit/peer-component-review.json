@@ -1,0 +1,94 @@
+{
+  "schema": "a7cr-native-collector-peer-review/1",
+  "passed": true,
+  "reviewer": "format_runtime",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "counts": {
+    "tests": 82,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "required_modules": [
+    "tests.test_native_cp_commit",
+    "tests.test_native_cp_residual"
+  ],
+  "source_stable_before_and_after": true,
+  "source_sha256": {
+    ".github/workflows/native-firmware-components.yml": "915ae9684cb6c27a82bd7951aa01585da6c6a87b100c6a2cfb7f3bc59d662ae1",
+    "requirements-sd-lut.txt": "af1a51338f8690cca7457a6193ebefccc3e059696d3887a690a6416c01fbb9dc",
+    "scripts/prepare_video_native_253.py": "0b4719d000dfee82ff1b0e13151c949308ca70b228b5e4c14f0847dc40ee25bc",
+    "scripts/verify_native_firmware.py": "83f3120f720b3ba0dd18084b43d9b41d8a4aeb2ee9a292de5f1c287e67ac7dda",
+    "tests/fixtures/native-source.json": "6a4660fcc58f889d6e0352330870b71845f7e751761b28b5b0050390e6adeca1",
+    "tests/test_native_cp_absolute.py": "b2c42e4967223c79209b2439eeaa8640927cc94ebea6cb7f793f4e51dcf75d28",
+    "tests/test_native_cp_bundle.py": "9e801ef128e24084187c524e0ada49d97720e8db1acd3b76221a1c96d604f7c0",
+    "tests/test_native_cp_commit.py": "3342f4334fcf17b8662e2383ce5ff2437f1be5b96d0b597ab110a939db4585cf",
+    "tests/test_native_cp_gamma.py": "caf5914758c696064316c32188e27f629f7b6f3e1053fcc7fd4ebb7844a32c91",
+    "tests/test_native_cp_lifecycle.py": "fc7ac98cdf4c8b3c64efcf7b1a584ffe967d8d51c24d19ca12e7d45bb44d6900",
+    "tests/test_native_cp_memory.py": "b75c6ccde0a5869a48c0942fafe291747b52f1fe4715d11a48c03ed2f5c48079",
+    "tests/test_native_cp_policy.py": "f32a659baae82fdee62ae82ef71e666f8154ec17c9b557619252227eabf4a8b3",
+    "tests/test_native_cp_protection.py": "2d48e0bb78fd3fed4375a699d521fc2d23b9ff5209d5b4d06aac65a4069451f7",
+    "tests/test_native_cp_residual.py": "7ecb1f90322eb793ef92973ce82611e282694db783cff609bbb77bc4b402539b",
+    "tests/test_native_cp_runtime.py": "c562c83e8e6bb58853610d22646ad31f81424dfbe1a09fcfe6c624b234bec87f",
+    "tools/native_recipe/__init__.py": "3da0eff96d72d7d4a295c631fd33017525526ee292c2c7ce2ac45a69bb4b395d",
+    "tools/native_recipe/assets/parameter0.json": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8",
+    "tools/native_recipe/cp_absolute.c": "924902ab364f214f521d857ea1e9ba010a782c68801798398bae6f1ac3448968",
+    "tools/native_recipe/cp_absolute.py": "d2fc0b76ce6026e6726e3b32561cabd36e43bd13f0cf992d180de307f44dde2b",
+    "tools/native_recipe/cp_absolute_commit_probe.py": "6eaef4a9078023912695d2167faf222c321daa69219aaa3264c927a7a5766590",
+    "tools/native_recipe/cp_absolute_probe.py": "be98b41d3bf2b6edf783bb361deff8d76848fb4ff9d757118ef70dc5cdf30d69",
+    "tools/native_recipe/cp_audit.py": "c6f04d56f8071b4262e9017f3a67169b4fa063a29e86f28a419c97caa997aad4",
+    "tools/native_recipe/cp_bundle.py": "835cb4255a0145486e600649fd314347a22eb87dd0305fe0a254aa925f95e41d",
+    "tools/native_recipe/cp_commit.c": "db2173995a130da742e490f0012be8cfe965e5fdb417bee8666c1f6a8f777a7a",
+    "tools/native_recipe/cp_commit.py": "5c734b15b7be601adf76cfb85484420cb3341d9080ef5aad68a6a180f5138532",
+    "tools/native_recipe/cp_commit_probe.py": "c40af58068b20e66f70a6079c3dc2da555fb81731304b4f4600bba7f6c836fc9",
+    "tools/native_recipe/cp_consumers.py": "f9d2ab541c03e041763a94720bc7e565ab0d3292301b5c4597cd424519a8e05b",
+    "tools/native_recipe/cp_gamma.py": "620b6eebf0d454744320c0d990d7e8fa0c53498025af1090f08288a481acc4e1",
+    "tools/native_recipe/cp_gamma_probe.py": "56347a8e8d2fc3d8bcc506e50e23d7c7c6f1174ee0ac94d42a4f636343905f5a",
+    "tools/native_recipe/cp_lifecycle.c": "c347ede2dedc25b22bd2b05c53a9a962e8e9590381149e1daed985301af9b71e",
+    "tools/native_recipe/cp_lifecycle.py": "370dba6febb2332d3b681dcada5c7b13f2e08774bfa52d3f3094fdbb74050970",
+    "tools/native_recipe/cp_lifecycle_probe.py": "30e8274b54caf0968056e0b80df9ace2b4a6d5f8bfccd7ba17953139ac6a684b",
+    "tools/native_recipe/cp_memory.py": "f3aca04e4d4d841468a8995daea415243f21882ff1129d2aec34a8a97f4cccba",
+    "tools/native_recipe/cp_pack.py": "0bc24354e5f16f442dbdea7d5c8e52d96f0d979d0968428dae296e43802fbfad",
+    "tools/native_recipe/cp_policy.c": "9b29f0636a70407903a5acd4cc1c551f20605a831bb7d2dbf8c77384e8d67aa4",
+    "tools/native_recipe/cp_policy.py": "3749ffcc472cfa94671ae486911af82aa8bdbdbe848839c79673d7929c264bad",
+    "tools/native_recipe/cp_probe.py": "a7701208381e5f935305f697fdc2730a03fb1bd0adb59219045127a8295b4794",
+    "tools/native_recipe/cp_residual.py": "2ed18ee886cbc095db198234ab989aab68a72f35cd9d883d82a2904f5e5848de",
+    "tools/native_recipe/cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+    "tools/native_recipe/cp_runtime.py": "a0e596808c79b6522cf55e2f6813765e248949b42aa0e40c62c6ddcd92585096",
+    "tools/native_recipe/cp_runtime_probe.py": "81132c88f8e2301b8c6b08bb92a9dc3694eb6743c510cd1238f4aaa9def1e7cb",
+    "tools/native_recipe/schema.py": "716b7710d80d69e3facc88d5ae67e652db8c3a9292466e7fda64621589a0ebc9",
+    "tools/video_lut/clang_thumb.py": "86a470caa742964386b291818ff1cbbf562c90506e6378ee2e7a314c9075e0af",
+    "research/native-bin/firmware/lifecycle/cross_review_components.py": "bb726a7baa75e126348e8fe45c64ce11ee7ff6e72bdc0addc6f1dfe7d56bb08d"
+  },
+  "code": {
+    "lifecycle": {
+      "bytes": 2792,
+      "sha256": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a"
+    },
+    "commit": {
+      "bytes": 3154,
+      "sha256": "f554552bc4eea8bcb89b0d36db1549d545a7950db0c99965ee7d942f63e15e71"
+    },
+    "residual": {
+      "bytes": 168,
+      "sha256": "3aa8f73c36162877e63c0a8186146b95eb2a90523c6f7179abeb06ed3fb90fd6"
+    }
+  },
+  "dependencies": {
+    "pytest": "9.2.0",
+    "unicorn": "2.1.4",
+    "capstone": "5.0.6",
+    "pyelftools": "0.32",
+    "ziglang": "0.13.0"
+  },
+  "junit_hostname": "offline-review-host",
+  "junit_sha256": "6ac911ee99a5cb9cd1eed9918b51551dc72e5c84d5cc851108a2f4ddb75ff4f6",
+  "api_initialization_and_epoch_aba_negative_controls_passed": true,
+  "full_worker_returns_proven": false,
+  "collector_reader_exclusion_proven": false,
+  "forced_native_recovery_proven": false,
+  "capability_descriptor_issued": false,
+  "camera_io": false,
+  "dat_built": false,
+  "joint_runtime_accepted": false
+}

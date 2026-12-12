@@ -1,0 +1,83 @@
+{
+  "schema": "a7cr-firmware-gamma-policy-cross-review/1",
+  "reviewer": "native-runtime-independent-review",
+  "date": "2026-12-12",
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "reviewed_source_sha256": {
+    "tools/native_recipe/cp_gamma.py": "620b6eebf0d454744320c0d990d7e8fa0c53498025af1090f08288a481acc4e1",
+    "tools/native_recipe/cp_gamma_probe.py": "56347a8e8d2fc3d8bcc506e50e23d7c7c6f1174ee0ac94d42a4f636343905f5a",
+    "tools/native_recipe/cp_policy.c": "9b29f0636a70407903a5acd4cc1c551f20605a831bb7d2dbf8c77384e8d67aa4",
+    "tools/native_recipe/cp_policy.py": "3749ffcc472cfa94671ae486911af82aa8bdbdbe848839c79673d7929c264bad",
+    "tools/native_recipe/cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+    "tools/native_recipe/cp_memory.py": "f3aca04e4d4d841468a8995daea415243f21882ff1129d2aec34a8a97f4cccba",
+    "tests/test_native_cp_gamma.py": "caf5914758c696064316c32188e27f629f7b6f3e1053fcc7fd4ebb7844a32c91",
+    "tests/test_native_cp_policy.py": "f32a659baae82fdee62ae82ef71e666f8154ec17c9b557619252227eabf4a8b3",
+    "tests/test_native_cp_protection.py": "2d48e0bb78fd3fed4375a699d521fc2d23b9ff5209d5b4d06aac65a4069451f7"
+  },
+  "finding": "no blocking defect found in the scoped Gamma fallback and immutable-package classifier contracts",
+  "source_pinned_patch_checks": {
+    "fragment_count": 13,
+    "wrapper_bytes": 66,
+    "shadow_table_va": "0x123400",
+    "shadow_table_bytes": 1792,
+    "shadow_sha256": "d0e13edda8c103535386224557c81c93ea09b4cd04243f040744dd5f1a4764b7",
+    "original_52_rows_byte_exact": true,
+    "custom_84_pointers_exact": true,
+    "original_three_52_bounds_unmodified": true,
+    "native_pack_and_capability_no_overlap": true
+  },
+  "executed_test_batch": {
+    "command": "A7CR_NATIVE_CP_SOURCE=/path/to/pinned/cpapp-b.bin python -m pytest -q tests/test_native_cp_absolute.py tests/test_native_cp_gamma.py tests/test_native_cp_policy.py tests/test_native_cp_protection.py",
+    "passed_at_execution": 39,
+    "skipped": 0,
+    "duration_seconds": 21.27,
+    "review_scope_counts": {
+      "Gamma_pytest_cases": 2,
+      "policy_pytest_cases": 32,
+      "protection_pytest_cases": 3
+    },
+    "note": "The batch also contained the two then-existing absolute tests; those are separate component evidence. The later third absolute integration test is not counted here."
+  },
+  "Gamma_scenario_groups": {
+    "authored_slot_domain": 12,
+    "context_fallback": 29,
+    "package_fallback": 36,
+    "same_memory_three_step_transitions": 12,
+    "unit": "scenario groups; transition groups each run native pack, zero pack, and native pack with output buffers retained"
+  },
+  "Gamma_oracle": {
+    "original_selector_and_builder_execute": true,
+    "native_Gamma_callees_stubbed": false,
+    "reference_changes_native_ST_row_data_only": true,
+    "checked_and_relocated_metadata_words": {
+      "output": [
+        16,
+        20
+      ],
+      "auxiliary": [
+        24,
+        32
+      ]
+    },
+    "compared_bytes_per_result": 8192,
+    "metadata_words_are_not_unchecked_masks": true
+  },
+  "policy_contract": {
+    "whole_70272_byte_pack_must_be_zero_for_legacy": true,
+    "legacy_magic_version_all_six_FNV_and_signed_range_checked": true,
+    "nonzero_invalid_pack_is_INVALID_never_LEGACY": true,
+    "RESET_RESIDUAL_ONLY_NATIVE_distinct": true,
+    "bad_slot_clears_all_admission_words": true,
+    "does_not_attest_runtime_context_or_lifetime": true
+  },
+  "limitations": [
+    "Gamma probe uses its documented fixed synthetic input/request/token adapter; this review does not substitute for the new lifecycle/commit integration.",
+    "Same-memory pack writes are host-side stress transitions, not a claim that AP file writes mutate live read-only CP RAM.",
+    "Native page-table construction is executed, but real MMU/cache behavior and lifetime after initialization are not device acceptance.",
+    "Producer queue/recovery/reader exclusion and joint publication remain separate blocked contracts."
+  ],
+  "joint_runtime_accepted": false,
+  "capability_descriptor_release_allowed": false,
+  "flashable_DAT_accepted": false,
+  "camera_io": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "a7cr-verifier-intermediate-rejection/1",
+  "passed": false,
+  "successful_verification_receipt_written": false,
+  "counts": {
+    "tests": 201,
+    "failures": 0,
+    "errors": 14,
+    "skipped": 0
+  },
+  "observed_stdout_summary": "187 passed, 14 errors in 85.46s",
+  "reason": "Interleaved source edit produced a 3136-byte commit image, rejected by the then-current 3072-byte allocation; all 14 bundle cases failed fixture setup.",
+  "frozen_source_execution": false,
+  "source_stability_guard_reached": false,
+  "external_selection_and_plugin_environment_ignored": true,
+  "external_environment": {
+    "PYTEST_ADDOPTS": "-k test_common_linkage_preserves_fixed_payloads_and_no_capability",
+    "PYTEST_PLUGINS": "does_not_exist_native_review_plugin"
+  },
+  "artifacts_sha256": {
+    "tests.xml": "dd020dd924d8986376d1b926273af09dda4cf86eb2a5ef5aadb703e14f0c1d88",
+    "tests.stdout.txt": "031cdc2db8286074626823d77f17b9543235b30b16063302440b92db6924ee60",
+    "tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "camera_io": false,
+  "joint_runtime_accepted": false
+}

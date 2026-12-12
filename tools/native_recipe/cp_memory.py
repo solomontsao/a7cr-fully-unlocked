@@ -18,6 +18,11 @@ CAPABILITY_BYTES = 64
 CODE_FILE = 0x1C000
 CODE_VA = CP_BASE + CODE_FILE
 CODE_BYTES = 0x4000
+IMMUTABLE_DATA_VA = CP_BASE + PROPOSED_FILE_OFFSET
+IMMUTABLE_DATA_BYTES = CODE_VA - IMMUTABLE_DATA_VA
+STATE_FILE = 0x9D00
+STATE_VA = CP_BASE + STATE_FILE
+STATE_BYTES = 0x300
 MAP_HOOK_VA = 0x6117E8
 MAP_HOOK_ORIGINAL = bytes.fromhex('139f08ee')
 MAP_STUB_VA = 0xC2F590
@@ -27,30 +32,48 @@ MAP_NATIVE_VA = 0x61194C
 
 def audit_layout(cp):
     report = audit_source(cp)
-    for low, high in ((CAPABILITY_FILE, CAPABILITY_FILE + CAPABILITY_BYTES),
+    from .cp_gamma import SHADOW_TABLE_FILE, SHADOW_TABLE_BYTES
+    for low, high in ((STATE_FILE, STATE_FILE + STATE_BYTES),
+                      (CAPABILITY_FILE, CAPABILITY_FILE + CAPABILITY_BYTES),
+                      (SHADOW_TABLE_FILE, SHADOW_TABLE_FILE + SHADOW_TABLE_BYTES),
                       (CODE_FILE, CODE_FILE + CODE_BYTES),
                       (MAP_STUB_VA - CP_BASE, MAP_STUB_LIMIT - CP_BASE)):
         if any(cp[low:high]):
             raise ValueError('Proposed immutable CP installation region is occupied')
     if cp[MAP_HOOK_VA - CP_BASE:MAP_HOOK_VA - CP_BASE + 4] != MAP_HOOK_ORIGINAL:
         raise ValueError('Native post-map TLB flush instruction differs')
+    if STATE_FILE < 0x8000 + 7322 or STATE_FILE + STATE_BYTES > PROPOSED_FILE_OFFSET:
+        raise ValueError('Mutable ticket overlaps legacy payload or native pack')
+    if not CAPABILITY_FILE+CAPABILITY_BYTES <= SHADOW_TABLE_FILE < SHADOW_TABLE_FILE+SHADOW_TABLE_BYTES <= CODE_FILE:
+        raise ValueError('Independent Gamma table overlaps capability or code')
     report.update(capability_file=CAPABILITY_FILE, code_file=CODE_FILE,
                   code_bytes=CODE_BYTES, map_stub_va=MAP_STUB_VA,
+                  state_file=STATE_FILE, state_bytes=STATE_BYTES,
+                  shadow_gamma_file=SHADOW_TABLE_FILE, shadow_gamma_bytes=SHADOW_TABLE_BYTES,
                   boot_code_requires_explicit_execute_mapping=True,
                   executable_mapping_hardware_accepted=False)
     return report
 
 
-def mapping_patch(cp):
+def mapping_patch(cp, *, immutable=False):
     """Return immutable patch fragments; never modifies a CP file itself."""
     audit_layout(cp)
     from tools.video_lut.clang_thumb import asm
     # ARM state at the hook is retained. APSR and every general register are
     # saved before requesting the mapping, including the original mcr source.
+    protect_data = (
+        f'movw r0, #{IMMUTABLE_DATA_VA & 0xffff}',
+        f'movt r0, #{IMMUTABLE_DATA_VA >> 16}',
+        f'movw r1, #{IMMUTABLE_DATA_BYTES & 0xffff}',
+        f'movt r1, #{IMMUTABLE_DATA_BYTES >> 16}',
+        'mov r2, r0', 'mov r3, #13', 'movw r12, #0x194c',
+        'movt r12, #0x61', 'blx r12',
+    ) if immutable else ()
     source = '\n'.join((
         '.arm', 'push {r0-r12, lr}', 'mrs r0, cpsr', 'push {r0, r1}',
+        *protect_data,
         'movw r0, #0x4000', 'movt r0, #0x12', 'mov r1, #0x4000',
-        'mov r2, r0', 'mov r3, #14', 'movw r12, #0x194c',
+        'mov r2, r0', f'mov r3, #{15 if immutable else 14}', 'movw r12, #0x194c',
         'movt r12, #0x61', 'blx r12', 'pop {r0, r1}', 'msr cpsr_f, r0',
         'pop {r0-r12, lr}', 'mcr p15, #0, r9, c8, c3, #0',
         'ldr pc, [pc, #-4]', f'.word {MAP_HOOK_VA + 4}',
@@ -65,7 +88,7 @@ def mapping_patch(cp):
     return {MAP_HOOK_VA - CP_BASE: hook, MAP_STUB_VA - CP_BASE: stub}
 
 
-def replay_main_mmu(cp, *, executable_code=False):
+def replay_main_mmu(cp, *, executable_code=False, immutable=False):
     """Execute bootstrap, native registry and native page table construction.
 
     The only modeled boundaries are startup locks, hardware preparation and
@@ -74,6 +97,8 @@ def replay_main_mmu(cp, *, executable_code=False):
     the real trampoline and original mapping routine as well.
     """
     audit_layout(cp)
+    if immutable and not executable_code:
+        raise ValueError('Immutable prototype requires its dedicated executable code mapping')
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn.arm_const import (UC_ARM_REG_CPSR, UC_ARM_REG_LR, UC_ARM_REG_PC,
                                    UC_ARM_REG_SP, UC_ARM_REG_R0, UC_ARM_REG_R1,
@@ -83,7 +108,7 @@ def replay_main_mmu(cp, *, executable_code=False):
                                    UC_ARM_REG_R11, UC_ARM_REG_R12)
     code_image = bytearray(cp)
     if executable_code:
-        for offset, data in mapping_patch(cp).items():
+        for offset, data in mapping_patch(cp, immutable=immutable).items():
             code_image[offset:offset + len(data)] = data
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
     u.mem_map(0xC0000, 0x3100000 - 0xC0000)
@@ -92,12 +117,16 @@ def replay_main_mmu(cp, *, executable_code=False):
     low, high = CP_BASE + PROPOSED_FILE_OFFSET, CODE_VA + CODE_BYTES
     sentinel = bytes((i * 37 + 11) & 255 for i in range(high - low))
     u.mem_write(low, sentinel)
+    state_sentinel = bytes((i * 13 + 19) & 255 for i in range(STATE_BYTES))
+    u.mem_write(STATE_VA, state_sentinel)
     main = struct.unpack_from('<I', cp, 0x20000)[0]
     stop, stack = 0x3000000, 0x300F000
     stage = 'boot'
     result = dict(schema='a7cr-native-main-mmu-replay/2', instructions=0,
                   executable_code_requested=executable_code,
+                  immutable_mapping_requested=immutable,
                   memory_writes_to_reserved_window=[], modeled_boundaries=[],
+                  memory_writes_to_ticket=[],
                   modeled_cache_tlb=[], map_calls=[])
     regs = (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
             UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
@@ -145,6 +174,8 @@ def replay_main_mmu(cp, *, executable_code=False):
     def write(cpu, access, at, size, value, unused):
         if at < high and at + size > low:
             result['memory_writes_to_reserved_window'].append(dict(at=at, bytes=size))
+        if at < STATE_VA + STATE_BYTES and at + size > STATE_VA:
+            result['memory_writes_to_ticket'].append(dict(at=at, bytes=size))
 
     u.hook_add(UC_HOOK_CODE, trace)
     u.hook_add(UC_HOOK_MEM_WRITE, write)
@@ -159,6 +190,7 @@ def replay_main_mmu(cp, *, executable_code=False):
     u.emu_start(0x61113C, stop, count=3000000)
     result['returned'] = u.reg_read(UC_ARM_REG_PC) == stop and u.reg_read(UC_ARM_REG_SP) == stack
     result['entire_reserved_window_preserved'] = bytes(u.mem_read(low, high - low)) == sentinel
+    result['ticket_preserved'] = bytes(u.mem_read(STATE_VA, STATE_BYTES)) == state_sentinel
     l1_base, l2_base = struct.unpack('<2I', u.mem_read(0x1A92AF4, 8))
     result['page_table_bases'] = [l1_base, l2_base]
     pages = []
@@ -168,14 +200,17 @@ def replay_main_mmu(cp, *, executable_code=False):
             raise AssertionError('BOOT mapping is not a native small-page table')
         second = struct.unpack('<I', u.mem_read((first & ~1023) + ((va >> 12) & 255) * 4, 4))[0]
         expected_xn = not (executable_code and CODE_VA <= va < CODE_VA + CODE_BYTES)
-        # AP=1 is privileged read/write. It is not userspace permission.
+        # AP=1 is privileged RW; AP=7 is RO at both privilege levels. These
+        # are decoded software descriptors, not hardware MMU enforcement.
         ap = ((second >> 4) & 3) | ((second >> 7) & 4)
-        if second & ~4095 != va or ap != 1 or bool(second & 1) != expected_xn or second & 2 != 2:
+        expected_ap = 7 if immutable else 1
+        if second & ~4095 != va or ap != expected_ap or bool(second & 1) != expected_xn or second & 2 != 2:
             raise AssertionError('Native code/data page mapping differs from the bounded contract')
         pages.append(dict(va=va, physical=second & ~4095, l1=first, l2=second, ap=ap, xn=bool(second & 1)))
     result['pages'] = pages
     result['passed'] = bool(result['returned'] and result['entire_reserved_window_preserved']
-                            and not result['memory_writes_to_reserved_window'])
+                            and not result['memory_writes_to_reserved_window']
+                            and result['ticket_preserved'] and not result['memory_writes_to_ticket'])
     result.update(camera_io=False, actual_hardware_mmu=False,
                   post_init_lifetime_accepted=False,
                   source_sha256=hashlib.sha256(cp).hexdigest())

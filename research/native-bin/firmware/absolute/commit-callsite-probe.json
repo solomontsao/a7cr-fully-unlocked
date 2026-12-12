@@ -1,0 +1,363 @@
+{
+  "schema": "a7cr-absolute-commit-callsite-probe/1",
+  "source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "passed": true,
+  "actual_callsite_cases": [
+    {
+      "callsite": "0x251c88",
+      "stage": 1,
+      "slot": 1,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x251dce",
+      "stage": 1,
+      "slot": 2,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x750584",
+      "stage": 1,
+      "slot": 3,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x23e5d2",
+      "stage": 2,
+      "slot": 4,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x23e9d4",
+      "stage": 2,
+      "slot": 5,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x23efd0",
+      "stage": 2,
+      "slot": 6,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x251392",
+      "stage": 2,
+      "slot": 1,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x2514a6",
+      "stage": 2,
+      "slot": 2,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x74e748",
+      "stage": 2,
+      "slot": 3,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x75fd02",
+      "stage": 2,
+      "slot": 4,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x23e760",
+      "stage": 3,
+      "slot": 5,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    },
+    {
+      "callsite": "0x23f0ce",
+      "stage": 3,
+      "slot": 6,
+      "exact_native_oracle": true,
+      "actual_status": 1
+    }
+  ],
+  "native_fallback_cases": [
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x251c88",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x251dce",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x750584",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x23e5d2",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x23e9d4",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x23efd0",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x251392",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x2514a6",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x74e748",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x75fd02",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x23e760",
+      "stage": 3,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "whole_pack_zero_legacy",
+      "callsite": "0x23f0ce",
+      "stage": 3,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "invalid",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 0
+    },
+    {
+      "reason": "invalid",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 0
+    },
+    {
+      "reason": "invalid",
+      "stage": 3,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 0
+    },
+    {
+      "reason": "reset",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 2
+    },
+    {
+      "reason": "reset",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 2
+    },
+    {
+      "reason": "reset",
+      "stage": 3,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 2
+    },
+    {
+      "reason": "residual",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 3
+    },
+    {
+      "reason": "residual",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 3
+    },
+    {
+      "reason": "residual",
+      "stage": 3,
+      "actual_status": 6,
+      "native_exact": true,
+      "classified_mode": 3
+    },
+    {
+      "reason": "actual_lifecycle_recovery",
+      "stage": 1,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "actual_lifecycle_recovery",
+      "stage": 2,
+      "actual_status": 6,
+      "native_exact": true
+    },
+    {
+      "reason": "actual_lifecycle_recovery",
+      "stage": 3,
+      "actual_status": 6,
+      "native_exact": true
+    }
+  ],
+  "admission_rejection_cases": [
+    {
+      "reason": "wrong_snapshot",
+      "failure": 11,
+      "actual_status": 0,
+      "native_exact": true
+    },
+    {
+      "reason": "wrong_marker",
+      "failure": 13,
+      "actual_status": 0,
+      "native_exact": true
+    },
+    {
+      "reason": "wrong_context",
+      "failure": 12,
+      "actual_status": 0,
+      "native_exact": true
+    },
+    {
+      "reason": "parameter",
+      "failure": 14,
+      "actual_status": 0,
+      "native_exact": true
+    },
+    {
+      "reason": "cancelled",
+      "failure": 0,
+      "actual_status": 0,
+      "native_exact": true
+    },
+    {
+      "reason": "not_running",
+      "failure": 0,
+      "actual_status": 0,
+      "native_exact": true
+    },
+    {
+      "reason": "secondary_domain",
+      "failure": 14,
+      "actual_status": 0,
+      "native_exact": true
+    }
+  ],
+  "incomplete_collector_held": true,
+  "distinct_scenarios": 44,
+  "component_callback_calls": 50,
+  "maximum_observed_consumer_stack": 152,
+  "implementation_source_sha256": {
+    "cp_absolute.c": "924902ab364f214f521d857ea1e9ba010a782c68801798398bae6f1ac3448968",
+    "cp_absolute.py": "d2fc0b76ce6026e6726e3b32561cabd36e43bd13f0cf992d180de307f44dde2b",
+    "cp_absolute_commit_probe.py": "6eaef4a9078023912695d2167faf222c321daa69219aaa3264c927a7a5766590",
+    "cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+    "cp_runtime.py": "a0e596808c79b6522cf55e2f6813765e248949b42aa0e40c62c6ddcd92585096",
+    "cp_policy.c": "9b29f0636a70407903a5acd4cc1c551f20605a831bb7d2dbf8c77384e8d67aa4",
+    "cp_policy.py": "3749ffcc472cfa94671ae486911af82aa8bdbdbe848839c79673d7929c264bad",
+    "cp_lifecycle.c": "c347ede2dedc25b22bd2b05c53a9a962e8e9590381149e1daed985301af9b71e",
+    "cp_lifecycle.py": "370dba6febb2332d3b681dcada5c7b13f2e08774bfa52d3f3094fdbb74050970",
+    "cp_commit.c": "db2173995a130da742e490f0012be8cfe965e5fdb417bee8666c1f6a8f777a7a",
+    "cp_commit.py": "5c734b15b7be601adf76cfb85484420cb3341d9080ef5aad68a6a180f5138532"
+  },
+  "code": {
+    "controller": {
+      "base": "0x124000",
+      "bytes": 2174,
+      "sha256": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228",
+      "source_sha256": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa"
+    },
+    "policy": {
+      "base": "0x124c00",
+      "bytes": 362,
+      "sha256": "fc3b33e3c14643bbf8fb53e99a2c558bb9962b9729707d94a6fdfdf263832cab",
+      "source_sha256": "9b29f0636a70407903a5acd4cc1c551f20605a831bb7d2dbf8c77384e8d67aa4"
+    },
+    "lifecycle": {
+      "base": "0x126100",
+      "bytes": 2792,
+      "sha256": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a",
+      "source_sha256": "c347ede2dedc25b22bd2b05c53a9a962e8e9590381149e1daed985301af9b71e"
+    },
+    "commit": {
+      "base": "0x127000",
+      "bytes": 3154,
+      "sha256": "f554552bc4eea8bcb89b0d36db1549d545a7950db0c99965ee7d942f63e15e71",
+      "source_sha256": "db2173995a130da742e490f0012be8cfe965e5fdb417bee8666c1f6a8f777a7a"
+    },
+    "absolute": {
+      "base": "0x125000",
+      "bytes": 1942,
+      "sha256": "96c15b122a1583ed1d44f35f0764af90dcf70d22929a7bc6274b81c46a8622dd",
+      "source_sha256": "924902ab364f214f521d857ea1e9ba010a782c68801798398bae6f1ac3448968"
+    }
+  },
+  "actual_acquire": "0x1271e8",
+  "constructed_boundaries": [
+    "source graph and native RAM",
+    "colour RUNNING before consumer"
+  ],
+  "original_consumer_or_adjustment_stubs": false,
+  "admission_or_acquire_stubs": false,
+  "asynchronous_worker_executed": false,
+  "final_colour_derivation_executed": false,
+  "joint_publication_accepted": false,
+  "capability_descriptor_release_allowed": false,
+  "camera_io": false
+}

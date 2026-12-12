@@ -22,9 +22,11 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## 原生配方 + 残差 SD BIN：开发进度
 
-[交付状态与未完成项](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [完整开发与恢复说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
+[交付状态与未完成项](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [固件侧最新实现与双平台复跑](docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md) · [完整开发与恢复说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
 1.1.0-rc1 预发布新增 v8 离线制作：同一文件保存六槽 Gamma、CC1、矩阵和残差色表，项目支持整套强度复位、精确恢复、原生配方导入导出，并继续读写旧 v6/v7。AP 的原生持久化、旧格式切回和 journal 恢复已有实际指令离线回放；CP 矩阵、CC1、Gamma 组件已有回放与交叉审阅，四阶段共同生产、提交及整套回退仍未完成。**目前没有可用于 v8 的已发布 DAT；2.53 及以前固件不支持 v8。**
+
+固件侧新增绝对矩阵／CC1 消费者、独立 Gamma 回退表、按值携带代次的原生队列、残差与提交前检查，以及共同代码布局和只读页表验证。修复了旧 BIN 清除 native pack 后 Gamma 默认表同时丢失的组件缺陷。完整 worker 与恢复调度、不同队列的收集排他和全部视频读取入口仍待闭合；本次发布的是固件开发代码、复跑工具和交叉证据，未新增可刷机包。具体范围以[固件侧说明](docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)为准。
 
 联合优化内核已实现，原生 DCP/CUBE 自动拟合与照片预览仍需经验证的 A7CR 全阶段像素模型。当前界面不会把旧网格转换显示成原生联合拟合。源码测试、原生安装包验收、固件指令回放与真实机身验收分别记录；真机验收待连接相机后进行。
 
