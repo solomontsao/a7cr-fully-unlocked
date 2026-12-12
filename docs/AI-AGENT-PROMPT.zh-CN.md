@@ -1,5 +1,7 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
+**原生配方开发补充：** `feat/native-recipe-bin` 的 BIN Studio 1.1.0-rc1 开发代码新增 v8 作者格式、原生槽位项目和联合优化内核。当前 2.53 及以前已发布固件不支持 v8；共同 CP 生产者挂接与 A7CR 像素模型仍须完成。继续该项开发时先读 [原生 SD BIN 说明](NATIVE-SD-BIN.zh-CN.md)、[1.1 工具操作](BIN-STUDIO.zh-CN.md) 和 [格式契约](../tools/native_recipe/FORMAT.md)。不要把下文已发布旧版本的验收数字、安装步骤或下载包当作 v8 新固件与新工具的验收。
+
 复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。后附 2.53 的检查、制作、离线重建和真机待验收要求。
 
 ~~~text

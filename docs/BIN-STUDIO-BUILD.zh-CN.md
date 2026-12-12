@@ -1,17 +1,17 @@
 # BIN Studio 源码复现、原生构建与发布
 
-本页针对 **A7CR BIN Studio 1.0.0-rc1**，固定发布 tag `bin-studio-v1.0.0-rc1`。独立于 Firmware Studio、updater 与 DAT 固件构建。本工具不需要 Sony 驱动、官方 DAT、相机服务模式或 USB 访问。
+本页针对 **A7CR BIN Studio 1.1.0-rc1**，目标发布 tag `bin-studio-v1.1.0-rc1`。独立于 Firmware Studio、updater 与 DAT 固件构建。本工具不需要 Sony 驱动、官方 DAT、相机服务模式或 USB 访问。
 
 ## 源码与依赖
 
-完整仓库可用固定 tag 获取：
+开发阶段从功能分支获取源码；正式发布后，将分支名替换为固定 tag `bin-studio-v1.1.0-rc1`：
 
 ```sh
-git clone --branch bin-studio-v1.0.0-rc1 --single-branch https://github.com/solomontsao/a7cr-fully-unlocked.git a7cr-bin-studio
+git clone --branch feat/native-recipe-bin --single-branch https://github.com/solomontsao/a7cr-fully-unlocked.git a7cr-bin-studio
 cd a7cr-bin-studio
 ```
 
-发布页的 `*-source.zip` 包含 BIN Studio 对应源码、内置默认 BIN、转换模型、生成器、测试、示例、许可证和本文档，是本工具的源代码快照；它不是旧固件所有大型研究资源的完整备份。`docs/validation/bin-studio/worker_replay.py` 等独立研究复核脚本需要完整仓库和对应固件研究资源，不能仅靠 App 源码 ZIP 运行。运行 GUI 可使用源码快照；正式构建要求完整 Git checkout，并把输出目录放在 checkout 之外。
+发布页的 `*-source.zip` 包含 BIN Studio 对应源码、内置默认 BIN、转换模型、原生配方格式及基底资产、生成器、测试、示例、许可证和本文档，是本工具的源代码快照；它不是旧固件所有大型研究资源的完整备份。CP/AP 指令回放和固件构建需完整仓库、额外研究依赖与指定固件输入，不属于仅靠 App 源码 ZIP 就能复现的桌面软件测试。运行 GUI 可使用源码快照；正式构建要求完整 Git checkout，并把输出目录放在 checkout 之外。
 
 运行依赖由 `requirements-bin-studio.txt` 固定：PySide6-Essentials/shiboken6 6.12.1、NumPy 2.5.5、SciPy 1.18.1、Pillow 13.0.0。构建清单另外固定 PyInstaller 6.22.3、hooks 2026.11、pytest 9.2.0 与平台相关依赖。CI 使用 CPython 3.12.10；构建脚本拒绝非 3.12 Python 或不匹配的依赖版本。
 
@@ -51,7 +51,7 @@ Windows PowerShell：
 ..\bin-studio-venv\Scripts\python.exe -m bin_studio --self-test --output ..\bin-studio-gui-test
 ```
 
-也可直接运行下文构建脚本。GUI 自测的输出目录必须不存在；已有目录即使为空也会拒绝，不删除旧证据。输出含 `result.json`、`gui.png`、`project.a7crproject` 和 `A7CR6.BIN`。原生软件自测必须运行真实 `cocoa` 或 `windows` Qt 平台；源单元测试可显式使用 `QT_QPA_PLATFORM=offscreen`。
+也可直接运行下文构建脚本。GUI 自测的输出目录必须不存在；已有目录即使为空也会拒绝，不删除旧证据。输出含 `result.json`、`gui.png`、旧格式 `project.a7crproject`/`A7CR6.BIN`，以及 `native-project.a7crproject`/`native-A7CR6.BIN`。后两者用于独立核对 v8 字节、活动配方、项目重开及降级拒绝，不应作为已验收机身滤镜分发。原生软件自测必须运行真实 `cocoa` 或 `windows` Qt 平台；源单元测试可显式使用 `QT_QPA_PLATFORM=offscreen`。
 
 ## macOS 原生构建
 
@@ -78,18 +78,18 @@ Windows PowerShell：
 
 ## 两阶段 CI 与发布门禁
 
-1. `.github/workflows/bin-studio.yml` 在 `feat/bin-studio-100` 分支运行，job 名为 `macos` 与 `windows`，分别使用原生 macOS arm64 与 Windows x64。所有分发候选均绑定同一个完整 source commit；失败诊断单独保留，失败候选不发布。
-2. 实际产物为 `bin-studio-macos-<40hex commit>` 和 `bin-studio-windows-<commit>`。验收检查冻结 GUI 10 项交互、真实 native Qt 插件、独立 BIN 严格解析与项目逐字节 roundtrip、中文目录、清理 Python/Qt 环境与空 cwd 启动，以及上述 DMG/Installer 流程。`source_dirty=true` 的本地开发包不得发布。
-3. 至少三个独立审查记录完成后，在 `publish-bin-studio-100` 分支创建 `.github/bin-studio-publication.json`。发布工具重新获取同一次成功 native run 的实际 artifacts，核对 ID、名称、GitHub digest、下载 ZIP 摘要、内层文件清单、JUnit、source commit、GUI 和安装证据及源码 Git blob；不重新构建。
-4. 发布工具只创建新 tag `bin-studio-v1.0.0-rc1` 与独立 prerelease，先建立 draft、对比 GitHub 服务端每个资产的 size/digest，再公开。旧 `firmware-v2.51` 和 `v1.1.0-rc4` 的 tag、release ID 和全部资产身份前后比较，不覆盖旧内容。软件硬件验收字段保持 `pending`。
+1. `.github/workflows/bin-studio.yml` 在 `feat/native-recipe-bin` 分支运行，job 名为 `macos` 与 `windows`，分别使用原生 macOS arm64 与 Windows x64。所有分发候选均绑定同一个完整 source commit；失败诊断单独保留，失败候选不发布。
+2. 实际产物为 `bin-studio-macos-<40hex commit>` 和 `bin-studio-windows-<commit>`。验收检查冻结 GUI 的 16 项交互，包括原生配方导入、整套强度复位/恢复、原生项目和 v8 字节回读、禁止静默降级；还包括真实 native Qt 插件、旧 v7 回归、中文目录、清理 Python/Qt 环境与空 cwd 启动，以及上述 DMG/Installer 流程。`source_dirty=true` 的本地开发包不得发布。
+3. 至少三个独立审查记录完成后，在对应发布分支创建 `.github/bin-studio-publication.json`。发布工具重新获取同一次成功 native run 的实际 artifacts，核对 ID、名称、GitHub digest、下载 ZIP 摘要、内层文件清单、JUnit、source commit、GUI 和安装证据及源码 Git blob；不重新构建。
+4. 发布工具只创建新 tag `bin-studio-v1.1.0-rc1` 与独立 prerelease，先建立 draft、对比 GitHub 服务端每个资产的 size/digest，再公开。旧 `firmware-v2.51` 和 `v1.1.0-rc4` 的 tag、release ID 和全部资产身份前后比较，不覆盖旧内容。软件硬件验收字段保持 `pending`。该软件发布不等于兼容 v8 的新固件发布，也不开放未经验证的原生联合拟合。
 
 发布请求基本结构如下，数值和摘要必须来自实际已审查运行：
 
 ```json
 {
   "schema": "a7cr-bin-studio-publication-request-v1",
-  "version": "1.0.0-rc1",
-  "tag": "bin-studio-v1.0.0-rc1",
+  "version": "1.1.0-rc1",
+  "tag": "bin-studio-v1.1.0-rc1",
   "source_commit": "完整40位源码提交",
   "build_run_id": 123,
   "reviewers": ["conversion-review", "desktop-review", "release-review"],

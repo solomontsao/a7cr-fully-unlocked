@@ -9,7 +9,8 @@ typedef long long i64;
 typedef unsigned long usize;
 #define BIN_SIZE 83802u /* legacy v6; keep existing fixture ABI */
 #define BIN_SIZE_V7 136026u
-#define MAX_BIN_SIZE BIN_SIZE_V7
+#define BIN_SIZE_V8 191452u
+#define MAX_BIN_SIZE BIN_SIZE_V8
 #define ICON_OFF_V7 8438u
 #define SMALL_ICON_SIZE 4324u
 #define ICON_SIZE 6308u
@@ -28,7 +29,8 @@ static void w16(u8*p,u16 n){p[0]=n;p[1]=n>>8;}
 static void w32(u8*p,u32 n){w16(p,n);w16(p+2,n>>16);}
 static void cp(u8*d,const u8*s,usize n){for(usize i=0;i<n;i++)d[i]=s[i];}
 static void zero(u8*d,usize n){for(usize i=0;i<n;i++)d[i]=0;}
-static int eq(const u8*a,const u8*b,usize n){for(usize i=0;i<n;i++)if(a[i]!=b[i])return 0;return 1;}
+/* Shared comparisons keep the complete transaction inside the existing cave. */
+static __attribute__((noinline)) int eq(const u8*a,const u8*b,usize n){for(usize i=0;i<n;i++)if(a[i]!=b[i])return 0;return 1;}
 static usize slen(const char*s){usize n=0;while(s[n])n++;return n;}
 API u32 sync_crc(const u8*p,usize n){u32 c=~0u;for(usize i=0;i<n;i++){c^=p[i];for(int k=0;k<8;k++)c=(c>>1)^(0xedb88320u&-(c&1));}return ~c;}
 static u32 fnv(const u8*p,usize n){u32 h=0x811c9dc5;for(usize i=0;i<n;i++)h=(h^p[i])*0x01000193;return h;}
@@ -51,12 +53,13 @@ static u32 literal(const u8*raw,u32 n,u8*out){u32 at=0;for(u32 start=0;start<n;s
 static u32 image_id(u32 slot,u32 view){
  return view==0?0x20006c5+slot:view==1?0x20008ef+13*slot:view==2?0x200181a+13*slot:0x20033a3+slot;
 }
+static const u8* bin_legacy(const u8*b){return r32(b+8)==8?b+128:b;}
 /* b must have passed sync_validate before resource transformations. */
 static const u8* bin_icon(const u8*b,u32 slot,u32 view){
  if(r32(b+8)==7){u32 offset=view==0?0:view==1?6308:view==2?12616:16940;return b+ICON_OFF_V7+slot*21264+offset;}
  return b+ICON_OFF+(2*slot+((view==1||view==2)?1:0))*ICON_SIZE;
 }
-API int sync_validate(const u8*b,u32 n){
+static int sync_validate_legacy(const u8*b,u32 n){
  if((n!=BIN_SIZE&&n!=BIN_SIZE_V7)||!eq(b,(const u8*)"A7CR6\0\0\0",8))return -10;
  u32 version=r32(b+8),per=version==6?2:4,count=6*per;
  if((version!=6&&version!=7)||(version==6?n!=BIN_SIZE:n!=BIN_SIZE_V7)||r32(b+12)!=6||r32(b+16)!=1215||r32(b+20)!=n)return -10;
@@ -94,6 +97,7 @@ static int record(const u8*p,u32 n,u32 group,u32 base,u32 index,u32*at,u32*field
  if(s<a+f+8||l>n-s)return -35;*at=a;*field=f;*start=s;*len=l;return 0;
 }
 API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
+ b=bin_legacy(b);
  if(group>1||n>cap||n>MAX_FILE)return -36;u32 count,base;if(bank_header(p,n,group,&count,&base))return -37;
  u32 ids[18],ats[18],starts[18],sizes[18],wanted=group?6:18;
  for(u32 k=0;k<wanted;k++){u32 slot=group?k:k/3;u32 view=group?3:k%3;
@@ -127,6 +131,7 @@ API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
  cp(p+out,(const u8*)"A7CBANK2",8);w32(p+out+8,original);w32(p+out+12,group);return out+16;
 }
 API int sync_names(u8*p,u32 n,u32 cap,const u8*b){
+ b=bin_legacy(b);
  if(n<16||(n&3)||n>cap||!eq(p,(const u8*)"uxc\7\0\0\0\0",8)||r16(p+8)!=8||r16(p+10)!=5)return -50;
  u32 count=r32(p+12)&8191;if(count!=2866||r32(p+12)!=(count|(count<<12)))return -51;u32 base=(16+count*2+3)&~3u;
  if(base>n)return -51;
@@ -145,9 +150,13 @@ API int sync_names(u8*p,u32 n,u32 cap,const u8*b){
  cp(p+original+216,(const u8*)"A7CNAME2",8);w32(p+original+224,original);w32(p+original+228,6);return original+232;
 }
 API int sync_cp_window(u8*p,u32 n,const u8*b){
+ /* This legacy-only API must never silently discard native recipe stages. */
+ if(r32(b+8)==8)return -61;
  if(n!=7322||!eq(p,(const u8*)"A7L6",4)||r32(p+4)!=0x10006)return -60;
  for(u32 k=0;k<6;k++)w32(p+8+4*k,fnv(b+64+1215*k,1215));cp(p+32,b+64,7290);return n;
 }
 API int sync_cp(u8*p,u32 n,const u8*b){
  if(n<0x8020+7290)return -60;int r=sync_cp_window(p+0x8000,7322,b);return r<0?r:(int)n;
 }
+#include "sync_native.c"
+#include "sync_native_pack.c"

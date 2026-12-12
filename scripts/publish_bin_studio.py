@@ -79,9 +79,18 @@ def inspect_native(folder, label, commit, git_tree):
                 and frozen['empty_cwd_and_clean_environment'] is True
                 and frozen['build_info']['source_commit']==commit and frozen['build_info']['app_version']==VERSION
                 and frozen['build_info']['platform']==label and frozen['build_info']['source_dirty'] is False
-                and frozen['export_format']==7 and frozen['export_bytes']==136026,
+                and frozen['export_format']==7 and frozen['export_bytes']==136026
+                and frozen.get('native_export_format')==8 and frozen.get('native_export_bytes')==191452
+                and type(frozen.get('native_active_mask')) is int and 0 < frozen['native_active_mask'] < 64
+                and frozen.get('native_project_roundtrip_byte_exact') is True
+                and frozen.get('native_legacy_downgrade_rejected') is True,
                 'Actual native GUI, BIN or project checks are missing')
         require('package/frozen/中文 self-test output/gui.png' in names, 'Native GUI screenshot missing')
+        native_path = 'package/frozen/中文 self-test output/native-A7CR6.BIN'
+        native_project = 'package/frozen/中文 self-test output/native-project.a7crproject'
+        require({native_path, native_project} <= names
+                and hashlib.sha256(z.read(native_path)).hexdigest()==frozen.get('native_export_sha256'),
+                'Frozen native files are missing or differ from the independently inspected BIN')
         if label == 'macOS-arm64':
             require(package['dmg_verified'] is True and package['dmg_application_byte_exact'] is True,
                     'Mounted DMG has not been compared with the tested application')

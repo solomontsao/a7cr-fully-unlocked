@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.0.0-rc1'
+VERSION = '1.1.0-rc1'
 APP_NAME = 'A7CR BIN Studio'
 TAG = 'bin-studio-v' + VERSION
 REPOSITORY = 'solomontsao/a7cr-fully-unlocked'
@@ -22,9 +22,13 @@ REQUIRED_GUI_CHECKS = {
     'cube_conversion_completed', 'dcp_conversion_completed',
     'failed_import_preserved_slot', 'project_saved_and_reopened',
     'bin_exported_and_reparsed', 'preview_rendered', 'screenshot_saved',
+    'native_recipe_imported', 'native_project_roundtrip_exact',
+    'native_export_roundtrip_exact', 'legacy_export_rejected_native',
+    'native_preview_scope_visible', 'native_full_strength_reset_restore',
 }
 RUNTIME_DISTRIBUTIONS = ('PySide6-Essentials', 'shiboken6', 'numpy', 'scipy', 'Pillow')
-DOCS = ('BIN-STUDIO.zh-CN.md', 'BIN-STUDIO-BUILD.zh-CN.md', 'BIN-STUDIO-LIMITATIONS.zh-CN.md')
+DOCS = ('BIN-STUDIO.zh-CN.md', 'BIN-STUDIO-BUILD.zh-CN.md', 'BIN-STUDIO-LIMITATIONS.zh-CN.md',
+        'NATIVE-SD-BIN.zh-CN.md')
 
 
 def require(condition, message):
@@ -89,12 +93,13 @@ def source_identity(allow_dirty=False):
 
 
 def included_source(name):
-    return (name.startswith(('bin_studio/', 'licenses/bin-studio/'))
+    return (name.startswith(('bin_studio/', 'licenses/bin-studio/', 'tools/native_recipe/'))
             or name.startswith('tests/test_bin') and name.endswith('.py')
             or name.startswith('scripts/') and 'bin_studio' in Path(name).name
             or name.startswith(('docs/BIN-STUDIO', 'docs/validation/bin-studio/'))
+            or name == 'docs/NATIVE-SD-BIN.zh-CN.md'
             or name in {'.github/workflows/bin-studio.yml', '.github/workflows/publish-bin-studio.yml', 'requirements-bin-studio.txt',
-                        'requirements-bin-studio-build.txt', 'tools/sd_lut/a7cr6.py',
+                        'requirements-bin-studio-build.txt', 'tools/sd_lut/a7cr6.py', 'tools/sd_lut/native_bin.py',
                         'tools/sd_lut/__init__.py', 'tests/conftest.py', 'LICENSE', 'README.md', '.gitignore'})
 
 

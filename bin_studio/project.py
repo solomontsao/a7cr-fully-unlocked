@@ -22,9 +22,11 @@ from tools.sd_lut.a7cr6 import (
     VIEW_KEYS, build, fnv1a32, table_decode,
 )
 
-SCHEMA = "a7cr-bin-studio-project/1"
+SCHEMA = "a7cr-bin-studio-project/2"
+LEGACY_SCHEMA = "a7cr-bin-studio-project/1"
 MAX_PROJECT_BYTES = 4 * 1024 * 1024
 MAX_METADATA_BYTES = 128 * 1024
+MAX_IMPORT_BIN_BYTES = 4 * 1024 * 1024
 DEFAULT_SHA256 = "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
 
 
@@ -169,6 +171,7 @@ def _neutral(index):
         **generate_icons(code, index + 1), "icon_origin": "generated",
         "strength": 1.0, "source": {"kind": "neutral"},
         "report": {"kind": "neutral", "note": "零修正网格，不等于关闭机身基础色彩处理"},
+        "native_recipe": None, "base_native_recipe": None,
     }
 
 
@@ -193,6 +196,11 @@ def _slot(value, index):
         result["strength"] = _strength(value.get("strength", 1.0))
         if result["table"] != scale_table(result["base_table"], result["strength"]):
             raise ProjectError("当前色表与基础色表/强度不一致")
+        from .native import normalize_native_recipe, scale_native_recipe
+        result["base_native_recipe"] = normalize_native_recipe(value.get("base_native_recipe"))
+        result["native_recipe"] = normalize_native_recipe(value.get("native_recipe"))
+        if result["native_recipe"] != scale_native_recipe(result["base_native_recipe"], result["strength"]):
+            raise ProjectError("当前原生配方与基础配方/强度不一致")
         result["source"] = _metadata(value.get("source", {}))
         result["report"] = _metadata(value.get("report", {}))
         result["icon_origin"] = value.get("icon_origin", "imported")
@@ -220,8 +228,8 @@ class Project:
     """A complete project remains editable after source LUT files are moved."""
 
     def __init__(self, slots, *, format_version=7, title="My six looks"):
-        if type(format_version) is not int or format_version not in FILE_SIZES:
-            raise ProjectError("BIN 格式版本须为 6 或 7")
+        if type(format_version) is not int or format_version not in (6, 7, 8):
+            raise ProjectError("BIN 格式版本须为 6、7 或 8")
         if not isinstance(title, str) or not 1 <= len(title) <= 128:
             raise ProjectError("项目标题长度须为 1–128 字符")
         if len(slots) != 6:
@@ -255,22 +263,34 @@ class Project:
 
     @classmethod
     def _from_bytes(cls, raw, filename, kind="imported-bin"):
-        parsed = A7CR6.parse(raw)
+        if len(raw) in FILE_SIZES.values():
+            parsed = A7CR6.parse(raw)
+            recipes = [None] * 6
+            version = parsed.format_version
+        else:
+            from tools.sd_lut.native_bin import NativeBIN
+            native = NativeBIN.parse(raw)
+            parsed = native.legacy
+            recipes = native.native_recipes
+            version = 8
         slots = parsed.to_slots()
-        for slot in slots:
+        for slot, recipe in zip(slots, recipes):
             slot.update(base_table=slot["table"], strength=1.0, icon_origin="imported",
+                        native_recipe=recipe, base_native_recipe=recipe,
                         source={"kind": kind, "filename": filename, "sha256": _sha(raw)},
                         report={"kind": kind, "note": "保留原色表与图像；原图片文字未做 OCR 校验"})
-        return cls(slots, format_version=parsed.format_version)
+        return cls(slots, format_version=version)
 
     @classmethod
     def from_bin(cls, path):
-        return cls._from_bytes(_read_regular(path, MAX_BIN_SIZE), Path(path).name)
+        return cls._from_bytes(_read_regular(path, MAX_IMPORT_BIN_BYTES), Path(path).name)
 
     def _replace(self, index, value):
         index = _index(index)
         checked = _slot(value, index)
         self._slots[index] = checked
+        if checked["base_native_recipe"] is not None:
+            self.format_version = 8
         self.revision += 1
 
     def rename_slot(self, index, name, code):
@@ -285,6 +305,12 @@ class Project:
         raw = result["table"] if isinstance(result, dict) else result.table
         report = result.get("report", {}) if isinstance(result, dict) else result.report
         source = result.get("source", {}) if isinstance(result, dict) else result.source
+        recipe = result.get("native_recipe") if isinstance(result, dict) else getattr(result, "native_recipe", None)
+        if recipe is not None and (report.get("native_fit_export_eligible") is False
+                                   or getattr(result, "native_fit_export_eligible", None) is False):
+            raise ProjectError("此原生拟合来自合成测试或未验收模型，不能作为可用滤镜写入工程；请使用经验证的 A7CR 模型")
+        from .native import normalize_native_recipe, scale_native_recipe
+        recipe = normalize_native_recipe(recipe)
         table_decode(raw)
         value = copy.deepcopy(self._slots[index])
         if name is not None:
@@ -292,14 +318,42 @@ class Project:
         if code is not None:
             value["code"] = code
         value.update(base_table=raw, table=scale_table(raw, strength), strength=_strength(strength),
+                     base_native_recipe=recipe, native_recipe=scale_native_recipe(recipe, strength),
                      report=report, source=source,
                      **generate_icons(value["code"], index + 1), icon_origin="generated")
+        self._replace(index, value)
+
+    def apply_native_recipe(self, index, recipe, *, residual_table=None, strength=1.0,
+                            source=None, report=None):
+        """Import a complete native recipe; a missing residual means zero LUT.
+
+        Import never keeps an unrelated old residual implicitly. Source colour
+        fitting and numeric recipe import are distinct operations.
+        """
+        from .native import normalize_native_recipe
+        normalized = normalize_native_recipe(recipe)
+        if normalized is None:
+            raise ProjectError("导入原生配方不可为空；要恢复原生阶段请使用清除操作")
+        result = {"table": bytes(TABLE_BYTES) if residual_table is None else residual_table,
+                  "native_recipe": normalized,
+                  "source": source or {"kind": "native-recipe"},
+                  "report": report or {"kind": "native-recipe", "actual_camera_accuracy_verified": False,
+                                        "note": "整数配方导入；没有进行 DCP/CUBE 联合拟合或像素预览"}}
+        self.apply_conversion(index, result, strength)
+
+    def clear_native_recipe(self, index):
+        """Explicitly reset native stages while retaining the current LUT."""
+        index = _index(index)
+        value = copy.deepcopy(self._slots[index])
+        value.update(native_recipe=None, base_native_recipe=None)
         self._replace(index, value)
 
     def set_strength(self, index, strength):
         index = _index(index)
         value = copy.deepcopy(self._slots[index])
+        from .native import scale_native_recipe
         value.update(table=scale_table(value["base_table"], strength), strength=_strength(strength))
+        value["native_recipe"] = scale_native_recipe(value["base_native_recipe"], strength)
         self._replace(index, value)
 
     def reset_slot(self, index):
@@ -324,19 +378,34 @@ class Project:
 
     def to_bin(self, format_version=None):
         version = self.format_version if format_version is None else format_version
-        raw = build(self._slots, format_version=version)
+        if type(version) is not int or version not in (6, 7, 8):
+            raise ProjectError("未知 BIN 版本")
+        if version != 8 and any(s["base_native_recipe"] is not None for s in self._slots):
+            raise ProjectError("v6/v7 不支持原生配方；请选择 v8，或明确清除所有槽位的原生配方")
+        raw = build(self._slots, format_version=7 if version == 8 else version)
         parsed = A7CR6.parse(raw)
-        if parsed.to_slots() != [{k: s[k] for k in ("name", "code", "table", *VIEW_KEYS)} for s in self._slots] and version == 7:
+        if parsed.to_slots() != [{k: s[k] for k in ("name", "code", "table", *VIEW_KEYS)} for s in self._slots] and version in (7, 8):
             raise ProjectError("BIN 构建回读不一致")
+        if version == 8:
+            from tools.sd_lut.native_bin import NativeBIN, build as build_native
+            recipes = [s["native_recipe"] for s in self._slots]
+            raw = build_native(raw, recipes)
+            native = NativeBIN.parse(raw)
+            if list(native.native_recipes) != recipes or native.legacy.raw != parsed.raw:
+                raise ProjectError("原生 BIN 构建回读不一致")
         return raw
 
-    def export_bin(self, path, *, format_version=7, overwrite=False):
+    def export_bin(self, path, *, format_version=None, overwrite=False):
+        format_version = self.format_version if format_version is None else format_version
         raw = self.to_bin(format_version)
         report = {"schema": "a7cr-bin-studio-export/1", "ok": True,
                   "format_version": format_version, "bytes": len(raw), "sha256": _sha(raw),
                   "slots": [{"slot": i + 1, "name": s["name"], "code": s["code"],
                              "table_sha256": _sha(s["table"]), "cp_fnv1a32": "%08x" % fnv1a32(s["table"]),
                              "strength": s["strength"], "icon_origin": s["icon_origin"],
+                             "native_active": s["native_recipe"] is not None,
+                             "native_recipe_sha256": _sha(_json(s["native_recipe"])) if s["native_recipe"] is not None else None,
+                             "strength_scope": "native-parameter-and-residual-interpolation" if s["base_native_recipe"] is not None else "residual-grid-only",
                              "source": s["source"], "conversion_report_at_full_strength": s["report"]}
                             for i, s in enumerate(self._slots)],
                   "camera_io": False, "hardware_acceptance": "pending"}
@@ -369,7 +438,7 @@ class Project:
         try:
             obj = json.loads(data, object_pairs_hook=_no_duplicate_keys,
                              parse_constant=lambda _: (_ for _ in ()).throw(ProjectError("项目不可包含 NaN/Infinity")))
-            if set(obj) != {"schema", "application_version", "payload", "sha256"} or obj["schema"] != SCHEMA:
+            if set(obj) != {"schema", "application_version", "payload", "sha256"} or obj["schema"] not in (SCHEMA, LEGACY_SCHEMA):
                 raise ProjectError("未知项目格式")
             payload = obj["payload"]
             if set(payload) != {"title", "format_version", "slots"} or _sha(_json(payload)) != obj["sha256"]:
@@ -380,6 +449,8 @@ class Project:
             for source in payload["slots"]:
                 required = {"name", "code", "table", "base_table", *VIEW_KEYS,
                             "strength", "source", "report", "icon_origin"}
+                if obj["schema"] == SCHEMA:
+                    required |= {"native_recipe", "base_native_recipe"}
                 if set(source) != required:
                     raise ProjectError("槽位字段不符")
                 slot = dict(source)

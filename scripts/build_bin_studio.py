@@ -51,6 +51,7 @@ def write_spec(scratch, resources, icon, is_mac):
     spec = f'''from PyInstaller.utils.hooks import collect_data_files
 
 datas = collect_data_files('bin_studio')
+datas += collect_data_files('tools.native_recipe')
 datas += [({str(resources / 'build-info.json')!r}, 'bin_studio'),
           ({str(resources / 'licenses')!r}, 'licenses'),
           ({str(resources / 'docs')!r}, 'docs')]
@@ -69,7 +70,7 @@ coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name={name!r})
     if is_mac:
         spec += f'''app = BUNDLE(coll, name={name + '.app'!r}, icon={str(icon)!r},
              bundle_identifier='local.a7cr.binstudio',
-             info_plist={{'CFBundleShortVersionString': '1.0.0', 'CFBundleVersion': '1.0.0',
+             info_plist={{'CFBundleShortVersionString': '1.1.0', 'CFBundleVersion': '1.1.0',
                           'A7CRBINStudioVersion': {VERSION!r}, 'LSMinimumSystemVersion': '14.0',
                           'NSHighResolutionCapable': True,
                           'LSApplicationCategoryType': 'public.app-category.photography'}})
@@ -132,13 +133,13 @@ def build(args):
                            if ' passed' in line), '')
     if not is_mac:
         (resources / 'windows-version.txt').write_text('''VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1,0,0,1), prodvers=(1,0,0,1), mask=0x3f, flags=2,
+  ffi=FixedFileInfo(filevers=(1,1,0,1), prodvers=(1,1,0,1), mask=0x3f, flags=2,
                    OS=0x40004, fileType=1, subtype=0, date=(0,0)),
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('ProductName', 'A7CR BIN Studio'),
     StringStruct('FileDescription', 'A7CR six-slot BIN authoring tool'),
-    StringStruct('FileVersion', '1.0.0-rc1'),
-    StringStruct('ProductVersion', '1.0.0-rc1'),
+    StringStruct('FileVersion', '1.1.0-rc1'),
+    StringStruct('ProductVersion', '1.1.0-rc1'),
     StringStruct('OriginalFilename', 'A7CR BIN Studio.exe')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])])
 ''', encoding='utf-8')

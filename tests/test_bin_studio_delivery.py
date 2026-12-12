@@ -16,9 +16,42 @@ def test_source_manifest_includes_both_workflows_and_excludes_firmware():
     assert included_source('.github/workflows/bin-studio.yml')
     assert included_source('.github/workflows/publish-bin-studio.yml')
     assert included_source('bin_studio/examples/synthetic.cube')
+    assert included_source('tools/native_recipe/assets/parameter0.json')
+    assert included_source('tools/sd_lut/native_bin.py')
     assert included_source('docs/validation/bin-studio/worker_replay.py')
     assert not included_source('engine/device.py')
     assert not included_source('research/sd-lut/2.51/BODYDATA.DAT')
+
+
+@pytest.mark.parametrize('changed', [None, 'binary', 'project', 'inactive'])
+def test_frozen_native_evidence_requires_exact_active_project(tmp_path, changed):
+    from bin_studio.project import Project
+    from tools.native_recipe.schema import neutral_recipe
+    from verify_bin_studio_package import verify_native_outputs
+    project = Project.new_neutral()
+    recipe = neutral_recipe()
+    recipe['matrix'][0][2][0] += 7
+    project.apply_native_recipe(2, recipe, residual_table=bytes([9]) * 1215)
+    if changed == 'inactive':
+        project.clear_native_recipe(2)
+    binary = tmp_path / 'native-A7CR6.BIN'
+    binary.write_bytes(project.to_bin(format_version=8))
+    if changed == 'project':
+        project.set_strength(2, .5)
+    project.save(tmp_path / 'native-project.a7crproject')
+    if changed == 'binary':
+        damaged = bytearray(binary.read_bytes()); damaged[-1] ^= 1
+        binary.write_bytes(damaged)
+    if changed:
+        with pytest.raises(ValueError):
+            verify_native_outputs(tmp_path)
+    else:
+        result = verify_native_outputs(tmp_path)
+        assert result['native_export_format'] == 8
+        assert result['native_export_bytes'] == 191452
+        assert result['native_active_mask'] == 4
+        assert result['native_project_roundtrip_byte_exact'] is True
+        assert result['native_legacy_downgrade_rejected'] is True
 
 
 @pytest.mark.parametrize('attrs', ['tests="0"', 'tests="1" failures="1"',
@@ -198,7 +231,7 @@ def test_portable_guides_have_identical_utf8_lf_bytes_on_both_host_defaults(tmp_
         result=builder.write_portable_docs(destination)
         assert result==destination
         expected=text.replace('OTHER.zh-CN.md',
-            'https://github.com/solomontsao/a7cr-fully-unlocked/blob/bin-studio-v1.0.0-rc1/docs/OTHER.zh-CN.md').encode('utf-8')
+            'https://github.com/solomontsao/a7cr-fully-unlocked/blob/bin-studio-v1.1.0-rc1/docs/OTHER.zh-CN.md').encode('utf-8')
         content={}
         for name in builder.DOCS:
             md=(result/name).read_bytes();txt=(result/name.replace('.md','.txt')).read_bytes()

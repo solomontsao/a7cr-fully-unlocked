@@ -1,7 +1,7 @@
 name: Publish reviewed BIN Studio native artifacts
 on:
   push:
-    branches: [publish-bin-studio-100]
+    branches: [publish-bin-studio-100, publish-bin-studio-110]
     paths: ['.github/bin-studio-publication.json']
   workflow_dispatch:
 permissions:

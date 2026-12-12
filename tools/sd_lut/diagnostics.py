@@ -1,4 +1,4 @@
-"""Read bounded 2.51/2.52/2.53 A7CSDG01 snapshots; never access camera APIs.
+"""Read bounded legacy and native-candidate A7CSDG01 snapshots, without I/O.
 
 2.51 exports on exit; 2.52 also records stages in /tmp. Neither is the durable
 recovery journal nor proof of a recent boot,
@@ -23,7 +23,8 @@ MAGIC = b"A7CSDG01"
 SCHEMA_VERSION = 1
 RECORD_SIZE = 256
 FIRMWARE_BCD = 0x251
-SUPPORTED_SCHEMAS = {1: frozenset((0x251,)), 2: frozenset((0x252, 0x253))}
+SUPPORTED_SCHEMAS = {1: frozenset((0x251,)), 2: frozenset((0x252, 0x253)),
+                     3: frozenset((0x253,))}
 FIRMWARE_VERSIONS = {0x251: "2.51", 0x252: "2.52", 0x253: "2.53"}
 TARGET_COUNT = 71
 NOT_REACHED = 0x7FFFFFFF
@@ -125,7 +126,7 @@ def parse(data):
 
     final, primary, recovery, rollback, restore = struct.unpack_from("<5i", data, 24)
     finished = bool(flags & FLAG_WORKER_FINISHED)
-    if any(value > 0 and not (schema == 2 and not finished and value in (NOT_REACHED, IN_PROGRESS))
+    if any(value > 0 and not (schema in (2, 3) and not finished and value in (NOT_REACHED, IN_PROGRESS))
            for value in (final, primary)):
         raise DiagnosticError("Final and primary status must be zero or negative")
     if any(not _valid_status(value) for value in (recovery, rollback, restore)):
@@ -145,7 +146,8 @@ def parse(data):
     if not ord("A") <= drive <= ord("Z"):
         raise DiagnosticError("BIN drive must be an ASCII letter A through Z")
     if valid_bin:
-        if version not in FILE_SIZES or size != FILE_SIZES[version]:
+        supported_sizes = {**FILE_SIZES, 8: 191452} if schema == 3 else FILE_SIZES
+        if version not in supported_sizes or size != supported_sizes[version]:
             raise DiagnosticError("Validated BIN version and size do not agree")
     elif version or size or whole_crc:
         raise DiagnosticError("Unvalidated BIN fields must be zero")
@@ -174,7 +176,7 @@ def parse(data):
         raise DiagnosticError("Worker-finished flag and finished stage disagree")
 
     lifecycle = None
-    if schema == 2:
+    if schema in (2, 3):
         attempts, waits, wait_ms = struct.unpack_from("<3I", data, 216)
         last_wait, interrupts, state, last_attempt, scans, last_open = struct.unpack_from("<iIIiIi", data, 228)
         if attempts > 31 or waits > 30 or wait_ms != waits * 1000:
@@ -229,7 +231,7 @@ def parse(data):
         "stage_id": failure_stage, "stage": STAGES[failure_stage],
         "result": stage_results[failure_stage], "target": _target(failure_target),
     }
-    return {
+    report = {
         "ok": True, "record_valid": True,
         "schema_version": schema, "record_bytes": RECORD_SIZE,
         "record_sha256": hashlib.sha256(data).hexdigest(),
@@ -270,18 +272,37 @@ def parse(data):
             "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts.",
         },
     }
+    if schema == 3:
+        report["native_candidate"] = {
+            "base_firmware_version": FIRMWARE_VERSIONS[firmware],
+            "scope": "AP native-pack/LUT/icon persistence and recovery only",
+            "persistence_reported_ok": report["transaction_ok"],
+            "runtime_activation_verified": False,
+            "consumer_and_device_acceptance": "pending",
+        }
+        report["evidence_limits"]["native"] = (
+            "Schema 3 identifies a native transaction candidate based on the stated firmware; "
+            "it does not change the historical release identity or prove Gamma, matrix, CC1, "
+            "residual-grid consumption, cold-boot activation, or rendered camera output."
+        )
+    return report
 
 
 def inspect(path, *, bin_path=None):
-    """Inspect local regular files only; optionally compare one strict v6/v7 BIN.
+    """Inspect local files and a strict BIN; v8 requires native schema 3.
 
     A comparison mismatch is returned as data so the decoded failure record is
     still available. The command-line wrapper exits with status 1 on mismatch.
     """
     report = parse(_read_regular_file(path, RECORD_SIZE, "Diagnostic"))
     if bin_path is not None:
-        raw = _read_regular_file(bin_path, MAX_BIN_SIZE, "BIN")
-        doc = A7CR6.parse(raw)
+        if report["schema_version"] == 3:
+            from .native_bin import FILE_SIZE, parse_package
+            raw = _read_regular_file(bin_path, FILE_SIZE, "BIN")
+            doc = parse_package(raw)
+        else:
+            raw = _read_regular_file(bin_path, MAX_BIN_SIZE, "BIN")
+            doc = A7CR6.parse(raw)
         crc = zlib.crc32(raw) & 0xFFFFFFFF
         comparable = report["bin"]["validated"]
         checks = {

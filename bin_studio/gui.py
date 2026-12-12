@@ -227,6 +227,7 @@ class StudioWindow(QMainWindow):
         self.actions['neutral'] = neutral
         help_menu = self.menuBar().addMenu('帮助')
         help_menu.addAction('格式与使用说明', self.show_help)
+        help_menu.addAction('原生模型与校准要求', self.show_native_model_status)
         help_menu.addAction('关于', self.show_about)
 
     def _build_widgets(self):
@@ -261,11 +262,23 @@ class StudioWindow(QMainWindow):
         self.slot_list.setMinimumWidth(205)
         self.slot_list.currentRowChanged.connect(self._slot_changed)
         side.addWidget(self.slot_list, 1)
+        slot_actions = QVBoxLayout()
+        self.destination_combo = QComboBox()
+        for i in range(6): self.destination_combo.addItem(f'目标槽位 {i+1}', i)
+        slot_actions.addWidget(self.destination_combo)
+        operations = QHBoxLayout()
+        self.copy_slot_button = QPushButton('复制到'); self.copy_slot_button.clicked.connect(self.copy_selected_slot)
+        self.swap_slot_button = QPushButton('交换'); self.swap_slot_button.clicked.connect(self.swap_selected_slot)
+        self.reset_slot_button = QPushButton('重置本槽'); self.reset_slot_button.clicked.connect(self.reset_selected_slot)
+        operations.addWidget(self.copy_slot_button); operations.addWidget(self.swap_slot_button)
+        slot_actions.addLayout(operations); slot_actions.addWidget(self.reset_slot_button)
+        side.addLayout(slot_actions)
         side.addWidget(_muted('默认载入内置示例。\n导出始终包含全部六个槽位。'))
         self.format_combo = QComboBox()
         self.format_combo.addItem('v7 · 24 图（推荐）', 7)
         self.format_combo.addItem('v6 · 12 图（兼容）', 6)
-        self.format_combo.setToolTip('v7 显式保存四视图。v6 仅保存普通和选中图，小图由固件派生。')
+        self.format_combo.addItem('v8 · 原生配方 + 24 图', 8)
+        self.format_combo.setToolTip('v8 需要具备原生配方能力的固件。v6/v7 无法保存 Gamma、CC1、矩阵。')
         side.addWidget(self.format_combo)
         splitter.addWidget(sidebar)
         right = QWidget();right.setObjectName('editorPane');content = QVBoxLayout(right); content.setContentsMargins(0,0,0,0); content.setSpacing(10)
@@ -292,7 +305,7 @@ class StudioWindow(QMainWindow):
         source_row = QHBoxLayout(); self.source_label = _muted('')
         source_row.addWidget(self.source_label,1)
         self.choose_source_button = QPushButton('选择 DCP / CUBE'); self.choose_source_button.clicked.connect(self.choose_profile_dialog)
-        self.convert_button = QPushButton('转换并应用'); self.convert_button.setObjectName('primary'); self.convert_button.clicked.connect(self.start_selected_conversion)
+        self.convert_button = QPushButton('仅色表转换'); self.convert_button.setObjectName('primary'); self.convert_button.clicked.connect(self.start_selected_conversion)
         source_row.addWidget(self.choose_source_button); source_row.addWidget(self.convert_button)
         formbox.addLayout(source_row)
         settings = QHBoxLayout()
@@ -310,7 +323,15 @@ class StudioWindow(QMainWindow):
         formbox.addWidget(self.space_widget)
         self.source_notice = _muted('DCP 提取可表达的外观；相机校准与完整 RAW 渲染不写入 BIN。')
         formbox.addWidget(self.source_notice)
-        strength_row = QHBoxLayout(); strength_row.addWidget(QLabel('色表强度'))
+        native_actions = QHBoxLayout()
+        self.native_import_button = QPushButton('导入原生配方'); self.native_import_button.clicked.connect(self.import_native_dialog)
+        self.native_export_button = QPushButton('导出原生槽位'); self.native_export_button.clicked.connect(self.export_native_dialog)
+        self.native_clear_button = QPushButton('清除原生阶段'); self.native_clear_button.clicked.connect(self.clear_native_recipe)
+        for button in (self.native_import_button, self.native_export_button, self.native_clear_button): native_actions.addWidget(button)
+        formbox.addLayout(native_actions)
+        self.native_status_label = _muted('')
+        formbox.addWidget(self.native_status_label)
+        strength_row = QHBoxLayout(); self.strength_label = QLabel('色表强度'); strength_row.addWidget(self.strength_label)
         self.strength_slider = QSlider(Qt.Orientation.Horizontal); self.strength_slider.setRange(0,100); self.strength_slider.setValue(100)
         self.strength_spin = QSpinBox(); self.strength_spin.setRange(0,100); self.strength_spin.setSuffix(' %'); self.strength_spin.setValue(100)
         self.strength_slider.valueChanged.connect(self.strength_spin.setValue)
@@ -346,7 +367,7 @@ class StudioWindow(QMainWindow):
         progress_row.addWidget(self.progress_bar,1);progress_row.addWidget(self.cancel_button)
         self.progress_widget=QWidget();self.progress_widget.setLayout(progress_row);self.progress_widget.hide();outer.addWidget(self.progress_widget)
         self.statusBar().showMessage('仅在电脑读写项目和 BIN 文件。安装与真机验收请按固件使用说明操作。')
-        self._busy_controls=[self.slot_list,self.new_button,self.open_button,self.save_button,self.import_bin_button,self.export_button,self.name_edit,self.code_edit,self.apply_names_button,self.choose_source_button,self.convert_button,self.input_combo,self.output_combo,self.strength_slider,self.strength_spin,self.format_combo]
+        self._busy_controls=[self.slot_list,self.new_button,self.open_button,self.save_button,self.import_bin_button,self.export_button,self.name_edit,self.code_edit,self.apply_names_button,self.choose_source_button,self.convert_button,self.input_combo,self.output_combo,self.strength_slider,self.strength_spin,self.format_combo,self.destination_combo,self.copy_slot_button,self.swap_slot_button,self.reset_slot_button,self.native_import_button,self.native_export_button,self.native_clear_button]
 
     def _message(self,text,error=False):
         self.message_label.setText(str(text));self.message_label.setObjectName('error' if error else 'status')
@@ -375,6 +396,15 @@ class StudioWindow(QMainWindow):
         self.slot_heading.setText(f'槽位 {self.current_index+1} · 标签与滤镜')
         self.name_edit.setText(slot['name']);self.code_edit.setText(slot['code'])
         self.strength_spin.setValue(round(float(slot.get('strength',1.0))*100))
+        from .native import PREVIEW_SCOPE, STRENGTH_SCOPE
+        has_native = slot.get('base_native_recipe') is not None
+        self.strength_label.setText('整套参数强度' if has_native else '色表强度')
+        self.strength_spin.setToolTip(STRENGTH_SCOPE if has_native else '缩放已拟合的残差色表，不会重新拟合。')
+        self.strength_slider.setToolTip(self.strength_spin.toolTip())
+        self.native_status_label.setText(('原生 Gamma / CC1 / 矩阵已保存；导出需要 v8。\n' + PREVIEW_SCOPE)
+                                         if has_native else '当前槽位使用原生基底与残差色表；尚未导入原生配方。')
+        self.native_export_button.setEnabled(has_native and self.worker is None)
+        self.native_clear_button.setEnabled(has_native and self.worker is None)
         for i,(key,widget) in enumerate(zip(ICON_KEYS,self.icon_labels)):
             image=_icon_image(slot[key],i>=2)
             widget.setPixmap(QPixmap.fromImage(image).scaled(image.width()*2,image.height()*2,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.FastTransformation))
@@ -420,6 +450,9 @@ class StudioWindow(QMainWindow):
         self.input_combo.setEnabled(not dcp and self.worker is None)
         self.output_combo.setEnabled(not dcp and self.worker is None)
         self.convert_button.setEnabled(path is not None and self.worker is None)
+        self.source_notice.setText('仅色表转换会替换本槽残差并清除已有原生配方；原生联合拟合需要经过验证的 A7CR 模型。'
+                                   if slot.get('base_native_recipe') is not None else
+                                   'DCP 提取可表达的外观；此转换只拟合残差色表，不移植原生阶段或完整 RAW 渲染。')
 
     def _slot_changed(self,index):
         if index<0 or index==self.current_index:return
@@ -441,8 +474,65 @@ class StudioWindow(QMainWindow):
     def _strength_changed(self,value):
         if self._loading or self.worker is not None:return
         try:self.project.set_strength(self.current_index,value/100)
-        except (ValueError,TypeError) as exc:self._message(f'强度未更新：{exc}',True);return
+        except (ValueError,TypeError) as exc:
+            self._refresh_current();self._message(f'强度未更新：{exc}',True);return
         self._mark_dirty();self._refresh_current()
+
+    def _slot_operation(self, operation):
+        if self.worker is not None or not self.apply_names(silent=True): return False
+        try:
+            if operation == 'copy': self.project.copy_slot(self.current_index, self.destination_combo.currentData())
+            elif operation == 'swap': self.project.swap_slots(self.current_index, self.destination_combo.currentData())
+            else: self.project.reset_slot(self.current_index)
+        except Exception as exc:
+            self._message(f'槽位操作未应用：{exc}', True); return False
+        self._mark_dirty(); self._refresh_slots(); self._refresh_current()
+        self._message('槽位内容、原生配方与四视图标签已同步更新。'); return True
+
+    def copy_selected_slot(self): return self._slot_operation('copy')
+    def swap_selected_slot(self): return self._slot_operation('swap')
+    def reset_selected_slot(self): return self._slot_operation('reset')
+
+    def import_native_dialog(self):
+        path, _ = QFileDialog.getOpenFileName(self, '导入原生配方或完整原生槽位', '', '原生配方 (*.json)')
+        return self.import_native_recipe(path) if path else False
+
+    def import_native_recipe(self, path):
+        if self.worker is not None: return False
+        try:
+            from .native import read_native_file
+            candidate = copy.deepcopy(self.project)
+            candidate.rename_slot(self.current_index, self.name_edit.text(), self.code_edit.text().upper())
+            candidate.apply_native_recipe(self.current_index, **read_native_file(path))
+        except Exception as exc:
+            self._message(f'原生配方未导入，原槽位已保留：{exc}', True); return False
+        self.project = candidate
+        self.format_combo.setCurrentIndex(self.format_combo.findData(8))
+        self._mark_dirty(); self._refresh_slots(); self._refresh_current()
+        self._message('已导入并核验原生配方。纯配方 JSON 使用零残差；原生槽位文件同时恢复其残差和强度。')
+        return True
+
+    def export_native_dialog(self):
+        path, _ = QFileDialog.getSaveFileName(self, '导出原生槽位', 'native-slot.json', 'JSON (*.json)', options=QFileDialog.Option.DontConfirmOverwrite)
+        if not path or not self._overwrite_allowed(path): return False
+        return self.export_native_recipe(path, overwrite=Path(path).exists())
+
+    def export_native_recipe(self, path, *, overwrite=False):
+        if self.worker is not None or not self.apply_names(silent=True): return False
+        try:
+            from .native import write_native_file
+            slot = self.project.slots[self.current_index]
+            write_native_file(path, slot['base_native_recipe'], slot['base_table'], slot['strength'], overwrite=overwrite)
+        except Exception as exc:
+            self._message(f'原生槽位未导出：{exc}', True); return False
+        self._message('已导出原生配方、基础残差与强度，可独立重新导入。'); return True
+
+    def clear_native_recipe(self):
+        if self.worker is not None: return False
+        self.project.clear_native_recipe(self.current_index)
+        self._mark_dirty(); self._refresh_current()
+        self._message('已清除本槽原生配方，保留残差色表；相机侧应按包的复位语义恢复原生阶段。')
+        return True
 
     def choose_profile_dialog(self):
         path,_=QFileDialog.getOpenFileName(self,'选择滤镜','','滤镜文件 (*.cube *.CUBE *.dcp *.DCP)')
@@ -497,7 +587,7 @@ class StudioWindow(QMainWindow):
         try:self.project.apply_conversion(self._worker_slot,result,strength=self._worker_strength,name=self._worker_name,code=self._worker_code)
         except Exception as exc:self._conversion_failed(f'应用转换结果失败：{exc}');return
         self.last_conversion_success=True;self._mark_dirty();self._refresh_slots();self._refresh_current()
-        self._message(f'槽位 {self._worker_slot+1} 转换完成。预览为模型近似，请查看转换报告。')
+        self._message(f'槽位 {self._worker_slot+1} 残差色表转换完成，原生阶段已复位。预览为模型近似，请查看转换报告。')
 
     def _conversion_failed(self,message):
         self.last_conversion_success=False;self._message(f'转换未应用，原槽位已保留。{message}',True)
@@ -512,6 +602,8 @@ class StudioWindow(QMainWindow):
         for control in self._busy_controls:control.setEnabled(True)
         for action in self.actions.values():action.setEnabled(True)
         self.progress_widget.hide();self._refresh_source()
+        has_native = self.project.slots[self.current_index].get('base_native_recipe') is not None
+        self.native_export_button.setEnabled(has_native); self.native_clear_button.setEnabled(has_native)
         if self._close_when_finished:QTimer.singleShot(0,self.close)
 
     def cancel_conversion(self):
@@ -533,6 +625,7 @@ class StudioWindow(QMainWindow):
 
     def _replace_project(self,project,path=None):
         self.project=project;self.project_path=Path(path) if path else None;self.dirty=False
+        self.format_combo.setCurrentIndex(self.format_combo.findData(project.format_version))
         self.current_index=0;self._source_paths={};self._refresh_slots();self._refresh_current();self._update_title()
 
     def new_project(self,checked=False,*,neutral=False):
@@ -625,6 +718,13 @@ class StudioWindow(QMainWindow):
         except Exception as exc:self._message(f'照片未打开：{exc}',True);return False
 
     def _render_preview(self):
+        if self.project.slots[self.current_index].get('base_native_recipe') is not None:
+            from .native import PREVIEW_SCOPE
+            self._preview_images = (_qimage(self._preview_rgb), None)
+            self._scale_preview_images()
+            self.photo_labels[1].setText(PREVIEW_SCOPE)
+            self.photo_labels[1].setWordWrap(True)
+            return
         try:
             from .conversion import preview_table
             after=preview_table(self._preview_rgb,self.project.slots[self.current_index]['table'])
@@ -659,8 +759,17 @@ class StudioWindow(QMainWindow):
             '2. 选择槽位，设置 ASCII 名称与短码，更新四视图标签。\n'
             '3. 选择 DCP / CUBE；CUBE 要选择正确的输入、输出空间。\n'
             '4. 转换并查看近似预览与 100% 拟合报告，调整强度。\n'
-            '5. 保存自包含项目，导出全部六槽 BIN（默认 v7）。\n\n'
+            '5. 原生配方 JSON 可完整导入/导出；含原生配方时选择 v8。\n'
+            '6. 保存自包含项目，导出全部六槽 BIN；v6/v7 保持兼容。\n\n'
+            'DCP/CUBE 当前转换只拟合残差色表，不能充当原生联合拟合。\n'
+            '原生配方预览需要经过验证的 A7CR 全阶段模型，目前不会显示仅网格的伪预览。\n'
             '此工具不会连接相机或自动制卡。请使用发布包内完整说明；相机的实际外观效果仍需实拍确认。')
+
+    def show_native_model_status(self):
+        from .conversion.native_model import native_model_status
+        diagnostic = native_model_status()
+        QMessageBox.information(self, '原生联合拟合与预览', diagnostic['message'] + '\n\n需要的证据：\n' +
+                                '\n'.join('• ' + row['purpose'] for row in diagnostic['requirements']))
 
     def show_about(self):
         QMessageBox.about(self,'关于',f'{APP_NAME} {__version__}\nMac / Windows 六槽滤镜制作工具\nDCP / CUBE 转换采用受限色表近似，非完整 RAW 渲染。\n离线编辑，不连接相机。')
@@ -739,8 +848,44 @@ def run_self_test(output):
         exported=output/'A7CR6.BIN';check('bin_exported_and_reparsed',window.export_bin(exported) and A7CR6.load(exported).short_codes[0]=='TEST')
         QTest.qWait(50)
         check('preview_rendered',all(not label.pixmap().isNull() for label in window.photo_labels))
+        # Native authoring goes through the actual window methods and project
+        # exporter. This checks integers/packaging, never camera pixels.
+        from tools.native_recipe.schema import neutral_recipe
+        from tools.sd_lut.native_bin import NativeBIN
+        recipe = neutral_recipe()
+        recipe['gamma'][0]['y'] = [v * 99 // 100 for v in recipe['gamma'][0]['y']]
+        recipe['matrix'][0][0][0] += 3
+        recipe['cc1'][0][0] += 2
+        native_source = output/'native-input.json'
+        native_source.write_text(json.dumps(recipe, indent=2)+'\n', encoding='utf-8')
+        window.slot_list.setCurrentRow(0); QTest.qWait(20)
+        check('native_recipe_imported', window.import_native_recipe(native_source)
+              and window.project.slots[0]['native_recipe'] == recipe)
+        initial_native = window.project.slots[0]['native_recipe']
+        window.strength_spin.setValue(0); QApplication.processEvents()
+        reset_ok = window.project.slots[0]['native_recipe'] is None and window.project.slots[0]['table'] == bytes(1215)
+        window.strength_spin.setValue(100); QApplication.processEvents()
+        check('native_full_strength_reset_restore', reset_ok and window.project.slots[0]['native_recipe'] == initial_native)
+        window.strength_spin.setValue(50); QApplication.processEvents()
+        native_slots = window.project.slots
+        native_project = output/'native-project.a7crproject'
+        check('native_project_roundtrip_exact', window.save_project(native_project)
+              and window.open_project(native_project) and window.project.slots == native_slots)
+        window.format_combo.setCurrentIndex(window.format_combo.findData(7))
+        rejected = output/'native-invalid-v7.BIN'
+        check('legacy_export_rejected_native', not window.export_bin(rejected) and not rejected.exists())
+        window.format_combo.setCurrentIndex(window.format_combo.findData(8))
+        native_export = output/'native-A7CR6.BIN'
+        check('native_export_roundtrip_exact', window.export_bin(native_export)
+              and list(NativeBIN.parse(native_export.read_bytes()).native_recipes)
+                  == [s['native_recipe'] for s in native_slots])
+        check('native_preview_scope_visible', '原生配方预览待标定' in window.photo_labels[1].text()
+              and window.photo_labels[1].pixmap().isNull())
         screenshot=output/'gui.png';check('screenshot_saved',window.grab().save(str(screenshot),'PNG') and screenshot.stat().st_size>1000)
         result.update(ok=True,export_path=str(exported.resolve()),project_path=str(project.resolve()),export_sha256=hashlib.sha256(exported.read_bytes()).hexdigest())
+        result.update(native_export_path=str(native_export.resolve()), native_project_path=str(native_project.resolve()),
+                      native_export_sha256=hashlib.sha256(native_export.read_bytes()).hexdigest(),
+                      native_model_available=False, native_model_scope='No verified A7CR full-stage pixel renderer; no native preview or joint fitting claimed')
         info=Path(__file__).with_name('build-info.json')
         if info.is_file():result['build_info']=json.loads(info.read_text())
     except Exception as exc:
@@ -757,6 +902,11 @@ def run_self_test(output):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    from .cli import COMMANDS
+    if argv and (argv[0] == '--cli' or argv[0] in COMMANDS):
+        from .cli import main as cli_main
+        return cli_main(argv[1:] if argv[0] == '--cli' else argv)
     parser=argparse.ArgumentParser(description='A7CR 六槽 BIN 制作工具')
     parser.add_argument('--self-test',action='store_true')
     parser.add_argument('--output',type=Path)

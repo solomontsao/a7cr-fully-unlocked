@@ -14,12 +14,38 @@ from bin_studio_release import (APP_NAME, VERSION, REQUIRED_GUI_CHECKS, ROOT,
                                command, digest, pe_machine, require, save, snapshot)
 sys.path.insert(0, str(ROOT))
 from tools.sd_lut.a7cr6 import A7CR6
+from tools.sd_lut.native_bin import NativeBIN, FILE_SIZE as NATIVE_FILE_SIZE
 from bin_studio.project import Project
 from PIL import Image
 
 MACHO_MAGICS = {b'\xfe\xed\xfa\xce', b'\xce\xfa\xed\xfe', b'\xfe\xed\xfa\xcf',
                 b'\xcf\xfa\xed\xfe', b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca',
                 b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'}
+
+
+def verify_native_outputs(output):
+    """Independently reopen the project and exact BIN emitted by the app."""
+    output = Path(output)
+    binary = output / 'native-A7CR6.BIN'
+    data = binary.read_bytes()
+    parsed = NativeBIN.parse(data)
+    require(parsed.format_version == 8 and len(data) == NATIVE_FILE_SIZE
+            and parsed.active_mask != 0 and len(parsed.native_recipes) == 6
+            and len(parsed.legacy.tables) == 6 and len(parsed.legacy.icons) == 24,
+            'Frozen native output lacks a complete active recipe and residual payload')
+    project = Project.load(output / 'native-project.a7crproject')
+    require(project.to_bin(format_version=8) == data,
+            'Frozen native project does not recreate the exact BIN')
+    try:
+        project.to_bin(format_version=7)
+    except ValueError:
+        pass
+    else:
+        raise ValueError('Legacy export silently discarded a frozen native recipe')
+    return {'native_export_format': 8, 'native_export_bytes': len(data),
+            'native_export_sha256': digest(binary), 'native_active_mask': parsed.active_mask,
+            'native_project_roundtrip_byte_exact': True,
+            'native_legacy_downgrade_rejected': True}
 
 
 def run_frozen(executable, evidence, *, platform_name, source_commit, source_dirty=False):
@@ -52,6 +78,7 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
                 'Frozen app output is not a strict six-slot, four-view BIN')
         restored = Project.load(output / 'project.a7crproject')
         require(restored.to_bin(format_version=7) == data, 'Saved project and frozen BIN differ')
+        native = verify_native_outputs(output)
         with Image.open(output / 'gui.png') as screenshot:
             screenshot.load()
             require(screenshot.width >= 900 and screenshot.height >= 500, 'GUI screenshot is too small')
@@ -72,6 +99,7 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
               'existing_output_preserved': True, 'existing_output_exit_code': repeated.returncode,
               'empty_cwd_and_clean_environment': True,
               'camera_io': False, 'hardware_acceptance': 'pending'}
+    result.update(native)
     save(evidence / 'result.json', result)
     return result
 

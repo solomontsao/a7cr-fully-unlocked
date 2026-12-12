@@ -49,10 +49,16 @@ def build(output):
     report = {'compiler':'zig '+version, 'host':platform.system(), 'machine':platform.machine(),
         'entry':hex(ENTRY), 'cave_end':hex(END), 'code_bytes':len(code),
         'code_sha256':hashlib.sha256(code).hexdigest(), 'symbols':symbols, 'camera_io':False,
+        'native_transaction':{'journal_version':3,'targets':71,'cp_snapshot_offset':0x8000,
+                              'cp_snapshot_bytes':0x13280,'pack_offset':0xa000,'pack_bytes':0x11280,
+                              'capability_offset':0x1b300,'capability_bytes':64,
+                              'requires_independent_complete_consumer_installation':True,
+                              'consumer_installation_proven_by_this_build':False,
+                              'diagnostic_schema':3,'runtime_activation_verified':False},
         'startup_state':{'address':hex(STARTUP_STATE),'bytes':STARTUP_STATE_SIZE,
                          'allocation':'2.52 explicit RW PT_LOAD zero-filled extension'},
         'sources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                   [SOURCE/name for name in ['sync_core.c','sync_worker.c','sync_factory.c','languages.c','link.ld']]}}
+                   [SOURCE/name for name in ['sync_core.c','sync_native.c','sync_native_pack.c','sync_worker.c','sync_factory.c','languages.c','link.ld']]}}
     (output/'build.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     return elf, library, report
 
