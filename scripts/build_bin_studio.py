@@ -125,7 +125,7 @@ def build(args):
     save(evidence / 'environment.json', {**info, 'os': platform.platform(), 'architecture': platform.machine(),
          'dependencies': license_report, 'utc': datetime.now(timezone.utc).isoformat()})
     command([sys.executable, '-m', 'pip', 'freeze'], evidence, 'dependencies')
-    test_files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'tests').glob('test_bin*.py'))
+    test_files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'tests').glob('test_bin*.py'))
     require(len(test_files) >= 3, 'Conversion, project, GUI and delivery tests must be present')
     require(set(test_files) <= set(source_before), 'Every source test must be tracked in the source snapshot')
     test_env = source_test_environment()
