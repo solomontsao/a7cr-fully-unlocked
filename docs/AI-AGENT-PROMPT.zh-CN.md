@@ -1,6 +1,15 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-**原生配方开发补充：** `feat/native-recipe-bin` 的 BIN Studio 1.1.0-rc1 开发代码新增 v8 作者格式、原生槽位项目和联合优化内核。当前 2.53 及以前已发布固件不支持 v8；共同 CP 生产者挂接与 A7CR 像素模型仍须完成。继续该项开发时先读 [原生 SD BIN 说明](NATIVE-SD-BIN.zh-CN.md)、[1.1 工具操作](BIN-STUDIO.zh-CN.md) 和 [格式契约](../tools/native_recipe/FORMAT.md)。不要把下文已发布旧版本的验收数字、安装步骤或下载包当作 v8 新固件与新工具的验收。
+**原生配方开发补充：** [BIN Studio 1.1.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc1) 新增 v8 离线文件制作、原生槽位项目和联合优化内核，桌面构建源码固定为 `c9b0e8baebdc907a60d23b97a59d4b7501f0ce97`。当前 2.53 及以前已发布固件不支持 v8；共同 CP 生产者、统一生效与整套回退、A7CR 像素模型仍须完成。继续该项开发时先读 [交付状态](NATIVE-SD-BIN-STATUS.zh-CN.md)、[原生 SD BIN 说明](NATIVE-SD-BIN.zh-CN.md)、[1.1 工具操作](BIN-STUDIO.zh-CN.md) 和 [格式契约](../tools/native_recipe/FORMAT.md)。`main` 后续 Gamma/调度研究不属于该桌面包源码。不要把下文旧版本的验收数字、安装步骤或下载包当作 v8 新固件验收。
+
+继续新版原生配方研究时可附加以下任务段；下文 Firmware Studio 的设备操作仍是独立任务：
+
+```text
+继续 A7CR 原生配方＋残差 SD BIN 开发。先读取 docs/NATIVE-SD-BIN-STATUS.zh-CN.md 与 research/native-bin/README.md，核对实际分支、来源、构建与全部未闭合项。桌面1.1.0-rc1候选固定c9b0e8baebdc907a60d23b97a59d4b7501f0ce97、原生run48932767329；它支持离线v8和旧v6/v7，不包含v8 DAT。逐个核对同版PUBLICATION、SHA256SUMS和三份review，不用后续main冒称原包源码。
+并行审查格式/AP恢复、CP异步生命周期与共同提交、Mac/Windows编辑和拟合，并交叉验收。Gamma、CC1、矩阵与残差必须属于同一代输入并统一提交或完整原生回退；busy=0、入队返回、prepared旧标志和token撤销均不能当作整套成功。不得拼接独立probe重叠测试地址、安装合成能力描述符或用成功桩代替真实worker。先关闭source lifetime、输出/内部bank恢复、残差绑定与硬件publication缺口，再构建新DAT。
+现有DCP/CUBE网格转换可继续用；原生联合拟合必须有经过审查的A7CR像素模型、阶段证据、配对标定与独立留出样本。模型缺失时保留明确不可用状态，不能以旧网格或合成模型冒充。保持旧BIN兼容，记录源码测试、真实OS包执行、指令回放及相机结果的不同范围。
+相机与物理SD读写、安装、实拍与完整原厂恢复等待我连接后安排。当前先完成有证据支持的离线开发、测试、真实平台打包、文档与明确授权范围内的仓库发布；缺乏必要输入时说明具体缺口并保存可继续的代码和证据。
+```
 
 复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。后附 2.53 的检查、制作、离线重建和真机待验收要求。
 

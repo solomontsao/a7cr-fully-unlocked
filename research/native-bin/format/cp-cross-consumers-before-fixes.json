@@ -1,0 +1,34 @@
+{
+  "schema": "a7cr-native-consumer-instruction-probe/1",
+  "passed": true,
+  "cases": {
+    "matrix": 216,
+    "primary_cc1": 12,
+    "secondary_cc1": 24
+  },
+  "case_count": 252,
+  "source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "wrapper_sha256": "30ee859ffe31ac13df9c84ae02d60de756ab4581c70dd6dea8b21c471f0992b4",
+  "wrapper_bytes": 254,
+  "entries": {
+    "matrix": 1200128,
+    "primary_cc1": 1200224,
+    "secondary_cc1": 1200304
+  },
+  "gate_callback_calls": 252,
+  "dynamic_row_sums_preserved": true,
+  "user_adjustments_preserved": true,
+  "secondary_global_tail_preserved": true,
+  "callee_saved_registers_preserved": true,
+  "joint_activation_proven": false,
+  "synthetic_parameter0_gate": false,
+  "compiled_joint_controller_used": true,
+  "controller_bytes": 2122,
+  "installed_firmware_generated": false,
+  "camera_io": false,
+  "limitations": [
+    "Synthetic RAM and authored raw basis, not a current body readback",
+    "The harness callback is not a camera producer hook or scheduling proof",
+    "No actual ISP or recording-mode validation"
+  ]
+}

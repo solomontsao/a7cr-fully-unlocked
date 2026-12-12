@@ -1,0 +1,141 @@
+{
+  "schema": "a7cr-shared-owner-instruction-probe/1",
+  "source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "cases": [
+    {
+      "slot": 1,
+      "snapshot": "0x1733c88",
+      "source_vector": "0x1a6960c",
+      "gamma_copy": "0x186da0c",
+      "color_copy": "0x128a338",
+      "identical_pointer_vector": true,
+      "transported_mode": 249
+    },
+    {
+      "slot": 2,
+      "snapshot": "0x1733c88",
+      "source_vector": "0x1a6960c",
+      "gamma_copy": "0x186da0c",
+      "color_copy": "0x128a338",
+      "identical_pointer_vector": true,
+      "transported_mode": 250
+    },
+    {
+      "slot": 3,
+      "snapshot": "0x1733c88",
+      "source_vector": "0x1a6960c",
+      "gamma_copy": "0x186da0c",
+      "color_copy": "0x128a338",
+      "identical_pointer_vector": true,
+      "transported_mode": 251
+    },
+    {
+      "slot": 4,
+      "snapshot": "0x1733c88",
+      "source_vector": "0x1a6960c",
+      "gamma_copy": "0x186da0c",
+      "color_copy": "0x128a338",
+      "identical_pointer_vector": true,
+      "transported_mode": 252
+    },
+    {
+      "slot": 5,
+      "snapshot": "0x1733c88",
+      "source_vector": "0x1a6960c",
+      "gamma_copy": "0x186da0c",
+      "color_copy": "0x128a338",
+      "identical_pointer_vector": true,
+      "transported_mode": 253
+    },
+    {
+      "slot": 6,
+      "snapshot": "0x1733c88",
+      "source_vector": "0x1a6960c",
+      "gamma_copy": "0x186da0c",
+      "color_copy": "0x128a338",
+      "identical_pointer_vector": true,
+      "transported_mode": 254
+    }
+  ],
+  "queued": [
+    {
+      "queue": "0x186dae8",
+      "callback": "0x8c6f9f"
+    },
+    {
+      "queue": "0x179c69c",
+      "callback": "0x74c4b3"
+    },
+    {
+      "queue": "0x186dae8",
+      "callback": "0x8c6f9f"
+    },
+    {
+      "queue": "0x179c69c",
+      "callback": "0x74c4b3"
+    },
+    {
+      "queue": "0x186dae8",
+      "callback": "0x8c6f9f"
+    },
+    {
+      "queue": "0x179c69c",
+      "callback": "0x74c4b3"
+    },
+    {
+      "queue": "0x186dae8",
+      "callback": "0x8c6f9f"
+    },
+    {
+      "queue": "0x179c69c",
+      "callback": "0x74c4b3"
+    },
+    {
+      "queue": "0x186dae8",
+      "callback": "0x8c6f9f"
+    },
+    {
+      "queue": "0x179c69c",
+      "callback": "0x74c4b3"
+    },
+    {
+      "queue": "0x186dae8",
+      "callback": "0x8c6f9f"
+    },
+    {
+      "queue": "0x179c69c",
+      "callback": "0x74c4b3"
+    }
+  ],
+  "basis_event_updates": [
+    {
+      "event": "0x2a40001",
+      "target": "0x1792960",
+      "bytes": 8192,
+      "entire_native_destination_replaced": true
+    },
+    {
+      "event": "0x2a4000d",
+      "target": "0x1794e60",
+      "bytes": 28672,
+      "entire_native_destination_replaced": true
+    }
+  ],
+  "source_vector_copies_do_not_freeze_pointed_snapshot": true,
+  "observed_after_snapshot_rewrite": [
+    2,
+    2
+  ],
+  "callee_registers_and_return_stack_preserved": true,
+  "actual_instructions": [
+    "B2E73E/B2EA2C",
+    "8C6F1A",
+    "74C42E",
+    "61E824",
+    "749C88/52242C"
+  ],
+  "modeled_boundary": "51013C queue insertion returns 1; jobs are not executed",
+  "joint_scheduling_or_commit_accepted": false,
+  "camera_io": false,
+  "passed": true
+}

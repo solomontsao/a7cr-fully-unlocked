@@ -1,0 +1,220 @@
+{
+  "schema": "a7cr-native-cp-independent-cross-review/1",
+  "reviewer": "format_runtime",
+  "decision": "primitive_checks_supported_complete_pipeline_not_accepted",
+  "capability_descriptor_release_allowed": false,
+  "ap_transaction_acceptance_used_as_cp_producer_evidence": false,
+  "camera_io": false,
+  "firmware_signed_or_published": false,
+  "cp_source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "controller": {
+    "controller_bytes": 2174,
+    "controller_sha256": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228",
+    "controller_source_sha256": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa"
+  },
+  "source_files": {
+    "tools/native_recipe/cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+    "tools/native_recipe/cp_runtime.py": "a0e596808c79b6522cf55e2f6813765e248949b42aa0e40c62c6ddcd92585096",
+    "tools/native_recipe/cp_runtime_probe.py": "81132c88f8e2301b8c6b08bb92a9dc3694eb6743c510cd1238f4aaa9def1e7cb",
+    "tools/native_recipe/cp_consumers.py": "f9d2ab541c03e041763a94720bc7e565ab0d3292301b5c4597cd424519a8e05b",
+    "tools/native_recipe/cp_probe.py": "a7701208381e5f935305f697fdc2730a03fb1bd0adb59219045127a8295b4794",
+    "tools/native_recipe/cp_memory.py": "0def527148771e3e990ef4581b40d78ae6c46d1a452425919b23b94f6c2b5827",
+    "tools/native_recipe/cp_audit.py": "c6f04d56f8071b4262e9017f3a67169b4fa063a29e86f28a419c97caa997aad4",
+    "tools/native_recipe/cp_pack.py": "0bc24354e5f16f442dbdea7d5c8e52d96f0d979d0968428dae296e43802fbfad",
+    "tests/test_native_cp_runtime.py": "c562c83e8e6bb58853610d22646ad31f81424dfbe1a09fcfe6c624b234bec87f",
+    "tests/test_native_cp_memory.py": "b75c6ccde0a5869a48c0942fafe291747b52f1fe4715d11a48c03ed2f5c48079"
+  },
+  "document_files": {
+    "docs/NATIVE-SD-BIN.zh-CN.md": "68c8a49282ff19f4f05d2a14c0c04e475a131c994b96f9e82b568a7227939679",
+    "docs/BIN-STUDIO.zh-CN.md": "8cbe53361f5928cf20aa2a4883bea414d084cd354bbafa90bca629bfd507a398",
+    "docs/BIN-STUDIO-LIMITATIONS.zh-CN.md": "4522fa2ce4f82bcb76acde51b23bb5ca86ce702155c2efc3f461a489ee00d344",
+    "docs/BIN-STUDIO-BUILD.zh-CN.md": "f5f96e108585026a8e830baa5cb577c5a85ef2d752f1a9bdb876fb2260a0dc49"
+  },
+  "executed_evidence": {
+    "pytest": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "68",
+      "time": "4.256",
+      "timestamp": "2026-12-12T12:34:13.338431+08:00",
+      "hostname": "offline-review-host"
+    },
+    "real_native_consumer_cases": 252,
+    "real_native_consumer_groups": {
+      "matrix": 216,
+      "primary_cc1": 12,
+      "secondary_cc1": 24
+    },
+    "production_hook_or_scheduler_executed": false,
+    "independent_boundary_observations": 11,
+    "page_table_comparison": {
+      "case": "all_reachable_page_tables_compared",
+      "l1_bytes": 16384,
+      "l1_byte_identical": true,
+      "l2_tables_compared": 7,
+      "changed_entries": [
+        {
+          "va": 1196032,
+          "old": 1197087,
+          "new": 1197086
+        },
+        {
+          "va": 1200128,
+          "old": 1201183,
+          "new": 1201182
+        },
+        {
+          "va": 1204224,
+          "old": 1205279,
+          "new": 1205278
+        },
+        {
+          "va": 1208320,
+          "old": 1209375,
+          "new": 1209374
+        }
+      ],
+      "actual_hardware_mmu": false,
+      "post_init_lifetime_accepted": false
+    }
+  },
+  "supported_findings": [
+    "Snapshot 0x8000..0x1B280, pack 0xA000..0x1B280, capability 0x1B300..0x1B340 and controller code 0x1C000..0x20000 do not overlap incorrectly.",
+    "Parameter-0 matrix bank indexing uses 768-byte stride, clamps bank >55 to zero and rejects compact banks 32..55; chroma uses 64-byte stride and clamps bank >39 to zero, matching original instruction paths.",
+    "The primary CC1 special override condition matches root[3], bit0 at 0x1794961, root+0x1E0 nonzero, and root[0x6B]==2; common gating deliberately rejects it for all custom components.",
+    "Actual native matrix/primary CC1/secondary CC1 calls preserve dynamic row sums, tested adjustments, secondary native tail and callee-saved registers in the bounded probe.",
+    "The controller has no unowned allocatable section or unresolved relocation and remains within the dedicated four-page area.",
+    "All 4096 L1 descriptors were byte-identical between baseline/patched initialization. Seven reachable L2 tables differed at exactly VA 0x124000,0x125000,0x126000,0x127000, with XN cleared only for those code pages."
+  ],
+  "resolved_review_findings": [
+    {
+      "id": "R1",
+      "finding": "A rejected component request could retain and revive the previous token",
+      "status": "fixed_and_replayed",
+      "change": "nr_component now clears all 48 token bytes on every failed use",
+      "source": {
+        "path": "tools/native_recipe/cp_runtime.c",
+        "line": 186
+      }
+    },
+    {
+      "id": "R2",
+      "finding": "Live matrix/chroma basis or override changes after prepare were not checked at consumption",
+      "status": "fixed_for_subsequent_consumers_only",
+      "change": "Every component now rechecks basis_matches; no claim that earlier output is rolled back",
+      "source": {
+        "path": "tools/native_recipe/cp_runtime.c",
+        "line": 191
+      }
+    },
+    {
+      "id": "R3",
+      "finding": "The native-table CRC metadata at pack +68 was ignored",
+      "status": "fixed_and_replayed",
+      "change": "Both native table contents and its CRC metadata are validated",
+      "source": {
+        "path": "tools/native_recipe/cp_runtime.c",
+        "line": 128
+      }
+    }
+  ],
+  "remaining_blockers": [
+    {
+      "id": "B1",
+      "priority": "blocking",
+      "title": "Actual producer ownership and lifecycle are not integrated",
+      "evidence": "The 252-case joint probe uses a fixed-RAM callback, fixed slot 0 and authored owner/epoch; it does not execute the actual AP-marker to CP-request chain, Gamma producer, residual consumer or scheduling hooks.",
+      "required": "Execute actual producer hooks for all six slots and supported contexts, proving prepare, every component and end belong to the same owner/epoch without accidental reuse.",
+      "sources": [
+        {
+          "path": "tools/native_recipe/cp_probe.py",
+          "line": 58
+        },
+        {
+          "path": "tools/native_recipe/cp_probe.py",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "priority": "blocking",
+      "title": "Per-component rejection cannot provide whole-update fallback",
+      "evidence": "A real matrix wrapper first generated custom output. After an override change, the real primary CC1 wrapper exactly fell back and revoked the token, but the previous matrix buffer remained custom. No ISP upload was executed by this negative control.",
+      "required": "Prove one serialized prechecked producer update plus a joint commit boundary, or discard/restore every previously generated component when any later stage fails.",
+      "artifact": "cp-cross-probes.json:later_native_fallback_cannot_undo_earlier_matrix_output"
+    },
+    {
+      "id": "B3",
+      "priority": "blocking",
+      "title": "Legacy residual routing and invalid-native fallback are not closed",
+      "evidence": "nr_validate_pack and nr_prepare succeed with a deliberately invalid legacy A7L6 window. A legal reset pack with nonzero residuals and an invalid pack both return zero from nr_prepare.",
+      "required": "Use the same accepted token for every new residual consumer or explicitly bind the old A7L6 path; distinguish legal legacy/reset residual mode from invalid-native fallback so an invalid recipe cannot leave only the old custom LUT active.",
+      "artifact": "cp-cross-probes.json:legacy_A7L6_not_bound_by_controller;reset_and_invalid_share_prepare_zero"
+    },
+    {
+      "id": "B4",
+      "priority": "blocking",
+      "title": "Pack immutability and trusted live context remain external preconditions",
+      "evidence": "Changing Gamma payload bytes after prepare without altering header CRC still allows component pointers to be returned; a fresh prepare rejects it. A nonzero aligned unmapped context faults when dereferenced. Data pages remain privileged RW/XN.",
+      "required": "Prove immutable pack storage for its entire CP boot, serialized basis lifetime, actual mapped owner-context provenance and appropriate publication/locking if consumers cross tasks or cores.",
+      "sources": [
+        {
+          "path": "tools/native_recipe/cp_runtime.c",
+          "line": 142
+        },
+        {
+          "path": "tools/native_recipe/cp_runtime.c",
+          "line": 190
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "priority": "blocking_for_complete_installation",
+      "title": "Executable mapping is proven only through the modeled native init",
+      "evidence": "Original instructions plus the mapping trampoline produce the expected software page tables, preserving registers/NZCVQ and the reserved window. Cache/TLB operations, hardware preparation and startup locks are modeled; post-init lifetime and hardware fetch/cache behavior are not accepted.",
+      "required": "Close later ownership/lifetime and actual native call-path evidence before publishing the descriptor, then separately obtain hardware acceptance.",
+      "sources": [
+        {
+          "path": "tools/native_recipe/cp_memory.py",
+          "line": 107
+        },
+        {
+          "path": "tools/native_recipe/cp_memory.py",
+          "line": 180
+        }
+      ]
+    }
+  ],
+  "document_review": {
+    "status": "material_overstatements_corrected_and_rechecked",
+    "corrected": [
+      "The token paragraph now qualifies preparation and lifetime assumptions, and states that token clearing cannot undo prior output.",
+      "0% now means clearing authored native records and restoring camera-native processing; it does not bypass Gamma, CC1 or matrix."
+    ],
+    "supported": [
+      "Published <=2.53 firmware is explicitly not v8 capable; no unfinished firmware install steps are offered.",
+      "AP persistence and CP activation are separated; diagnostic schema3 keeps runtime_activation_verified=false.",
+      "Native fitting/preview remain unavailable without an accepted A7CR pixel model; data integrity does not unlock fitting.",
+      "Desktop source-project support is not represented as completed camera/hardware acceptance."
+    ],
+    "remaining_clarification": "Recommend stating explicitly that AP modifies the CP file only and does not replace/notify the currently loaded CP pack; cold-start loading order remains separate evidence."
+  },
+  "artifacts": {
+    "cp-cross-probes.py": "d52fc6127e71ce2faaecd48b9b328c497d6eb1886ae2b4052b5b4ba51af731bc",
+    "cp-cross-probes.json": "641382de0029a64da729a17d1c9c27468c745e2d07f6e166de3cb6f709e0784e",
+    "cp-cross-tests.xml": "24ab8f1d7ebefee06fab1d7d6003a2bd25c4b732948309397a5465e17293e720",
+    "cp-cross-consumers.json": "34b9860ef8f975057dddadbc023d76dcba10d4fdd83e785c7b86380582c15e3a",
+    "cp-cross-probes-before-fixes.py": "8acc567ee61d720f4e8b48aab89be1ea91c55beebbbce8707867f500c8432b1c",
+    "cp-cross-probes-before-fixes.json": "c9fd44d0b6a33f022149ce55e251ffc4513f1a81dc041a7c5468592241c6864d",
+    "cp-cross-tests-before-fixes.xml": "abf22b4df1cc40d8858848befc7bfa81cee94c74315882ad775487103684b5cf",
+    "cp-cross-consumers-before-fixes.json": "50042b7bfdfad71c16576136c5c92004c8aa41ea5c01c5978b41561148e69c9f"
+  },
+  "public_copy_notes": [
+    "Machine hostname and local fixture directory redacted; assertions, cases, times and outcomes retained.",
+    "Replay CLI accepts portable input paths; original private-evidence hashes are retained in public-evidence-manifest.json."
+  ]
+}

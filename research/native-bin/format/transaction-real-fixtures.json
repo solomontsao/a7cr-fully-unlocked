@@ -1,0 +1,401 @@
+{
+  "schema": "a7cr-native-ap-real-resource-replay/1",
+  "ok": true,
+  "worker": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e96000",
+    "cave_end": "0x3e9e000",
+    "code_bytes": 31648,
+    "code_sha256": "af27a91c0e2697dab711bdfb7b55bb04dd0b4703922cc7bc1f4acfbf67aed476",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e96000",
+      "a7cr_sync_start": "0x3e9721c",
+      "a7cr_languages": "0x3e9d078",
+      "a7cr_startup_state": "0x98a1f00",
+      "a7cr_once": "0x98a1f00"
+    },
+    "camera_io": false,
+    "native_transaction": {
+      "journal_version": 3,
+      "targets": 71,
+      "cp_snapshot_offset": 32768,
+      "cp_snapshot_bytes": 78464,
+      "pack_offset": 40960,
+      "pack_bytes": 70272,
+      "capability_offset": 111360,
+      "capability_bytes": 64,
+      "requires_independent_complete_consumer_installation": true,
+      "consumer_installation_proven_by_this_build": false,
+      "diagnostic_schema": 3,
+      "runtime_activation_verified": false
+    },
+    "startup_state": {
+      "address": "0x98a1f00",
+      "bytes": 256,
+      "allocation": "2.52 explicit RW PT_LOAD zero-filled extension"
+    },
+    "sources": {
+      "sync_core.c": "9bf2c02f691a5cb0afb42760dd2b669bc40356dea60346db2dd355d540f2a27c",
+      "sync_native.c": "c4a7b86915874c1b379d5ac6e37faf5a2648d940b3ce2ad19d0ad899d6639f5e",
+      "sync_native_pack.c": "1e08dc0f6f750efa73e0be523567b5d58496d7c4dc0aa835a5b4ac04f46ee79e",
+      "sync_worker.c": "a4f428214f89afeff80350b7079914329f473e0fc9bc9ddc0fe3dfde7b54bd16",
+      "sync_factory.c": "15d588783e75fa371b126e5ec941c4fbae29728bd8f3f3180f997b8acc1298eb",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb"
+    }
+  },
+  "fixture_directory": "<fixture-source>",
+  "fixture_manifest_sha256": "2096bb1193efcdbeaf81758fc0ba21173f1a20f007acbf17fdc7bb087df9b4fe",
+  "fixture_ap_sha256": "6594310363c5f5c9131075b713e1a5bf5e25943cfe0a7bbaefad3666c94ed93a",
+  "pinned_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "resource_count": 71,
+  "cases": [
+    {
+      "case": "unmodified_real_CP_rejects_v8_without_writes",
+      "result": {
+        "status": -88,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 104,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    },
+    {
+      "case": "synthetic_capability_real_resources_v8_transaction",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4834,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28653,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      },
+      "diagnostic": {
+        "ok": true,
+        "record_valid": true,
+        "schema_version": 3,
+        "record_bytes": 256,
+        "record_sha256": "4d72f9f7b65832f5c1024a3f75a01fe7ba9e96922a422e5989154b872430ffdb",
+        "firmware_bcd": "0x00000253",
+        "firmware_version": "2.53",
+        "flags": {
+          "raw": 7,
+          "valid_bin": true,
+          "mount_known": true,
+          "worker_finished": true
+        },
+        "transaction_ok": true,
+        "final_status": 0,
+        "primary_status": 0,
+        "initial_recovery_status": 0,
+        "rollback_status": 2147483647,
+        "restore_mount_status": 0,
+        "failure_stage": 4294967295,
+        "failure_target": 4294967295,
+        "first_failure": null,
+        "changed_targets": 71,
+        "changed_targets_meaning": "Targets found to require changes during preflight; not a count of committed or successfully updated files.",
+        "targets": 71,
+        "bin": {
+          "validated": true,
+          "format_version": 8,
+          "size": 191452,
+          "whole_crc32": "ec308206",
+          "drive": "A"
+        },
+        "capacity": {
+          "available": true,
+          "block_size": 1024,
+          "free_blocks": 59690,
+          "required_blocks": 29719,
+          "free_inodes": 10000,
+          "required_inodes": 74
+        },
+        "mount": {
+          "known": true,
+          "original_flags": 3089,
+          "final_flags": 3089
+        },
+        "stages": [
+          {
+            "id": 0,
+            "name": "allocation",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 1,
+            "name": "mount_inspect",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 2,
+            "name": "startup_recovery",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 3,
+            "name": "bin_validate",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 4,
+            "name": "preflight",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 5,
+            "name": "sidecars",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 6,
+            "name": "space_before",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 7,
+            "name": "remount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 8,
+            "name": "space_after",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 9,
+            "name": "journal_prepare",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 10,
+            "name": "stage_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 11,
+            "name": "commit_files",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 12,
+            "name": "verify_live",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 13,
+            "name": "commit_marker",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 14,
+            "name": "cleanup",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 15,
+            "name": "rollback",
+            "result": 2147483647,
+            "state": "not_reached"
+          },
+          {
+            "id": 16,
+            "name": "restore_mount",
+            "result": 0,
+            "state": "passed"
+          },
+          {
+            "id": 17,
+            "name": "finished",
+            "result": 0,
+            "state": "passed"
+          }
+        ],
+        "sink": "tmp",
+        "sd_io": {
+          "open_result": 0,
+          "write_result": 0,
+          "close_result": 0,
+          "write_result_recorded": true,
+          "close_result_recorded": true
+        },
+        "lifecycle": {
+          "state": "finished",
+          "attempt_count": 1,
+          "attempt_limit": 31,
+          "wait_count": 0,
+          "wait_limit": 30,
+          "requested_wait_ms": 0,
+          "last_wait_result": 2147483647,
+          "wait_interrupts": 0,
+          "last_attempt_status": 0,
+          "bin_scan_count": 1,
+          "last_bin_open_result": 0,
+          "timing_note": "Requested wait budget only; not elapsed time or a bound on a Sony SDK call."
+        },
+        "camera_io": false,
+        "evidence_limits": {
+          "freshness": "May be left from an earlier boot; this record has no boot identity or timestamp.",
+          "timing": "SD is an exit snapshot; /tmp may be an intermediate stage. Neither survives every fault or proves power-loss durability.",
+          "recovery": "Informational only; the persistent transaction journal remains the recovery authority.",
+          "identity": "CRC32 is not a secure identity; a matching local BIN is not authenticated by this record.",
+          "hardware": "Does not establish current UI labels, image appearance, capture success, or camera acceptance.",
+          "sd_write": "The SD snapshot cannot contain the result of its own write or close; only the tmp snapshot can report those attempts.",
+          "native": "Schema 3 identifies a native transaction candidate based on the stated firmware; it does not change the historical release identity or prove Gamma, matrix, CC1, residual-grid consumption, cold-boot activation, or rendered camera output."
+        },
+        "native_candidate": {
+          "base_firmware_version": "2.53",
+          "scope": "AP native-pack/LUT/icon persistence and recovery only",
+          "persistence_reported_ok": true,
+          "runtime_activation_verified": false,
+          "consumer_and_device_acceptance": "pending"
+        }
+      }
+    },
+    {
+      "case": "real_resources_cold_start_2_idempotent",
+      "result": {
+        "status": 0,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1199,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    },
+    {
+      "case": "real_resources_cold_start_3_idempotent",
+      "result": {
+        "status": 0,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 1199,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 0,
+        "peak_extra_inodes": 0,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    },
+    {
+      "case": "real_resources_v8_to_v7_clears_native",
+      "result": {
+        "status": 0,
+        "changed": 71,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 4827,
+        "camera_io": false,
+        "virtual_wait_ms": 0,
+        "sd_scans": 1,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28653,
+        "peak_extra_inodes": 74,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    },
+    {
+      "case": "real_resources_partial_native_pwrite_recovery_without_card",
+      "result": {
+        "status": -130,
+        "changed": 0,
+        "count": 71,
+        "diagnostic_result_available": true,
+        "crc_accelerated": false,
+        "crc_calls": 0,
+        "events": 3794,
+        "camera_io": false,
+        "virtual_wait_ms": 30000,
+        "sd_scans": 31,
+        "usr_flags": 3089,
+        "initial_usr_flags": 3089,
+        "free_blocks": 59690,
+        "free_inodes": 10000,
+        "peak_extra_blocks": 28651,
+        "peak_extra_inodes": 73,
+        "held_resource_inodes": 0,
+        "hardware_acceptance": "pending",
+        "capacity_model": "distinct inode data and ext2 indirect blocks, including held/unlinked files; directory growth excluded"
+      }
+    }
+  ],
+  "native_capability": "synthetic in-memory test precondition only",
+  "actual_native_consumers_installed": false,
+  "actual_runtime_activation_verified": false,
+  "physical_flash_durability_verified": false,
+  "camera_io": false
+}

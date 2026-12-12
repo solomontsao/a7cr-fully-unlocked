@@ -1,0 +1,296 @@
+{
+  "schema": "a7cr-native-gamma-apply-flag/1",
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "scope": "actual vector/flag-generation/bank-toggle instructions with constructed state",
+  "instruction_ranges": [
+    "B2EA2C vector constructor",
+    "8B4A38 flag producer",
+    "AD4FF2..AD5048 bank-toggle prefix",
+    "89D9CC..8A6FBE or 89DC7C prepared-state relay",
+    "8A6FA2 with real 61E824 memcpy"
+  ],
+  "stubbed_helpers": {
+    "B269D8": "return 0 for secondary status",
+    "8A392E": "return 0 for secondary status",
+    "457A18": "return 0; hardware update is not exercised"
+  },
+  "camera_io": false,
+  "proves_complete_apply_or_runtime_timing": false,
+  "cases": [
+    {
+      "prepared_flag": 0,
+      "skip_1309": 0,
+      "initial_bank": 0,
+      "produced_flags": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_bank": 0,
+      "second_bank": 0,
+      "prepared_after": 0,
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0xb269d8",
+        "0x8a392e"
+      ]
+    },
+    {
+      "prepared_flag": 0,
+      "skip_1309": 0,
+      "initial_bank": 1,
+      "produced_flags": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_bank": 1,
+      "second_bank": 1,
+      "prepared_after": 0,
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0xb269d8",
+        "0x8a392e"
+      ]
+    },
+    {
+      "prepared_flag": 0,
+      "skip_1309": 1,
+      "initial_bank": 0,
+      "produced_flags": [
+        0,
+        0,
+        0,
+        170,
+        170
+      ],
+      "first_bank": 0,
+      "second_bank": 0,
+      "prepared_after": 0,
+      "stub_calls": []
+    },
+    {
+      "prepared_flag": 0,
+      "skip_1309": 1,
+      "initial_bank": 1,
+      "produced_flags": [
+        0,
+        0,
+        0,
+        170,
+        170
+      ],
+      "first_bank": 1,
+      "second_bank": 1,
+      "prepared_after": 0,
+      "stub_calls": []
+    },
+    {
+      "prepared_flag": 1,
+      "skip_1309": 0,
+      "initial_bank": 0,
+      "produced_flags": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_bank": 1,
+      "second_bank": 1,
+      "prepared_after": 0,
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0x457a18",
+        "0xb269d8",
+        "0x8a392e"
+      ]
+    },
+    {
+      "prepared_flag": 1,
+      "skip_1309": 0,
+      "initial_bank": 1,
+      "produced_flags": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_bank": 0,
+      "second_bank": 0,
+      "prepared_after": 0,
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0x457a18",
+        "0xb269d8",
+        "0x8a392e"
+      ]
+    },
+    {
+      "prepared_flag": 1,
+      "skip_1309": 1,
+      "initial_bank": 0,
+      "produced_flags": [
+        0,
+        0,
+        0,
+        170,
+        170
+      ],
+      "first_bank": 0,
+      "second_bank": 0,
+      "prepared_after": 1,
+      "stub_calls": []
+    },
+    {
+      "prepared_flag": 1,
+      "skip_1309": 1,
+      "initial_bank": 1,
+      "produced_flags": [
+        0,
+        0,
+        0,
+        170,
+        170
+      ],
+      "first_bank": 1,
+      "second_bank": 1,
+      "prepared_after": 1,
+      "stub_calls": []
+    },
+    {
+      "prepared_flag": 255,
+      "skip_1309": 0,
+      "initial_bank": 0,
+      "produced_flags": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_bank": 1,
+      "second_bank": 1,
+      "prepared_after": 0,
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0x457a18",
+        "0xb269d8",
+        "0x8a392e"
+      ]
+    },
+    {
+      "prepared_flag": 255,
+      "skip_1309": 0,
+      "initial_bank": 1,
+      "produced_flags": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_bank": 0,
+      "second_bank": 0,
+      "prepared_after": 0,
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0x457a18",
+        "0xb269d8",
+        "0x8a392e"
+      ]
+    },
+    {
+      "prepared_flag": 255,
+      "skip_1309": 1,
+      "initial_bank": 0,
+      "produced_flags": [
+        0,
+        0,
+        0,
+        170,
+        170
+      ],
+      "first_bank": 0,
+      "second_bank": 0,
+      "prepared_after": 255,
+      "stub_calls": []
+    },
+    {
+      "prepared_flag": 255,
+      "skip_1309": 1,
+      "initial_bank": 1,
+      "produced_flags": [
+        0,
+        0,
+        0,
+        170,
+        170
+      ],
+      "first_bank": 1,
+      "second_bank": 1,
+      "prepared_after": 255,
+      "stub_calls": []
+    }
+  ],
+  "relay_cases": [
+    {
+      "busy": false,
+      "debug_override": 0,
+      "new_worker_between_passes": false,
+      "passes": [
+        {
+          "produced_flag": 1,
+          "bank": 1,
+          "working_flag": 1,
+          "persistent_flag": 0
+        },
+        {
+          "produced_flag": 1,
+          "bank": 0,
+          "working_flag": 1,
+          "persistent_flag": 0
+        }
+      ],
+      "stub_calls": [
+        "0xb269d8",
+        "0x8a392e",
+        "0x457a18",
+        "0xb269d8",
+        "0x8a392e",
+        "0x457a18"
+      ]
+    },
+    {
+      "busy": true,
+      "debug_override": 0,
+      "new_worker_between_passes": false,
+      "passes": [
+        {
+          "produced_flag": 0,
+          "bank": 0,
+          "working_flag": 1,
+          "persistent_flag": 0
+        },
+        {
+          "produced_flag": 0,
+          "bank": 0,
+          "working_flag": 1,
+          "persistent_flag": 0
+        }
+      ],
+      "stub_calls": []
+    }
+  ]
+}

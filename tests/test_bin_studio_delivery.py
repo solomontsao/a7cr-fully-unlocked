@@ -12,6 +12,33 @@ from bin_studio_release import (VERSION, included_source, junit_result, nsis_man
 from publish_bin_studio import safe_members, unpack_distribution, inspect_native, inspect_native_payload, publish
 
 
+@pytest.mark.parametrize('condition', ['accepted', 'missing', 'duplicate', 'published', 'changed_id', 'changed_tag'])
+def test_publisher_resolves_only_the_new_draft_by_id(monkeypatch, condition):
+    import publish_bin_studio as module
+    from bin_studio_release import TAG
+    item = {'id': 91, 'tag_name': TAG, 'draft': True, 'prerelease': True}
+    collection = [dict(item)]
+    detail = dict(item)
+    if condition == 'missing': collection = []
+    if condition == 'duplicate': collection.append(dict(item, id=92))
+    if condition == 'published': collection[0]['draft'] = False
+    if condition == 'changed_id': detail['id'] = 92
+    if condition == 'changed_tag': detail['tag_name'] = 'another-tag'
+    calls = []
+    def fake_api(endpoint, *args):
+        calls.append(endpoint)
+        assert not args and not endpoint.startswith('releases/tags/')
+        if endpoint == 'releases?per_page=100': return collection
+        assert endpoint == 'releases/91'
+        return detail
+    monkeypatch.setattr(module, 'api', fake_api)
+    if condition == 'accepted':
+        assert module.created_draft() == item
+        assert calls == ['releases?per_page=100', 'releases/91']
+    else:
+        with pytest.raises(ValueError): module.created_draft()
+
+
 def test_source_manifest_includes_both_workflows_and_excludes_firmware():
     assert included_source('.github/workflows/bin-studio.yml')
     assert included_source('.github/workflows/publish-bin-studio.yml')

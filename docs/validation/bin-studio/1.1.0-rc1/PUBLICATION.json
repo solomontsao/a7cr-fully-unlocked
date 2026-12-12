@@ -1,0 +1,1192 @@
+{
+  "schema": "a7cr-bin-studio-publication-v1",
+  "version": "1.1.0-rc1",
+  "tag": "bin-studio-v1.1.0-rc1",
+  "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+  "build_run_id": 48932767329,
+  "reviewers": [
+    "native-macos-review",
+    "native-windows-review",
+    "native-recipe-contract-review"
+  ],
+  "artifact_inputs": {
+    "macos": {
+      "id": 16599500096,
+      "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+    },
+    "windows": {
+      "id": 16599385795,
+      "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+      "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0"
+    }
+  },
+  "reviews": {
+    "native-macos-review": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-review.json",
+      "sha256": "4b1168c0ce67c6d197b5205497781047b50615684ba4e3829e696606158d6308",
+      "record": {
+        "schema": "a7cr-bin-studio-native-artifact-review-v1",
+        "reviewer": "native-macos-review",
+        "ok": true,
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "source_git_tree": "79b5665b82d609b7c2fb8c02ee85c405c144eb34",
+        "build_run_id": 48932767329,
+        "artifacts": {
+          "macos": {
+            "id": 16599500096,
+            "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+          },
+          "windows": {
+            "id": 16599385795,
+            "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0"
+          }
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "reviewed_utc": "2026-12-12T04:56:23.092190+00:00",
+        "review_scope": "Actual GitHub macOS artifact, source closure, native payload and frozen UI; complete two-platform artifact identity binding",
+        "build_origin": {
+          "platform": "macOS-arm64",
+          "github_job_id": 150498814257,
+          "python": "3.12.10",
+          "qt_platform": "cocoa",
+          "local_rebuild_substituted": false
+        },
+        "artifact_transport": {
+          "downloaded_via": "GitHub artifact connector, temporary URL, ordinary TLS verification",
+          "distribution_digest_verified": true,
+          "diagnostics_digest_verified": true,
+          "diagnostics_match_embedded_validation_bytes": true
+        },
+        "source_zip": {
+          "files": 99,
+          "all_fixed_git_blobs_verified": true,
+          "sha256": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+          "source_only_same_tree_mapping_commit": "f2330561a07220e02c63efbd1c2ef49b20d9b0e6"
+        },
+        "ci_tests": {
+          "tests": 273,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_source_zip_tests": {
+          "tests": 273,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_testcase_elements": 273
+        },
+        "actual_CI_app_executed_locally": true,
+        "independent_frozen_GUI_checks": {
+          "window_created": true,
+          "six_slots_visible": true,
+          "metadata_and_four_icons_updated": true,
+          "cube_conversion_completed": true,
+          "dcp_conversion_completed": true,
+          "failed_import_preserved_slot": true,
+          "project_saved_and_reopened": true,
+          "bin_exported_and_reparsed": true,
+          "preview_rendered": true,
+          "native_recipe_imported": true,
+          "native_full_strength_reset_restore": true,
+          "native_project_roundtrip_exact": true,
+          "legacy_export_rejected_native": true,
+          "native_export_roundtrip_exact": true,
+          "native_preview_scope_visible": true,
+          "screenshot_saved": true
+        },
+        "independent_qt_platform": "cocoa",
+        "native_payload": {
+          "independently_reparsed": true,
+          "bytes": 191452,
+          "active_mask": 1,
+          "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+          "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+          "project_roundtrip_byte_exact": true,
+          "legacy_export_rejected": true
+        },
+        "dmg": {
+          "sha256": "19e2f93400a048f60971d563644041ad823cec03d21a7f998e339ae5809f7000",
+          "hdiutil_verify_passed": true,
+          "mounted_read_only": true,
+          "all_530_manifest_entries_match_CI": true,
+          "mounted_app_ran_without_rebuild": true,
+          "detached_after_review": true
+        },
+        "bundled_assets": {
+          "tools/native_recipe/assets/parameter0.json": {
+            "bytes": 8503,
+            "sha256": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8"
+          },
+          "bin_studio/assets/default-A7CR6.BIN": {
+            "bytes": 136026,
+            "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
+          },
+          "bin_studio/conversion/assets/rendering-model-v1.json": {
+            "bytes": 3829,
+            "sha256": "15aa6b41d942807be5b947edcfd229602341648f0e295cb6bd3157373027a805"
+          }
+        },
+        "runtime_binaries": {
+          "count": 213,
+          "architecture": "arm64",
+          "dependency_paths_checked": true,
+          "adhoc_codesign_verified": true,
+          "developer_id_signed": false,
+          "apple_notarized": false
+        },
+        "fixed_export_copy": {
+          "visual_review_of_CI_screenshot": true,
+          "visual_review_of_local_execution_of_CI_app": true,
+          "v8_offline_only_notice_visible": true,
+          "existing_253_v6_v7_notice_visible": true,
+          "clear_native_recipe_wording_visible": true,
+          "v8_export_no_longer_suggests_card_copy": true
+        },
+        "model_gate": {
+          "native_fit_rejected": true,
+          "original_unchanged": true,
+          "output_absent": true,
+          "headless_invalid_Qt_platform": true
+        },
+        "publisher": {
+          "source_sha256": "73ea84bb9c4b5f59aea8df75cd4dc2fdeb5e68b5b0b9afab65d4dacaf11b3a3a",
+          "independent_archive_payload_parse": true,
+          "standard_library_only_verified": true,
+          "native_project_recreates_exact_bin": true,
+          "legacy_export_rejected": true,
+          "new_five_payload_regressions_in_273_test_suite": true
+        },
+        "evidence": {
+          "native-macos-evidence.json": {
+            "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-evidence.json",
+            "sha256": "9f98fe7859963390bb47c08ad786e010f94088a6d6008c6a8ea3709c6cdcd16b"
+          },
+          "native-macos-github-status.json": {
+            "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-github-status.json",
+            "sha256": "93716b10b9985bd50af50dc4d8a3ededb7e2a98a582f00198098598d6b4a15da"
+          },
+          "native-macos-source-tests.xml": {
+            "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-source-tests.xml",
+            "sha256": "03816698e1ed957a24d1b78dd4447578fd94a9142b55c51a42b219bc1e536741"
+          },
+          "native-macos-ci-gui.png": {
+            "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-ci-gui.png",
+            "sha256": "cd12d2cc00c7b5d7aab9da025c777c883dc8eacb8f87adf1339c6d31136bb4fc"
+          },
+          "native-macos-stdlib-reparse.json": {
+            "path": "docs/validation/bin-studio/1.1.0-rc1/native-macos-stdlib-reparse.json",
+            "sha256": "8674af6c1f81bbcbc124afbb66e3e44e2b0af2dcc0fc46ceeb657ac65817839a"
+          }
+        },
+        "scope_limits": [
+          "Windows distribution identity and its successful native CI job are bound here; this reviewer did not execute Windows binaries.",
+          "Source unit tests use offscreen Qt; actual frozen App checks use native cocoa.",
+          "This acceptance covers offline BIN Studio only, not CP producer integration, v8 firmware, native pixel renderer or camera appearance.",
+          "Mac signature is ad-hoc, not Developer ID or notarization."
+        ],
+        "unresolved_desktop_artifact_blockers": [],
+        "publication_called": false
+      }
+    },
+    "native-windows-review": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-windows-review.json",
+      "sha256": "b8e094de94284c85520c72e9769e2c0decd75b215611f48132e7b916630394b7",
+      "record": {
+        "schema": "a7cr-bin-studio-native-windows-review-v1",
+        "reviewer": "native-windows-review",
+        "ok": true,
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "build_run_id": 48932767329,
+        "artifacts": {
+          "macos": {
+            "id": 16599500096,
+            "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+          },
+          "windows": {
+            "id": 16599385795,
+            "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0"
+          }
+        },
+        "platforms": {
+          "macos": {
+            "platform": "macOS-arm64",
+            "artifact_digest_and_size_verified": true,
+            "distribution_crc_and_checksums_verified": true,
+            "source_files_compared_to_fixed_git_blobs": 99,
+            "source_dirty": false,
+            "tests": {
+              "tests": 273,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "junit_sha256": "2cc8e3fbf4df160ad309972d003daac41eeb265fc4aff51f713a40431148fc5a",
+            "frozen_gui": {
+              "evidence_prefix": "package/frozen",
+              "frozen": true,
+              "qt_platform": "cocoa",
+              "gui_checks": {
+                "window_created": true,
+                "six_slots_visible": true,
+                "metadata_and_four_icons_updated": true,
+                "cube_conversion_completed": true,
+                "dcp_conversion_completed": true,
+                "failed_import_preserved_slot": true,
+                "project_saved_and_reopened": true,
+                "bin_exported_and_reparsed": true,
+                "preview_rendered": true,
+                "native_recipe_imported": true,
+                "native_full_strength_reset_restore": true,
+                "native_project_roundtrip_exact": true,
+                "legacy_export_rejected_native": true,
+                "native_export_roundtrip_exact": true,
+                "native_preview_scope_visible": true,
+                "screenshot_saved": true
+              },
+              "native_process_returncode": 0,
+              "ascii_stdout_equals_utf8_result": true,
+              "chinese_paths_verified": true,
+              "empty_cwd_and_clean_environment": true,
+              "existing_output_preserved": true,
+              "existing_output_exit_code": 2,
+              "result_sha256": "0c70bfc5703ae302980416bb28c6f3bcdde34e29ae2d5f6b8d265446011fb305",
+              "process_record_sha256": "2f9d04373cfbbf40b72c2cdf2b73506c7658b6a095d4eac12e4d416545d22674",
+              "screenshot_sha256": "cd12d2cc00c7b5d7aab9da025c777c883dc8eacb8f87adf1339c6d31136bb4fc",
+              "screenshot_dimensions": [
+                1040,
+                740
+              ],
+              "native_model_available": false,
+              "legacy_bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+              "legacy_project_roundtrip_byte_exact": true,
+              "native_bin_bytes": 191452,
+              "native_bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+              "native_project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+              "native_active_mask": 1,
+              "native_envelope_crc_layout_digest_and_inactive_slots_independently_checked": true,
+              "native_project_and_bin_roundtrip_byte_exact": true,
+              "legacy_export_rejected_at_original_and_zero_strength": true,
+              "zero_strength_resets_native_record_and_residual": true,
+              "full_strength_restores_base_recipe_and_residual_bytes": true,
+              "original_strength_recovered_byte_exact": true,
+              "explicit_clear_preserves_residual_and_allows_v7": true
+            },
+            "publisher_gate_passed": true,
+            "native_payload_verification": {
+              "independently_reparsed": true,
+              "bytes": 191452,
+              "active_mask": 1,
+              "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+              "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+              "project_roundtrip_byte_exact": true,
+              "legacy_export_rejected": true
+            },
+            "guide": {
+              "bytes": 13030,
+              "sha256": "fe1f6b80cf569b4dbf3881f88cdfd32f7a8831ab12a8a6f9716ba0869fb18320",
+              "utf8_bom": true,
+              "only_lf": true
+            },
+            "dmg_verified_and_same_tested_app_in_native_ci": true,
+            "developer_id_signed": false,
+            "apple_notarized": false
+          },
+          "windows": {
+            "platform": "Windows-x64",
+            "artifact_digest_and_size_verified": true,
+            "distribution_crc_and_checksums_verified": true,
+            "source_files_compared_to_fixed_git_blobs": 99,
+            "source_dirty": false,
+            "tests": {
+              "tests": 273,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "junit_sha256": "10de5f09eb760059952fc1767df491f60c5e9e9fa307c63f4af7a20b5ffbd07b",
+            "frozen_gui": {
+              "evidence_prefix": "package/frozen",
+              "frozen": true,
+              "qt_platform": "windows",
+              "gui_checks": {
+                "window_created": true,
+                "six_slots_visible": true,
+                "metadata_and_four_icons_updated": true,
+                "cube_conversion_completed": true,
+                "dcp_conversion_completed": true,
+                "failed_import_preserved_slot": true,
+                "project_saved_and_reopened": true,
+                "bin_exported_and_reparsed": true,
+                "preview_rendered": true,
+                "native_recipe_imported": true,
+                "native_full_strength_reset_restore": true,
+                "native_project_roundtrip_exact": true,
+                "legacy_export_rejected_native": true,
+                "native_export_roundtrip_exact": true,
+                "native_preview_scope_visible": true,
+                "screenshot_saved": true
+              },
+              "native_process_returncode": 0,
+              "ascii_stdout_equals_utf8_result": true,
+              "chinese_paths_verified": true,
+              "empty_cwd_and_clean_environment": true,
+              "existing_output_preserved": true,
+              "existing_output_exit_code": 2,
+              "result_sha256": "478368b3db8ee5bc5442bd820da1092de98e1773e1e5969c0a8fa91e89239373",
+              "process_record_sha256": "6822fb99607a6f5edd5ebb88ccfcc91cbda7c83803bfd49d98989389ecec4fb5",
+              "screenshot_sha256": "9950cecd6d52345cd2d180398ff5ceebacfd464936976c15fcfa3a0beb0cb820",
+              "screenshot_dimensions": [
+                1040,
+                749
+              ],
+              "native_model_available": false,
+              "legacy_bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+              "legacy_project_roundtrip_byte_exact": true,
+              "native_bin_bytes": 191452,
+              "native_bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+              "native_project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+              "native_active_mask": 1,
+              "native_envelope_crc_layout_digest_and_inactive_slots_independently_checked": true,
+              "native_project_and_bin_roundtrip_byte_exact": true,
+              "legacy_export_rejected_at_original_and_zero_strength": true,
+              "zero_strength_resets_native_record_and_residual": true,
+              "full_strength_restores_base_recipe_and_residual_bytes": true,
+              "original_strength_recovered_byte_exact": true,
+              "explicit_clear_preserves_residual_and_allows_v7": true,
+              "screenshot_visually_inspected": true
+            },
+            "publisher_gate_passed": true,
+            "native_payload_verification": {
+              "independently_reparsed": true,
+              "bytes": 191452,
+              "active_mask": 1,
+              "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+              "project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+              "project_roundtrip_byte_exact": true,
+              "legacy_export_rejected": true
+            },
+            "guide": {
+              "bytes": 13030,
+              "sha256": "fe1f6b80cf569b4dbf3881f88cdfd32f7a8831ab12a8a6f9716ba0869fb18320",
+              "utf8_bom": true,
+              "only_lf": true
+            },
+            "installed_gui": {
+              "evidence_prefix": "installer/installed-frozen",
+              "frozen": true,
+              "qt_platform": "windows",
+              "gui_checks": {
+                "window_created": true,
+                "six_slots_visible": true,
+                "metadata_and_four_icons_updated": true,
+                "cube_conversion_completed": true,
+                "dcp_conversion_completed": true,
+                "failed_import_preserved_slot": true,
+                "project_saved_and_reopened": true,
+                "bin_exported_and_reparsed": true,
+                "preview_rendered": true,
+                "native_recipe_imported": true,
+                "native_full_strength_reset_restore": true,
+                "native_project_roundtrip_exact": true,
+                "legacy_export_rejected_native": true,
+                "native_export_roundtrip_exact": true,
+                "native_preview_scope_visible": true,
+                "screenshot_saved": true
+              },
+              "native_process_returncode": 0,
+              "ascii_stdout_equals_utf8_result": true,
+              "chinese_paths_verified": true,
+              "empty_cwd_and_clean_environment": true,
+              "existing_output_preserved": true,
+              "existing_output_exit_code": 2,
+              "result_sha256": "478368b3db8ee5bc5442bd820da1092de98e1773e1e5969c0a8fa91e89239373",
+              "process_record_sha256": "3340ed0aea8fdb16c79b7c46379b5e34c3202b3a5f3d88c76d05a13ffc2251f4",
+              "screenshot_sha256": "9950cecd6d52345cd2d180398ff5ceebacfd464936976c15fcfa3a0beb0cb820",
+              "screenshot_dimensions": [
+                1040,
+                749
+              ],
+              "native_model_available": false,
+              "legacy_bin_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+              "legacy_project_roundtrip_byte_exact": true,
+              "native_bin_bytes": 191452,
+              "native_bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+              "native_project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+              "native_active_mask": 1,
+              "native_envelope_crc_layout_digest_and_inactive_slots_independently_checked": true,
+              "native_project_and_bin_roundtrip_byte_exact": true,
+              "legacy_export_rejected_at_original_and_zero_strength": true,
+              "zero_strength_resets_native_record_and_residual": true,
+              "full_strength_restores_base_recipe_and_residual_bytes": true,
+              "original_strength_recovered_byte_exact": true,
+              "explicit_clear_preserves_residual_and_allows_v7": true,
+              "screenshot_visually_inspected": true
+            },
+            "installer": {
+              "installed_payload_byte_exact": true,
+              "existing_destination_rejected": true,
+              "registered_installation_elsewhere_rejected": true,
+              "existing_installation_records_preserved": true,
+              "user_file_preserved": true,
+              "registry_and_shortcuts_removed": true,
+              "actual_uninstaller_process_waited": true,
+              "installed_file_count": 413,
+              "uninstaller_sha256": "02035c1a2949281e5136136caa343d9ab180b9737bf64a18c905b20a3947c219",
+              "record_sha256": "b62e0b4a8c53aecffbfd71f6785b812018f97e48066d890820aae9d86db84b1f",
+              "setup_pe_machine": "0x14c"
+            },
+            "portable_payload_files_byte_exact": 413,
+            "pe_amd64_files_independently_parsed": 218,
+            "diagnostics_match_distribution_validation_bytes": true,
+            "native_environment": "Windows-2022Server-10.0.20348-SP0",
+            "visual_review": "Portable and installed screenshots show the renamed clear-native-recipe button, v8 offline-only scope, 2.53 v6/v7 guidance, full-recipe strength and pending native-preview explanation. Lower rows use scrollbars.",
+            "authenticode_signed": false
+          }
+        },
+        "scope": "Independent downloaded-byte, source-blob, PE and archived native-CI review. Windows execution is observed in the exact Windows CI evidence; no separate local Windows execution is claimed.",
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "cross_platform_source_tree_identical": true,
+        "cross_platform_guide_byte_identical": true,
+        "cross_platform_legacy_and_native_bins_identical": true,
+        "review_summary": "Accepted the exact native artifacts for offline desktop editing and validation. Native source tests, frozen GUI outputs, byte-preserving project/BIN workflows and archived Windows installation/uninstallation checks passed.",
+        "limitations": [
+          "Windows execution evidence is from Windows Server 2022 x64 CI, not a separate local Windows 10/11 matrix.",
+          "Windows executables are unsigned; macOS arm64 packaging is not Developer ID signed or notarized.",
+          "v8 remains an offline editing/validation format; existing 2.53 firmware uses v6/v7.",
+          "No verified A7CR full-stage model is available; native joint fitting and native pixel preview remain disabled.",
+          "No camera I/O, physical SD write, firmware activation, image-quality or recovery acceptance was performed."
+        ]
+      }
+    },
+    "native-recipe-contract-review": {
+      "path": "docs/validation/bin-studio/1.1.0-rc1/native-recipe-contract-review.json",
+      "sha256": "29e5b5319c2ed42944fd8076a8ebcb8358890ae6a07c8908473157a98813bb71",
+      "record": {
+        "schema": "a7cr-bin-studio-native-artifact-review-v1",
+        "reviewer": "native-recipe-contract-review",
+        "ok": true,
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "source_git_tree": "79b5665b82d609b7c2fb8c02ee85c405c144eb34",
+        "build_run_id": 48932767329,
+        "artifacts": {
+          "macos": {
+            "id": 16599500096,
+            "name": "bin-studio-macos-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "digest": "sha256:b00a1521e0b3138654cdcee5a99c9d8b651805324ad1873b50290b65693e056b"
+          },
+          "windows": {
+            "id": 16599385795,
+            "name": "bin-studio-windows-c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "digest": "sha256:7402ef6f308b3ed9308334a8ac8c770925a6926fb0673b754e6e05c0cd4f4dd0"
+          }
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "reviewed_utc": "2026-12-12T05:04:15.543769+00:00",
+        "review_scope": "Actual Mac and Windows frozen BIN/project payloads, portable ABI, strength/reset/legacy boundaries and compiled CP data eligibility",
+        "archive_checks": {
+          "macos": {
+            "bytes": 66052405,
+            "digest_verified": true,
+            "validation_member": "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64-validation.zip",
+            "validation_sha256": "094a3b882c7826760db08ee66f36b38a6be6d93525f17d2f2c4adbbb9e958be6",
+            "source_zip_sha256": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+            "contract_files_match_source_archive": true
+          },
+          "windows": {
+            "bytes": 166205464,
+            "digest_verified": true,
+            "validation_member": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-validation.zip",
+            "validation_sha256": "bc0eba3b7fbf16f047c3901dcd495989de2ed905d4760528dfc8991e10844be7",
+            "source_zip_sha256": "b2e22d49780edb1eeb89646c9f9088659a921c7e9962ba1ec562ec25da144987",
+            "contract_files_match_source_archive": true
+          }
+        },
+        "contract_source_sha256": {
+          "bin_studio/project.py": "d0c3d2c254a8546b5f166f612424936c9034d1f7503c1640fc6eaced287883ab",
+          "bin_studio/native.py": "c8aa076554f856319935e3543a6d8204a77a77e0662af38b14c2bce77a998434",
+          "tools/native_recipe/schema.py": "716b7710d80d69e3facc88d5ae67e652db8c3a9292466e7fda64621589a0ebc9",
+          "tools/native_recipe/assets/parameter0.json": "54684af24e45c772a4924961c62dd2e98ae1d8bccbf61f950601466e3ef3deb8",
+          "tools/native_recipe/cp_pack.py": "0bc24354e5f16f442dbdea7d5c8e52d96f0d979d0968428dae296e43802fbfad",
+          "tools/native_recipe/cp_runtime.c": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+          "tools/native_recipe/cp_runtime.py": "a0e596808c79b6522cf55e2f6813765e248949b42aa0e40c62c6ddcd92585096",
+          "tools/native_recipe/cp_runtime_probe.py": "81132c88f8e2301b8c6b08bb92a9dc3694eb6743c510cd1238f4aaa9def1e7cb",
+          "tools/sd_lut/native_bin.py": "9c1e77b29886f9eaece5363ac6ac29d3c123bd3e195be61fcb23756ba1d04c88",
+          "tools/sd_lut/a7cr6.py": "5ca950159b3c44826da4bd9b31c2085fca959f10868ebdcb28351cbf10872957"
+        },
+        "source_CP_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+        "controller_source_sha256": "767e1bde02693bf7783fe6468313317aac3c76b81ec4bb87915ef980f9e11dfa",
+        "controller_code_sha256": "1ffdcc8f4d9e921d192536219a42910483a2599c5a2ea0e304361fae248f7228",
+        "controller_bytes": 2174,
+        "frozen_outputs": [
+          {
+            "platform": "macos",
+            "member": "package/frozen/中文 self-test output/native-A7CR6.BIN",
+            "bin_bytes": 191452,
+            "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+            "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+            "active_mask": 1,
+            "ABI_sha256": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+            "native_record_bytes": 9216,
+            "inactive_records_all_zero": true,
+            "project_recreates_bin_exactly": true,
+            "half_strength_independent_integer_check": true,
+            "zero_strength_native_reset_and_zero_residual": true,
+            "full_strength_imported_record_and_residual_exact": true,
+            "restored_half_strength_original_bin_exact": true,
+            "legacy_export_rejects_native_even_at_zero_strength": true,
+            "explicit_clear_legacy_exports": [
+              {
+                "version": 6,
+                "bytes": 83802,
+                "native_recipes_absent": true
+              },
+              {
+                "version": 7,
+                "bytes": 136026,
+                "native_recipes_absent": true
+              }
+            ],
+            "cp_pack_bytes": 70272,
+            "cp_pack_sha256": "c6ee4e5f381c8cd4245b9e2fa0776ec351a0bc6400d4f0c4327e54f01c6d17f0",
+            "cp_pack_mask": 1,
+            "compiled_controller_validated": true,
+            "controller_slot_domain_cases": 12,
+            "active_components_share_one_slot": true,
+            "residual_points_to_exact_exported_grid": true,
+            "basis_change_revokes_all_components": true,
+            "valid_reset_disables_all_components": true,
+            "empty_legacy_window_disables_all_components": true,
+            "malformed_inputs_rejected": [
+              "whole_package_digest",
+              "native_ABI_with_repaired_package_digest",
+              "native_padding_with_repaired_package_digest",
+              "disabled_record_with_repaired_package_digest"
+            ]
+          },
+          {
+            "platform": "windows",
+            "member": "installer/installed-frozen/中文 self-test output/native-A7CR6.BIN",
+            "bin_bytes": 191452,
+            "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+            "project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+            "active_mask": 1,
+            "ABI_sha256": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+            "native_record_bytes": 9216,
+            "inactive_records_all_zero": true,
+            "project_recreates_bin_exactly": true,
+            "half_strength_independent_integer_check": true,
+            "zero_strength_native_reset_and_zero_residual": true,
+            "full_strength_imported_record_and_residual_exact": true,
+            "restored_half_strength_original_bin_exact": true,
+            "legacy_export_rejects_native_even_at_zero_strength": true,
+            "explicit_clear_legacy_exports": [
+              {
+                "version": 6,
+                "bytes": 83802,
+                "native_recipes_absent": true
+              },
+              {
+                "version": 7,
+                "bytes": 136026,
+                "native_recipes_absent": true
+              }
+            ],
+            "cp_pack_bytes": 70272,
+            "cp_pack_sha256": "c6ee4e5f381c8cd4245b9e2fa0776ec351a0bc6400d4f0c4327e54f01c6d17f0",
+            "cp_pack_mask": 1,
+            "compiled_controller_validated": true,
+            "controller_slot_domain_cases": 12,
+            "active_components_share_one_slot": true,
+            "residual_points_to_exact_exported_grid": true,
+            "basis_change_revokes_all_components": true,
+            "valid_reset_disables_all_components": true,
+            "empty_legacy_window_disables_all_components": true,
+            "malformed_inputs_rejected": [
+              "whole_package_digest",
+              "native_ABI_with_repaired_package_digest",
+              "native_padding_with_repaired_package_digest",
+              "disabled_record_with_repaired_package_digest"
+            ]
+          },
+          {
+            "platform": "windows",
+            "member": "package/frozen/中文 self-test output/native-A7CR6.BIN",
+            "bin_bytes": 191452,
+            "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+            "project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+            "active_mask": 1,
+            "ABI_sha256": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+            "native_record_bytes": 9216,
+            "inactive_records_all_zero": true,
+            "project_recreates_bin_exactly": true,
+            "half_strength_independent_integer_check": true,
+            "zero_strength_native_reset_and_zero_residual": true,
+            "full_strength_imported_record_and_residual_exact": true,
+            "restored_half_strength_original_bin_exact": true,
+            "legacy_export_rejects_native_even_at_zero_strength": true,
+            "explicit_clear_legacy_exports": [
+              {
+                "version": 6,
+                "bytes": 83802,
+                "native_recipes_absent": true
+              },
+              {
+                "version": 7,
+                "bytes": 136026,
+                "native_recipes_absent": true
+              }
+            ],
+            "cp_pack_bytes": 70272,
+            "cp_pack_sha256": "c6ee4e5f381c8cd4245b9e2fa0776ec351a0bc6400d4f0c4327e54f01c6d17f0",
+            "cp_pack_mask": 1,
+            "compiled_controller_validated": true,
+            "controller_slot_domain_cases": 12,
+            "active_components_share_one_slot": true,
+            "residual_points_to_exact_exported_grid": true,
+            "basis_change_revokes_all_components": true,
+            "valid_reset_disables_all_components": true,
+            "empty_legacy_window_disables_all_components": true,
+            "malformed_inputs_rejected": [
+              "whole_package_digest",
+              "native_ABI_with_repaired_package_digest",
+              "native_padding_with_repaired_package_digest",
+              "disabled_record_with_repaired_package_digest"
+            ]
+          }
+        ],
+        "all_three_frozen_BINs_identical": true,
+        "all_three_CP_packs_identical": true,
+        "desktop_binaries_executed_by_this_review": false,
+        "production_hook_installed": false,
+        "capability_descriptor_release_allowed": false,
+        "installed_firmware_generated": false,
+        "publication_called": false,
+        "scope_limits": [
+          "The compiled controller runs with explicit synthetic context and literal basis, not a live camera producer.",
+          "The real async producer, paired collector, residual hook and native-default recovery are not installed.",
+          "CP pack compilation is a data contract; it does not authorize a capability descriptor or v8 DAT.",
+          "This review does not validate native pixel rendering, joint fitting, image quality or hardware scheduling.",
+          "Desktop execution acceptance is supplied separately by the native Mac and Windows reviewers."
+        ],
+        "unresolved_desktop_contract_blockers": []
+      }
+    }
+  },
+  "native": {
+    "macos": {
+      "tests": {
+        "tests": 273,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pytest_summary": "273 passed in 33.33s",
+      "native_payload_verification": {
+        "independently_reparsed": true,
+        "bytes": 191452,
+        "active_mask": 1,
+        "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "project_sha256": "61211886dd14fb6d41aa1cbd2f5d89f3307ab5b8d4a73e2d13cae15ab47cbafd",
+        "project_roundtrip_byte_exact": true,
+        "legacy_export_rejected": true
+      },
+      "test_files": [
+        "tests/test_bin_conversion.py",
+        "tests/test_bin_conversion_integration.py",
+        "tests/test_bin_native_gui.py",
+        "tests/test_bin_native_joint_fit.py",
+        "tests/test_bin_native_model_cli.py",
+        "tests/test_bin_native_project.py",
+        "tests/test_bin_project_review.py",
+        "tests/test_bin_studio_delivery.py",
+        "tests/test_bin_studio_examples.py",
+        "tests/test_bin_studio_finalization.py",
+        "tests/test_bin_studio_gui.py",
+        "tests/test_bin_studio_project.py"
+      ],
+      "package": {
+        "ok": true,
+        "version": "1.1.0-rc1",
+        "platform": "macOS-arm64",
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "source_dirty": false,
+        "native_runtime_files": 213,
+        "frozen_workflow": {
+          "ok": true,
+          "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+          "gui_checks": {
+            "window_created": true,
+            "six_slots_visible": true,
+            "metadata_and_four_icons_updated": true,
+            "cube_conversion_completed": true,
+            "dcp_conversion_completed": true,
+            "failed_import_preserved_slot": true,
+            "project_saved_and_reopened": true,
+            "bin_exported_and_reparsed": true,
+            "preview_rendered": true,
+            "native_recipe_imported": true,
+            "native_full_strength_reset_restore": true,
+            "native_project_roundtrip_exact": true,
+            "legacy_export_rejected_native": true,
+            "native_export_roundtrip_exact": true,
+            "native_preview_scope_visible": true,
+            "screenshot_saved": true
+          },
+          "frozen": true,
+          "build_info": {
+            "app_version": "1.1.0-rc1",
+            "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "source_dirty": false,
+            "platform": "macOS-arm64",
+            "python": "3.12.10",
+            "camera_io": false
+          },
+          "qt_platform": "cocoa",
+          "screenshot_dimensions": [
+            1040,
+            740
+          ],
+          "export_format": 7,
+          "export_bytes": 136026,
+          "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+          "project_roundtrip_byte_exact": true,
+          "existing_output_preserved": true,
+          "existing_output_exit_code": 2,
+          "empty_cwd_and_clean_environment": true,
+          "camera_io": false,
+          "hardware_acceptance": "pending",
+          "native_export_format": 8,
+          "native_export_bytes": 191452,
+          "native_export_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+          "native_active_mask": 1,
+          "native_project_roundtrip_byte_exact": true,
+          "native_legacy_downgrade_rejected": true
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "developer_id_signed": false,
+        "apple_notarized": false,
+        "authenticode_signed": false,
+        "dmg_verified": true,
+        "dmg_application_byte_exact": true
+      },
+      "frozen": {
+        "ok": true,
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "gui_checks": {
+          "window_created": true,
+          "six_slots_visible": true,
+          "metadata_and_four_icons_updated": true,
+          "cube_conversion_completed": true,
+          "dcp_conversion_completed": true,
+          "failed_import_preserved_slot": true,
+          "project_saved_and_reopened": true,
+          "bin_exported_and_reparsed": true,
+          "preview_rendered": true,
+          "native_recipe_imported": true,
+          "native_full_strength_reset_restore": true,
+          "native_project_roundtrip_exact": true,
+          "legacy_export_rejected_native": true,
+          "native_export_roundtrip_exact": true,
+          "native_preview_scope_visible": true,
+          "screenshot_saved": true
+        },
+        "frozen": true,
+        "build_info": {
+          "app_version": "1.1.0-rc1",
+          "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+          "source_dirty": false,
+          "platform": "macOS-arm64",
+          "python": "3.12.10",
+          "camera_io": false
+        },
+        "qt_platform": "cocoa",
+        "screenshot_dimensions": [
+          1040,
+          740
+        ],
+        "export_format": 7,
+        "export_bytes": 136026,
+        "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "project_roundtrip_byte_exact": true,
+        "existing_output_preserved": true,
+        "existing_output_exit_code": 2,
+        "empty_cwd_and_clean_environment": true,
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "native_export_format": 8,
+        "native_export_bytes": 191452,
+        "native_export_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "native_active_mask": 1,
+        "native_project_roundtrip_byte_exact": true,
+        "native_legacy_downgrade_rejected": true
+      }
+    },
+    "windows": {
+      "tests": {
+        "tests": 273,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pytest_summary": "273 passed in 48.02s",
+      "native_payload_verification": {
+        "independently_reparsed": true,
+        "bytes": 191452,
+        "active_mask": 1,
+        "bin_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "project_sha256": "5d2418b25d71f3a623b395da66a06d7086721ac5bd1c8a53cf65d9725da1a283",
+        "project_roundtrip_byte_exact": true,
+        "legacy_export_rejected": true
+      },
+      "test_files": [
+        "tests\\test_bin_conversion.py",
+        "tests\\test_bin_conversion_integration.py",
+        "tests\\test_bin_native_gui.py",
+        "tests\\test_bin_native_joint_fit.py",
+        "tests\\test_bin_native_model_cli.py",
+        "tests\\test_bin_native_project.py",
+        "tests\\test_bin_project_review.py",
+        "tests\\test_bin_studio_delivery.py",
+        "tests\\test_bin_studio_examples.py",
+        "tests\\test_bin_studio_finalization.py",
+        "tests\\test_bin_studio_gui.py",
+        "tests\\test_bin_studio_project.py"
+      ],
+      "package": {
+        "ok": true,
+        "version": "1.1.0-rc1",
+        "platform": "Windows-x64",
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "source_dirty": false,
+        "native_runtime_files": 218,
+        "frozen_workflow": {
+          "ok": true,
+          "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+          "gui_checks": {
+            "window_created": true,
+            "six_slots_visible": true,
+            "metadata_and_four_icons_updated": true,
+            "cube_conversion_completed": true,
+            "dcp_conversion_completed": true,
+            "failed_import_preserved_slot": true,
+            "project_saved_and_reopened": true,
+            "bin_exported_and_reparsed": true,
+            "preview_rendered": true,
+            "native_recipe_imported": true,
+            "native_full_strength_reset_restore": true,
+            "native_project_roundtrip_exact": true,
+            "legacy_export_rejected_native": true,
+            "native_export_roundtrip_exact": true,
+            "native_preview_scope_visible": true,
+            "screenshot_saved": true
+          },
+          "frozen": true,
+          "build_info": {
+            "app_version": "1.1.0-rc1",
+            "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+            "source_dirty": false,
+            "platform": "Windows-x64",
+            "python": "3.12.10",
+            "camera_io": false
+          },
+          "qt_platform": "windows",
+          "screenshot_dimensions": [
+            1040,
+            749
+          ],
+          "export_format": 7,
+          "export_bytes": 136026,
+          "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+          "project_roundtrip_byte_exact": true,
+          "existing_output_preserved": true,
+          "existing_output_exit_code": 2,
+          "empty_cwd_and_clean_environment": true,
+          "camera_io": false,
+          "hardware_acceptance": "pending",
+          "native_export_format": 8,
+          "native_export_bytes": 191452,
+          "native_export_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+          "native_active_mask": 1,
+          "native_project_roundtrip_byte_exact": true,
+          "native_legacy_downgrade_rejected": true
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "developer_id_signed": false,
+        "apple_notarized": false,
+        "authenticode_signed": false,
+        "dmg_verified": false,
+        "dmg_application_byte_exact": false,
+        "windows_identity": {
+          "file_version": "1.1.0-rc1",
+          "product_name": "A7CR BIN Studio",
+          "authenticode_status": "NotSigned",
+          "signer_present": false,
+          "powershell_version": "5.1.20348.5773",
+          "powershell_home": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+          "security_manifest": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+          "security_module_name": "Microsoft.PowerShell.Security",
+          "security_module_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+          "module_path": "C:\\Users\\runneradmin\\Documents\\WindowsPowerShell\\Modules;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\",
+          "process_execution_policy": "Bypass",
+          "effective_execution_policy": "Bypass"
+        }
+      },
+      "frozen": {
+        "ok": true,
+        "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "gui_checks": {
+          "window_created": true,
+          "six_slots_visible": true,
+          "metadata_and_four_icons_updated": true,
+          "cube_conversion_completed": true,
+          "dcp_conversion_completed": true,
+          "failed_import_preserved_slot": true,
+          "project_saved_and_reopened": true,
+          "bin_exported_and_reparsed": true,
+          "preview_rendered": true,
+          "native_recipe_imported": true,
+          "native_full_strength_reset_restore": true,
+          "native_project_roundtrip_exact": true,
+          "legacy_export_rejected_native": true,
+          "native_export_roundtrip_exact": true,
+          "native_preview_scope_visible": true,
+          "screenshot_saved": true
+        },
+        "frozen": true,
+        "build_info": {
+          "app_version": "1.1.0-rc1",
+          "source_commit": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+          "source_dirty": false,
+          "platform": "Windows-x64",
+          "python": "3.12.10",
+          "camera_io": false
+        },
+        "qt_platform": "windows",
+        "screenshot_dimensions": [
+          1040,
+          749
+        ],
+        "export_format": 7,
+        "export_bytes": 136026,
+        "export_sha256": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "project_roundtrip_byte_exact": true,
+        "existing_output_preserved": true,
+        "existing_output_exit_code": 2,
+        "empty_cwd_and_clean_environment": true,
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "native_export_format": 8,
+        "native_export_bytes": 191452,
+        "native_export_sha256": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "native_active_mask": 1,
+        "native_project_roundtrip_byte_exact": true,
+        "native_legacy_downgrade_rejected": true
+      }
+    }
+  },
+  "previous_releases": {
+    "firmware-v2.51": {
+      "tag_commit": {
+        "sha": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/cd14a2d4a368d23d7c569e4e154cad181297de14"
+      },
+      "release_id": 474196232,
+      "assets": [
+        {
+          "id": 851896834,
+          "name": "A7CR-2.51-documentation-r1.zip",
+          "size": 38294,
+          "digest": "sha256:b8f16f1a510c905a9fa49e66235cecd2197038a77ce6fa4ba19647872d1a5889",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848167,
+          "name": "A7CR-2.51-research.zip",
+          "size": 1197006,
+          "digest": "sha256:7273707695c8c1af1eee9cdbe9c44513c19a8dde386bca516833bad65657ddba",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848179,
+          "name": "A7CR-2.51-SD-companion.zip",
+          "size": 45251,
+          "digest": "sha256:b3de12985f9ed190f51e131d3fd277cb3adf5df59e9a91f54343c3fea2a016f8",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848168,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848174,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848175,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 21482,
+          "digest": "sha256:73dd7ca7369d11d3bc87157c1ccdb403da88cfa1d126877014592eddace1f304",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848217,
+          "name": "PUBLICATION.json",
+          "size": 75588,
+          "digest": "sha256:de380bc108a5b9a060553c314caf221a6c6ff024c4fa95dd3c5c93d1c805be3e",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848218,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:60a031aaed3d99c349b569aa2cd250e269de6bc3c755f0b2d63abf2379194ce1",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848215,
+          "name": "VALIDATION.zip",
+          "size": 513155,
+          "digest": "sha256:3c348956572f7ed9c668f7e30eb870d90f4613ac425da95a87196755e60d2ddd",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "v1.1.0-rc4": {
+      "tag_commit": {
+        "sha": "5597eb186095e1cebbdc67838d828fa598219599",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/5597eb186095e1cebbdc67838d828fa598219599"
+      },
+      "release_id": 473629362,
+      "assets": [
+        {
+          "id": 850134603,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip",
+          "size": 38189752,
+          "digest": "sha256:46098bf85983570ab83645f86cb03637ddb173f36977e8c17df4e763e0767e0a",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134664,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip",
+          "size": 62174,
+          "digest": "sha256:678b510234f80f3c9838e8cea20033eb3c493ff292040dd14fe44fc58b2e827f",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134687,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg",
+          "size": 1206653832,
+          "digest": "sha256:0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134611,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip",
+          "size": 1206911505,
+          "digest": "sha256:be706e2d5fde4853e01a747f05f95a2f283f317cf0133da81f591792fc5771a5",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134606,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe",
+          "size": 1199357684,
+          "digest": "sha256:b802bf3a4208a75d2c7af683286b5b9e6375a3150a8ae199c894fd84e40d28d7",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134619,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip",
+          "size": 38189752,
+          "digest": "sha256:3dd39559e3064a56579ff33eaf814ef900604e78e1de2ab54702d933e5b83119",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134608,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip",
+          "size": 127781,
+          "digest": "sha256:ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134746,
+          "name": "MACOS-USAGE.zh-CN.txt",
+          "size": 9543,
+          "digest": "sha256:22eb365c3fff3185119ab21cc41d4e6a6dbc4c425e7ca53a1a586992e92a906d",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134750,
+          "name": "SHA256SUMS.txt",
+          "size": 1020,
+          "digest": "sha256:a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134786,
+          "name": "WINDOWS-USAGE.zh-CN.txt",
+          "size": 23118,
+          "digest": "sha256:08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b",
+          "state": "uploaded"
+        }
+      ]
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "assets": [
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-Setup.exe",
+      "bytes": 70978057,
+      "sha256": "468edf7f248f3af6762b255ad6e602007b71b307172ed57b69fe94960415dbcb"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-portable.zip",
+      "bytes": 94359360,
+      "sha256": "f2e64af9d7879f5182170b6a1b9d25e9d57d5ca1d355f7cce805775485e3f1f2"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-validation.zip",
+      "bytes": 369542,
+      "sha256": "bc0eba3b7fbf16f047c3901dcd495989de2ed905d4760528dfc8991e10844be7"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64-validation.zip",
+      "bytes": 314570,
+      "sha256": "094a3b882c7826760db08ee66f36b38a6be6d93525f17d2f2c4adbbb9e958be6"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64.dmg",
+      "bytes": 65239662,
+      "sha256": "19e2f93400a048f60971d563644041ad823cec03d21a7f998e339ae5809f7000"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc1-source.zip",
+      "bytes": 483900,
+      "sha256": "a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f"
+    },
+    {
+      "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+      "bytes": 13030,
+      "sha256": "fe1f6b80cf569b4dbf3881f88cdfd32f7a8831ab12a8a6f9716ba0869fb18320"
+    }
+  ]
+}

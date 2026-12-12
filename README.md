@@ -12,17 +12,19 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## BIN Studio：制作自己的六槽滤镜
 
-**[下载 A7CR BIN Studio 1.0.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)** · **[1.0 使用说明](https://github.com/solomontsao/a7cr-fully-unlocked/blob/bin-studio-v1.0.0-rc1/docs/BIN-STUDIO.zh-CN.md)** · [1.1 开发版使用说明](docs/BIN-STUDIO.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md)
+**[下载 A7CR BIN Studio 1.1.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc1)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [交付状态与验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
 
 独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。推荐配合 2.53 研究固件，制卡、冷启动与视频待验收步骤见同版指南。
 
-转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 不修改既有 Firmware Studio 1.1.0-rc4 或固件 2.51，硬件效果验收仍待连接相机完成。
+现有 DCP/CUBE 转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 是独立制作工具，不刷写固件；硬件效果验收仍待连接相机完成。
+
+1.1.0-rc1 提供 Mac arm64 DMG、Windows x64 便携 ZIP 与安装 EXE、源码和验证附件。同一源码 `c9b0e8b` 的两平台原生 CI 各通过 273 项测试与 16 项冻结 GUI 检查；三位智能体对固定附件独立复核。完整身份、平台限制和文件摘要以同版 `PUBLICATION.json`、`SHA256SUMS.txt` 及验证附件为准。
 
 ## 原生配方 + 残差 SD BIN：开发进度
 
-[完整开发与恢复说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [1.1 制作工具操作](docs/BIN-STUDIO.zh-CN.md)
+[交付状态与未完成项](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [完整开发与恢复说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
-1.1.0-rc1 开发版新增 v8：同一文件保存六槽 Gamma、CC1、矩阵和残差色表，项目支持整套强度复位、精确恢复、原生配方导入导出，并继续读写旧 v6/v7。AP 的原生持久化、旧格式切回和断电 journal 恢复已有实际指令离线回放；CP 参数消费者与共同生产者仍在完成统一挂接。**目前没有可用于 v8 的已发布 DAT；2.53 及以前固件不支持 v8。**
+1.1.0-rc1 预发布新增 v8 离线制作：同一文件保存六槽 Gamma、CC1、矩阵和残差色表，项目支持整套强度复位、精确恢复、原生配方导入导出，并继续读写旧 v6/v7。AP 的原生持久化、旧格式切回和 journal 恢复已有实际指令离线回放；CP 矩阵、CC1、Gamma 组件已有回放与交叉审阅，四阶段共同生产、提交及整套回退仍未完成。**目前没有可用于 v8 的已发布 DAT；2.53 及以前固件不支持 v8。**
 
 联合优化内核已实现，原生 DCP/CUBE 自动拟合与照片预览仍需经验证的 A7CR 全阶段像素模型。当前界面不会把旧网格转换显示成原生联合拟合。源码测试、原生安装包验收、固件指令回放与真实机身验收分别记录；真机验收待连接相机后进行。
 
@@ -32,7 +34,7 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 针对用户确认的 **2.52 + 默认 BIN、NC 槽、4K/60、S35 关闭**、机身屏幕和原视频均有底部闪线的现场问题，恢复 A7CR 原生 LUT 上传条件，并在四个硬件目标完成上传后确认当前 bank，避免重复上传、提前消费或误用旧状态。只在通过校验的自定义外观接管后结束对应原生更新状态；无效输入保留原生路径。实际指令、旧版负控、上传/解锁顺序及独立交叉审阅支持本修复方向。
 
-默认六槽色表、BIN、70 项 UI 资源不变；无需降低 NC 强度或重新制作合规 BIN。CP 代码使用固定审阅窗口，AP 仅更新诊断版本标识，继承 2.52 的 SD 启动/CP 暂存修复和现有事务、容量与恢复机制。日志解析工具兼容 2.51 / 2.52 / 2.53。Mac / Windows App 仍使用 Firmware Studio 1.1.0-rc4 与 BIN Studio 1.0.0-rc1，本次机身代码修复通过 **2.53 DAT** 交付。
+默认六槽色表、BIN、70 项 UI 资源不变；无需降低 NC 强度或重新制作合规 BIN。CP 代码使用固定审阅窗口，AP 仅更新诊断版本标识，继承 2.52 的 SD 启动/CP 暂存修复和现有事务、容量与恢复机制。日志解析工具兼容 2.51 / 2.52 / 2.53。2.53 发布时配套版本为 Firmware Studio 1.1.0-rc4 与 BIN Studio 1.0.0-rc1；新版 BIN Studio 1.1 仍须导出 v6/v7 供该固件使用。机身代码修复通过 **2.53 DAT** 交付。
 
 **研究预发布；横线是否在真机消失、快速切槽、监看与原始录制画面仍待复验。** 指令仿真没有模拟真实 ISP/DMA 或帧边界，不能以离线通过替代画质验收。已有指定 updater pin 的 2.52 机身，重新读取备份并核验后按指南升级；2.52 及更早 Release 保留。
 

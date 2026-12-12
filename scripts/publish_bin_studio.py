@@ -167,6 +167,20 @@ def existing_identity(tag):
             'assets':[{k:a[k] for k in ('id','name','size','digest','state')} for a in release['assets']]}
 
 
+def created_draft():
+    # GitHub can return 404 for an unpublished release queried by tag.
+    # Resolve the newly created draft through the authenticated collection,
+    # then address its immutable ID; never select another tag or a public release.
+    matches = [item for item in api('releases?per_page=100') if item['tag_name'] == TAG]
+    require(len(matches) == 1 and matches[0]['draft'] is True,
+            'Expected exactly one newly uploaded draft')
+    draft = api(f'releases/{matches[0]["id"]}')
+    require(draft['id'] == matches[0]['id'] and draft['tag_name'] == TAG
+            and draft['draft'] is True and draft['prerelease'] is True,
+            'Created draft identity changed')
+    return draft
+
+
 def publish(request, output):
     require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Wrong publication repository')
     review=json.loads(Path(request).read_text(encoding='utf-8'))
@@ -240,7 +254,7 @@ def publish(request, output):
     subprocess.run(['gh','release','create',TAG,*map(str,files),'--repo',REPOSITORY,'--verify-tag','--draft',
                     '--prerelease','--latest=false','--title',APP_NAME+' '+VERSION+' — macOS + Windows',
                     '--notes-file',str(notes)],check=True)
-    draft=api('releases/tags/'+TAG)
+    draft=created_draft()
     require(draft['draft'] is True and {a['name']:(a['size'],a['digest'],a['state']) for a in draft['assets']}==expected,
             'Uploaded draft differs from verified payloads')
     api(f'releases/{draft["id"]}','--method','PATCH','-F','draft=false','-F','prerelease=true','-f','make_latest=false')

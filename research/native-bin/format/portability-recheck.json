@@ -1,0 +1,43 @@
+{
+  "schema": "a7cr-native-portable-replay-recheck/1",
+  "observed_utc": "2026-12-12T04:50:16.791899+00:00",
+  "camera_io": false,
+  "capability_descriptor_release_allowed": false,
+  "public_script_sha256": {
+    "transaction-real-fixtures.py": "082bebb417a14c3a3362fa7f2b157f52ad46299b07ba0ce42833b281d5ab5852",
+    "cp-cross-probes.py": "d52fc6127e71ce2faaecd48b9b328c497d6eb1886ae2b4052b5b4ba51af731bc",
+    "cp-gamma-cross-probe.py": "7eae6817a76d1102fd05ba0d4a87ac5e04196b37c51b3faa05b47c4e33b829bd"
+  },
+  "real_resource_AP_cases": 6,
+  "CP_boundary_observations": 11,
+  "CP_consumer_replay_cases": 252,
+  "changed_executable_pages": 4,
+  "comparisons": {
+    "transaction-real-fixtures.json": {
+      "replayed_result_equal_to_published_record": true,
+      "replayed_sha256": "7552ff75df3b2c656b5d4bb7c97f34997324924b27ec8c63ba41c7786613b466"
+    },
+    "cp-cross-probes.json": {
+      "replayed_result_equal_to_published_record": true,
+      "replayed_sha256": "641382de0029a64da729a17d1c9c27468c745e2d07f6e166de3cb6f709e0784e"
+    },
+    "cp-cross-consumers.json": {
+      "replayed_result_equal_to_published_record": true,
+      "replayed_sha256": "34b9860ef8f975057dddadbc023d76dcba10d4fdd83e785c7b86380582c15e3a"
+    },
+    "cp-gamma-cross-probe.json": {
+      "replayed_result_equal_to_published_record": true,
+      "replayed_sha256": "84e2b18c6a43f6fda6d3c684ed8a649e18bd7c0109710a70f4f2627cc6d9e38c"
+    }
+  },
+  "hardware_mmu_or_flash_durability_verified": false,
+  "firmware_signed_or_published": false,
+  "gamma_component": {
+    "total_native_builder_executions": 94,
+    "wrapper_ABI_observations": 41,
+    "custom_cases": 12,
+    "fallback_cases": 29,
+    "public_result_equal": true,
+    "joint_producer_activation_accepted": false
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "a7cr-native-independent-cross-probes/1",
+  "camera_io": false,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "controller_bytes": 2122,
+  "controller_sha256": "8d74752a68d389b0e8ef22e41862e104cebfd4e082085f55d95eaa0e9e305824",
+  "controller_source_sha256": "e5b46c16b1280b8d06d45e6e7a26fb8f2634ac0859889c8d90b93be60e2b8c6e",
+  "observations": [
+    {
+      "case": "component_mismatch_does_not_erase_token",
+      "rejected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_unchanged": true,
+      "restoring_old_request_reuses_token": [
+        1126400,
+        1126400,
+        1124520,
+        1184768
+      ],
+      "explicit_end_disables_all": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "bank_changes_after_prepare",
+      "old_components_returned": [
+        1126400,
+        1126400,
+        1124520,
+        1184768
+      ],
+      "new_prepare_rejects": true,
+      "required_precondition": "Serialized producer update and immutable pack/basis until every consumer ends"
+    },
+    {
+      "case": "basis_changes_after_prepare",
+      "old_components_returned": [
+        1126400,
+        1126400,
+        1124520,
+        1184768
+      ],
+      "new_prepare_rejects": true,
+      "required_precondition": "Serialized producer update and immutable pack/basis until every consumer ends"
+    },
+    {
+      "case": "override_changes_after_prepare",
+      "old_components_returned": [
+        1126400,
+        1126400,
+        1124520,
+        1184768
+      ],
+      "new_prepare_rejects": true,
+      "required_precondition": "Serialized producer update and immutable pack/basis until every consumer ends"
+    },
+    {
+      "case": "pack_payload_changes_after_prepare",
+      "old_components_returned": [
+        1126400,
+        1126400,
+        1124520,
+        1184768
+      ],
+      "new_prepare_rejects": true,
+      "required_precondition": "Serialized producer update and immutable pack/basis until every consumer ends"
+    },
+    {
+      "case": "legacy_A7L6_not_bound_by_controller",
+      "validate": 1,
+      "prepare": 1,
+      "required_integration": "Replace every residual consumer with token-bound pack grid or add coherent legacy binding"
+    },
+    {
+      "case": "reset_and_invalid_share_prepare_zero",
+      "valid_reset_pack": 1,
+      "invalid_pack": 0,
+      "prepare_reset": 0,
+      "prepare_invalid": 0,
+      "required_integration": "Explicitly distinguish legal legacy residual mode from invalid native all-stage fallback"
+    },
+    {
+      "case": "native_table_crc_header_field_is_not_checked",
+      "accepted": true,
+      "note": "Native table bytes are independently compared; this is canonical-metadata drift, not arbitrary table acceptance"
+    },
+    {
+      "case": "context_requires_trusted_mapped_producer_pointer",
+      "exception": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "required_integration": "The actual owner hook must supply a proven live context; nonzero alignment alone is not provenance"
+    },
+    {
+      "case": "all_reachable_page_tables_compared",
+      "l1_bytes": 16384,
+      "l1_byte_identical": true,
+      "l2_tables_compared": 7,
+      "changed_entries": [
+        {
+          "va": 1196032,
+          "old": 1197087,
+          "new": 1197086
+        },
+        {
+          "va": 1200128,
+          "old": 1201183,
+          "new": 1201182
+        },
+        {
+          "va": 1204224,
+          "old": 1205279,
+          "new": 1205278
+        },
+        {
+          "va": 1208320,
+          "old": 1209375,
+          "new": 1209374
+        }
+      ],
+      "actual_hardware_mmu": false,
+      "post_init_lifetime_accepted": false
+    }
+  ],
+  "production_producer_hooks_executed": false,
+  "complete_pipeline_accepted": false,
+  "capability_descriptor_release_allowed": false
+}

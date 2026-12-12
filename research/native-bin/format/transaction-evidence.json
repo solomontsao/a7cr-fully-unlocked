@@ -1,0 +1,79 @@
+{
+  "schema": "a7cr-native-ap-transaction-evidence/1",
+  "camera_io": false,
+  "worker": {
+    "compiler": "zig 0.13.0",
+    "host": "Darwin",
+    "machine": "arm64",
+    "entry": "0x3e96000",
+    "cave_end": "0x3e9e000",
+    "code_bytes": 31648,
+    "code_sha256": "af27a91c0e2697dab711bdfb7b55bb04dd0b4703922cc7bc1f4acfbf67aed476",
+    "symbols": {
+      "a7cr_sync_entry": "0x3e96000",
+      "a7cr_sync_start": "0x3e9721c",
+      "a7cr_languages": "0x3e9d078",
+      "a7cr_startup_state": "0x98a1f00",
+      "a7cr_once": "0x98a1f00"
+    },
+    "camera_io": false,
+    "native_transaction": {
+      "journal_version": 3,
+      "targets": 71,
+      "cp_snapshot_offset": 32768,
+      "cp_snapshot_bytes": 78464,
+      "pack_offset": 40960,
+      "pack_bytes": 70272,
+      "capability_offset": 111360,
+      "capability_bytes": 64,
+      "requires_independent_complete_consumer_installation": true,
+      "consumer_installation_proven_by_this_build": false,
+      "diagnostic_schema": 3,
+      "runtime_activation_verified": false
+    },
+    "startup_state": {
+      "address": "0x98a1f00",
+      "bytes": 256,
+      "allocation": "2.52 explicit RW PT_LOAD zero-filled extension"
+    },
+    "sources": {
+      "sync_core.c": "9bf2c02f691a5cb0afb42760dd2b669bc40356dea60346db2dd355d540f2a27c",
+      "sync_native.c": "c4a7b86915874c1b379d5ac6e37faf5a2648d940b3ce2ad19d0ad899d6639f5e",
+      "sync_native_pack.c": "1e08dc0f6f750efa73e0be523567b5d58496d7c4dc0aa835a5b4ac04f46ee79e",
+      "sync_worker.c": "a4f428214f89afeff80350b7079914329f473e0fc9bc9ddc0fe3dfde7b54bd16",
+      "sync_factory.c": "15d588783e75fa371b126e5ec941c4fbae29728bd8f3f3180f997b8acc1298eb",
+      "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb"
+    }
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "590",
+    "time": "64.036",
+    "timestamp": "2026-12-12T12:22:09.406846+08:00",
+    "hostname": "offline-review-host"
+  },
+  "artifacts": {
+    "transaction-tests.xml": "578f80400344353df671639c7f233e8c182237f273650c1760812a1d03577201",
+    "transaction-real-fixtures.json": "7552ff75df3b2c656b5d4bb7c97f34997324924b27ec8c63ba41c7786613b466",
+    "transaction-real-fixtures.py": "082bebb417a14c3a3362fa7f2b157f52ad46299b07ba0ce42833b281d5ab5852"
+  },
+  "native_consumer_descriptor_installed": false,
+  "real_CP_modified": false,
+  "firmware_signed_or_published": false,
+  "cross_review": {
+    "role": "native_runtime",
+    "layout_matches": true,
+    "snapshot_end": 111232,
+    "descriptor_outside_snapshot": true,
+    "runtime_live_notification": false,
+    "remaining_blocker": "complete common producer context and actual installed consumer acceptance"
+  },
+  "public_copy_notes": [
+    "Machine hostname and local fixture directory redacted; assertions, cases, times and outcomes retained.",
+    "Replay CLI accepts portable input paths; original private-evidence hashes are retained in public-evidence-manifest.json."
+  ]
+}

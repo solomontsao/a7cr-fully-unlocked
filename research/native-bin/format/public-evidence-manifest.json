@@ -1,0 +1,130 @@
+{
+  "schema": "a7cr-native-public-evidence-manifest/1",
+  "camera_io": false,
+  "firmware_signed_or_published": false,
+  "producer_integration_accepted": false,
+  "capability_descriptor_release_allowed": false,
+  "source_evidence_sha256": {
+    "transaction-acceptance.md": "676bb0c592f2df9032d92fa7116a5f39dc4a163846d0aa7037516aad8ee989e4",
+    "transaction-evidence.json": "006248d529d3e3ad9432584ae2ca1e8e5f96b24ecc557397cc815c1f87b99493",
+    "transaction-real-fixtures.json": "14dcdfb43c5e3b860272db145ca5d76bf08ba2f1e002818108077fdf19c8f0b5",
+    "transaction-real-fixtures.py": "c4e70a11ae6a4d7b0f80702601f7da33e39400176891aea5a0155c2c31e7786a",
+    "transaction-tests.xml": "1010686c5b381af6467c114b8a36160ce04dca337cf267a22a174b1922caaa03",
+    "cp-cross-review.md": "f9a2261bb75adebc35c50c0fc8095bfe9afbd5ab08f4c0e3790c88c60899de29",
+    "cp-cross-review.json": "2d9bf79b652741f1044bb3f18e05cbaf30e804c2771c37961582b78ecbe37972",
+    "cp-cross-probes.py": "e5ce4b17ecd7ad7717e28acfb4404587277fb723e8956abd780f52c6d2fd91cf",
+    "cp-cross-probes.json": "641382de0029a64da729a17d1c9c27468c745e2d07f6e166de3cb6f709e0784e",
+    "cp-cross-consumers.json": "34b9860ef8f975057dddadbc023d76dcba10d4fdd83e785c7b86380582c15e3a",
+    "cp-cross-tests.xml": "ac6a926f65b850ca3387751642010253bf09dd99cb84b58601e9e5dc736ab6d6",
+    "cp-cross-probes-before-fixes.py": "fcd9d28d588dfca9306f3d220a49e76566fffc28c0d42f9f3303153c5fe5254b",
+    "cp-cross-probes-before-fixes.json": "c9fd44d0b6a33f022149ce55e251ffc4513f1a81dc041a7c5468592241c6864d",
+    "cp-cross-consumers-before-fixes.json": "50042b7bfdfad71c16576136c5c92004c8aa41ea5c01c5978b41561148e69c9f",
+    "cp-cross-tests-before-fixes.xml": "381f1a72d203ca112196f2a4286e3e3a3a97c42c06d1c0cebe9ca1875aaf8578",
+    "cp-gamma-cross-review.md": "009c6cc6f9257ad3b4528cfc154684cf2e581f99d0a9afa2b97b098a7296eb27",
+    "cp-gamma-cross-probe.py": "53901fe26e4523af09ebb0e39c38e087f9c42f3127fc2f8598df87f9ab50da70",
+    "cp-gamma-cross-probe.json": "84e2b18c6a43f6fda6d3c684ed8a649e18bd7c0109710a70f4f2627cc6d9e38c",
+    "cp-gamma-cross-tests.xml": "409f40d127f1099a2bc8d7d2017c901f8c4234b40e00f2722cfe9c5b0db67a52"
+  },
+  "published_files": {
+    "README.md": {
+      "bytes": 5896,
+      "sha256": "2316919488945c355f8f62d26c584a61ab95999874ea7a62f5fb066d60fd91d4"
+    },
+    "cp-cross-consumers-before-fixes.json": {
+      "bytes": 1105,
+      "sha256": "50042b7bfdfad71c16576136c5c92004c8aa41ea5c01c5978b41561148e69c9f"
+    },
+    "cp-cross-consumers.json": {
+      "bytes": 1105,
+      "sha256": "34b9860ef8f975057dddadbc023d76dcba10d4fdd83e785c7b86380582c15e3a"
+    },
+    "cp-cross-probes-before-fixes.json": {
+      "bytes": 3874,
+      "sha256": "c9fd44d0b6a33f022149ce55e251ffc4513f1a81dc041a7c5468592241c6864d"
+    },
+    "cp-cross-probes-before-fixes.py": {
+      "bytes": 6879,
+      "sha256": "8acc567ee61d720f4e8b48aab89be1ea91c55beebbbce8707867f500c8432b1c"
+    },
+    "cp-cross-probes.json": {
+      "bytes": 4280,
+      "sha256": "641382de0029a64da729a17d1c9c27468c745e2d07f6e166de3cb6f709e0784e"
+    },
+    "cp-cross-probes.py": {
+      "bytes": 9770,
+      "sha256": "d52fc6127e71ce2faaecd48b9b328c497d6eb1886ae2b4052b5b4ba51af731bc"
+    },
+    "cp-cross-review.json": {
+      "bytes": 11789,
+      "sha256": "f48b63eaf78a998288b9d33ef923bd3617f5dd5bdab45db32490157bb3cbd068"
+    },
+    "cp-cross-review.md": {
+      "bytes": 6614,
+      "sha256": "f9a2261bb75adebc35c50c0fc8095bfe9afbd5ab08f4c0e3790c88c60899de29"
+    },
+    "cp-cross-tests-before-fixes.xml": {
+      "bytes": 8936,
+      "sha256": "abf22b4df1cc40d8858848befc7bfa81cee94c74315882ad775487103684b5cf"
+    },
+    "cp-cross-tests.xml": {
+      "bytes": 9863,
+      "sha256": "24ab8f1d7ebefee06fab1d7d6003a2bd25c4b732948309397a5465e17293e720"
+    },
+    "cp-gamma-cross-probe.json": {
+      "bytes": 22682,
+      "sha256": "84e2b18c6a43f6fda6d3c684ed8a649e18bd7c0109710a70f4f2627cc6d9e38c"
+    },
+    "cp-gamma-cross-probe.py": {
+      "bytes": 6729,
+      "sha256": "7eae6817a76d1102fd05ba0d4a87ac5e04196b37c51b3faa05b47c4e33b829bd"
+    },
+    "cp-gamma-cross-review.md": {
+      "bytes": 4447,
+      "sha256": "009c6cc6f9257ad3b4528cfc154684cf2e581f99d0a9afa2b97b098a7296eb27"
+    },
+    "cp-gamma-cross-tests.xml": {
+      "bytes": 512,
+      "sha256": "6bde4a6482e0c6174e20f4077bf1626654b8a5e6302d643a1dfdd572768a0e1a"
+    },
+    "fixture-source-manifest.json": {
+      "bytes": 14502,
+      "sha256": "2096bb1193efcdbeaf81758fc0ba21173f1a20f007acbf17fdc7bb087df9b4fe"
+    },
+    "portability-recheck.json": {
+      "bytes": 1762,
+      "sha256": "b0c5ffcb2fb21f44ba88373379d7935c731741c7fca601bc96c8ce98dadae632"
+    },
+    "transaction-acceptance.md": {
+      "bytes": 6302,
+      "sha256": "676bb0c592f2df9032d92fa7116a5f39dc4a163846d0aa7037516aad8ee989e4"
+    },
+    "transaction-evidence.json": {
+      "bytes": 3090,
+      "sha256": "4b10547d6d228e2b9464ada1397526f57437e18399ea7b7b8ca390731c4303e3"
+    },
+    "transaction-real-fixtures.json": {
+      "bytes": 13121,
+      "sha256": "7552ff75df3b2c656b5d4bb7c97f34997324924b27ec8c63ba41c7786613b466"
+    },
+    "transaction-real-fixtures.py": {
+      "bytes": 5407,
+      "sha256": "082bebb417a14c3a3362fa7f2b157f52ad46299b07ba0ce42833b281d5ab5852"
+    },
+    "transaction-tests.xml": {
+      "bytes": 77648,
+      "sha256": "578f80400344353df671639c7f233e8c182237f273650c1760812a1d03577201"
+    }
+  },
+  "changes": [
+    "Removed private host identity and absolute local fixture directory.",
+    "Added portable input flags/environment support and fixed AP/manifest source hashes.",
+    "Updated copied report artifact hashes to the portable files; original source evidence hashes remain above."
+  ],
+  "excluded": [
+    "CP/AP binaries",
+    "worker ELF/dylib",
+    "DAT or signed firmware",
+    "signing credentials",
+    "device/SD data"
+  ]
+}

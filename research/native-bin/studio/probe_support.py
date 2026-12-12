@@ -40,7 +40,7 @@ def write_report(report, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8") as stream:
         stream.write(encoded)
-    count = (len(report["cases"]) if "cases" in report else
+    count = (len(report["cases"]) + len(report.get("relay_cases", [])) if "cases" in report else
              sum(len(report[name]) for name in
                  ("gamma_adapter", "color_adapter", "color_override")))
     print(json.dumps({"output": str(output), "cases": count, "all_passed": True}))
