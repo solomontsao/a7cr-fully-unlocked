@@ -1,8 +1,10 @@
 """Execute consumer prototypes and the original A7CR instructions offline.
 
-This is a contract probe with synthetic RAM and an explicit parameter-0 test
-callback. It does not install or accept the still-required joint activation
-controller. No camera discovery, I/O, physical card, or firmware output occurs.
+This is a contract probe with synthetic RAM. The default callback tests the
+parameter-0 consumer ABI; --joint-controller invokes the compiled controller
+through a fixed-address harness adapter. Neither mode installs or verifies the
+native producer integration. No camera discovery, I/O, card, or firmware output
+occurs.
 """
 from __future__ import annotations
 

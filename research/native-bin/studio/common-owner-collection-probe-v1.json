@@ -1,0 +1,46 @@
+{
+  "schema": "a7cr-native-owner-collection/1",
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "instruction_range": "4DD076..4DD11E",
+  "scope": "exact collector instructions; synthetic busy flags and stubbed buffer getters",
+  "camera_io": false,
+  "proves_runtime_reachability_of_mixed_busy_state": false,
+  "collector_accepts_components_independently": true,
+  "cases": [
+    {
+      "gamma_busy": false,
+      "color_busy": false,
+      "gamma_generation": "new",
+      "color_generation": "new",
+      "getter_calls": [
+        "0x8c9a5a",
+        "0x74c408"
+      ]
+    },
+    {
+      "gamma_busy": false,
+      "color_busy": true,
+      "gamma_generation": "new",
+      "color_generation": "old",
+      "getter_calls": [
+        "0x8c9a5a"
+      ]
+    },
+    {
+      "gamma_busy": true,
+      "color_busy": false,
+      "gamma_generation": "old",
+      "color_generation": "new",
+      "getter_calls": [
+        "0x74c408"
+      ]
+    },
+    {
+      "gamma_busy": true,
+      "color_busy": true,
+      "gamma_generation": "old",
+      "color_generation": "old",
+      "getter_calls": []
+    }
+  ]
+}

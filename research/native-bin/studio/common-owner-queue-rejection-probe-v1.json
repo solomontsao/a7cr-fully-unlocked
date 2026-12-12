@@ -1,0 +1,28 @@
+{
+  "schema": "a7cr-native-owner-queue-rejection/1",
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "camera_io": false,
+  "scope": "exact dispatch/trampoline/completion instructions; stub queue rejection and memcpy",
+  "cases": [
+    {
+      "component": "gamma",
+      "entry": "0x8c6f1a",
+      "events": [
+        "queue_rejected",
+        "completion_callback"
+      ],
+      "busy_after": 0,
+      "output_selector_unchanged": true
+    },
+    {
+      "component": "color",
+      "entry": "0x74c42e",
+      "events": [
+        "queue_rejected",
+        "completion_callback"
+      ],
+      "busy_after": 0,
+      "output_selector_unchanged": true
+    }
+  ]
+}

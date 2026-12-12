@@ -14,8 +14,19 @@ hypothesis and a response estimated from historical A7C II experiments.
 Packing 1215 signed bytes is verified separately from this colour hypothesis.
 **This is not measured A7CR colour calibration.** The current upstream full
 A7Look/2 pipeline also fits native matrices, CC1 and Gamma. Those parameters
-are not represented in A7CR6.BIN and are not silently discarded from a full
-A7Look conversion; this program performs a separate grid-only fit.
+are not represented in the legacy v6/v7 BIN and are not silently discarded
+from a full A7Look conversion; the existing DCP/CUBE button performs a
+separate grid-only fit.
+
+Version 1.1 adds an original portable v8 recipe codec and integer joint-search
+kernel. The codec stores Gamma, CC1 and matrices alongside the residual LUT;
+it does not supply an A7CR pixel renderer. The joint kernel evaluates encoded
+integer candidates with one fixed model and separate holdout samples. Its
+mathematical tests use synthetic models, and no approved A7CR production
+renderer is registered. Native DCP/CUBE conversion and native pixel preview
+therefore remain unavailable. A7C II response data are not relabelled as
+A7CR native calibration. Existing A7CR firmware data and historical parameter
+snapshots retain their own provenance and are not new MIT rendering models.
 
 CUBE data use red-fastest ordering. Standalone 1D and 3D files are supported;
 3D evaluation uses tetrahedral interpolation. Combined Resolve shaper+3D

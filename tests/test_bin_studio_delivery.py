@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from bin_studio_release import (VERSION, included_source, junit_result, nsis_manifests,
                                nsis_literal, zip_files)
-from publish_bin_studio import safe_members, unpack_distribution, inspect_native, publish
+from publish_bin_studio import safe_members, unpack_distribution, inspect_native, inspect_native_payload, publish
 
 
 def test_source_manifest_includes_both_workflows_and_excludes_firmware():
@@ -52,6 +52,37 @@ def test_frozen_native_evidence_requires_exact_active_project(tmp_path, changed)
         assert result['native_active_mask'] == 4
         assert result['native_project_roundtrip_byte_exact'] is True
         assert result['native_legacy_downgrade_rejected'] is True
+
+
+@pytest.mark.parametrize('alteration', [None, 'empty_project', 'short_bin', 'other_project', 'claimed_mask'])
+def test_publisher_reparses_native_bytes_even_when_reported_hash_matches(tmp_path, alteration):
+    from bin_studio.project import Project
+    from tools.native_recipe.schema import neutral_recipe
+    project = Project.new_neutral()
+    project.apply_native_recipe(0, neutral_recipe(), residual_table=bytes([3]) * 1215)
+    binary = project.to_bin(format_version=8)
+    path = tmp_path / 'project.a7crproject'
+    if alteration == 'other_project':
+        project.set_strength(0, .5)
+    project.save(path)
+    project_bytes = b'{}' if alteration == 'empty_project' else path.read_bytes()
+    if alteration == 'short_bin':
+        binary = b'fake' * 10
+    frozen = {'native_active_mask': 2 if alteration == 'claimed_mask' else 1,
+              'native_export_sha256': hashlib.sha256(binary).hexdigest()}
+    archive = tmp_path / 'validation.zip'
+    prefix = 'package/frozen/中文 self-test output/'
+    with zipfile.ZipFile(archive, 'w') as z:
+        z.writestr(prefix + 'native-A7CR6.BIN', binary)
+        z.writestr(prefix + 'native-project.a7crproject', project_bytes)
+    with zipfile.ZipFile(archive) as z:
+        if alteration:
+            with pytest.raises(ValueError):
+                inspect_native_payload(z, frozen)
+        else:
+            result = inspect_native_payload(z, frozen)
+            assert result['independently_reparsed'] and result['project_roundtrip_byte_exact']
+            assert result['legacy_export_rejected'] and result['active_mask'] == 1
 
 
 @pytest.mark.parametrize('attrs', ['tests="0"', 'tests="1" failures="1"',

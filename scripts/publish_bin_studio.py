@@ -8,10 +8,13 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from bin_studio_release import (APP_NAME, VERSION, TAG, REPOSITORY, ROOT, REQUIRED_GUI_CHECKS,
                                digest, require, save, included_source)
+
+sys.path.insert(0, str(ROOT))
 
 
 def api(path, *args):
@@ -48,6 +51,40 @@ def unpack_distribution(archive, output, label):
     require(set(checksums) == expected-{'SHA256SUMS.txt'}, 'Incomplete checksum file')
     for name, sha in checksums.items(): require(digest(output/name) == sha, 'Distribution digest differs: '+name)
     return checksums
+
+
+def inspect_native_payload(archive, frozen):
+    """Reparse archive bytes independently of its self-reported success fields.
+
+    Uses only standard-library project/codec modules, including on the Linux
+    publication runner. Valid artifact provenance remains a separate gate.
+    """
+    from bin_studio.project import Project, MAX_PROJECT_BYTES
+    from tools.sd_lut.native_bin import NativeBIN, FILE_SIZE
+    prefix = 'package/frozen/中文 self-test output/'
+    binary_name = prefix + 'native-A7CR6.BIN'
+    project_name = prefix + 'native-project.a7crproject'
+    require(archive.getinfo(binary_name).file_size == FILE_SIZE
+            and 0 < archive.getinfo(project_name).file_size <= MAX_PROJECT_BYTES,
+            'Native archive payload sizes differ from the supported formats')
+    binary, project_bytes = archive.read(binary_name), archive.read(project_name)
+    parsed = NativeBIN.parse(binary)
+    require(parsed.active_mask != 0 and parsed.active_mask == frozen['native_active_mask']
+            and hashlib.sha256(binary).hexdigest() == frozen['native_export_sha256'],
+            'Native archive BIN differs from the frozen output identity')
+    project = Project._from_project_bytes(project_bytes)
+    require(project.to_bin(format_version=8) == binary,
+            'Native archive project cannot recreate the exact BIN')
+    try:
+        project.to_bin(format_version=7)
+    except ValueError:
+        pass
+    else:
+        raise ValueError('Native archive project silently permits legacy export')
+    return {'independently_reparsed': True, 'bytes': len(binary), 'active_mask': parsed.active_mask,
+            'bin_sha256': hashlib.sha256(binary).hexdigest(),
+            'project_sha256': hashlib.sha256(project_bytes).hexdigest(),
+            'project_roundtrip_byte_exact': True, 'legacy_export_rejected': True}
 
 
 def inspect_native(folder, label, commit, git_tree):
@@ -91,6 +128,7 @@ def inspect_native(folder, label, commit, git_tree):
         require({native_path, native_project} <= names
                 and hashlib.sha256(z.read(native_path)).hexdigest()==frozen.get('native_export_sha256'),
                 'Frozen native files are missing or differ from the independently inspected BIN')
+        native_payload = inspect_native_payload(z, frozen)
         if label == 'macOS-arm64':
             require(package['dmg_verified'] is True and package['dmg_application_byte_exact'] is True,
                     'Mounted DMG has not been compared with the tested application')
@@ -119,6 +157,7 @@ def inspect_native(folder, label, commit, git_tree):
                 require(blob==git_tree[name]==meta['git_blob'] and hashlib.sha256(data).hexdigest()==meta['sha256'],
                         'Source archive differs from fixed Git commit: '+name)
     return {'source_tree':source_tree,'tests':counts,'pytest_summary':provenance['pytest_summary'],
+            'native_payload_verification': native_payload,
             'test_files':provenance['test_files'],'package':package,'frozen':frozen}
 
 

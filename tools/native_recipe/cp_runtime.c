@@ -50,10 +50,10 @@ static u32 fnv(const u8 *a, u32 n) {
     while (n--) h = (h ^ *a++) * 16777619u;
     return h;
 }
-static u32 pack_crc(void) {
+static u32 crc32(const u8 *p, u32 n, u32 clear_at) {
     u32 crc = ~0u, i, b;
-    for (i = 0; i < PACK_N; ++i) {
-        crc ^= i >= 64 && i < 68 ? 0 : PACK[i];
+    for (i = 0; i < n; ++i) {
+        crc ^= i >= clear_at && i - clear_at < 4 ? 0 : p[i];
         for (b = 0; b < 8; ++b) crc = crc >> 1 ^ (0xedb88320u & (0u - (crc & 1)));
     }
     return ~crc;
@@ -125,7 +125,8 @@ __attribute__((used)) int nr_validate_pack(void) {
             if (rd(gamma+544) != old) return 0;
         }
     }
-    return rd(p+64) == pack_crc();
+    return rd(p+68) == crc32(TABLE, 1456, ~0u) &&
+           rd(p+64) == crc32(PACK, PACK_N, 64);
 }
 
 /* Original 7512AA uses a 768-byte matrix bank stride, with 576 literal basis
@@ -177,11 +178,19 @@ __attribute__((used)) int nr_prepare(struct nr_token *t, const struct nr_request
 }
 
 /* component 0=matrix, 1=CC1, 2=Gamma route, 3=residual grid. No component
- * accepts a marker alone, or a request from another owner/epoch/context. */
-__attribute__((used)) u32 nr_component(const struct nr_token *t,
+ * accepts a marker alone, or a request from another owner/epoch/context.
+ * Any rejected use revokes this transaction until prepare succeeds again.
+ * Rechecking live basis can stop later writes, but cannot undo earlier native
+ * output. Production integration still requires one serialized, prechecked
+ * update and a joint commit/restore boundary across all four components. */
+__attribute__((used)) u32 nr_component(struct nr_token *t,
                                       const struct nr_request *q, u32 component) {
     if (component > 3 || t->valid != 0x314b544eu ||
         !equal((const u8 *)&t->request, (const u8 *)q, sizeof(*q)) ||
-        t->seal != fnv((const u8 *)&t->request, 40) || t->pack_crc != rd(PACK+64)) return 0;
+        t->seal != fnv((const u8 *)&t->request, 40) || t->pack_crc != rd(PACK+64) ||
+        !basis_matches(q, (const u8 *)t->record)) {
+        nr_end(t);
+        return 0;
+    }
     return component < 2 ? t->record : component == 2 ? t->route : t->grid;
 }

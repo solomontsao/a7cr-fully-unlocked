@@ -4,7 +4,11 @@ Copyright (c) 2026 A7CR BIN Studio contributors
 
 This license applies to original code in bin_studio, the newly added
 scripts/*bin_studio* build/release tools, tests/test_bin* tests, BIN-STUDIO
-user/build documentation and original synthetic examples. Third-party code,
+user/build documentation and original synthetic examples. It also applies
+to the original portable codec code in tools/native_recipe/schema.py and
+tools/sd_lut/native_bin.py and the original NATIVE-SD-BIN documentation.
+Firmware-derived parameter data and templates retain their original
+provenance and are not relicensed by this notice. Third-party code,
 Qt/Python/dependency components, existing tools/sd_lut code, third-party
 rendering models and the existing default BIN retain their
 separate licenses and provenance; this notice does not relicense historical

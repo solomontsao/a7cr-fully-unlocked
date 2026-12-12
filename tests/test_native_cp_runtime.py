@@ -103,14 +103,14 @@ def test_one_failure_disables_all_components_and_erases_previous_token(machine, 
     assert machine.components() == [0]*4
 
 
-@pytest.mark.parametrize('failure', ['header', 'abi', 'source', 'mask', 'native_table',
+@pytest.mark.parametrize('failure', ['header', 'abi', 'source', 'mask', 'native_table_crc', 'native_table',
     'native_route', 'custom_route', 'gamma_pointer', 'directory_pointer', 'reserved',
     'record_padding', 'grid', 'gamma_metadata', 'gamma_decreasing', 'gamma_endpoint',
     'gamma_range', 'matrix_rowsum', 'matrix_target', 'cc1_target', 'disabled_record'])
 def test_pack_corruption_rejected_even_with_recomputed_crc_and_fnv(machine, failure):
     raw = bytearray(machine.load_recipes([neutral_recipe()]+[None]*5))
     at = RECORDS_OFFSET
-    offsets = {'header': 0, 'abi': 32, 'source': 80, 'native_table': 0x100,
+    offsets = {'header': 0, 'abi': 32, 'source': 80, 'native_table_crc': 68, 'native_table': 0x100,
         'native_route': 0x800, 'custom_route': 0x8A8, 'gamma_pointer': 0x100+52*28,
         'directory_pointer': 0x900, 'reserved': 0x8D8, 'record_padding': at+9616,
         'gamma_metadata': at+GAMMA_OFFSET+516, 'gamma_endpoint': at+GAMMA_OFFSET+544,
@@ -141,9 +141,14 @@ def test_pack_corruption_rejected_even_with_recomputed_crc_and_fnv(machine, fail
 def test_context_or_generation_mismatch_cannot_borrow_a_token(machine, failure):
     machine.load_recipes([neutral_recipe()]*6)
     assert machine.prepare() == 1
+    original_request = bytes(machine.u.mem_read(machine.request, 24))
     machine.set_request(**{failure: {'owner': 0x22, 'epoch': 2, 'context': machine.context+8,
         'slot': 1, 'parameter': 1, 'domain': 1}[failure]})
     assert machine.components() == [0]*4
+    machine.u.mem_write(machine.request, original_request)
+    assert machine.components() == [0]*4
+    assert bytes(machine.u.mem_read(machine.token, TOKEN_BYTES)) == bytes(TOKEN_BYTES)
+    assert machine.prepare() == 1 and all(machine.components())
 
 
 def test_interleaved_owners_have_independent_tokens(machine):
@@ -154,10 +159,34 @@ def test_interleaved_owners_have_independent_tokens(machine):
     a, b = machine.components(), machine.components(token2, request2)
     assert all(a) and all(b) and a != b
     assert machine.components(token2, machine.request) == [0]*4
-    assert machine.components(machine.token, request2) == [0]*4
+    assert machine.components(token2, request2) == [0]*4
+    assert machine.components() == a
+    assert machine.prepare(token2, request2) == 1
     machine.call('nr_end', machine.token)
     assert machine.components() == [0]*4
     assert machine.components(token2, request2) == b
+
+
+@pytest.mark.parametrize('failure', ['matrix_bank', 'cc1_bank', 'matrix_basis', 'cc1_basis', 'override'])
+def test_live_native_change_revokes_transaction_without_automatic_revival(machine, failure):
+    machine.load_recipes([neutral_recipe()]*6)
+    assert machine.prepare() == 1 and all(machine.components())
+    addresses = {'matrix_bank': 0x1794E60+0x196, 'cc1_bank': 0x1792960+0x1200,
+                 'matrix_basis': 0x1794E60+0x1E0, 'cc1_basis': 0x1792960+0x1250}
+    if failure == 'override':
+        machine.configure_basis(neutral_recipe(), override=True)
+    else:
+        at = addresses[failure]
+        old = bytes(machine.u.mem_read(at, 1))
+        machine.u.mem_write(at, bytes([old[0] ^ 1]))
+    assert machine.components() == [0]*4
+    assert bytes(machine.u.mem_read(machine.token, TOKEN_BYTES)) == bytes(TOKEN_BYTES)
+    if failure == 'override':
+        machine.configure_basis(neutral_recipe())
+    else:
+        machine.u.mem_write(at, old)
+    assert machine.components() == [0]*4
+    assert machine.prepare() == 1 and all(machine.components())
 
 
 @pytest.mark.parametrize('mode', ['legacy_reset', 'all_zero', 'package_changed', 'token_corrupt'])

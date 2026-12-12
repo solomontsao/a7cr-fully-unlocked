@@ -277,8 +277,8 @@ class StudioWindow(QMainWindow):
         self.format_combo = QComboBox()
         self.format_combo.addItem('v7 · 24 图（推荐）', 7)
         self.format_combo.addItem('v6 · 12 图（兼容）', 6)
-        self.format_combo.addItem('v8 · 原生配方 + 24 图', 8)
-        self.format_combo.setToolTip('v8 需要具备原生配方能力的固件。v6/v7 无法保存 Gamma、CC1、矩阵。')
+        self.format_combo.addItem('v8 · 原生配方 + 24 图（离线）', 8)
+        self.format_combo.setToolTip('v8 当前仅用于离线编辑与校验；现有 2.53 固件使用 v6/v7。v6/v7 无法保存 Gamma、CC1、矩阵配方。')
         side.addWidget(self.format_combo)
         splitter.addWidget(sidebar)
         right = QWidget();right.setObjectName('editorPane');content = QVBoxLayout(right); content.setContentsMargins(0,0,0,0); content.setSpacing(10)
@@ -326,7 +326,7 @@ class StudioWindow(QMainWindow):
         native_actions = QHBoxLayout()
         self.native_import_button = QPushButton('导入原生配方'); self.native_import_button.clicked.connect(self.import_native_dialog)
         self.native_export_button = QPushButton('导出原生槽位'); self.native_export_button.clicked.connect(self.export_native_dialog)
-        self.native_clear_button = QPushButton('清除原生阶段'); self.native_clear_button.clicked.connect(self.clear_native_recipe)
+        self.native_clear_button = QPushButton('清除原生配方'); self.native_clear_button.clicked.connect(self.clear_native_recipe)
         for button in (self.native_import_button, self.native_export_button, self.native_clear_button): native_actions.addWidget(button)
         formbox.addLayout(native_actions)
         self.native_status_label = _muted('')
@@ -401,7 +401,8 @@ class StudioWindow(QMainWindow):
         self.strength_label.setText('整套参数强度' if has_native else '色表强度')
         self.strength_spin.setToolTip(STRENGTH_SCOPE if has_native else '缩放已拟合的残差色表，不会重新拟合。')
         self.strength_slider.setToolTip(self.strength_spin.toolTip())
-        self.native_status_label.setText(('原生 Gamma / CC1 / 矩阵已保存；导出需要 v8。\n' + PREVIEW_SCOPE)
+        self.native_status_label.setText(('本槽含 Gamma / CC1 / 矩阵配方；v8 当前仅用于离线编辑与校验。\n'
+                                          '现有 2.53 固件使用 v6/v7。\n' + PREVIEW_SCOPE)
                                          if has_native else '当前槽位使用原生基底与残差色表；尚未导入原生配方。')
         self.native_export_button.setEnabled(has_native and self.worker is None)
         self.native_clear_button.setEnabled(has_native and self.worker is None)
@@ -531,7 +532,7 @@ class StudioWindow(QMainWindow):
         if self.worker is not None: return False
         self.project.clear_native_recipe(self.current_index)
         self._mark_dirty(); self._refresh_current()
-        self._message('已清除本槽原生配方，保留残差色表；相机侧应按包的复位语义恢复原生阶段。')
+        self._message('已清除本槽原生配方，保留残差色表；此操作只修改当前项目。')
         return True
 
     def choose_profile_dialog(self):
@@ -587,7 +588,7 @@ class StudioWindow(QMainWindow):
         try:self.project.apply_conversion(self._worker_slot,result,strength=self._worker_strength,name=self._worker_name,code=self._worker_code)
         except Exception as exc:self._conversion_failed(f'应用转换结果失败：{exc}');return
         self.last_conversion_success=True;self._mark_dirty();self._refresh_slots();self._refresh_current()
-        self._message(f'槽位 {self._worker_slot+1} 残差色表转换完成，原生阶段已复位。预览为模型近似，请查看转换报告。')
+        self._message(f'槽位 {self._worker_slot+1} 残差色表转换完成，已清除本槽原生配方。预览为模型近似，请查看转换报告。')
 
     def _conversion_failed(self,message):
         self.last_conversion_success=False;self._message(f'转换未应用，原槽位已保留。{message}',True)
@@ -692,7 +693,10 @@ class StudioWindow(QMainWindow):
         try:report=self.project.export_bin(Path(path),format_version=self.format_combo.currentData(),overwrite=overwrite)
         except Exception as exc:self._message(f'BIN 未导出：{exc}',True);return False
         self.last_export_report=report
-        self._message(f'已导出并回读核验全部六槽：{Path(path).name}。保存项目可继续编辑；复制到卡请按固件指南操作。')
+        guidance = ('v8 当前仅用于离线编辑与校验；现有 2.53 固件请使用 v6/v7。'
+                    if report['format_version'] == 8 else
+                    '保存项目可继续编辑；复制到卡请按固件指南操作。')
+        self._message(f'已导出并回读核验全部六槽：{Path(path).name}。{guidance}')
         return True
 
     def load_photo_dialog(self):
@@ -759,8 +763,8 @@ class StudioWindow(QMainWindow):
             '2. 选择槽位，设置 ASCII 名称与短码，更新四视图标签。\n'
             '3. 选择 DCP / CUBE；CUBE 要选择正确的输入、输出空间。\n'
             '4. 转换并查看近似预览与 100% 拟合报告，调整强度。\n'
-            '5. 原生配方 JSON 可完整导入/导出；含原生配方时选择 v8。\n'
-            '6. 保存自包含项目，导出全部六槽 BIN；v6/v7 保持兼容。\n\n'
+            '5. 原生配方 JSON 可完整导入/导出；v8 当前仅用于离线编辑与校验。\n'
+            '6. 保存自包含项目，导出全部六槽 BIN；现有 2.53 固件使用 v6/v7。\n\n'
             'DCP/CUBE 当前转换只拟合残差色表，不能充当原生联合拟合。\n'
             '原生配方预览需要经过验证的 A7CR 全阶段模型，目前不会显示仅网格的伪预览。\n'
             '此工具不会连接相机或自动制卡。请使用发布包内完整说明；相机的实际外观效果仍需实拍确认。')

@@ -1,0 +1,210 @@
+{
+  "schema": "a7cr-gamma-color-field-bridge/1",
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "input_scope": "synthetic field values, exact 2.53 instructions",
+  "camera_io": false,
+  "proves_live_ap_transport": false,
+  "proves_shared_capture_epoch": false,
+  "proves_a7cr_color_acceptance": false,
+  "gamma_adapter": [
+    {
+      "mode": 1,
+      "gamma_input_0c": 1
+    },
+    {
+      "mode": 2,
+      "gamma_input_0c": 2
+    },
+    {
+      "mode": 5,
+      "gamma_input_0c": 5
+    },
+    {
+      "mode": 6,
+      "gamma_input_0c": 6
+    },
+    {
+      "mode": 7,
+      "gamma_input_0c": 7
+    },
+    {
+      "mode": 8,
+      "gamma_input_0c": 8
+    },
+    {
+      "mode": 9,
+      "gamma_input_0c": 9
+    },
+    {
+      "mode": 19,
+      "gamma_input_0c": 19
+    },
+    {
+      "mode": 20,
+      "gamma_input_0c": 20
+    },
+    {
+      "mode": 249,
+      "gamma_input_0c": 249
+    },
+    {
+      "mode": 250,
+      "gamma_input_0c": 250
+    },
+    {
+      "mode": 251,
+      "gamma_input_0c": 251
+    },
+    {
+      "mode": 252,
+      "gamma_input_0c": 252
+    },
+    {
+      "mode": 253,
+      "gamma_input_0c": 253
+    },
+    {
+      "mode": 254,
+      "gamma_input_0c": 254
+    }
+  ],
+  "color_adapter": [
+    {
+      "snapshot_964": 1,
+      "subrecord_128": 0,
+      "color_root_2e": 1
+    },
+    {
+      "snapshot_964": 2,
+      "subrecord_128": 0,
+      "color_root_2e": 2
+    },
+    {
+      "snapshot_964": 5,
+      "subrecord_128": 0,
+      "color_root_2e": 5
+    },
+    {
+      "snapshot_964": 6,
+      "subrecord_128": 0,
+      "color_root_2e": 6
+    },
+    {
+      "snapshot_964": 7,
+      "subrecord_128": 0,
+      "color_root_2e": 7
+    },
+    {
+      "snapshot_964": 8,
+      "subrecord_128": 0,
+      "color_root_2e": 8
+    },
+    {
+      "snapshot_964": 9,
+      "subrecord_128": 0,
+      "color_root_2e": 9
+    },
+    {
+      "snapshot_964": 19,
+      "subrecord_128": 0,
+      "color_root_2e": 19
+    },
+    {
+      "snapshot_964": 20,
+      "subrecord_128": 0,
+      "color_root_2e": 20
+    },
+    {
+      "snapshot_964": 249,
+      "subrecord_128": 0,
+      "color_root_2e": 249
+    },
+    {
+      "snapshot_964": 250,
+      "subrecord_128": 0,
+      "color_root_2e": 250
+    },
+    {
+      "snapshot_964": 251,
+      "subrecord_128": 0,
+      "color_root_2e": 251
+    },
+    {
+      "snapshot_964": 252,
+      "subrecord_128": 0,
+      "color_root_2e": 252
+    },
+    {
+      "snapshot_964": 253,
+      "subrecord_128": 0,
+      "color_root_2e": 253
+    },
+    {
+      "snapshot_964": 254,
+      "subrecord_128": 0,
+      "color_root_2e": 254
+    }
+  ],
+  "color_override": [
+    {
+      "snapshot_964": 249,
+      "subrecord_128": 1,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 249,
+      "subrecord_128": 2,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 250,
+      "subrecord_128": 1,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 250,
+      "subrecord_128": 2,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 251,
+      "subrecord_128": 1,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 251,
+      "subrecord_128": 2,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 252,
+      "subrecord_128": 1,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 252,
+      "subrecord_128": 2,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 253,
+      "subrecord_128": 1,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 253,
+      "subrecord_128": 2,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 254,
+      "subrecord_128": 1,
+      "color_root_2e": 28
+    },
+    {
+      "snapshot_964": 254,
+      "subrecord_128": 2,
+      "color_root_2e": 28
+    }
+  ]
+}
