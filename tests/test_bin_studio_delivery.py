@@ -45,6 +45,9 @@ def test_source_manifest_includes_both_workflows_and_excludes_firmware():
     assert included_source('bin_studio/examples/synthetic.cube')
     assert included_source('tools/native_recipe/assets/parameter0.json')
     assert included_source('tools/sd_lut/native_bin.py')
+    assert included_source('tools/sd_lut/cli.py')
+    assert included_source('scripts/inspect_sd_lut.py')
+    assert included_source('docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md')
     assert included_source('docs/validation/bin-studio/worker_replay.py')
     assert not included_source('engine/device.py')
     assert not included_source('research/sd-lut/2.51/BODYDATA.DAT')
@@ -289,7 +292,7 @@ def test_portable_guides_have_identical_utf8_lf_bytes_on_both_host_defaults(tmp_
         result=builder.write_portable_docs(destination)
         assert result==destination
         expected=text.replace('OTHER.zh-CN.md',
-            'https://github.com/solomontsao/a7cr-fully-unlocked/blob/bin-studio-v1.1.0-rc1/docs/OTHER.zh-CN.md').encode('utf-8')
+            f'https://github.com/solomontsao/a7cr-fully-unlocked/blob/bin-studio-v{VERSION}/docs/OTHER.zh-CN.md').encode('utf-8')
         content={}
         for name in builder.DOCS:
             md=(result/name).read_bytes();txt=(result/name.replace('.md','.txt')).read_bytes()

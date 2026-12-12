@@ -10,13 +10,14 @@ import sys
 
 from tools.sd_lut.a7cr6 import (A7CR6, FormatError, VIEWS, VIEW_KEYS,
                                build, fnv1a32)
-from tools.sd_lut.native_bin import NativeBIN, MAX_BIN_SIZE, parse_package, build as build_native
+from tools.sd_lut.native_bin import NativeBIN, MAX_BIN_SIZE, parse_package, build as build_native, migrate_native_contract
 
 RELEASE_SHA256 = '731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7'
 RELEASE_SHA256_V7 = '56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3'
 RELEASE_HASHES = {6: RELEASE_SHA256, 7: RELEASE_SHA256_V7}
 MANIFEST_SCHEMA = 'a7cr-sd-lut-assets/1'
 MANIFEST_SCHEMA_V8 = 'a7cr-sd-lut-assets/2'
+MANIFEST_SCHEMA_ABSOLUTE = 'a7cr-sd-lut-assets/3'
 
 
 def _load_package(path):
@@ -59,9 +60,10 @@ def inspect(path, *, require_release=False):
                 icon['payload_offset'] += 128
     reencoded = build(doc.to_slots(), format_version=doc.format_version)
     if isinstance(package, NativeBIN):
-        reencoded = build_native(reencoded, package.native_recipes)
+        reencoded = build_native(reencoded, package.native_recipes, native_contract=package.native_contract)
     return {'schema': 'a7cr-sd-lut-inspection/2', 'ok': True, 'bytes': len(package.raw),
             'format_version': package.format_version, 'physical_icon_count': len(doc.icons),
+            'native_contract': package.native_contract if isinstance(package, NativeBIN) else None,
             'sha256': digest, 'matches_published_247_companion': digest == RELEASE_SHA256,
             'matches_published_249_companion': digest == RELEASE_SHA256_V7,
             'literal_reencoding_identical': reencoded == package.raw,
@@ -134,6 +136,8 @@ def export_assets(path, output, *, png=False):
                 'source_sha256': hashlib.sha256(package.raw).hexdigest(), 'slots': slots,
                 'asset_encoding': 'RAW: RGBA4444 little-endian u16; large 70x35 stride80; small 58x30 stride64. PNG: exact visible dimensions.',
                 'note': 'Names/codes and the pixels drawn in each asset are the author responsibility. No OCR or LUT brand verification. Exported v6 small views are deterministic derivatives.'}
+    if isinstance(package, NativeBIN) and package.native_contract == 2:
+        manifest.update(schema=MANIFEST_SCHEMA_ABSOLUTE, native_contract=2)
     manifest_path = output / 'manifest.json'
     _new_file(manifest_path, (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     return {'ok': True, 'manifest': str(manifest_path), 'format_version': package.format_version,
@@ -184,12 +188,16 @@ def build_manifest(manifest_path, output, *, format_version=None, quantize=False
         raise FormatError('output must be a new file')
     with manifest_path.open('r', encoding='utf-8') as stream:
         manifest = json.load(stream)
-    if not isinstance(manifest, dict) or manifest.get('schema') not in (MANIFEST_SCHEMA, MANIFEST_SCHEMA_V8):
+    if not isinstance(manifest, dict) or manifest.get('schema') not in (MANIFEST_SCHEMA, MANIFEST_SCHEMA_V8, MANIFEST_SCHEMA_ABSOLUTE):
         raise FormatError('unsupported asset manifest schema')
     version = manifest.get('format_version') if format_version is None else format_version
     if type(version) is not int or version not in (6, 7, 8):
         raise FormatError('manifest format_version must be 6, 7 or 8')
-    native_manifest = manifest['schema'] == MANIFEST_SCHEMA_V8
+    native_manifest = manifest['schema'] in (MANIFEST_SCHEMA_V8, MANIFEST_SCHEMA_ABSOLUTE)
+    contract = 2 if manifest['schema'] == MANIFEST_SCHEMA_ABSOLUTE else 1
+    if (contract == 2 and (type(manifest.get('native_contract')) is not int or manifest['native_contract'] != 2)
+            or contract == 1 and 'native_contract' in manifest):
+        raise FormatError('asset manifest native contract differs')
     if native_manifest != (version == 8):
         raise FormatError('Native manifests require v8; export/reset legacy assets explicitly before downgrading')
     entries = manifest.get('slots')
@@ -221,7 +229,7 @@ def build_manifest(manifest_path, output, *, format_version=None, quantize=False
         slots.append(slot)
     raw = build(slots, format_version=7 if version == 8 else version)
     if native_manifest:
-        raw = build_native(raw, recipes)
+        raw = build_native(raw, recipes, native_contract=contract)
     parse_package(raw)
     _new_file(output, raw)
     return {'ok': True, 'output': str(output), 'format_version': version,
@@ -257,7 +265,7 @@ def render_contact(path, output, *, scale=4):
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    commands = ('inspect', 'validate', 'export', 'build', 'render')
+    commands = ('inspect', 'validate', 'export', 'build', 'render', 'migrate-native')
     # Preserve the historical `inspect_sd_lut.py FILE --release` invocation.
     if args and args[0] not in commands and args[0] not in ('-h', '--help'):
         args.insert(0, 'inspect')
@@ -274,6 +282,8 @@ def main(argv=None):
     sub.add_argument('manifest', type=Path); sub.add_argument('output', type=Path)
     sub.add_argument('--format-version', type=int, choices=(6, 7, 8))
     sub.add_argument('--quantize', action='store_true', help='Allow PNG channel rounding to RGBA4444 instead of requiring exact multiples of 17')
+    sub = subs.add_parser('migrate-native', help='Explicit v8 revision-1 to absolute revision-2 migration; preserves numbers/assets but changes activation semantics')
+    sub.add_argument('file', type=Path); sub.add_argument('output', type=Path)
     sub = subs.add_parser('render', help='Render all 24 logical views to a new PNG (Pillow required)')
     sub.add_argument('file', type=Path); sub.add_argument('output', type=Path)
     sub.add_argument('--scale', type=int, default=4)
@@ -285,6 +295,10 @@ def main(argv=None):
             result = export_assets(options.file, options.output, png=options.png)
         elif options.command == 'build':
             result = build_manifest(options.manifest, options.output, format_version=options.format_version, quantize=options.quantize)
+        elif options.command == 'migrate-native':
+            raw, result = migrate_native_contract(_load_package(options.file).raw)
+            _new_file(options.output, raw)
+            result.update(ok=True, output=str(options.output))
         else:
             result = render_contact(options.file, options.output, scale=options.scale)
     except (OSError, ValueError, KeyError, TypeError) as exc:

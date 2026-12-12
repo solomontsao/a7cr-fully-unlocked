@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 COMMANDS = frozenset(("new", "inspect", "export", "native-import", "native-export",
-                      "clear-native", "strength", "copy", "swap", "convert", "model-check"))
+                      "clear-native", "strength", "copy", "swap", "convert", "model-check", "migrate-native"))
 
 
 def _slot(value):
@@ -30,6 +30,8 @@ def _parser():
     inspect = commands.add_parser("inspect"); inspect.add_argument("path", type=Path)
     export = commands.add_parser("export"); export.add_argument("project", type=Path); output(export)
     export.add_argument("--format", type=int, choices=(6, 7, 8))
+    migrate = commands.add_parser('migrate-native', help='显式将旧 v8 工程迁移到绝对配方契约；保留数值与残差，改变生效条件')
+    migrate.add_argument('project', type=Path); output(migrate)
     for name in ("native-import", "native-export", "clear-native", "strength", "convert"):
         command = commands.add_parser(name)
         command.add_argument("project", type=Path)
@@ -64,12 +66,16 @@ def execute(args):
     if args.command == "inspect":
         project = Project.from_bin(args.path) if args.path.suffix.lower() == ".bin" else Project.load(args.path)
         return {"ok": True, "format_version": project.format_version,
+                "native_contract": project.native_contract if project.format_version == 8 else None,
                 "native_slots": [i+1 for i, s in enumerate(project.slots) if s["base_native_recipe"] is not None],
                 "slots": [{"slot": i+1, "name": s["name"], "code": s["code"], "strength": s["strength"],
                            "table_sha256": hashlib.sha256(s["table"]).hexdigest(),
                            "native_active": s["native_recipe"] is not None} for i, s in enumerate(project.slots)],
                 "camera_io": False}
     project = Project.load(args.project)
+    if args.command == 'migrate-native':
+        migration = project.migrate_native_contract()
+        return {**project.save(args.output, overwrite=args.force), 'migration': migration}
     if args.command == "export":
         return project.export_bin(args.output, format_version=args.format, overwrite=args.force)
     if args.command == "native-import":

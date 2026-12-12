@@ -13,7 +13,10 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.1.0-rc1'
+VERSION = '1.1.0-rc2'
+WINDOWS_VERSION = (1, 1, 0, 2)
+MAC_SHORT_VERSION = '1.1.0'
+MAC_BUILD_VERSION = '1.1.2'
 APP_NAME = 'A7CR BIN Studio'
 TAG = 'bin-studio-v' + VERSION
 REPOSITORY = 'solomontsao/a7cr-fully-unlocked'
@@ -25,10 +28,13 @@ REQUIRED_GUI_CHECKS = {
     'native_recipe_imported', 'native_project_roundtrip_exact',
     'native_export_roundtrip_exact', 'legacy_export_rejected_native',
     'native_preview_scope_visible', 'native_full_strength_reset_restore',
+    'native_contract1_preserved', 'native_explicit_contract_migration',
+    'absolute_project_roundtrip_exact', 'absolute_export_roundtrip_exact',
+    'absolute_strength_reset_full_restore', 'absolute_legacy_downgrade_rejected',
 }
 RUNTIME_DISTRIBUTIONS = ('PySide6-Essentials', 'shiboken6', 'numpy', 'scipy', 'Pillow')
 DOCS = ('BIN-STUDIO.zh-CN.md', 'BIN-STUDIO-BUILD.zh-CN.md', 'BIN-STUDIO-LIMITATIONS.zh-CN.md',
-        'NATIVE-SD-BIN.zh-CN.md')
+        'NATIVE-SD-BIN.zh-CN.md', 'NATIVE-CONTRACT-MIGRATION.zh-CN.md')
 
 
 def require(condition, message):
@@ -97,9 +103,10 @@ def included_source(name):
             or name.startswith('tests/test_bin') and name.endswith('.py')
             or name.startswith('scripts/') and 'bin_studio' in Path(name).name
             or name.startswith(('docs/BIN-STUDIO', 'docs/validation/bin-studio/'))
-            or name == 'docs/NATIVE-SD-BIN.zh-CN.md'
+            or name in {'docs/NATIVE-SD-BIN.zh-CN.md', 'docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md'}
             or name in {'.github/workflows/bin-studio.yml', '.github/workflows/publish-bin-studio.yml', 'requirements-bin-studio.txt',
                         'requirements-bin-studio-build.txt', 'tools/sd_lut/a7cr6.py', 'tools/sd_lut/native_bin.py',
+                        'tools/sd_lut/cli.py', 'scripts/inspect_sd_lut.py',
                         'tools/sd_lut/__init__.py', 'tests/conftest.py', 'LICENSE', 'README.md', '.gitignore'})
 
 
@@ -115,7 +122,7 @@ def source_manifest():
     return result
 
 
-def junit_result(path):
+def junit_result(path, *, expected_test_files=None):
     root = ET.parse(path).getroot()
     suites = list(root.iter('testsuite'))
     require(suites and list(root.iter('testcase')), 'Empty test report')
@@ -124,7 +131,41 @@ def junit_result(path):
     require(result['tests'] > 0 and not any(result[k] for k in ('failures', 'errors', 'skipped')),
             'Required native tests failed, errored or skipped')
     result['xml_testcase_elements'] = len(list(root.iter('testcase')))
+    require(result['tests'] == result['xml_testcase_elements'], 'JUnit testcase count differs')
+    if expected_test_files is not None:
+        modules = {str(case.get('classname', '')) for case in root.iter('testcase')}
+        missing = []
+        for name in expected_test_files:
+            stem = Path(name).stem
+            if not any(value == stem or value.startswith(stem+'.')
+                       or value == 'tests.'+stem or value.startswith('tests.'+stem+'.')
+                       for value in modules):
+                missing.append(name)
+        require(not missing, 'Required source test modules are absent: '+', '.join(missing))
     return result
+
+
+def source_test_environment(environment=None):
+    """Do not inherit pytest selection, third-party plugins or optimization."""
+    result = dict(os.environ if environment is None else environment)
+    for name in ('PYTEST_ADDOPTS', 'PYTEST_PLUGINS', 'PYTHONOPTIMIZE', 'PYTHONPATH'):
+        result.pop(name, None)
+    result.update(QT_QPA_PLATFORM='offscreen', PYTHONUTF8='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
+    return result
+
+
+def windows_version_resource():
+    return f'''VSVersionInfo(
+  ffi=FixedFileInfo(filevers={WINDOWS_VERSION!r}, prodvers={WINDOWS_VERSION!r}, mask=0x3f, flags=2,
+                   OS=0x40004, fileType=1, subtype=0, date=(0,0)),
+  kids=[StringFileInfo([StringTable('040904B0', [
+    StringStruct('ProductName', {APP_NAME!r}),
+    StringStruct('FileDescription', 'A7CR six-slot BIN authoring tool'),
+    StringStruct('FileVersion', {VERSION!r}),
+    StringStruct('ProductVersion', {VERSION!r}),
+    StringStruct('OriginalFilename', 'A7CR BIN Studio.exe')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])])
+'''
 
 
 def pe_machine(path):

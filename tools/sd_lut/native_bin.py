@@ -11,7 +11,8 @@ import hashlib
 import struct
 import zlib
 
-from tools.native_recipe.schema import RECORD_SIZE, SLOT_COUNT, RecipeError, decode_recipe, encode_recipe
+from tools.native_recipe.schema import (RECORD_SIZE, SLOT_COUNT, CONTRACTS, RecipeError,
+    decode_recipe, encode_recipe, resolve_contract, migrate_to_absolute)
 from tools.sd_lut.a7cr6 import A7CR6, FILE_SIZE_V7, FormatError, MAGIC
 
 VERSION = 8
@@ -36,6 +37,7 @@ class NativeBIN:
     native_recipes: tuple
     active_mask: int
     format_version: int = VERSION
+    native_contract: int = 1
 
     @classmethod
     def parse(cls, data):
@@ -47,7 +49,7 @@ class NativeBIN:
         if struct.unpack_from("<I", raw, 24)[0] != zlib.crc32(raw[:24]):
             raise FormatError("v8 header CRC differs")
         header = struct.unpack_from("<7I", raw, 28)
-        if header[:6] != (HEADER_SIZE, LEGACY_OFFSET, FILE_SIZE_V7, NATIVE_OFFSET, NATIVE_SIZE, 1):
+        if header[:5] != (HEADER_SIZE, LEGACY_OFFSET, FILE_SIZE_V7, NATIVE_OFFSET, NATIVE_SIZE) or header[5] not in CONTRACTS:
             raise FormatError("v8 section layout differs")
         mask = header[6]
         if mask > 63 or any(raw[56:64]) or any(raw[96:128]):
@@ -61,14 +63,15 @@ class NativeBIN:
             raise FormatError("v8 must contain a complete v7 asset package")
         try:
             recipes = tuple(decode_recipe(raw[NATIVE_OFFSET+i*RECORD_SIZE:NATIVE_OFFSET+(i+1)*RECORD_SIZE]) for i in range(6))
+            resolve_contract(recipes, header[5])
         except RecipeError as exc:
             raise FormatError("v8 native recipe: " + str(exc)) from exc
         if mask != sum((recipe is not None) << i for i, recipe in enumerate(recipes)):
             raise FormatError("v8 native mask differs from its records")
-        return cls(raw, legacy, recipes, mask)
+        return cls(raw, legacy, recipes, mask, VERSION, header[5])
 
 
-def build(legacy_v7, native_recipes):
+def build(legacy_v7, native_recipes, *, native_contract=None):
     """Build a complete package. None means reset that slot to native stages."""
     legacy = A7CR6.parse(legacy_v7)
     if legacy.format_version != 7:
@@ -76,6 +79,7 @@ def build(legacy_v7, native_recipes):
     if type(native_recipes) not in (list, tuple) or len(native_recipes) != 6:
         raise FormatError("v8 requires six explicit native recipe/reset entries")
     try:
+        native_contract = resolve_contract(native_recipes, native_contract)
         records = [encode_recipe(recipe) for recipe in native_recipes]
     except RecipeError as exc:
         raise FormatError("v8 native recipe: " + str(exc)) from exc
@@ -83,13 +87,32 @@ def build(legacy_v7, native_recipes):
     struct.pack_into("<8s4I", out, 0, MAGIC, VERSION, 6, 1215, FILE_SIZE)
     struct.pack_into("<I", out, 24, zlib.crc32(out[:24]))
     mask = sum((recipe is not None) << i for i, recipe in enumerate(native_recipes))
-    struct.pack_into("<7I", out, 28, HEADER_SIZE, LEGACY_OFFSET, FILE_SIZE_V7, NATIVE_OFFSET, NATIVE_SIZE, 1, mask)
+    struct.pack_into("<7I", out, 28, HEADER_SIZE, LEGACY_OFFSET, FILE_SIZE_V7, NATIVE_OFFSET, NATIVE_SIZE, native_contract, mask)
     out[LEGACY_OFFSET:LEGACY_OFFSET + FILE_SIZE_V7] = legacy.raw
     out[NATIVE_OFFSET:] = b"".join(records)
     out[64:96] = _digest(out)
     raw = bytes(out)
     NativeBIN.parse(raw)
     return raw
+
+
+def migrate_native_contract(raw):
+    """Explicit v8 revision-1 to revision-2 conversion, with an audit receipt."""
+    source = NativeBIN.parse(raw)
+    if source.native_contract != 1:
+        raise FormatError('native migration requires an existing v8 revision-1 package')
+    recipes = tuple(migrate_to_absolute(value) for value in source.native_recipes)
+    target = build(source.legacy.raw, recipes, native_contract=2)
+    report = dict(schema='a7cr-native-contract-migration/1',
+        source_sha256=hashlib.sha256(source.raw).hexdigest(),
+        target_sha256=hashlib.sha256(target).hexdigest(),
+        source_contract=1, target_contract=2,
+        source_abi_sha256=CONTRACTS[1][2], target_abi_sha256=CONTRACTS[2][2],
+        active_mask=source.active_mask, authored_numbers_preserved=True,
+        residuals_labels_icons_byte_identical=True,
+        semantics_change='Revision 2 uses authored absolute coefficients without requiring equality with the live native basis; native dynamic matrix row sums and actual CC1 adjustments remain in use. All components and residual require one complete owner/epoch generation.',
+        camera_io=False, capability_descriptor_issued=False, hardware_acceptance='pending')
+    return target, report
 
 
 def parse_package(raw):

@@ -1,6 +1,7 @@
 """Publish reviewed native BIN Studio artifacts; no rebuilding, tag moves or asset overwrite."""
 from __future__ import annotations
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -53,7 +54,7 @@ def unpack_distribution(archive, output, label):
     return checksums
 
 
-def inspect_native_payload(archive, frozen):
+def inspect_native_payload(archive, frozen, *, prefix='package/frozen/中文 self-test output/'):
     """Reparse archive bytes independently of its self-reported success fields.
 
     Uses only standard-library project/codec modules, including on the Linux
@@ -61,7 +62,6 @@ def inspect_native_payload(archive, frozen):
     """
     from bin_studio.project import Project, MAX_PROJECT_BYTES
     from tools.sd_lut.native_bin import NativeBIN, FILE_SIZE
-    prefix = 'package/frozen/中文 self-test output/'
     binary_name = prefix + 'native-A7CR6.BIN'
     project_name = prefix + 'native-project.a7crproject'
     require(archive.getinfo(binary_name).file_size == FILE_SIZE
@@ -69,7 +69,7 @@ def inspect_native_payload(archive, frozen):
             'Native archive payload sizes differ from the supported formats')
     binary, project_bytes = archive.read(binary_name), archive.read(project_name)
     parsed = NativeBIN.parse(binary)
-    require(parsed.active_mask != 0 and parsed.active_mask == frozen['native_active_mask']
+    require(parsed.native_contract == 1 and parsed.active_mask != 0 and parsed.active_mask == frozen['native_active_mask']
             and hashlib.sha256(binary).hexdigest() == frozen['native_export_sha256'],
             'Native archive BIN differs from the frozen output identity')
     project = Project._from_project_bytes(project_bytes)
@@ -85,6 +85,66 @@ def inspect_native_payload(archive, frozen):
             'bin_sha256': hashlib.sha256(binary).hexdigest(),
             'project_sha256': hashlib.sha256(project_bytes).hexdigest(),
             'project_roundtrip_byte_exact': True, 'legacy_export_rejected': True}
+
+
+def inspect_absolute_payload(archive, frozen, *, prefix='package/frozen/中文 self-test output/'):
+    """Validate revision 2 from archive bytes, with no Qt or native package import."""
+    from bin_studio.project import Project, MAX_PROJECT_BYTES
+    from tools.sd_lut.native_bin import NativeBIN, FILE_SIZE, migrate_native_contract
+    def read(name, limit, exact=False):
+        size = archive.getinfo(prefix+name).file_size
+        require(size == limit if exact else 0 < size <= limit,
+                'Absolute archive payload size differs: '+name)
+        return archive.read(prefix+name)
+    original = read('native-A7CR6.BIN', FILE_SIZE, True)
+    expected, receipt = migrate_native_contract(original)
+    binary = read('absolute-A7CR6.BIN', FILE_SIZE, True)
+    require(binary == expected, 'Absolute archive BIN is not the exact explicit revision 1 migration')
+    require(json.loads(read('native-migration.json', 65536)) == receipt,
+            'Absolute archive migration receipt differs from the actual BINs')
+    project_bytes = read('absolute-project.a7crproject', MAX_PROJECT_BYTES)
+    project = Project._from_project_bytes(project_bytes)
+    previous = Project._from_project_bytes(read('native-project.a7crproject', MAX_PROJECT_BYTES))
+    previous.migrate_native_contract()
+    require(project.native_contract == 2 and project.to_bin() == binary and project.slots == previous.slots,
+            'Absolute archive project changed its contract, base targets, assets or strength')
+    require(project.slots[0]['base_native_recipe'] is not None,
+            'Absolute archive lacks its native strength target')
+    endpoints = {}
+    for label, strength in (('reset', 0), ('full', 1)):
+        changed = copy.deepcopy(project)
+        changed.set_strength(0, strength)
+        raw = read('absolute-'+label+'-A7CR6.BIN', FILE_SIZE, True)
+        require(changed.to_bin() == raw and NativeBIN.parse(raw).native_contract == 2,
+                'Absolute archive strength endpoint differs: '+label)
+        if strength == 0:
+            require(changed.slots[0]['native_recipe'] is None and changed.slots[0]['table'] == bytes(1215),
+                    'Absolute archive zero strength failed to clear both components')
+        else:
+            require(NativeBIN.parse(raw).native_recipes[0] == project.slots[0]['base_native_recipe'],
+                    'Absolute archive full strength differs from its imported native integers')
+        for version in (6, 7):
+            try:
+                changed.to_bin(format_version=version)
+            except ValueError:
+                pass
+            else:
+                raise ValueError('Absolute archive project permits a legacy downgrade')
+        endpoints[label] = hashlib.sha256(raw).hexdigest()
+    binary_sha = hashlib.sha256(binary).hexdigest()
+    require(frozen.get('absolute_native_contract') == 2
+            and frozen.get('absolute_export_sha256') == binary_sha
+            and frozen.get('absolute_endpoint_sha256') == endpoints
+            and all(frozen.get(key) is True for key in ('absolute_migration_byte_exact',
+                'absolute_project_roundtrip_byte_exact', 'absolute_strength_endpoints_verified',
+                'absolute_legacy_downgrade_rejected'))
+            and frozen.get('capability_descriptor_issued') is False,
+            'Absolute archive identity differs from the frozen report')
+    return {'independently_reparsed': True, 'native_contract': 2, 'bytes': len(binary),
+            'bin_sha256': binary_sha, 'project_sha256': hashlib.sha256(project_bytes).hexdigest(),
+            'migration_receipt_exact': True, 'project_roundtrip_byte_exact': True,
+            'strength_endpoint_sha256': endpoints, 'legacy_downgrade_rejected': True,
+            'capability_descriptor_issued': False}
 
 
 def inspect_native(folder, label, commit, git_tree):
@@ -103,7 +163,19 @@ def inspect_native(folder, label, commit, git_tree):
         require(suites and list(tree.iter('testcase')), 'Empty source test evidence')
         counts = {k:sum(int(s.get(k,'0')) for s in suites) for k in ('tests','failures','errors','skipped')}
         require(counts['tests']>0 and not any(counts[k] for k in ('failures','errors','skipped')), 'Native test failure or skip')
+        require(counts['tests'] == len(list(tree.iter('testcase'))), 'JUnit testcase count differs')
         require(all(provenance['tests'][k] == counts[k] for k in counts), 'JUnit and provenance disagree')
+        expected_tests = sorted(name for name in git_tree
+                                if name.startswith('tests/test_bin') and name.endswith('.py'))
+        modules = {str(case.get('classname', '')) for case in tree.iter('testcase')}
+        require(expected_tests and provenance['test_files'] == expected_tests
+                and all(any(value == Path(name).stem or value.startswith(Path(name).stem+'.')
+                            or value == 'tests.'+Path(name).stem
+                            or value.startswith('tests.'+Path(name).stem+'.') for value in modules)
+                        for name in expected_tests)
+                and all(provenance.get(key) is True for key in ('source_stable',
+                    'source_test_scope_verified', 'external_pytest_plugins_disabled')),
+                'Native source test scope or source stability is incomplete')
         package = record('package/result.json'); frozen = record('package/frozen/result.json')
         require(package['ok'] is True and package['source_commit'] == commit and package['source_dirty'] is False and package['platform']==label,
                 'Actual frozen package evidence differs')
@@ -129,6 +201,7 @@ def inspect_native(folder, label, commit, git_tree):
                 and hashlib.sha256(z.read(native_path)).hexdigest()==frozen.get('native_export_sha256'),
                 'Frozen native files are missing or differ from the independently inspected BIN')
         native_payload = inspect_native_payload(z, frozen)
+        absolute_payload = inspect_absolute_payload(z, frozen)
         if label == 'macOS-arm64':
             require(package['dmg_verified'] is True and package['dmg_application_byte_exact'] is True,
                     'Mounted DMG has not been compared with the tested application')
@@ -139,6 +212,17 @@ def inspect_native(folder, label, commit, git_tree):
                         'user_file_preserved','registry_and_shortcuts_removed','actual_uninstaller_process_waited',
                         'registered_installation_elsewhere_rejected','existing_installation_records_preserved')),
                     'Actual Windows installation or uninstallation failed')
+            installed_frozen = record('installer/installed-frozen/result.json')
+            require(installed['installed_frozen_workflow'] == installed_frozen
+                    and all(installed_frozen.get(key) == frozen[key] for key in ('ok', 'frozen',
+                        'qt_platform', 'build_info', 'gui_checks', 'project_roundtrip_byte_exact',
+                        'existing_output_preserved', 'existing_output_exit_code',
+                        'empty_cwd_and_clean_environment')),
+                    'Installed frozen workflow differs from the verified package')
+            installed_prefix = 'installer/installed-frozen/中文 self-test output/'
+            require(inspect_native_payload(z, installed_frozen, prefix=installed_prefix) == native_payload
+                    and inspect_absolute_payload(z, installed_frozen, prefix=installed_prefix) == absolute_payload,
+                    'Installed native/absolute payloads differ from the portable package')
             package_files=record('package/package-manifest.json')
             with zipfile.ZipFile(folder/(prefix+'-portable.zip')) as portable:
                 actual=safe_members(portable)
@@ -158,6 +242,7 @@ def inspect_native(folder, label, commit, git_tree):
                         'Source archive differs from fixed Git commit: '+name)
     return {'source_tree':source_tree,'tests':counts,'pytest_summary':provenance['pytest_summary'],
             'native_payload_verification': native_payload,
+            'absolute_payload_verification': absolute_payload,
             'test_files':provenance['test_files'],'package':package,'frozen':frozen}
 
 
@@ -218,7 +303,7 @@ def publish(request, output):
         actual = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
         require(actual == blob, 'Publication helper differs from native tested source: '+name)
     artifacts=api(f'actions/runs/{run_id}/artifacts?per_page=100')['artifacts']
-    previous={tag:existing_identity(tag) for tag in ('firmware-v2.51','v1.1.0-rc4')}
+    previous={tag:existing_identity(tag) for tag in ('firmware-v2.51','v1.1.0-rc4', 'bin-studio-v1.1.0-rc1')}
     require(not any(r['tag_name']==TAG for r in api('releases?per_page=100')), 'Existing release is preserved')
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     combined=output/'release';combined.mkdir();native={};trees=[]

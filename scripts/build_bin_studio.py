@@ -70,7 +70,7 @@ coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name={name!r})
     if is_mac:
         spec += f'''app = BUNDLE(coll, name={name + '.app'!r}, icon={str(icon)!r},
              bundle_identifier='local.a7cr.binstudio',
-             info_plist={{'CFBundleShortVersionString': '1.1.0', 'CFBundleVersion': '1.1.0',
+             info_plist={{'CFBundleShortVersionString': {MAC_SHORT_VERSION!r}, 'CFBundleVersion': {MAC_BUILD_VERSION!r},
                           'A7CRBINStudioVersion': {VERSION!r}, 'LSMinimumSystemVersion': '14.0',
                           'NSHighResolutionCapable': True,
                           'LSApplicationCategoryType': 'public.app-category.photography'}})
@@ -96,6 +96,7 @@ def build(args):
     is_mac = sys.platform == 'darwin'
     require(is_mac or sys.platform == 'win32', 'Use native macOS or Windows to build this release')
     require(sys.version_info[:2] == (3,12), 'The locked build uses CPython 3.12')
+    require(sys.flags.optimize == 0, 'Do not build with Python optimization enabled')
     require(platform.machine() == 'arm64' if is_mac else platform.machine().lower() in ('amd64', 'x86_64'),
             'Use native Apple Silicon or Windows x64, not cross-compilation')
     if not is_mac:
@@ -106,6 +107,7 @@ def build(args):
     from bin_studio import __version__
     require(__version__ == VERSION, 'Build and application versions differ')
     commit, dirty = source_identity(args.allow_dirty)
+    source_before = source_manifest()
     out = Path(args.output).resolve(); out.mkdir(parents=True, exist_ok=False)
     evidence = out / 'validation'; evidence.mkdir()
     scratch = out / 'scratch'; scratch.mkdir()
@@ -125,24 +127,16 @@ def build(args):
     command([sys.executable, '-m', 'pip', 'freeze'], evidence, 'dependencies')
     test_files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'tests').glob('test_bin*.py'))
     require(len(test_files) >= 3, 'Conversion, project, GUI and delivery tests must be present')
-    test_env = dict(os.environ, QT_QPA_PLATFORM='offscreen', PYTHONUTF8='1')
+    require(set(test_files) <= set(source_before), 'Every source test must be tracked in the source snapshot')
+    test_env = source_test_environment()
     tests = command([sys.executable, '-m', 'pytest', '-q', *test_files, '--junitxml', evidence / 'pytest.xml'],
                     evidence, 'tests', timeout=1800, env=test_env)
-    test_result = junit_result(evidence / 'pytest.xml')
+    test_result = junit_result(evidence / 'pytest.xml', expected_test_files=test_files)
+    require(source_manifest() == source_before, 'Source changed while source tests were running')
     pytest_summary = next((line for line in reversed(tests.stdout.decode('utf-8', errors='replace').splitlines())
                            if ' passed' in line), '')
     if not is_mac:
-        (resources / 'windows-version.txt').write_text('''VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1,1,0,1), prodvers=(1,1,0,1), mask=0x3f, flags=2,
-                   OS=0x40004, fileType=1, subtype=0, date=(0,0)),
-  kids=[StringFileInfo([StringTable('040904B0', [
-    StringStruct('ProductName', 'A7CR BIN Studio'),
-    StringStruct('FileDescription', 'A7CR six-slot BIN authoring tool'),
-    StringStruct('FileVersion', '1.1.0-rc1'),
-    StringStruct('ProductVersion', '1.1.0-rc1'),
-    StringStruct('OriginalFilename', 'A7CR BIN Studio.exe')])]),
-    VarFileInfo([VarStruct('Translation', [1033, 1200])])])
-''', encoding='utf-8')
+        (resources / 'windows-version.txt').write_text(windows_version_resource(), encoding='utf-8')
     icon = create_icon(resources)
     spec = write_spec(scratch, resources, icon, is_mac)
     command([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--distpath', out / 'frozen',
@@ -173,13 +167,19 @@ def build(args):
         setup = dist / (prefix + '-Setup.exe')
         command([args.makensis, '/INPUTCHARSET', 'UTF8', '/V3', f'/DINSTALL_MANIFEST={installation}',
                  f'/DDELETE_MANIFEST={deletion}', f'/DOUTPUT_FILE={setup}', f'/DICON_FILE={icon}',
+                 f'/DAPP_VERSION={VERSION}', '/DPRODUCT_VERSION='+'.'.join(map(str, WINDOWS_VERSION)),
                  ROOT / 'scripts/bin_studio_installer.nsi'], evidence, 'nsis', timeout=900)
         require(pe_machine(setup) in (0x14c, 0x8664), 'Installer is not a Windows executable')
         from verify_bin_studio_install import verify_install
         installer_report = verify_install(setup, app, evidence / 'installer', source_commit=commit)
     tree = source_manifest()
+    require(tree == source_before, 'Source changed during frozen build/package verification')
+    final_commit, final_dirty = source_identity(args.allow_dirty)
+    require((final_commit, final_dirty) == (commit, dirty), 'Git source identity changed during build')
     provenance = {**info, 'source_tree': tree, 'test_files': test_files, 'tests': test_result,
-                  'pytest_summary': pytest_summary, 'camera_io': False, 'hardware_acceptance': 'pending'}
+                  'pytest_summary': pytest_summary, 'source_stable': True,
+                  'source_test_scope_verified': True, 'external_pytest_plugins_disabled': True,
+                  'camera_io': False, 'hardware_acceptance': 'pending'}
     save(evidence / 'provenance.json', provenance)
     save(evidence / 'result.json', {'ok': True, **info, 'tests': test_result, 'pytest_summary': pytest_summary,
          'package_verification': verified, 'installer_verification': installer_report,

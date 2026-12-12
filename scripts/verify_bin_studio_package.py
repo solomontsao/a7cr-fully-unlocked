@@ -1,6 +1,7 @@
 """Execute and inspect the frozen BIN Studio package without camera access."""
 from __future__ import annotations
 import argparse
+import copy
 import json
 import os
 from pathlib import Path
@@ -10,11 +11,11 @@ import subprocess
 import sys
 import tempfile
 
-from bin_studio_release import (APP_NAME, VERSION, REQUIRED_GUI_CHECKS, ROOT,
+from bin_studio_release import (APP_NAME, VERSION, MAC_SHORT_VERSION, MAC_BUILD_VERSION, REQUIRED_GUI_CHECKS, ROOT,
                                command, digest, pe_machine, require, save, snapshot)
 sys.path.insert(0, str(ROOT))
 from tools.sd_lut.a7cr6 import A7CR6
-from tools.sd_lut.native_bin import NativeBIN, FILE_SIZE as NATIVE_FILE_SIZE
+from tools.sd_lut.native_bin import NativeBIN, FILE_SIZE as NATIVE_FILE_SIZE, migrate_native_contract
 from bin_studio.project import Project
 from PIL import Image
 
@@ -29,7 +30,7 @@ def verify_native_outputs(output):
     binary = output / 'native-A7CR6.BIN'
     data = binary.read_bytes()
     parsed = NativeBIN.parse(data)
-    require(parsed.format_version == 8 and len(data) == NATIVE_FILE_SIZE
+    require(parsed.format_version == 8 and parsed.native_contract == 1 and len(data) == NATIVE_FILE_SIZE
             and parsed.active_mask != 0 and len(parsed.native_recipes) == 6
             and len(parsed.legacy.tables) == 6 and len(parsed.legacy.icons) == 24,
             'Frozen native output lacks a complete active recipe and residual payload')
@@ -46,6 +47,49 @@ def verify_native_outputs(output):
             'native_export_sha256': digest(binary), 'native_active_mask': parsed.active_mask,
             'native_project_roundtrip_byte_exact': True,
             'native_legacy_downgrade_rejected': True}
+
+
+def verify_absolute_outputs(output):
+    """Recompute migration and both strength endpoints from actual app files."""
+    output = Path(output)
+    original = (output/'native-A7CR6.BIN').read_bytes()
+    expected, migration = migrate_native_contract(original)
+    binary = output/'absolute-A7CR6.BIN'
+    data = binary.read_bytes()
+    require(data == expected, 'Frozen absolute output changed values/assets or did not migrate its old v8')
+    require(json.loads((output/'native-migration.json').read_text(encoding='utf-8')) == migration,
+            'Frozen migration receipt differs from the actual old/new BIN pair')
+    project = Project.load(output/'absolute-project.a7crproject')
+    require(project.native_contract == 2 and project.to_bin() == data,
+            'Frozen absolute project lost its contract or changed its BIN')
+    previous = Project.load(output/'native-project.a7crproject')
+    previous.migrate_native_contract()
+    require(previous.slots == project.slots,
+            'Frozen absolute project changed base recipes, assets or strength during migration')
+    require(project.slots[0]['base_native_recipe'] is not None, 'The absolute strength fixture must have a native target')
+    hashes = {}
+    for label, strength in [('reset', 0), ('full', 1)]:
+        changed = copy.deepcopy(project)
+        changed.set_strength(0, strength)
+        target = output/('absolute-'+label+'-A7CR6.BIN')
+        raw = target.read_bytes()
+        require(changed.to_bin() == raw and NativeBIN.parse(raw).native_contract == 2,
+                'Frozen absolute strength endpoint or its explicit contract differs')
+        if not strength:
+            require(changed.slots[0]['native_recipe'] is None and changed.slots[0]['table'] == bytes(1215),
+                    'Zero strength did not reset the recipe and residual together')
+        else:
+            require(NativeBIN.parse(raw).native_recipes[0] == project.slots[0]['base_native_recipe'],
+                    'Full strength differs from the complete imported target integers')
+        for version in (6, 7):
+            try: changed.to_bin(format_version=version)
+            except ValueError: pass
+            else: raise ValueError('Legacy export discarded an absolute target, including at zero strength')
+        hashes[label] = digest(target)
+    return {'absolute_native_contract': 2, 'absolute_export_sha256': digest(binary),
+            'absolute_migration_byte_exact': True, 'absolute_project_roundtrip_byte_exact': True,
+            'absolute_strength_endpoints_verified': True, 'absolute_endpoint_sha256': hashes,
+            'absolute_legacy_downgrade_rejected': True, 'capability_descriptor_issued': False}
 
 
 def run_frozen(executable, evidence, *, platform_name, source_commit, source_dirty=False):
@@ -78,7 +122,7 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
                 'Frozen app output is not a strict six-slot, four-view BIN')
         restored = Project.load(output / 'project.a7crproject')
         require(restored.to_bin(format_version=7) == data, 'Saved project and frozen BIN differ')
-        native = verify_native_outputs(output)
+        native = {**verify_native_outputs(output), **verify_absolute_outputs(output)}
         with Image.open(output / 'gui.png') as screenshot:
             screenshot.load()
             require(screenshot.width >= 900 and screenshot.height >= 500, 'GUI screenshot is too small')
@@ -172,7 +216,9 @@ def verify(app, output, *, source_commit, dmg=None):
     if is_mac:
         plist = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
         require(plist.get('CFBundleIdentifier') == 'local.a7cr.binstudio'
-                and plist.get('A7CRBINStudioVersion') == VERSION, 'Bundle identity differs')
+                and plist.get('A7CRBINStudioVersion') == VERSION
+                and plist.get('CFBundleShortVersionString') == MAC_SHORT_VERSION
+                and plist.get('CFBundleVersion') == MAC_BUILD_VERSION, 'Bundle identity differs')
         command(['/usr/bin/codesign', '--verify', '--deep', '--strict', app], output, 'signature-verify')
         signature = command(['/usr/bin/codesign', '--display', '--verbose=4', app], output, 'signature-display')
         require(b'Signature=adhoc' in signature.stderr, 'Expected explicit ad-hoc signature')

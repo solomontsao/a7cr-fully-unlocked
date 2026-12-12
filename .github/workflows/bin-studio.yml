@@ -1,7 +1,7 @@
 name: BIN Studio native build
 on:
   push:
-    branches: [feat/bin-studio-100, feat/native-recipe-bin]
+    branches: [feat/bin-studio-100, feat/native-recipe-bin, feat/native-bin-rc2]
   workflow_dispatch:
 permissions:
   contents: read

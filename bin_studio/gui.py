@@ -214,6 +214,7 @@ class StudioWindow(QMainWindow):
             ('save_as', '项目另存为…', QKeySequence.StandardKey.SaveAs, lambda: self.save_project_dialog(force_as=True)),
             ('import_bin', '从现有 BIN 建立项目…', None, self.import_bin_dialog),
             ('export', '导出六槽 BIN…', QKeySequence('Ctrl+E'), self.export_bin_dialog),
+            ('migrate_native', '迁移旧 v8 原生配方契约…', None, self.migrate_native_contract_dialog),
         ]:
             action = QAction(text, self)
             if shortcut is not None:
@@ -404,6 +405,11 @@ class StudioWindow(QMainWindow):
         self.native_status_label.setText(('本槽含 Gamma / CC1 / 矩阵配方；v8 当前仅用于离线编辑与校验。\n'
                                           '现有 2.53 固件使用 v6/v7。\n' + PREVIEW_SCOPE)
                                          if has_native else '当前槽位使用原生基底与残差色表；尚未导入原生配方。')
+        if self.project.format_version == 8:
+            contract = ('旧原生契约 revision 1：使用新绝对运行链前须显式迁移。'
+                        if self.project.native_contract == 1 else
+                        '绝对配方契约 revision 2：完整固件运行链仍待验收。')
+            self.native_status_label.setText(self.native_status_label.text()+'\n'+contract)
         self.native_export_button.setEnabled(has_native and self.worker is None)
         self.native_clear_button.setEnabled(has_native and self.worker is None)
         for i,(key,widget) in enumerate(zip(ICON_KEYS,self.icon_labels)):
@@ -497,6 +503,32 @@ class StudioWindow(QMainWindow):
     def import_native_dialog(self):
         path, _ = QFileDialog.getOpenFileName(self, '导入原生配方或完整原生槽位', '', '原生配方 (*.json)')
         return self.import_native_recipe(path) if path else False
+
+    def migrate_native_contract_dialog(self):
+        if self.worker is not None: return False
+        if self.project.format_version != 8 or self.project.native_contract != 1:
+            self._message('仅旧 v8 revision 1 工程需要此迁移。', True); return False
+        if not self.dialogs: return False
+        choice = QMessageBox.question(self, '显式迁移原生契约',
+            '迁移会保留六槽配方整数、残差、图标与强度，取消运行时基底必须等于作者基底的条件。'
+            '\n新契约保留原生动态行和及用户调节，颜色结果可能与旧条件不同。'
+            '\n旧工具会拒绝新契约；本操作不代表新固件已获验收。继续迁移当前工程？',
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel)
+        return self.apply_native_contract_migration() if choice == QMessageBox.StandardButton.Yes else False
+
+    def apply_native_contract_migration(self):
+        if self.worker is not None: return False
+        try:
+            candidate = copy.deepcopy(self.project)
+            report = candidate.migrate_native_contract()
+        except Exception as exc:
+            self._message(f'契约未迁移，原工程已保留：{exc}', True); return False
+        self.project = candidate
+        self.last_migration_report = report
+        self._mark_dirty(); self._refresh_slots(); self._refresh_current()
+        self._message('已显式迁移到绝对配方契约 revision 2；建议另存新工程以保留旧版。')
+        return True
 
     def import_native_recipe(self, path):
         if self.worker is not None: return False
@@ -885,11 +917,42 @@ def run_self_test(output):
                   == [s['native_recipe'] for s in native_slots])
         check('native_preview_scope_visible', '原生配方预览待标定' in window.photo_labels[1].text()
               and window.photo_labels[1].pixmap().isNull())
+        check('native_contract1_preserved', NativeBIN.parse(native_export.read_bytes()).native_contract == 1)
+        check('native_explicit_contract_migration', window.apply_native_contract_migration()
+              and window.project.native_contract == 2)
+        (output/'native-migration.json').write_text(json.dumps(window.last_migration_report, indent=2)+'\n', encoding='utf-8')
+        absolute_slots = window.project.slots
+        absolute_project = output/'absolute-project.a7crproject'
+        check('absolute_project_roundtrip_exact', window.save_project(absolute_project)
+              and window.open_project(absolute_project) and window.project.slots == absolute_slots
+              and window.project.native_contract == 2)
+        absolute_export = output/'absolute-A7CR6.BIN'
+        check('absolute_export_roundtrip_exact', window.export_bin(absolute_export)
+              and NativeBIN.parse(absolute_export.read_bytes()).native_contract == 2)
+        window.strength_spin.setValue(0); QApplication.processEvents()
+        reset_export = output/'absolute-reset-A7CR6.BIN'
+        reset_ok = (window.export_bin(reset_export)
+                    and window.project.slots[0]['native_recipe'] is None
+                    and window.project.slots[0]['table'] == bytes(1215)
+                    and NativeBIN.parse(reset_export.read_bytes()).native_contract == 2)
+        window.strength_spin.setValue(100); QApplication.processEvents()
+        full_export = output/'absolute-full-A7CR6.BIN'
+        check('absolute_strength_reset_full_restore', reset_ok and window.export_bin(full_export)
+              and window.project.slots[0]['native_recipe'] == window.project.slots[0]['base_native_recipe'])
+        window.format_combo.setCurrentIndex(window.format_combo.findData(7))
+        rejected = output/'absolute-invalid-v7.BIN'
+        check('absolute_legacy_downgrade_rejected', not window.export_bin(rejected) and not rejected.exists())
+        window.format_combo.setCurrentIndex(window.format_combo.findData(8))
+        window.strength_spin.setValue(50); QApplication.processEvents()
         screenshot=output/'gui.png';check('screenshot_saved',window.grab().save(str(screenshot),'PNG') and screenshot.stat().st_size>1000)
         result.update(ok=True,export_path=str(exported.resolve()),project_path=str(project.resolve()),export_sha256=hashlib.sha256(exported.read_bytes()).hexdigest())
         result.update(native_export_path=str(native_export.resolve()), native_project_path=str(native_project.resolve()),
                       native_export_sha256=hashlib.sha256(native_export.read_bytes()).hexdigest(),
                       native_model_available=False, native_model_scope='No verified A7CR full-stage pixel renderer; no native preview or joint fitting claimed')
+        result.update(absolute_export_path=str(absolute_export.resolve()),
+                      absolute_project_path=str(absolute_project.resolve()),
+                      absolute_export_sha256=hashlib.sha256(absolute_export.read_bytes()).hexdigest(),
+                      native_contracts_exercised=[1,2])
         info=Path(__file__).with_name('build-info.json')
         if info.is_file():result['build_info']=json.loads(info.read_text())
     except Exception as exc:

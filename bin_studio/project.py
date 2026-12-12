@@ -23,6 +23,7 @@ from tools.sd_lut.a7cr6 import (
 )
 
 SCHEMA = "a7cr-bin-studio-project/2"
+ABSOLUTE_SCHEMA = "a7cr-bin-studio-project/3"
 LEGACY_SCHEMA = "a7cr-bin-studio-project/1"
 MAX_PROJECT_BYTES = 4 * 1024 * 1024
 MAX_METADATA_BYTES = 128 * 1024
@@ -227,7 +228,7 @@ def _no_duplicate_keys(pairs):
 class Project:
     """A complete project remains editable after source LUT files are moved."""
 
-    def __init__(self, slots, *, format_version=7, title="My six looks"):
+    def __init__(self, slots, *, format_version=7, title="My six looks", native_contract=None):
         if type(format_version) is not int or format_version not in (6, 7, 8):
             raise ProjectError("BIN 格式版本须为 6、7 或 8")
         if not isinstance(title, str) or not 1 <= len(title) <= 128:
@@ -235,6 +236,8 @@ class Project:
         if len(slots) != 6:
             raise ProjectError("项目必须包含恰好六个槽位")
         self._slots = [_slot(s, i) for i, s in enumerate(slots)]
+        from tools.native_recipe.schema import resolve_contract
+        self.native_contract = resolve_contract([s['base_native_recipe'] for s in self._slots], native_contract)
         self.format_version = format_version
         self.title = title
         self.path = None
@@ -267,19 +270,21 @@ class Project:
             parsed = A7CR6.parse(raw)
             recipes = [None] * 6
             version = parsed.format_version
+            contract = 1
         else:
             from tools.sd_lut.native_bin import NativeBIN
             native = NativeBIN.parse(raw)
             parsed = native.legacy
             recipes = native.native_recipes
             version = 8
+            contract = native.native_contract
         slots = parsed.to_slots()
         for slot, recipe in zip(slots, recipes):
             slot.update(base_table=slot["table"], strength=1.0, icon_origin="imported",
                         native_recipe=recipe, base_native_recipe=recipe,
                         source={"kind": kind, "filename": filename, "sha256": _sha(raw)},
                         report={"kind": kind, "note": "保留原色表与图像；原图片文字未做 OCR 校验"})
-        return cls(slots, format_version=version)
+        return cls(slots, format_version=version, native_contract=contract)
 
     @classmethod
     def from_bin(cls, path):
@@ -288,7 +293,13 @@ class Project:
     def _replace(self, index, value):
         index = _index(index)
         checked = _slot(value, index)
+        from tools.native_recipe.schema import resolve_contract
+        prospective = self._slots[:]
+        prospective[index] = checked
+        recipes = [s['base_native_recipe'] for s in prospective]
+        contract = resolve_contract(recipes, None if any(r is not None for r in recipes) else self.native_contract)
         self._slots[index] = checked
+        self.native_contract = contract
         if checked["base_native_recipe"] is not None:
             self.format_version = 8
         self.revision += 1
@@ -389,17 +400,38 @@ class Project:
         if version == 8:
             from tools.sd_lut.native_bin import NativeBIN, build as build_native
             recipes = [s["native_recipe"] for s in self._slots]
-            raw = build_native(raw, recipes)
+            raw = build_native(raw, recipes, native_contract=self.native_contract)
             native = NativeBIN.parse(raw)
-            if list(native.native_recipes) != recipes or native.legacy.raw != parsed.raw:
+            if (list(native.native_recipes) != recipes or native.legacy.raw != parsed.raw
+                    or native.native_contract != self.native_contract):
                 raise ProjectError("原生 BIN 构建回读不一致")
         return raw
+
+    def migrate_native_contract(self):
+        """Explicit project-wide migration; preserve strength, targets and assets."""
+        from tools.native_recipe.schema import migrate_to_absolute
+        from tools.sd_lut.native_bin import migrate_native_contract
+        if self.format_version != 8 or self.native_contract != 1:
+            raise ProjectError('仅已有 v8 revision 1 工程可以显式迁移到绝对配方契约')
+        unused_binary, report = migrate_native_contract(self.to_bin())
+        slots = copy.deepcopy(self._slots)
+        for slot in slots:
+            for key in ('native_recipe', 'base_native_recipe'):
+                slot[key] = migrate_to_absolute(slot[key])
+        checked = Project(slots, format_version=8, title=self.title, native_contract=2)
+        if _sha(checked.to_bin()) != report['target_sha256']:
+            raise ProjectError('配方契约迁移回读不一致')
+        self._slots = checked._slots
+        self.native_contract = 2
+        self.revision += 1
+        return report
 
     def export_bin(self, path, *, format_version=None, overwrite=False):
         format_version = self.format_version if format_version is None else format_version
         raw = self.to_bin(format_version)
         report = {"schema": "a7cr-bin-studio-export/1", "ok": True,
                   "format_version": format_version, "bytes": len(raw), "sha256": _sha(raw),
+                  "native_contract": self.native_contract if format_version == 8 else None,
                   "slots": [{"slot": i + 1, "name": s["name"], "code": s["code"],
                              "table_sha256": _sha(s["table"]), "cp_fnv1a32": "%08x" % fnv1a32(s["table"]),
                              "strength": s["strength"], "icon_origin": s["icon_origin"],
@@ -420,7 +452,10 @@ class Project:
                 s[key] = base64.b64encode(s[key]).decode("ascii")
             packed.append(s)
         payload = {"title": self.title, "format_version": self.format_version, "slots": packed}
-        envelope = {"schema": SCHEMA, "application_version": __version__,
+        schema = ABSOLUTE_SCHEMA if self.native_contract == 2 else SCHEMA
+        if schema == ABSOLUTE_SCHEMA:
+            payload['native_contract'] = self.native_contract
+        envelope = {"schema": schema, "application_version": __version__,
                     "payload": payload, "sha256": _sha(_json(payload))}
         data = _json(envelope) + b"\n"
         if len(data) > MAX_PROJECT_BYTES:
@@ -429,7 +464,7 @@ class Project:
         _write_checked(path, data, overwrite=overwrite)
         self.path = Path(path)
         self._saved_revision = self.revision
-        return {"ok": True, "schema": SCHEMA, "bytes": len(data), "sha256": _sha(data)}
+        return {"ok": True, "schema": schema, "bytes": len(data), "sha256": _sha(data)}
 
     @classmethod
     def _from_project_bytes(cls, data):
@@ -438,10 +473,15 @@ class Project:
         try:
             obj = json.loads(data, object_pairs_hook=_no_duplicate_keys,
                              parse_constant=lambda _: (_ for _ in ()).throw(ProjectError("项目不可包含 NaN/Infinity")))
-            if set(obj) != {"schema", "application_version", "payload", "sha256"} or obj["schema"] not in (SCHEMA, LEGACY_SCHEMA):
+            if set(obj) != {"schema", "application_version", "payload", "sha256"} or obj["schema"] not in (SCHEMA, LEGACY_SCHEMA, ABSOLUTE_SCHEMA):
                 raise ProjectError("未知项目格式")
             payload = obj["payload"]
-            if set(payload) != {"title", "format_version", "slots"} or _sha(_json(payload)) != obj["sha256"]:
+            required_payload = {"title", "format_version", "slots"}
+            if obj['schema'] == ABSOLUTE_SCHEMA:
+                required_payload.add('native_contract')
+                if type(payload.get('native_contract')) is not int or payload['native_contract'] != 2:
+                    raise ProjectError('绝对配方工程契约不符')
+            if set(payload) != required_payload or _sha(_json(payload)) != obj["sha256"]:
                 raise ProjectError("项目摘要或字段不符")
             if not isinstance(payload["slots"], list) or len(payload["slots"]) != 6:
                 raise ProjectError("项目必须包含六个槽位")
@@ -449,7 +489,7 @@ class Project:
             for source in payload["slots"]:
                 required = {"name", "code", "table", "base_table", *VIEW_KEYS,
                             "strength", "source", "report", "icon_origin"}
-                if obj["schema"] == SCHEMA:
+                if obj["schema"] in (SCHEMA, ABSOLUTE_SCHEMA):
                     required |= {"native_recipe", "base_native_recipe"}
                 if set(source) != required:
                     raise ProjectError("槽位字段不符")
@@ -462,7 +502,8 @@ class Project:
                     if len(slot[key]) != size:
                         raise ProjectError("项目二进制字段大小不符")
                 slots.append(slot)
-            return cls(slots, format_version=payload["format_version"], title=payload["title"])
+            return cls(slots, format_version=payload["format_version"], title=payload["title"],
+                       native_contract=payload.get('native_contract', 1))
         except (KeyError, TypeError, ValueError, UnicodeError, RecursionError) as exc:
             if isinstance(exc, ProjectError):
                 raise

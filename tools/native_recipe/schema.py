@@ -1,9 +1,9 @@
 """Bounded portable native recipe. No camera pointers or implicit base state.
 
-The historical bank is an authored basis, never a claim about the connected
-camera. The CP consumer must compare both raw basis records before enabling
-any native stage or its residual LUT. Domains 0/1 are native ABI selectors,
-not assertions that every photo/video mode has been physically accepted.
+Revision 1 requires live raw-basis equality. Revision 2 deliberately changes
+that activation contract: the basis is immutable authoring data, while the
+consumer preserves actual native dynamic sums/adjustments. Changing revision
+requires an explicit migration; parsing never changes an existing recipe.
 """
 from __future__ import annotations
 
@@ -19,6 +19,9 @@ import struct
 SCHEMA = "a7cr-native-recipe/1"
 MAGIC = b"A7NRCP01"
 VERSION = 1
+ABSOLUTE_SCHEMA = "a7cr-native-recipe/2"
+ABSOLUTE_MAGIC = b"A7NRCP02"
+ABSOLUTE_VERSION = 2
 RECORD_SIZE = 9216
 SLOT_COUNT = 6
 TEMPLATE_IDS = (0,) * 6 + (1,) * 7 + (2,)
@@ -41,6 +44,15 @@ _ABI = {
     "activation": "parameter0; raw selected matrix576 and chroma64 basis equality; joint fallback",
 }
 ABI_SHA256 = hashlib.sha256(json.dumps(_ABI, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+_ABSOLUTE_ABI = {
+    **_ABI, "schema": ABSOLUTE_SCHEMA,
+    "activation": "parameter0; immutable authored absolute coefficients; no live basis equality; preserve actual native dynamic matrix row sums and single-call CC1 adjustments; owner/epoch complete-generation joint fallback including residual",
+}
+ABSOLUTE_ABI_SHA256 = hashlib.sha256(json.dumps(_ABSOLUTE_ABI, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+CONTRACTS = {
+    VERSION: (SCHEMA, MAGIC, ABI_SHA256),
+    ABSOLUTE_VERSION: (ABSOLUTE_SCHEMA, ABSOLUTE_MAGIC, ABSOLUTE_ABI_SHA256),
+}
 
 
 class RecipeError(ValueError):
@@ -99,7 +111,7 @@ def normalize_recipe(value):
     if value is None:
         return None
     _keys(value, ("schema", "abi_sha256", "parameter", "domains", "basis", "gamma", "matrix", "cc1"), "recipe")
-    if value["schema"] != SCHEMA or value["abi_sha256"] != ABI_SHA256:
+    if (value["schema"], value["abi_sha256"]) not in ((v[0], v[2]) for v in CONTRACTS.values()):
         raise RecipeError("unsupported native recipe ABI")
     _integer(value["parameter"], 0, 0, "parameter")
     if type(value["domains"]) is not list or len(value["domains"]) != 2 or any(type(x) is not int for x in value["domains"]) or value["domains"] != [0, 1]:
@@ -130,15 +142,53 @@ def normalize_recipe(value):
     return copy.deepcopy(value)
 
 
-def neutral_recipe(basis=None):
+def recipe_contract(value):
+    """Return the explicit revision, or None for a complete native reset."""
+    value = normalize_recipe(value)
+    if value is None:
+        return None
+    return next(version for version, item in CONTRACTS.items() if item[0] == value['schema'])
+
+
+def resolve_contract(recipes, contract=None):
+    """Keep reset-only envelopes explicit and prohibit mixed active revisions."""
+    versions = {recipe_contract(value) for value in recipes} - {None}
+    if len(versions) > 1:
+        raise RecipeError('mixed native contracts require explicit migration')
+    if contract is None:
+        contract = next(iter(versions), VERSION)
+    if type(contract) is not int or contract not in CONTRACTS or versions - {contract}:
+        raise RecipeError('native contract differs from its recipes')
+    return contract
+
+
+def migrate_to_absolute(value):
+    """Explicitly opt out of revision-1 live-basis equality; retain all numbers.
+
+    This changes eligibility, not a pixel prediction or firmware capability.
+    New readers/builders never call this function implicitly.
+    """
+    value = normalize_recipe(value)
+    if value is None:
+        return None
+    if recipe_contract(value) != VERSION:
+        raise RecipeError('only revision-1 recipes can be explicitly migrated')
+    value.update(schema=ABSOLUTE_SCHEMA, abi_sha256=ABSOLUTE_ABI_SHA256)
+    return normalize_recipe(value)
+
+
+def neutral_recipe(basis=None, *, contract=VERSION):
     """A numerically neutral recipe relative to the explicitly supplied basis.
 
     The default basis is the dated historical parameter-0 snapshot. It still
-    requires runtime equality; this function performs no camera discovery.
+    is authoring data. Revision 1 additionally requires runtime equality;
+    revision 2 does not promise visual neutrality against an arbitrary bank.
     """
     basis = normalize_basis(_ASSET["basis"] if basis is None else basis)
     matrix, cc1 = basis_values(basis)
-    value = dict(schema=SCHEMA, abi_sha256=ABI_SHA256, parameter=0, domains=[0, 1], basis=basis,
+    contract = resolve_contract([], contract)
+    schema, unused_magic, abi = CONTRACTS[contract]
+    value = dict(schema=schema, abi_sha256=abi, parameter=0, domains=[0, 1], basis=basis,
                  gamma=[dict(template_id=t, y=list(_ASSET["gamma_templates"][t]["y"])) for t in TEMPLATE_IDS],
                  matrix=matrix, cc1=cc1)
     return normalize_recipe(value)
@@ -174,7 +224,7 @@ def scale_recipe(target, strength):
         raise RecipeError("native strength must be in 0..1")
     if target is None or strength == 0:
         return None
-    return blend_recipe(neutral_recipe(target["basis"]), target, strength)
+    return blend_recipe(neutral_recipe(target["basis"], contract=recipe_contract(target)), target, strength)
 
 
 def encode_recipe(value):
@@ -182,8 +232,10 @@ def encode_recipe(value):
     if value is None:
         return bytes(RECORD_SIZE)
     out = bytearray(RECORD_SIZE)
-    struct.pack_into("<8s6I", out, 0, MAGIC, VERSION, RECORD_SIZE, 0, 3, 14, 0)
-    out[32:64] = bytes.fromhex(ABI_SHA256)
+    version = recipe_contract(value)
+    unused_schema, magic, abi = CONTRACTS[version]
+    struct.pack_into("<8s6I", out, 0, magic, version, RECORD_SIZE, 0, 3, 14, 0)
+    out[32:64] = bytes.fromhex(abi)
     out[64:96] = bytes.fromhex(value["basis"]["sha256"])
     out[BASIS_MATRIX_OFFSET:BASIS_CC1_OFFSET] = bytes.fromhex(value["basis"]["matrix_hex"])
     out[BASIS_CC1_OFFSET:TEMPLATE_OFFSET] = bytes.fromhex(value["basis"]["cc1_hex"])
@@ -200,13 +252,14 @@ def decode_recipe(raw):
     raw = bytes(raw)
     if not any(raw):
         return None
-    if struct.unpack_from("<8s6I", raw) != (MAGIC, VERSION, RECORD_SIZE, 0, 3, 14, 0):
+    version = struct.unpack_from('<I', raw, 8)[0]
+    if version not in CONTRACTS or struct.unpack_from("<8s6I", raw) != (CONTRACTS[version][1], version, RECORD_SIZE, 0, 3, 14, 0):
         raise RecipeError("native record header differs")
     if any(raw[96:128]) or any(raw[824:832]) or any(raw[USED_BYTES:]):
         raise RecipeError("native record reserved bytes must be zero")
     m = struct.unpack_from("<288h", raw, MATRIX_OFFSET)
     c = struct.unpack_from("<24h", raw, CC1_OFFSET)
-    out = dict(schema=SCHEMA, abi_sha256=raw[32:64].hex(), parameter=0, domains=[0, 1],
+    out = dict(schema=CONTRACTS[version][0], abi_sha256=raw[32:64].hex(), parameter=0, domains=[0, 1],
                basis=dict(matrix_hex=raw[128:704].hex(), cc1_hex=raw[704:768].hex(), sha256=raw[64:96].hex()),
                gamma=[dict(template_id=struct.unpack_from("<I", raw, TEMPLATE_OFFSET+4*i)[0],
                            y=list(struct.unpack_from("<129I", raw, GAMMA_OFFSET+516*i))) for i in range(14)],

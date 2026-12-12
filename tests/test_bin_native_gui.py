@@ -82,3 +82,20 @@ def test_gui_copy_swap_clear_native_actions(window, tmp_path, monkeypatch):
     QTest.mouseClick(window.native_clear_button, Qt.MouseButton.LeftButton)
     assert window.project.slots[5]['base_native_recipe'] is None
     assert not window.native_export_button.isEnabled()
+
+
+def test_gui_explicit_contract_migration_preserves_reset_metadata(window, tmp_path, monkeypatch):
+    import_recipe(window, tmp_path, monkeypatch)
+    window.strength_spin.setValue(0); QApplication.processEvents()
+    before = window.project.to_bin()
+    assert not window.migrate_native_contract_dialog()  # Dialogs disabled cannot imply consent.
+    assert window.project.to_bin() == before
+    assert window.apply_native_contract_migration()
+    assert window.project.native_contract == 2
+    assert 'revision 2' in window.native_status_label.text()
+    path = tmp_path/'absolute.a7crproject'; output = tmp_path/'absolute.BIN'
+    assert window.save_project(path) and window.open_project(path) and window.export_bin(output)
+    assert NativeBIN.parse(output.read_bytes()).native_contract == 2
+    assert NativeBIN.parse(output.read_bytes()).active_mask == 0
+    window.strength_spin.setValue(100); QApplication.processEvents()
+    assert window.project.slots[0]['native_recipe']['schema'] == 'a7cr-native-recipe/2'

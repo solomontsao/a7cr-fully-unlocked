@@ -2,17 +2,23 @@ Unicode true
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 !include "x64.nsh"
-Name "A7CR BIN Studio 1.1.0-rc1"
+!ifndef APP_VERSION
+  !error "APP_VERSION must be supplied by the pinned builder"
+!endif
+!ifndef PRODUCT_VERSION
+  !error "PRODUCT_VERSION must be supplied by the pinned builder"
+!endif
+Name "A7CR BIN Studio ${APP_VERSION}"
 OutFile "${OUTPUT_FILE}"
 Icon "${ICON_FILE}"
 InstallDir "$LOCALAPPDATA\Programs\A7CR BIN Studio"
 InstallDirRegKey HKCU "Software\A7CRBINStudio" "InstallDir"
 RequestExecutionLevel user
 SetCompressor lzma
-VIProductVersion "1.1.0.1"
+VIProductVersion "${PRODUCT_VERSION}"
 VIAddVersionKey "ProductName" "A7CR BIN Studio"
 VIAddVersionKey "FileDescription" "A7CR six-slot BIN authoring tool"
-VIAddVersionKey "FileVersion" "1.1.0-rc1"
+VIAddVersionKey "FileVersion" "${APP_VERSION}"
 VIAddVersionKey "LegalCopyright" "Third-party notices accompany this application"
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
@@ -69,7 +75,7 @@ Section "Application"
   CreateShortcut "$SMPROGRAMS\A7CR BIN Studio\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\A7CRBINStudio" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRBINStudio" "DisplayName" "A7CR BIN Studio"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRBINStudio" "DisplayVersion" "1.1.0-rc1"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRBINStudio" "DisplayVersion" "${APP_VERSION}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRBINStudio" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRBINStudio" "InstallLocation" "$INSTDIR"
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\A7CRBINStudio" "NoModify" 1
