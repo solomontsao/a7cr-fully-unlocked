@@ -96,7 +96,19 @@ static int record(const u8*p,u32 n,u32 group,u32 base,u32 index,u32*at,u32*field
  u32 l=r32(p+a+f),off=r32(p+a+f+4);if(off>n-a-4)return -34;u32 s=a+4+off;
  if(s<a+f+8||l>n-s)return -35;*at=a;*field=f;*start=s;*len=l;return 0;
 }
+#ifdef A7CR_SD260
+/* These historical entry points have no package length or CP contract.
+ * Retain their ABI for existing host tools, but never authorize a partial
+ * resource update through them. Only the worker calls the private helpers
+ * after complete package validation and CP admission. */
+API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){return -90;}
+API int sync_names(u8*p,u32 n,u32 cap,const u8*b){return -90;}
+API int sync_cp_window(u8*p,u32 n,const u8*b){return -90;}
+API int sync_cp(u8*p,u32 n,const u8*b){return -90;}
+static int admitted_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
+#else
 API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
+#endif
  b=bin_legacy(b);
  if(group>1||n>cap||n>MAX_FILE)return -36;u32 count,base;if(bank_header(p,n,group,&count,&base))return -37;
  u32 ids[18],ats[18],starts[18],sizes[18],wanted=group?6:18;
@@ -130,7 +142,11 @@ API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
  }
  cp(p+out,(const u8*)"A7CBANK2",8);w32(p+out+8,original);w32(p+out+12,group);return out+16;
 }
+#ifdef A7CR_SD260
+static int admitted_names(u8*p,u32 n,u32 cap,const u8*b){
+#else
 API int sync_names(u8*p,u32 n,u32 cap,const u8*b){
+#endif
  b=bin_legacy(b);
  if(n<16||(n&3)||n>cap||!eq(p,(const u8*)"uxc\7\0\0\0\0",8)||r16(p+8)!=8||r16(p+10)!=5)return -50;
  u32 count=r32(p+12)&8191;if(count!=2866||r32(p+12)!=(count|(count<<12)))return -51;u32 base=(16+count*2+3)&~3u;
@@ -149,14 +165,20 @@ API int sync_names(u8*p,u32 n,u32 cap,const u8*b){
  for(u32 k=0;k<6;k++){u32 at=original+36*k;w32(p+at,0x1e00ab2c+k);cp(p+at+4,b+NAME_OFF+32*k,32);w16(p+16+2*(2860+k),(at-base)/4);}
  cp(p+original+216,(const u8*)"A7CNAME2",8);w32(p+original+224,original);w32(p+original+228,6);return original+232;
 }
+#ifdef A7CR_SD260
+static int admitted_luts(u8*p,u32 n,const u8*b){
+#else
 API int sync_cp_window(u8*p,u32 n,const u8*b){
+#endif
  /* This legacy-only API must never silently discard native recipe stages. */
  if(r32(b+8)==8)return -61;
  if(n!=7322||!eq(p,(const u8*)"A7L6",4)||r32(p+4)!=0x10006)return -60;
  for(u32 k=0;k<6;k++)w32(p+8+4*k,fnv(b+64+1215*k,1215));cp(p+32,b+64,7290);return n;
 }
+#ifndef A7CR_SD260
 API int sync_cp(u8*p,u32 n,const u8*b){
  if(n<0x8020+7290)return -60;int r=sync_cp_window(p+0x8000,7322,b);return r<0?r:(int)n;
 }
+#endif
 #include "sync_native.c"
 #include "sync_native_pack.c"

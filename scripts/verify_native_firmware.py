@@ -31,12 +31,14 @@ MINIMUM = tuple('tests/test_native_cp_'+name+'.py' for name in (
     'gamma_worker', 'publication', 'gamma_dirty', 'joint_workers', 'joint_frames',
     'source_adapters', 'workers_recovery', 'frame_pool', 'workers_timer', 'workers_parent',
     'workers_late_recovery', 'companions', 'workers_post', 'hot_init',
-    'absolute_profile', 'publication_ack', 'irq_schedule',
+    'absolute_profile', 'publication_ack', 'irq_schedule', 'sd260',
 ))
 TEST_FILES = tuple(sorted({*MINIMUM, *(p.relative_to(ROOT).as_posix()
                        for p in (ROOT/'tests').glob('test_native_cp_*.py'))}))
 AP_FILES = tuple('tests/test_sd_native_'+name+'.py' for name in
-                 ('format','pack','transaction','contract','ap_patch'))
+                 ('format','pack','transaction','contract','ap_patch')) + (
+                     'tests/test_sd_260.py', 'tests/test_sd_260_example.py',
+                     'tests/test_sd_260_check.py')
 VERSIONS = {'pytest': '9.2.0', 'unicorn': '2.1.4', 'capstone': '5.0.6',
             'pyelftools': '0.32', 'ziglang': '0.13.0'}
 
@@ -48,8 +50,17 @@ def source_manifest():
                  if p.is_file() and p.suffix in ('.py', '.c', '.h', '.json'))
     paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'tools/sd_lut').rglob('*')
                  if p.is_file() and p.suffix in ('.py', '.c', '.h', '.ld', '.S'))
+    paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'bin_studio').rglob('*.py'))
+    paths.update(('docs/examples/recipe-v8-r2.json', 'docs/examples/sd260/A7CR6.BIN',
+                  'docs/examples/sd260/six-slot-r2.a7crproject',
+                  'scripts/make_sd_260_example.py', 'scripts/check_sd_260.py',
+                  'docs/examples/sd260/six-reset-r2.BIN', 'scripts/package_sd_260.py',
+                  'scripts/verify_sd_260_studio.py', 'docs/tools/A7CR-2.60-check.html',
+                  '.github/workflows/sd260-studio.yml',
+                  'research/sd-lut/2.53/sd/A7CR6.BIN'))
     paths.update(('tests/conftest.py','scripts/extract_sd_firmware.py',
                   'scripts/audit_sd_firmware_251.py','scripts/audit_sd_firmware_253.py'))
+    paths.update(('tests/test_sd_diagnostics_252.py', 'tests/test_sd_diagnostics_format.py'))
     paths.update(('tests/test_sd_runtime.py','bin_studio/assets/default-A7CR6.BIN',
                   'research/sd-lut/2.47/sd/A7CR6.BIN','research/sd-lut/2.49/sd/A7CR6.BIN'))
     paths.update(('scripts/verify_native_firmware.py', 'scripts/diagnose_native_windows.py',
@@ -170,7 +181,16 @@ def verify(output: Path, cp: Path | None = None, *, ap=None, n8=None, source_dat
     # This produces only JSON; no binary image or installable patch is saved.
     os.environ['A7CR_THUMB_ASSEMBLER'] = 'zig'
     from tools.native_recipe.cp_bundle import build_bundle
-    layout = build_bundle(cp.read_bytes(), frames=True).report
+    layout = build_bundle(cp.read_bytes(), frames=True, sd260=True).report
+    if layout.get('sd_input') != dict(target='2.60', format=8, native_contract=2,
+                                      accepts_legacy=False, parameter21=False):
+        raise ValueError('The strict consumer must be built with the matching input policy')
+    from tools.sd_lut.runtime.build import build as build_ap
+    with tempfile.TemporaryDirectory() as temp:
+        _, _, worker = build_ap(temp, sd260=True)
+        if not worker.get('sd260') or worker['native_transaction']['native_contracts'] != [2]:
+            raise ValueError('Inconsistent AP admission policy')
+        layout['sd_worker'] = {k:worker[k] for k in ('code_sha256', 'code_bytes', 'native_transaction', 'diagnostics')}
     if not (layout['source_adapters_linked'] and layout['frame_storage_linked']
             and {'timer','workspace','frame_pool','source','recovery','ack','startup'} <= {r['name'] for r in layout['code']}
             and layout['publication_component_linked'] and not layout['installable']):

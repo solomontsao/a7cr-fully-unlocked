@@ -23,7 +23,10 @@ class PolicyImage:
     source_sha256: str
 
 
-def build_policy(validator: int) -> PolicyImage:
+def build_policy(validator: int, *, sd260=False) -> PolicyImage:
+    if type(sd260) is not bool:
+        raise TypeError('sd260 must be a boolean')
+    defines = ['-DNR_SD260=1'] if sd260 else []
     from elftools.elf.elffile import ELFFile
     if type(validator) is not int or validator & 1 or not 0x124000 <= validator < POLICY_VA:
         raise ValueError('Validator must belong to the separate pinned controller allocation')
@@ -44,7 +47,7 @@ def build_policy(validator: int) -> PolicyImage:
             '-Oz', '-g', '-fno-lto', '-fno-pic', '-fno-pie', '-ffreestanding', '-fno-builtin',
             '-fno-stack-protector', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables',
             '-nostdlib', '-Wl,--no-undefined', '-Wl,--build-id=none', '-Wl,--entry=nr_classify',
-            '-Wl,--script='+str(linker), f'-DNR_VALIDATOR={validator}u', str(source), '-o', str(output)],
+            '-Wl,--script='+str(linker), f'-DNR_VALIDATOR={validator}u', *defines, str(source), '-o', str(output)],
             check=True)
         with output.open('rb') as handle:
             elf = ELFFile(handle)

@@ -1,7 +1,7 @@
 name: Native recipe firmware component verification
 on:
   push:
-    branches: [verify-native-firmware]
+    branches: [verify-native-firmware, verify-sd260]
   workflow_dispatch:
 permissions:
   contents: read

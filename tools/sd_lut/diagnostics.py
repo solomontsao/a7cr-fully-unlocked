@@ -24,8 +24,8 @@ SCHEMA_VERSION = 1
 RECORD_SIZE = 256
 FIRMWARE_BCD = 0x251
 SUPPORTED_SCHEMAS = {1: frozenset((0x251,)), 2: frozenset((0x252, 0x253)),
-                     3: frozenset((0x253,))}
-FIRMWARE_VERSIONS = {0x251: "2.51", 0x252: "2.52", 0x253: "2.53"}
+                     3: frozenset((0x253, 0x260))}
+FIRMWARE_VERSIONS = {0x251: "2.51", 0x252: "2.52", 0x253: "2.53", 0x260: "2.60"}
 TARGET_COUNT = 71
 NOT_REACHED = 0x7FFFFFFF
 IN_PROGRESS = 0x7FFFFFFE

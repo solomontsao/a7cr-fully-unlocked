@@ -29,9 +29,19 @@ static const u8 native_source_cp_hash[32]={0x1b,0xe9,0xe7,0x5a,0x25,0x84,0x84,0x
 API u32 sync_native_pack_crc(const u8*p,u32 n){
  u32 c=~0u;for(u32 i=0;i<n;i++){c^=(i>=64&&i<68)?0:p[i];for(int k=0;k<8;k++)c=(c>>1)^(0xedb88320u&-(c&1));}return ~c;
 }
+#ifdef A7CR_SD260
+/* Called only after sync_validate has checked the whole envelope, embedded
+ * v7 payload, all six records and the mask. This includes all-reset files. */
+static int sd260_package(const u8*b){
+ return r32(b+8)==8&&r32(b+48)==2;
+}
+#endif
 API int sync_compile_native_pack(u8*out,u32 cap,const u8*b,u32 bn,const u8*templates,u32 tn,const u8*table_routes,u32 trn){
  if(cap<NATIVE_PACK_BYTES||tn!=1728||trn!=1624)return -85;
  int valid=sync_validate(b,bn);if(valid)return valid;
+#ifdef A7CR_SD260
+ if(!sd260_package(b))return -90;
+#endif
  u8 digest[32];for(u32 i=0;i<3;i++){sync_sha256(templates+576*i,576,digest);if(!eq(digest,native_template_hashes[i],32))return -86;}
  sync_sha256(table_routes,1624,digest);if(!eq(digest,native_table_routes_hash,32))return -87;
  const u8*legacy=bin_legacy(b);u32 mask=r32(b+8)==8?r32(b+52):0,contract=r32(b+8)==8?r32(b+48):1;
@@ -70,10 +80,29 @@ API int sync_compile_native_pack(u8*out,u32 cap,const u8*b,u32 bn,const u8*templ
 /* Revision 3 can still run a revision-2 file under the exact older rules.
  * Never promote its record or permit revision 3 on an older target. */
 static int accepts_contract(u32 consumer,u32 package){
+#ifdef A7CR_SD260
+ return consumer==2&&package==2;
+#else
  return consumer>=1&&consumer<=3&&(consumer==package||(consumer==3&&package==2));
+#endif
 }
+#ifdef A7CR_SD260
+/* An integer supplied by a caller is not an observed capability. Keep this
+ * historical memory API callable, with no writes. Only the worker has a CP
+ * snapshot bound to its independently rechecked capability descriptor. */
 API int sync_cp_native_window_contract(u8*p,u32 n,const u8*b,u32 bn,const u8*templates,u32 tn,const u8*table_routes,u32 trn,u32 contract){
+ return -90;
+}
+static int sd260_apply_window(u8*p,u32 n,const u8*b,u32 bn,const u8*templates,u32 tn,const u8*table_routes,u32 trn,u32 contract){
+#else
+API int sync_cp_native_window_contract(u8*p,u32 n,const u8*b,u32 bn,const u8*templates,u32 tn,const u8*table_routes,u32 trn,u32 contract){
+#endif
  if(n!=NATIVE_CP_BYTES||!eq(p,(const u8*)"A7L6",4)||r32(p+4)!=0x10006)return -88;
+#ifdef A7CR_SD260
+ /* The pack compiler below performs complete structural and revision checks
+  * before changing any output. There is no LUT-only fallback in this build. */
+ if(contract!=2)return -90;
+#else
  int valid=sync_validate(b,bn);if(valid)return valid;
  if(contract<1||contract>3||(r32(b+8)==8&&!accepts_contract(contract,r32(b+48))))return -90;
  if(contract>=2&&r32(b+8)!=8){
@@ -81,12 +110,17 @@ API int sync_cp_native_window_contract(u8*p,u32 n,const u8*b,u32 bn,const u8*tem
    * binding may survive this transition; A7L6 carries their original grids. */
   sync_cp_window(p,LEGACY_CP_BYTES,b);zero(p+NATIVE_PACK_FILE-CP_WINDOW_FILE,NATIVE_PACK_BYTES);return n;
  }
+#endif
  int status=sync_compile_native_pack(p+NATIVE_PACK_FILE-CP_WINDOW_FILE,NATIVE_PACK_BYTES,b,bn,templates,tn,table_routes,trn);
  if(status<0)return status;
  /* The compiler validates the entire package before changing either stage.
   * Legacy and explicit None compile mask=0/zero records, clearing old native
   * values in the same snapshot as the newly bound residual grids. */
+#ifdef A7CR_SD260
+ admitted_luts(p,LEGACY_CP_BYTES,bin_legacy(b));return n;
+#else
  sync_cp_window(p,LEGACY_CP_BYTES,bin_legacy(b));return n;
+#endif
 }
 API int sync_cp_native_window(u8*p,u32 n,const u8*b,u32 bn,const u8*templates,u32 tn,const u8*table_routes,u32 trn){
  return sync_cp_native_window_contract(p,n,b,bn,templates,tn,table_routes,trn,1);

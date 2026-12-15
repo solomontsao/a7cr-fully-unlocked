@@ -64,17 +64,11 @@ def test_frame_built_inside_writer_never_inherits_a_previous_bank_stamp(source):
 
 def install_ap_window(source, compiled, contract=2):
     """Feed actual AP output to the real workers, never a bootable image."""
-    from test_sd_native_contract import descriptor, expected_cp
-    from test_sd_native_transaction import (BIN, BIN7, CP, CAPABILITY, WINDOW, WINDOW_BYTES,
-                                            capable_fixture, assert_clean, transaction_events)
+    from test_sd_native_transaction import BIN, BIN7
     from tools.sd_lut.a7cr6 import A7CR6, build as build_legacy
     from tools.sd_lut.native_bin import build
-    from tools.sd_lut.runtime.emulate import Machine
     from tools.native_recipe.cp_expanded_probe import authored_grids
     from tools.native_recipe.cp_joint_workers_probe import authored_recipe
-    cp, bundle = source
-    elf, _, _ = compiled
-    languages, files = capable_fixture(elf)
     grids = authored_grids()
     grids[4] = bytes(1215)
     slots = A7CR6.parse(BIN7).to_slots()
@@ -85,6 +79,17 @@ def install_ap_window(source, compiled, contract=2):
         from tools.native_recipe.schema import migrate_to_profile
         recipes = [migrate_to_profile(r) for r in recipes]
     package = build(build_legacy(slots,format_version=7), recipes, native_contract=contract)
+    return replay_ap_inputs(source, compiled[0], contract, (package, BIN7, BIN, package))
+
+
+def replay_ap_inputs(source, elf, contract, payloads):
+    """Apply complete packages to a synthetic filesystem with a test-only descriptor."""
+    from test_sd_native_contract import descriptor, expected_cp
+    from test_sd_native_transaction import (CP, CAPABILITY, WINDOW, WINDOW_BYTES,
+                                            capable_fixture, assert_clean, transaction_events)
+    from tools.sd_lut.runtime.emulate import Machine
+    cp, bundle = source
+    languages, files = capable_fixture(elf)
     # Mirror only the initialized state interval. No CP executable fragments
     # are installed into the synthetic AP filesystem.
     data = bytearray(files[CP].data)
@@ -95,7 +100,7 @@ def install_ap_window(source, compiled, contract=2):
             data[off:off+len(raw)] = raw
     data[CAPABILITY:CAPABILITY+64] = descriptor(contract)
     files[CP].data = bytes(data)
-    for payload in (package, BIN7, BIN, package):
+    for payload in payloads:
         before = bytes(files[CP].data)
         ap = Machine(elf,languages,files,payload)
         assert ap.run()['status']==0

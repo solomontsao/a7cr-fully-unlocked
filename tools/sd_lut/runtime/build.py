@@ -15,7 +15,15 @@ END = 0x3e9e000
 STARTUP_STATE = 0x98a1f00
 STARTUP_STATE_SIZE = 256
 
-def build(output):
+def build(output, *, sd260=False):
+    """Build a general reader/worker or the 2.60 revision-2-only writer.
+
+    The admission policy belongs to the executable, never an SD setting.
+    Both variants retain the historical journal and package decoders.
+    """
+    if type(sd260) is not bool:
+        raise TypeError('sd260 must be a boolean')
+    defines = ['-DA7CR_SD260=1'] if sd260 else []
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     zig = [sys.executable, '-m', 'ziglang']
@@ -23,7 +31,7 @@ def build(output):
     if version != '0.13.0':
         raise ValueError('This release pins Zig 0.13.0')
     elf = output/'sync-worker.elf'
-    subprocess.run(zig+['cc', '-target', 'aarch64-linux-gnu', '-Oz', '-g', '-fno-lto',
+    subprocess.run(zig+['cc', *defines, '-target', 'aarch64-linux-gnu', '-Oz', '-g', '-fno-lto',
         '-fno-pic', '-fno-pie', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-mno-outline-atomics',
         '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-nostdlib', '-static',
         '-Wl,--script='+str(SOURCE/'link.ld'), '-Wl,--entry=a7cr_sync_entry',
@@ -44,7 +52,7 @@ def build(output):
     (output/'sync-worker.bin').write_bytes(code)
     suffix = '.dll' if sys.platform == 'win32' else '.dylib' if sys.platform == 'darwin' else '.so'
     library = output/('sync-core'+suffix)
-    subprocess.run(zig+['cc', '-O2', '-shared', '-fPIC', '-ffreestanding', '-fno-builtin',
+    subprocess.run(zig+['cc', *defines, '-O2', '-shared', '-fPIC', '-ffreestanding', '-fno-builtin',
         '-o', str(library), str(SOURCE/'sync_core.c')], check=True)
     report = {'compiler':'zig '+version, 'host':platform.system(), 'machine':platform.machine(),
         'entry':hex(ENTRY), 'cave_end':hex(END), 'code_bytes':len(code),
@@ -64,11 +72,24 @@ def build(output):
                          'allocation':'2.52 explicit RW PT_LOAD zero-filled extension'},
         'sources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
                    [SOURCE/name for name in ['sync_core.c','sync_native.c','sync_native_pack.c','sync_worker.c','sync_factory.c','languages.c','link.ld']]}}
+    if sd260:
+        report['sd260'] = True
+        report['diagnostics'] = {'firmware_version': '2.60', 'firmware_bcd': '0x00000260',
+                                 'startup_schema': 1, 'sd_schema': 3}
+        report['native_transaction'].update(
+            native_contracts=[2], accepted_bin_versions=[8],
+            accepted_v8_revisions_by_capability={'1': [], '2': [2], '3': []},
+            capability_package_contract_must_match=True, exact_match_exceptions=[],
+            absolute_capability_legacy_input_clears_entire_pack=False,
+            recovery_journal_versions=[2, 3], recovery_precedes_new_admission=True,
+        )
     (output/'build.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     return elf, library, report
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--sd260', action='store_true',
+                        help='2.60 writer accepting only v8 revision 2 and capability 2')
     args = parser.parse_args()
-    print(json.dumps(build(args.output)[2], indent=2))
+    print(json.dumps(build(args.output, sd260=args.sd260)[2], indent=2))

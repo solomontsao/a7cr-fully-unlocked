@@ -28,7 +28,12 @@ static void w64(u8*p,u64 n){w32(p,(u32)n);w32(p+4,(u32)(n>>32));}
 #define MAX_ATTEMPTS 31
 static void diagnostic_snapshot(u8*d);
 static void diag_init(u8*d){
+#ifdef A7CR_SD260
+ /* The strict worker also identifies itself before a BIN is available. */
+ zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,3);w32(d+12,256);w32(d+16,0x260);
+#else
  zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,2);w32(d+12,256);w32(d+16,0x253);
+#endif
  for(u32 i=24;i<=40;i+=4)w32(d+i,UNREACHED);
  w32(d+44,0xffffffff);w32(d+48,0xffffffff);w32(d+68,'A');w64(d+112,~0ull);w64(d+120,~0ull);
  for(u32 i=0;i<18;i++)w32(d+128+4*i,UNREACHED);w32(d+128,0);
@@ -202,14 +207,23 @@ static int link_backup(struct Context*c,const char*live,const char*back,u32 size
 }
 static int entry_changed(const u8*e){return r32(e)!=r32(e+8)||r32(e+4)!=r32(e+12);}
 static int transform(struct Context*c,u32 i,u32 n){
+#ifdef A7CR_SD260
+ if(c->cp_size!=NATIVE_CP_BYTES||c->cp_contract!=2)return -88;
+ if(i<70)return i<68?admitted_names(c->buffer,n,MAX_FILE,c->bin):admitted_bank(c->buffer,n,MAX_FILE,c->bin,i-68);
+#else
  if(i<70)return i<68?sync_names(c->buffer,n,MAX_FILE,c->bin):sync_bank(c->buffer,n,MAX_FILE,c->bin,i-68);
  if(c->cp_size==LEGACY_CP_BYTES)return sync_cp_window(c->buffer,n,c->bin);
+#endif
  /* Read only 3352 hash-pinned source bytes, never the entire executable. */
  const u32 offsets[4]={0xe050c4-0x108000,0xe05304-0x108000,0xe062c4-0x108000,0x1208220-0x108000};
  i64 fd=open_file("/cp/cpapp-b.bin",0,0);if(fd<0)return -89;int status=0;
  for(u32 k=0;k<4&&!status;k++)status=transfer_at(fd,c->scratch+576*k,k<3?576:1624,offsets[k],0);
  if(close_file(fd)&&!status)status=-89;if(status)return status;
+#ifdef A7CR_SD260
+ return sd260_apply_window(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624,c->cp_contract);
+#else
  return sync_cp_native_window_contract(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624,c->cp_contract);
+#endif
 }
 static int restore_or_commit(struct Context*c,u32 i,const char*source,const char*live){
  if(i!=70)return rename_file(source,live)||app_directory_sync()?-163:0;
@@ -291,6 +305,11 @@ static int run(struct Context*c){
  phase(c,3);status=get_bin(c);if(status)return status;
  w32(c->diag+20,r32(c->diag+20)|1);w32(c->diag+56,r32(c->bin+8));w32(c->diag+60,c->bin_size);w32(c->diag+64,sync_crc(c->bin,c->bin_size));
  if(r32(c->bin+8)==8)w32(c->diag+8,3);
+#ifdef A7CR_SD260
+ /* Gate new transactions only. Earlier journal recovery still needs the
+  * original snapshot length and historical capability decoders. */
+ if(!sd260_package(c->bin))return -90;
+#endif
  status=select_cp(c);if(status)return status;if(c->cp_size==NATIVE_CP_BYTES)w32(c->diag+8,3);
  if(r32(c->bin+8)==8&&c->cp_size!=NATIVE_CP_BYTES)return -88;
  if(r32(c->bin+8)==8&&!accepts_contract(c->cp_contract,r32(c->bin+48)))return -90;

@@ -170,7 +170,7 @@ REJECTION_CASES = ('revision2', 'matrix_selector', 'cc1_selector', 'matrix_data'
                    'cc1_data', 'late_cc1', 'mixed_parameter', 'mixed_domain')
 
 
-def profile21_recovery(cp, bundle, fault):
+def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None):
     """Run the actual parent, jobs, requeue and both native recovery workers.
 
     Use slot 6 and an explicit isolation boundary for the six unrelated
@@ -188,7 +188,8 @@ def profile21_recovery(cp, bundle, fault):
     if fault not in REJECTION_CASES:
         raise ValueError('Unknown profile 21 negative control')
     revision = 2 if fault == 'revision2' else 3
-    j = JointFrames(cp, bundle, contract=revision, machine_factory=ParentMachine)
+    j = JointFrames(cp, bundle, contract=revision, machine_factory=ParentMachine,
+                    sd_bin=sd_bin, ap_window=ap_window)
     m = j.machine
     images = SimpleNamespace(**j.images)
     install_profile21(m)

@@ -158,8 +158,16 @@ static u32 find_free(u32 reserve) {
 static void release(u32 id) {
     if (id && id<=SLOTS) __atomic_fetch_sub(&A->slots[id-1].users,1,__ATOMIC_RELEASE);
 }
+#ifdef NR_SD260
+/* The high bit belongs to the frame link, never the shared snapshot.
+ * Keep the id pinned until the actual last reference returns to the pool. */
+#define ALTERNATE_FRAME 0x80000000u
+#endif
 static void unbind(vu32 *owner) {
     u32 id=__atomic_exchange_n(owner,0,__ATOMIC_ACQ_REL);
+#ifdef NR_SD260
+    id &= ~ALTERNATE_FRAME;
+#endif
     release(id);
 }
 static void bind_bank(u32 index,u32 id,u32 epoch,u32 source) {
@@ -367,6 +375,22 @@ static vu32 *live_link(u32 frame) {
     return link;
 }
 
+#ifdef NR_SD260
+/* NX and a publication reader cover this call and the original builder.
+ * Its writes can change other colour data even if the residual pointer
+ * later looks unchanged. Only a fresh frame can acquire a new main epoch.
+ * Before first publication, leave the original cold-start path untouched. */
+u32 nf_frame_alternate(u32 destination) {
+    if (!load((vu32 *)0x111e80u+13)) return 1;
+    vu32 *link=live_link(destination-0x2e7cu);
+    if (!link) return 0;
+    u32 id=load(link);
+    if (!id || id>SLOTS) return 0;
+    return __atomic_compare_exchange_n(link,&id,id|ALTERNATE_FRAME,0,
+                                       __ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE);
+}
+#endif
+
 /* 749C94 owns a copy lease until after this call. The source cannot begin
  * another generation under that lease. Re-entry first revokes old credit.
  * Cold frames may get a private slot but never a managed epoch. */
@@ -374,7 +398,16 @@ u32 nf_frame_copy(u32 destination,u32 bank) {
     u32 frame=destination-0x2e7cu;
     vu32 *link=live_link(frame);
     if (!link) return 0;
+#ifdef NR_SD260
+    /* A partial copy must not resurrect a frame already used for another
+     * domain. Claim the old id atomically before dropping its reference. */
+    u32 prior=load(link);
+    if (prior>SLOTS || !__atomic_compare_exchange_n(link,&prior,0,0,
+                                                     __ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)) return 0;
+    release(prior);
+#else
     unbind(link);
+#endif
     if (!nf_admission_ready()) return 0;
     u32 source=*(vu32 *)(frame+0x33f4u),id;
     if (!source && *(volatile unsigned char *)(frame+0x33f8u)) return 0;
