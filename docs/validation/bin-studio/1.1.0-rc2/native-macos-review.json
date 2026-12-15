@@ -1,0 +1,89 @@
+{
+  "schema": "a7cr-bin-studio-native-macos-review-v2",
+  "reviewer": "native-macos-review",
+  "source_commit": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+  "build_run_id": 48968264589,
+  "artifacts": {
+    "macos": {
+      "id": 16613958890,
+      "name": "bin-studio-macos-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+      "digest": "sha256:ad1dafbd8c0e7af97b79098f7bf4db96a4c7ad842252c7f64d7c482581b2296e"
+    },
+    "windows": {
+      "id": 16614048822,
+      "name": "bin-studio-windows-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+      "digest": "sha256:6a818c200181e5aecc67c01093adfaaf0d280e5de75d485606895d2be6388fd6"
+    }
+  },
+  "platforms": {
+    "macos": {
+      "tests": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_archive_verified_git_blobs": 134,
+      "native_gui_checks": 22,
+      "binary_sha256": {
+        "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "native-A7CR6.BIN": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "absolute-A7CR6.BIN": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "absolute-reset-A7CR6.BIN": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "absolute-full-A7CR6.BIN": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+      },
+      "distribution_crc_and_sha256_verified": true,
+      "archive_sha256_verified": true,
+      "source_commit_verified": true,
+      "application_version": "1.1.0-rc2",
+      "frozen_qt_platform": "cocoa",
+      "independent_project_and_bin_reparse": true,
+      "dmg_sha256": "cfa0d7e21a6908eea42bf21b04a5dacef3294d11e4bf1104086b2f11546f9f39",
+      "hdiutil_verified": true,
+      "readonly_mounted_locally": true,
+      "all_application_files_and_symlinks_matched_manifest": 536,
+      "codesign_deep_strict": "ad hoc",
+      "native_mach_o_arm64_headers_and_digests_checked": 213,
+      "local_frozen_gui_checks": 22,
+      "local_application_reparsed_bin_matches_ci": true,
+      "mac_short_version": "1.1.0",
+      "mac_build_version": "1.1.2"
+    },
+    "windows": {
+      "tests": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_archive_verified_git_blobs": 134,
+      "native_gui_checks": 22,
+      "binary_sha256": {
+        "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "native-A7CR6.BIN": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "absolute-A7CR6.BIN": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "absolute-reset-A7CR6.BIN": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "absolute-full-A7CR6.BIN": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+      },
+      "distribution_crc_and_sha256_verified": true,
+      "archive_sha256_verified": true,
+      "source_commit_verified": true,
+      "application_version": "1.1.0-rc2",
+      "frozen_qt_platform": "windows",
+      "independent_project_and_bin_reparse": true,
+      "installed_portable_crc_and_frozen_outputs_checked": true,
+      "execution_scope": "Windows CI evidence and local archive inspection only"
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "ok": true,
+  "source_tree_and_guide_equal_across_platforms": true,
+  "all_five_exported_bins_equal_across_platforms": true,
+  "scope": "Offline authoring, explicit native-contract migration and package verification. No native DCP/CUBE fitting, firmware activation, recovery or image quality acceptance.",
+  "limitations": [
+    "No Developer ID signature or Apple notarization.",
+    "Windows execution is based on the archived Windows x64 CI run. No independent Windows host was used.",
+    "No camera or physical SD card was used."
+  ]
+}

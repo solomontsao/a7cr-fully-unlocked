@@ -1,0 +1,98 @@
+{
+  "schema": "a7cr-bin-studio-native-windows-review-v2",
+  "reviewer": "native-windows-review",
+  "source_commit": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+  "build_run_id": 48968264589,
+  "artifacts": {
+    "macos": {
+      "id": 16613958890,
+      "name": "bin-studio-macos-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+      "digest": "sha256:ad1dafbd8c0e7af97b79098f7bf4db96a4c7ad842252c7f64d7c482581b2296e"
+    },
+    "windows": {
+      "id": 16614048822,
+      "name": "bin-studio-windows-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+      "digest": "sha256:6a818c200181e5aecc67c01093adfaaf0d280e5de75d485606895d2be6388fd6"
+    }
+  },
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "platforms": {
+    "windows": {
+      "platform": "Windows-x64",
+      "artifact_sha256_verified": true,
+      "verified_asset_sha256": {
+        "A7CR-BIN-Studio-1.1.0-rc2-source.zip": "49d4c17ec9fc72a14e56bdd2a0b1ee9dbace87b1a9c397951c0cd8caaf3b999e",
+        "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-portable.zip": "9b1bd948f6218d227a033f8a78b6bbc4ddbbf1a55451ac66d180185eb276e8d5",
+        "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-Setup.exe": "b743cc5dd6207dee26093f1e4a71e87b1feed052a8b43582a51abb50f0e13218",
+        "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-validation.zip": "de15defdfb7c74ad5c1a64a892b0591e5d75f99913b6338e677a75798e63edaa",
+        "BIN-STUDIO-USAGE.zh-CN.txt": "aee131462e3e29af0e7c0bb0b1be7bdd149ca35154c4418fb3bd5929723c252d"
+      },
+      "tests": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_files_compared_to_git": 134,
+      "frozen_checks": 22,
+      "frozen_platform": "windows",
+      "native_app_self_test_passed": true,
+      "diagnostics_bytes_match_distribution": true,
+      "installer": {
+        "ok": true,
+        "installed_file_count": 419,
+        "installed_payload_byte_exact": true,
+        "existing_destination_rejected": true,
+        "registered_installation_elsewhere_rejected": true,
+        "existing_installation_records_preserved": true,
+        "user_file_preserved": true,
+        "registry_and_shortcuts_removed": true,
+        "actual_uninstaller_process_waited": true,
+        "uninstaller_sha256": "a410b8a5dfbd60570b38a00b20799b6d8dffe58de712e519958271ddaf47df26",
+        "camera_io": false,
+        "installed_gui_checks": 22,
+        "setup_pe_machine": "0x14c"
+      },
+      "portable_amd64_pe_files": 218,
+      "authenticode_signed": false
+    },
+    "macos": {
+      "platform": "macOS-arm64",
+      "artifact_sha256_verified": true,
+      "verified_asset_sha256": {
+        "A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64-validation.zip": "90d456259f9ed99eef21c8a9bb2fb45d0abbbf90f7029ba92a823e43f02cf8fe",
+        "A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64.dmg": "cfa0d7e21a6908eea42bf21b04a5dacef3294d11e4bf1104086b2f11546f9f39",
+        "A7CR-BIN-Studio-1.1.0-rc2-source.zip": "a3ce122cdb7f4d45b73565e06b53bc1d5441a3020e66759ba69cb4da204a300a",
+        "BIN-STUDIO-USAGE.zh-CN.txt": "aee131462e3e29af0e7c0bb0b1be7bdd149ca35154c4418fb3bd5929723c252d"
+      },
+      "tests": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_files_compared_to_git": 134,
+      "frozen_checks": 22,
+      "frozen_platform": "cocoa",
+      "native_app_self_test_passed": true,
+      "dmg_matches_frozen_app_in_ci": true,
+      "notarized": false
+    }
+  },
+  "evidence_scope": "Independent artifact byte review. Execution evidence comes from the two archived native CI runs. No local Windows execution or camera acceptance is claimed.",
+  "cross_platform_source_and_guide_identical": true,
+  "identical_exports_from_macos_portable_and_installed_windows": {
+    "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+    "native-A7CR6.BIN": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+    "absolute-A7CR6.BIN": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+    "absolute-reset-A7CR6.BIN": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+    "absolute-full-A7CR6.BIN": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+  },
+  "explicit_migration_and_strength_endpoints_rechecked": true,
+  "limitations": [
+    "The Windows app is unsigned. The macOS app is not notarized.",
+    "No native pixel model, firmware activation, device recovery, video or physical SD verification was performed."
+  ]
+}

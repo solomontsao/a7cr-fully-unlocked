@@ -1,0 +1,81 @@
+{
+  "schema": "a7cr-bin-studio-native-recipe-contract-review-v2",
+  "reviewer": "native-recipe-contract-review",
+  "source_commit": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+  "build_run_id": 48968264589,
+  "artifacts": {
+    "macos": {
+      "id": 16613958890,
+      "name": "bin-studio-macos-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+      "digest": "sha256:ad1dafbd8c0e7af97b79098f7bf4db96a4c7ad842252c7f64d7c482581b2296e"
+    },
+    "windows": {
+      "id": 16614048822,
+      "name": "bin-studio-windows-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+      "digest": "sha256:6a818c200181e5aecc67c01093adfaaf0d280e5de75d485606895d2be6388fd6"
+    }
+  },
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "reviewed_platforms": {
+    "macos": {
+      "platform": "macOS-arm64",
+      "files_compared_to_git_blobs": 134,
+      "tests": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "gui_checks": 22,
+      "verified_paths": [
+        "package/frozen/"
+      ],
+      "distribution_sha_crc_and_validation_match": true,
+      "all_5_bin_sha256": {
+        "v7": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "revision_1": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "revision_2": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "zero_strength": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "full_strength": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+      }
+    },
+    "windows": {
+      "platform": "Windows-x64",
+      "files_compared_to_git_blobs": 134,
+      "tests": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "gui_checks": 22,
+      "verified_paths": [
+        "package/frozen/",
+        "installer/installed-frozen/"
+      ],
+      "distribution_sha_crc_and_validation_match": true,
+      "all_5_bin_sha256": {
+        "v7": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "revision_1": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "revision_2": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "zero_strength": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "full_strength": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+      }
+    }
+  },
+  "abi_sha256": {
+    "1": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+    "2": "14a07bcd09b582859145db5219b701ee01c43c3dc83fae6224e1db9a87e65b44"
+  },
+  "checks": [
+    "Checked downloaded ZIP hashes, CRCs, source blobs and frozen application evidence for the exact commit.",
+    "Reparsed all four v8 envelope layouts, integrity fields, embedded v7 CRCs and six slot records directly from bytes. Verified revision 1 to 2 preserves v7 assets, Gamma values, coefficient bytes and inactive records.",
+    "Compared 1806 Gamma samples, 288 matrix and 24 CC1 integers against the effective and full-strength project. Rebuilt all three strength levels, checked reset bytes, rejected legacy downgrades, and compared all five BIN outputs across macOS, Windows portable and installed Windows builds."
+  ],
+  "limitations": [
+    "The frozen evidence uses one active native slot. This review inspects archived outputs and the original source model, without rerunning GUI binaries on another camera or computer.",
+    "No new firmware acceptance, native rendering accuracy or camera-side recovery has been established by this desktop review."
+  ]
+}
