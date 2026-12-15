@@ -144,6 +144,13 @@ def _same_numbers(left, right):
     return left == right
 
 
+def verify_measurement_report(computed, archived):
+    require(archived.get('display_studio_context') == computed.get('display_studio_context'),
+            'Measurement report changed its exact project context')
+    require(_same_numbers(computed, archived),
+            'Measurement report differs from independent CSV evaluation')
+
+
 def inspect_payload(archive, frozen, *, prefix='package/frozen/中文 self-test output/'):
     from display_studio.project import Project
     from display_studio.measurements import load_csv, compare_measurements
@@ -171,7 +178,7 @@ def inspect_payload(archive, frozen, *, prefix='package/frozen/中文 self-test 
             'hardware_acceptance': 'pending',
         }
         archived = json_member(archive, prefix+'comparison.json')
-        require(_same_numbers(computed, archived), 'Measurement report differs from independent CSV evaluation')
+        verify_measurement_report(computed, archived)
         manifest = verify_patch_manifest(base/'patches')
         require(len(manifest['patches']) == 30 and manifest['preset'] == 'standard30',
                 'Patch set differs from the native GUI workflow')

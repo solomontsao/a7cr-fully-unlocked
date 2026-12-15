@@ -1,5 +1,7 @@
 import unittest
 
+import pytest
+
 from tools.display_calibration.native import NativeParameters, NativeTransaction, compose_parameters
 
 
@@ -17,11 +19,6 @@ class NativeParametersTests(unittest.TestCase):
         self.assertEqual(len(value.to_bytes()), 321)
         self.assertEqual(NativeParameters.from_bytes(value.to_bytes()), value)
 
-    def test_unknown_snapshot_size_rejected(self):
-        for value in (b'', native_fixture().to_bytes()[:-1], native_fixture().to_bytes() + b'\0'):
-            with self.subTest(length=len(value)), self.assertRaises(ValueError):
-                NativeParameters.from_bytes(value)
-
     def test_identity_does_not_normalize_factory_words(self):
         baseline = native_fixture()
         self.assertIs(compose_parameters(baseline), baseline)
@@ -38,26 +35,6 @@ class NativeParametersTests(unittest.TestCase):
         gain[0] = matrix[0] = gamma[0][0] = 42
         self.assertEqual(snapshot, base)
 
-    def test_invalid_gain_rejected(self):
-        base = native_fixture()
-        for gain in ((True, 2, 3), (-1, 2, 3), (1, 2, 256), (1, 2), (1.0, 2, 3)):
-            with self.subTest(gain=gain), self.assertRaises(ValueError):
-                NativeParameters(gain, base.matrix2_words, base.gamma)
-
-    def test_invalid_matrix_rejected(self):
-        base = native_fixture()
-        for matrix in (base.matrix2_words[:-1], (-1,) + base.matrix2_words[1:], (True,) + base.matrix2_words[1:]):
-            with self.subTest(matrix=matrix), self.assertRaises(ValueError):
-                NativeParameters(base.rgb_gain, matrix, base.gamma)
-
-    def test_invalid_gamma_rejected(self):
-        base = native_fixture()
-        for gamma in (base.gamma[:2], (base.gamma[0][:-1],) + base.gamma[1:],
-                      ((0, 2048) + base.gamma[0][2:],) + base.gamma[1:],
-                      ((1, 0) + base.gamma[0][2:],) + base.gamma[1:]):
-            with self.subTest(gamma=gamma), self.assertRaises(ValueError):
-                NativeParameters(base.rgb_gain, base.matrix2_words, gamma)
-
     def test_rgb_adjustment_preserves_other_stages(self):
         baseline = native_fixture()
         value = compose_parameters(baseline, {'rgb_gain': [.5, .75, 1]})
@@ -71,19 +48,6 @@ class NativeParametersTests(unittest.TestCase):
         self.assertNotEqual(value.matrix2_words[:9], baseline.matrix2_words[:9])
         self.assertEqual(value.matrix2_words[9:], baseline.matrix2_words[9:])
         self.assertEqual(value.gamma, baseline.gamma)
-
-    def test_curve_adjustment_is_monotone_and_channel_specific(self):
-        base = native_fixture()
-        for exponent in (.5, 2):
-            for contrast in (-.5, .5):
-                with self.subTest(exponent=exponent, contrast=contrast):
-                    value = compose_parameters(base, {'gamma_relative': exponent, 'contrast': contrast})
-                    self.assertEqual(value.rgb_gain, base.rgb_gain)
-                    self.assertEqual(value.matrix2_words, base.matrix2_words)
-                    self.assertNotEqual(value.gamma[0], value.gamma[1])
-                    for channel in value.gamma:
-                        self.assertEqual((channel[0], channel[-1]), (0, 2047))
-                        self.assertEqual(tuple(sorted(channel)), channel)
 
     def test_matrix_overflow_rejected(self):
         base = native_fixture()
@@ -110,16 +74,6 @@ class NativeTransactionTests(unittest.TestCase):
         transaction.apply({'temperature_mired': 30, 'saturation': 1.2, 'hue_degrees': 4, 'gamma_relative': 1.5})
         self.assertEqual(transaction.restore().to_bytes(), native_fixture().to_bytes())
 
-    def test_invalid_apply_leaves_current_and_generation_unchanged(self):
-        transaction = NativeTransaction(native_fixture())
-        transaction.apply({'rgb_gain': [.7, .8, .9]})
-        before, generation = transaction.current, transaction.generation
-        for invalid in ({'gamma_relative': float('nan')}, {'unknown': 1}, {'saturation': True}):
-            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
-                transaction.apply(invalid)
-            self.assertEqual(transaction.current, before)
-            self.assertEqual(transaction.generation, generation)
-
     def test_native_overflow_is_atomic(self):
         base = native_fixture()
         excessive = NativeParameters(base.rgb_gain, (511,) * 9 + base.matrix2_words[9:], base.gamma)
@@ -139,5 +93,68 @@ class NativeTransactionTests(unittest.TestCase):
         self.assertEqual(transaction.current, transaction.baseline)
 
 
+@pytest.mark.parametrize('value', [b'', native_fixture().to_bytes()[:-1],
+                                  native_fixture().to_bytes() + b'\0'],
+                         ids=['empty', 'truncated', 'trailing-byte'])
+def test_unknown_snapshot_size_rejected(value):
+    with pytest.raises(ValueError):
+        NativeParameters.from_bytes(value)
+
+
+@pytest.mark.parametrize('gain', [(True, 2, 3), (-1, 2, 3), (1, 2, 256),
+                                 (1, 2), (1.0, 2, 3)],
+                         ids=['boolean', 'negative', 'above-byte', 'short', 'float'])
+def test_invalid_gain_rejected(gain):
+    base = native_fixture()
+    with pytest.raises(ValueError):
+        NativeParameters(gain, base.matrix2_words, base.gamma)
+
+
+@pytest.mark.parametrize('kind', ['short', 'negative', 'boolean'])
+def test_invalid_matrix_rejected(kind):
+    base = native_fixture()
+    matrix = {'short': base.matrix2_words[:-1],
+              'negative': (-1,) + base.matrix2_words[1:],
+              'boolean': (True,) + base.matrix2_words[1:]}[kind]
+    with pytest.raises(ValueError):
+        NativeParameters(base.rgb_gain, matrix, base.gamma)
+
+
+@pytest.mark.parametrize('kind', ['missing-channel', 'short-channel', 'above-11-bit', 'descending'])
+def test_invalid_gamma_rejected(kind):
+    base = native_fixture()
+    gamma = {'missing-channel': base.gamma[:2],
+             'short-channel': (base.gamma[0][:-1],) + base.gamma[1:],
+             'above-11-bit': ((0, 2048) + base.gamma[0][2:],) + base.gamma[1:],
+             'descending': ((1, 0) + base.gamma[0][2:],) + base.gamma[1:]}[kind]
+    with pytest.raises(ValueError):
+        NativeParameters(base.rgb_gain, base.matrix2_words, gamma)
+
+
+@pytest.mark.parametrize('exponent', [.5, 2])
+@pytest.mark.parametrize('contrast', [-.5, .5])
+def test_curve_adjustment_is_monotone_and_channel_specific(exponent, contrast):
+    base = native_fixture()
+    value = compose_parameters(base, {'gamma_relative': exponent, 'contrast': contrast})
+    assert value.rgb_gain == base.rgb_gain
+    assert value.matrix2_words == base.matrix2_words
+    assert value.gamma[0] != value.gamma[1]
+    for channel in value.gamma:
+        assert (channel[0], channel[-1]) == (0, 2047)
+        assert tuple(sorted(channel)) == channel
+
+
+@pytest.mark.parametrize('invalid', [{'gamma_relative': float('nan')}, {'unknown': 1}, {'saturation': True}],
+                         ids=['nonfinite', 'unknown-field', 'boolean'])
+def test_invalid_apply_leaves_current_and_generation_unchanged(invalid):
+    transaction = NativeTransaction(native_fixture())
+    transaction.apply({'rgb_gain': [.7, .8, .9]})
+    before, generation = transaction.current, transaction.generation
+    with pytest.raises(ValueError):
+        transaction.apply(invalid)
+    assert transaction.current == before
+    assert transaction.generation == generation
+
+
 if __name__ == '__main__':
-    unittest.main()
+    raise SystemExit(pytest.main([__file__]))

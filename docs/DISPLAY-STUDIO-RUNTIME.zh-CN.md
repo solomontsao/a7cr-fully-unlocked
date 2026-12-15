@@ -42,7 +42,7 @@
 普通参数和错误输入测试不依赖固件、设备或模拟器：
 
 ```sh
-python -m unittest tests.test_display_runtime tests.test_display_runtime_identity
+python -m pytest tests/test_display_runtime.py tests/test_display_runtime_identity.py
 ```
 
 原指令回放是单独的研究步骤，需已合法持有的完整本地映像和可选模拟器依赖。它不会下载固件或自动寻找相机：

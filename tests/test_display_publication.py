@@ -10,7 +10,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from publish_display_studio import (_same_numbers, checked_junit, checked_source_snapshot,
-                                    json_member, safe_members, verify_frozen, verify_tested_asset)
+                                    json_member, safe_members, verify_frozen, verify_tested_asset,
+                                    verify_measurement_report)
 from display_studio_release import REQUIRED_GUI_CHECKS, VERSION
 
 
@@ -79,6 +80,15 @@ def test_cross_platform_tolerance_does_not_hide_changed_semantics():
     assert not _same_numbers(left, {**left, 'source_kind': 'measured'})
     assert not _same_numbers(left, {**left, 'applied_to_device': True})
     assert not _same_numbers(left, {**left, 'errors': [float('nan'), 2.7]})
+
+
+def test_measurement_tolerance_never_changes_project_precision():
+    computed = {'display_studio_context': {'parameters': {'gamma_relative': 1.123456789012}},
+                'delta_e': 2.0}
+    verify_measurement_report(computed, {**computed, 'delta_e': 2.0 + 1e-12})
+    changed = {**computed, 'display_studio_context': {'parameters': {'gamma_relative': 1.123456789013}}}
+    with pytest.raises(ValueError, match='exact project context'):
+        verify_measurement_report(computed, changed)
 
 
 def test_checked_in_native_evidence_is_bound_to_its_executed_sources():

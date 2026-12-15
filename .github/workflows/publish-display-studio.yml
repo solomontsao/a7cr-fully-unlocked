@@ -24,7 +24,8 @@ jobs:
         with:
           python-version: '3.12.10'
       - name: Install locked validation dependencies
-        run: python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
       - name: Check exact native artifacts and three reviews, then publish without rebuilding
         run: python scripts/publish_display_studio.py --request .github/display-studio-publication.json --output "$RUNNER_TEMP/display-studio-publication"
       - name: Preserve publication receipt
