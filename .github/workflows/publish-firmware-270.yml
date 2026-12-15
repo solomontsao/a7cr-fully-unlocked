@@ -25,6 +25,15 @@ jobs:
         with:
           python-version: '3.12.10'
       - run: python -m pip install -r requirements-sd-lut.txt
+      - name: Verify publication-only evidence preservation and source boundaries
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          python -m pytest -q --tb=short \
+            --junitxml="$RUNNER_TEMP/firmware-270-publication-tests.xml" \
+            tests/test_firmware_270_publication.py \
+            > "$RUNNER_TEMP/firmware-270-publication-tests.stdout.txt" \
+            2> "$RUNNER_TEMP/firmware-270-publication-tests.stderr.txt"
       - name: Verify filesystem semantics in a new isolated temporary loop image
         id: ext2
         run: |
@@ -43,6 +52,9 @@ jobs:
         with:
           name: firmware-270-publication-${{ github.sha }}
           path: |
+            ${{ runner.temp }}/firmware-270-publication-tests.xml
+            ${{ runner.temp }}/firmware-270-publication-tests.stdout.txt
+            ${{ runner.temp }}/firmware-270-publication-tests.stderr.txt
             ${{ runner.temp }}/ext2-270.json
             ${{ runner.temp }}/firmware-270-publication/published-assets.json
             ${{ runner.temp }}/firmware-270-publication/validation/

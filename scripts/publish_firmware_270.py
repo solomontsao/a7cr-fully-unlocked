@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from urllib.parse import urljoin
 import zipfile
 
@@ -27,14 +28,19 @@ from verify_firmware_270 import inspect_junit, test_scope
 REPO = 'solomontsao/a7cr-fully-unlocked'
 TAG = 'firmware-v2.70'
 DATA = ROOT/'research/sd-lut/2.70'
+NATIVE_SOURCE_COMMIT = '791230c66b49ce367d17fa63d20a3cf08250e249'
+PUBLICATION_ONLY = frozenset({
+    'scripts/publish_firmware_270.py',
+    'tests/test_firmware_270_publication.py',
+    '.github/workflows/publish-firmware-270.yml',
+})
 VARIANTS = {'macos': ('macos-15', 'regular', 'Darwin'),
             'windows': ('windows-2022', 'regular', 'Windows'),
             'windows-comparison': ('windows-2022', 'comparison', 'Windows')}
 
 
 def critical(name):
-    return (name.startswith(('tools/', 'recipe_studio/', 'bin_studio/', 'tests/', 'engine/'))
-            or name.startswith('scripts/') and name.endswith('.py')
+    return (name.startswith(('tools/', 'recipe_studio/', 'bin_studio/', 'tests/', 'engine/', 'scripts/'))
             or name.startswith('requirements-') or name == '.github/workflows/firmware-270.yml')
 
 
@@ -49,21 +55,67 @@ def tracked_snapshot():
 
 
 def check_source(source):
-    """Bind previously tested code/data, allowing later documentation/evidence."""
+    """Keep the native closure fixed; publication has its own exact review."""
     for name, expected in source.items():
-        if critical(name):
+        if critical(name) and name not in PUBLICATION_ONLY:
             path = ROOT/name
             require(path.is_file() and not path.is_symlink() and digest(path) == expected,
                     'Previously verified software changed: '+name)
-    additions = {'scripts/audit_firmware_270.py', 'scripts/reconstruct_firmware_270.py',
-                 'scripts/publish_firmware_270.py'}
     current = set(tracked_snapshot())
-    require({p for p in current if critical(p)} == {p for p in source if critical(p)} | additions,
+    require({p for p in current if critical(p) and p not in PUBLICATION_ONLY}
+            == {p for p in source if critical(p) and p not in PUBLICATION_ONLY},
             'Unexpected software files were added after native verification')
+
+
+def check_publication_sources(expected):
+    require(type(expected) is dict and set(expected) == PUBLICATION_ONLY,
+            'Exactly three reviewed publication source files are required')
+    require(PUBLICATION_ONLY <= set(tracked_snapshot()),
+            'All reviewed publication source files must be tracked')
+    for name, value in expected.items():
+        path = ROOT/name
+        require(type(value) is str and re.fullmatch(r'[0-9a-f]{64}', value)
+                and path.is_file() and not path.is_symlink() and digest(path) == value,
+                'Reviewed publication source differs: '+name)
+    return dict(expected)
+
+
+def check_review_publication_sources(record, expected):
+    require(record.get('publication_source_sha256') == expected,
+            'Review is not bound to the exact publication source files')
+
+
+def check_native_evidence(folder, report):
+    """Verify all extracted bytes, including the original Windows XML line endings."""
+    snapshot = {}
+    for path in folder.rglob('*'):
+        require(not path.is_symlink(), 'Native evidence must not contain symbolic links')
+        if path.is_file():
+            snapshot[path.relative_to(folder).as_posix()] = digest(path)
+        else:
+            require(path.is_dir(), 'Native evidence must contain only regular files')
+    require({'verification.json', 'inputs/inputs.json', 'tests.xml',
+             'tests.stdout.txt', 'tests.stderr.txt'} <= set(snapshot),
+            'Required original native evidence is missing')
+    expected = report.get('evidence_sha256')
+    require(type(expected) is dict
+            and set(expected) == set(snapshot)-{'verification.json', 'inputs/inputs.json'}
+            and all(snapshot[name] == value for name, value in expected.items()),
+            'Original native evidence membership or digest differs')
+    return snapshot
 
 
 def inspect_native(folder, key, commit, build):
     report = json.loads((folder/'verification.json').read_text())
+    before = check_native_evidence(folder, report)
+    try:
+        return _inspect_native(folder, key, commit, build, report)
+    finally:
+        require(check_native_evidence(folder, report) == before,
+                'Original native evidence changed during inspection')
+
+
+def _inspect_native(folder, key, commit, build, report):
     os_name, variant, platform_name = VARIANTS[key]
     require(report.get('schema') == 'a7cr-firmware-270-software-verification/1'
             and report.get('passed') is True and report.get('source_commit') == commit
@@ -81,7 +133,13 @@ def inspect_native(folder, key, commit, build):
             (('arm64',) if key == 'macos' else ('amd64', 'x86_64')), 'Native architecture differs')
     files = test_scope()
     require(report.get('test_files') == files, 'Required firmware test modules differ')
-    counts, identities = inspect_junit(folder/'tests.xml', files)
+    # The frozen native verifier redacts hostnames and rewrites XML. It must
+    # operate on a disposable copy so its host newline convention cannot
+    # invalidate the original artifact's evidence_sha256 on another OS.
+    with tempfile.TemporaryDirectory(prefix='firmware-270-junit-review-') as directory:
+        copy = Path(directory)/'tests.xml'
+        copy.write_bytes((folder/'tests.xml').read_bytes())
+        counts, identities = inspect_junit(copy, files)
     require(counts == report.get('counts') and hashlib.sha256(json.dumps(
         identities, separators=(',', ':')).encode()).hexdigest() == report.get('test_identity_sha256'),
         'Native JUnit identities differ from their verification report')
@@ -103,6 +161,8 @@ def publish(args):
     require(__debug__ and os.environ.get('GITHUB_REPOSITORY') == REPO, 'Wrong publication environment')
     release_commit, dirty = source_identity(False)
     source_before = tracked_snapshot()
+    require(PUBLICATION_ONLY <= set(source_before),
+            'All reviewed publication source files must be tracked')
     for name in ('docs/FIRMWARE-2.70-RELEASE.zh-CN.md', 'docs/FIRMWARE-2.70.zh-CN.md',
                  'scripts/reconstruct_firmware_270.py', 'scripts/audit_firmware_270.py',
                  'research/sd-lut/2.70/reconstruction/manifest.json',
@@ -112,8 +172,9 @@ def publish(args):
     request = json.loads(args.request.read_text())
     require(request.get('schema') == 'a7cr-firmware-270-publication-request/1'
             and request.get('tag') == TAG, 'Wrong fixed firmware publication request')
+    publication_sources = check_publication_sources(request.get('publication_source_sha256'))
     commit, run_id = request['source_commit'], request['build_run_id']
-    require(re.fullmatch(r'[0-9a-f]{40}', commit) and type(run_id) is int and run_id > 0,
+    require(commit == NATIVE_SOURCE_COMMIT and type(run_id) is int and run_id > 0,
             'Invalid source commit or native workflow run')
     build = json.loads((DATA/'build-report.json').read_text())
     validation = json.loads((DATA/'firmware-validation.json').read_text())
@@ -132,6 +193,7 @@ def publish(args):
                 and not path.is_symlink() and path.resolve().is_relative_to(ROOT)
                 and digest(path) == entry['sha256'], 'Review file changed')
         record = json.loads(path.read_text())
+        check_review_publication_sources(record, publication_sources)
         require(record.get('reviewer') == reviewer and record.get('ok') is True
                 and record.get('source_commit') == commit and record.get('build_run_id') == run_id
                 and record.get('artifacts') == request['artifacts']
@@ -146,7 +208,7 @@ def publish(args):
     require(set(request['artifacts']) == set(VARIANTS), 'All three native runs are required')
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
     evidence = out/'validation'; evidence.mkdir()
-    native = {}
+    native, native_snapshots = {}, {}
     for key, (os_name, variant, unused) in VARIANTS.items():
         require(any(j['name'] == f'CP and AP actual images on {os_name} ({variant})'
                     and j['conclusion'] == 'success' and os_name in j.get('labels', []) for j in jobs),
@@ -165,6 +227,9 @@ def publish(args):
             safe_members(zipped); require(zipped.testzip() is None, 'Corrupt native evidence archive')
             zipped.extractall(folder)
         native[key] = inspect_native(folder, key, commit, build)
+        native_snapshots[key] = check_native_evidence(folder, native[key])
+        require('sha256:'+digest(archive) == entry['digest'],
+                'Original native archive changed during inspection')
     reference = native['macos']
     for current in native.values():
         require(all(current[name] == reference[name] for name in ('source_sha256', 'test_identity_sha256',
@@ -225,6 +290,9 @@ def publish(args):
     (release/'FIRMWARE-USAGE.zh-CN.md').write_text(guide, encoding='utf-8')
     (companion/'README.zh-CN.md').write_text(guide, encoding='utf-8')
     zip_files(release/'A7CR-2.70-SD-companion.zip', [(p, p.name) for p in companion.iterdir() if p.is_file()])
+    for key, report in native.items():
+        require(check_native_evidence(evidence/key, report) == native_snapshots[key],
+                'Original native evidence changed before packaging')
     zip_files(release/'VALIDATION.zip', [(p, p.relative_to(evidence).as_posix())
                                       for p in evidence.rglob('*') if p.is_file()])
     subprocess.run(['git', 'archive', '--format=zip', '--prefix=A7CR-2.70-source/',
@@ -235,6 +303,7 @@ def publish(args):
             'Existing firmware tag or release is preserved')
     receipt = dict(schema='a7cr-firmware-270-publication/1', version='2.70', source_commit=commit,
         release_commit=release_commit, build_run_id=run_id, artifacts=request['artifacts'],
+        publication_source_sha256=publication_sources,
         review_records=reviews, dat_sha256=build['dat_sha256'], bin_version=9, native_contract=4,
         native={key:{name:r[name] for name in ('counts','test_identity_sha256','cp_image_sha256',
             'ap_image_sha256','ap_worker_code_sha256','stderr_bytes','stderr_access_violation_count')}
