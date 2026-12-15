@@ -29,6 +29,7 @@ struct nr_token {
 };
 
 static const u8 abi[32] = NR_ABI_BYTES;
+static const u8 absolute_abi[32] = NR_ABSOLUTE_ABI_BYTES;
 static const u8 cp_hash[32] = NR_CP_BYTES;
 static const u32 templates[3] = {0xe050c4u, 0xe05304u, 0xe062c4u};
 
@@ -82,12 +83,17 @@ static int deltas_valid(const u8 *r) {
 
 /* Validate addresses before dereferencing any authored field. Native templates
  * and table/route bytes are always read from immutable pinned CP locations. */
+#ifdef NR_IMMUTABLE
+__attribute__((noinline,used)) int nr_validate_full(void) {
+#else
 __attribute__((used)) int nr_validate_pack(void) {
+#endif
     const u8 *p = PACK;
-    u32 mask, slot, c, j;
-    if (!equal(p, (const u8 *)"A7NRRUN1", 8) || rd(p+8) != 1 || rd(p+12) != PACK_N ||
+    u32 mask, slot, c, j, version = rd(p+8);
+    if ((version != 1 && version != 2) ||
+        !equal(p, (const u8 *)(version == 1 ? "A7NRRUN1" : "A7NRRUN2"), 8) || rd(p+12) != PACK_N ||
         rd(p+20) != 6 || rd(p+24) != REC_N || rd(p+28) ||
-        !equal(p+32, abi, 32) || !equal(p+80, cp_hash, 32) ||
+        !equal(p+32, version == 1 ? abi : absolute_abi, 32) || !equal(p+80, cp_hash, 32) ||
         !zero(p+72, 8) || !zero(p+140, 116)) return 0;
     mask = rd(p+16);
     if (mask & ~63u || rd(p+112) != 0x112100u || rd(p+116) != 52 ||
@@ -129,6 +135,40 @@ __attribute__((used)) int nr_validate_pack(void) {
            rd(p+64) == crc32(PACK, PACK_N, 64);
 }
 
+#ifdef NR_IMMUTABLE
+/* Only the linked, read-only pack variant may use this per-boot receipt.
+ * The legacy API accepts mutable probe inputs and has no cache. Never cache
+ * a negative verdict, mutable native references or a live admission. A new
+ * CP load zeroes both words together with the rest of the ticket window. */
+__attribute__((used)) int nr_validate_pack(void) {
+    volatile u32 *receipt=(volatile u32 *)0x111f80u;
+    if (rd(PACK+8)!=2) return 0;
+    if (__atomic_load_n(receipt,__ATOMIC_ACQUIRE)!=0x3256524eu
+        || receipt[1]!=rd(PACK+64)) {
+        if (!nr_validate_full()) return 0;
+        receipt[1]=rd(PACK+64);
+        __atomic_store_n(receipt,0x3256524eu,__ATOMIC_RELEASE);
+        return 1;
+    }
+    /* These tables live outside the immutable pack pages. Recheck every
+     * external dependency of the full verifier, including template tails. */
+    if (!equal(PACK+0x100,TABLE,1456) || !equal(PACK+0x800,ROUTES,168)) return 0;
+    for (u32 slot=0;slot<6;++slot) {
+        if (!(rd(PACK+16)&(1u<<slot))) continue;
+        const u8 *base=PACK+REC_AT+slot*REC_N+GAMMA_AT;
+        /* All curves of a given template were proved equal in the full
+         * validation. Their immutable representatives are 0, 6 and 13. */
+        for (u32 j=0;j<3;++j) {
+            const u8 *curve=base+(j==0 ? 0u : j==1 ? 6u : 13u)*576;
+            const u8 *original=(const u8 *)templates[j];
+            if (!equal(curve+516,original+516,28) ||
+                !equal(curve+548,original+548,28)) return 0;
+        }
+        break;
+    }
+    return 1;
+}
+#else
 /* Original 7512AA uses a 768-byte matrix bank stride, with 576 literal basis
  * bytes. Compact banks >=32 are outside this explicit 16-selector ABI.
  * Primary CC1's context-dependent override must reject secondary CC1 and all
@@ -161,7 +201,7 @@ __attribute__((used)) int nr_prepare(struct nr_token *t, const struct nr_request
     u32 i;
     nr_end(t);
     if (!q->owner || !q->epoch || q->slot >= 6 || q->parameter || q->domain > 1 ||
-        !nr_validate_pack() || !(rd(PACK+16) & (1u << q->slot))) return 0;
+        rd(PACK+8) != 1 || !nr_validate_pack() || !(rd(PACK+16) & (1u << q->slot))) return 0;
     r = PACK + REC_AT + q->slot*REC_N;
     if (!basis_matches(q, r)) return 0;
     /* Volatile word stores prohibit backend memcpy lowering to NEON. Native
@@ -194,3 +234,4 @@ __attribute__((used)) u32 nr_component(struct nr_token *t,
     }
     return component < 2 ? t->record : component == 2 ? t->route : t->grid;
 }
+#endif

@@ -34,6 +34,26 @@ _Static_assert(sizeof(struct generation)==256,"commit state ABI");
 
 static u32 load(volatile u32 *p) { return __atomic_load_n(p,__ATOMIC_ACQUIRE); }
 static void put(volatile u32 *p,u32 v) { __atomic_store_n(p,v,__ATOMIC_RELEASE); }
+#ifdef NP_WRITE
+/* A discarded or published admitted epoch stays managed. Only a runtime
+ * which has never admitted a transaction may use the unmodified legacy path;
+ * otherwise candidate prepared state could escape after a failed attempt. */
+static __attribute__((noinline)) u32 unmanaged(void) {
+    /* Read the monotonic lifecycle serial last. A reader which observed
+     * IDLE before initialization may otherwise see the transient zero header
+     * during reset and accidentally resurrect the legacy path. */
+    return load(&STATE->phase)==IDLE && !STATE->magic && !STATE->epoch
+        && load(LIFE)==0x314c524eu && !load(LIFE+1)
+        && (!((u32 (*)(void))(NP_SOURCE|1u))()
+#ifdef NF_STAGE
+            || (load(LIFE+31)&2u)
+#endif
+            );
+}
+static u32 owns_publication(void) {
+    return ((u32 (*)(u32))(NP_ACTIVE|1u))(STATE->epoch);
+}
+#endif
 static __attribute__((noinline)) u32 claim(u32 next) {
     u32 previous=load(&STATE->phase);
     if (previous==COLLECTING || previous>=CLAIM_COLLECTING
@@ -82,6 +102,9 @@ u32 nc_begin(u32 owner,u32 epoch,u32 slot,u32 snapshot) {
     for (u32 i=0;i<48;++i) if (i!=4) words[i]=0;
     STATE->magic=MAGIC; STATE->owner=owner; STATE->epoch=epoch;
     STATE->snapshot=snapshot; STATE->requested_slot=slot;
+#ifdef NP_WRITE
+    STATE->reserved[0]=STATE->reserved[1]=0; /* writer ticket, actual apply returns */
+#endif
     ((u32 (*)(volatile struct policy *,u32))(NR_CLASSIFY|1u))(&STATE->policy,slot);
     STATE->native_only=load(LIFE+15) || STATE->policy.mode!=NATIVE;
     STATE->inner_bank=*(volatile u8 *)(INNER+0x3f88);
@@ -127,6 +150,9 @@ u32 nc_absolute_acquire(u32 context,u32 parameter,u32 stage,u32 domain) {
 /* The full original Gamma builder wrapper, not a queue completion, records
  * entry and return. Its selector callback is separately context validated. */
 void nc_gamma_enter(u32 input,u32 builder_mode) {
+#ifdef NP_WRITE
+    if (unmanaged()) return;
+#endif
     if (!live() || load(&STATE->phase)!=BUILDING || load(LIFE+6)!=3
         || input!=INNER+0x1dc || builder_mode) {
         fail(20); return;
@@ -142,6 +168,9 @@ void nc_gamma_enter(u32 input,u32 builder_mode) {
 }
 u32 nc_gamma_acquire(u32 input,u32 domain,u32 auxiliary,u32 stage) {
     (void)auxiliary;
+#ifdef NP_WRITE
+    if (unmanaged()) return 0;
+#endif
     if (!live() || load(&STATE->phase)!=BUILDING || load(LIFE+6)!=3 || stage!=4
         || input!=STATE->gamma_input || domain!=STATE->gamma_domain) { fail(22); return 0; }
     const u8 *p=(const u8 *)input;
@@ -156,6 +185,9 @@ u32 nc_gamma_acquire(u32 input,u32 domain,u32 auxiliary,u32 stage) {
     return STATE->policy.route;
 }
 void nc_gamma_return(u32 input,u32 builder_mode,u32 output,u32 auxiliary) {
+#ifdef NP_WRITE
+    if (unmanaged()) return;
+#endif
     u32 bank=INNER+0x1fcc+(STATE->inner_bank^1)*0xa94;
     if (!live() || load(&STATE->phase)!=BUILDING || load(LIFE+6)!=3 || builder_mode
         || input!=STATE->gamma_input || output!=bank+0x1b0 || auxiliary!=bank) {
@@ -165,8 +197,26 @@ void nc_gamma_return(u32 input,u32 builder_mode,u32 output,u32 auxiliary) {
     status(3,STATE->native_only ? NATIVE_ONLY : APPLIED);
 }
 
+#ifdef NF_STAGE
+/* 23D3A0 is also invoked from the per-frame reprocess path. Such a
+ * descriptor is frame+33D4. It cannot supply, fail or consume the separate
+ * producer's receipt, even when another queue is currently BUILDING. */
+static int bank_state(u32 state) {
+    return state == 0x2003518u+0x664 || state == 0x2004f14u+0x664;
+}
+#endif
 /* The existing A7L6 hook still owns native priority and fallback values. */
 u32 nc_residual_acquire(u32 context,u32 root,u32 native_state,u32 slot) {
+#ifdef NP_WRITE
+    if (unmanaged()) {
+        struct policy policy;
+        return ((u32 (*)(struct policy *,u32))(NR_CLASSIFY|1u))(&policy,slot)==LEGACY
+            ? 0xffffffffu : 0;
+    }
+#endif
+#ifdef NF_STAGE
+    if (!bank_state(native_state)) return 0;
+#endif
     if (colour(context)!=root || !root || !native_state || slot!=STATE->requested_slot)
         return 0;
     if (STATE->residual_state && STATE->residual_state!=native_state) { fail(30); return 0; }
@@ -176,7 +226,18 @@ u32 nc_residual_acquire(u32 context,u32 root,u32 native_state,u32 slot) {
     return (u32)&STATE->grid;
 }
 void nc_residual_completed(u32 context,u32 native_state,u32 pointer,u32 tag) {
-    if (!colour(context) || native_state!=STATE->residual_state) { fail(31); return; }
+#ifdef NF_STAGE
+    if (!bank_state(native_state)) return;
+#endif
+#ifdef NP_WRITE
+    if (unmanaged()) return;
+#endif
+    /* C2F490 may follow native priority straight to its descriptor stores,
+     * without calling the verifier/acquire callback. That is a real native
+     * result, not a missing worker or a successful custom residual. */
+    if (!colour(context) || !native_state
+        || (STATE->residual_state && native_state!=STATE->residual_state)) { fail(31); return; }
+    STATE->residual_state=native_state;
     if (load(LIFE+15) || STATE->policy.mode==INVALID || STATE->policy.mode==RESET) {
         if (tag==0x201) { status(4,5); return; }
         status(4,NATIVE_ONLY); return;
@@ -198,24 +259,73 @@ static u32 stages(void) {
     return load(&STATE->status[4])==residual;
 }
 
-static __attribute__((noinline)) u32 eligible(u32 epoch,u32 busy) {
+/* Qualification only: no claim, selector write or publication is performed.
+ * A recovery coordinator may pass busy=0 after independently observing both
+ * real job returns. Stage, source-owner and native prepared checks still run. */
+__attribute__((noinline)) u32 nc_generation_ready(u32 epoch,u32 busy) {
     return live() && STATE->epoch==epoch && !(busy&12)
         && ((u32 (*)(u32))(NL_PAIR|1u))(epoch) && stages()
         && *(volatile u8 *)(WORK+0x5d)==1 && STATE->inner_bank<=1
         && *(volatile u8 *)(INNER+0x3f88)==STATE->inner_bank
-        && *(volatile signed char *)0x1ad2e99u>=0;
+        && *(volatile signed char *)0x1ad2e99u>=0
+#ifdef NP_WRITE
+        /* The actual main collector skips its Gamma getter when this
+         * original native predicate returns 1. Preserve that route. */
+        && ((u32 (*)(void))0xa96c03u)()!=1
+        /* Fast children do not complete their still-running parent. The
+         * optional source owner must have returned its original parent body
+         * and bound this exact epoch before a collector can publish. */
+        && (!load(LIFE+18) || (load(LIFE+22)==4 && load(LIFE+24)==epoch))
+#endif
+        ;
 }
 /* Called at the actual aggregate-busy store BEFORE either native getter.
  * No stage-reuse shortcut is provided without a proved accepted-bank copy. */
 u32 nc_collector_mask(u32 busy) {
+#ifdef NP_WRITE
+    if (unmanaged()) return busy;
+#endif
     u32 epoch=load(&STATE->epoch);
-    if (load(&STATE->phase)!=BUILDING || !eligible(epoch,busy)) return busy|12;
+    if (load(&STATE->phase)!=BUILDING || !nc_generation_ready(epoch,busy)) return busy|12;
     u32 old=BUILDING;
     if (!__atomic_compare_exchange_n(&STATE->phase,&old,CLAIM_COLLECTING,0,
                                      __ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)) return busy|12;
     /* The phase may have gone through another generation before this CAS.
      * Revalidate the captured epoch and actual results while holding it. */
-    if (!eligible(epoch,busy) || !((u32 (*)(u32))(NL_PUBLISH|1u))(epoch)) {
+    if (!nc_generation_ready(epoch,busy)) {
+        fail(40); put(&STATE->phase,BUILDING); return busy|12;
+    }
+#ifdef NP_WRITE
+    u32 ticket=((u32 (*)(u32))(NP_WRITE|1u))(epoch);
+    if (!ticket) { put(&STATE->phase,BUILDING); return busy|12; }
+    STATE->reserved[0]=ticket;
+    /* No native selector/getter has been published yet. A rejected claim
+     * can therefore be released without pretending to roll back writes. */
+    if (!nc_generation_ready(epoch,busy)) goto reject_grant;
+#endif
+    /* Only the inactive colour bank may be retargeted. A compact residual
+     * receipt alone cannot prove the expanded upload data exists. Recheck
+     * the joint owner before publishing after the bounded snapshot copy. */
+#ifdef NF_STAGE
+    /* All snapshot slots may still have live frame owners. This is back
+     * pressure, not a failure of the generation. No selector has changed. */
+    if (!((u32 (*)(void))(NF_AVAILABLE|1u))()
+        || !((u32 (*)(u32))(NL_SEAL|1u))(epoch)) {
+        ((u32 (*)(u32,u32,u32))(NP_END|1u))(epoch,ticket,0);
+        put(&STATE->phase,BUILDING);
+        return busy|12;
+    }
+    u32 index=load(LIFE+9), bank=0x2003518u+index*0x19fcu;
+    if (index>1 || index==*(volatile u8 *)0x1acc337u
+        || (load(STATE->status+4)==APPLIED && !*(volatile u32 *)(bank+0x684))
+        || !((u32 (*)(u32,u32))(NF_STAGE|1u))(bank,epoch)
+        || !nc_generation_ready(epoch,busy)) goto reject_grant;
+#endif
+    if (!((u32 (*)(u32))(NL_PUBLISH|1u))(epoch)) {
+#ifdef NP_WRITE
+reject_grant:
+        ((u32 (*)(u32,u32,u32))(NP_END|1u))(epoch,ticket,0);
+#endif
         fail(40); put(&STATE->phase,BUILDING); return busy|12;
     }
     put(&STATE->phase,COLLECTING);
@@ -224,8 +334,27 @@ u32 nc_collector_mask(u32 busy) {
 
 /* Checked before the native debug override can bypass the busy merge gate. */
 u32 nc_prepared_allowed(u32 owner) {
-    return live() && load(&STATE->phase)==COLLECTING && !STATE->failure && owner==STATE->owner;
+#ifdef NP_WRITE
+    if (unmanaged()) return 1;
+#endif
+    return live() && load(&STATE->phase)==COLLECTING && !STATE->failure && owner==STATE->owner
+#ifdef NP_WRITE
+        && owns_publication()
+#endif
+        ;
 }
+
+#ifdef NP_WRITE
+/* The second native collector has only a Gamma getter/merge/relay. It may
+ * continue its original event and non-colour work, but cannot independently
+ * consume an admitted joint generation, including a discarded one. */
+u32 nc_alternate_busy(u32 busy) { return unmanaged() ? busy : busy|1; }
+
+void nc_apply_return(u32 component) {
+    if (load(&STATE->phase)==COLLECTING)
+        STATE->reserved[1]|=component;
+}
+#endif
 
 /* Only the combined collector owner may call this after the original apply
  * calls and all software publication checks. It does not imply MMIO success. */
@@ -233,15 +362,32 @@ u32 nc_finish(u32 owner,u32 epoch) {
     if (!live() || load(&STATE->phase)!=COLLECTING || STATE->failure
         || owner!=STATE->owner || epoch!=STATE->epoch
         || *(volatile u8 *)(INNER+0x3f88)!=(STATE->inner_bank^1)) return 0;
+#ifdef NP_WRITE
+    if (STATE->reserved[1]!=3 || !owns_publication()) return 0;
+    if (!((u32 (*)(u32))(NL_RETIRE|1u))(epoch)) return 0;
+#endif
     STATE->published_epoch=epoch; STATE->published_mode=STATE->policy.mode;
     STATE->published_slot=STATE->requested_slot; STATE->published_crc=STATE->policy.crc;
     STATE->published_colour_bank=load(LIFE+9); STATE->published_gamma_bank=load(LIFE+8);
     STATE->published_grid=(load(LIFE+15) || STATE->policy.mode==INVALID || STATE->policy.mode==RESET)
         ? 0 : STATE->grid;
     STATE->published_native_only=STATE->native_only;
+#ifdef NP_WRITE
+    /* This runs at the original event-2B/40 set call after both actual apply
+     * returns and the collector's later native processing. Failure retains
+     * ownership; it is not represented as a successful rollback/recovery. */
+    if (!((u32 (*)(u32,u32,u32))(NP_END|1u))(epoch,STATE->reserved[0],1)) return 0;
+#endif
     put(&STATE->phase,PUBLISHED);
     return 1;
 }
+
+#ifdef NP_WRITE
+void nc_event_finish(void) {
+    if (load(&STATE->phase)==COLLECTING)
+        nc_finish(STATE->owner,STATE->epoch);
+}
+#endif
 
 /* Discard is bookkeeping only. It does not restore software already
  * published; callers must never use it as a rollback of COLLECTING state. */
@@ -252,6 +398,9 @@ u32 nc_discard(u32 epoch) {
     if (STATE->magic!=MAGIC || STATE->epoch!=epoch) {
         put(&STATE->phase,previous); return 0;
     }
+#ifdef NP_WRITE
+    ((u32 (*)(u32))(NP_CANCEL|1u))(epoch);
+#endif
     put(&STATE->phase,IDLE);
     return 1;
 }

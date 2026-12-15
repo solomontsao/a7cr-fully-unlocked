@@ -26,7 +26,11 @@ BANK_SITES = {0x8C6FE2: ('nl_gamma_bank', '207005eb6300'),
               0x74C4F0: ('nl_colour_bank', '287004eb6300')}
 STATE_FIELDS = ('magic', 'serial', 'epoch', 'owner', 'request', 'dispatch_open',
                 'gamma', 'colour', 'gamma_bank', 'colour_bank', 'failed', 'denied',
-                'deferred_request', 'rejected_callbacks', 'recovery_pending', 'native_only', 'lock')
+                'deferred_request', 'rejected_callbacks', 'recovery_pending', 'native_only', 'lock',
+                'source_serial', 'source_lease', 'source_tick', 'source_pending_tick',
+                'source_pending', 'source_phase', 'source_request', 'source_epoch',
+                'source_committed', 'source_denied', 'source_pack_mode',
+                'recovery_queued_epoch', 'source_aux', 'source_irq_open', 'source_collected')
 
 
 @dataclass(frozen=True)
@@ -36,9 +40,10 @@ class LifecycleImage:
     entries: dict[str, int]
     source_sha256: str
     state: int = STATE_VA
+    source_guard: bool = False
 
 
-def build_lifecycle(base=CODE_VA, state=STATE_VA):
+def build_lifecycle(base=CODE_VA, state=STATE_VA, *, source_guard=False):
     from elftools.elf.elffile import ELFFile
     if base & 3 or state & 3 or base < CODE_VA or base >= CODE_VA+CODE_BYTES:
         raise ValueError('Lifecycle code/state alignment or dedicated code window differs')
@@ -57,25 +62,27 @@ def build_lifecycle(base=CODE_VA, state=STATE_VA):
             '-Oz','-g','-fno-lto','-fno-pic','-fno-pie','-ffreestanding','-fno-builtin',
             '-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables',
             '-nostdlib','-Wl,--no-undefined','-Wl,--build-id=none','-Wl,--entry=nl_dispatch',
-            '-Wl,--script='+str(linker),'-DNL_STATE='+str(state),str(source),'-o',str(output)],check=True)
+            '-Wl,--script='+str(linker),'-DNL_STATE='+str(state),
+            *(['-DNL_SOURCE_GUARD=1'] if source_guard else []),
+            str(source),'-o',str(output)],check=True)
         with output.open('rb') as stream:
             elf=ELFFile(stream); section=elf.get_section_by_name('.code'); code=section.data()
             entries={s.name:s['st_value']&~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
                      if s.name.startswith('nl_') and s['st_info']['type']=='STT_FUNC'}
             if elf.header['e_machine']!='EM_ARM' or section['sh_addr']!=base or base+len(code)>CODE_VA+CODE_BYTES:
-                raise ValueError('Lifecycle code exceeds dedicated window or architecture differs')
+                raise ValueError(f'Lifecycle code exceeds dedicated window or architecture differs ({len(code)} bytes)')
             if any(s['sh_flags']&2 and s['sh_size'] and s.name!='.code' for s in elf.iter_sections()):
                 raise ValueError('Lifecycle has unowned runtime storage')
             if any(s['sh_type'] in ('SHT_REL','SHT_RELA') and s['sh_size'] for s in elf.iter_sections()):
                 raise ValueError('Lifecycle has unresolved relocations')
-    return LifecycleImage(base,code,entries,hashlib.sha256(source.read_bytes()).hexdigest(),state)
+    return LifecycleImage(base,code,entries,hashlib.sha256(source.read_bytes()).hexdigest(),state,source_guard)
 
 
 def initial_state():
     return struct.pack('<I',MAGIC)+bytes(STATE_BYTES-4)
 
 
-def prototype_patches(cp, image, *, experimental_parent_guard=False):
+def prototype_patches(cp, image, *, experimental_parent_guard=False, experimental_source_guard=False):
     """Return probe fragments; the parent observer is an opt-in experiment.
 
     The parent observer preserves original dispatch on every path. It still
@@ -92,6 +99,15 @@ def prototype_patches(cp, image, *, experimental_parent_guard=False):
     if image.base<CODE_VA or image.base+len(image.code)>CODE_VA+CODE_BYTES or image.state!=STATE_VA:
         raise ValueError('Lifecycle code/state allocation differs')
     patches={image.base-CP_BASE:image.code, image.state-CP_BASE:initial_state()}
+    if experimental_source_guard:
+        if not image.source_guard or experimental_parent_guard:
+            raise ValueError('Source experiment requires its own image and owns parent admission')
+        if cp[0x4D6CB4-CP_BASE:0x4D6CB8-CP_BASE] != bytes.fromhex('f0b503af'):
+            raise ValueError('Original source IRQ entry differs')
+        if cp[0x4D71DC-CP_BASE:0x4D71E0-CP_BASE] != asm('bl 0x51013c',0x4D71DC):
+            raise ValueError('Original initial-parent queue call differs')
+        patches[0x4D6CB4-CP_BASE]=asm(f'b.w {image.entries["nl_source_irq"]}',0x4D6CB4)
+        patches[0x4D71DC-CP_BASE]=asm(f'bl {image.entries["nl_source_queue_hook"]}',0x4D71DC)
     for at,name in ENTRY_SITES.items():
         if at == 0x4D76A0 and not experimental_parent_guard:
             continue

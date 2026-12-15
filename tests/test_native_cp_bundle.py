@@ -41,6 +41,37 @@ def test_consumers_bind_the_actual_common_commit_callbacks(bundle):
         for name in ('nl_pair_returned', 'nl_publish_banks')}
 
 
+def test_publication_component_links_without_overwriting_residual_or_claiming_release(cp):
+    linked = build_bundle(cp, publication=True)
+    report, images = linked.report, linked.images
+    assert report['publication_component_linked']
+    assert 'publication' in images
+    assert images['commit'].base+len(images['commit'].code) <= images['residual'].base == 0x127F00
+    assert images['residual'].base+len(images['residual'].code) <= 0x128000
+    assert report['passed'] and not report['installable']
+    assert not report['all_reader_entries_covered']
+    assert not report['capability_descriptor_issued']
+    assert not report['joint_runtime_accepted']
+    for at, raw in linked.fragments.items():
+        assert not (at < CAPABILITY_FILE+CAPABILITY_BYTES and at+len(raw) > CAPABILITY_FILE)
+
+
+def test_source_adapters_bind_and_fit_the_owned_gap(cp):
+    linked = build_bundle(cp, schedule=True)
+    report, images = linked.report, linked.images
+    assert report['source_adapters_linked'] and report['publication_component_linked']
+    assert images['runtime'].base+len(images['runtime'].code) <= images['source'].base == 0x1248D0
+    assert images['policy'].base+len(images['policy'].code) <= images['recovery'].base == 0x124D70
+    assert images['source'].base+len(images['source'].code) <= images['policy'].base == 0x124C00
+    assert images['lifecycle'].source_guard
+    assert images['source'].bindings['NC_BEGIN'] == images['commit'].entries['nc_begin']
+    assert report['passed'] and not report['installable']
+    assert not report['joint_runtime_accepted'] and not report['capability_descriptor_issued']
+    assert 0x4D9C9E-CP_BASE in linked.fragments
+    assert 0x4DCE08-CP_BASE in linked.fragments
+    assert 0x4DDB24-CP_BASE in linked.fragments
+
+
 @pytest.mark.parametrize('slot', range(6))
 @pytest.mark.parametrize('domain', (0, 1))
 def test_complete_linked_gamma_cannot_publish_without_real_admission(cp, bundle, slot, domain):

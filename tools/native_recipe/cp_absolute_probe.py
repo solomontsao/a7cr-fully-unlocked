@@ -37,7 +37,7 @@ def probe_absolute(cp):
     fragments = caller_patches(cp, image)
     recipes = []
     for slot in range(6):
-        r = copy.deepcopy(neutral_recipe())
+        r = copy.deepcopy(neutral_recipe(contract=2))
         for p in range(3):
             for s in range(16):
                 for j in range(6):

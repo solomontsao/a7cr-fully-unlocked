@@ -240,3 +240,18 @@ def test_collector_cannot_publish_a_new_epoch_using_old_component_checks(source)
     assert m.read32(STATE_VA+20)==40
     assert m.u.mem_read(0x1ACC337,1)==b'\0'
     assert m.u.mem_read(0x1AD32CD,1)==b'\0'
+
+
+def test_complete_original_collector_waits_for_reader_then_retries_without_stage_resets(source):
+    from tools.native_recipe.cp_commit_collector_probe import prepare,reader_drain
+    cp,_=source
+    machine,images,fixture=prepare(cp)
+    assert fixture['stages']==[1,1,0,1,1]
+    assert fixture['parent_or_timer_executed'] is False
+    result=reader_drain(machine,images)
+    assert result['first']['original_calls']['0x89d9cc']==1
+    assert result['retry']['original_calls']['0x89d9cc']==1
+    # The complete original callback, including work after event-2B/40,
+    # returned its collector registration on both attempts.
+    assert result['first']['publication_words'][15]==0
+    assert result['retry']['publication_words'][15]==0

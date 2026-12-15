@@ -4,6 +4,7 @@
 #define NATIVE_OFFSET 136156u
 #define NATIVE_BYTES (6u*NATIVE_RECORD_SIZE)
 static const u8 native_abi[32]={0xd3,0x8d,0x78,0x53,0x2b,0x5e,0xb5,0xa0,0xa2,0x76,0x95,0x42,0x2b,0x30,0x01,0xa4,0xe6,0x27,0x91,0xc3,0xc8,0x01,0x00,0x11,0x40,0xf4,0x0d,0x18,0xe4,0xb0,0x30,0xde};
+static const u8 absolute_abi[32]={0x14,0xa0,0x7b,0xcd,0x09,0xb5,0x82,0x85,0x91,0x45,0xdb,0x52,0x19,0xb7,0x01,0xee,0x01,0xc4,0x3c,0x3d,0xc8,0x3f,0xae,0x62,0x24,0xe1,0xdb,0x9a,0x87,0xe6,0x5b,0x44};
 struct Sha256 {u32 h[8];u64 bytes;u8 block[64];u32 used;};
 static u32 shr(u32 x,u32 n){return (x>>n)|(x<<(32-n));}
 static const u32 sha_k[64]={
@@ -42,8 +43,8 @@ static int wrap16(int v){return (int)(((u32)v+32768)&65535)-32768;}
 /* Return 0 for explicit reset, 1 for active, negative for malformed. */
 API int sync_native_record(const u8*p,u32 n){
  if(n!=NATIVE_RECORD_SIZE)return -71;if(zeros(p,n))return 0;
- if(!eq(p,(const u8*)"A7NRCP01",8)||r32(p+8)!=1||r32(p+12)!=n||r32(p+16)!=0||r32(p+20)!=3||r32(p+24)!=14||r32(p+28))return -72;
- if(!eq(p+32,native_abi,32)||!zeros(p+96,32)||!zeros(p+824,8)||!zeros(p+8680,n-8680))return -73;
+ u32 version=r32(p+8);if((version!=1&&version!=2)||!eq(p,(const u8*)(version==1?"A7NRCP01":"A7NRCP02"),8)||r32(p+12)!=n||r32(p+16)!=0||r32(p+20)!=3||r32(p+24)!=14||r32(p+28))return -72;
+ if(!eq(p+32,version==1?native_abi:absolute_abi,32)||!zeros(p+96,32)||!zeros(p+824,8)||!zeros(p+8680,n-8680))return -73;
  u8 digest[32];sync_sha256(p+128,640,digest);if(!eq(digest,p+64,32))return -74;
  for(u32 i=0;i<14;i++){
   u32 wanted=i<6?0:i<13?1:2;if(r32(p+768+4*i)!=wanted)return -75;
@@ -65,11 +66,12 @@ API int sync_native_record(const u8*p,u32 n){
 API int sync_validate(const u8*b,u32 n){
  if(n!=BIN_SIZE_V8)return sync_validate_legacy(b,n);
  if(!eq(b,(const u8*)"A7CR6\0\0\0",8)||r32(b+8)!=8||r32(b+12)!=6||r32(b+16)!=1215||r32(b+20)!=n)return -80;
- if(sync_crc(b,24)!=r32(b+24)||r32(b+28)!=128||r32(b+32)!=128||r32(b+36)!=BIN_SIZE_V7||r32(b+40)!=NATIVE_OFFSET||r32(b+44)!=NATIVE_BYTES||r32(b+48)!=1||r32(b+52)>63)return -81;
+ u32 contract=r32(b+48);
+ if(sync_crc(b,24)!=r32(b+24)||r32(b+28)!=128||r32(b+32)!=128||r32(b+36)!=BIN_SIZE_V7||r32(b+40)!=NATIVE_OFFSET||r32(b+44)!=NATIVE_BYTES||(contract!=1&&contract!=2)||r32(b+52)>63)return -81;
  if(!zeros(b+56,8)||!zeros(b+96,32)||!zeros(b+128+BIN_SIZE_V7,NATIVE_OFFSET-128-BIN_SIZE_V7))return -82;
  u8 header[128],digest[32];cp(header,b,128);zero(header+24,4);zero(header+64,32);
  struct Sha256 s;sha_init(&s);sha_update(&s,header,128);sha_update(&s,b+128,n-128);sha_end(&s,digest);if(!eq(digest,b+64,32))return -83;
  int r=sync_validate_legacy(b+128,BIN_SIZE_V7);if(r)return r;u32 mask=0;
- for(u32 i=0;i<6;i++){r=sync_native_record(b+NATIVE_OFFSET+i*NATIVE_RECORD_SIZE,NATIVE_RECORD_SIZE);if(r<0)return r;if(r)mask|=1u<<i;}
+ for(u32 i=0;i<6;i++){const u8*p=b+NATIVE_OFFSET+i*NATIVE_RECORD_SIZE;r=sync_native_record(p,NATIVE_RECORD_SIZE);if(r<0)return r;if(r){if(r32(p+8)!=contract)return -84;mask|=1u<<i;}}
  return mask==r32(b+52)?0:-84;
 }

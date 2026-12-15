@@ -50,9 +50,9 @@ class RuntimeMachine:
         self.u.mem_write(self.root+0x6B, bytes([2 if override else 0]))
         self.u.mem_write(0x1794961, bytes([bool(override)]))
 
-    def load_recipes(self, recipes, grids=None):
+    def load_recipes(self, recipes, grids=None, *, contract=None):
         raw, _ = compile_pack_records(self.templates, self.table_routes, recipes,
-                                      [bytes(1215)] * 6 if grids is None else grids)
+                                      [bytes(1215)] * 6 if grids is None else grids, contract=contract)
         self.u.mem_write(PROPOSED_VA, raw)
         return raw
 

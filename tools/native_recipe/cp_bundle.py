@@ -14,7 +14,9 @@ from pathlib import Path
 
 from .cp_pack import CP_BASE, CP_SHA256, PROPOSED_FILE_OFFSET, PACK_BYTES
 from .cp_memory import (audit_layout, mapping_patch, CAPABILITY_FILE, CAPABILITY_BYTES,
-                        CODE_FILE, CODE_BYTES, STATE_FILE, STATE_BYTES)
+                        CODE_FILE, CODE_BYTES, STATE_FILE, STATE_BYTES,
+                        AUX_CODE_VA, AUX_CODE_LIMIT, FRAME_CODE_VA, FRAME_CODE_BYTES,
+                        TIMER_CODE_VA, TIMER_CODE_BYTES)
 from .cp_runtime import build_runtime
 from .cp_policy import build_policy
 from .cp_absolute import build_absolute, caller_patches
@@ -22,6 +24,7 @@ from .cp_gamma import build_gamma, prototype_patches as gamma_patches
 from .cp_lifecycle import build_lifecycle, prototype_patches as lifecycle_patches
 from .cp_commit import build_commit, commit_patches
 from .cp_residual import build_residual, residual_patches
+from .cp_publication import build_publication, publication_patches
 
 
 @dataclass(frozen=True)
@@ -31,20 +34,40 @@ class ComponentBundle:
     images: dict
 
 
-def build_bundle(cp: bytes) -> ComponentBundle:
+def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) -> ComponentBundle:
     layout = audit_layout(cp)
-    runtime = build_runtime()
-    policy = build_policy(runtime.entries['nr_validate_pack'])
-    lifecycle = build_lifecycle()
-    commit = build_commit(lifecycle, policy)
+    source = recovery = frame_pool = None
+    if frames:
+        from .cp_frame_pool import build_frame_pool, probe_patches
+        frame_pool = build_frame_pool()
+        schedule = True
+    if schedule:
+        from .cp_workers_schedule import build_schedule_images, source_adapter_patches
+        linked = build_schedule_images(frame_pool=frame_pool) if frames else build_schedule_images()
+        runtime, policy, lifecycle = linked.runtime, linked.policy, linked.lifecycle
+        commit, pub, source = linked.commit, linked.publication, linked.source
+        recovery = linked.recovery
+        publication = True
+    else:
+        runtime = build_runtime()
+        policy = build_policy(runtime.entries['nr_validate_pack'])
+        lifecycle = build_lifecycle()
+        pub = build_publication() if publication else None
+        commit = build_commit(lifecycle, policy, pub)
     absolute = build_absolute(cp, commit.entries['nc_absolute_acquire'])
-    gamma = build_gamma(0x126000, commit.entries['nc_gamma_acquire'])
-    residual = build_residual(0x127D00, commit.entries['nc_residual_acquire'],
+    dirty = None
+    if schedule:
+        from .cp_gamma_dirty import build_gamma_dirty
+        dirty = build_gamma_dirty()
+    gamma = build_gamma(0x126000, commit.entries['nc_gamma_acquire'],
+                        dirty_callback=dirty.entry if dirty else None,
+                        inner_dirty_callback=dirty.inner_entry if dirty else None)
+    residual = build_residual(0x124800 if frames else commit.allocation_limit, commit.entries['nc_residual_acquire'],
                               commit.entries['nc_residual_completed'])
     images = dict(runtime=runtime, policy=policy, absolute=absolute, gamma=gamma,
                   lifecycle=lifecycle, commit=commit, residual=residual)
     groups = {
-        'memory': mapping_patch(cp, immutable=True),
+        'memory': mapping_patch(cp, immutable=True, frames=frames),
         'runtime': {runtime.base-CP_BASE: runtime.code},
         'policy': {policy.base-CP_BASE: policy.code},
         'absolute': {absolute.base-CP_BASE:absolute.code, **caller_patches(cp, absolute)},
@@ -53,6 +76,35 @@ def build_bundle(cp: bytes) -> ComponentBundle:
         'commit': commit_patches(cp, commit),
         'residual': residual_patches(cp, residual),
     }
+    if pub is not None:
+        images['publication'] = pub
+        groups['publication'] = publication_patches(cp, pub, collector_guard=schedule)
+        if getattr(pub, 'extra', None) is not None:
+            if not frames:
+                raise ValueError('Shared workspace protection requires frame integration')
+            images['workspace'] = pub.extra
+            address = pub.extra.base-CP_BASE
+            groups['workspace'] = {address:groups['publication'].pop(address)}
+    if source is not None:
+        images['source'] = source
+        groups['source'] = source_adapter_patches(cp, source)
+        if getattr(linked,'timer',None) is not None:
+            if not frames:
+                raise ValueError('Timer integration requires frame scheduling')
+            images['timer'] = linked.timer
+            address = linked.timer.base-CP_BASE
+            groups['timer'] = {address:groups['source'].pop(address)}
+    if recovery is not None:
+        images['recovery'] = recovery
+        groups['recovery'] = {recovery.base-CP_BASE: recovery.code}
+    if dirty is not None:
+        images['gamma_dirty'] = dirty
+        groups['gamma_dirty'] = {dirty.base-CP_BASE: dirty.code}
+    if frame_pool is not None:
+        if commit.expanded_stage != frame_pool.entries['nf_expanded_stage']:
+            raise ValueError('Missing expanded snapshot callback in common commit')
+        images['frame_pool'] = frame_pool
+        groups['frame_pool'] = probe_patches(cp, frame_pool)
     spans = sorted((at, at+len(data), name, data)
                    for name, pieces in groups.items() for at, data in pieces.items())
     for previous, current in zip(spans, spans[1:]):
@@ -62,13 +114,24 @@ def build_bundle(cp: bytes) -> ComponentBundle:
         if not data or not 0 <= low < high <= len(cp):
             raise ValueError(f'Invalid component span: {name}')
         for start, end in ((PROPOSED_FILE_OFFSET, PROPOSED_FILE_OFFSET+PACK_BYTES),
+                           (0x7000, 0x8000),
+                           (0x9F80, 0x9F88),
                            (CAPABILITY_FILE, CAPABILITY_FILE+CAPABILITY_BYTES),
                            (0x8000, 0x8000+7322)):
             if low < end and high > start:
                 raise ValueError(f'Component modifies payload or capability: {name}')
     code = sorted((image.base, image.base+len(image.code), name) for name, image in images.items())
     for low, high, name in code:
-        if not CP_BASE+CODE_FILE <= low < high <= CP_BASE+CODE_FILE+CODE_BYTES:
+        if name == 'workspace':
+            if not AUX_CODE_VA == low < high <= AUX_CODE_LIMIT:
+                raise ValueError('Workspace guard exceeds the original RX allocation')
+        elif name == 'frame_pool':
+            if not FRAME_CODE_VA == low < high <= FRAME_CODE_VA+FRAME_CODE_BYTES:
+                raise ValueError('Frame component exceeds the dedicated code page')
+        elif name == 'timer':
+            if not TIMER_CODE_VA == low < high <= TIMER_CODE_VA+TIMER_CODE_BYTES:
+                raise ValueError('Timer component exceeds the dedicated code page')
+        elif not CP_BASE+CODE_FILE <= low < high <= CP_BASE+CODE_FILE+CODE_BYTES:
             raise ValueError(f'Component is outside the common code reservation: {name}')
         if groups[name].get(low-CP_BASE) != images[name].code:
             raise ValueError(f'Linked image is absent from its component fragments: {name}')
@@ -77,7 +140,9 @@ def build_bundle(cp: bytes) -> ComponentBundle:
             raise ValueError(f'Linked code overlap: {previous[2]} and {current[2]}')
     source_paths = {Path(__file__)}
     for module in ('cp_absolute', 'cp_commit', 'cp_gamma', 'cp_lifecycle', 'cp_memory',
-                   'cp_policy', 'cp_runtime', 'cp_residual'):
+                   'cp_policy', 'cp_runtime', 'cp_residual', 'cp_publication',
+                   'cp_workers_schedule', 'cp_workers_recovery', 'cp_gamma_dirty', 'cp_frame_pool',
+                   'cp_workers_timer', 'cp_publication_mutex'):
         for suffix in ('.py', '.c'):
             path = Path(__file__).with_name(module+suffix)
             if path.is_file(): source_paths.add(path)
@@ -87,7 +152,8 @@ def build_bundle(cp: bytes) -> ComponentBundle:
         code=[dict(name=name, va=hex(low), end=hex(high), bytes=high-low,
                    sha256=hashlib.sha256(images[name].code).hexdigest()) for low, high, name in code],
         total_component_code_bytes=sum(high-low for low, high, name in code),
-        reserved_code_bytes=CODE_BYTES,
+        reserved_code_bytes=(CODE_BYTES+(FRAME_CODE_BYTES+TIMER_CODE_BYTES if frames else 0)
+                             +(AUX_CODE_LIMIT-AUX_CODE_VA if 'workspace' in images else 0)),
         state=dict(file=hex(STATE_FILE), bytes=STATE_BYTES,
                    lifecycle_va=hex(lifecycle.state), commit_va=hex(0x111D80)),
         fragments=[dict(component=name, file=hex(low), va=hex(CP_BASE+low), bytes=high-low,
@@ -100,9 +166,13 @@ def build_bundle(cp: bytes) -> ComponentBundle:
             residual_completed=hex(commit.entries['nc_residual_completed'])),
         camera_io=False, cp_file_written=False, capability_descriptor_issued=False,
         joint_runtime_accepted=False, installable=False,
-        unresolved=['real parent admission and forced native recovery scheduling',
-                    'complete native worker execution and cache reuse',
-                    'cross-queue collector and all reader exclusion'])
+        publication_component_linked=publication,
+        source_adapters_linked=schedule,
+        frame_storage_linked=frames,
+        all_reader_entries_covered=False,
+        unresolved=['all parent, companion and timer schedules under concurrent load',
+                    'all frame reprocessing modes, video upload and acknowledgement lifetimes',
+                    'hardware resource ownership, progress and complete recovery'])
     return ComponentBundle({low:data for low, high, name, data in spans}, report, images)
 
 
@@ -110,8 +180,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cp', type=Path, required=True)
     parser.add_argument('--json', type=Path, required=True)
+    parser.add_argument('--publication', action='store_true',
+                        help='link the partial reader/writer protocol; still non-installable')
+    parser.add_argument('--schedule', action='store_true',
+                        help='also link source/parent/collector adapters; still non-installable')
+    parser.add_argument('--frames', action='store_true',
+                        help='link scheduler and bounded frame storage for offline instruction tests')
     args = parser.parse_args()
-    result = build_bundle(args.cp.read_bytes()).report
+    result = build_bundle(args.cp.read_bytes(), publication=args.publication,
+                          schedule=args.schedule,frames=args.frames).report
     with args.json.open('x', encoding='utf-8') as handle:
         json.dump(result, handle, indent=2)
         handle.write('\n')

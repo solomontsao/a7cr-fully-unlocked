@@ -10,7 +10,7 @@ import hashlib
 import struct
 import zlib
 
-from .schema import ABI_SHA256, TEMPLATE_IDS, basis_values, normalize_recipe
+from .schema import CONTRACTS, TEMPLATE_IDS, basis_values, normalize_recipe, resolve_contract
 
 CP_SHA256 = '1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c'
 CP_BYTES = 18085024
@@ -19,6 +19,7 @@ PROPOSED_FILE_OFFSET = 0xA000
 PROPOSED_VA = CP_BASE + PROPOSED_FILE_OFFSET
 PACK_BYTES = 0x11280
 MAGIC = b'A7NRRUN1'
+ABSOLUTE_MAGIC = b'A7NRRUN2'
 HEADER_BYTES = 0x100
 TABLE_OFFSET = 0x100
 NATIVE_ROWS = 52
@@ -114,7 +115,7 @@ def compile_record(recipe, templates):
     return bytes(out)
 
 
-def compile_pack(cp, recipes, grids):
+def compile_pack(cp, recipes, grids, *, contract=None):
     """Return a non-executable data image and its research-only layout report.
 
     Residual grids are inside the image's CRC and directory, so an eventual
@@ -122,10 +123,10 @@ def compile_pack(cp, recipes, grids):
     None is explicit legacy/native reset, not an all-zero absolute target.
     """
     templates, native_table, routes = source_records(cp)
-    return compile_pack_records(templates, native_table + routes, recipes, grids)
+    return compile_pack_records(templates, native_table + routes, recipes, grids, contract=contract)
 
 
-def compile_pack_records(templates, table_routes, recipes, grids):
+def compile_pack_records(templates, table_routes, recipes, grids, *, contract=None):
     """Compile only from hash-pinned fragments of the same exact A7CR CP.
 
     This entry point makes independent C/Python and CI checks possible without
@@ -141,13 +142,15 @@ def compile_pack_records(templates, table_routes, recipes, grids):
     if len(recipes) != 6 or len(grids) != 6:
         raise CPContractError('Exactly six recipes and six residual grids are required')
     recipes = [normalize_recipe(x) for x in recipes]
+    contract = resolve_contract(recipes, contract)
     grids = tuple(bytes(x) for x in grids)
     if any(len(x) != GRID_BYTES or any(64 <= y < 192 for y in x) for x in grids):
         raise CPContractError('Expected six canonical signed-seven-bit residual grids')
     out = bytearray(PACK_BYTES)
     mask = sum(1 << i for i, value in enumerate(recipes) if value is not None)
-    struct.pack_into('<8s6I', out, 0, MAGIC, 1, PACK_BYTES, mask, 6, RECORD_BYTES, 0)
-    out[32:64] = bytes.fromhex(ABI_SHA256)
+    struct.pack_into('<8s6I', out, 0, MAGIC if contract == 1 else ABSOLUTE_MAGIC,
+                     contract, PACK_BYTES, mask, 6, RECORD_BYTES, 0)
+    out[32:64] = bytes.fromhex(CONTRACTS[contract][2])
     struct.pack_into('<I', out, 68, zlib.crc32(native_table))
     out[80:112] = bytes.fromhex(CP_SHA256)
     struct.pack_into('<7I', out, 112, PROPOSED_VA + TABLE_OFFSET, NATIVE_ROWS, TOTAL_ROWS,
@@ -171,16 +174,18 @@ def compile_pack_records(templates, table_routes, recipes, grids):
     report = dict(schema='a7cr-native-cp-data-prototype/1', bytes=PACK_BYTES, sha256=_sha(out), mask=mask,
                   proposed_file_offset=PROPOSED_FILE_OFFSET, proposed_va=PROPOSED_VA,
                   native_rows_preserved=52, native_routes_preserved=21,
-                  record_bytes=RECORD_BYTES, native_basis_runtime_equality_required=True,
+                  record_bytes=RECORD_BYTES, native_contract=contract,
+                  native_abi_sha256=CONTRACTS[contract][2],
+                  native_basis_runtime_equality_required=contract == 1,
                   new_layout_proposal_only=True, consumers_installed=False,
                   allocation_lifetime_accepted=False, joint_activation_accepted=False,
                   flashable_firmware=False, camera_io=False)
     return bytes(out), report
 
 
-def verify_pack(cp, raw, recipes, grids):
+def verify_pack(cp, raw, recipes, grids, *, contract=None):
     """Byte-exact reconstruction, including canonical metadata and pointers."""
-    expected, report = compile_pack(cp, recipes, grids)
+    expected, report = compile_pack(cp, recipes, grids, contract=contract)
     if bytes(raw) != expected:
         raise CPContractError('Runtime data image differs from its complete portable recipe and residuals')
     return report

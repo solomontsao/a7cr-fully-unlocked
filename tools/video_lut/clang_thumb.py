@@ -27,6 +27,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
@@ -229,7 +230,16 @@ def _assemble(text: str, addr: int, arch: str) -> bytes:
     return code
 
 
+@lru_cache(maxsize=512)
+def _pinned_thumb(text: str, addr: int) -> bytes:
+    # Keep only final instruction bytes. The temporary two-pass sections
+    # can be many MiB. Never share a result between assembler backends.
+    return _assemble(text, addr, "thumb")
+
+
 def asm(text: str, addr: int) -> bytes:
+    if os.environ.get('A7CR_THUMB_ASSEMBLER') == 'zig':
+        return _pinned_thumb(text, addr)
     return _assemble(text, addr, "thumb")
 
 

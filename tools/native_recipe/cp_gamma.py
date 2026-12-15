@@ -27,9 +27,12 @@ class GammaImage:
     base: int
     code: bytes
     assembly: str
+    dirty_entry: int | None = None
+    inner_dirty_entry: int | None = None
 
 
-def build_gamma(base: int, activation_callback: int) -> GammaImage:
+def build_gamma(base: int, activation_callback: int, *, dirty_callback=None,
+                inner_dirty_callback=None) -> GammaImage:
     """Callback receives (Gamma input, domain, auxiliary, stage=4).
 
     A nonzero callback result points to two validated table row indices. The
@@ -55,7 +58,46 @@ def build_gamma(base: int, activation_callback: int) -> GammaImage:
         'done:', 'ldr r0, [sp, #4]', 'str r0, [sp, #8]',
         'add sp, #8', 'pop {r0-r8, pc}',
     ))
-    return GammaImage(base, asm(source, base), source)
+    code = asm(source, base)
+    dirty_entry = None
+    inner_dirty_entry = None
+    if dirty_callback is not None:
+        if dirty_callback & 1 or not 0x125800 <= dirty_callback < 0x125A00:
+            raise ValueError('Dirty predicate must belong to its audited allocation')
+        dirty_entry = base+0x60
+        if len(code) > 0x60:
+            raise ValueError('Gamma selector overlaps the dirty adapter')
+        adapter = '\n'.join((
+            'push {r0-r3, r12, lr}', 'mov r0, r4',
+            f'movw r12, #{(dirty_callback | 1) & 65535}',
+            f'movt r12, #{dirty_callback >> 16}', 'blx r12',
+            'cmp r0, #0', 'beq native_comparison',
+            'pop {r0-r3, r12, lr}', 'cmp r1, r0', 'b.w 0x89c434',
+            'native_comparison:', 'pop {r0-r3, r12, lr}',
+            'cmp r1, r0', 'beq native_equal', 'b.w 0x89c434',
+            'native_equal:', 'b.w 0x89c42e',
+        ))
+        code += bytes.fromhex('00bf')*((0x60-len(code))//2) + asm(adapter, dirty_entry)
+        source += '\n' + adapter
+    if inner_dirty_callback is not None:
+        if dirty_callback is None or inner_dirty_callback & 1 or not 0x125800 <= inner_dirty_callback < 0x125A00:
+            raise ValueError('Inner dirty predicate requires its paired audited adapter')
+        inner_dirty_entry = base+0xA0
+        if len(code) > 0xA0:
+            raise ValueError('Gamma dirty adapters overlap')
+        adapter = '\n'.join((
+            'push {r0-r3, r12, lr}', 'mov r0, r10',
+            f'movw r12, #{(inner_dirty_callback | 1) & 65535}',
+            f'movt r12, #{inner_dirty_callback >> 16}', 'blx r12',
+            'cmp r0, #0', 'beq inner_native_comparison',
+            'pop {r0-r3, r12, lr}', 'cmp r0, #1', 'b.w 0xad4f40',
+            'inner_native_comparison:', 'pop {r0-r3, r12, lr}',
+            'cmp r0, #1', 'beq inner_compute', 'b.w 0xad4f52',
+            'inner_compute:', 'b.w 0xad4f40',
+        ))
+        code += bytes.fromhex('00bf')*((0xA0-len(code))//2) + asm(adapter, inner_dirty_entry)
+        source += '\n' + adapter
+    return GammaImage(base, code, source, dirty_entry, inner_dirty_entry)
 
 
 def prototype_patches(cp: bytes, image: GammaImage) -> dict[int, bytes]:
@@ -76,6 +118,18 @@ def prototype_patches(cp: bytes, image: GammaImage) -> dict[int, bytes]:
     patches = {image.base-CP_BASE: image.code,
                SHADOW_TABLE_FILE: bytes(shadow),
                SELECTOR_CALL-CP_BASE: asm(f'bl {image.base}', SELECTOR_CALL)}
+    if image.dirty_entry is not None:
+        at = 0x89C42A
+        original = asm('cmp r1, r0\nbne 0x89c434', at)
+        if len(original) != 4 or cp[at-CP_BASE:at-CP_BASE+4] != original:
+            raise ValueError('Original native Gamma dirty comparison differs')
+        patches[at-CP_BASE] = asm(f'b.w {image.dirty_entry}', at)
+    if image.inner_dirty_entry is not None:
+        at = 0xAD4F3C
+        original = asm('cmp r0, #1\nbne 0xad4f52', at)
+        if len(original) != 4 or cp[at-CP_BASE:at-CP_BASE+4] != original:
+            raise ValueError('Original native inner Gamma cache comparison differs')
+        patches[at-CP_BASE] = asm(f'b.w {image.inner_dirty_entry}', at)
     # The AP deliberately zeros the whole native pack on v8 -> v6/v7.
     # Keep the original 52 rows outside that update window so fallback does
     # not dereference a zero table. Only an accepted callback selects 52..63.

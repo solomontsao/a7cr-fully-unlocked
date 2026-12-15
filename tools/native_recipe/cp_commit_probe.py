@@ -27,16 +27,21 @@ class Images:
     commit: object
     residual: object
     patch_cache: dict = field(default_factory=dict,compare=False,repr=False)
+    publication: object | None = None
 
 
-def build_images():
+def build_images(*,publication=False):
     runtime=build_runtime()
     policy=build_policy(runtime.entries['nr_validate_pack'])
     lifecycle=build_lifecycle()
-    commit=build_commit(lifecycle,policy)
-    residual=build_residual(0x127D00,commit.entries['nc_residual_acquire'],
+    pub=None
+    if publication:
+        from .cp_publication import build_publication
+        pub=build_publication()
+    commit=build_commit(lifecycle,policy,pub)
+    residual=build_residual(0x127F00 if pub else 0x127D00,commit.entries['nc_residual_acquire'],
                              commit.entries['nc_residual_completed'])
-    return Images(runtime,policy,lifecycle,commit,residual)
+    return Images(runtime,policy,lifecycle,commit,residual,publication=pub)
 
 
 class CommitMachine:
@@ -65,6 +70,12 @@ class CommitMachine:
         for image in (images.runtime,images.policy,images.lifecycle):
             u.mem_write(image.base,image.code)
         cache=images.patch_cache
+        if images.publication is not None:
+            from .cp_publication import publication_patches
+            if 'publication' not in cache:
+                cache['publication']=publication_patches(cp,images.publication)
+            for at,raw in cache['publication'].items():
+                u.mem_write(CP_BASE+at,raw)
         if 'commit' not in cache:
             cache['commit']=commit_patches(cp,images.commit)
         for at,raw in cache['commit'].items():
@@ -81,7 +92,7 @@ class CommitMachine:
                 cache['gamma']=prototype_patches(cp,wrapper)
             for at,raw in cache['gamma'].items():
                 u.mem_write(CP_BASE+at,raw)
-        self.recipe=neutral_recipe()
+        self.recipe=neutral_recipe(contract=2)
         # An authored algorithm fixture, never an A7CR colour calibration.
         for curve in self.recipe['gamma']:
             end=curve['y'][-1]
@@ -90,7 +101,7 @@ class CommitMachine:
                     for slot in range(6)]
         recipes=[self.recipe]*6 if mode==4 else [None]*6
         grids=[bytes(1215)]*6 if mode==2 else self.grids
-        self.pack,_=compile_pack(cp,recipes,grids)
+        self.pack,_=compile_pack(cp,recipes,grids,contract=2)
         if mode==1:
             self.pack=bytes(len(self.pack))
         elif mode==0:
@@ -148,6 +159,8 @@ class CommitMachine:
 
     def invoke(self,name,*args):
         entries={**self.images.runtime.entries,**self.images.lifecycle.entries,**self.images.commit.entries}
+        if self.images.publication is not None:
+            entries.update(self.images.publication.entries)
         return self.call(entries[name],*args)
 
     def admit(self):

@@ -21,6 +21,9 @@ def test_native_init_and_exact_page_permissions(cp, executable):
     result = replay_main_mmu(cp, executable_code=executable)
     assert result['passed'] and result['returned']
     assert result['entire_reserved_window_preserved'] and not result['memory_writes_to_reserved_window']
+    assert result['auxiliary_text_preserved'] and not result['memory_writes_to_auxiliary_text']
+    assert result['auxiliary_text_page']['va'] == result['auxiliary_text_page']['physical'] == 0xC2F000
+    assert result['auxiliary_text_page']['ap'] == 7 and result['auxiliary_text_page']['xn'] is False
     assert sum(not page['xn'] for page in result['pages']) == (4 if executable else 0)
     if executable:
         assert result['trampoline_registers_and_flags_preserved']

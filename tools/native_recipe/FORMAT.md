@@ -1,4 +1,9 @@
-# Portable native recipe and v8 transport
+# Portable native recipe revision 1 and v8 transport
+
+This is the preserved revision-1 contract. The new absolute revision 2 uses
+different recipe, pack and capability identities; it is never inferred from
+old bytes. See [the migration contract](../../docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md)
+for both revisions, explicit conversion, reset-only envelopes and admission.
 
 The portable recipe describes authored values, not a CP memory image. The
 camera consumer must verify the selected native matrix and chroma records

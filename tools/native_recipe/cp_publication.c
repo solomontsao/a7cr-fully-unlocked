@@ -1,0 +1,212 @@
+/* Nonblocking ownership around existing software publication/read paths.
+ * IRQ masking covers only this state, never a native call or asynchronous
+ * worker. The caller still owes complete reader coverage and native progress.
+ */
+typedef unsigned int u32;
+#define STATE ((volatile struct publication *)0x111e80u)
+#define MAGIC 0x3150554eu
+struct publication {
+    u32 magic,lock,readers,writer_epoch,writer_ticket,serial,pending_epoch;
+    u32 denied_read,denied_write,read_returns,write_returns,cancelled,errors;
+    u32 published_epoch,source_serial,collectors;
+    u32 frame_copies,frame_returns,frame_denied,reserved;
+};
+_Static_assert(sizeof(struct publication)==80,"publication state ABI");
+static u32 load(volatile u32 *p) { return __atomic_load_n(p,__ATOMIC_ACQUIRE); }
+static __attribute__((noinline)) u32 enter(u32 *saved) {
+    if (load(&STATE->magic)!=MAGIC) return 0;
+    __asm__ volatile("mrs %0, cpsr" : "=r"(*saved) :: "memory");
+    /* FIQ cannot spin behind a task interrupted on this CPU. User mode has
+     * no right to mask IRQ. Native video task/IRQ contexts remain eligible. */
+    if ((*saved&31)==0x11 || (*saved&31)==0x10) return 0;
+    __asm__ volatile("cpsid i" ::: "memory");
+    for (;;) {
+        u32 old=0;
+        if (__atomic_compare_exchange_n(&STATE->lock,&old,1,0,
+                                        __ATOMIC_ACQUIRE,__ATOMIC_RELAXED)) return 1;
+        if (old!=1) {
+            __asm__ volatile("msr cpsr_c, %0" :: "r"(*saved) : "memory");
+            return 0;
+        }
+    }
+}
+static __attribute__((noinline)) void leave(u32 saved) {
+    __atomic_store_n(&STATE->lock,0,__ATOMIC_RELEASE);
+    __asm__ volatile("msr cpsr_c, %0" :: "r"(saved) : "memory");
+}
+u32 np_read_try(void) {
+    u32 irq,result=0;
+    if (!enter(&irq)) return 0;
+    if (!STATE->writer_epoch && !STATE->pending_epoch && STATE->readers!=0xffffffffu) {
+        ++STATE->readers; result=1;
+    } else ++STATE->denied_read;
+    leave(irq); return result;
+}
+u32 np_read_end(void) {
+    u32 irq,result=0;
+    if (!enter(&irq)) return 0;
+    if (STATE->readers && !STATE->writer_epoch) {
+        --STATE->readers; ++STATE->read_returns; result=1;
+    } else ++STATE->errors;
+    leave(irq); return result;
+}
+#ifdef NF_FRAME_EPOCH
+/* Called after the original B2724E accepts its frame flags. Acquire before
+ * checking the epoch: the writer cannot change it until the native reader
+ * returns. A pre-admission frame has no owned tail. Once a source is active,
+ * an absent epoch is a refusal, including a failed or incomplete copy. */
+u32 np_frame_ready(u32 flags) {
+    if (!np_read_try()) return 0;
+    u32 epoch=load(&STATE->published_epoch);
+    if (!epoch) {
+        if (!load(&STATE->source_serial) && !load((volatile u32 *)0x111d04u)) return 1;
+    } else if (flags>=0x14afu && flags<=~0u-(0x2e7cu-0x14afu)
+            && ((u32 (*)(u32))(NF_FRAME_EPOCH|1u))(flags+(0x2e7cu-0x14afu))==epoch)
+        return 1;
+    np_read_end(); return 0;
+}
+#endif
+/* Intent prevents fresh readers starving a pending writer. Existing readers
+ * finish normally. A rejected/superseded generation must cancel its intent;
+ * neither intent nor a grant means a producer or hardware upload succeeded. */
+u32 np_write_try(u32 epoch) {
+    u32 irq,result=0;
+    if (!epoch || !enter(&irq)) return 0;
+    if (STATE->writer_epoch || (STATE->pending_epoch && STATE->pending_epoch!=epoch)
+        || STATE->serial==0xffffffffu) goto denied;
+    STATE->pending_epoch=epoch;
+    if (STATE->readers) goto denied;
+    STATE->writer_epoch=epoch; STATE->writer_ticket=++STATE->serial;
+    STATE->pending_epoch=0; result=STATE->writer_ticket;
+    leave(irq); return result;
+denied:
+    ++STATE->denied_write; leave(irq); return 0;
+}
+/* Only a completed publication owner may release an active grant. This does
+ * not roll back partial writes. Accepted metadata describes software only. */
+u32 np_write_end(u32 epoch,u32 ticket,u32 accepted) {
+    u32 irq,result=0;
+    if (!epoch || !ticket || !enter(&irq)) return 0;
+    if (STATE->writer_epoch==epoch && STATE->writer_ticket==ticket && !STATE->readers) {
+        if (accepted) STATE->published_epoch=epoch;
+        STATE->writer_epoch=STATE->writer_ticket=0;
+        ++STATE->write_returns; result=1;
+    } else ++STATE->errors;
+    leave(irq); return result;
+}
+u32 np_cancel(u32 epoch) {
+    u32 irq,result=0;
+    if (!epoch || !enter(&irq)) return 0;
+    if (!STATE->writer_epoch && STATE->pending_epoch==epoch) {
+        STATE->pending_epoch=0; ++STATE->cancelled; result=1;
+    }
+    leave(irq); return result;
+}
+u32 np_publication_active(u32 epoch) {
+    u32 irq,result;
+    if (!enter(&irq)) return 0;
+    result=STATE->writer_epoch && (!epoch || STATE->writer_epoch==epoch);
+    leave(irq); return result;
+}
+
+/* A source lease precedes the recurring IRQ's first native source/event
+ * write. A collector which entered first makes admission fail without a
+ * wait. A collector entering afterwards still runs its original body; the
+ * commit gates must hold native publication until this source is bound and
+ * its real stages complete. The source serial is independent of an epoch. */
+u32 np_source_try(u32 serial) {
+    u32 irq,result=0;
+    if (!serial || !enter(&irq)) return 0;
+    if (!STATE->source_serial && !STATE->collectors && !STATE->frame_copies && !STATE->writer_epoch
+        && !STATE->pending_epoch
+#ifdef NF_FRAME_EPOCH
+        /* Current cold readers can still reference the raw service buffer.
+         * Frames from an accepted epoch already own their private data. */
+        && (!STATE->readers || STATE->published_epoch)
+#endif
+        ) {
+        STATE->source_serial=serial; result=1;
+    }
+    leave(irq); return result;
+}
+u32 np_source_end(u32 serial) {
+    u32 irq,result=0;
+    if (!serial || !enter(&irq)) return 0;
+    if (STATE->source_serial==serial && !STATE->collectors
+        && !STATE->writer_epoch && !STATE->pending_epoch) {
+        STATE->source_serial=0; result=1;
+    }
+    leave(irq); return result;
+}
+u32 np_source_active(void) {
+    return load(&STATE->source_serial);
+}
+u32 np_collector_enter(void) {
+    u32 irq,result=0;
+    if (!enter(&irq)) return 0;
+    if (STATE->collectors!=0xffffffffu) {
+        ++STATE->collectors; result=1;
+    } else ++STATE->errors;
+    leave(irq); return result;
+}
+u32 np_collector_end(void) {
+    u32 irq,result=0;
+    if (!enter(&irq)) return 0;
+    if (STATE->collectors) {
+        --STATE->collectors; result=1;
+    } else ++STATE->errors;
+    leave(irq); return result;
+}
+
+/* 42CF40 uploads the expanded LUT referenced by the frame. Native workers
+ * can reuse that storage across both banks; its payload lifetime remains a
+ * separate obligation. This helper protects only the accepted-bank read,
+ * solely an ACK reuse test. Refusal means the original forced-upload path,
+ * with no ACK credit for a potentially different publication. Neither this
+ * helper nor a bank ACK is proof that a hardware upload completed. */
+u32 np_residual_reuse(u32 descriptor,u32 handle,u32 flags) {
+    if (!(flags&128) || !np_read_try()) return 0;
+    u32 bank=((u32 (*)(void))0x74c409u)(),result=0;
+    /* 42D0F8 admits selectors 0 and 1 only. The getter adds an unsigned
+     * byte times 0x19fc, so a larger result must never be dereferenced. */
+    if (bank>0x2004f14u) goto done;
+    u32 ack=*(const volatile unsigned char *)(bank+0x688);
+    if ((ack&128) && *(const volatile u32 *)(bank+0x684)
+                    ==*(const u32 *)(descriptor+0x14)) {
+        u32 channel=(*(const u32 *)(handle+4)>>20)&7;
+        if (channel<5 && channel!=3) {
+            result=2u<<channel;
+            if (ack&result) result|=0x80000000u;
+        }
+    }
+done:
+    np_read_end(); return result;
+}
+
+/* The entire 749C94 copy and its three 771930 consumers share this
+ * register-carried snapshot. A source cannot recycle either bank until all
+ * copies return; a collector may publish the other completed bank meanwhile.
+ * Bit 0 owns a count; bit 1 enables the captured pointer. Before the first
+ * source admission the original three getters remain intact, while the count
+ * prevents that first admission overtaking an in-progress legacy copy. */
+u32 np_frame_begin(void) {
+    u32 irq,owned=0,capture;
+    if (!enter(&irq)) return 0;
+    if (STATE->frame_copies!=0xffffffffu) {
+        ++STATE->frame_copies; owned=1;
+    } else ++STATE->frame_denied;
+    capture=STATE->source_serial || load((volatile u32 *)0x111d04u)
+#ifdef NF_FRAME_EPOCH
+        || STATE->published_epoch
+#endif
+        ;
+    leave(irq);
+    return capture ? ((u32 (*)(void))0x74c409u)()|2u|owned : owned;
+}
+void np_frame_end(u32 token) {
+    u32 irq;
+    if (!(token&1) || !enter(&irq)) return;
+    if (STATE->frame_copies) { --STATE->frame_copies; ++STATE->frame_returns; }
+    else ++STATE->errors;
+    leave(irq);
+}

@@ -20,7 +20,7 @@ extern int a7cr_sd_write(void*,const void*,u64);
 #define MAX_BIN_SIZE 136026u
 #endif
 struct Metadata {u8 raw[128];};
-struct Context {u8 bin[MAX_BIN_SIZE];u8 scratch[65536];u8 journal[JLEN];u8 *buffer,*diag;u32 changed,bin_size,phase,target,cp_size;u64 mount_flags;int mount_changed,writable,bin_drive_known;char mount_data[256];};
+struct Context {u8 bin[MAX_BIN_SIZE];u8 scratch[65536];u8 journal[JLEN];u8 *buffer,*diag;u32 changed,bin_size,phase,target,cp_size,cp_contract;u64 mount_flags;int mount_changed,writable,bin_drive_known;char mount_data[256];};
 static u64 r64(const u8*p){return r32(p)|((u64)r32(p+4)<<32);}
 static void w64(u8*p,u64 n){w32(p,(u32)n);w32(p+4,(u32)(n>>32));}
 #define UNREACHED 0x7fffffff
@@ -131,12 +131,13 @@ static void path_for(u32 index,u32 kind,char*out){
 }
 static int transfer(i64 fd,u8*data,u32 size,int write){u32 at=0;while(at<size){i64 n=sc(write?64:63,fd,(i64)(data+at),size-at,0,0,0);if(n==-4)continue;if(n<=0||n>(i64)(size-at))return -103;at+=(u32)n;}return 0;}
 static int transfer_at(i64 fd,u8*data,u32 size,u32 offset,int write){u32 at=0;while(at<size){i64 n=sc(write?68:67,fd,(i64)(data+at),size-at,offset+at,0,0);if(n==-4)continue;if(n<=0||n>(i64)(size-at))return -103;at+=(u32)n;}return 0;}
-static int cp_capability(i64 fd,u64 size){
+static int cp_capability(i64 fd,u64 size,u32*contract){
+ *contract=0;
  u8 descriptor[4096];
  if(size>=NATIVE_CAPABILITY_FILE){
   if(size<NATIVE_CAPABILITY_FILE+64||transfer_at(fd,descriptor,64,NATIVE_CAPABILITY_FILE,0))return -88;
-  if(eq(descriptor,(const u8*)"A7NRAP01",8)&&eq(descriptor+8,(const u8*)native_capability_words,24)&&eq(descriptor+32,native_abi,32))return NATIVE_CP_BYTES;
-  if(!zeros(descriptor,64))return -88;
+  int version=sync_native_capability(descriptor,64);if(version<0)return version;
+  if(version){*contract=version;return NATIVE_CP_BYTES;}
  }
  /* A lost descriptor/header must not turn a native CP into LUT-only success.
   * Original legacy CP has an entirely unoccupied prospective pack window. */
@@ -148,14 +149,17 @@ static int cp_capability(i64 fd,u64 size){
 }
 static int select_cp(struct Context*c){
  i64 fd=open_file("/cp/cpapp-b.bin",0,0);if(fd<0)return -88;struct Metadata m;
- int status=sc(80,fd,(i64)&m,0,0,0,0)||(r32(m.raw+16)&0xf000)!=0x8000?-88:cp_capability(fd,r64(m.raw+48));
+ int status=sc(80,fd,(i64)&m,0,0,0,0)||(r32(m.raw+16)&0xf000)!=0x8000?-88:cp_capability(fd,r64(m.raw+48),&c->cp_contract);
  if(close_file(fd))return -88;if(status<0)return status;c->cp_size=status;return 0;
+}
+static int cp_matches(struct Context*c,i64 fd,u64 size){
+ u32 contract;return cp_capability(fd,size,&contract)==NATIVE_CP_BYTES&&contract==c->cp_contract;
 }
 static int read_file(struct Context*c,const char*path,u8*buf,u32 capacity,struct Metadata*meta){
  i64 fd=open_file(path,0,0);if(fd<0)return (int)fd;
  struct Metadata after;i64 r=sc(80,fd,(i64)meta,0,0,0,0);u64 size=(u64)r32(meta->raw+48)|((u64)r32(meta->raw+52)<<32);
  if(r||(r32(meta->raw+16)&0xf000)!=0x8000||size>capacity){close_file(fd);return -104;}
- int window=is_cp(path);if(window){if(size<CP_WINDOW_FILE+c->cp_size||(c->cp_size==NATIVE_CP_BYTES&&cp_capability(fd,size)!=NATIVE_CP_BYTES)||sc(62,fd,CP_WINDOW_FILE,0,0,0,0)!=CP_WINDOW_FILE){close_file(fd);return -161;}size=c->cp_size;}
+ int window=is_cp(path);if(window){if(size<CP_WINDOW_FILE+c->cp_size||(c->cp_size==NATIVE_CP_BYTES&&!cp_matches(c,fd,size))||sc(62,fd,CP_WINDOW_FILE,0,0,0,0)!=CP_WINDOW_FILE){close_file(fd);return -161;}size=c->cp_size;}
  int status=transfer(fd,buf,size,0);u8 extra;
  if(!status&&!window&&sc(63,fd,(i64)&extra,1,0,0,0)!=0)status=-105;
  if(!status&&(sc(80,fd,(i64)&after,0,0,0,0)||!eq(meta->raw,after.raw,64)||!eq(meta->raw+88,after.raw+88,32)))status=-106;
@@ -205,13 +209,13 @@ static int transform(struct Context*c,u32 i,u32 n){
  i64 fd=open_file("/cp/cpapp-b.bin",0,0);if(fd<0)return -89;int status=0;
  for(u32 k=0;k<4&&!status;k++)status=transfer_at(fd,c->scratch+576*k,k<3?576:1624,offsets[k],0);
  if(close_file(fd)&&!status)status=-89;if(status)return status;
- return sync_cp_native_window(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624);
+ return sync_cp_native_window_contract(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624,c->cp_contract);
 }
 static int restore_or_commit(struct Context*c,u32 i,const char*source,const char*live){
  if(i!=70)return rename_file(source,live)||app_directory_sync()?-163:0;
  struct Metadata m;int n=read_file(c,source,c->buffer,MAX_FILE,&m);if(n!=(int)c->cp_size||!eq(c->buffer,(const u8*)"A7L6",4)||r32(c->buffer+4)!=0x10006)return -164;
  i64 fd=open_file(live,2,0);if(fd<0)return -165;u8 header[8];int status=0;
- if(sc(80,fd,(i64)&m,0,0,0,0)||r64(m.raw+48)<CP_WINDOW_FILE+c->cp_size||(c->cp_size==NATIVE_CP_BYTES&&cp_capability(fd,r64(m.raw+48))!=NATIVE_CP_BYTES)||transfer_at(fd,header,8,CP_WINDOW_FILE,0)||!eq(header,c->buffer,8))status=-166;
+ if(sc(80,fd,(i64)&m,0,0,0,0)||r64(m.raw+48)<CP_WINDOW_FILE+c->cp_size||(c->cp_size==NATIVE_CP_BYTES&&!cp_matches(c,fd,r64(m.raw+48)))||transfer_at(fd,header,8,CP_WINDOW_FILE,0)||!eq(header,c->buffer,8))status=-166;
  if(!status&&transfer_at(fd,c->buffer+8,c->cp_size-8,CP_WINDOW_FILE+8,1))status=-167;
  if(!status&&fsync_file(fd))status=-168;if(close_file(fd)&&!status)status=-169;
  if(!status)status=file_equals(c,live,c->buffer,c->cp_size);return status;
@@ -239,7 +243,7 @@ static int uninstalled_prepare(struct Context*c){
 static int recover(struct Context*c){
  struct Metadata meta;int n=read_file(c,JOURNAL,c->journal,JLEN,&meta);if(n==-2)return uninstalled_prepare(c);
  if(n!=JLEN||!eq(c->journal,(const u8*)"A7CSYNC2",8)||(r32(c->journal+8)!=2&&r32(c->journal+8)!=3)||r32(c->journal+12)!=COUNT||r32(c->journal+24)>1||sync_crc(c->journal,JLEN-4)!=r32(c->journal+JLEN-4))return -120;
- c->cp_size=LEGACY_CP_BYTES;
+ c->cp_size=LEGACY_CP_BYTES;c->cp_contract=0;
  if(r32(c->journal+8)==3){w32(c->diag+8,3);if(select_cp(c)||c->cp_size!=NATIVE_CP_BYTES)return -120;}
  const u8*ce=c->journal+28+16*70;if(r32(ce)!=c->cp_size||r32(ce+8)!=c->cp_size)return -120;
  struct Metadata prep;int pn=read_file(c,PREPARE,c->scratch,JLEN,&prep);
@@ -289,6 +293,7 @@ static int run(struct Context*c){
  if(r32(c->bin+8)==8)w32(c->diag+8,3);
  status=select_cp(c);if(status)return status;if(c->cp_size==NATIVE_CP_BYTES)w32(c->diag+8,3);
  if(r32(c->bin+8)==8&&c->cp_size!=NATIVE_CP_BYTES)return -88;
+ if(r32(c->bin+8)==8&&r32(c->bin+48)!=c->cp_contract)return -90;
  zero(c->journal,JLEN);cp(c->journal,(const u8*)"A7CSYNC2",8);w32(c->journal+8,c->cp_size==NATIVE_CP_BYTES?3:2);w32(c->journal+12,COUNT);w32(c->journal+16,sync_crc(c->bin,c->bin_size));
  c->changed=0;struct Metadata meta;phase(c,4);
  for(u32 i=0;i<COUNT;i++){
@@ -405,7 +410,7 @@ __attribute__((section(".entry"))) void *a7cr_sync_entry(void*unused){
    * reuse writable/recovery/target state from the previous completed attempt. */
   u8 lifecycle[36];cp(lifecycle,out+216,36);diag_init(out);cp(out+216,lifecycle,36);
   w32(out+216,r32(out+216)+1);w32(out+236,1);w32(out+240,RUNNING);
-  c->changed=0;c->bin_size=0;c->phase=0;c->target=0xffffffff;c->cp_size=LEGACY_CP_BYTES;c->mount_changed=0;c->writable=0;c->bin_drive_known=0;
+  c->changed=0;c->bin_size=0;c->phase=0;c->target=0xffffffff;c->cp_size=LEGACY_CP_BYTES;c->cp_contract=0;c->mount_changed=0;c->writable=0;c->bin_drive_known=0;
   status=run(c);phase_end(c,status);if(r32(out+28)==UNREACHED)w32(out+28,(u32)status);
   if(c->mount_changed){phase(c,16);int restored=set_mount(c,c->mount_flags);phase_end(c,restored);w32(out+40,(u32)restored);if(restored)status=-184;else w64(out+120,c->mount_flags);}
   else if(r32(out+20)&2)w64(out+120,c->mount_flags);

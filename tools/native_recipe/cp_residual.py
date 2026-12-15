@@ -97,7 +97,8 @@ def residual_patches(cp: bytes, image: ResidualImage) -> dict[int, bytes]:
     from tools.video_lut.clang_thumb import asm
 
     audit_source(cp)
-    if not 0x127000 <= image.base < image.base + len(image.code) <= 0x128000:
+    if not (0x127000 <= image.base < image.base + len(image.code) <= 0x128000
+            or image.base==0x124800 and 0<len(image.code)<=0xD0):
         raise ValueError('Residual adapters must fit the assigned commit code page')
     if cp[VERIFY_CALL-CP_BASE:VERIFY_CALL-CP_BASE+4] != asm(f'bl {LEGACY_VERIFY}', VERIFY_CALL):
         raise ValueError('Original A7L6 verifier call differs')

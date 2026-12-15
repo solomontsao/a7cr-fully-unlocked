@@ -11,9 +11,8 @@ static u32 rd(const u8 *p) {
     return p[0] | (u32)p[1]<<8 | (u32)p[2]<<16 | (u32)p[3]<<24;
 }
 static int zero(const u8 *p, u32 n) {
-    u32 combined=0;
-    while(n--) combined |= *p++;
-    return !combined;
+    while(n--) if (*p++) return 0;
+    return 1;
 }
 static u32 fnv(const u8 *p, u32 n) {
     u32 h=2166136261u;
@@ -44,7 +43,9 @@ __attribute__((used)) u32 nr_classify(struct nr_admission *out, u32 slot) {
         out->grid=(u32)(OLD+32+slot*GRID_N);
         return LEGACY;
     }
-    if(!((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
+    /* Revision 1 promised live basis equality. The absolute producer does
+     * not provide that promise and must not silently reinterpret old v8. */
+    if(rd(PACK+8)!=2 || !((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
     grid=PACK+0xf400+slot*GRID_N;
     mode=rd(PACK+16)&(1u<<slot) ? NATIVE : zero(grid,GRID_N) ? RESET : RESIDUAL_ONLY;
     out->mode=mode; out->slot=slot; out->pack_crc=rd(PACK+64);

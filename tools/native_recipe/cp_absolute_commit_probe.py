@@ -45,7 +45,7 @@ def probe_absolute_commit(cp):
     patches = caller_patches(cp, absolute)
     recipes = []
     for slot in range(6):
-        recipe = copy.deepcopy(neutral_recipe())
+        recipe = copy.deepcopy(neutral_recipe(contract=2))
         for plane in range(3):
             for selector in range(16):
                 for index in range(6):
@@ -55,8 +55,8 @@ def probe_absolute_commit(cp):
         recipes.append(recipe)
     packs = {
         'candidate': compile_pack(cp, recipes, [bytes(1215)]*6)[0],
-        'reset': compile_pack(cp, [None]*6, [bytes(1215)]*6)[0],
-        'residual': compile_pack(cp, [None]*6, [bytes([255])*1215]*6)[0],
+        'reset': compile_pack(cp, [None]*6, [bytes(1215)]*6, contract=2)[0],
+        'residual': compile_pack(cp, [None]*6, [bytes([255])*1215]*6, contract=2)[0],
     }
     packs['legacy'] = bytes(len(packs['candidate']))
     packs['invalid'] = b'BADMAGIC'+packs['candidate'][8:]

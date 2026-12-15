@@ -98,7 +98,7 @@ class LifecycleMachine:
         elif at==0x4DE3AC:
             self.events.append(dict(kind='original_completion',component=u.reg_read(a.UC_ARM_REG_R0)))
 
-    def call(self,name,*args):
+    def call(self,name,*args,count=200000):
         a=self.a; u=self.u
         entry=self.image.entries[name] if isinstance(name,str) else name
         regs=[a.UC_ARM_REG_R0,a.UC_ARM_REG_R1,a.UC_ARM_REG_R2,a.UC_ARM_REG_R3]
@@ -108,7 +108,7 @@ class LifecycleMachine:
         for reg,value in zip(saved,values):u.reg_write(reg,value)
         u.reg_write(a.UC_ARM_REG_SP,0x300FE000);u.reg_write(a.UC_ARM_REG_LR,0x300FF001)
         control=u.reg_read(a.UC_ARM_REG_CPSR)&0xDF
-        u.emu_start(entry|1,0x300FF000,count=200000)
+        u.emu_start(entry|1,0x300FF000,count=count)
         assert u.reg_read(a.UC_ARM_REG_PC)==0x300FF000
         assert u.reg_read(a.UC_ARM_REG_SP)==0x300FE000
         assert [u.reg_read(x) for x in saved]==values
