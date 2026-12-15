@@ -2,6 +2,14 @@
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 
+## Display Studio：全局后屏调色研究
+
+**[Display Studio 1.0.0-rc1 · Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/display-studio-v1.0.0-rc1)** · [使用说明](docs/DISPLAY-STUDIO.zh-CN.md) · [上游对照与色彩含义](docs/DISPLAY-STUDIO-RESEARCH.zh-CN.md) · [A7CR 原生显示消费者与未完成范围](docs/DISPLAY-STUDIO-RUNTIME.zh-CN.md) · [源码构建](docs/DISPLAY-STUDIO-BUILD.zh-CN.md)
+
+新增独立桌面研究工具，提供相对显示参数预览、可重开的工程、标准 sRGB 色卡、仪器/合成测量导入、ΔE 评估与报告。Mac 为 Apple Silicon，Windows 提供 x64 安装与便携版；离线使用无需相机驱动。
+
+**目前尚未完成机身全局后屏接入，也没有发布新的后屏校色 DAT。** 已找到并在实际 A7CR 2.53/2.70 CP 指令中验证增益、矩阵与曲线上传及模拟寄存器整套恢复；后屏/EVF 路由、全模式覆盖和机身恢复仍需闭合。应用只读核验本地固件身份，不向相机写入。它不会将官方视频 Display LUT、电脑预览或六槽滤镜 BIN 称为全局后屏校色。[原始回放证据](research/display-calibration/README.md)单独记录范围；真机效果仍待连接相机验收。
+
 ## 2.70：完整原生配方与残差 LUT
 
 **[2.70 固件与 SD 配套文件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [连接后的验收计划](docs/FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)

@@ -1,0 +1,31 @@
+{
+  "payload": {
+    "notes": "仅用于离线相对预览和工程重开演示；没有应用到相机，不表示后屏实测校准。",
+    "parameters": {
+      "contrast": 0.0,
+      "gamma_relative": 1.05,
+      "hue_degrees": 0.0,
+      "rgb_gain": [
+        1.0,
+        0.97,
+        0.94
+      ],
+      "saturation": 0.95,
+      "temperature_mired": 12.5,
+      "tint_duv": 0.003
+    },
+    "target": {
+      "model": "ILCE-7CR",
+      "surface": "rear-lcd"
+    },
+    "title": "相对后屏预览示例：暖色方向",
+    "verification": {
+      "camera_io": false,
+      "display_calibration_verified": false,
+      "hardware_verified": false,
+      "scope": "offline-mathematics"
+    }
+  },
+  "payload_sha256": "d2e23dd1ea2bf00f5a717bf7a8ffb11ebeef7072de08a6bc66a5bacdb5259be4",
+  "schema": "a7cr-display-project/1"
+}
