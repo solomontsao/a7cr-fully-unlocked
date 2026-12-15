@@ -1,0 +1,34 @@
+name: Cancel superseded 2.70 verification
+on:
+  push:
+    branches: [maintenance/cancel-superseded-270]
+    paths: ['.github/workflows/cancel-superseded-270.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-fixed-old-run:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check exact obsolete run before cancellation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          prefix = 'repos/solomontsao/a7cr-fully-unlocked/actions/runs/49515952516'
+          run = json.loads(subprocess.check_output(['gh', 'api', prefix]))
+          if (run['head_sha'] != 'b14be2a65d0cdd61d585a64837611785dc261445'
+                  or run['head_branch'] != 'feat/firmware-270'
+                  or run['path'] != '.github/workflows/firmware-270.yml'):
+              raise SystemExit('Refusing to cancel a different verification run')
+          if run['status'] == 'completed':
+              print('Exact old run already completed; no cancellation needed')
+          elif run['status'] in {'in_progress', 'queued', 'waiting', 'pending'}:
+              subprocess.run(['gh', 'api', prefix+'/cancel', '--method', 'POST'], check=True)
+              print('Cancelled only superseded run 49515952516; final 791 verification remains queued')
+          else:
+              raise SystemExit('Unexpected run state; no cancellation attempted')
+          PY
