@@ -57,6 +57,9 @@ static u32 try_return(u32 completed) {
     return CALL1(NL_COLLECTOR_END,epoch);
 }
 u32 ns_collector_return(void) { return try_return(1); }
+#ifdef NF_READY
+u32 ns_post_return(void) { return try_return(0); }
+#endif
 
 void ns_irq(u32 tick) {
     /* v6/v7 clear the complete pack. Preserve their never-admitted native

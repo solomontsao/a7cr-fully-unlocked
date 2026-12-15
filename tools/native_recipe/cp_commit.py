@@ -61,7 +61,9 @@ def build_commit(lifecycle, policy, publication=None, *, frame_pool=None) -> Com
             raise ValueError('Frame staging requires owned code and source/publication guards')
     if publication is not None:
         names += ('nl_commit_retire',)
-        if any(not 0x125900 <= publication.entries[n] < 0x126000
+        from .cp_publication import FRAME_CODE_VA as pub_frame, FRAME_LIMIT as pub_end
+        lo,hi=(pub_frame,pub_end) if frame_pool is not None else (0x125900,0x126000)
+        if any(not lo <= publication.entries[n] < hi
                for n in ('np_write_try','np_write_end','np_cancel','np_publication_active',
                          'np_source_active')):
             raise ValueError('Publication callbacks must belong to their assigned code window')

@@ -27,7 +27,7 @@ SIZE, DST = 0x654, 0x2E7C
 
 
 class JointFrames:
-    def __init__(self, cp, bundle, *, machine_factory=CollectorMachine):
+    def __init__(self, cp, bundle, *, machine_factory=CollectorMachine, ap_window=None):
         self.cp, self.images = cp, bundle.images
         self.commit = self.images['commit'].entries
         self.publication = self.images['publication'].entries
@@ -42,10 +42,18 @@ class JointFrames:
         recipes = [authored_recipe(i) if i not in (3, 4) else None for i in range(6)]
         self.grids[4] = bytes(1215)
         pack, _ = compile_pack(cp, recipes, self.grids, contract=2)
-        m.u.mem_write(PROPOSED_VA, pack)
+        if ap_window is None:
+            m.u.mem_write(PROPOSED_VA, pack)
+            install_legacy_grids(m, self.grids)
+        else:
+            # Only the AP output window is introduced. The fixture's
+            # synthetic capability descriptor never enters the CP probe.
+            assert len(ap_window)==0x13280 and ap_window[0x2000:]==pack
+            pristine = m.u.mem_read(0x110000+7322,0x2000-7322)
+            assert ap_window[7322:0x2000]==pristine, [(hex(i+0x9C9A), x, y) for i,(x,y) in enumerate(zip(ap_window[7322:0x2000],pristine,strict=True)) if x!=y][:8]
+            m.u.mem_write(0x110000,ap_window)
         from unicorn import UC_PROT_READ
         m.u.mem_protect(PROPOSED_VA, (len(pack)+4095) & ~4095, UC_PROT_READ)
-        install_legacy_grids(m, self.grids)
         self.pack = pack
         m.prepare_inner_route(token=0)
         # The private task mutex requires the original 5E6708 kernel

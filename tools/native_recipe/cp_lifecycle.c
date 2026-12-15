@@ -541,7 +541,7 @@ u32 nl_source_quiescent(u32 epoch) {
     if (S->epoch!=epoch || !S->source_lease || S->source_phase!=4
         || S->source_epoch!=epoch || S->dispatch_open || S->source_irq_open
         || S->source_aux || load(pub+14)!=S->source_lease
-        || load(pub+3) || load(pub+15)) goto done;
+        || load(pub+3) || load(pub+15) || load(pub+16)) goto done;
     for (u32 i=0;i<2;++i) if (S->worker[i]-RETURNED>1) goto done;
     result=native_idle();
     /* Synchronize with nt_expire before a queued action can discard or

@@ -262,6 +262,11 @@ def test_owned_frame_copy_and_all_five_current_stale_readiness_paths(source):
     report=owned_frame_probe(source[0])
     assert len(report['cases'])==4
     assert len(report['stale_frame_refusals'])==30
+    assert len(report['alternate_frame_operations'])==5
+    assert set(report['alternate_refusals'])=={
+        'pending','writer','quarantine','stale_0','stale_11','stale_12'}
+    assert all(len(group)==5 and all(row['frame_unchanged'] for row in group)
+               for group in report['alternate_refusals'].values())
     assert {int(row['entry'],16) for row in report['stale_frame_refusals']}=={
         *CALLERS,0xB2BF1C,0xB2BF54}
     assert not report['managed_worker_schedule'] and not report['camera_io']
@@ -300,6 +305,39 @@ def test_cold_readers_block_first_source_and_unpublished_admission_refuses_frame
     for flags in (0,0xFFFFFFFF,m.frame+0x14AF):
         assert m.invoke('np_frame_ready',flags)==0 and m.word(8)==0
     assert not m.word(48)
+
+
+def test_cold_native_frame_stays_live_only_for_this_unadmitted_source(owned_source):
+    m=Machine(owned_source)
+    flags=m.frame+0x14AF
+    assert m.invoke('np_source_try',41)==1
+    for serial, lease, bits, allowed in (
+            (0,40,2,0),(0,41,0,0),(0,41,2,1),(1,41,2,0)):
+        for off,value in ((4,serial),(72,lease),(124,bits)):
+            m.u.mem_write(0x111D00+off,struct.pack('<I',value))
+        assert m.invoke('np_frame_ready',flags)==allowed
+        if allowed: assert m.invoke('np_read_end')==1
+        assert m.word(8)==0 and m.word(48)==0
+
+
+def test_owned_frame_construction_delays_writer_and_quarantine_rejects_custom(owned_source):
+    m=Machine(owned_source)
+    token=m.invoke('np_frame_begin')
+    assert token==1 and m.word(64)==1
+    assert m.invoke('np_write_try',1)==0 and m.word(24)==1
+    m.invoke('np_frame_end',token)
+    assert m.invoke('np_write_try',1)==1
+    assert m.invoke('np_write_end',1,1,0)==1
+    m.put(76,1)
+    assert not m.invoke('np_read_try')
+    assert not m.invoke('np_write_try',2)
+    m.u.mem_write(0x111D08,struct.pack('<I',2))
+    assert not m.invoke('np_write_try',2)
+    m.u.mem_write(0x111D3C,struct.pack('<I',1))
+    assert not m.invoke('np_write_try',1)
+    ticket=m.invoke('np_write_try',2)
+    assert ticket and m.invoke('np_write_end',2,ticket,0)
+    assert m.word(76)==1 and not m.invoke('np_read_try')
 
 
 @pytest.mark.parametrize('selector',(0x40,0x41))
@@ -1031,3 +1069,256 @@ def test_old_idle_observation_cannot_become_legacy_during_next_reset(joint):
     assert m.u.reg_read(r.UC_ARM_REG_PC)==m.stop
     assert m.u.reg_read(r.UC_ARM_REG_SP)==m.stack
     assert m.u.reg_read(r.UC_ARM_REG_R0)==4 and m.read32(CSTATE+16)==1
+
+
+def nx_task_source(owned_source, managed=True):
+    from tools.native_recipe.cp_kernel_probe import NativeKernelFixture
+    from unicorn import arm_const as a
+    m=Machine(owned_source);u=m.u
+    u.reg_write(a.UC_ARM_REG_C1_C0_2,0xF00000);u.reg_write(a.UC_ARM_REG_FPEXC,0x40000000)
+    k=NativeKernelFixture(u);k.initialize();k.enable_task_context()
+    k.call(0x5E6708,thumb=False)
+    if managed:k.put(0x111F40,1)
+    m.call(0x8D0F84);m.call(0x8CEF7A)
+    u.reg_write(a.UC_ARM_REG_R4,0x172EC00)
+    u.reg_write(a.UC_ARM_REG_SP,m.stack)
+    u.emu_start(0xB2E461,0xB2E4CA,count=100000)
+    assert u.reg_read(a.UC_ARM_REG_PC)==0xB2E4CA
+    m.call(0xB2E73E,0x172EC00,0x173DD98)
+    m.call(0xADB6A2)
+    for offset,address in zip((0x930,0x934,0xB84,0xB88),
+                              (0x30002000,0x30004000,0x30006000,0x30008000)):
+        k.put(m.frame+offset,address)
+    k.put(m.frame+0x18C0,6)
+    assert m.word(8)==0
+    return m,k
+
+
+@pytest.mark.parametrize("managed",(True,False))
+def test_complete_native_reader_ownership_through_every_tail(owned_source,managed):
+    """All helper masks under inactive hardware channels, without return stubs."""
+    from unicorn import UC_HOOK_CODE,arm_const as a
+    from tools.native_recipe.cp_publication_mutex import STATE
+    m,k=nx_task_source(owned_source,managed)
+    u=m.u
+    stages=(0x4E2718,0x4E28E4,0x4E27E0)
+    seen=[]
+    poll,unlock=0x5E765C,0x5E7AB8
+    finish=m.image.entries['np_read_end']
+    def observe(cpu,pc,size,_):
+        if pc not in (poll,unlock,0xB2724E,0x4E2628,*stages,finish):return
+        seen.append(pc)
+        owner=k.read32(STATE+12)
+        assert owner==(k.read32(k.base) if managed and pc!=poll else 0)
+        assert not m.word(4)
+        assert m.word(8)==int(pc not in (poll,unlock,0xB2724E))
+        if pc not in (poll,unlock):assert not cpu.reg_read(a.UC_ARM_REG_CPSR)&128
+    u.hook_add(UC_HOOK_CODE,observe)
+    for entry,mask in ((0xB2BFA4,0),(0xB2BF1C,7),*((0xB2BF54,j) for j in range(8))):
+        u.mem_write(m.frame+0x1089,bytes((mask>>i)&1 for i in range(3)))
+        selected=[0x4E2628] if entry==0xB2BFA4 else [
+            pc for i,pc in enumerate(stages) if (mask>>i)&1]
+        previous=m.word(36)
+        seen.clear()
+        assert not m.call(entry,m.frame,6)
+        inside=[0xB2724E,*selected,finish]
+        assert seen==([poll,*inside,unlock] if managed else inside)
+        assert not u.mem_read(m.frame+0x14F7,1)[0]
+        assert not k.read32(STATE+12) and not k.read32(STATE+24)
+        assert not m.word(8) and m.word(36)==previous+1 and not m.word(48)
+
+
+def test_main_reader_releases_nx_on_native_and_publication_refusal(owned_source):
+    from unicorn import UC_HOOK_CODE
+    from tools.native_recipe.cp_publication_mutex import STATE,READERS
+    m,k=nx_task_source(owned_source);u=m.u
+    seen=[]
+    def observe(cpu,pc,size,_):
+        if pc in (0x5E765C,0x5E7AB8):seen.append(pc)
+        assert pc not in (0x4E2628,0x4E2718,0x4E28E4,0x4E27E0)
+    u.hook_add(UC_HOOK_CODE,observe)
+    for reason in ('preblocked','not_ready','quarantine','writer','pending'):
+        m.put(76,29 if reason=='quarantine' else 0)
+        if reason=='writer':ticket=m.invoke('np_write_try',31);assert ticket
+        if reason=='pending':
+            assert m.invoke('np_read_try') and not m.invoke('np_write_try',32)
+        for entry in READERS:
+            seen.clear()
+            u.mem_write(m.frame+0x14F7,bytes([reason=='preblocked']))
+            u.mem_write(0x1A52758+5,bytes([reason!='not_ready']))
+            previous=m.word(36)
+            m.call(entry,m.frame,6)
+            assert u.mem_read(m.frame+0x14F7,1)==b'\1'
+            assert seen==[0x5E765C,0x5E7AB8]
+            assert not k.read32(STATE+12) and not k.read32(STATE+24)
+            assert m.word(8)==int(reason=='pending') and m.word(36)==previous
+            assert not m.word(48)
+        if reason=='writer':assert m.invoke('np_write_end',31,ticket,0)
+        if reason=='pending':
+            assert m.invoke('np_read_end') and m.invoke('np_cancel',32)
+
+
+def test_reader_refuses_recursive_and_contended_nx_without_releasing_owner(owned_source):
+    from unicorn import arm_const as a,UC_HOOK_CODE
+    from tools.native_recipe.cp_publication_mutex import STATE,READERS
+    m,k=nx_task_source(owned_source);u=m.u
+    first=k.read32(k.base);second=k.base+0x11000;descriptor=k.base+0x21000
+    k.put(second+8,descriptor);k.put(second+0x14,k.base)
+    k.put(descriptor+0x10,0x1000);k.put(descriptor+0x14,k.base+0x82000)
+    k.call(0x5E8BC0,second,thumb=False);k.call(0x5E8BEC,second,thumb=False)
+    image=m.image.extra
+    assert k.call(image.entries['nx_lock'])==0
+    seen=[]
+    def observe(cpu,pc,size,_):
+        if pc in (0x5E7980,0x5E79E4):seen.append(pc)
+        assert pc not in (0x5E7AB8,0xB2724E,0x5F5928,0x4E2628)
+    hook=u.hook_add(UC_HOOK_CODE,observe)
+    for task,expected in ((first,0x5E7980),(second,0x5E79E4)):
+        # The fixture selects an already initialized current task. There is
+        # no instruction shortcut for the private mutex or its owner fields.
+        k.put(k.base,task)
+        for entry in READERS:
+            seen.clear()
+            u.mem_write(m.frame+0x14F7,b'\0')
+            assert m.call(entry,m.frame,6)==m.frame+0x14F7
+            assert u.mem_read(m.frame+0x14F7,1)==b'\1'
+            assert seen==[expected]
+            assert k.read32(STATE+12)==first and k.read32(STATE)==STATE
+            assert k.read32(first+0x54)==STATE and not k.read32(second+0x54)
+            assert not k.read32(STATE+24) and not m.word(8)
+    k.put(k.base,first)
+    for mode in (0xD3,0x52,0x51,0x10):
+        u.reg_write(a.UC_ARM_REG_CPSR,mode)
+        seen.clear();u.mem_write(m.frame+0x14F7,b'\0')
+        assert m.call(0xB2BFA4,m.frame,6)==m.frame+0x14F7
+        assert not seen and k.read32(STATE+12)==first
+        assert u.reg_read(a.UC_ARM_REG_CPSR)&0xDF==mode
+    u.reg_write(a.UC_ARM_REG_CPSR,0x13)
+    u.hook_del(hook)
+    assert k.call(image.entries['nx_unlock'])==0
+    assert not k.read32(STATE+12) and not k.read32(first+0x54)
+
+
+
+def test_queued_same_frame_rechecks_writer_after_real_main_return(owned_source):
+    """Stop at an actual uploader, queue a competing native alternate caller,
+    then turn on a writer before the kernel hands back the alternate stack.
+    """
+    from unicorn import arm_const as a,UC_HOOK_CODE
+    from tools.native_recipe.cp_publication_mutex import STATE
+    m,k=nx_task_source(owned_source);u=m.u
+    first=k.read32(k.base);second=k.base+0x11000;descriptor=k.base+0x21000
+    k.put(second+8,descriptor);k.put(second+0x14,k.base)
+    k.put(descriptor+0x10,0x1000);k.put(descriptor+0x14,k.base+0x82000)
+    k.call(0x5E8BC0,second,thumb=False);k.call(0x5E8BEC,second,thumb=False)
+    m.call(0xB2BFA4,m.frame,6,stop=0x4E2628)
+    assert m.word(8)==1 and k.read32(STATE+12)==first
+    host=u.context_save()
+    k.put(k.base,second)
+    altstack=m.stack-0x6000
+    u.reg_write(a.UC_ARM_REG_SP,altstack)
+    u.reg_write(a.UC_ARM_REG_R0,m.frame+0x2E7C)
+    u.reg_write(a.UC_ARM_REG_R1,m.frame+0x20)
+    u.reg_write(a.UC_ARM_REG_R2,0);u.reg_write(a.UC_ARM_REG_R3,1)
+    u.reg_write(a.UC_ARM_REG_R9,m.frame+0x20)
+    u.emu_start(0x486881,0x5E72DC,count=100000)
+    assert u.reg_read(a.UC_ARM_REG_PC)==0x5E72DC
+    waiting=u.context_save()
+    assert k.read32(STATE)==second and k.read32(STATE+12)==first
+    assert k.read32(second+0x44)==STATE and m.word(8)==1
+    k.put(k.base,first);u.context_restore(host)
+    u.emu_start(0x4E2629,m.stop,count=1000000)
+    assert u.reg_read(a.UC_ARM_REG_PC)==m.stop and not m.word(8)
+    assert k.read32(STATE)==STATE and k.read32(STATE+12)==second
+    assert not k.read32(first+0x54) and k.read32(second+0x54)==STATE
+    ticket=m.invoke('np_write_try',11);assert ticket
+    def forbidden(*args):raise AssertionError('A queued frame crossed the active writer')
+    for pc in (0x74A6D6,0xADADC6):u.hook_add(UC_HOOK_CODE,forbidden,begin=pc,end=pc)
+    before=m.word(28)
+    k.put(k.base,second);u.context_restore(waiting)
+    # As above, the fixture only supplies which stack is running at the
+    # actual native dispatch boundaries. Exit and wake checks are original.
+    hook=u.hook_add(UC_HOOK_CODE,lambda cpu,*_:cpu.emu_stop(),begin=0x5E7BEC,end=0x5E7BEC)
+    u.ctl_flush_tb()
+    u.emu_start(0x5E72E0,0x5E7BEC,count=100000)
+    u.hook_del(hook)
+    assert u.reg_read(a.UC_ARM_REG_PC)==0x5E7BEC and not k.read32(STATE+12)
+    u.emu_start(0x5E7BF0,0x48688A,count=100000)
+    assert u.reg_read(a.UC_ARM_REG_PC)==0x48688A and u.reg_read(a.UC_ARM_REG_SP)==altstack
+    assert not k.read32(STATE+12) and not k.read32(STATE+24) and not k.read32(second+0x54)
+    assert not m.word(8) and m.word(12)==11 and m.word(28)==before+1
+    k.put(k.base,first)
+    assert m.invoke('np_write_end',11,ticket,0)
+
+
+def test_alternate_native_zero_pack_and_under_capacity_match_original(owned_source):
+    """Compare all five original pairs on cold frames with no stamped payload."""
+    from unicorn import UC_HOOK_CODE
+    from tools.native_recipe.cp_publication_mutex import PAIRS,STATE
+    from tools.native_recipe.cp_frame_pool import (
+        MAIN_POOL_BYTES,MIN_POOL_BYTES,SHARED_BYTES,build_frame_pool)
+    from tools.native_recipe.cp_frame_pool_probe import FramePoolProbe,BoundedColourService
+    from tools.native_recipe.cp_workers_services import BUFFER_VIRTUAL
+    from tools.native_recipe.cp_expanded_probe import authored_grids,install_legacy_grids
+    from tools.native_recipe.cp_workers_probe import SNAPSHOT
+    from tools.native_recipe.cp_publication_frame_probe import PRIVATE,STACK
+    cp,image,fragments=owned_source
+    pool=build_frame_pool()
+    def run(short,patched):
+        capacity=MIN_POOL_BYTES-1 if short else MAIN_POOL_BYTES
+        x=FramePoolProbe(cp,capacity,want=None,image=pool,patched=False)
+        m=x.m;u=m.u;a=m.a
+        if patched:
+            for at,raw in fragments.items():
+                u.mem_write(CP_BASE+at,raw)
+                u.ctl_remove_cache(CP_BASE+at,CP_BASE+at+len(raw))
+        # The immutable zero pack or a nonzero boot marker controls storage
+        # only. This fixture never accepts a generation or invokes a policy.
+        u.mem_write(0x112000,bytes(0x11280))
+        if short:m.write32(0x112000,0x524E3741)
+        m.call(0x86D6BC,0x164EB20)
+        m.warmup();service=BoundedColourService(m,SHARED_BYTES)
+        assert service.initialize_native()==BUFFER_VIRTUAL
+        install_legacy_grids(m,authored_grids())
+        master,owner=0x172EC00,0x173DD98
+        u.mem_write(master,bytes(u.mem_read(SNAPSHOT,0x5088)))
+        m.call(0xB2E73E,master,owner);m.write32(m.read32(owner+4),0x1357)
+        u.mem_map(PRIVATE,0x20000)
+        frame=x.factory()
+        assert frame and not x.ready() and not x.tail_writes
+        m.write32(SNAPSHOT+0x964,249)
+        m.run_colour()
+        u.reg_write(a.UC_ARM_REG_R5,owner);u.reg_write(a.UC_ARM_REG_R11,master)
+        u.emu_start(0x4DD0D5,0x4DD0F2,count=100)
+        entered=[];out=[]
+        def observe(cpu,pc,size,_):
+            if pc in (0x74A6D6,0x74A9D4,0x74B364,0x42CF40):
+                entered.append(pc)
+                assert bool(m.read32(STATE+12))==bool(patched and short)
+                assert m.read32(STATE_VA+8)==int(patched and short)
+        for at,(builder,upload,raw,_) in PAIRS.items():
+            x.call(0x749C94,frame+0x2E7C,owner,frame+0x100,0)
+            assert not x.call('nf_frame_epoch',frame+0x2E7C)
+            m.write32(frame+0x120,249)
+            m.write32(frame+0x5A28,0x303C0000);m.write32(frame+0x5A2C,0x303C1000)
+            for i in range(4):m.write32(frame+0xBF8+4*i,0x303B0000+0x1000*i)
+            for r in (4,5,8,9,10):u.reg_write(getattr(a,'UC_ARM_REG_R'+str(r)),frame+0x20)
+            u.reg_write(a.UC_ARM_REG_R0,frame+0x2E7C);u.reg_write(a.UC_ARM_REG_R1,frame+0x20)
+            u.reg_write(a.UC_ARM_REG_R2,0);u.reg_write(a.UC_ARM_REG_R3,int(at==0x486880))
+            u.reg_write(a.UC_ARM_REG_SP,STACK)
+            entered.clear()
+            end=at+len(bytes.fromhex(raw))
+            hook=u.hook_add(UC_HOOK_CODE,observe)
+            u.ctl_flush_tb()
+            u.emu_start(at|1,end,count=1000000)
+            u.hook_del(hook)
+            assert u.reg_read(a.UC_ARM_REG_PC)==end and u.reg_read(a.UC_ARM_REG_SP)==STACK
+            assert entered==[builder,0x42CF40,0x42CF40]
+            assert not m.read32(STATE+12) and not m.read32(STATE+24)
+            assert not m.read32(STATE_VA+8) and not m.read32(STATE_VA+48)
+            assert not x.tail_writes
+            out.append((bytes(u.mem_read(frame,0x67B8)),u.reg_read(a.UC_ARM_REG_R0)))
+        return out
+    for short in (False,True):
+        assert run(short,True)==run(short,False)
+

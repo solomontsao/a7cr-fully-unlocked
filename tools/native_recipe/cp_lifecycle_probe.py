@@ -26,6 +26,8 @@ class LifecycleMachine:
             raise ValueError('Exact pinned A7CR 2.53 CP required')
         self.a=a; self.image=image; self.cp=cp
         self.u=Uc(UC_ARCH_ARM,UC_MODE_THUMB)
+        if getattr(self, "armv8_queue_model", False):
+            self.u.ctl_set_cpu_model(a.UC_CPU_ARM_MAX)
         self.u.mem_map(0x100000,0x3000000)
         self.u.mem_map(0x30000000,0x100000)
         self.u.mem_write(CP_BASE,cp)

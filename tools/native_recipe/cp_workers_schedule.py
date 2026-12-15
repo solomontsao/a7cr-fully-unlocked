@@ -61,6 +61,8 @@ def build_source_adapters(lifecycle,commit,publication,runtime,recovery=None,*,f
         raise ValueError('Lifecycle callback allocation differs')
     from .cp_publication import CODE_VA as pub_default, FRAME_CODE_VA, CODE_LIMIT as pub_limit
     pub_base=FRAME_CODE_VA if frame_pool is not None else pub_default
+    if frame_pool is not None:
+        from .cp_publication import FRAME_LIMIT as pub_limit
     if publication.base!=pub_base or any(not pub_base<=v<pub_base+len(publication.code)<=pub_limit
                                         for k,v in definitions.items() if k.startswith('NP_')):
         raise ValueError('Publication callback allocation differs')
@@ -143,6 +145,7 @@ def build_schedule_images(*,frame_pool=None):
     # encoding, shifting ns_commit_begin. Bind recovery to the linked source.
     first_recovery=build_recovery(lifecycle,first_commit,policy,first_source)
     publication=build_publication(collector_return=first_source.entries['ns_collector_return'],
+                                  post_return=first_source.entries.get('ns_post_return'),
                                   frame_pool=frame_pool)
     commit=build_commit(lifecycle,policy,publication,frame_pool=frame_pool)
     recovery=build_recovery(lifecycle,commit,policy,first_source)

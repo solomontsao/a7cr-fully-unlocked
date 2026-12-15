@@ -1,6 +1,7 @@
 """Real native resource lifetimes in a private CPU, with authored OS replies."""
 import os
 from pathlib import Path
+import struct
 
 import pytest
 
@@ -124,3 +125,71 @@ def test_static_configured_capacity_matches_two_original_files_and_both_fat_copi
         changed[offset]^=1
         with pytest.raises(ValueError):
             audit(changed)
+
+
+def test_actual_collector_retries_full_pool_without_exposing_recycled_scratch():
+    """Direct admission and pressure inputs. Real workers, collector and 749C94."""
+    from tools.native_recipe.cp_bundle import build_bundle
+    from tools.native_recipe.cp_expanded_probe import compact_expansion_oracle
+    from tools.native_recipe.cp_frame_pool import CAPTURE_VA
+    from tools.native_recipe.cp_frame_pool_probe import TAIL
+    from tools.native_recipe.cp_joint_frames_probe import (
+        JointFrames, MASTER, MODE, OWNER, DST, SIZE, run_collector,
+    )
+    from tools.native_recipe.cp_lifecycle import STATE_VA as LIFE
+    from tools.native_recipe.cp_workers_probe import COLOUR_BANK, COLOUR_BYTES, SNAPSHOT
+    from tools.native_recipe.cp_workers_services import BUFFER_VIRTUAL
+    from tools.native_recipe.cp_workers_timer import STATE_VA as TIMER
+    path=os.environ.get('A7CR_NATIVE_CP_SOURCE')
+    if not path:
+        pytest.skip('Set A7CR_NATIVE_CP_SOURCE to pinned offline CP; no device is read')
+    cp=Path(path).read_bytes()
+    bundle=build_bundle(cp,frames=True)
+    joint=JointFrames(cp,bundle);m=joint.machine;x=joint.pool
+    # Foreign timer events must not fabricate input ownership, pending
+    # children, a producer return or a valid generation.
+    timer=joint.images['timer'].entries
+    desc=MODE+0x200
+    prior=m.read32(TIMER+32)
+    for name,args in (('nt_arm',(1,10,1,desc)),('nt_expire',(desc,10)),
+                      ('nt_send',(0x1A69478,desc,367,0)),('nt_job',(desc,10,33))):
+        m.u.mem_write(desc,struct.pack('<5I',0x63728D,0,0x4DC615,33,1))
+        before=bytes(m.u.mem_read(LIFE,128))
+        m.call(timer[name],*args)
+        assert m.u.mem_read(LIFE,128)==before
+    assert m.read32(TIMER+32)==prior+4
+    before=m.selector();index=before^1
+    bank=COLOUR_BANK+index*COLOUR_BYTES
+    m.write32(SNAPSHOT+0x964,249);m.write32(MASTER+0x964,249)
+    epoch=m.admit()
+    assert m.call(joint.commit['nc_begin'],OWNER,epoch,0,SNAPSHOT,count=12000000)==4
+    assert m.run_gamma()['counts']['0x42be40']==1
+    m.run_colour();m.call('nl_dispatch_end',epoch)
+    assert m.kernel.call(0x5E9A4C,0x3A,0x1000100,thumb=False)==0
+    # Deliberate component-level pressure. These are native allocations and
+    # real copy slices, without manufacturing any slot count or reader lease.
+    held=[]
+    for i in range(SLOT_COUNT):
+        frame=joint.first_frame if i==0 else x.factory()
+        x.copy_slice(frame,bank)
+        assert x.call('nf_frame_copy',frame+DST,0)==1
+        held.append(frame)
+    assert not x.call('nf_snapshot_available')
+    assert m.read32(CAPTURE_VA)==epoch and m.read32(CAPTURE_VA+4)==BUFFER_VIRTUAL
+    m.u.mem_write(BUFFER_VIRTUAL,bytes([77])*SIZE)
+    assert not x.call('nf_worker_capture')  # a returned worker cannot reseal
+    old=bytes(m.u.mem_read(TAIL,TAIL_BYTES))
+    deferred=run_collector(m)
+    assert not deferred['error'] and deferred['commit_words'][4:6]==[1,0]
+    assert deferred['outer_selectors']==[before,before] and deferred['actual_apply_return_bits']==0
+    assert old==bytes(m.u.mem_read(TAIL,TAIL_BYTES))
+    x.call(0x47400C,held[0]);assert x.call('nf_snapshot_available')
+    accepted=run_collector(m)
+    assert not accepted['error'] and accepted['commit_words'][4:6]==[3,0]
+    assert accepted['outer_selectors']==[index,index] and accepted['actual_apply_return_bits']==3
+    new=x.factory();m.kernel.call(0x749C94,new+DST,OWNER,MODE,0)
+    assert x.call('nf_frame_epoch',new+DST)==epoch
+    expected=compact_expansion_oracle(cp,joint.grids[0])
+    assert x.payload(new)==expected
+    for frame in held[1:]:
+        assert x.call('nf_frame_epoch',frame+DST)==0 and x.payload(frame)==expected

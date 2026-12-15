@@ -128,6 +128,10 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
         elif name == 'frame_pool':
             if not FRAME_CODE_VA == low < high <= FRAME_CODE_VA+FRAME_CODE_BYTES:
                 raise ValueError('Frame component exceeds the dedicated code page')
+        elif name == 'publication' and frames:
+            from .cp_publication import FRAME_CODE_VA as pub_start, FRAME_LIMIT
+            if not pub_start == low < high <= FRAME_LIMIT:
+                raise ValueError('Publication component exceeds the shared scheduler code page')
         elif name == 'timer':
             if not TIMER_CODE_VA == low < high <= TIMER_CODE_VA+TIMER_CODE_BYTES:
                 raise ValueError('Timer component exceeds the dedicated code page')

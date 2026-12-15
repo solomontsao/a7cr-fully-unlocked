@@ -17,7 +17,7 @@ import tempfile
 from .cp_pack import CP_BASE,CP_SHA256
 
 CODE_VA,CODE_LIMIT=0x125A00,0x126000
-FRAME_CODE_VA=0x125900
+FRAME_CODE_VA,FRAME_LIMIT=0x10D500,0x10E000
 STATE_VA,STATE_BYTES=0x111E80,80
 MAGIC=0x3150554E
 READINESS_CALL,UPLOAD_TAIL=0xB2BFBE,0xB2BFD0
@@ -47,7 +47,7 @@ def initial_state():
     return struct.pack('<I',MAGIC)+bytes(STATE_BYTES-4)
 
 
-def build_publication(*, collector_return=None, frame_pool=None):
+def build_publication(*, collector_return=None, frame_pool=None, post_return=None):
     from elftools.elf.elffile import ELFFile
     from tools.video_lut.clang_thumb import asm
     source=Path(__file__).with_suffix('.c')
@@ -143,9 +143,10 @@ def build_publication(*, collector_return=None, frame_pool=None):
         'ldr r0,[sp]',f'bl {entries["np_frame_end"]}',
         'mov r0,r4','add sp,#24','pop {r4,pc}',
     ])
+    clear_copy_mark=('bic r0,r0,#0x80000000',) if frame_pool is not None else ()
     append('np_frame_source',(
         'ldr r1,[r7,#8]','tst r1,#2','beq legacy',
-        'bic r0,r1,#3','add.w r0,r0,#0x2dc','legacy:','bx lr',
+        'bic r0,r1,#3',*clear_copy_mark,'add.w r0,r0,#0x2dc','legacy:','bx lr',
     ))
     # R8 is zero before the first call and used as zero again only after the
     # third. The original 771930 saves/restores its caller's R8. Its three
@@ -161,8 +162,25 @@ def build_publication(*, collector_return=None, frame_pool=None):
     ))
     for name,first in (('np_frame_saved_getter','ldr r0,[sp]'),
                        ('np_frame_getter','mov r0,r8')):
-        append(name,(first,'tst r0,#2','beq legacy','bic r0,r0,#3','bx lr',
+        append(name,(first,'tst r0,#2','beq legacy','bic r0,r0,#3',*clear_copy_mark,'bx lr',
                      'legacy:','b.w 0x74c408'))
+    if frame_pool is not None:
+        # In the original 4DCE08 frame R7 stays at entry SP - 8. The spare
+        # word at [R7+12] is private to this caller. Preserve only the need
+        # to dispatch and the scalar request; the native stack descriptor
+        # dies at the original return. R0 is overwritten immediately.
+        append('np_post_capture',(
+            'push {r0-r3,r12,lr}',f'bl {entries["np_post_managed"]}',
+            'cmp r0,#0','pop {r0-r3,r12,lr}','beq legacy',
+            'movs r0,#1','str r0,[r7,#12]','str r2,[r7,#16]',
+            'movs r0,#0','bx lr','legacy:','b.w 0x51013c',
+        ))
+        tail=['push {r4,lr}',f'bl {entries["np_post_run"]}']
+        if post_return is not None:
+            if not 0x1248D0 <= post_return < 0x124C00 or post_return&1:
+                raise ValueError('Invalid post-return entry')
+            tail += ['cbz r0,done',f'bl {post_return}']
+        append('np_post_callback',tail+['done:','pop {r4,pc}'])
     # Both callbacks take only r0. Retain all entry registers while taking
     # the short ownership lock, then execute the full original function.
     # In particular, do not release at the event-2B setter: the main body
@@ -176,6 +194,15 @@ def build_publication(*, collector_return=None, frame_pool=None):
             'ldr r4,[sp,#24]',f'bl {entries[native_name]}','mov r4,r0',
             'ldr r0,[sp]','cbz r0,unregistered',f'bl {entries["np_collector_end"]}',
         ]
+        if frame_pool is not None and name=='main':
+            invoke=entries['np_post_callback']|1
+            lines.insert(2,'movs r1,#0')
+            before=lines.index('ldr r0,[sp]')
+            lines[before:before]=[
+                'ldr r1,[sp,#4]','cbz r1,skip_post','ldr r0,[sp,#8]',
+                f'movw r1,#{invoke&65535}',f'movt r1,#{invoke>>16}',
+                f'bl {entries["np_post_send"]}','skip_post:',
+            ]
         if collector_return is not None:
             lines.append(f'bl {collector_return}')
         lines += ['unregistered:','mov r0,r4','add sp,#24','pop {r4,pc}']
@@ -212,12 +239,12 @@ def build_publication(*, collector_return=None, frame_pool=None):
             'add.w r1,r0,#0x1ec','add.w r0,r0,#0x1e8','str r1,[r4,#0x70]',
             'str.w r0,[r4,#0x98]','b.w 0xb2e78e',
         ))
-    if base+len(code)>CODE_LIMIT:
+    if base+len(code)>(FRAME_LIMIT if frame_pool is not None else CODE_LIMIT):
         raise ValueError(f'Publication adapter exceeds reserved interval: {len(code)} bytes')
     extra=None
     if frame_pool is not None:
         from .cp_publication_mutex import build_workspace
-        extra=build_workspace(frame_pool)
+        extra=build_workspace(frame_pool,entries)
     return PublicationImage(base,bytes(code),entries,assembly,hashlib.sha256(source.read_bytes()).hexdigest(),extra)
 
 
@@ -226,13 +253,15 @@ def publication_patches(cp,image,*,collector_guard=False):
     if hashlib.sha256(cp).hexdigest()!=CP_SHA256:
         raise ValueError('Exact pinned A7CR 2.53 CP is required')
     expected_base=FRAME_CODE_VA if 'np_frame_ready' in image.entries else CODE_VA
-    if image.base!=expected_base or image.base+len(image.code)>CODE_LIMIT:
+    if image.base!=expected_base or image.base+len(image.code)>(FRAME_LIMIT if expected_base==FRAME_CODE_VA else CODE_LIMIT):
         raise ValueError('Publication adapter is outside its reserved interval')
     if any(cp[STATE_VA-CP_BASE:STATE_VA-CP_BASE+STATE_BYTES]):
         raise ValueError('Publication state is not source-zero')
     patches={image.base-CP_BASE:image.code,STATE_VA-CP_BASE:initial_state()}
     if 'np_frame_ready' in image.entries:
         from .cp_publication_mutex import workspace_patches
+        if any(cp[0x111F20-CP_BASE:0x111F40-CP_BASE]):
+            raise ValueError('POST state is not vacant')
         if image.extra is None:raise ValueError('Missing native colour workspace ownership')
         patches.update(workspace_patches(cp,image.extra))
     hooks=[
@@ -258,6 +287,8 @@ def publication_patches(cp,image,*,collector_guard=False):
             (MASTER_PAIR_START,'bl 0x8c9a5a',f'b.w {image.entries["np_master_pair"]}'),
             (MASTER_PAIR_BIND,'bl 0xb2e73e',f'bl {image.entries["np_master_bind"]}'),
         ]
+    if collector_guard and 'np_post_capture' in image.entries:
+        hooks += [(0x4DD4AC,'bl 0x51013c',f'bl {image.entries["np_post_capture"]}')]
     if collector_guard:
         hooks += [(at,'push {r4-r7,lr}\nadd r7,sp,#12',
                    f'b.w {image.entries[f"np_{name}_collector"]}')

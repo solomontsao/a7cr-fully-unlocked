@@ -34,10 +34,74 @@ static __attribute__((noinline)) void leave(u32 saved) {
     __atomic_store_n(&STATE->lock,0,__ATOMIC_RELEASE);
     __asm__ volatile("msr cpsr_c, %0" :: "r"(saved) : "memory");
 }
+#ifdef NF_FRAME_EPOCH
+/* The timer owns 0x111ED0..0x111F20. The following 32 bytes hold a
+ * monotonic sequence and six pending/running queue tickets. The caller's
+ * native stack is not referenced after 51013C has copied the descriptor. */
+#define POST ((volatile struct post_queue *)0x111f20u)
+#define LIFE ((volatile u32 *)0x111d00u)
+#define QUEUE ((volatile u32 *)0x1a69498u)
+#define RUNNING 0x80000000u
+struct post_queue { u32 serial,active,slot[6]; };
+_Static_assert(sizeof(struct post_queue)==32,"post queue allocation");
+
+u32 np_post_managed(void) {
+    if (load(LIFE+1)) return 1;
+    u32 mode=load(LIFE+27);
+    if (mode) return mode!=1;
+    const u32 *p=(const u32 *)0x112000u;
+    u32 value=0;
+    for (u32 i=0;i<0x11280u/4u;i++) value|=p[i];
+    return value;
+}
+static u32 post_end(u32 index,u32 ticket) {
+    u32 irq,result=0;
+    if (!enter(&irq)) return 0;
+    if (POST->slot[index]==ticket && POST->active && STATE->collectors) {
+        POST->slot[index]=0; --POST->active; --STATE->collectors; result=1;
+    }
+    leave(irq); return result;
+}
+u32 np_post_run(u32 *record,u32 request,u32 ticket) {
+    u32 irq,index=record[3];
+    if (index>=6 || !ticket || (ticket&RUNNING) || record[2]!=0x4dd5f9u
+        || record[4]!=request || !enter(&irq)) return 0;
+    if (POST->slot[index]!=ticket) { leave(irq); return 0; }
+    POST->slot[index]=ticket|RUNNING;
+    leave(irq);
+    ((void (*)(u32))0x4dd5f9u)(request);
+    return post_end(index,ticket|RUNNING);
+}
+u32 np_post_send(u32 request,u32 invoke) {
+    u32 irq,index=0;
+    if (QUEUE[2]!=0x510241u || QUEUE[4]!=(u32)QUEUE
+        || QUEUE[5]!=0x9cu || QUEUE[6]!=0x41u || !enter(&irq)) return 0;
+    if (!STATE->collectors || STATE->collectors==~0u || STATE->writer_epoch
+        || STATE->pending_epoch || STATE->reserved || POST->serial>=RUNNING-1
+        || (load(LIFE+1) && (load(LIFE+2) || !STATE->published_epoch))) goto deny;
+    while (index<6 && POST->slot[index]) ++index;
+    if (index==6) goto deny;
+    u32 ticket=++POST->serial;
+    POST->slot[index]=ticket; ++POST->active; ++STATE->collectors;
+    leave(irq);
+    u32 local[5]={invoke,0,0x4dd5f9u,index,request};
+    u32 accepted=((u32 (*)(u32,u32 *,u32,u32))0x51013du)
+        ((u32)QUEUE,local,request,ticket);
+    if (!accepted) post_end(index,ticket);
+    return accepted;
+deny:
+    leave(irq); return 0;
+}
+#endif
+
 u32 np_read_try(void) {
     u32 irq,result=0;
     if (!enter(&irq)) return 0;
-    if (!STATE->writer_epoch && !STATE->pending_epoch && STATE->readers!=0xffffffffu) {
+    if (!STATE->writer_epoch && !STATE->pending_epoch && STATE->readers!=0xffffffffu
+#ifdef NF_FRAME_EPOCH
+        && !STATE->reserved
+#endif
+       ) {
         ++STATE->readers; result=1;
     } else ++STATE->denied_read;
     leave(irq); return result;
@@ -59,7 +123,10 @@ u32 np_frame_ready(u32 flags) {
     if (!np_read_try()) return 0;
     u32 epoch=load(&STATE->published_epoch);
     if (!epoch) {
-        if (!load(&STATE->source_serial) && !load((volatile u32 *)0x111d04u)) return 1;
+        volatile u32 *life=(volatile u32 *)0x111d00u;
+        u32 source=load(&STATE->source_serial);
+        if ((!source || ((load(life+31)&2) && load(life+18)==source)) && !load(life+1))
+            return 1;
     } else if (flags>=0x14afu && flags<=~0u-(0x2e7cu-0x14afu)
             && ((u32 (*)(u32))(NF_FRAME_EPOCH|1u))(flags+(0x2e7cu-0x14afu))==epoch)
         return 1;
@@ -74,7 +141,17 @@ u32 np_write_try(u32 epoch) {
     if (!epoch || !enter(&irq)) return 0;
     if (STATE->writer_epoch || (STATE->pending_epoch && STATE->pending_epoch!=epoch)
         || STATE->serial==0xffffffffu) goto denied;
+#ifdef NF_FRAME_EPOCH
+    /* A late failure can only be replaced by a distinct native generation.
+     * Never reuse the failed epoch or permit an unowned custom retry. */
+    if (POST->active) goto denied;
+    if (STATE->reserved && (STATE->reserved==epoch ||
+        load((volatile u32 *)0x111d08u)!=epoch || !load((volatile u32 *)0x111d3cu))) goto denied;
+#endif
     STATE->pending_epoch=epoch;
+#ifdef NF_FRAME_EPOCH
+    if (STATE->frame_copies) goto denied;
+#endif
     if (STATE->readers) goto denied;
     STATE->writer_epoch=epoch; STATE->writer_ticket=++STATE->serial;
     STATE->pending_epoch=0; result=STATE->writer_ticket;
@@ -88,7 +165,7 @@ u32 np_write_end(u32 epoch,u32 ticket,u32 accepted) {
     u32 irq,result=0;
     if (!epoch || !ticket || !enter(&irq)) return 0;
     if (STATE->writer_epoch==epoch && STATE->writer_ticket==ticket && !STATE->readers) {
-        if (accepted) STATE->published_epoch=epoch;
+        if (accepted) { STATE->published_epoch=epoch; STATE->reserved=0; }
         STATE->writer_epoch=STATE->writer_ticket=0;
         ++STATE->write_returns; result=1;
     } else ++STATE->errors;
@@ -154,6 +231,27 @@ u32 np_collector_end(void) {
     if (!enter(&irq)) return 0;
     if (STATE->collectors) {
         --STATE->collectors; result=1;
+#ifdef NF_FRAME_EPOCH
+        /* The writer normally ends inside nc_finish. If a full original
+         * collector returned without both actual apply receipts, keep
+         * readers out and return the failed work to the real recovery
+         * scheduler. Never roll back a selector in isolation. No active
+         * collector, caller outside this source, stale or wrong ticket
+         * is allowed to force retirement of another generation. */
+        volatile u32 *g=(volatile u32 *)0x111d80u;
+        volatile u32 *l=(volatile u32 *)0x111d00u;
+        u32 epoch=STATE->writer_epoch;
+        if (!STATE->collectors && !STATE->readers && epoch && STATE->writer_ticket &&
+            STATE->source_serial && STATE->source_serial==load(l+18) &&
+            load(l+22)==4 && load(l+24)==epoch && load(l+2)==epoch &&
+            (load(l+31)&4) && load(g+4)==2 && g[1]==epoch &&
+            g[56]==STATE->writer_ticket) {
+            STATE->reserved=epoch;
+            STATE->writer_epoch=STATE->writer_ticket=0;
+            if (!g[5]) g[5]=41;
+            __atomic_store_n(g+4,1,__ATOMIC_RELEASE);
+        }
+#endif
     } else ++STATE->errors;
     leave(irq); return result;
 }
@@ -195,6 +293,13 @@ u32 np_frame_begin(void) {
     if (STATE->frame_copies!=0xffffffffu) {
         ++STATE->frame_copies; owned=1;
     } else ++STATE->frame_denied;
+#ifdef NF_FRAME_EPOCH
+    /* Frame construction cannot simply fail: native callers assume an
+     * object. Mark a copy begun during publication or withdrawal so it
+     * never acquires a frame epoch, even if the writer finishes first.
+     * The two original bank pointers are both below 0x80000000. */
+    if (STATE->writer_epoch || STATE->reserved) owned|=0x80000000u;
+#endif
     capture=STATE->source_serial || load((volatile u32 *)0x111d04u)
 #ifdef NF_FRAME_EPOCH
         || STATE->published_epoch

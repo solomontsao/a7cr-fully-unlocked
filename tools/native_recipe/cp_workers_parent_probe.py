@@ -141,7 +141,7 @@ def initialize_parent(m,fixture):
     m.parent_initialized=True
 
 
-def run_parent(m,images,fixture,*,isolate_recipe=False,domain_match=True):
+def run_parent(m,images,fixture,*,isolate_recipe=False,domain_match=True,real_queues=False):
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_INVALID,UC_HOOK_MEM_WRITE
     a,u=m.a,m.u
     # Original 8DAF8C first copies D64 bytes from this upstream producer
@@ -171,11 +171,17 @@ def run_parent(m,images,fixture,*,isolate_recipe=False,domain_match=True):
     lease=m.call('nl_source_try',0x1357)
     assert lease and m.call(images.publication.entries['np_source_try'],lease)
     queue=0x1A69478
-    m.write32(queue+0x14,10);m.write32(queue+0x18,10)
+    if real_queues:
+        assert not isolate_recipe and (m.read32(queue+0x14),m.read32(queue+0x18))==(0x93,0x3c)
+    else:
+        m.write32(queue+0x14,10);m.write32(queue+0x18,10)
     u.reg_write(a.UC_ARM_REG_SP,0x300FC000)
     u.reg_write(a.UC_ARM_REG_R8,0)
     u.reg_write(a.UC_ARM_REG_R9,0x1357)
-    u.reg_write(a.UC_ARM_REG_R11,(0x1357<<8)|3)
+    # Original 4D705A produces request<<8 for the initial HS_Main.
+    # Its low byte must match [OWNER+0x2c]->byte[1], here zero.
+    # Other probes preserve the historical packed-three transport input.
+    u.reg_write(a.UC_ARM_REG_R11,(0x1357<<8)|(0 if real_queues else 3))
     previous=len(m.records)
     end=0x4D71E0 if isolate_recipe else 0x4D71FE
     u.emu_start(0x4D71B3,end,count=200000)

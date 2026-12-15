@@ -9,9 +9,9 @@ import tempfile
 from .cp_pack import CP_BASE, CP_SHA256
 
 CODE_VA=0x10D000
-CODE_LIMIT=0x10E000
+CODE_LIMIT=0x10D500
 STATE_VA=0x111ED0
-STATE_BYTES=0x70
+STATE_BYTES=0x50
 
 
 @dataclass(frozen=True)

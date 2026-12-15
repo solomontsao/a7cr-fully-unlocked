@@ -10,15 +10,23 @@ concurrency:
   cancel-in-progress: false
 jobs:
   components:
-    name: CP and AP components on ${{ matrix.os }}
+    name: CP and AP components on ${{ matrix.os }} (${{ matrix.variant }})
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: macos-15
             architecture: arm64
+            variant: regular
+            options: ''
           - os: windows-2022
             architecture: x64
+            variant: regular
+            options: ''
+          - os: windows-2022
+            architecture: x64
+            variant: comparison
+            options: '--windows-comparison'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 115
     env:
@@ -33,13 +41,13 @@ jobs:
           architecture: ${{ matrix.architecture }}
       - run: python -m pip install -r requirements-sd-lut.txt
       - name: Verify pinned 2.53 inputs and execute CP and AP component tests
-        run: python scripts/verify_native_firmware.py --output "${{ runner.temp }}/native-firmware-components"
+        run: python scripts/verify_native_firmware.py --output "${{ runner.temp }}/native-firmware-components" ${{ matrix.options }}
       - name: Verify source checkout remained unchanged
         run: git diff --exit-code
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-firmware-${{ matrix.os }}-${{ github.sha }}
+          name: native-firmware-${{ matrix.os }}-${{ matrix.variant }}-${{ github.sha }}
           path: |
             ${{ runner.temp }}/native-firmware-components/verification.json
             ${{ runner.temp }}/native-firmware-components/layout.json
@@ -47,5 +55,6 @@ jobs:
             ${{ runner.temp }}/native-firmware-components/tests.stdout.txt
             ${{ runner.temp }}/native-firmware-components/tests.stderr.txt
             ${{ runner.temp }}/native-firmware-components/inputs/inputs.json
+            ${{ runner.temp }}/native-firmware-components/probe-*
           if-no-files-found: error
           retention-days: 14

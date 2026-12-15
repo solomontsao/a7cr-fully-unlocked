@@ -112,7 +112,7 @@ def probe(cp):
         camera_io=False,capability_release_allowed=False)
 
 
-def alternate_readers(x,frames):
+def alternate_readers(x,frames,*,denied=False):
     """Execute each original frame algorithm and its associated uploader.
 
     The caller register inputs, metadata referents and inactive hardware
@@ -121,6 +121,7 @@ def alternate_readers(x,frames):
     prior residual descriptor. A different domain never reuses a stamp.
     """
     from .cp_publication_mutex import PAIRS,STATE
+    from .cp_publication import STATE_VA as NP
     from .cp_frame_pool import PAYLOAD_BYTES
     from unicorn import UC_HOOK_CODE
     m=x.m;a=m.a;u=m.u
@@ -129,6 +130,7 @@ def alternate_readers(x,frames):
         if pc not in (0x74A6D6,0x74A9D4,0x74B364,0x23D3E2,0xC2F490,
                       0xADADCE,0x42CF40,0x78AC38):return
         assert m.read32(STATE+12)==m.kernel.read32(m.kernel.base)
+        assert m.read32(NP+8)==1 and not m.read32(NP+4)
         assert not cpu.reg_read(a.UC_ARM_REG_CPSR)&128
         assert pc!=0x78AC38
         if pc==0x23D3E2:
@@ -148,9 +150,8 @@ def alternate_readers(x,frames):
     for (at,(builder,upload,raw,_)),(frame,epoch,expected) in zip(PAIRS.items(),frames,strict=True):
         pointer=m.read32(frame+0x33F4)
         assert x.call('nf_frame_epoch',frame+0x2E7C)==epoch
-        # Alternate-domain inputs. The first case is a pre-admission frame,
-        # followed by two retained older frames and two current-generation
-        # frames. 0x5A28/2C are the native metadata output referents.
+        # Alternate-domain inputs. 0x5A28/2C are the native metadata output
+        # referents. A refused reader must leave every frame byte intact.
         marker=249 if not epoch else 239+epoch
         m.write32(frame+0x120,marker)
         m.write32(frame+0x5A28,0x303C0000);m.write32(frame+0x5A2C,0x303C1000)
@@ -160,10 +161,22 @@ def alternate_readers(x,frames):
         u.reg_write(a.UC_ARM_REG_R2,0);u.reg_write(a.UC_ARM_REG_R3,int(at==0x486880))
         u.reg_write(a.UC_ARM_REG_SP,STACK)
         end=at+len(bytes.fromhex(raw));points.clear()
+        before=bytes(u.mem_read(frame,0x67B8))
+        readers=m.read32(NP+8);returns=m.read32(NP+36)
+        tries=m.read32(NP+28)
         u.emu_start(at|1,end,count=1000000)
         assert u.reg_read(a.UC_ARM_REG_PC)==end and u.reg_read(a.UC_ARM_REG_SP)==STACK
         assert not m.read32(STATE+12) and not m.read32(STATE+24)
         domain={0x74A6D6:3,0x74A9D4:2,0x74B364:1}[builder]
+        assert m.read32(NP+8)==readers and not m.read32(NP+48)
+        if denied:
+            assert not points and before==bytes(u.mem_read(frame,0x67B8))
+            assert m.read32(NP+36)-returns+m.read32(NP+28)-tries==1
+            assert x.call('nf_frame_epoch',frame+0x2E7C)==epoch
+            rows.append(dict(callsite=hex(at),frame=hex(frame),prior_epoch=epoch,
+                             current_epoch=m.read32(NP+52),frame_unchanged=True))
+            continue
+        assert m.read32(NP+36)==returns+1
         assert points==[(builder,),(0x23D3E2,domain,0,marker),(0xC2F490,),
                         (0xADADCE,),(0x42CF40,0xADAE8A),(0x42CF40,0xADAF42)]
         assert m.read32(frame+0x3370)==m.read32(frame+0x33F4)
@@ -282,10 +295,31 @@ def owned_frame_probe(cp):
         frames.append((frame,epoch,expected))
     assert rows[1]['bank']==rows[3]['bank']
     assert rows[1]['payload_sha256']!=rows[3]['payload_sha256']
-    recent=x.factory()
-    x.call(0x749C94,recent+0x2E7C,owner,recent+0x100,0)
-    frames.append((recent,epoch,expected))
-    alternate=alternate_readers(x,frames)
+    # A writer, pending intent, failed publication and stale generation
+    # must all refuse each complete pair, before the builder executes.
+    last=[frames[-1]]*5
+    refused={}
+    assert pub('np_read_try')==1 and not pub('np_write_try',14)
+    refused['pending']=alternate_readers(x,last,denied=True)
+    assert pub('np_read_end')==1
+    ticket=pub('np_write_try',14)
+    assert ticket
+    refused['writer']=alternate_readers(x,last,denied=True)
+    assert pub('np_write_end',14,ticket,0)==1
+    # Explicit quarantine input. The real failed collector and regeneration
+    # are exercised separately by the linked scheduling fixture.
+    m.write32(STATE_VA+76,14)
+    refused['quarantine']=alternate_readers(x,last,denied=True)
+    m.write32(STATE_VA+76,0)
+    for old in frames[:-1]:
+        refused[f'stale_{old[1]}']=alternate_readers(x,[old]*5,denied=True)
+    current=[frames[-1]]
+    for i in range(4):
+        recent=x.factory()
+        x.call(0x749C94,recent+0x2E7C,owner,recent+0x100,0)
+        frames.append((recent,epoch,expected))
+        current.append(frames[-1])
+    alternate=alternate_readers(x,current)
     for frame,_,_ in frames:
         for index in range(4):m.write32(frame+0xBF8+index*4,0)
         m.write32(frame+0x5A28,0);m.write32(frame+0x5A2C,0)
@@ -293,6 +327,7 @@ def owned_frame_probe(cp):
     assert not x.ready()
     return dict(schema='a7cr-native-owned-frame/1',cp_sha256=hashlib.sha256(cp).hexdigest(),
         cases=rows,stale_frame_refusals=checks,alternate_frame_operations=alternate,
+        alternate_refusals=refused,quarantine_input_explicit=True,
         source_admission_and_publication_calls='explicit',
         original_colour_worker=True,managed_worker_schedule=False,
         original_749C94_returned=True,complete_B0C242_executed=False,

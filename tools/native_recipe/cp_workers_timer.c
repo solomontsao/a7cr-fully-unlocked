@@ -13,7 +13,7 @@ struct timer_state {
     u32 rejected,send_rejected,expired,returned;
     u32 targets[8];
 };
-_Static_assert(sizeof(struct timer_state)<=0x70,"timer state allocation");
+_Static_assert(sizeof(struct timer_state)==0x50,"timer state allocation");
 static u32 enter(u32 *irq) { return ((u32 (*)(u32 *))(NL_TIMER_ENTER|1u))(irq); }
 static void leave(u32 irq) { ((void (*)(u32))(NL_TIMER_LEAVE|1u))(irq); }
 static u32 legacy(void) { return LIFE[27]==1 && !LIFE[1]; }

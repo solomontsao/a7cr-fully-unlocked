@@ -30,6 +30,7 @@ MINIMUM = tuple('tests/test_native_cp_'+name+'.py' for name in (
     'kernel', 'workers', 'workers_services', 'workers_schedule',
     'gamma_worker', 'publication', 'gamma_dirty', 'joint_workers', 'joint_frames',
     'source_adapters', 'workers_recovery', 'frame_pool', 'workers_timer', 'workers_parent',
+    'workers_late_recovery', 'companions', 'workers_post', 'hot_init',
 ))
 TEST_FILES = tuple(sorted({*MINIMUM, *(p.relative_to(ROOT).as_posix()
                        for p in (ROOT/'tests').glob('test_native_cp_*.py'))}))
@@ -48,7 +49,10 @@ def source_manifest():
                  if p.is_file() and p.suffix in ('.py', '.c', '.h', '.ld', '.S'))
     paths.update(('tests/conftest.py','scripts/extract_sd_firmware.py',
                   'scripts/audit_sd_firmware_251.py','scripts/audit_sd_firmware_253.py'))
-    paths.update(('scripts/verify_native_firmware.py', 'requirements-sd-lut.txt',
+    paths.update(('tests/test_sd_runtime.py','bin_studio/assets/default-A7CR6.BIN',
+                  'research/sd-lut/2.47/sd/A7CR6.BIN','research/sd-lut/2.49/sd/A7CR6.BIN'))
+    paths.update(('scripts/verify_native_firmware.py', 'scripts/diagnose_native_windows.py',
+                  'requirements-sd-lut.txt',
                   'scripts/prepare_video_native_253.py', 'tools/video_lut/clang_thumb.py',
                   'tests/fixtures/native-source.json',
                   '.github/workflows/native-firmware-components.yml'))
@@ -92,9 +96,12 @@ def public_inputs(folder, source_dat):
     return folder/'target-cp.bin', folder/'appFw.so'
 
 
-def verify(output: Path, cp: Path | None = None, *, ap=None, n8=None, source_dat=None):
+def verify(output: Path, cp: Path | None = None, *, ap=None, n8=None, source_dat=None,
+           windows_comparison=False):
     if not __debug__:
         raise ValueError('Run without -O: instruction assertions must remain enabled')
+    if windows_comparison and sys.platform != 'win32':
+        raise ValueError('The separate Windows comparison requires a Windows host')
     for name, expected in VERSIONS.items():
         if importlib.metadata.version(name) != expected:
             raise ValueError(f'{name} must be {expected}')
@@ -127,12 +134,22 @@ def verify(output: Path, cp: Path | None = None, *, ap=None, n8=None, source_dat
         files += AP_FILES
     for name in ('PYTEST_ADDOPTS', 'PYTEST_PLUGINS', 'PYTHONOPTIMIZE'):
         env.pop(name, None)
+    comparison = []
+    if windows_comparison:
+        # The regular Windows job always retains the original diagnostics.
+        # Compare a fresh process and preserve the emulator error control.
+        from scripts.diagnose_native_windows import probe_pair
+        probe_pair(output)
+        env.pop('PYTHONFAULTHANDLER', None)
+        comparison = ['-p', 'no:faulthandler']
     xml = output/'tests.xml'
-    result = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--tb=short',
+    result = subprocess.run([sys.executable, '-m', 'pytest', *comparison, '-q', '--tb=short',
         '--junitxml='+str(xml), *files], cwd=ROOT, env=env, capture_output=True,
         text=True, encoding='utf-8', timeout=6000)
     (output/'tests.stdout.txt').write_text(result.stdout, encoding='utf-8')
     (output/'tests.stderr.txt').write_text(result.stderr, encoding='utf-8')
+    if windows_comparison and result.stderr.strip():
+        raise ValueError('Unexpected stderr in Windows comparison. Inspect tests.stderr.txt')
     if not xml.is_file():
         raise ValueError('Required test report was not produced; inspect tests.stderr.txt')
     report = ET.parse(xml)
@@ -166,6 +183,8 @@ def verify(output: Path, cp: Path | None = None, *, ap=None, n8=None, source_dat
                                        cwd=ROOT, text=True).strip())
     summary = dict(schema='a7cr-native-firmware-components/1', passed=True,
         git_head=head, working_tree_dirty=dirty, source_sha256=manifest,
+        windows_comparison=windows_comparison,
+        stderr_access_violation_count=result.stderr.lower().count('windows fatal exception: access violation'),
         cp_sha256=CP_SHA256, platform=platform.system(), machine=platform.machine(),
         python=platform.python_version(), dependencies=VERSIONS, counts=counts,
         component_code_sha256={row['name']:row['sha256'] for row in layout['code']},
@@ -185,9 +204,12 @@ def main():
     parser.add_argument('--ap', type=Path, help='Also verify the pinned 2.53 appFw.so with --cp')
     parser.add_argument('--n8',type=Path,help='2.53 FAT image, defaults to n8.img next to --cp')
     parser.add_argument('--source-dat', type=Path, help='Use a local 2.53 DAT instead of the published download')
+    parser.add_argument('--windows-comparison',action='store_true',
+                        help='Separate control run on Windows, following the default run')
     parser.add_argument('--output', type=Path, required=True, help='New output directory')
     args = parser.parse_args()
-    result = verify(args.output, args.cp, ap=args.ap, n8=args.n8, source_dat=args.source_dat)
+    result = verify(args.output, args.cp, ap=args.ap, n8=args.n8, source_dat=args.source_dat,
+                    windows_comparison=args.windows_comparison)
     print(json.dumps({name: result[name] for name in (
         'passed', 'platform', 'machine', 'counts', 'cp_sha256', 'dat_built', 'joint_runtime_accepted')}, indent=2))
 
