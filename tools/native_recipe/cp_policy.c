@@ -37,7 +37,9 @@ __attribute__((used)) u32 nr_classify(struct nr_admission *out, u32 slot) {
     const u8 *grid;
     for(i=0;i<6;i++) ((volatile u32 *)out)[i]=0;
     if(slot>=6) return INVALID;
-#ifdef NR_SD260
+#if defined(NR_SD270)
+    if(rd(PACK+8)!=4u || !((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
+#elif defined(NR_SD260)
     /* An empty pack is never permission to expose an old A7L6 mirror.
      * A deliberate reset is a full, checksummed RUN2 pack with empty slots. */
     if(rd(PACK+8)!=2u || !((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
@@ -53,7 +55,12 @@ __attribute__((used)) u32 nr_classify(struct nr_admission *out, u32 slot) {
     if(rd(PACK+8)-2u>1u || !((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
 #endif
     grid=PACK+0xf400+slot*GRID_N;
+#ifdef NR_SD270
+    if (!(rd(PACK+16)&(1u<<slot)) && !zero(grid,GRID_N)) return INVALID;
+    mode=rd(PACK+16)&(1u<<slot) ? NATIVE : RESET;
+#else
     mode=rd(PACK+16)&(1u<<slot) ? NATIVE : zero(grid,GRID_N) ? RESET : RESIDUAL_ONLY;
+#endif
     out->mode=mode; out->slot=slot; out->pack_crc=rd(PACK+64);
     if(mode!=RESET) out->grid=(u32)grid;
     if(mode==NATIVE) {

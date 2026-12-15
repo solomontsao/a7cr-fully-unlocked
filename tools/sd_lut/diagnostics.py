@@ -24,8 +24,8 @@ SCHEMA_VERSION = 1
 RECORD_SIZE = 256
 FIRMWARE_BCD = 0x251
 SUPPORTED_SCHEMAS = {1: frozenset((0x251,)), 2: frozenset((0x252, 0x253)),
-                     3: frozenset((0x253, 0x260))}
-FIRMWARE_VERSIONS = {0x251: "2.51", 0x252: "2.52", 0x253: "2.53", 0x260: "2.60"}
+                     3: frozenset((0x253, 0x260, 0x270))}
+FIRMWARE_VERSIONS = {0x251: "2.51", 0x252: "2.52", 0x253: "2.53", 0x260: "2.60", 0x270: "2.70"}
 TARGET_COUNT = 71
 NOT_REACHED = 0x7FFFFFFF
 IN_PROGRESS = 0x7FFFFFFE
@@ -146,7 +146,11 @@ def parse(data):
     if not ord("A") <= drive <= ord("Z"):
         raise DiagnosticError("BIN drive must be an ASCII letter A through Z")
     if valid_bin:
-        supported_sizes = {**FILE_SIZES, 8: 191452} if schema == 3 else FILE_SIZES
+        if firmware == 0x270:
+            from .native_bin_v9 import FILE_SIZE as V9_SIZE
+            supported_sizes = {9: V9_SIZE}
+        else:
+            supported_sizes = {**FILE_SIZES, 8: 191452} if schema == 3 else FILE_SIZES
         if version not in supported_sizes or size != supported_sizes[version]:
             raise DiagnosticError("Validated BIN version and size do not agree")
     elif version or size or whole_crc:
@@ -289,14 +293,18 @@ def parse(data):
 
 
 def inspect(path, *, bin_path=None):
-    """Inspect local files and a strict BIN; v8 requires native schema 3.
+    """Inspect local files; the 2.70 identity requires a strict v9 BIN.
 
     A comparison mismatch is returned as data so the decoded failure record is
     still available. The command-line wrapper exits with status 1 on mismatch.
     """
     report = parse(_read_regular_file(path, RECORD_SIZE, "Diagnostic"))
     if bin_path is not None:
-        if report["schema_version"] == 3:
+        if report["firmware_version"] == '2.70':
+            from .native_bin_v9 import FILE_SIZE, NativeBIN9
+            raw = _read_regular_file(bin_path, FILE_SIZE, "BIN")
+            doc = NativeBIN9.parse(raw)
+        elif report["schema_version"] == 3:
             from .native_bin import FILE_SIZE, parse_package
             raw = _read_regular_file(bin_path, FILE_SIZE, "BIN")
             doc = parse_package(raw)

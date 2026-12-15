@@ -142,7 +142,7 @@ static u32 colour(u32 context) {
 #ifdef NF_STAGE
 /* The profile validator is linked at the start of the absolute image. */
 static __attribute__((noinline)) int profile21(void) {
-    return *(const u32 *)0x112008u == 3 && ((int (*)(void))(NR_PROFILE_ENTRY|1u))();
+    return *(const u32 *)0x112008u == NR_PROFILE_CONTRACT && ((int (*)(void))(NR_PROFILE_ENTRY|1u))();
 }
 #endif
 

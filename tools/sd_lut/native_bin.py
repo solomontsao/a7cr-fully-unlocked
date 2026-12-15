@@ -49,7 +49,7 @@ class NativeBIN:
         if struct.unpack_from("<I", raw, 24)[0] != zlib.crc32(raw[:24]):
             raise FormatError("v8 header CRC differs")
         header = struct.unpack_from("<7I", raw, 28)
-        if header[:5] != (HEADER_SIZE, LEGACY_OFFSET, FILE_SIZE_V7, NATIVE_OFFSET, NATIVE_SIZE) or header[5] not in CONTRACTS:
+        if header[:5] != (HEADER_SIZE, LEGACY_OFFSET, FILE_SIZE_V7, NATIVE_OFFSET, NATIVE_SIZE) or header[5] not in (1, 2, 3):
             raise FormatError("v8 section layout differs")
         mask = header[6]
         if mask > 63 or any(raw[56:64]) or any(raw[96:128]):
@@ -80,6 +80,8 @@ def build(legacy_v7, native_recipes, *, native_contract=None):
         raise FormatError("v8 requires six explicit native recipe/reset entries")
     try:
         native_contract = resolve_contract(native_recipes, native_contract)
+        if native_contract not in (1, 2, 3):
+            raise RecipeError('revision 4 requires the separate v9 transport')
         records = [encode_recipe(recipe) for recipe in native_recipes]
     except RecipeError as exc:
         raise FormatError("v8 native recipe: " + str(exc)) from exc

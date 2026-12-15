@@ -28,7 +28,9 @@ static void w64(u8*p,u64 n){w32(p,(u32)n);w32(p+4,(u32)(n>>32));}
 #define MAX_ATTEMPTS 31
 static void diagnostic_snapshot(u8*d);
 static void diag_init(u8*d){
-#ifdef A7CR_SD260
+#ifdef A7CR_SD270
+ zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,3);w32(d+12,256);w32(d+16,0x270);
+#elif defined(A7CR_SD260)
  /* The strict worker also identifies itself before a BIN is available. */
  zero(d,256);cp(d,(const u8*)"A7CSDG01",8);w32(d+8,3);w32(d+12,256);w32(d+16,0x260);
 #else
@@ -207,8 +209,8 @@ static int link_backup(struct Context*c,const char*live,const char*back,u32 size
 }
 static int entry_changed(const u8*e){return r32(e)!=r32(e+8)||r32(e+4)!=r32(e+12);}
 static int transform(struct Context*c,u32 i,u32 n){
-#ifdef A7CR_SD260
- if(c->cp_size!=NATIVE_CP_BYTES||c->cp_contract!=2)return -88;
+#ifdef A7CR_SD_STRICT
+ if(c->cp_size!=NATIVE_CP_BYTES||!accepts_contract(c->cp_contract,package_contract(c->bin)))return -88;
  if(i<70)return i<68?admitted_names(c->buffer,n,MAX_FILE,c->bin):admitted_bank(c->buffer,n,MAX_FILE,c->bin,i-68);
 #else
  if(i<70)return i<68?sync_names(c->buffer,n,MAX_FILE,c->bin):sync_bank(c->buffer,n,MAX_FILE,c->bin,i-68);
@@ -219,8 +221,8 @@ static int transform(struct Context*c,u32 i,u32 n){
  i64 fd=open_file("/cp/cpapp-b.bin",0,0);if(fd<0)return -89;int status=0;
  for(u32 k=0;k<4&&!status;k++)status=transfer_at(fd,c->scratch+576*k,k<3?576:1624,offsets[k],0);
  if(close_file(fd)&&!status)status=-89;if(status)return status;
-#ifdef A7CR_SD260
- return sd260_apply_window(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624,c->cp_contract);
+#ifdef A7CR_SD_STRICT
+ return strict_apply_window(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624,c->cp_contract);
 #else
  return sync_cp_native_window_contract(c->buffer,n,c->bin,c->bin_size,c->scratch,1728,c->scratch+1728,1624,c->cp_contract);
 #endif
@@ -289,8 +291,12 @@ static int get_bin(struct Context*c){
  if(!opened)return -130;u32 at=0,wanted=64;int status=0;
  while(at<wanted){u64 got=0;u32 take=wanted-at;if(take>8192)take=8192;int r=a7cr_sd_read(handle,c->bin+at,take,&got);
   if(r||!got||got>take){status=-131;break;}at+=got;}
- if(!status){u32 version=r32(c->bin+8);wanted=r32(c->bin+20);
+ if(!status){u32 version=r32(c->bin+8);wanted=r32(c->bin+(version==9?16:20));
+#ifdef A7CR_SD270
+  if(!eq(c->bin,(const u8*)"A7CR270\0",8)||version!=9||wanted!=BIN_SIZE_V9)status=-90;
+#else
   if(!eq(c->bin,(const u8*)"A7CR6\0\0\0",8)||!((version==6&&wanted==83802)||(version==7&&wanted==136026)||(version==8&&wanted==BIN_SIZE_V8)))status=-10;
+#endif
  }
  while(!status&&at<wanted){u64 got=0;u32 take=wanted-at;if(take>8192)take=8192;int r=a7cr_sd_read(handle,c->bin+at,take,&got);
   if(r||!got||got>take){status=-131;break;}at+=got;
@@ -304,15 +310,18 @@ static int run(struct Context*c){
  phase(c,2);status=recover(c);phase_end(c,status);w32(c->diag+32,(u32)status);if(status)return status;
  phase(c,3);status=get_bin(c);if(status)return status;
  w32(c->diag+20,r32(c->diag+20)|1);w32(c->diag+56,r32(c->bin+8));w32(c->diag+60,c->bin_size);w32(c->diag+64,sync_crc(c->bin,c->bin_size));
- if(r32(c->bin+8)==8)w32(c->diag+8,3);
+ if(r32(c->bin+8)>=8)w32(c->diag+8,3);
 #ifdef A7CR_SD260
  /* Gate new transactions only. Earlier journal recovery still needs the
   * original snapshot length and historical capability decoders. */
  if(!sd260_package(c->bin))return -90;
 #endif
+#ifdef A7CR_SD270
+ if(r32(c->bin+8)!=9)return -90;
+#endif
  status=select_cp(c);if(status)return status;if(c->cp_size==NATIVE_CP_BYTES)w32(c->diag+8,3);
- if(r32(c->bin+8)==8&&c->cp_size!=NATIVE_CP_BYTES)return -88;
- if(r32(c->bin+8)==8&&!accepts_contract(c->cp_contract,r32(c->bin+48)))return -90;
+ if(r32(c->bin+8)>=8&&c->cp_size!=NATIVE_CP_BYTES)return -88;
+ if(r32(c->bin+8)>=8&&!accepts_contract(c->cp_contract,package_contract(c->bin)))return -90;
  zero(c->journal,JLEN);cp(c->journal,(const u8*)"A7CSYNC2",8);w32(c->journal+8,c->cp_size==NATIVE_CP_BYTES?3:2);w32(c->journal+12,COUNT);w32(c->journal+16,sync_crc(c->bin,c->bin_size));
  c->changed=0;struct Metadata meta;phase(c,4);
  for(u32 i=0;i<COUNT;i++){

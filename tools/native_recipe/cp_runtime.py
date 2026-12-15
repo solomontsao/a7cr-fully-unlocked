@@ -24,9 +24,10 @@ class RuntimeImage:
     source_sha256: str
 
 
-def build_runtime(*, immutable=False, sd260=False) -> RuntimeImage:
-    if type(sd260) is not bool or (sd260 and immutable is not True):
-        raise ValueError('2.60 requires the immutable frame-linked controller')
+def build_runtime(*, immutable=False, sd260=False, sd270=False) -> RuntimeImage:
+    if (type(sd260) is not bool or type(sd270) is not bool or (sd260 and sd270)
+            or ((sd260 or sd270) and immutable is not True)):
+        raise ValueError('Strict SD targets require one immutable frame-linked controller')
     from elftools.elf.elffile import ELFFile
     source = Path(__file__).with_suffix('.c')
     raw = source.read_bytes()
@@ -49,6 +50,10 @@ def build_runtime(*, immutable=False, sd260=False) -> RuntimeImage:
             defines.append('-DNR_IMMUTABLE=1')
         if sd260:
             defines.append('-DNR_SD260=1')
+        if sd270:
+            from .schema import SD270_ABI_SHA256
+            defines += ['-DNR_SD270=1', '-DNR_SD270_ABI_BYTES={' +
+                        ','.join(str(x) for x in bytes.fromhex(SD270_ABI_SHA256)) + '}']
         required = ({'nr_validate_pack', 'nr_validate_full'} if immutable else
                     {'nr_prepare', 'nr_component', 'nr_end', 'nr_validate_pack'})
         entry = 'nr_validate_pack' if immutable else 'nr_prepare'

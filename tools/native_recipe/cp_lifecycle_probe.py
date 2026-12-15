@@ -19,7 +19,7 @@ from .cp_lifecycle import (build_lifecycle, prototype_patches, STATE_VA, STATE_B
 
 
 class LifecycleMachine:
-    def __init__(self, cp, image, *, parent_guard=False, patches=None):
+    def __init__(self, cp, image, *, parent_guard=False, patches=None, cp_image=None):
         from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE
         from unicorn import arm_const as a
         if hashlib.sha256(cp).hexdigest()!=CP_SHA256:
@@ -30,8 +30,14 @@ class LifecycleMachine:
             self.u.ctl_set_cpu_model(a.UC_CPU_ARM_MAX)
         self.u.mem_map(0x100000,0x3000000)
         self.u.mem_map(0x30000000,0x100000)
-        self.u.mem_write(CP_BASE,cp)
-        fragments=patches if patches is not None else prototype_patches(cp,image,experimental_parent_guard=parent_guard)
+        if cp_image is not None and (patches is not None or len(cp_image) != len(cp)):
+            raise ValueError('A complete CP image cannot be combined with post-load patches')
+        loaded = cp if cp_image is None else bytes(cp_image)
+        self.u.mem_write(CP_BASE,loaded)
+        self.loaded_cp_sha256 = hashlib.sha256(loaded).hexdigest()
+        self.loaded_protocol_state = bytes(self.u.mem_read(0x111D00, 0x300))
+        fragments = ({} if cp_image is not None else patches if patches is not None else
+                     prototype_patches(cp,image,experimental_parent_guard=parent_guard))
         for at,data in fragments.items():
             self.u.mem_write(CP_BASE+at,data)
         self.u.reg_write(a.UC_ARM_REG_C1_C0_2,0xF00000)

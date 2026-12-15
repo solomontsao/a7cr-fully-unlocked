@@ -1,0 +1,29 @@
+{
+  "schema": "a7cr-sd270-reference/1",
+  "firmware_target": "2.70",
+  "format_version": 9,
+  "native_contract": 4,
+  "files": {
+    "A7CR6.BIN": {
+      "bytes": 190684,
+      "sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9"
+    },
+    "six-reset.BIN": {
+      "bytes": 190684,
+      "sha256": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da"
+    },
+    "six-reset.a7crrecipe": {
+      "bytes": 248010,
+      "sha256": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea"
+    },
+    "six-slot.a7crrecipe": {
+      "bytes": 248010,
+      "sha256": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0"
+    }
+  },
+  "baseline_retained": true,
+  "all_six_reset_restore_byte_exact": true,
+  "camera_io": false,
+  "color_scope": "parameter-0 authoring reference, not six fitted styles or factory equivalence in every mode",
+  "camera_accuracy_verified": false
+}

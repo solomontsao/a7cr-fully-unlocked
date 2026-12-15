@@ -45,8 +45,8 @@ class ColourWorkerMachine(LifecycleMachine):
     """
 
     def __init__(self, cp, image, *, slot=0, frame=0x480, profile=1, override=3,
-                 kernel=False):
-        super().__init__(cp, image)
+                 kernel=False, cp_image=None):
+        super().__init__(cp, image, cp_image=cp_image)
         self.counts = Counter()
         self.modeled = Counter()
         self.parameters = []

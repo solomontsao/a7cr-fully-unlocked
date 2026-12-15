@@ -15,15 +15,17 @@ END = 0x3e9e000
 STARTUP_STATE = 0x98a1f00
 STARTUP_STATE_SIZE = 256
 
-def build(output, *, sd260=False):
+def build(output, *, sd260=False, sd270=False):
     """Build a general reader/worker or the 2.60 revision-2-only writer.
 
     The admission policy belongs to the executable, never an SD setting.
     Both variants retain the historical journal and package decoders.
     """
-    if type(sd260) is not bool:
-        raise TypeError('sd260 must be a boolean')
-    defines = ['-DA7CR_SD260=1'] if sd260 else []
+    if type(sd260) is not bool or type(sd270) is not bool:
+        raise TypeError('sd260 and sd270 must be booleans')
+    if sd260 and sd270:
+        raise ValueError('Choose exactly one strict firmware target')
+    defines = ['-DA7CR_SD270=1'] if sd270 else ['-DA7CR_SD260=1'] if sd260 else []
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     zig = [sys.executable, '-m', 'ziglang']
@@ -62,6 +64,7 @@ def build(output, *, sd260=False):
                               'capability_offset':0x1b300,'capability_bytes':64,
                               'native_contracts':[1,2,3],
                               'accepted_v8_revisions_by_capability':{'1':[1], '2':[2], '3':[2,3]},
+                              'accepted_v9_revisions_by_capability':{},
                               'capability_package_contract_must_match':False,
                               'exact_match_exceptions':[{'capability':3,'package':2}],
                               'absolute_capability_legacy_input_clears_entire_pack':True,
@@ -71,7 +74,7 @@ def build(output, *, sd260=False):
         'startup_state':{'address':hex(STARTUP_STATE),'bytes':STARTUP_STATE_SIZE,
                          'allocation':'2.52 explicit RW PT_LOAD zero-filled extension'},
         'sources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                   [SOURCE/name for name in ['sync_core.c','sync_native.c','sync_native_pack.c','sync_worker.c','sync_factory.c','languages.c','link.ld']]}}
+                   [SOURCE/name for name in ['sync_core.c','sync_native.c','sync_v9.c','sync_native_pack.c','sync_worker.c','sync_factory.c','languages.c','link.ld']]}}
     if sd260:
         report['sd260'] = True
         report['diagnostics'] = {'firmware_version': '2.60', 'firmware_bcd': '0x00000260',
@@ -79,9 +82,25 @@ def build(output, *, sd260=False):
         report['native_transaction'].update(
             native_contracts=[2], accepted_bin_versions=[8],
             accepted_v8_revisions_by_capability={'1': [], '2': [2], '3': []},
+            accepted_v9_revisions_by_capability={},
             capability_package_contract_must_match=True, exact_match_exceptions=[],
             absolute_capability_legacy_input_clears_entire_pack=False,
             recovery_journal_versions=[2, 3], recovery_precedes_new_admission=True,
+        )
+    if sd270:
+        from tools.native_recipe.schema import SD270_ABI_SHA256
+        report['sd270'] = True
+        report['diagnostics'] = {'firmware_version': '2.70', 'firmware_bcd': '0x00000270',
+                                 'startup_schema': 1, 'sd_schema': 3}
+        report['native_transaction'].update(
+            native_contracts=[4], accepted_bin_versions=[9],
+            accepted_v8_revisions_by_capability={},
+            accepted_v9_revisions_by_capability={'4': [4]},
+            capability_package_contract_must_match=True, exact_match_exceptions=[],
+            absolute_capability_legacy_input_clears_entire_pack=False,
+            recovery_journal_versions=[2, 3], recovery_precedes_new_admission=True,
+            full_recipe_or_reset_only=True, native_abi_sha256=SD270_ABI_SHA256,
+            bin_magic_hex='4137435232373000', bin_bytes=190684,
         )
     (output/'build.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     return elf, library, report
@@ -91,5 +110,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--sd260', action='store_true',
                         help='2.60 writer accepting only v8 revision 2 and capability 2')
+    parser.add_argument('--sd270', action='store_true',
+                        help='2.70 writer accepting only flat v9 revision 4 and capability 4')
     args = parser.parse_args()
-    print(json.dumps(build(args.output, sd260=args.sd260)[2], indent=2))
+    print(json.dumps(build(args.output, sd260=args.sd260, sd270=args.sd270)[2], indent=2))

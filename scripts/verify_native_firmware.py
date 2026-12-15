@@ -71,7 +71,7 @@ def source_manifest():
     return {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sorted(paths)}
 
 
-def public_inputs(folder, source_dat):
+def public_inputs(folder, source_dat, *, include_n15=False):
     from audit_sd_firmware_253 import files, members, readFat, readExt2
     from tools.native_recipe.cp_frame_pool_capacity import audit
     from extract_sd_firmware import extract, PINNED
@@ -102,6 +102,8 @@ def public_inputs(folder, source_dat):
         (folder/'target-cp.bin').write_bytes(cp)
         (folder/'appFw.so').write_bytes(ap)
         (temp/'nflasha8').replace(folder/'n8.img')
+        if include_n15:
+            (temp/'nflasha15').replace(folder/'n15.img')
         (folder/'inputs.json').write_text(json.dumps(dict(release='firmware-v2.53',
             dat_sha256=PINNED['2.53'][0], cp_sha256=CP_SHA256, ap_sha256=BASE_SHA,
             dmmcfg_sha256=cfg, capacity=capacity, camera_io=False), indent=2)+'\n', encoding='utf-8')

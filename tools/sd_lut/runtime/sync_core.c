@@ -10,7 +10,15 @@ typedef unsigned long usize;
 #define BIN_SIZE 83802u /* legacy v6; keep existing fixture ABI */
 #define BIN_SIZE_V7 136026u
 #define BIN_SIZE_V8 191452u
+#define BIN_SIZE_V9 190684u
+#if defined(A7CR_SD260) || defined(A7CR_SD270)
+#define A7CR_SD_STRICT 1
+#endif
+#ifdef A7CR_SD270
+#define MAX_BIN_SIZE BIN_SIZE_V9
+#else
 #define MAX_BIN_SIZE BIN_SIZE_V8
+#endif
 #define ICON_OFF_V7 8438u
 #define SMALL_ICON_SIZE 4324u
 #define ICON_SIZE 6308u
@@ -54,10 +62,28 @@ static u32 image_id(u32 slot,u32 view){
  return view==0?0x20006c5+slot:view==1?0x20008ef+13*slot:view==2?0x200181a+13*slot:0x20033a3+slot;
 }
 static const u8* bin_legacy(const u8*b){return r32(b+8)==8?b+128:b;}
+static const u8* bin_table(const u8*b,u32 slot){
+#ifdef A7CR_SD270
+ return b+55808+1215*slot;
+#else
+ return bin_legacy(b)+64+1215*slot;
+#endif
+}
+static const u8* bin_name(const u8*b,u32 slot){
+#ifdef A7CR_SD270
+ return b+128+64*slot+8;
+#else
+ return bin_legacy(b)+NAME_OFF+32*slot;
+#endif
+}
 /* b must have passed sync_validate before resource transformations. */
 static const u8* bin_icon(const u8*b,u32 slot,u32 view){
+#ifdef A7CR_SD270
+ u32 offset=view==0?0:view==1?6308:view==2?12616:16940;return b+63100+slot*21264+offset;
+#else
  if(r32(b+8)==7){u32 offset=view==0?0:view==1?6308:view==2?12616:16940;return b+ICON_OFF_V7+slot*21264+offset;}
  return b+ICON_OFF+(2*slot+((view==1||view==2)?1:0))*ICON_SIZE;
+#endif
 }
 static int sync_validate_legacy(const u8*b,u32 n){
  if((n!=BIN_SIZE&&n!=BIN_SIZE_V7)||!eq(b,(const u8*)"A7CR6\0\0\0",8))return -10;
@@ -96,7 +122,7 @@ static int record(const u8*p,u32 n,u32 group,u32 base,u32 index,u32*at,u32*field
  u32 l=r32(p+a+f),off=r32(p+a+f+4);if(off>n-a-4)return -34;u32 s=a+4+off;
  if(s<a+f+8||l>n-s)return -35;*at=a;*field=f;*start=s;*len=l;return 0;
 }
-#ifdef A7CR_SD260
+#ifdef A7CR_SD_STRICT
 /* These historical entry points have no package length or CP contract.
  * Retain their ABI for existing host tools, but never authorize a partial
  * resource update through them. Only the worker calls the private helpers
@@ -136,13 +162,13 @@ API int sync_bank(u8*p,u32 n,u32 cap,const u8*b,u32 group){
  u8 raw[5600],small[3840];
  for(u32 k=0;k<wanted;k++){u32 slot=group?k:k/3,view=group?3:k%3;
   const u8*payload=bin_icon(b,slot,view);u32 len;
-  if(view<2||r32(b+8)==7){len=view<2?ICON_SIZE:SMALL_ICON_SIZE;cp(p+out,payload,len);}
+  if(view<2||r32(b+8)==7||r32(b+8)==9){len=view<2?ICON_SIZE:SMALL_ICON_SIZE;cp(p+out,payload,len);}
   else{if(sync_decode(payload,ICON_SIZE,raw,5600))return -46;sync_compact(raw,small);len=literal(small,3840,p+out);if(len!=SMALL_ICON_SIZE)return -47;}
   w32(p+ats[k]+12,len);w32(p+ats[k]+16,out-ats[k]-4);out+=len;
  }
  cp(p+out,(const u8*)"A7CBANK2",8);w32(p+out+8,original);w32(p+out+12,group);return out+16;
 }
-#ifdef A7CR_SD260
+#ifdef A7CR_SD_STRICT
 static int admitted_names(u8*p,u32 n,u32 cap,const u8*b){
 #else
 API int sync_names(u8*p,u32 n,u32 cap,const u8*b){
@@ -162,10 +188,10 @@ API int sync_names(u8*p,u32 n,u32 cap,const u8*b){
   u32 end=at+4;while(end<n&&p[end])end++;if(end==n)return -56;
   if(i<2860&&end>=original)return -57;
  }
- for(u32 k=0;k<6;k++){u32 at=original+36*k;w32(p+at,0x1e00ab2c+k);cp(p+at+4,b+NAME_OFF+32*k,32);w16(p+16+2*(2860+k),(at-base)/4);}
+ for(u32 k=0;k<6;k++){u32 at=original+36*k;w32(p+at,0x1e00ab2c+k);cp(p+at+4,bin_name(b,k),32);w16(p+16+2*(2860+k),(at-base)/4);}
  cp(p+original+216,(const u8*)"A7CNAME2",8);w32(p+original+224,original);w32(p+original+228,6);return original+232;
 }
-#ifdef A7CR_SD260
+#ifdef A7CR_SD_STRICT
 static int admitted_luts(u8*p,u32 n,const u8*b){
 #else
 API int sync_cp_window(u8*p,u32 n,const u8*b){
@@ -173,9 +199,9 @@ API int sync_cp_window(u8*p,u32 n,const u8*b){
  /* This legacy-only API must never silently discard native recipe stages. */
  if(r32(b+8)==8)return -61;
  if(n!=7322||!eq(p,(const u8*)"A7L6",4)||r32(p+4)!=0x10006)return -60;
- for(u32 k=0;k<6;k++)w32(p+8+4*k,fnv(b+64+1215*k,1215));cp(p+32,b+64,7290);return n;
+ for(u32 k=0;k<6;k++){w32(p+8+4*k,fnv(bin_table(b,k),1215));cp(p+32+1215*k,bin_table(b,k),1215);}return n;
 }
-#ifndef A7CR_SD260
+#ifndef A7CR_SD_STRICT
 API int sync_cp(u8*p,u32 n,const u8*b){
  if(n<0x8020+7290)return -60;int r=sync_cp_window(p+0x8000,7322,b);return r<0?r:(int)n;
 }

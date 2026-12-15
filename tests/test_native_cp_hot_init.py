@@ -384,8 +384,12 @@ def test_cold_master_and_colour_bodies_run_once_without_minting_receipts(source)
     Gamma stops at its original prologue. Its hardware register reads are
     outside this fixture. The colour-service reply and TCB are test inputs.
     """
+    exercise_cold_master_colour(JointFrames(*source))
+
+
+def exercise_cold_master_colour(j):
+    """Shared instruction check; Gamma's hardware-dependent body is excluded."""
     from tools.native_recipe.cp_publication_ack import STATE as ACK, BYTES
-    j = JointFrames(*source)
     startup_inputs(j)
     m = j.machine
     k, a, u = m.kernel, m.a, m.u

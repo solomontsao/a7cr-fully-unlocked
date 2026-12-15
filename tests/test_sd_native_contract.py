@@ -137,12 +137,15 @@ def test_capability_decoders_bind_version_magic_abi_and_layout(compiled, contrac
 def test_build_metadata_matches_python_and_ap_for_every_revision_pair(compiled):
     elf, _, report = compiled
     info = report['native_transaction']
-    assert info['native_contracts'] == sorted(CONTRACTS) == [1, 2, 3]
+    assert info['native_contracts'] == [1, 2, 3] and sorted(CONTRACTS) == [1, 2, 3, 4]
     assert info['capability_package_contract_must_match'] is False
     assert info['exact_match_exceptions'] == [{'capability': 3, 'package': 2}]
     assert info['accepted_v8_revisions_by_capability'] == {'1': [1], '2': [2], '3': [2, 3]}
-    for cap in CONTRACTS:
-        for revision in CONTRACTS:
+    assert info['accepted_v9_revisions_by_capability'] == {}
+    # This regression retains all historical v8 pairs. Revision 4 has a new
+    # flat transport, whose complete cross-contract matrix is in test_sd_270.
+    for cap in (1, 2, 3):
+        for revision in (1, 2, 3):
             desc = descriptor(cap)
             payload = package(revision)
             languages, files = capable_fixture(elf)

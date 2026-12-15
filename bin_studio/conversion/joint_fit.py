@@ -100,10 +100,10 @@ def _sample_digest(value):
     return hashlib.sha256(np.asarray(value, dtype='<f8').tobytes()).hexdigest()
 
 
-def _bind_model(model, recipe, allow_synthetic):
+def _bind_model(model, recipe, allow_synthetic, allow_experimental=False):
     identity = getattr(model, 'identity', None)
     if not isinstance(identity, ModelIdentity): raise ValueError('Forward model has no typed identity')
-    if identity.camera_model != 'ILCE-7CR' or identity.abi_sha256 != ABI_SHA256:
+    if identity.camera_model != 'ILCE-7CR' or identity.abi_sha256 != recipe['abi_sha256']:
         raise ValueError('Forward model camera/ABI differs from the A7CR recipe')
     if identity.basis_sha256 != recipe['basis']['sha256']:
         raise ValueError('Forward model native basis differs from the recipe')
@@ -119,10 +119,21 @@ def _bind_model(model, recipe, allow_synthetic):
         if allow_synthetic is not True:
             raise ValueError('Synthetic models require the explicit test-only path')
         return False
+    if identity.origin == 'user-experimental':
+        # This is a separate, data-only research path. It does not register a
+        # production renderer or make the result eligible for the old product.
+        from recipe_studio.model import ExperimentalResponseModel
+        from tools.native_recipe.schema import SD270_ABI_SHA256
+        if (allow_experimental is not True or type(model) is not ExperimentalResponseModel
+                or identity.abi_sha256 != SD270_ABI_SHA256):
+            raise ValueError('Experimental models require the explicit contract-4 research path')
+        return False
     if identity.origin != 'a7cr-measured': raise ValueError('Unknown forward model provenance')
     accepted_type = _VALIDATED_RENDERER_TYPES.get(identity.renderer_id)
     if accepted_type is None or type(model) is not accepted_type:
-        raise NativeModelUnavailable(native_model_status())
+        status = native_model_status()
+        status['abi_sha256'] = recipe['abi_sha256']
+        raise NativeModelUnavailable(status)
     return True
 
 
@@ -191,7 +202,7 @@ def fit_native_reference(render, model: ForwardModel, initial_recipe, controls, 
                          initial_table=None, grid_indices=None, max_candidates=10000,
                          max_rounds=8, train_count=512, selection_count=128,
                          test_count=256, seed=254110, grid_penalty=1e-6,
-                         allow_synthetic=False, progress=None, cancelled=None,
+                         allow_synthetic=False, allow_experimental=False, progress=None, cancelled=None,
                          source=None) -> JointFitResult:
     """Alternate exact integer native/grid updates under one forward objective.
 
@@ -202,7 +213,7 @@ def fit_native_reference(render, model: ForwardModel, initial_recipe, controls, 
     check_cancel(cancelled)
     recipe = _canonical(normalize_recipe(initial_recipe))
     if recipe is None: raise ValueError('Joint fitting requires an explicit native baseline')
-    eligible = _bind_model(model, recipe, allow_synthetic)
+    eligible = _bind_model(model, recipe, allow_synthetic, allow_experimental)
     controls = _controls(controls, recipe)
     for value, low, high, label in ((max_candidates, 1, 1000000, 'candidate budget'),
                                    (max_rounds, 1, 32, 'rounds'), (train_count, 4, 100000, 'training count'),
@@ -308,10 +319,17 @@ def fit_native_reference(render, model: ForwardModel, initial_recipe, controls, 
         if grid_step == 1 and all(max(1, c.step >> round_index) == 1 for c in controls) and changed == 0:
             converged = True; reason = 'coordinate-stationary'; break
     recipe, table = best[1:3]
+    training_metrics = metrics(forward(training, recipe, table), target_train)
+    selection_metrics = metrics(forward(selection, recipe, table), target_select)
     # Holdout is first rendered after all candidate selection is complete.
     target_test = reference(testing, 'holdout')
     prediction = forward(testing, recipe, table)
     initial = forward(testing, start_recipe, start_table)
+    split_metrics = {
+        'train': training_metrics,
+        'selection': selection_metrics,
+        'holdout': metrics(prediction, target_test),
+    }
     encoded_recipe = encode_recipe(recipe)
     changed_groups = [key for key in ('gamma', 'matrix', 'cc1') if recipe[key] != start_recipe[key]]
     report = {
@@ -319,8 +337,12 @@ def fit_native_reference(render, model: ForwardModel, initial_recipe, controls, 
         'model_identity': asdict(identity), 'native_fit_export_eligible': eligible,
         'actual_camera_accuracy_verified': False, 'camera_io': False,
         'metrics': metrics(prediction, target_test), 'initial_holdout_metrics': metrics(initial, target_test),
+        'metrics_by_split': split_metrics,
         'metrics_scope': 'Serialized integer candidate on independent synthetic target samples; excludes forward-model prediction error',
-        'model_scope': 'Synthetic mathematical fixture only; not camera calibration' if not eligible else 'Bound registered A7CR model; validity limited to its captured context and measured domain',
+        'model_scope': ('User-supplied experimental response model; not validated A7CR colour'
+                        if identity.origin == 'user-experimental' else
+                        'Synthetic mathematical fixture only; not camera calibration' if not eligible else
+                        'Bound registered A7CR model; validity limited to its captured context and measured domain'),
         'fit': {'converged': converged, 'stopping_reason': reason, 'candidate_count': candidates,
                 'candidate_budget': max_candidates, 'forward_calls': calls, 'invalid_candidates_rejected': rejected,
                 'accepted_native_updates': accepted_native, 'accepted_grid_updates': accepted_grid,

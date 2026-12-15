@@ -30,3 +30,14 @@ def frame_linked():
         pytest.skip('Pinned 2.53 CP fixture is required')
     cp = Path(path).read_bytes()
     return cp, build_bundle(cp, frames=True)
+
+
+@pytest.fixture(scope='session')
+def linked270():
+    """One strict 2.70 build shared by cold, AP-image and CP instruction tests."""
+    from tools.native_recipe.cp_bundle import build_bundle
+    path = os.environ.get('A7CR_NATIVE_CP_SOURCE')
+    if not path:
+        pytest.skip('Pinned 2.53 CP fixture is required')
+    cp = Path(path).read_bytes()
+    return cp, build_bundle(cp, frames=True, sd270=True)

@@ -44,10 +44,10 @@ class FramePoolImage:
     source_sha256: str
 
 
-def build_frame_pool(*, sd260=False):
-    if type(sd260) is not bool:
-        raise TypeError('sd260 must be a boolean')
-    defines = ['-DNR_SD260=1'] if sd260 else []
+def build_frame_pool(*, sd260=False, sd270=False):
+    if type(sd260) is not bool or type(sd270) is not bool or (sd260 and sd270):
+        raise TypeError('select at most one boolean strict SD target')
+    defines = ['-DNR_STRICT_PACK=1'] if sd260 or sd270 else []
     from elftools.elf.elffile import ELFFile
     source=Path(__file__).with_suffix('.c')
     zig=[sys.executable,'-m','ziglang']
@@ -70,7 +70,7 @@ def build_frame_pool(*, sd260=False):
                    'nf_expanded_bound','nf_expanded_close','nf_admission_ready',
                    'nf_native_refresh','nf_custom_refresh','nf_frame_free','nf_snapshot_available',
                    'nf_worker_capture'}
-            if sd260:
+            if sd260 or sd270:
                 names.add('nf_frame_alternate')
             entries={s.name:s['st_value']&~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
                      if s.name in names}

@@ -158,14 +158,14 @@ static u32 find_free(u32 reserve) {
 static void release(u32 id) {
     if (id && id<=SLOTS) __atomic_fetch_sub(&A->slots[id-1].users,1,__ATOMIC_RELEASE);
 }
-#ifdef NR_SD260
+#ifdef NR_STRICT_PACK
 /* The high bit belongs to the frame link, never the shared snapshot.
  * Keep the id pinned until the actual last reference returns to the pool. */
 #define ALTERNATE_FRAME 0x80000000u
 #endif
 static void unbind(vu32 *owner) {
     u32 id=__atomic_exchange_n(owner,0,__ATOMIC_ACQ_REL);
-#ifdef NR_SD260
+#ifdef NR_STRICT_PACK
     id &= ~ALTERNATE_FRAME;
 #endif
     release(id);
@@ -375,7 +375,7 @@ static vu32 *live_link(u32 frame) {
     return link;
 }
 
-#ifdef NR_SD260
+#ifdef NR_STRICT_PACK
 /* NX and a publication reader cover this call and the original builder.
  * Its writes can change other colour data even if the residual pointer
  * later looks unchanged. Only a fresh frame can acquire a new main epoch.
@@ -398,7 +398,7 @@ u32 nf_frame_copy(u32 destination,u32 bank) {
     u32 frame=destination-0x2e7cu;
     vu32 *link=live_link(frame);
     if (!link) return 0;
-#ifdef NR_SD260
+#ifdef NR_STRICT_PACK
     /* A partial copy must not resurrect a frame already used for another
      * domain. Claim the old id atomically before dropping its reference. */
     u32 prior=load(link);

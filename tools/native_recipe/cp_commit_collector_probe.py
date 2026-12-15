@@ -26,10 +26,10 @@ COLLECTOR_DEBUG_KEYS=tuple(0xF90000+key for key in (
 
 
 class CollectorMachine(GammaWorkerMachine):
-    def __init__(self,cp,image):
+    def __init__(self,cp,image,*,cp_image=None):
         self.collector_parameter_reads=Counter()
         self.collector_messages=[]
-        super().__init__(cp,image)
+        super().__init__(cp,image,cp_image=cp_image)
         defaults=struct.unpack_from('<41I',cp,0x1105A70-0x108000)
         assert defaults==(0xFFFFFFFF,)*38+(6,)*3
         keys=PARAMETER_KEYS+COLLECTOR_DEBUG_KEYS

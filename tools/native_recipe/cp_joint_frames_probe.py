@@ -28,35 +28,50 @@ SIZE, DST = 0x654, 0x2E7C
 
 class JointFrames:
     def __init__(self, cp, bundle, *, machine_factory=CollectorMachine, ap_window=None, contract=2,
-                 all_authored=False, sd_bin=None):
+                 all_authored=False, sd_bin=None, cp_image=None):
         self.cp, self.images = cp, bundle.images
         self.commit = self.images['commit'].entries
         self.publication = self.images['publication'].entries
         assert bundle.report['frame_storage_linked']
-        self.machine = m = machine_factory(cp, self.images['lifecycle'])
-        for offset, data in bundle.fragments.items():
-            m.u.mem_write(CP_BASE+offset, data)
-            m.u.ctl_remove_cache(CP_BASE+offset, CP_BASE+offset+len(data))
+        if cp_image is not None:
+            from .cp_image_270 import verify_image
+            if contract != 4 or sd_bin is None or ap_window is not None:
+                raise ValueError('A complete 2.70 image requires its v9 package and no later input overlay')
+            verify_image(cp, bundle, sd_bin, cp_image)
+            self.machine = m = machine_factory(cp, self.images['lifecycle'], cp_image=cp_image.raw)
+            assert m.loaded_cp_sha256 == cp_image.report['cp_sha256']
+        else:
+            self.machine = m = machine_factory(cp, self.images['lifecycle'])
+            for offset, data in bundle.fragments.items():
+                m.u.mem_write(CP_BASE+offset, data)
+                m.u.ctl_remove_cache(CP_BASE+offset, CP_BASE+offset+len(data))
         if sd_bin is not None:
-            from tools.sd_lut.native_bin import NativeBIN
-            doc = NativeBIN.parse(sd_bin)
-            if doc.native_contract != contract or ap_window is None or all_authored:
+            from tools.sd_lut.native_bin import parse_package
+            from tools.sd_lut.native_bin_v9 import NativeBIN9
+            doc = NativeBIN9.parse(sd_bin) if contract == 4 else parse_package(sd_bin)
+            if doc.native_contract != contract or (ap_window is None and cp_image is None) or all_authored:
                 raise ValueError('An exported BIN requires the matching AP window and revision')
             recipes = doc.native_recipes
-            self.grids = [row[0] for row in doc.legacy.tables]
+            self.grids = list(doc.residuals) if contract == 4 else [row[0] for row in doc.legacy.tables]
         else:
             self.grids = authored_grids()
             # The mixed fixture uses slot 4 for residual only and 5 for reset.
-            recipes = [authored_recipe(i) if all_authored or i not in (3, 4) else None for i in range(6)]
+            recipes = [authored_recipe(i, contract=4 if contract == 4 else 2)
+                       if all_authored or i not in (3, 4) else None for i in range(6)]
             if not all_authored:
                 self.grids[4] = bytes(1215)
+                if contract == 4:
+                    self.grids[3] = bytes(1215)
             if contract == 3:
                 from .schema import migrate_to_profile
                 recipes = [migrate_to_profile(value) for value in recipes]
         self.expected_modes = [4 if r is not None else 3 if any(g) else 2
                                for r, g in zip(recipes, self.grids, strict=True)]
+        self.recipes = recipes
         pack, _ = compile_pack(cp, recipes, self.grids, contract=contract)
-        if ap_window is None:
+        if cp_image is not None:
+            assert bytes(m.u.mem_read(PROPOSED_VA, len(pack))) == pack
+        elif ap_window is None:
             m.u.mem_write(PROPOSED_VA, pack)
             install_legacy_grids(m, self.grids)
         else:

@@ -58,7 +58,7 @@ class GammaWorkerMachine(ColourWorkerMachine):
     callback completion. No camera or SD device is accessed.
     """
 
-    def __init__(self, cp, image, *, slot=0, reject_async=False, mode=0):
+    def __init__(self, cp, image, *, slot=0, reject_async=False, mode=0, cp_image=None):
         self.gamma_counts = Counter()
         self.parameter_reads = Counter()
         self.parameter_mutex_results = []
@@ -71,7 +71,7 @@ class GammaWorkerMachine(ColourWorkerMachine):
         self.async_callback = 0x30311000
         self.gamma_ready = False
         self.inner_ready = False
-        super().__init__(cp, image, slot=slot, kernel=True)
+        super().__init__(cp, image, slot=slot, kernel=True, cp_image=cp_image)
         self.kernel.enable_task_context()
         self.kernel.initialize_events()
         self.gamma_fixture = dict(kind='authored_gamma_algorithm_fixture',

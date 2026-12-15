@@ -127,7 +127,7 @@ def mapping_patch(cp, *, immutable=False, frames=False):
     return {MAP_HOOK_VA - CP_BASE: hook, MAP_STUB_VA - CP_BASE: stub}
 
 
-def replay_main_mmu(cp, *, executable_code=False, immutable=False, frames=False):
+def replay_main_mmu(cp, *, executable_code=False, immutable=False, frames=False, cp_image=None):
     """Execute bootstrap, native registry and native page table construction.
 
     The only modeled boundaries are startup locks, hardware preparation and
@@ -147,8 +147,16 @@ def replay_main_mmu(cp, *, executable_code=False, immutable=False, frames=False)
                                    UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
                                    UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10,
                                    UC_ARM_REG_R11, UC_ARM_REG_R12)
-    code_image = bytearray(cp)
-    if executable_code:
+    if cp_image is not None:
+        if not (frames and executable_code and immutable) or len(cp_image) != len(cp):
+            raise ValueError('Complete CP replay requires the immutable frame-linked image')
+        code_image = bytearray(cp_image)
+        for offset, data in mapping_patch(cp, immutable=True, frames=True).items():
+            if code_image[offset:offset+len(data)] != data:
+                raise ValueError('Complete CP replay image has a different bootstrap mapping')
+    else:
+        code_image = bytearray(cp)
+    if executable_code and cp_image is None:
         for offset, data in mapping_patch(cp, immutable=immutable, frames=frames).items():
             code_image[offset:offset + len(data)] = data
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
@@ -156,20 +164,29 @@ def replay_main_mmu(cp, *, executable_code=False, immutable=False, frames=False)
     u.mem_map(0x3E40000, 0x10000)
     u.mem_write(CP_BASE, bytes(code_image))
     low, high = CP_BASE + PROPOSED_FILE_OFFSET, CODE_VA + CODE_BYTES
-    sentinel = bytes((i * 37 + 11) & 255 for i in range(high - low))
+    sentinel = (bytes(u.mem_read(low, high-low)) if cp_image is not None else
+                bytes((i * 37 + 11) & 255 for i in range(high - low)))
     u.mem_write(low, sentinel)
-    state_sentinel = bytes((i * 13 + 19) & 255 for i in range(STATE_BYTES))
+    state_sentinel = (bytes(u.mem_read(STATE_VA, STATE_BYTES)) if cp_image is not None else
+                      bytes((i * 13 + 19) & 255 for i in range(STATE_BYTES)))
     u.mem_write(STATE_VA, state_sentinel)
-    snapshots = bytes((i * 29 + 71) & 255 for i in range(SNAPSHOT_BYTES))
+    snapshots = (bytes(u.mem_read(SNAPSHOT_VA, SNAPSHOT_BYTES)) if cp_image is not None else
+                 bytes((i * 29 + 71) & 255 for i in range(SNAPSHOT_BYTES)))
     u.mem_write(SNAPSHOT_VA, snapshots)
-    frame_code = bytes((i * 37 + 13) & 255 for i in range(FRAME_CODE_BYTES+TIMER_CODE_BYTES))
+    frame_code = (bytes(u.mem_read(TIMER_CODE_VA, FRAME_CODE_BYTES+TIMER_CODE_BYTES))
+                  if cp_image is not None else
+                  bytes((i * 37 + 13) & 255 for i in range(FRAME_CODE_BYTES+TIMER_CODE_BYTES)))
     u.mem_write(TIMER_CODE_VA, frame_code)
-    auxiliary_sentinel = bytes((i * 17 + 31) & 255 for i in range(AUX_CODE_LIMIT-AUX_CODE_VA))
+    auxiliary_sentinel = (bytes(u.mem_read(AUX_CODE_VA, AUX_CODE_LIMIT-AUX_CODE_VA))
+                          if cp_image is not None else
+                          bytes((i * 17 + 31) & 255 for i in range(AUX_CODE_LIMIT-AUX_CODE_VA)))
     u.mem_write(AUX_CODE_VA, auxiliary_sentinel)
     main = struct.unpack_from('<I', cp, 0x20000)[0]
     stop, stack = 0x3000000, 0x300F000
     stage = 'boot'
     result = dict(schema='a7cr-native-main-mmu-replay/2', instructions=0,
+                  complete_image_sha256=hashlib.sha256(cp_image).hexdigest() if cp_image is not None else None,
+                  reserved_bytes_from_actual_image=cp_image is not None,
                   executable_code_requested=executable_code,
                   immutable_mapping_requested=immutable,
                   memory_writes_to_reserved_window=[], modeled_boundaries=[],

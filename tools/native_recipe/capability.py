@@ -42,8 +42,13 @@ def decode_capability(raw):
 def require_package_contract(raw_descriptor, raw_package):
     """Read-only compatibility check. Never authorize a firmware installation."""
     from tools.sd_lut.native_bin import NativeBIN, parse_package
+    from tools.sd_lut.native_bin_v9 import NativeBIN9, MAGIC as V9_MAGIC
     capability = decode_capability(raw_descriptor)
-    package = parse_package(raw_package)
+    package = NativeBIN9.parse(raw_package) if raw_package[:8] == V9_MAGIC else parse_package(raw_package)
+    if isinstance(package, NativeBIN9) or (capability is not None and capability.contract == 4):
+        if not isinstance(package, NativeBIN9) or capability is None or capability.contract != 4:
+            raise ValueError('2.70 requires exactly the v9/revision-4 package and consumer capability')
+        return capability
     if isinstance(package, NativeBIN) and (
             capability is None or (package.native_contract != capability.contract
                                    and (capability.contract, package.native_contract) != (3, 2))):

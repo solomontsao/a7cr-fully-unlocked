@@ -25,6 +25,9 @@ ABSOLUTE_VERSION = 2
 PROFILE_VERSION = 3
 PROFILE_SCHEMA = "a7cr-native-recipe/3"
 PROFILE_MAGIC = b"A7NRCP03"
+SD270_VERSION = 4
+SD270_SCHEMA = "a7cr-native-recipe/4"
+SD270_MAGIC = b"A7NRCP04"
 RECORD_SIZE = 9216
 SLOT_COUNT = 6
 TEMPLATE_IDS = (0,) * 6 + (1,) * 7 + (2,)
@@ -59,10 +62,16 @@ _PROFILE_ABI = {
     "activation": _ABSOLUTE_ABI["activation"] + "; also parameter21 on gamma domain 1 with matrix/CC1 selectors 1/1 and FNV1a32 21b5b9c0/0c6a4792; one profile per generation",
 }
 PROFILE_ABI_SHA256 = hashlib.sha256(json.dumps(_PROFILE_ABI, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+_SD270_ABI = {
+    **_PROFILE_ABI, "schema": SD270_SCHEMA,
+    "activation": _PROFILE_ABI["activation"] + "; SD BIN v9 only; each slot is complete native recipe with canonical residual or explicit reset with zero recipe and residual; no legacy or residual-only admission; invalid or zero runtime pack never implies legacy",
+}
+SD270_ABI_SHA256 = hashlib.sha256(json.dumps(_SD270_ABI, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 CONTRACTS = {
     VERSION: (SCHEMA, MAGIC, ABI_SHA256),
     ABSOLUTE_VERSION: (ABSOLUTE_SCHEMA, ABSOLUTE_MAGIC, ABSOLUTE_ABI_SHA256),
     PROFILE_VERSION: (PROFILE_SCHEMA, PROFILE_MAGIC, PROFILE_ABI_SHA256),
+    SD270_VERSION: (SD270_SCHEMA, SD270_MAGIC, SD270_ABI_SHA256),
 }
 
 

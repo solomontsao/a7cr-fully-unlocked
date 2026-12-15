@@ -17,7 +17,7 @@ from .diagnostics import DiagnosticError, _read_regular_file
 MAGIC = b'A7CSTRT1'
 RECORD_SIZE = 64
 FIRMWARE_BCD = 0x252
-FIRMWARE_VERSIONS = {0x252: '2.52', 0x253: '2.53', 0x260: '2.60'}
+FIRMWARE_VERSIONS = {0x252: '2.52', 0x253: '2.53', 0x260: '2.60', 0x270: '2.70'}
 IN_PROGRESS = 0x7ffffffe
 NOT_REACHED = 0x7fffffff
 STAGES = {1: 'claimed', 2: 'resolve', 3: 'attr_init', 4: 'detach',

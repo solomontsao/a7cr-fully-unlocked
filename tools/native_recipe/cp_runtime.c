@@ -34,6 +34,9 @@ static const u8 profile_abi[32] = NR_PROFILE_ABI_BYTES;
 static const u8 abi[32] = NR_ABI_BYTES;
 #endif
 static const u8 absolute_abi[32] = NR_ABSOLUTE_ABI_BYTES;
+#ifdef NR_SD270
+static const u8 sd270_abi[32] = NR_SD270_ABI_BYTES;
+#endif
 static const u8 cp_hash[32] = NR_CP_BYTES;
 static const u32 templates[3] = {0xe050c4u, 0xe05304u, 0xe062c4u};
 
@@ -96,7 +99,10 @@ __attribute__((used)) int nr_validate_pack(void) {
     u32 mask, slot, c, j, version = rd(p+8);
     /* Only the immutable frame-linked runtime has the extended consumers.
      * The earlier mutable experiment retains its revision-1/2 validator. */
-#if defined(NR_SD260)
+#if defined(NR_SD270)
+    if (version != 4) return 0;
+    const u8 *expected = sd270_abi;
+#elif defined(NR_SD260)
     if (version != 2) return 0;
     const u8 *expected = absolute_abi;
 #elif defined(NR_IMMUTABLE)
@@ -129,6 +135,11 @@ __attribute__((used)) int nr_validate_pack(void) {
             if (rd(p+0x100+52*28+slot*56+c*4) != (u32)(r+GAMMA_AT+c*576)) return 0;
         if (!(mask & (1u << slot))) {
             if (!zero(r, REC_N)) return 0;
+#ifdef NR_SD270
+            /* Revision 4 has only a complete recipe or an explicit reset.
+             * A residual with no native record is not a partial recipe. */
+            if (!zero(g, GRID_N)) return 0;
+#endif
             continue;
         }
         if (!deltas_valid(r)) return 0;
@@ -157,7 +168,9 @@ __attribute__((used)) int nr_validate_pack(void) {
  * CP load zeroes both words together with the rest of the ticket window. */
 __attribute__((used)) int nr_validate_pack(void) {
     volatile u32 *receipt=(volatile u32 *)0x111f80u;
-#ifdef NR_SD260
+#if defined(NR_SD270)
+    if (rd(PACK+8)!=4u) return 0;
+#elif defined(NR_SD260)
     /* Check the revision even on the immutable-pack receipt fast path. */
     if (rd(PACK+8)!=2u) return 0;
 #else

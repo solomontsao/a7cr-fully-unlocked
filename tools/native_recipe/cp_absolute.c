@@ -79,7 +79,7 @@ void nr_absolute_finish(u32 stage, const u32 *args, const struct binding *b,
     /* Only a revision-3 producer may bind profile 21. The producer pins
      * the native selectors and reference, then checks the Gamma domain
      * once both workers return. Never reinterpret an older pack. */
-    if (parameter != 0 && (parameter != 21 || *(const u32 *)0x112008u != 3)) {
+    if (parameter != 0 && (parameter != 21 || *(const u32 *)0x112008u != NR_PROFILE_CONTRACT)) {
         result(b->result, NATIVE_PARAMETER); return;
     }
     if (stage == 3 && args[2] > 1) {

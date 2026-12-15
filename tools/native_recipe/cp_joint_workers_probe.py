@@ -101,8 +101,8 @@ def compare_worker_writes(candidate, oracle):
         expanded_service_buffer_outside_observed_range=True)
 
 
-def authored_recipe(slot):
-    recipe = neutral_recipe(contract=2)
+def authored_recipe(slot, *, contract=2):
+    recipe = neutral_recipe(contract=contract)
     for plane in range(3):
         for row in recipe['matrix'][plane]:
             row[0] += 10*(plane+1)

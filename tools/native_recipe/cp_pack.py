@@ -21,6 +21,7 @@ PACK_BYTES = 0x11280
 MAGIC = b'A7NRRUN1'
 ABSOLUTE_MAGIC = b'A7NRRUN2'
 PROFILE_MAGIC = b'A7NRRUN3'
+SD270_MAGIC = b'A7NRRUN4'
 HEADER_BYTES = 0x100
 TABLE_OFFSET = 0x100
 NATIVE_ROWS = 52
@@ -147,9 +148,11 @@ def compile_pack_records(templates, table_routes, recipes, grids, *, contract=No
     grids = tuple(bytes(x) for x in grids)
     if any(len(x) != GRID_BYTES or any(64 <= y < 192 for y in x) for x in grids):
         raise CPContractError('Expected six canonical signed-seven-bit residual grids')
+    if contract == 4 and any(recipe is None and any(grid) for recipe, grid in zip(recipes, grids)):
+        raise CPContractError('2.70 reset requires both the complete recipe and residual to be zero')
     out = bytearray(PACK_BYTES)
     mask = sum(1 << i for i, value in enumerate(recipes) if value is not None)
-    struct.pack_into('<8s6I', out, 0, {1: MAGIC, 2: ABSOLUTE_MAGIC, 3: PROFILE_MAGIC}[contract],
+    struct.pack_into('<8s6I', out, 0, {1: MAGIC, 2: ABSOLUTE_MAGIC, 3: PROFILE_MAGIC, 4: SD270_MAGIC}[contract],
                      contract, PACK_BYTES, mask, 6, RECORD_BYTES, 0)
     out[32:64] = bytes.fromhex(CONTRACTS[contract][2])
     struct.pack_into('<I', out, 68, zlib.crc32(native_table))

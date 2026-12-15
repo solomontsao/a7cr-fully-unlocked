@@ -139,13 +139,17 @@ def test_repeated_initialization_in_both_workers_including_recovery(studio, monk
 
 def test_alternate_domains_retire_only_the_touched_frame_until_final_release(studio):
     """Changing back one pointer or repeating the colour slice is insufficient."""
+    linked, inputs = studio
+    exercise_alternate_retirement(linked, JointFrames(*linked, **inputs))
+
+
+def exercise_alternate_retirement(linked, j):
+    """Use the same native alternate consumers for each strict CP target."""
     from test_native_cp_publication_ack import exercise_alternates
     from test_native_cp_hot_init import check_restart
     from tools.native_recipe.cp_frame_pool_probe import BUFFER, TAIL, OLD_STRIDE
     from tools.native_recipe.cp_joint_frames_probe import DST, OWNER, MODE
     from tools.native_recipe.cp_publication_ack_probe import PRIMARY, HANDLE, TARGETS
-    linked, inputs = studio
-    j = JointFrames(*linked, **inputs)
     checked = []
 
     def verify(j, frame, pointer, epoch, observer):

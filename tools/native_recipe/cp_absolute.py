@@ -43,7 +43,7 @@ class AbsoluteImage:
     source_sha256: str
 
 
-def _compile(base):
+def _compile(base, *, sd270=False):
     from elftools.elf.elffile import ELFFile
     source = Path(__file__).with_suffix('.c')
     zig = [sys.executable, '-m', 'ziglang']
@@ -55,7 +55,7 @@ def _compile(base):
         linker.write_text(f'SECTIONS {{ . = {base}; .code : {{ KEEP(*(.profile)) *(.text*) *(.rodata*) }} '
                           '/DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment*) } }')
         defines = [f'-DNR_MATRIX_BASIS={BASIS_MATRIX_OFFSET}', f'-DNR_CC1_BASIS={BASIS_CC1_OFFSET}',
-                   f'-DNR_CC1_DELTA={CC1_DELTA_OFFSET}']
+                   f'-DNR_CC1_DELTA={CC1_DELTA_OFFSET}', f'-DNR_PROFILE_CONTRACT={4 if sd270 else 3}']
         subprocess.run(zig+['cc', '-target', 'thumb-freestanding-eabi', '-mcpu=cortex_a9',
             '-mthumb', '-mfloat-abi=soft', '-mfpu=none', '-fno-vectorize', '-fno-slp-vectorize',
             '-Oz', '-g', '-fno-lto', '-fno-pic', '-fno-pie', '-ffreestanding', '-fno-builtin',
@@ -115,7 +115,7 @@ def _clone(cp, start, end, destination, capture_after, adjustment_register, over
     return asm(source, destination), source
 
 
-def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> AbsoluteImage:
+def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START, sd270=False) -> AbsoluteImage:
     """Build components at 125000..126000 with unchanged four-register ABIs.
 
     The initial parameter-21 reference guard is called by the complete frame
@@ -131,11 +131,13 @@ def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> A
     0. This module cannot establish admission, immutability or joint commit.
     """
     from tools.video_lut.clang_thumb import asm
+    if type(sd270) is not bool:
+        raise TypeError('sd270 must be a boolean')
     if hashlib.sha256(cp).hexdigest() != CP_SHA256:
         raise ValueError('Exact A7CR 2.53 CP is required')
     if base & 3 or not CODE_START <= base < CODE_END or activation_callback <= 0 or activation_callback & 1:
         raise ValueError('Expected aligned code-window and Thumb callback addresses')
-    code, finish, source_sha = _compile(base)
+    code, finish, source_sha = _compile(base, sd270=sd270)
     chunks = bytearray(code)
     entries, sources = {'finish': finish, 'profile21': base}, {}
 
