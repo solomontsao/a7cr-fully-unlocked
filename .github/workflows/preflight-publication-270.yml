@@ -1,0 +1,111 @@
+name: SD270 publication evidence preflight
+on:
+  push:
+    branches: [maintenance/preflight-publication-270]
+    paths: [.github/workflows/preflight-publication-270.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a12d43ec0af2219e599947e7e12f10d1d90cbc63
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: python -m pip install -r requirements-sd-lut.txt
+      - name: Test publication boundaries and preserve all three native archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/publication-preflight-evidence"
+          python -m pytest -q --tb=short --junitxml="$RUNNER_TEMP/publication-preflight-evidence/tests.xml" tests/test_firmware_270_publication.py > "$RUNNER_TEMP/publication-preflight-evidence/tests.stdout.txt" 2> "$RUNNER_TEMP/publication-preflight-evidence/tests.stderr.txt"
+          cat > "$RUNNER_TEMP/publication-preflight.py" <<'PY'
+          from pathlib import Path
+          import argparse, hashlib, json, os, subprocess, sys, zipfile
+          p=argparse.ArgumentParser()
+          p.add_argument('--root',type=Path,required=True)
+          p.add_argument('--artifacts',type=Path,required=True)
+          p.add_argument('--output',type=Path,required=True)
+          p.add_argument('--download',action='store_true')
+          a=p.parse_args(); root=a.root.resolve()
+          sys.path.insert(0,str(root/'scripts'))
+          import publish_firmware_270 as pub
+          expected={
+          'scripts/publish_firmware_270.py':'2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2',
+          'tests/test_firmware_270_publication.py':'1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6',
+          '.github/workflows/publish-firmware-270.yml':'7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838'}
+          artifacts={
+          'macos': {'id':16874226150,'name':'firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249','digest':'sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34'},
+          'windows': {'id':16873627994,'name':'firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249','digest':'sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7'},
+          'windows-comparison': {'id':16876655914,'name':'firmware-270-windows-2022-comparison-791230c66b49ce367d17fa63d20a3cf08250e249','digest':'sha256:47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546'}}
+          pub.require(pub.check_publication_sources(expected)==expected,'Publication source differs')
+          a.output.mkdir(parents=True,exist_ok=False); a.artifacts.mkdir(parents=True,exist_ok=True)
+          build=json.loads((root/'research/sd-lut/2.70/build-report.json').read_text())
+          result=dict(schema='a7cr-firmware-270-publication-preflight/1',ok=False,
+           source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
+           native_source_commit=pub.NATIVE_SOURCE_COMMIT,build_run_id=49519706318,
+           publication_source_sha256=expected,artifacts=artifacts,platform=sys.platform,
+           camera_io=False,physical_sd_io=False,hardware_acceptance='pending',checks={})
+          reference=None
+          for key,entry in artifacts.items():
+           archive=a.artifacts/(entry['name']+'.zip')
+           if a.download:
+            with archive.open('xb') as stream:
+             subprocess.run(['gh','api',f"repos/{pub.REPO}/actions/artifacts/{entry['id']}/zip"],stdout=stream,check=True)
+           pub.require('sha256:'+pub.digest(archive)==entry['digest'],'Archive digest differs')
+           folder=a.output/key;folder.mkdir()
+           with zipfile.ZipFile(archive) as source:
+            pub.safe_members(source);pub.require(source.testzip() is None,'Corrupt original')
+            original={i.filename:source.read(i) for i in source.infolist() if not i.is_dir()}
+            source.extractall(folder)
+           report=pub.inspect_native(folder,key,pub.NATIVE_SOURCE_COMMIT,build)
+           after={x.relative_to(folder).as_posix():x.read_bytes() for x in folder.rglob('*') if x.is_file()}
+           pub.require(after==original,'Inspection changed bytes')
+           repack=a.output/(key+'-repacked.zip')
+           pub.zip_files(repack,[(folder/name,name) for name in original])
+           with zipfile.ZipFile(repack) as z:
+            pub.require({i.filename:z.read(i) for i in z.infolist() if not i.is_dir()}==original,'Packaging changed bytes')
+           pub.require('sha256:'+pub.digest(archive)==entry['digest'],'Original ZIP changed')
+           if reference is None:reference=report
+           else:
+            pub.require(all(report[n]==reference[n] for n in ('source_sha256','test_identity_sha256','counts',
+              'component_code_sha256','cp_image_sha256','ap_image_sha256','ap_worker_code_sha256','reference')),
+              'Native outputs disagree')
+           result['checks'][key]=dict(members=len(original),all_original_bytes_preserved=True,
+             archive_sha256=pub.digest(archive),member_sha256={n:hashlib.sha256(b).hexdigest() for n,b in original.items()},
+             counts=report['counts'],test_identity_sha256=report['test_identity_sha256'],
+             stderr_bytes=report['stderr_bytes'],stderr_access_violation_count=report['stderr_access_violation_count'],
+             xml_crlf_count=original['tests.xml'].count(b'\r\n'))
+          result['ok']=True
+          (a.output/'preflight.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({k:result[k] for k in ('ok','source_commit','platform','publication_source_sha256')}))
+          PY
+          python "$RUNNER_TEMP/publication-preflight.py" --root "$GITHUB_WORKSPACE" --artifacts "$RUNNER_TEMP/native-archives" --output "$RUNNER_TEMP/publication-preflight-evidence/native" --download
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,xml.etree.ElementTree as ET
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'publication-preflight-evidence'
+          root=ET.parse(p/'tests.xml').getroot()
+          cases=list(root.iter('testcase'))
+          assert len(cases)==34 and all(x.find(y) is None for x in cases for y in ('failure','error','skipped'))
+          assert not (p/'tests.stderr.txt').read_bytes()
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()=='a12d43ec0af2219e599947e7e12f10d1d90cbc63'
+          assert not subprocess.check_output(['git','status','--porcelain'])
+          native=json.loads((p/'native/preflight.json').read_text())
+          assert native['ok'] is True and native['source_commit']=='a12d43ec0af2219e599947e7e12f10d1d90cbc63' and native['platform']=='linux'
+          result=dict(schema='a7cr-publication-linux-acceptance/1',ok=True,source_commit=native['source_commit'],native_source_commit=native['native_source_commit'],publication_source_sha256=native['publication_source_sha256'],tests=34,failures=0,errors=0,skipped=0,camera_io=False,hardware_acceptance='pending',evidence_sha256={q.relative_to(p).as_posix():hashlib.sha256(q.read_bytes()).hexdigest() for q in p.rglob('*') if q.is_file()})
+          (p/'acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-270-linux-preflight-a12d43ec0af2219e599947e7e12f10d1d90cbc63
+          path: ${{ runner.temp }}/publication-preflight-evidence
+          retention-days: 90
+          if-no-files-found: error
