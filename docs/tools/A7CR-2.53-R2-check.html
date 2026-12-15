@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>A7CR · 六槽 BIN 检查</title>
+<style>
+:root{color-scheme:light;--text:#1e322e;--quiet:#506661;--line:#d8e2de;--teal:#006b54;--tint:#e4f5ec;--amber:#93531a}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1096px,94%);margin:0 auto;padding:32px 0}
+header,.row,.drop,.tag,.metric,button,summary{display:flex;align-items:center}
+header,.row,.drop{justify-content:space-between;gap:16px}
+header{flex-wrap:wrap;margin:0 0 24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.4}
+h2{font-size:18px}
+small,.sub{color:var(--quiet);font-size:14px}
+.label{display:flex;align-items:center;gap:9px;letter-spacing:.12em;font:600 12px ui-monospace,Consolas,monospace;color:var(--teal);margin:0 0 6px}
+.label i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:inset 0 0 0 3px #aadcca}
+.target{padding:6px 15px;border:1px solid #b2cbc1;border-radius:7px;font-weight:600;color:#235344}
+.banner{background:#fff5e5;border-left:3px solid #bd7528;color:#663c12;padding:12px 18px;border-radius:3px 9px 9px 3px}
+.drop{padding:24px 26px;border:1.5px dashed #95afa6;border-radius:12px;background:white;margin:18px 0;flex-wrap:wrap}
+.drop.over{outline:3px solid var(--teal);background:var(--tint)}
+.file{min-width:0;flex:1 1 280px;overflow-wrap:anywhere}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{background:var(--teal);color:#fff;padding:12px 19px;border:none;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;line-height:1.4;gap:9px}
+button:hover{background:#07533e}
+button:focus-visible,summary:focus-visible{outline:3px solid #bc7021;outline-offset:4px}
+.secondary{background:#eef3f0;color:#2d5047}
+.secondary:hover{background:#e1ebe5}
+[hidden]{display:none!important}
+.guide,.panel{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.guide{padding:22px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step{font:600 13px ui-monospace,Consolas,monospace;color:var(--teal);margin-bottom:10px}
+.guide p{color:var(--quiet);margin-top:5px}
+#status.error{border:1px solid #eab3a8;border-radius:10px;color:#882713;background:#fff2ef;padding:15px 20px;margin:0 0 16px}
+.top{padding:16px 24px;background:#173e35;color:#fff}
+.top .sub{color:#d4e9df}
+.ok{background:#cbf2d8;color:#164f36;border-radius:5px;padding:4px 10px;font-weight:600;font-size:14px;flex-shrink:0}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--quiet);font-size:13px;background:#f8faf9;font-weight:500}
+td:first-child,th:first-child{padding-left:24px}
+th:last-child,td:last-child{padding-right:24px}
+.shot{text-align:center;min-width:91px}
+.slot{color:#69837c;font:600 15px ui-monospace,monospace}
+.code{font-size:16px;font-weight:650}
+.name{white-space:normal;font-size:13px;line-height:1.35;color:var(--quiet);max-width:194px;overflow-wrap:anywhere}
+.tag{display:inline-flex;color:#116949;border-radius:5px;font-size:13px;font-weight:550;background:var(--tint);padding:3px 9px}
+.tag.partial{background:#fff0db;color:var(--amber)}
+.tag.zero{background:#e9edf0;color:#465468}
+canvas{vertical-align:middle;background:#090a0a;border-radius:3px;image-rendering:pixelated}
+.digest{display:flex;align-items:center;gap:12px;padding:15px 24px;font-size:13px;color:var(--quiet)}
+.digest span{white-space:nowrap;font-weight:650}
+code{font:13px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#163f34}
+details{padding:17px 4px;color:var(--quiet);font-size:14px}
+summary{display:list-item;cursor:pointer;font-weight:600;color:var(--text)}
+details p{margin:7px 0}
+footer{padding-top:13px;border-top:1px solid var(--line);color:var(--quiet);font-size:13px}
+@media(max-width:760px){main{padding:20px 0}.guide{grid-template-columns:1fr;gap:20px}.drop,.guide{padding:18px}.top,.digest{padding:14px 16px;flex-wrap:wrap}.name{min-width:120px}td:first-child,th:first-child{padding-left:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="label"><i></i> A7CR &nbsp;/&nbsp; BIN STUDIO</p><h1>六槽 BIN 检查</h1></div>
+<div class="target">目标 2.53-R2 &nbsp;·&nbsp; v8 revision 2</div></header>
+<p class="banner"><strong>当前仅供离线核对。</strong> 新版 DAT 尚未发布。已发布的 2.53 无法读取 v8，请保留原卡与旧 BIN。</p>
+<section class="drop" id="drop">
+<div class="file"><h2 id="fileName">把 A7CR6.BIN 拖到这里</h2>
+<p class="sub" id="tip">选择最终导出的文件，检查修订号、配方、残差和 24 张标签图。</p></div>
+<div class="actions"><button id="clear" class="secondary" hidden>清除</button>
+<button id="pick"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11H3Z"/><path d="m3 19 3-8h16l-3 8"/></svg>选择 BIN 文件</button></div>
+<input hidden type="file" accept=".bin,.BIN" id="file"></section>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="guide" class="guide">
+<div><div class="step">01 / 制作</div><h2>从 R2 项目开始</h2><p>使用 BIN Studio 1.1.0-rc3 打开六槽示例项目，另存副本。只选择 v8 可能得到 revision 1。</p></div>
+<div><div class="step">02 / 导出</div><h2>保持 revision 2</h2><p>选择 v8 原生配方和 24 图。请勿点击“启用参数 21”，该选项会转为 revision 3。</p></div>
+<div><div class="step">03 / 检查</div><h2>升级前先核对</h2><p>确认 6 个槽的生效内容和四种标签图。只有确认配套 DAT 正式发布后，再按同版说明使用。</p></div>
+</section>
+<section id="panel" class="panel" hidden>
+<div class="row top"><div><h2 id="summary"></h2><p class="sub" id="modes"></p></div><span class="ok">文件校验通过</span></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="逐槽核对，窄屏可左右滚动">
+<table aria-label="BIN 槽位内容"><thead><tr><th>槽位</th><th>名称与短码</th><th>导出内容</th><th>非零系数</th><th class="shot">普通</th><th class="shot">选中</th><th class="shot">紧凑</th><th class="shot">竖屏</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="digest"><span>SHA-256</span><code id="hash"></code></div>
+</section>
+<details><summary>如何看懂结果</summary>
+<p>“原生配方”包含 Gamma、CC1 和矩阵。“仅残差”表示本槽不含原生记录。“复位”表示该槽没有原生记录且残差全零。六槽全部复位时文件仍应为 v8 revision 2。</p>
+<p>非零系数是每槽 1,215 个色表系数中非零的个数，无法据此推断视觉强度。四张图由文件解码，需自行核对字样。文件摘要可用于比较同一文件的两份副本。</p>
+<p>revision 2 的自定义原生配方适用于颜色参数 0。参数 21 时会回退到整套原生结果。文件校验不能确定制作程序版本、固件可安装性或实拍效果。</p>
+</details>
+<noscript>检查文件需要在浏览器中启用 JavaScript。</noscript>
+<footer>文件只在本机内存中读取。此页不会上传数据、改写文件、连接相机或操作存储卡。</footer>
+</main>
+<script>
+"use strict";
+const REV2_ABI = "14a07bcd09b582859145db5219b701ee01c43c3dc83fae6224e1db9a87e65b44";
+const FILE_SIZE = 191452;
+const hex = a => Array.from(a, x => x.toString(16).padStart(2,"0")).join("");
+const digest = async a => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", a)));
+function requireValue(condition, error) {
+  if (!condition) throw new Error(error);
+}
+function bytes(a) {
+  const view = new DataView(a.buffer, a.byteOffset, a.length);
+  const word = p => view.getUint32(p, true);
+  return {
+    word, short:p => view.getInt16(p,true),
+    words:(p, values) => values.every((value,i) => word(p + 4*i) === value),
+    magic:(p, s) => Array.from(s).every((c,i) => a[p+i] === c.charCodeAt(0)),
+    zero:(start, end) => !a.subarray(start, end).some(Boolean),
+    ascii:(p,n) => {
+      const raw = a.subarray(p,p+n);
+      const length = raw.indexOf(0);
+      requireValue(length > 0 && !raw.subarray(length).some(Boolean), "名称或短码没有正确结束。");
+      return String.fromCharCode(...raw.subarray(0,length));
+    }
+  };
+}
+function crc32(a) {
+  let result = 0xffffffff;
+  for (const b of a) {
+    result ^= b;
+    for (let i=0;i<8;i++) result = (result>>>1) ^ ((result&1) ? 0xedb88320 : 0);
+  }
+  return (~result)>>>0;
+}
+function unpackIcon(encoded, size) {
+  const raw = new Uint8Array(size);
+  let pos=0, out=0;
+  const check = condition => requireValue(condition, "标签图片压缩数据不完整或格式错误。");
+  for (let base=0;base<size;base+=4096) {
+    const end=Math.min(base+4096, size);
+    check(encoded[pos++] === 240);
+    tokens: while (true) {
+      check(pos < encoded.length);
+      const flags=encoded[pos++];
+      for (let bit=0;bit<8;bit++) {
+        if (flags & (1<<bit)) {
+          check(pos+2 <= encoded.length);
+          const a=encoded[pos++], b=encoded[pos++];
+          if (!a && !b) break tokens;
+          const d=((a&15)<<8)+b, n=a>>4, count=n===15?64:n===14?32:n+3;
+          check(d>0 && d<=out-base && out+count<=end);
+          for (let i=0;i<count;i++) { raw[out]=raw[out-d]; out++; }
+        } else {
+          check(out<end && pos<encoded.length);
+          raw[out++]=encoded[pos++];
+        }
+      }
+    }
+    check(out===end);
+  }
+  check(pos===encoded.length);
+  return raw;
+}
+function assets(a) {
+  const r=bytes(a), nameAt=0x1cba, iconAt=0x1e46, end=a.length-4;
+  requireValue(r.magic(0,"A7CR6\0\0\0") && r.words(8,[7,6,1215,136026,crc32(a.subarray(0,24))])
+    && r.zero(28,64), "内层色表包头不正确。");
+  requireValue(r.magic(nameAt,"A7NM") && r.word(nameAt+4)===2 &&
+    r.word(nameAt+392)===crc32(a.subarray(nameAt,nameAt+392)), "名称区校验失败。");
+  requireValue(r.magic(iconAt,"A7IC") && r.words(iconAt+4,[3,24,6308]) &&
+    crc32(a.subarray(iconAt,end))===r.word(end), "24 张标签图目录或校验值错误。");
+  let offset=iconAt+16+24*28;
+  const rows=[];
+  for (let slot=0;slot<6;slot++) {
+    const name=r.ascii(nameAt+8+slot*32,32), code=r.ascii(nameAt+8+(slot+6)*32,32);
+    requireValue(/^[\x20-\x7e]{1,31}$/.test(name) && !/[^\x20-\x7e]/.test(name)
+      && /^[A-Z0-9]{2,4}$/.test(code) && !/[^A-Z0-9]/.test(code), "名称或短码包含无效字符。");
+    const grid=a.subarray(64+slot*1215,64+(slot+1)*1215);
+    requireValue(!grid.some(v=>v>=64 && v<192), "残差色表系数超出范围。");
+    const ids=[0x020006c5+slot,0x020008ef+slot*13,0x0200181a+slot*13,0x020033a3+slot];
+    const images=[];
+    for (let v=0;v<4;v++) {
+      const at=iconAt+16+(slot*4+v)*28, size=v<2 ? 6308 : 4324;
+      const payload=a.subarray(offset,offset+size);
+      requireValue(r.words(at,[ids[v],size,crc32(payload),Number(v===3),[0,3,2,1][v]])
+        && r.ascii(at+20,8)===code, "第 "+(slot+1)+" 槽的标签记录或短码不一致。");
+      images.push(unpackIcon(payload,v<2?5600:3840));
+      offset+=size;
+    }
+    rows.push({name, code, nonzero:grid.filter(Boolean).length, images});
+  }
+  requireValue(offset===end, "图像区长度不匹配。");
+  return rows;
+}
+async function checkRecord(a, slot, active) {
+  const r=bytes(a);
+  const gate=(condition, part) => requireValue(condition, "第 "+(slot+1)+" 槽的"+part+"校验失败。");
+  if (!active) { gate(r.zero(0,a.length),"空配方"); return; }
+  gate(r.magic(0,"A7NRCP02") && r.words(8,[2,9216,0,3,14,0]) &&
+    hex(a.subarray(32,64))===REV2_ABI && r.zero(96,128) && r.zero(824,832) &&
+    r.zero(8680,a.length),"原生配方版本或布局");
+  gate(hex(a.subarray(64,96))===await digest(a.subarray(128,768)), "原生基底");
+  for (let column=0;column<14;column++) {
+    gate(r.word(768+column*4)===(column<6?0:column<13?1:2), "Gamma 模板");
+    let last=0;
+    for (let point=0;point<129;point++) {
+      const y=r.word(832+column*516+point*4);
+      gate((point>0 || y===0) && last<=y && y<=0x3ffff, "Gamma 曲线");
+      last=y;
+    }
+  }
+  const signed=v=>v>=-32768 && v<=32767;
+  for (let i=0;i<288;i+=6) {
+    const [p,q,t,u,v,w]=Array.from({length:6},(_,k)=>{
+      const j=2*(i+k);
+      return r.short(8056+j)-r.short(128+j);
+    });
+    gate([p+q,-p,-q,-t,t+u,-u,-v,-w,v+w].every(signed),"矩阵差值");
+  }
+  for (let i=0;i<24;i++) {
+    const value=r.short(8632+2*i);
+    let base=r.short(704+2*i);
+    if (i>=8) base=((base+r.short(704+2*(i%8)))<<16)>>16;
+    gate(signed(value-base) && (i%8<4 || (value>=0 && value<=1023)),"CC1");
+  }
+}
+async function inspectR2(a) {
+  requireValue(a.length>=12 && bytes(a).magic(0,"A7CR6\0\0\0"), "请选择 BIN Studio 导出的 A7CR6.BIN。");
+  const r=bytes(a), version=r.word(8);
+  requireValue(version===8, "文件头标记为 v"+version+"。2.53-R2 只接收 v8 revision 2，请从 R2 项目重新导出。");
+  requireValue(a.length===FILE_SIZE, "v8 文件长度应为 191,452 字节。");
+  requireValue(r.words(12,[6,1215,FILE_SIZE,crc32(a.subarray(0,24)),128,128,136026,136156,55296]) &&
+    r.word(52)<=63 && r.zero(56,64) && r.zero(96,128) && r.zero(136154,136156), "BIN 头部、布局或保留区无效。");
+  requireValue(globalThis.crypto && crypto.subtle, "浏览器无法使用 SHA-256，请用新版 Chrome、Edge 或 Python 检查工具。");
+  const check=a.slice();
+  check.fill(0,24,28);
+  check.fill(0,64,96);
+  requireValue(await digest(check)===hex(a.subarray(64,96)), "整包 SHA-256 校验失败，请从原项目重新导出。");
+  requireValue(r.word(48)===2, "文件标记为 v8 revision "+r.word(48)+"。请用 revision 2 工程重新制作，勿直接改写版本号。");
+  const rows=assets(a.subarray(128,136154));
+  for (let i=0;i<6;i++) {
+    rows[i].native=Boolean(r.word(52)&(1<<i));
+    await checkRecord(a.subarray(136156+i*9216,136156+(i+1)*9216),i,rows[i].native);
+  }
+  return {sha256:await digest(a), rows};
+}
+const el=id=>document.getElementById(id);
+function icon(pixels, view, code) {
+  const canvas=document.createElement("canvas"), small=view>1;
+  const w=canvas.width=small?58:70, h=canvas.height=small?30:35;
+  canvas.setAttribute("role","img");
+  canvas.setAttribute("aria-label",code+" "+["普通","选中","紧凑","竖屏"][view]);
+  const ctx=canvas.getContext("2d"), image=ctx.createImageData(w,h);
+  const source=new DataView(pixels.buffer,pixels.byteOffset,pixels.length);
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+    const word=source.getUint16(2*(y*(small?64:80)+x),true);
+    for (let k=0;k<4;k++) image.data[4*(y*w+x)+k]=((word>>(12-4*k))&15)*17;
+  }
+  ctx.putImageData(image,0,0);
+  return canvas;
+}
+function put(parent,tag,content,cls="") {
+  const node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=content;
+  parent.append(node);
+  return node;
+}
+function show(result) {
+  const rows=result.rows;
+  for (const [i,slot] of rows.entries()) {
+    const tr=put(el("rows"),"tr","");
+    put(tr,"td",String(i+1).padStart(2,"0"),"slot");
+    const title=put(tr,"td","");
+    put(title,"div",slot.code,"code");
+    put(title,"div",slot.name,"name");
+    const mode=slot.native ? (slot.nonzero?"原生配方 + 残差":"仅原生配方") : (slot.nonzero?"仅残差":"复位");
+    put(put(tr,"td",""),"span",mode,slot.native?"tag":slot.nonzero?"tag partial":"tag zero");
+    put(tr,"td",slot.nonzero.toLocaleString("en-US"));
+    slot.images.forEach((img,v)=>put(tr,"td","","shot").append(icon(img,v,slot.code)));
+  }
+  const native=rows.filter(s=>s.native).length, reset=rows.filter(s=>!s.native && !s.nonzero).length;
+  el("summary").textContent="v8 revision 2  ·  "+native+" / 6 槽含原生配方";
+  el("modes").textContent="仅残差 "+(6-native-reset)+" 槽　复位 "+reset+" 槽　标签图 24 / 24";
+  el("hash").textContent=result.sha256;
+  el("panel").hidden=false;
+  el("guide").hidden=true;
+}
+let current=0;
+function reset() {
+  current++;
+  el("file").value="";
+  el("clear").hidden=true;
+  el("rows").replaceChildren();
+  el("status").textContent=el("hash").textContent=el("summary").textContent=el("modes").textContent="";
+  el("status").className="";
+  el("tip").textContent="选择最终导出的文件，检查修订号、配方、残差和 24 张标签图。";
+  el("fileName").textContent="把 A7CR6.BIN 拖到这里";
+  el("guide").hidden=false;
+  el("panel").hidden=true;
+}
+async function loadFile(files) {
+  const filesCopy=Array.from(files);
+  reset();
+  const token=current;
+  el("clear").hidden=false;
+  try {
+    requireValue(filesCopy.length===1,"每次请选择一个 BIN 文件。");
+    const file=filesCopy[0];
+    el("fileName").textContent=file.name;
+    el("tip").textContent=file.size.toLocaleString("en-US")+" 字节 · 正在校验";
+    requireValue(file.size<=FILE_SIZE,"文件过大。请检查导出的 A7CR6.BIN，不要选择工程文件或 DAT。");
+    const result=await inspectR2(new Uint8Array(await file.arrayBuffer()));
+    if (token!==current) return;
+    show(result);
+    el("tip").textContent="191,452 字节 · 已核对整包摘要、原生参数、残差和标签图";
+    el("status").textContent="";
+    el("panel").setAttribute("aria-live","polite");
+  } catch(error) {
+    if (token!==current) return;
+    el("panel").hidden=true;
+    el("guide").hidden=false;
+    el("tip").textContent="未通过 2.53-R2 文件检查";
+    el("status").className="error";
+    el("status").textContent=error.message;
+  }
+}
+el("pick").onclick=()=>el("file").click();
+el("clear").onclick=reset;
+el("file").onchange=e=>{if(e.target.files.length) loadFile(e.target.files);};
+for (const name of ["dragover","drop"]) window.addEventListener(name,e=>e.preventDefault());
+el("drop").ondragover=()=>el("drop").classList.add("over");
+el("drop").ondragleave=()=>el("drop").classList.remove("over");
+el("drop").ondrop=e=>{
+  e.preventDefault();
+  el("drop").classList.remove("over");
+  loadFile(e.dataTransfer.files);
+};
+</script>
+</body>
+</html>
