@@ -329,7 +329,10 @@ def test_restart_while_native_read_or_write_owns_publication(source):
 
 
 def test_restart_during_real_workers_and_whole_recovery(source, monkeypatch):
-    j = JointFrames(*source)
+    exercise_worker_restarts(JointFrames(*source), monkeypatch)
+
+
+def exercise_worker_restarts(j, monkeypatch):
     m = j.machine
     receive = m.receive
     paused = []

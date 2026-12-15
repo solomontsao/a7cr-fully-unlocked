@@ -129,3 +129,74 @@ def test_cp_rejects_empty_or_foreign_pack_despite_valid_old_mirror(studio):
                 m.u.mem_write(out, b'\xa5'*24)
                 assert m.call(policy.entry, out, slot, count=12000000) == INVALID
                 assert m.u.mem_read(out, 24) == bytes(24)
+
+
+def test_repeated_initialization_in_both_workers_including_recovery(studio, monkeypatch):
+    from test_native_cp_hot_init import exercise_worker_restarts
+    linked, inputs = studio
+    exercise_worker_restarts(JointFrames(*linked, **inputs), monkeypatch)
+
+
+def test_alternate_domains_retire_only_the_touched_frame_until_final_release(studio):
+    """Changing back one pointer or repeating the colour slice is insufficient."""
+    from test_native_cp_publication_ack import exercise_alternates
+    from test_native_cp_hot_init import check_restart
+    from tools.native_recipe.cp_frame_pool_probe import BUFFER, TAIL, OLD_STRIDE
+    from tools.native_recipe.cp_joint_frames_probe import DST, OWNER, MODE
+    from tools.native_recipe.cp_publication_ack_probe import PRIMARY, HANDLE, TARGETS
+    linked, inputs = studio
+    j = JointFrames(*linked, **inputs)
+    checked = []
+
+    def verify(j, frame, pointer, epoch, observer):
+        m, pool, k = j.machine, j.pool, j.machine.kernel
+        link = TAIL + (frame-BUFFER)//OLD_STRIDE*4
+        marked = m.read32(link)
+        assert 1 <= (marked & 0x7fffffff) <= 56 and marked >> 31
+        count = m.read32(pointer-12)
+        assert count >= 3  # the bank, main frame, and this alternate
+        assert pool.call('nf_frame_epoch', frame+DST) == 0
+
+        def refused():
+            observer.consumers.clear()
+            observer.transfers.clear()
+            m.u.mem_write(frame+0x14af, b'\x01'+bytes(72))
+            m.u.mem_write(frame+0x14f7, b'\x00')
+            m.write32(frame+0x930, HANDLE)
+            m.write32(HANDLE+0x184, TARGETS[0])
+            k.call(PRIMARY, frame, 6)
+            assert bytes(m.u.mem_read(frame+0x14f7, 1)) == b'\x01'
+            assert not observer.consumers and not observer.transfers
+            assert m.read32(link) == marked and m.read32(pointer-12) == count
+            assert not pool.call('nf_frame_epoch', frame+DST)
+            j.verify_retained()
+
+        refused()
+        check_restart(j)
+        m.write32(frame+0x33f4, pointer)
+        refused()
+        k.call(0x749C94, frame+DST, OWNER, MODE, 0)
+        refused()
+        pool.call(0x473F68, frame)
+        pool.call(0x47400C, frame)
+        assert m.read32(frame+4) == 1
+        refused()
+        pool.call(0x47400C, frame)
+        assert m.read32(link) == 0 and m.read32(pointer-12) == count-1
+        fresh = pool.factory()
+        assert fresh == frame and m.read32(link) == 0
+        assert m.read32(pointer-12) == count-1
+        k.call(0x749C94, fresh+DST, OWNER, MODE, 0)
+        assert pool.call('nf_frame_epoch', fresh+DST) == epoch
+        assert m.read32(link) == (marked & 0x7fffffff)
+        assert pool.payload(fresh) == j.frames[0][2]
+        assert m.call(j.publication['np_frame_ready'], fresh+0x14af) == 1
+        assert m.call(j.publication['np_read_end']) == 1
+        assert m.read32(pointer-12) == count
+        pool.call(0x47400C, fresh)
+        assert not m.read32(link) and m.read32(pointer-12) == count-1
+        j.verify_retained()
+        checked.append(epoch)
+
+    exercise_alternates(linked, j, slot=4, check_retired=verify)
+    assert checked == [1]*5

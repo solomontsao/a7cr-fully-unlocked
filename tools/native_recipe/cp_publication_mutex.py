@@ -157,10 +157,19 @@ def build_workspace(frame_pool,publication):
     # reader, covering the entire alternate builder and uploader under NX.
     # 0 = both acquired, 1 = immutable legacy bypass, 2 = ordinary refusal.
     # A refused stale frame or busy writer never poisons a later frame.
+    retire = frame_pool.entries.get('nf_frame_alternate')
+    # A managed frame cannot be reused for main colour after an alternate
+    # builder, even when a later copy reinstates a matching residual pointer.
+    # Mark under both leases, before any builder stores. On failure balance
+    # the NP lease here. The outer caller balances NX on normal refusal.
+    reserve = [] if retire is None else [
+        'mov r0,r4',f'bl {retire}','cbnz r0,reserved',
+        f'bl {publication["np_read_end"]}','b refuse','reserved:',
+    ]
     append('nx_alternate_begin',[
         'push {r4,lr}','mov r4,r0',f'bl {entries["nx_begin"]}','cbnz r0,done',
         'movw r1,#0x19cd','subs r0,r4,r1','blo refuse',
-        f'bl {publication["np_frame_ready"]}','cbz r0,refuse',
+        f'bl {publication["np_frame_ready"]}','cbz r0,refuse',*reserve,
         'movs r0,#0','done:','pop {r4,pc}',
         'refuse:','movs r0,#2','pop {r4,pc}',
     ])

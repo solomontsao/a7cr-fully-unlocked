@@ -42,7 +42,7 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
     source = recovery = frame_pool = None
     if frames:
         from .cp_frame_pool import build_frame_pool, probe_patches
-        frame_pool = build_frame_pool()
+        frame_pool = build_frame_pool(sd253_r2=sd253_r2)
         schedule = True
     if schedule:
         from .cp_workers_schedule import build_schedule_images, source_adapter_patches

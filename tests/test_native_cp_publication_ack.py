@@ -54,14 +54,18 @@ def test_active_queued_and_direct_video_readers_across_rollback(source):
 
 def test_active_alternate_builder_pairs_do_not_claim_primary_receipts(source):
     """The five serialized pairs use native domains, not domain-zero snapshots."""
-    from tools.native_recipe.cp_joint_frames_probe import JointFrames,DST,OWNER,MODE
+    from tools.native_recipe.cp_joint_frames_probe import JointFrames
+    exercise_alternates(source, JointFrames(*source))
+
+
+def exercise_alternates(source, j, *, slot=0, check_retired=None):
+    from tools.native_recipe.cp_joint_frames_probe import DST,OWNER,MODE
     from tools.native_recipe.cp_publication_ack_probe import HANDLE,configure
     from tools.native_recipe.cp_workers_services import BUFFER_VIRTUAL
-    j=JointFrames(*source)
     m=j.machine
     a,u,k=m.a,m.u,m.kernel
     j.pool.call(0xADB6A2)
-    j.generation(0,drain=True)
+    j.generation(slot,drain=True)
     _,epoch,_,_=configure(j)
     o=TransferObserver(k,source[1].images['ack'])
     m.call(0x86D6BC,0x164EB20)
@@ -69,7 +73,8 @@ def test_active_alternate_builder_pairs_do_not_claim_primary_receipts(source):
         f=j.pool.factory()
         k.call(0x749C94,f+DST,OWNER,MODE,0)
         assert j.pool.call('nf_frame_epoch',f+DST)==epoch
-        k.put(f+0x120,249)
+        k.put(f+0x120,249+slot)
+        pointer=k.read32(f+0x33F4)
         k.put(f+0x5A28,0x303C0000);k.put(f+0x5A2C,0x303C1000)
         for n in range(4):k.put(f+0xBF8+n*4,HANDLE+n*0x1000)
         for n,target in enumerate(TARGETS[:2]):k.put(HANDLE+0x184+n*0x2000,target)
@@ -90,6 +95,8 @@ def test_active_alternate_builder_pairs_do_not_claim_primary_receipts(source):
             assert row['payload']==payload and row['ticket']==0
             o.assert_success(bytes(u.mem_read(payload,1620)),TARGETS[n],index=n)
             assert not k.read32(ACK+12*n)
+        if check_retired is not None:
+            check_retired(j, f, pointer, epoch, o)
 
 
 class Receiver:

@@ -44,7 +44,10 @@ class FramePoolImage:
     source_sha256: str
 
 
-def build_frame_pool():
+def build_frame_pool(*, sd253_r2=False):
+    if type(sd253_r2) is not bool:
+        raise TypeError('sd253_r2 must be a boolean')
+    defines = ['-DNR_SD253_R2=1'] if sd253_r2 else []
     from elftools.elf.elffile import ELFFile
     source=Path(__file__).with_suffix('.c')
     zig=[sys.executable,'-m','ziglang']
@@ -59,7 +62,7 @@ def build_frame_pool():
             '-Oz','-g','-fno-lto','-fno-pic','-fno-pie','-ffreestanding','-fno-builtin',
             '-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables',
             '-nostdlib','-Wl,--no-undefined','-Wl,--build-id=none','-Wl,--entry=nf_pool_open',
-            '-Wl,--script='+str(linker),str(source),'-o',str(out)],check=True)
+            '-Wl,--script='+str(linker),*defines,str(source),'-o',str(out)],check=True)
         with out.open('rb') as stream:
             elf=ELFFile(stream);section=elf.get_section_by_name('.code');code=section.data()
             names={'nf_pool_open','nf_pool_close','nf_pool_ready','nf_frame_copy','nf_frame_alloc',
@@ -67,6 +70,8 @@ def build_frame_pool():
                    'nf_expanded_bound','nf_expanded_close','nf_admission_ready',
                    'nf_native_refresh','nf_custom_refresh','nf_frame_free','nf_snapshot_available',
                    'nf_worker_capture'}
+            if sd253_r2:
+                names.add('nf_frame_alternate')
             entries={s.name:s['st_value']&~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
                      if s.name in names}
             if (elf.header['e_machine']!='EM_ARM' or section['sh_addr']!=CODE_VA
