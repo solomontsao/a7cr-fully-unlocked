@@ -1,0 +1,146 @@
+{
+  "schema": "a7cr-offline-six-slot-r2/1",
+  "ok": true,
+  "studio": "1.1.0-rc3",
+  "source_release": "bin-studio-v1.1.0-rc3",
+  "source_zip_sha256": "7eb75963097c8b9d53b5faf2543dfe57dfef46f03e8920ece4056c2b2a3b40c8",
+  "source_commit": "c5f7a6005c05de6b303a0288039f427de999debb",
+  "bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+  "project_sha256": "78867557a8b62797f0bb206bef1c254072d4e722bcf29c4e2f177cc413a3ec8a",
+  "format_version": 8,
+  "native_contract": 2,
+  "active_mask": 63,
+  "file_bytes": 191452,
+  "abi_sha256": "14a07bcd09b582859145db5219b701ee01c43c3dc83fae6224e1db9a87e65b44",
+  "original_assets_sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+  "embedded_v7_byte_identical": true,
+  "all_icon_payloads_verified": 24,
+  "slots": [
+    {
+      "slot": 1,
+      "name": "Hasselblad X1D II",
+      "code": "X1D",
+      "views": 4,
+      "nonzero_coefficients": 980,
+      "table_sha256": "bf52ee0bd47d0642b6b1480810f7a7a29a0fb49cc74bb852bb039bf870b1b6bf"
+    },
+    {
+      "slot": 2,
+      "name": "Kodak 5207 Standard Pro-S",
+      "code": "5207",
+      "views": 4,
+      "nonzero_coefficients": 750,
+      "table_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531"
+    },
+    {
+      "slot": 3,
+      "name": "LL Teal",
+      "code": "TEL",
+      "views": 4,
+      "nonzero_coefficients": 1200,
+      "table_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47"
+    },
+    {
+      "slot": 4,
+      "name": "Leica M9 Standard",
+      "code": "M9",
+      "views": 4,
+      "nonzero_coefficients": 1181,
+      "table_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6"
+    },
+    {
+      "slot": 5,
+      "name": "CLASSIC Neg. (GFX100S II)",
+      "code": "NC",
+      "views": 4,
+      "nonzero_coefficients": 1197,
+      "table_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3"
+    },
+    {
+      "slot": 6,
+      "name": "Ricoh Negative",
+      "code": "RN",
+      "views": 4,
+      "nonzero_coefficients": 1195,
+      "table_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c"
+    }
+  ],
+  "distinct_recipes": 1,
+  "distinct_residuals": 6,
+  "shared_recipe_parameter": 0,
+  "per_recipe_integer_counts": {
+    "gamma": 1806,
+    "matrix": 288,
+    "cc1": 24
+  },
+  "recipe_source": "docs/examples/recipe-v8-r2.json",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "firmware_acceptance": false,
+  "native_joint_fit": false,
+  "measured_color_accuracy": false,
+  "studio_cli_checks": {
+    "default_v8_revision": 1,
+    "default_native_mask": 0,
+    "explicit_profile21_revision": 3,
+    "direct_r3_to_r2_migration_rejected": true,
+    "plain_recipe_import_zeroes_residual": true,
+    "full_slot_import_restores_residual": true,
+    "full_slot_import_preserves_all_original_icon_bytes": false,
+    "zero_strength": {
+      "revision": 2,
+      "active_mask": 0,
+      "residual_nonzero_slots": 0,
+      "project_retained_bases": 6,
+      "active_slots": 0,
+      "project_strength_restore_byte_exact": true
+    },
+    "clear_all_native_recipes": {
+      "revision": 2,
+      "active_mask": 0,
+      "residual_nonzero_slots": 6
+    },
+    "conversions": [
+      {
+        "input": "appearance-look-tone.dcp",
+        "input_sha256": "5b16ac35ff901f569c1e9c7b33d47ac74fc25ba31b8f4c8bddc6fd224af275e1",
+        "slot": 5,
+        "resulting_grid_sha256": "9485d929b94da88aa4efe59b3156f6c8a942036e177e193d483da413ca666e11",
+        "normal_conversion_from_fresh_v8": {
+          "revision": 1,
+          "active_mask": 0
+        },
+        "explicit_migration_of_that_project": {
+          "revision": 2,
+          "active_mask": 0
+        },
+        "normal_conversion_from_example": {
+          "revision": 2,
+          "active_mask": 47
+        },
+        "joint_fit_rejected_without_output": true,
+        "joint_fit_error_type": "NativeModelUnavailable"
+      },
+      {
+        "input": "mild-warm.cube",
+        "input_sha256": "1d43eb32be654c70622a4192a65604a4c8ca91a906ea7347c933ccaeede07dc6",
+        "slot": 5,
+        "resulting_grid_sha256": "63db8aa4ef9469c1c0150a72da4e84eacd240391dcaf357044073111e8723eb7",
+        "normal_conversion_from_fresh_v8": {
+          "revision": 1,
+          "active_mask": 0
+        },
+        "explicit_migration_of_that_project": {
+          "revision": 2,
+          "active_mask": 0
+        },
+        "normal_conversion_from_example": {
+          "revision": 2,
+          "active_mask": 47
+        },
+        "joint_fit_rejected_without_output": true,
+        "joint_fit_error_type": "NativeModelUnavailable"
+      }
+    ]
+  }
+}

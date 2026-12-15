@@ -1,0 +1,73 @@
+{
+  "compiler": "zig 0.13.0",
+  "host": "Darwin",
+  "machine": "arm64",
+  "entry": "0x3e96000",
+  "cave_end": "0x3e9e000",
+  "code_bytes": 31640,
+  "code_sha256": "528b6b454843e529da69721af6a7a7f167e0758a1bf7d5c0b710e0a0c8563b6f",
+  "symbols": {
+    "a7cr_sync_entry": "0x3e96000",
+    "a7cr_sync_start": "0x3e9720c",
+    "a7cr_languages": "0x3e9d070",
+    "a7cr_startup_state": "0x98a1f00",
+    "a7cr_once": "0x98a1f00"
+  },
+  "camera_io": false,
+  "native_transaction": {
+    "journal_version": 3,
+    "targets": 71,
+    "cp_snapshot_offset": 32768,
+    "cp_snapshot_bytes": 78464,
+    "pack_offset": 40960,
+    "pack_bytes": 70272,
+    "capability_offset": 111360,
+    "capability_bytes": 64,
+    "native_contracts": [
+      2
+    ],
+    "accepted_v8_revisions_by_capability": {
+      "1": [],
+      "2": [
+        2
+      ],
+      "3": []
+    },
+    "capability_package_contract_must_match": true,
+    "exact_match_exceptions": [],
+    "absolute_capability_legacy_input_clears_entire_pack": false,
+    "requires_independent_complete_consumer_installation": true,
+    "consumer_installation_proven_by_this_build": false,
+    "diagnostic_schema": 3,
+    "runtime_activation_verified": false,
+    "accepted_bin_versions": [
+      8
+    ],
+    "recovery_journal_versions": [
+      2,
+      3
+    ],
+    "recovery_precedes_new_admission": true
+  },
+  "startup_state": {
+    "address": "0x98a1f00",
+    "bytes": 256,
+    "allocation": "2.52 explicit RW PT_LOAD zero-filled extension"
+  },
+  "sources": {
+    "sync_core.c": "16b540e281e6be8c56401f94cfa5d2d8fa1a08d0910f2974f25482b1ad5c188c",
+    "sync_native.c": "b5a23e102815599520428f09a6368ad6644145714d451bb82cad979a58a8ec95",
+    "sync_native_pack.c": "8c115748f32a3dc894d827a813c8ff36facf0cc7a8c9de26f61983595a3891a7",
+    "sync_worker.c": "ef85494a6dc3d76442ebde1b584f087809ff95034916cf68c74bf3d78ad89797",
+    "sync_factory.c": "556c21d58a695eb4667e65da51fd5e9fdbc20a492c0ead8532b75dca4b7e9ecd",
+    "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+    "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb"
+  },
+  "sd260": true,
+  "diagnostics": {
+    "firmware_version": "2.60",
+    "firmware_bcd": "0x00000260",
+    "startup_schema": 1,
+    "sd_schema": 3
+  }
+}

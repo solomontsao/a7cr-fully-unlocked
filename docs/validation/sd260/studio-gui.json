@@ -1,0 +1,66 @@
+{
+  "schema": "a7cr-sd260-source-gui/1",
+  "studio": "1.1.0-rc3",
+  "host": "Darwin",
+  "machine": "arm64",
+  "qt": "6.12.1",
+  "platform": "offscreen",
+  "source_zip_sha256": "7eb75963097c8b9d53b5faf2543dfe57dfef46f03e8920ece4056c2b2a3b40c8",
+  "project_sha256": "78867557a8b62797f0bb206bef1c254072d4e722bcf29c4e2f177cc413a3ec8a",
+  "exports": [
+    {
+      "step": "original",
+      "native_contract": 2,
+      "active_mask": 63,
+      "sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+      "matches_reference": true
+    },
+    {
+      "step": "reset",
+      "native_contract": 2,
+      "active_mask": 0,
+      "sha256": "30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e",
+      "matches_reference": true
+    },
+    {
+      "step": "reset-reopened",
+      "native_contract": 2,
+      "active_mask": 0,
+      "sha256": "30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e",
+      "matches_reference": true
+    },
+    {
+      "step": "restore",
+      "native_contract": 2,
+      "active_mask": 63,
+      "sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+      "matches_reference": true
+    },
+    {
+      "step": "enable-21",
+      "native_contract": 3,
+      "active_mask": 63,
+      "sha256": "d5e8f25617f300f41af01f9f69f8305a14902c9732c1aad408af7eb1b29bf62c",
+      "matches_reference": false
+    },
+    {
+      "step": "fresh-v8",
+      "native_contract": 1,
+      "active_mask": 0,
+      "sha256": "10459a76405f0d7f1c31dfcb74d53a4fb8bc57275f03bec8072fa32021d71d2f",
+      "matches_reference": false
+    },
+    {
+      "step": "migrated",
+      "native_contract": 2,
+      "active_mask": 0,
+      "sha256": "c84435c26110c7f1f7e46212cef8f629253165427735a4cb715cfe8e32991e43",
+      "matches_reference": false
+    }
+  ],
+  "file_dialogs_simulated": true,
+  "confirmations_simulated": true,
+  "packaged_gui": false,
+  "camera_io": false,
+  "passed": true
+}

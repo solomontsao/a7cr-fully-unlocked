@@ -1,5 +1,7 @@
 # 原生配方＋残差 SD BIN：交付状态与验收边界
 
+> [2.60 当前目标](FIRMWARE-2.60.zh-CN.md)仅接收 v8 revision 2。下文跨版本兼容表、参数 21 的 revision 3 实验及旧 BIN 切换均保留作历史对照。R2 专项结果见[交叉验收记录](validation/sd260/README.md)。尚未发布可刷的 2.60 DAT。
+
 **当前可下载 BIN Studio 1.1.0-rc3。已发布的 2.53 DAT 继续使用 v6/v7，v8 仅供桌面制作和离线回放。** DCP/CUBE 的联合优化内核仍需 A7CR 实测标定。真机验收留待连接相机后进行。
 
 [当前固件运行、恢复与双平台验收](NATIVE-RUNTIME.zh-CN.md)记录了共用代次、原始 worker、跨队列收集、帧持有与重算。早期[组件检查点](NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)及下文 c9、RC1 数据仅对应当时的源码。

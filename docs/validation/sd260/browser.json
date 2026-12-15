@@ -1,0 +1,131 @@
+{
+  "scope": "offline file reader",
+  "browser": "158.0.8127.108",
+  "cases": [
+    {
+      "case": "six",
+      "accepted": true
+    },
+    {
+      "case": "reset",
+      "accepted": true
+    },
+    {
+      "case": "mixed",
+      "accepted": true
+    },
+    {
+      "case": "all-residual",
+      "accepted": true
+    },
+    {
+      "case": "old-six",
+      "accepted": false
+    },
+    {
+      "case": "old-seven",
+      "accepted": false
+    },
+    {
+      "case": "project",
+      "accepted": false
+    },
+    {
+      "case": "revision-one",
+      "accepted": false
+    },
+    {
+      "case": "revision-three",
+      "accepted": false
+    },
+    {
+      "case": "short",
+      "accepted": false
+    },
+    {
+      "case": "trailing",
+      "accepted": false
+    },
+    {
+      "case": "empty",
+      "accepted": false
+    },
+    {
+      "case": "digest",
+      "accepted": false
+    },
+    {
+      "case": "mixed-revisions",
+      "accepted": false
+    },
+    {
+      "case": "unknown-revision",
+      "accepted": false
+    },
+    {
+      "case": "flags",
+      "accepted": false
+    },
+    {
+      "case": "reserved",
+      "accepted": false
+    },
+    {
+      "case": "padding",
+      "accepted": false
+    },
+    {
+      "case": "template",
+      "accepted": false
+    },
+    {
+      "case": "basis",
+      "accepted": false
+    },
+    {
+      "case": "gamma",
+      "accepted": false
+    },
+    {
+      "case": "cc1",
+      "accepted": false
+    },
+    {
+      "case": "record-tail",
+      "accepted": false
+    },
+    {
+      "case": "residual",
+      "accepted": false
+    },
+    {
+      "case": "image",
+      "accepted": false
+    },
+    {
+      "case": "name",
+      "accepted": false
+    },
+    {
+      "case": "record-abi",
+      "accepted": false
+    },
+    {
+      "case": "matrix-delta",
+      "accepted": false
+    },
+    {
+      "case": "icon-code",
+      "accepted": false
+    },
+    {
+      "case": "compressed-icon",
+      "accepted": false
+    }
+  ],
+  "matches_python": true,
+  "network_requests": 0,
+  "camera_io": false,
+  "page_sha256": "fc35824701acc38a915e28aca656b6e73bec25973fcfda22563956868bc19c65",
+  "installable": false
+}

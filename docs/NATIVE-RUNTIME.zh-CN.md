@@ -1,10 +1,12 @@
 # A7CR 六槽原生配方的运行、恢复与验收
 
+> [2.60 当前目标](FIRMWARE-2.60.zh-CN.md)仅接收 v8 revision 2。下文跨版本兼容表、参数 21 的 revision 3 实验及旧 BIN 切换均保留作历史对照。R2 专项结果见[交叉验收记录](validation/sd260/README.md)。尚未发布可刷的 2.60 DAT。
+
 **给正在使用 2.53 的用户**　请继续导出 v7 或 v6。BIN Studio RC3 支持在电脑上制作和迁移 v8，2.53 及更早的机身固件均无法加载 v8。没有通过运行时验收的 DAT 时，请保留原卡、机身版本和可用的旧 BIN。本文的固件测试在电脑上运行，不会连接相机。
 
 [工具下载](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) · [桌面安装及六槽制作](BIN-STUDIO.zh-CN.md) · [v8 迁移](NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [2.53 旧卡使用步骤](FIRMWARE-2.53-SD.zh-CN.md)
 
-**本轮结果**　[候选 54a8dc4](https://github.com/solomontsao/a7cr-fully-unlocked/commit/54a8dc4807b90de6f465db12f32a321d96f77925)的 revision 3 在指定参数 21 输入上完成四个阶段的同代计算、收集、帧保留和 CPU 上传。收集前改变 CC1，故障代不会生效，下一代会重新计算整套原生结果。参数 0 继续使用原来的路径。以下区分已通过的[离线验收](validation/native-runtime-r3/README.md)、早期反例和机身待验项目。
+**此前 revision 3 的对照结果**　[候选 54a8dc4](https://github.com/solomontsao/a7cr-fully-unlocked/commit/54a8dc4807b90de6f465db12f32a321d96f77925)的 revision 3 在指定参数 21 输入上完成四个阶段的同代计算、收集、帧保留和 CPU 上传。收集前改变 CC1，故障代不会生效，下一代会重新计算整套原生结果。参数 0 继续使用原来的路径。以下区分已通过的[离线验收](validation/native-runtime-r3/README.md)、早期反例和机身待验项目。
 
 | 使用场景 | 本轮可核对的结果 |
 | --- | --- |

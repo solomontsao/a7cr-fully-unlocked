@@ -1,15 +1,20 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-**原生配方开发补充：** [BIN Studio 1.1.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc1) 新增 v8 离线文件制作、原生槽位项目和联合优化内核，桌面构建源码固定为 `c9b0e8baebdc907a60d23b97a59d4b7501f0ce97`。当前 2.53 及以前已发布固件不支持 v8；共同 CP 生产者、统一生效与整套回退、A7CR 像素模型仍须完成。继续该项开发时先读 [交付状态](NATIVE-SD-BIN-STATUS.zh-CN.md)、[原生 SD BIN 说明](NATIVE-SD-BIN.zh-CN.md)、[1.1 工具操作](BIN-STUDIO.zh-CN.md) 和 [格式契约](../tools/native_recipe/FORMAT.md)。`main` 后续 Gamma/调度研究不属于该桌面包源码。不要把下文旧版本的验收数字、安装步骤或下载包当作 v8 新固件验收。
+## 新版 2.60 的独立任务
 
-继续新版原生配方研究时可附加以下任务段；下文 Firmware Studio 的设备操作仍是独立任务：
+[配套说明](FIRMWARE-2.60.zh-CN.md) · [验收记录](validation/sd260/README.md) · [BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)
 
 ```text
-继续 A7CR 原生配方＋残差 SD BIN 开发。先读取 docs/NATIVE-SD-BIN-STATUS.zh-CN.md 与 research/native-bin/README.md，核对实际分支、来源、构建与全部未闭合项。桌面1.1.0-rc1候选固定c9b0e8baebdc907a60d23b97a59d4b7501f0ce97、原生run48932767329；它支持离线v8和旧v6/v7，不包含v8 DAT。逐个核对同版PUBLICATION、SHA256SUMS和三份review，不用后续main冒称原包源码。
-并行审查格式/AP恢复、CP异步生命周期与共同提交、Mac/Windows编辑和拟合，并交叉验收。先读docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md与research/native-bin/firmware/README.md；使用scripts/verify_native_firmware.py在本机复跑固定源CP全部组件测试，拒绝跳过和测试期间源码变化，不照抄旧PASS。现有cp_bundle已共同链接实际组件，但installable=false；绝对消费者、独立Gamma默认表、实际代次队列和残差/收集前适配不能等同完整runtime。Gamma、CC1、矩阵与残差必须属于同一有效代次并统一提交或完整原生回退；busy=0、入队返回、prepared旧标志和token撤销均不能当作整套成功。不得安装合成能力描述符或用成功桩代替真实worker。先完成真实nc_begin挂接、完整worker/强制原生重排、不同producer/collector队列与全部reader入口的排他；核对旧v8 ABI中basis equality与新绝对消费者的语义迁移，再构建新DAT。
-现有DCP/CUBE网格转换可继续用；原生联合拟合必须有经过审查的A7CR像素模型、阶段证据、配对标定与独立留出样本。模型缺失时保留明确不可用状态，不能以旧网格或合成模型冒充。保持旧BIN兼容，记录源码测试、真实OS包执行、指令回放及相机结果的不同范围。
-相机与物理SD读写、安装、实拍与完整原厂恢复等待我连接后安排。当前先完成有证据支持的离线开发、测试、真实平台打包、文档与明确授权范围内的仓库发布；缺乏必要输入时说明具体缺口并保存可继续的代码和证据。
+在 Mac 或 Windows 上复现 solomontsao/a7cr-fully-unlocked 的 2.60 离线工作。先读 docs/FIRMWARE-2.60.zh-CN.md 与 docs/validation/sd260/README.md。区分已发布的 firmware-v2.53 和尚未发布 DAT 的 2.60。只做离线操作，不连接机身或操作物理 SD 卡。
+
+升级前先用 BIN Studio 1.1.0-rc3 制作新的 v8 revision 2 BIN。工具发布源码为 c5f7a6005c05de6b303a0288039f427de999debb。复现时用 Python 3.12 在仓库根执行 python -I -B -S scripts/make_sd_260_example.py --output R2-example，输出到新目录。用 python -I -B -S scripts/check_sd_260.py R2-example/A7CR6.BIN --require-all-native 核对最终文件。逐槽说明原生记录、残差、四种图标和 0% 复位。不要只看 v8 或字节数。不要启用参数 21 选项，它会产生 revision 3。
+
+固件组件仅使用 sd260=True，CP 同时要求 frames=True。核对启动记录版本 2.60（schema 1）与 SD 诊断版本 2.60（schema 3），核对拒绝旧文件和其他修订时不写新事务，历史日志能先行恢复。按交叉验收记录复跑完整测试。检查参数 0 与 21、两工作队列、热重启和备用显影后的帧寿命。参数 21 在 R2 下仍回退原生。不能把模拟能力、CPU 回执或普通 DCP/CUBE 残差转换记作机身四阶段生效。报告实际软件与硬件边界，保留原发布版及其附件。
 ```
+
+## 原发布版与 Firmware Studio 的历史复现
+
+下方有关 2.53、制卡及 v6/v7 的步骤仅对应原发布版，不能用于 R2 工程。
 
 复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。后附 2.53 的检查、制作、离线重建和真机待验收要求。
 

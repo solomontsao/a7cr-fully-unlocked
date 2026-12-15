@@ -10,17 +10,25 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [逐项定位与修复说明](docs/RC4-FIELD-REPORT.zh-CN.md) · [本版软件验收](docs/RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动安装](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
+## 准备新版 2.60 的滤镜文件
+
+**升级 2.60 前，建议先在电脑上用 BIN Studio 1.1.0-rc3 重新制作并检查 v8 revision 2 的 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
+
+[离线准备包](docs/examples/sd260/A7CR-2.60-offline-kit.zip) · [两平台使用说明](docs/FIRMWARE-2.60.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [交叉验收](docs/validation/sd260/README.md)
+
+**尚无可刷的 2.60 DAT。** 已发布的 [firmware-v2.53](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53) 仍使用 v6/v7。请保留原卡。六槽在颜色参数 0 下通过离线联测，参数 21 下均会恢复为整套原生。备用显影后的帧已限制复用，真实视频路径和 ISP 生效仍待核对。
+
 ## BIN Studio：制作自己的六槽滤镜
 
 **[下载 A7CR BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [v8 迁移指南](docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
 
-独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。推荐配合 2.53 研究固件，制卡、冷启动与视频待验收步骤见同版指南。
+独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。给原发布版 2.53 使用时选择 v7 或 v6。准备 2.60 时从上方六槽项目另存副本，再导出 v8 revision 2。
 
 现有 DCP/CUBE 转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 是独立制作工具，不刷写固件；硬件效果验收仍待连接相机完成。
 
 1.1.0-rc3 提供 macOS 14+ Apple Silicon DMG、Windows x64 便携 ZIP 与安装 EXE、源码和验证附件。[同一源码](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c5f7a6005c05de6b303a0288039f427de999debb)在[两平台](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49470044596)各通过 315 项测试。Mac、Windows 便携版和安装版各通过 25 项打包后界面检查。Mac 使用临时签名，未经 Apple 公证。Windows 包未签名。请核对[九项附件与摘要](docs/validation/bin-studio/1.1.0-rc3/published-assets.json)。
 
-## 原生配方 + 残差 SD BIN：开发进度
+## 原生配方与残差 SD BIN 的历史研究
 
 [运行、恢复与双平台验收](docs/NATIVE-RUNTIME.zh-CN.md) · [版本记录](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [开发说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
@@ -36,7 +44,7 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 联合优化内核已实现，原生 DCP/CUBE 自动拟合与照片预览仍需经验证的 A7CR 全阶段像素模型。当前界面不会把旧网格转换显示成原生联合拟合。源码测试、原生安装包验收、固件指令回放与真实机身验收分别记录；真机验收待连接相机后进行。
 
-## 2.53：自定义滤镜视频 LUT 上传时序修复
+## 已发布的 2.53（v6/v7）自定义滤镜视频 LUT 上传时序修复
 
 **[下载 2.53 固件与配套工具](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53)** · **[完整 Mac / Windows 使用说明](docs/FIRMWARE-2.53-SD.zh-CN.md)** · [视频问题与上游对照](research/sd-lut/2.53/VIDEO-ANALYSIS.zh-CN.md) · [发布验收记录](docs/FIRMWARE-2.53-VALIDATION.zh-CN.md)
 

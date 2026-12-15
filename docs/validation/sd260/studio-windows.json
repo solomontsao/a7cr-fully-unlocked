@@ -1,0 +1,39 @@
+{
+  "schema": "a7cr-sd260-packaged-cli/1",
+  "passed": true,
+  "host": "Windows",
+  "machine": "amd64",
+  "asset": "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-portable.zip",
+  "asset_sha256": "818995ae9263200d75342091b96df3e5598962ec3cd34ea4974757a1e5f45980",
+  "project_sha256": "78867557a8b62797f0bb206bef1c254072d4e722bcf29c4e2f177cc413a3ec8a",
+  "exports": [
+    {
+      "step": "original",
+      "sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+      "native_contract": 2,
+      "active_mask": 63,
+      "full_reset": false
+    },
+    {
+      "step": "reset",
+      "sha256": "30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e",
+      "native_contract": 2,
+      "active_mask": 0,
+      "full_reset": true
+    },
+    {
+      "step": "restore",
+      "sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+      "native_contract": 2,
+      "active_mask": 63,
+      "full_reset": false
+    }
+  ],
+  "operations": 19,
+  "cli": true,
+  "gui": false,
+  "camera_io": false,
+  "dat_built": false,
+  "installable": false,
+  "studio": "1.1.0-rc3"
+}

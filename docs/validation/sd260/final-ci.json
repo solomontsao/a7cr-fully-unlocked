@@ -1,0 +1,101 @@
+{
+  "camera_io": false,
+  "common": {
+    "ap_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+    "case_count": 839,
+    "case_ids_sha256": "d4b77188ab1dbfca3db1641b163de0d7da0891ad76be3227c49439246ad3226f",
+    "commit": "1719a5ea49decbd4289b4f9ecde51606d0eba1a5",
+    "component_code_sha256": {
+      "absolute": "4cd7364b598905b8adced56a9083f5a5d0fc7e9701aadd34cbba52e044398db2",
+      "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+      "commit": "da21b9c197318f2e4b3950be36ddecf392d51b2b1703b728f648eefd04907ebf",
+      "frame_pool": "1576b2e97e373127dd76d36631104736cb9b052be88bf11510759c3d303c321b",
+      "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+      "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+      "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+      "policy": "222edec06109b6b831f301ee761566736d585e6fe85c38c24803756a20050857",
+      "publication": "071a0b82ad841f9276986c502e16c4bb90fb3e57438019b18a62d83d94088ca0",
+      "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+      "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+      "runtime": "a3df1d0014ad195941ba225c6bd2f12dd0f9e2fd239d8da45668a61aef63f3e1",
+      "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+      "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+      "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+      "workspace": "1d15a9f779dd5644133f8805ccdc4b7ff2d8483d87b10ef3fb18caa8d8cc9713"
+    },
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "dat_sha256": "27b037f52d113d32f23a397dbaf7f063a4fbde7f79c781f73b4582021e22dadd",
+    "dependencies": {
+      "capstone": "5.0.6",
+      "pyelftools": "0.32",
+      "pytest": "9.2.0",
+      "unicorn": "2.1.4",
+      "ziglang": "0.13.0"
+    },
+    "diagnostics": {
+      "firmware_bcd": "0x00000260",
+      "firmware_version": "2.60",
+      "sd_schema": 3,
+      "startup_schema": 1
+    },
+    "input_json_sha256": "ce4f05ff2128c99b7f372db91040bcd57f134ef8fd2a644b23f6af3371237b2c",
+    "layout_json_sha256": "8b900b55176a8f6c851cec12f2a59ebc252bff8ec4cd9fd07fe9ba1b1b1ed3b1",
+    "module_count": 40,
+    "python": "3.12.10",
+    "sd_input": {
+      "accepts_legacy": false,
+      "format": 8,
+      "native_contract": 2,
+      "parameter21": false,
+      "target": "2.60"
+    },
+    "sd_worker_sha256": "528b6b454843e529da69721af6a7a7f167e0758a1bf7d5c0b710e0a0c8563b6f",
+    "source_count": 166,
+    "source_manifest_sha256": "0ccd847216a890a90f6a65e94dfe734d4fb00cff6216712c913c2d93845a4b24"
+  },
+  "dat_built": false,
+  "hardware_acceptance": "pending",
+  "hosts": {
+    "Darwin": {
+      "access_violation_blocks": 0,
+      "archive_sha256": "dde3842303f86ae881507d4d4c3e288d39e583dc21ba474d0bbab3818eb3730b",
+      "first_functions": {},
+      "host": "Darwin",
+      "layout_file_sha256": "fc46fd208e29f85fef749c94f88c9e17b2b7efa9c4c47282cf566f59f2a6950c",
+      "machine": "arm64",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Windows": {
+      "access_violation_blocks": 1457,
+      "archive_sha256": "251cd7baa4e17b7f4a0b34955e85ba77b2a68551bebf99041840f396612cf449",
+      "first_functions": {
+        "emu_start": 281,
+        "mem_map": 1176
+      },
+      "host": "Windows",
+      "layout_file_sha256": "8330aec7be3a1414ace48e44585b9c3c94b5cbb82721daba6cd5270fe0f72d49",
+      "machine": "AMD64",
+      "stderr_bytes": 6335388,
+      "stderr_sha256": "0db137adaeb3f20b7693fe1e121e69d187bbeecbd9d6b1b56f851fcc127bdebc"
+    },
+    "Windows-comparison": {
+      "access_violation_blocks": 0,
+      "archive_sha256": "1e0be21956ac21db9801be032063cdd6bab07ded01170004cad05840035da57e",
+      "controlled_probe": {
+        "off": 0,
+        "on": 1
+      },
+      "first_functions": {},
+      "host": "Windows-comparison",
+      "layout_file_sha256": "8330aec7be3a1414ace48e44585b9c3c94b5cbb82721daba6cd5270fe0f72d49",
+      "machine": "AMD64",
+      "same_results_and_guest_error": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "matching_test_cases_and_code": true,
+  "schema": "a7cr-offline-cross-platform/1",
+  "windows_events_individually_attributed": false
+}
