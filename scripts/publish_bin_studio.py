@@ -147,6 +147,27 @@ def inspect_absolute_payload(archive, frozen, *, prefix='package/frozen/中文 s
             'capability_descriptor_issued': False}
 
 
+def inspect_profile_payload(archive, frozen, *, prefix='package/frozen/中文 self-test output/'):
+    """Validate migration from the actual frozen editor's absolute project."""
+    from bin_studio.project import Project, MAX_PROJECT_BYTES
+    from tools.sd_lut.native_bin import enable_profile21, FILE_SIZE
+    def read(name, limit):
+        require(0 < archive.getinfo(prefix+name).file_size <= limit,
+                'Profile archive size differs: ' + name)
+        return archive.read(prefix+name)
+    old = Project._from_project_bytes(read('absolute-project.a7crproject', MAX_PROJECT_BYTES))
+    current = Project._from_project_bytes(read('profile-project.a7crproject', MAX_PROJECT_BYTES))
+    data = read('profile-A7CR6.BIN', FILE_SIZE)
+    expected, _ = enable_profile21(read('absolute-A7CR6.BIN', FILE_SIZE))
+    old.migrate_native_contract(profile21=True)
+    digest_value = hashlib.sha256(data).hexdigest()
+    require(data == expected == current.to_bin() and current.slots == old.slots
+            and current.native_contract == 3 and frozen.get('profile21_migration_byte_exact') is True
+            and frozen.get('profile21_export_sha256') == digest_value,
+            'Revision 3 assets or recipe numbers changed during migration')
+    return {'native_contract': 3, 'bin_sha256': digest_value, 'independently_reparsed': True}
+
+
 def inspect_native(folder, label, commit, git_tree):
     prefix = f'A7CR-BIN-Studio-{VERSION}-{label}'
     with zipfile.ZipFile(folder/(prefix+'-validation.zip')) as z:
@@ -202,6 +223,7 @@ def inspect_native(folder, label, commit, git_tree):
                 'Frozen native files are missing or differ from the independently inspected BIN')
         native_payload = inspect_native_payload(z, frozen)
         absolute_payload = inspect_absolute_payload(z, frozen)
+        profile_payload = inspect_profile_payload(z, frozen)
         if label == 'macOS-arm64':
             require(package['dmg_verified'] is True and package['dmg_application_byte_exact'] is True,
                     'Mounted DMG has not been compared with the tested application')
@@ -221,7 +243,8 @@ def inspect_native(folder, label, commit, git_tree):
                     'Installed frozen workflow differs from the verified package')
             installed_prefix = 'installer/installed-frozen/中文 self-test output/'
             require(inspect_native_payload(z, installed_frozen, prefix=installed_prefix) == native_payload
-                    and inspect_absolute_payload(z, installed_frozen, prefix=installed_prefix) == absolute_payload,
+                    and inspect_absolute_payload(z, installed_frozen, prefix=installed_prefix) == absolute_payload
+                    and inspect_profile_payload(z, installed_frozen, prefix=installed_prefix) == profile_payload,
                     'Installed native/absolute payloads differ from the portable package')
             package_files=record('package/package-manifest.json')
             with zipfile.ZipFile(folder/(prefix+'-portable.zip')) as portable:
@@ -243,6 +266,7 @@ def inspect_native(folder, label, commit, git_tree):
     return {'source_tree':source_tree,'tests':counts,'pytest_summary':provenance['pytest_summary'],
             'native_payload_verification': native_payload,
             'absolute_payload_verification': absolute_payload,
+            'profile_payload_verification': profile_payload,
             'test_files':provenance['test_files'],'package':package,'frozen':frozen}
 
 
@@ -303,7 +327,7 @@ def publish(request, output):
         actual = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
         require(actual == blob, 'Publication helper differs from native tested source: '+name)
     artifacts=api(f'actions/runs/{run_id}/artifacts?per_page=100')['artifacts']
-    previous={tag:existing_identity(tag) for tag in ('firmware-v2.51','v1.1.0-rc4', 'bin-studio-v1.1.0-rc1')}
+    previous={tag:existing_identity(tag) for tag in ('firmware-v2.51','v1.1.0-rc4', 'bin-studio-v1.1.0-rc1', 'bin-studio-v1.1.0-rc2')}
     require(not any(r['tag_name']==TAG for r in api('releases?per_page=100')), 'Existing release is preserved')
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     combined=output/'release';combined.mkdir();native={};trees=[]

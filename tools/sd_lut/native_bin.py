@@ -96,6 +96,31 @@ def build(legacy_v7, native_recipes, *, native_contract=None):
     return raw
 
 
+def enable_profile21(raw):
+    """Explicitly move an absolute v8 file to the extended parameter contract."""
+    from tools.native_recipe.schema import migrate_to_profile
+    source = NativeBIN.parse(raw)
+    if source.native_contract != 2:
+        raise FormatError('profile opt-in requires an existing v8 revision-2 package')
+    recipes = tuple(migrate_to_profile(value) for value in source.native_recipes)
+    target = build(source.legacy.raw, recipes, native_contract=3)
+    readback = NativeBIN.parse(target)
+    if readback.legacy.raw != source.legacy.raw or readback.active_mask != source.active_mask or any(
+        encode_recipe(before)[64:] != encode_recipe(after)[64:]
+        for before, after in zip(source.native_recipes, readback.native_recipes, strict=True)
+    ):
+        raise FormatError('profile migration changed native or residual data')
+    return target, dict(schema='a7cr-native-contract-migration/1',
+        source_sha256=hashlib.sha256(source.raw).hexdigest(),
+        target_sha256=hashlib.sha256(target).hexdigest(),
+        source_contract=2, target_contract=3,
+        source_abi_sha256=CONTRACTS[2][2], target_abi_sha256=CONTRACTS[3][2],
+        active_mask=source.active_mask, authored_numbers_preserved=True,
+        residuals_labels_icons_byte_identical=True,
+        semantics_change='Revision 3 additionally permits verified parameter 21, domain 1. The original parameter-0 authoring reference and all numbers remain unchanged.',
+        camera_io=False, capability_descriptor_issued=False, hardware_acceptance='pending')
+
+
 def migrate_native_contract(raw):
     """Explicit v8 revision-1 to revision-2 conversion, with an audit receipt."""
     source = NativeBIN.parse(raw)

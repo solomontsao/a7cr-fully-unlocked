@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 COMMANDS = frozenset(("new", "inspect", "export", "native-import", "native-export",
-                      "clear-native", "strength", "copy", "swap", "convert", "model-check", "migrate-native"))
+                      "clear-native", "strength", "copy", "swap", "convert", "model-check", "migrate-native", "enable-profile21"))
 
 
 def _slot(value):
@@ -32,6 +32,9 @@ def _parser():
     export.add_argument("--format", type=int, choices=(6, 7, 8))
     migrate = commands.add_parser('migrate-native', help='显式将旧 v8 工程迁移到绝对配方契约；保留数值与残差，改变生效条件')
     migrate.add_argument('project', type=Path); output(migrate)
+    profile = commands.add_parser('enable-profile21', help='将 v8 revision 2 工程迁移到 revision 3，仅用于参数 21 离线验证')
+    profile.add_argument('project', type=Path)
+    output(profile)
     for name in ("native-import", "native-export", "clear-native", "strength", "convert"):
         command = commands.add_parser(name)
         command.add_argument("project", type=Path)
@@ -73,8 +76,8 @@ def execute(args):
                            "native_active": s["native_recipe"] is not None} for i, s in enumerate(project.slots)],
                 "camera_io": False}
     project = Project.load(args.project)
-    if args.command == 'migrate-native':
-        migration = project.migrate_native_contract()
+    if args.command in ('migrate-native', 'enable-profile21'):
+        migration = project.migrate_native_contract(profile21=args.command == 'enable-profile21')
         return {**project.save(args.output, overwrite=args.force), 'migration': migration}
     if args.command == "export":
         return project.export_bin(args.output, format_version=args.format, overwrite=args.force)

@@ -24,6 +24,7 @@ from tools.sd_lut.a7cr6 import (
 
 SCHEMA = "a7cr-bin-studio-project/2"
 ABSOLUTE_SCHEMA = "a7cr-bin-studio-project/3"
+PROFILE_SCHEMA = "a7cr-bin-studio-project/4"
 LEGACY_SCHEMA = "a7cr-bin-studio-project/1"
 MAX_PROJECT_BYTES = 4 * 1024 * 1024
 MAX_METADATA_BYTES = 128 * 1024
@@ -407,22 +408,26 @@ class Project:
                 raise ProjectError("原生 BIN 构建回读不一致")
         return raw
 
-    def migrate_native_contract(self):
+    def migrate_native_contract(self, *, profile21=False):
         """Explicit project-wide migration; preserve strength, targets and assets."""
-        from tools.native_recipe.schema import migrate_to_absolute
-        from tools.sd_lut.native_bin import migrate_native_contract
-        if self.format_version != 8 or self.native_contract != 1:
+        from tools.native_recipe.schema import migrate_to_absolute, migrate_to_profile
+        from tools.sd_lut.native_bin import migrate_native_contract, enable_profile21
+        target = 3 if profile21 else 2
+        if self.format_version != 8 or self.native_contract != target - 1:
+            if profile21:
+                raise ProjectError('仅 v8 revision 2 工程可显式启用参数 21')
             raise ProjectError('仅已有 v8 revision 1 工程可以显式迁移到绝对配方契约')
-        unused_binary, report = migrate_native_contract(self.to_bin())
+        convert = migrate_to_profile if profile21 else migrate_to_absolute
+        unused_binary, report = (enable_profile21 if profile21 else migrate_native_contract)(self.to_bin())
         slots = copy.deepcopy(self._slots)
         for slot in slots:
             for key in ('native_recipe', 'base_native_recipe'):
-                slot[key] = migrate_to_absolute(slot[key])
-        checked = Project(slots, format_version=8, title=self.title, native_contract=2)
+                slot[key] = convert(slot[key])
+        checked = Project(slots, format_version=8, title=self.title, native_contract=target)
         if _sha(checked.to_bin()) != report['target_sha256']:
             raise ProjectError('配方契约迁移回读不一致')
         self._slots = checked._slots
-        self.native_contract = 2
+        self.native_contract = target
         self.revision += 1
         return report
 
@@ -452,8 +457,8 @@ class Project:
                 s[key] = base64.b64encode(s[key]).decode("ascii")
             packed.append(s)
         payload = {"title": self.title, "format_version": self.format_version, "slots": packed}
-        schema = ABSOLUTE_SCHEMA if self.native_contract == 2 else SCHEMA
-        if schema == ABSOLUTE_SCHEMA:
+        schema = {1: SCHEMA, 2: ABSOLUTE_SCHEMA, 3: PROFILE_SCHEMA}[self.native_contract]
+        if self.native_contract in (2, 3):
             payload['native_contract'] = self.native_contract
         envelope = {"schema": schema, "application_version": __version__,
                     "payload": payload, "sha256": _sha(_json(payload))}
@@ -473,13 +478,14 @@ class Project:
         try:
             obj = json.loads(data, object_pairs_hook=_no_duplicate_keys,
                              parse_constant=lambda _: (_ for _ in ()).throw(ProjectError("项目不可包含 NaN/Infinity")))
-            if set(obj) != {"schema", "application_version", "payload", "sha256"} or obj["schema"] not in (SCHEMA, LEGACY_SCHEMA, ABSOLUTE_SCHEMA):
+            if set(obj) != {"schema", "application_version", "payload", "sha256"} or obj["schema"] not in (SCHEMA, LEGACY_SCHEMA, ABSOLUTE_SCHEMA, PROFILE_SCHEMA):
                 raise ProjectError("未知项目格式")
             payload = obj["payload"]
             required_payload = {"title", "format_version", "slots"}
-            if obj['schema'] == ABSOLUTE_SCHEMA:
+            if obj['schema'] in (ABSOLUTE_SCHEMA, PROFILE_SCHEMA):
+                contract = 3 if obj['schema'] == PROFILE_SCHEMA else 2
                 required_payload.add('native_contract')
-                if type(payload.get('native_contract')) is not int or payload['native_contract'] != 2:
+                if type(payload.get('native_contract')) is not int or payload['native_contract'] != contract:
                     raise ProjectError('绝对配方工程契约不符')
             if set(payload) != required_payload or _sha(_json(payload)) != obj["sha256"]:
                 raise ProjectError("项目摘要或字段不符")
@@ -489,7 +495,7 @@ class Project:
             for source in payload["slots"]:
                 required = {"name", "code", "table", "base_table", *VIEW_KEYS,
                             "strength", "source", "report", "icon_origin"}
-                if obj["schema"] in (SCHEMA, ABSOLUTE_SCHEMA):
+                if obj["schema"] in (SCHEMA, ABSOLUTE_SCHEMA, PROFILE_SCHEMA):
                     required |= {"native_recipe", "base_native_recipe"}
                 if set(source) != required:
                     raise ProjectError("槽位字段不符")

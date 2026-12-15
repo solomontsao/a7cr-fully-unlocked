@@ -10,7 +10,7 @@ import sys
 
 from tools.sd_lut.a7cr6 import (A7CR6, FormatError, VIEWS, VIEW_KEYS,
                                build, fnv1a32)
-from tools.sd_lut.native_bin import NativeBIN, MAX_BIN_SIZE, parse_package, build as build_native, migrate_native_contract
+from tools.sd_lut.native_bin import NativeBIN, MAX_BIN_SIZE, parse_package, build as build_native, migrate_native_contract, enable_profile21
 
 RELEASE_SHA256 = '731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7'
 RELEASE_SHA256_V7 = '56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3'
@@ -18,6 +18,7 @@ RELEASE_HASHES = {6: RELEASE_SHA256, 7: RELEASE_SHA256_V7}
 MANIFEST_SCHEMA = 'a7cr-sd-lut-assets/1'
 MANIFEST_SCHEMA_V8 = 'a7cr-sd-lut-assets/2'
 MANIFEST_SCHEMA_ABSOLUTE = 'a7cr-sd-lut-assets/3'
+MANIFEST_SCHEMA_PROFILE = 'a7cr-sd-lut-assets/4'
 
 
 def _load_package(path):
@@ -138,6 +139,8 @@ def export_assets(path, output, *, png=False):
                 'note': 'Names/codes and the pixels drawn in each asset are the author responsibility. No OCR or LUT brand verification. Exported v6 small views are deterministic derivatives.'}
     if isinstance(package, NativeBIN) and package.native_contract == 2:
         manifest.update(schema=MANIFEST_SCHEMA_ABSOLUTE, native_contract=2)
+    if isinstance(package, NativeBIN) and package.native_contract == 3:
+        manifest.update(schema=MANIFEST_SCHEMA_PROFILE, native_contract=3)
     manifest_path = output / 'manifest.json'
     _new_file(manifest_path, (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     return {'ok': True, 'manifest': str(manifest_path), 'format_version': package.format_version,
@@ -188,14 +191,14 @@ def build_manifest(manifest_path, output, *, format_version=None, quantize=False
         raise FormatError('output must be a new file')
     with manifest_path.open('r', encoding='utf-8') as stream:
         manifest = json.load(stream)
-    if not isinstance(manifest, dict) or manifest.get('schema') not in (MANIFEST_SCHEMA, MANIFEST_SCHEMA_V8, MANIFEST_SCHEMA_ABSOLUTE):
+    if not isinstance(manifest, dict) or manifest.get('schema') not in (MANIFEST_SCHEMA, MANIFEST_SCHEMA_V8, MANIFEST_SCHEMA_ABSOLUTE, MANIFEST_SCHEMA_PROFILE):
         raise FormatError('unsupported asset manifest schema')
     version = manifest.get('format_version') if format_version is None else format_version
     if type(version) is not int or version not in (6, 7, 8):
         raise FormatError('manifest format_version must be 6, 7 or 8')
-    native_manifest = manifest['schema'] in (MANIFEST_SCHEMA_V8, MANIFEST_SCHEMA_ABSOLUTE)
-    contract = 2 if manifest['schema'] == MANIFEST_SCHEMA_ABSOLUTE else 1
-    if (contract == 2 and (type(manifest.get('native_contract')) is not int or manifest['native_contract'] != 2)
+    native_manifest = manifest['schema'] in (MANIFEST_SCHEMA_V8, MANIFEST_SCHEMA_ABSOLUTE, MANIFEST_SCHEMA_PROFILE)
+    contract = {MANIFEST_SCHEMA_ABSOLUTE: 2, MANIFEST_SCHEMA_PROFILE: 3}.get(manifest['schema'], 1)
+    if (contract >= 2 and (type(manifest.get('native_contract')) is not int or manifest['native_contract'] != contract)
             or contract == 1 and 'native_contract' in manifest):
         raise FormatError('asset manifest native contract differs')
     if native_manifest != (version == 8):
@@ -265,7 +268,7 @@ def render_contact(path, output, *, scale=4):
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    commands = ('inspect', 'validate', 'export', 'build', 'render', 'migrate-native')
+    commands = ('inspect', 'validate', 'export', 'build', 'render', 'migrate-native', 'enable-profile21')
     # Preserve the historical `inspect_sd_lut.py FILE --release` invocation.
     if args and args[0] not in commands and args[0] not in ('-h', '--help'):
         args.insert(0, 'inspect')
@@ -284,6 +287,9 @@ def main(argv=None):
     sub.add_argument('--quantize', action='store_true', help='Allow PNG channel rounding to RGBA4444 instead of requiring exact multiples of 17')
     sub = subs.add_parser('migrate-native', help='Explicit v8 revision-1 to absolute revision-2 migration; preserves numbers/assets but changes activation semantics')
     sub.add_argument('file', type=Path); sub.add_argument('output', type=Path)
+    sub = subs.add_parser('enable-profile21', help='Explicit v8 revision-2 to revision-3 conversion for offline parameter 21 testing')
+    sub.add_argument('file', type=Path)
+    sub.add_argument('output', type=Path)
     sub = subs.add_parser('render', help='Render all 24 logical views to a new PNG (Pillow required)')
     sub.add_argument('file', type=Path); sub.add_argument('output', type=Path)
     sub.add_argument('--scale', type=int, default=4)
@@ -295,8 +301,9 @@ def main(argv=None):
             result = export_assets(options.file, options.output, png=options.png)
         elif options.command == 'build':
             result = build_manifest(options.manifest, options.output, format_version=options.format_version, quantize=options.quantize)
-        elif options.command == 'migrate-native':
-            raw, result = migrate_native_contract(_load_package(options.file).raw)
+        elif options.command in ('migrate-native', 'enable-profile21'):
+            convert = enable_profile21 if options.command == 'enable-profile21' else migrate_native_contract
+            raw, result = convert(_load_package(options.file).raw)
             _new_file(options.output, raw)
             result.update(ok=True, output=str(options.output))
         else:

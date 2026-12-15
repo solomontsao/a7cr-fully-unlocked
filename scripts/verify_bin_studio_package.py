@@ -123,6 +123,17 @@ def run_frozen(executable, evidence, *, platform_name, source_commit, source_dir
         restored = Project.load(output / 'project.a7crproject')
         require(restored.to_bin(format_version=7) == data, 'Saved project and frozen BIN differ')
         native = {**verify_native_outputs(output), **verify_absolute_outputs(output)}
+        from tools.sd_lut.native_bin import enable_profile21
+        original = (output / 'absolute-A7CR6.BIN').read_bytes()
+        profiled = (output / 'profile-A7CR6.BIN').read_bytes()
+        prior = Project.load(output / 'absolute-project.a7crproject')
+        prior.migrate_native_contract(profile21=True)
+        recovered = Project.load(output / 'profile-project.a7crproject')
+        require(profiled == enable_profile21(original)[0] == recovered.to_bin()
+                and recovered.slots == prior.slots and recovered.native_contract == 3,
+                'Profile-21 migration changed the authoring data or assets')
+        native.update(profile21_export_sha256=digest(output/'profile-A7CR6.BIN'),
+                      profile21_migration_byte_exact=True)
         with Image.open(output / 'gui.png') as screenshot:
             screenshot.load()
             require(screenshot.width >= 900 and screenshot.height >= 500, 'GUI screenshot is too small')

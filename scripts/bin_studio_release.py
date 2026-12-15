@@ -13,10 +13,10 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.1.0-rc2'
-WINDOWS_VERSION = (1, 1, 0, 2)
+VERSION = '1.1.0-rc3'
+WINDOWS_VERSION = (1, 1, 0, 3)
 MAC_SHORT_VERSION = '1.1.0'
-MAC_BUILD_VERSION = '1.1.2'
+MAC_BUILD_VERSION = '1.1.3'
 APP_NAME = 'A7CR BIN Studio'
 TAG = 'bin-studio-v' + VERSION
 REPOSITORY = 'solomontsao/a7cr-fully-unlocked'
@@ -31,6 +31,7 @@ REQUIRED_GUI_CHECKS = {
     'native_contract1_preserved', 'native_explicit_contract_migration',
     'absolute_project_roundtrip_exact', 'absolute_export_roundtrip_exact',
     'absolute_strength_reset_full_restore', 'absolute_legacy_downgrade_rejected',
+    'profile21_explicit', 'profile21_project_and_export', 'profile21_reset_restore',
 }
 RUNTIME_DISTRIBUTIONS = ('PySide6-Essentials', 'shiboken6', 'numpy', 'scipy', 'Pillow')
 DOCS = ('BIN-STUDIO.zh-CN.md', 'BIN-STUDIO-BUILD.zh-CN.md', 'BIN-STUDIO-LIMITATIONS.zh-CN.md',
@@ -103,7 +104,8 @@ def included_source(name):
             or name.startswith('tests/test_bin') and name.endswith('.py')
             or name.startswith('scripts/') and 'bin_studio' in Path(name).name
             or name.startswith(('docs/BIN-STUDIO', 'docs/validation/bin-studio/'))
-            or name in {'docs/NATIVE-SD-BIN.zh-CN.md', 'docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md'}
+            or name in {'docs/NATIVE-SD-BIN.zh-CN.md', 'docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md',
+                        'docs/examples/recipe-v8-r2.json', 'docs/examples/recipe-v8-r3.json'}
             or name in {'.github/workflows/bin-studio.yml', '.github/workflows/publish-bin-studio.yml', 'requirements-bin-studio.txt',
                         'requirements-bin-studio-build.txt', 'tools/sd_lut/a7cr6.py', 'tools/sd_lut/native_bin.py',
                         'tools/sd_lut/cli.py', 'scripts/inspect_sd_lut.py',

@@ -215,6 +215,7 @@ class StudioWindow(QMainWindow):
             ('import_bin', '从现有 BIN 建立项目…', None, self.import_bin_dialog),
             ('export', '导出六槽 BIN…', QKeySequence('Ctrl+E'), self.export_bin_dialog),
             ('migrate_native', '迁移旧 v8 原生配方契约…', None, self.migrate_native_contract_dialog),
+            ('profile21', '启用参数 21（v8 revision 3）…', None, self.enable_profile21_dialog),
         ]:
             action = QAction(text, self)
             if shortcut is not None:
@@ -406,9 +407,11 @@ class StudioWindow(QMainWindow):
                                           '现有 2.53 固件使用 v6/v7。\n' + PREVIEW_SCOPE)
                                          if has_native else '当前槽位使用原生基底与残差色表；尚未导入原生配方。')
         if self.project.format_version == 8:
-            contract = ('旧原生契约 revision 1：使用新绝对运行链前须显式迁移。'
-                        if self.project.native_contract == 1 else
-                        '绝对配方契约 revision 2：完整固件运行链仍待验收。')
+            contract = {
+                1: '旧原生契约 revision 1，使用新绝对配方前须显式迁移。',
+                2: '绝对配方契约 revision 2，仅使用颜色参数 0。',
+                3: '绝对配方契约 revision 3，支持参数 0 与已核对的参数 21，仅供离线测试。',
+            }[self.project.native_contract]
             self.native_status_label.setText(self.native_status_label.text()+'\n'+contract)
         self.native_export_button.setEnabled(has_native and self.worker is None)
         self.native_clear_button.setEnabled(has_native and self.worker is None)
@@ -517,17 +520,34 @@ class StudioWindow(QMainWindow):
             QMessageBox.StandardButton.Cancel)
         return self.apply_native_contract_migration() if choice == QMessageBox.StandardButton.Yes else False
 
-    def apply_native_contract_migration(self):
+    def enable_profile21_dialog(self):
+        if self.worker is not None or not self.dialogs:
+            return False
+        if self.project.format_version != 8 or self.project.native_contract != 2:
+            self._message('需要 v8 revision 2 工程。旧 revision 1 请先迁移至 revision 2。', True)
+            return False
+        choice = QMessageBox.question(
+            self, '启用参数 21',
+            'revision 3 允许在已核对的参数 21 上使用同一套绝对配方。'
+            '色彩结果可能不同。六槽数值、图标、残差和强度保持不变。\\n'
+            '旧版工具无法打开新格式。2.53 机身不支持 v8。继续后请另存新工程。',
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel)
+        return self.apply_native_contract_migration(profile21=True) if choice == QMessageBox.StandardButton.Yes else False
+
+    def apply_native_contract_migration(self, *, profile21=False):
         if self.worker is not None: return False
         try:
             candidate = copy.deepcopy(self.project)
-            report = candidate.migrate_native_contract()
+            report = candidate.migrate_native_contract(profile21=profile21)
         except Exception as exc:
             self._message(f'契约未迁移，原工程已保留：{exc}', True); return False
         self.project = candidate
         self.last_migration_report = report
+        # A normal Save after migration must prompt for a new path.
+        self.project_path = None
         self._mark_dirty(); self._refresh_slots(); self._refresh_current()
-        self._message('已显式迁移到绝对配方契约 revision 2；建议另存新工程以保留旧版。')
+        self._message(f'已迁移到 revision {self.project.native_contract}。请另存为新工程，保留原文件。')
         return True
 
     def import_native_recipe(self, path):
@@ -944,6 +964,21 @@ def run_self_test(output):
         check('absolute_legacy_downgrade_rejected', not window.export_bin(rejected) and not rejected.exists())
         window.format_combo.setCurrentIndex(window.format_combo.findData(8))
         window.strength_spin.setValue(50); QApplication.processEvents()
+        from tools.sd_lut.native_bin import enable_profile21
+        profile_expected, profile_report = enable_profile21(window.project.to_bin())
+        check('profile21_explicit', window.apply_native_contract_migration(profile21=True)
+              and window.project_path is None and window.project.native_contract == 3
+              and window.last_migration_report == profile_report)
+        profile_project = output / 'profile-project.a7crproject'
+        profile_export = output / 'profile-A7CR6.BIN'
+        check('profile21_project_and_export', window.save_project(profile_project)
+              and window.open_project(profile_project) and window.export_bin(profile_export)
+              and profile_export.read_bytes() == profile_expected)
+        window.strength_spin.setValue(0); QApplication.processEvents()
+        cleared = NativeBIN.parse(window.project.to_bin())
+        window.strength_spin.setValue(50); QApplication.processEvents()
+        check('profile21_reset_restore', cleared.native_contract == 3 and not cleared.active_mask & 1
+              and window.project.to_bin() == profile_expected)
         screenshot=output/'gui.png';check('screenshot_saved',window.grab().save(str(screenshot),'PNG') and screenshot.stat().st_size>1000)
         result.update(ok=True,export_path=str(exported.resolve()),project_path=str(project.resolve()),export_sha256=hashlib.sha256(exported.read_bytes()).hexdigest())
         result.update(native_export_path=str(native_export.resolve()), native_project_path=str(native_project.resolve()),
@@ -952,7 +987,7 @@ def run_self_test(output):
         result.update(absolute_export_path=str(absolute_export.resolve()),
                       absolute_project_path=str(absolute_project.resolve()),
                       absolute_export_sha256=hashlib.sha256(absolute_export.read_bytes()).hexdigest(),
-                      native_contracts_exercised=[1,2])
+                      native_contracts_exercised=[1,2,3])
         info=Path(__file__).with_name('build-info.json')
         if info.is_file():result['build_info']=json.loads(info.read_text())
     except Exception as exc:

@@ -99,3 +99,20 @@ def test_gui_explicit_contract_migration_preserves_reset_metadata(window, tmp_pa
     assert NativeBIN.parse(output.read_bytes()).active_mask == 0
     window.strength_spin.setValue(100); QApplication.processEvents()
     assert window.project.slots[0]['native_recipe']['schema'] == 'a7cr-native-recipe/2'
+
+
+def test_profile21_switch_does_not_silently_overwrite_old_path(window, tmp_path):
+    from tools.native_recipe.schema import neutral_recipe
+    from tools.sd_lut.native_bin import enable_profile21
+    window.project.apply_native_recipe(0, neutral_recipe(contract=2))
+    before = window.project.to_bin()
+    path = tmp_path/'prior.a7crproject'
+    assert window.save_project(path)
+    old = path.read_bytes()
+    assert not window.enable_profile21_dialog()
+    assert window.project.to_bin() == before
+    assert window.apply_native_contract_migration(profile21=True)
+    assert window.project_path is None and window.dirty
+    assert window.project.to_bin() == enable_profile21(before)[0]
+    assert path.read_bytes() == old
+    assert 'revision 3' in window.native_status_label.text()

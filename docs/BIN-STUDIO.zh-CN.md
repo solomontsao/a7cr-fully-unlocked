@@ -1,6 +1,6 @@
-# A7CR BIN Studio 1.1.0-rc2 使用说明
+# A7CR BIN Studio 1.1.0-rc3 使用说明
 
-A7CR BIN Studio 是离线六槽滤镜编辑器。它把本地 `.cube` 或受支持的 `.dcp` 外观近似拟合成每槽 1215 字节色表，管理名称、短码、四种标签图片与强度，保存项目，再导出 `A7CR6.BIN`。1.1.0-rc2 增加 **v8 绝对参数契约 revision 2 的显式迁移**，同时保留旧 v8 revision 1 的读取、编辑和无损保存。Gamma、CC1、矩阵与残差色表仍放在同一个槽位里。
+A7CR BIN Studio 是离线六槽滤镜编辑器。它把本地 `.cube` 或受支持的 `.dcp` 外观近似拟合成每槽 1215 字节色表，管理名称、短码、四种标签图片与强度，保存项目，再导出 `A7CR6.BIN`。1.1.0-rc3 增加 **v8 revision 3 参数 21 的显式选择**，同时保留 revision 1、2 的读取、编辑和无损保存。Gamma、CC1、矩阵与残差色表仍放在同一个槽位里。
 
 **固件兼容性与软件版本分开管理。已发布的 2.53 及以前加载器不支持 v8。** 给现有固件使用时继续导出 v6/v7。v8 的文件制作成功不表示机身能够加载，也不表示四阶段已经在相机中统一生效；新加载器的进度与验收边界见 [原生配方开发说明](NATIVE-SD-BIN.zh-CN.md)。
 
@@ -8,14 +8,14 @@ A7CR BIN Studio 是离线六槽滤镜编辑器。它把本地 `.cube` 或受支�
 
 ## 下载与安装
 
-从 [BIN Studio 1.1.0-rc2 发布页](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2) 下载对应平台的软件。核对[附件清单](validation/bin-studio/1.1.0-rc2/published-assets.json)和 SHA-256 后安装。使用安装包无需安装 Python。软件不访问相机，无需 USB 驱动、管理员权限或固件文件。
+从 [BIN Studio 1.1.0-rc3 发布页](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) 下载对应平台的软件。请在该版本的发布页下载 `SHA256SUMS.txt` 并核对安装包的 SHA-256。使用安装包无需安装 Python。软件不访问相机，无需 USB 驱动、管理员权限或固件文件。
 
 | 文件 | 用途 |
 | --- | --- |
-| `A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64.dmg` | macOS 14 或更新版本，Apple Silicon 芯片 |
-| `A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-Setup.exe` | Windows x64 当前用户安装版 |
-| `A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-portable.zip` | Windows x64 便携版，完整解压后运行 |
-| `A7CR-BIN-Studio-1.1.0-rc2-source.zip` | 本工具的对应源码、依赖清单、许可与示例 |
+| `A7CR-BIN-Studio-1.1.0-rc3-macOS-arm64.dmg` | macOS 14 或更新版本，Apple Silicon 芯片 |
+| `A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-Setup.exe` | Windows x64 当前用户安装版 |
+| `A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-portable.zip` | Windows x64 便携版，完整解压后运行 |
+| `A7CR-BIN-Studio-1.1.0-rc3-source.zip` | 本工具的对应源码、依赖清单、许可与示例 |
 | 两个 `*-validation.zip` | 对应平台的自动验证、真实 GUI 截图、原生文件身份与测试日志 |
 | `PUBLICATION.json` / `SHA256SUMS.txt` | 固定源码、构建运行、审查及资产摘要 |
 
@@ -49,9 +49,9 @@ Windows：运行 Setup，保留默认当前用户目录或选择空目录。通�
 5. 选择 **“v8 · 原生配方 + 24 图（离线）”**，导出电脑上的 `A7CR6.BIN`。该文件为 191,452 字节，含完整 v7 载荷和六份原生记录。原生配方还在项目中时，导出 v6/v7 会明确拒绝，防止静默丢失 Gamma、CC1 和矩阵。即使强度是 0%，仍需显式清除原生配方才能降级导出。
 6. 原生槽位不显示未经校准的照片预览。若对它使用现有 DCP/CUBE“转换并应用”，界面会说明这是色表转换：成功后用新色表替换残差并清除旧原生配方；失败或取消保留原槽。它不会把仅色表转换冒充原生联合拟合。
 
-迁移前先使用 **文件 → 项目另存为…** 创建副本，确认项目路径，再执行 **文件 → 迁移旧 v8 原生配方契约…**。普通“保存项目”会写回当前项目路径。迁移保留原生整数、强度基底和残差，去掉原基底相等的要求，使用配方内绝对系数并保留原生动态行和及用户调整。两种契约的实拍外观仍需验证。请把新 BIN 也导出到新文件。完整步骤见[契约迁移说明](NATIVE-CONTRACT-MIGRATION.zh-CN.md)。
+迁移前先使用 **文件 → 项目另存为…** 创建副本，确认项目路径，再执行 **文件 → 迁移旧 v8 原生配方契约…**。RC3 成功迁移后会清除当前保存路径。再次保存时，请选用新文件名。迁移保留原生整数、强度基底和残差，去掉原基底相等的要求，使用配方内绝对系数并保留原生动态行和及用户调整。两种契约的实拍外观仍需验证。请把新 BIN 也导出到新文件。完整步骤见[契约迁移说明](NATIVE-CONTRACT-MIGRATION.zh-CN.md)。
 
-可用[单槽 revision 2 配方示例](examples/recipe-v8-r2.json)演练。仓库当前版本已含示例。使用已发布的 RC2 源码 ZIP 时，先单独下载这个文件，放到源码根目录下的 `docs/examples/recipe-v8-r2.json`。这个示例从仓库历史基底生成，残差为零，用于检查格式和导出，不承诺在不同机身基底下保持视觉中性。Mac 与 Windows 均可在源码虚拟环境中运行以下四条命令。请使用新的输出路径。
+可用[单槽 revision 2 配方示例](examples/recipe-v8-r2.json)演练。RC3 源码 ZIP 已附此文件和[参数 21 示例](examples/recipe-v8-r3.json)。这个示例从仓库历史基底生成，残差为零，用于检查格式和导出，不承诺在不同机身基底下保持视觉中性。Mac 与 Windows 均可在源码虚拟环境中运行以下四条命令。请使用新的输出路径。
 
 ```sh
 python -m bin_studio --cli new --neutral --format 8 --output six.a7crproject
@@ -70,11 +70,28 @@ python -m bin_studio --cli model-check
 
 `model-check` 会明确返回原生联合拟合不可用及所需证据。`convert --native` 在没有经过验证的模型时拒绝写出结果；校准输入文件的哈希检查通过也不能解锁拟合。完整命令参数可用 `python -m bin_studio --cli --help` 查询。
 
+## 显式启用颜色参数 21
+
+1. 打开已有 v8 项目。旧 revision 1 请先选择 **文件 → 迁移旧 v8 原生配方契约…**，保存独立的 revision 2 副本。已有 revision 2 可以直接使用。
+2. 在副本中选择 **文件 → 启用参数 21（v8 revision 3）…**，确认后另存工程。每份 v8 文件只允许一种契约。导入的各槽 JSON 也须使用同一版本。
+3. 选择 v8 导出到新路径，重新导入检查 revision 3、有效槽位、四种视图和残差。所有强度归零后仍保留 revision 3，原始强度基准只由工程保存。
+4. 参数编号由 A7CR 算法决定。仅当选中参数 21、Gamma 域 1 且两份对应基底通过核对时，才允许使用这一新增路径。启用选项不会强制切换拍摄参数，也不保证不同场景输出同色。2.53 机身继续选择 v6 或 v7。
+
+也可以用下列命令把上文的 revision 2 工程和 BIN 分别迁移。两种方式导出的新 BIN 应当完全相同。请使用不同的输出路径。
+
+```sh
+python -m bin_studio --cli enable-profile21 six-native.a7crproject --output six-profile.a7crproject
+python -m bin_studio --cli export six-profile.a7crproject --format 8 --output profile.BIN
+python scripts/inspect_sd_lut.py enable-profile21 A7CR6.BIN converted.BIN
+python -m bin_studio --cli inspect converted.BIN
+```
+
 ## BIN 格式、旧文件与现有固件
 
 | 格式 | 内容 | 用途 |
 | --- | --- | --- |
 | v8 revision 1，191,452 字节 | 原始基底相等契约；rc1 已导出文件保持该身份 | 保留读取和无损保存；给绝对 runtime 使用须显式迁移 |
+| v8 revision 3，191,452 字节 | 参数 0 及已核对基底的参数 21 | 仅供离线验证，旧版软件无法打开 |
 | v8 revision 2，191,452 字节 | 绝对参数契约；同一 v7 载荷与六槽原生记录范围 | 原生配方研究；2.53 及以前固件不支持 |
 | v7，136,026 字节 | 6 张色表、6 组名称/短码、24 张图片，每槽四图 | 现有支持 24 图 BIN 的自定义固件 |
 | v6，83,802 字节 | 6 张色表、6 组名称/短码、12 张图片，每槽普通/选中图 | 旧 12 图格式兼容；紧凑与竖屏视图由兼容固件派生 |

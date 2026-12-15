@@ -22,6 +22,9 @@ VERSION = 1
 ABSOLUTE_SCHEMA = "a7cr-native-recipe/2"
 ABSOLUTE_MAGIC = b"A7NRCP02"
 ABSOLUTE_VERSION = 2
+PROFILE_VERSION = 3
+PROFILE_SCHEMA = "a7cr-native-recipe/3"
+PROFILE_MAGIC = b"A7NRCP03"
 RECORD_SIZE = 9216
 SLOT_COUNT = 6
 TEMPLATE_IDS = (0,) * 6 + (1,) * 7 + (2,)
@@ -49,9 +52,17 @@ _ABSOLUTE_ABI = {
     "activation": "parameter0; immutable authored absolute coefficients; no live basis equality; preserve actual native dynamic matrix row sums and single-call CC1 adjustments; owner/epoch complete-generation joint fallback including residual",
 }
 ABSOLUTE_ABI_SHA256 = hashlib.sha256(json.dumps(_ABSOLUTE_ABI, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+# Parameter zero remains the authoring reference. Only this revision also
+# permits the original engine to select the independently checked bank 1.
+_PROFILE_ABI = {
+    **_ABSOLUTE_ABI, "schema": PROFILE_SCHEMA,
+    "activation": _ABSOLUTE_ABI["activation"] + "; also parameter21 on gamma domain 1 with matrix/CC1 selectors 1/1 and FNV1a32 21b5b9c0/0c6a4792; one profile per generation",
+}
+PROFILE_ABI_SHA256 = hashlib.sha256(json.dumps(_PROFILE_ABI, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 CONTRACTS = {
     VERSION: (SCHEMA, MAGIC, ABI_SHA256),
     ABSOLUTE_VERSION: (ABSOLUTE_SCHEMA, ABSOLUTE_MAGIC, ABSOLUTE_ABI_SHA256),
+    PROFILE_VERSION: (PROFILE_SCHEMA, PROFILE_MAGIC, PROFILE_ABI_SHA256),
 }
 
 
@@ -174,6 +185,17 @@ def migrate_to_absolute(value):
     if recipe_contract(value) != VERSION:
         raise RecipeError('only revision-1 recipes can be explicitly migrated')
     value.update(schema=ABSOLUTE_SCHEMA, abi_sha256=ABSOLUTE_ABI_SHA256)
+    return normalize_recipe(value)
+
+
+def migrate_to_profile(value):
+    """Explicitly allow the verified parameter-21 path for an absolute recipe."""
+    value = normalize_recipe(value)
+    if value is None:
+        return None
+    if recipe_contract(value) != ABSOLUTE_VERSION:
+        raise RecipeError('profile migration requires revision-2 absolute recipes')
+    value.update(schema=PROFILE_SCHEMA, abi_sha256=PROFILE_ABI_SHA256)
     return normalize_recipe(value)
 
 

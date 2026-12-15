@@ -42,7 +42,7 @@ def test_project_migration_preserves_base_strength_and_effective_values(tmp_path
     assert NativeBIN.parse(restored.to_bin()).native_contract == 2
 
 
-@pytest.mark.parametrize('contract', [1, 2])
+@pytest.mark.parametrize('contract', [1, 2, 3])
 def test_reset_only_bin_project_assets_roundtrip_retains_contract(tmp_path, contract):
     legacy = Project.new_neutral().to_bin()
     binary = build(legacy, [None]*6, native_contract=contract)
@@ -108,3 +108,38 @@ def test_frozen_output_verifier_binds_old_new_project_and_endpoints(tmp_path, mo
         assert verified['absolute_native_contract'] == 2
         assert verified['absolute_migration_byte_exact'] and verified['absolute_strength_endpoints_verified']
         assert not verified['capability_descriptor_issued']
+
+
+@pytest.mark.parametrize('strength', [0, .35, 1])
+def test_profile21_migration_is_explicit_and_keeps_numbers(tmp_path, capsys, strength):
+    from tools.sd_lut.native_bin import enable_profile21
+    value = project()
+    with pytest.raises(ValueError):
+        value.migrate_native_contract(profile21=True)
+    value.migrate_native_contract()
+    value.set_strength(0, strength)
+    before = value.to_bin()
+    original = tmp_path/'双平台.a7crproject'
+    value.save(original)
+    stored = original.read_bytes()
+    moved = tmp_path/'参数21.a7crproject'
+    assert studio_main(['enable-profile21', str(original), '--output', str(moved)]) == 0
+    report = json.loads(capsys.readouterr().out)['migration']
+    assert original.read_bytes() == stored
+    assert report['target_contract'] == 3 and report['source_contract'] == 2
+    assert report['authored_numbers_preserved'] and not report['capability_descriptor_issued']
+    after = Project.load(moved)
+    assert after.native_contract == 3 and after.to_bin() == enable_profile21(before)[0]
+    assert json.loads(moved.read_bytes())['schema'] == 'a7cr-bin-studio-project/4'
+    old_bin, new_bin = tmp_path/'old.BIN', tmp_path/'profile.BIN'
+    old_bin.write_bytes(before)
+    assert lut_main(['enable-profile21', str(old_bin), str(new_bin)]) == 0
+    capsys.readouterr()
+    assert new_bin.read_bytes() == after.to_bin()
+    assert NativeBIN.parse(before).legacy.raw == NativeBIN.parse(after.to_bin()).legacy.raw
+    with pytest.raises(ValueError):
+        after.migrate_native_contract(profile21=True)
+    for level in (1, 0, 0.25, 1):
+        after.set_strength(0, level)
+        value.set_strength(0, level)
+        assert after.to_bin() == enable_profile21(value.to_bin())[0]
