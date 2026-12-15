@@ -1,0 +1,434 @@
+{
+  "artifacts": {
+    "macos": {
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b",
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249"
+    },
+    "windows": {
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5",
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249"
+    }
+  },
+  "build_run_id": 49519706230,
+  "camera_io": false,
+  "checked_utc": "2026-12-15T10:45:10.945845+00:00",
+  "cross_platform_and_windows_installed_binary_outputs_byte_identical": true,
+  "dmg_mounted": false,
+  "hardware_acceptance": "pending",
+  "independent_cross_checks": {
+    "macos": {
+      "frozen": {
+        "actual_bin_sha256": {
+          "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+          "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca"
+        },
+        "all_reset_pack_sha256": "29a15a4753d679a8ebe999937d2f20f9632bb185912823c02228d3b4f41dd6bf",
+        "all_reset_sha256": "75a933867886be2529e65da00368d36115f92d58bd73e21829f8aef30cc2431f",
+        "each_slot_and_all_slots_reset_save_reopen_restore_exact": true,
+        "full_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "independent_integer_derivation": {
+          "all_records_and_directory_hashes_equal": true,
+          "cc1_targets": 144,
+          "gamma_curves": 84,
+          "gamma_ordinates": 10836,
+          "matrix_target_coefficients": 1728,
+          "residual_bytes": 7290,
+          "slots": 6
+        },
+        "other_slots_and_24_icons_preserved": true,
+        "pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "reset_bin_without_authoring_baseline_cannot_restore": true
+      }
+    },
+    "windows": {
+      "frozen": {
+        "actual_bin_sha256": {
+          "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+          "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca"
+        },
+        "all_reset_pack_sha256": "29a15a4753d679a8ebe999937d2f20f9632bb185912823c02228d3b4f41dd6bf",
+        "all_reset_sha256": "75a933867886be2529e65da00368d36115f92d58bd73e21829f8aef30cc2431f",
+        "each_slot_and_all_slots_reset_save_reopen_restore_exact": true,
+        "full_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "independent_integer_derivation": {
+          "all_records_and_directory_hashes_equal": true,
+          "cc1_targets": 144,
+          "gamma_curves": 84,
+          "gamma_ordinates": 10836,
+          "matrix_target_coefficients": 1728,
+          "residual_bytes": 7290,
+          "slots": 6
+        },
+        "other_slots_and_24_icons_preserved": true,
+        "pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "reset_bin_without_authoring_baseline_cannot_restore": true
+      },
+      "installed": {
+        "actual_bin_sha256": {
+          "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+          "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca"
+        },
+        "all_reset_pack_sha256": "29a15a4753d679a8ebe999937d2f20f9632bb185912823c02228d3b4f41dd6bf",
+        "all_reset_sha256": "75a933867886be2529e65da00368d36115f92d58bd73e21829f8aef30cc2431f",
+        "each_slot_and_all_slots_reset_save_reopen_restore_exact": true,
+        "full_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "independent_integer_derivation": {
+          "all_records_and_directory_hashes_equal": true,
+          "cc1_targets": 144,
+          "gamma_curves": 84,
+          "gamma_ordinates": 10836,
+          "matrix_target_coefficients": 1728,
+          "residual_bytes": 7290,
+          "slots": 6
+        },
+        "other_slots_and_24_icons_preserved": true,
+        "pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "reset_bin_without_authoring_baseline_cannot_restore": true
+      }
+    }
+  },
+  "junit_identity_sha256": "96563c45655e2aae4d23cc985ab44f8ae866a1fb3ea3b3991f0b80f97703830f",
+  "local_app_execution": false,
+  "native": {
+    "macos": {
+      "distribution_checksums_verified": true,
+      "gui_checks": {
+        "bin_exported_and_reparsed": true,
+        "experimental_fit_scope_visible": true,
+        "experimental_joint_fit_completed": true,
+        "experimental_project_and_bin_roundtrip": true,
+        "failed_import_preserved_slot": true,
+        "full_recipe_and_residual_preserved": true,
+        "metadata_and_four_icons_updated": true,
+        "old_bin_rejected_without_mutation": true,
+        "project_saved_and_reopened": true,
+        "screenshot_saved": true,
+        "six_slots_visible": true,
+        "whole_recipe_reset_restore": true,
+        "window_created": true
+      },
+      "native_ci_dmg_evidence": {
+        "application_byte_exact": true,
+        "verified": true
+      },
+      "native_runtime_files": 211,
+      "qt_platform": "cocoa",
+      "screenshot_visual_review": {
+        "archive_member": "package/frozen/\u4e2d\u6587 self-test output/gui.png",
+        "observed": [
+          "six slots visible",
+          "four label views visible",
+          "complete recipe and residual counts visible",
+          "whole-recipe reset/recovery explanation visible",
+          "experimental unvalidated-model scope visible"
+        ],
+        "passed": true
+      },
+      "source_files": 142,
+      "source_manifest_sha256": "2d4459374143b2a4a46b5babacf92822924e2283344ad48406d9add3e057e629",
+      "test_files": [
+        "tests/test_bin_native_joint_fit.py",
+        "tests/test_recipe_studio_gui.py",
+        "tests/test_recipe_studio_model.py",
+        "tests/test_recipe_studio_project.py",
+        "tests/test_recipe_studio_publication.py"
+      ],
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 100
+      }
+    },
+    "windows": {
+      "distribution_checksums_verified": true,
+      "gui_checks": {
+        "bin_exported_and_reparsed": true,
+        "experimental_fit_scope_visible": true,
+        "experimental_joint_fit_completed": true,
+        "experimental_project_and_bin_roundtrip": true,
+        "failed_import_preserved_slot": true,
+        "full_recipe_and_residual_preserved": true,
+        "metadata_and_four_icons_updated": true,
+        "old_bin_rejected_without_mutation": true,
+        "project_saved_and_reopened": true,
+        "screenshot_saved": true,
+        "six_slots_visible": true,
+        "whole_recipe_reset_restore": true,
+        "window_created": true
+      },
+      "independent_pe_header_check": {
+        "all_machine_amd64": true,
+        "files": 216
+      },
+      "installed_screenshot_visual_review": {
+        "archive_member": "installer/installed-frozen/\u4e2d\u6587 self-test output/gui.png",
+        "passed": true
+      },
+      "native_ci_installer_evidence": {
+        "actual_uninstaller_process_waited": true,
+        "existing_destination_rejected": true,
+        "existing_installation_records_preserved": true,
+        "installed_file_count": 425,
+        "installed_payload_byte_exact": true,
+        "ok": true,
+        "registered_installation_elsewhere_rejected": true,
+        "registry_and_shortcuts_removed": true,
+        "uninstaller_sha256": "4b8ef1da19d0b4cab0ffc0c36e947ac0e26b8475a38f1ba843a892254ee2214d",
+        "user_file_preserved": true
+      },
+      "native_runtime_files": 216,
+      "qt_platform": "windows",
+      "screenshot_visual_review": {
+        "archive_member": "package/frozen/\u4e2d\u6587 self-test output/gui.png",
+        "observed": [
+          "six slots visible",
+          "four label views visible",
+          "complete recipe and residual counts visible",
+          "whole-recipe reset/recovery explanation visible",
+          "experimental unvalidated-model scope visible"
+        ],
+        "passed": true
+      },
+      "source_files": 142,
+      "source_manifest_sha256": "2d4459374143b2a4a46b5babacf92822924e2283344ad48406d9add3e057e629",
+      "test_files": [
+        "tests/test_bin_native_joint_fit.py",
+        "tests/test_recipe_studio_gui.py",
+        "tests/test_recipe_studio_model.py",
+        "tests/test_recipe_studio_project.py",
+        "tests/test_recipe_studio_publication.py"
+      ],
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 100
+      }
+    }
+  },
+  "nonblocking_difference": {
+    "details": [
+      {
+        "macos": 7.2884215639738346e-06,
+        "path": "/payload/slots/0/fit_report/fit/events/0/selected_objective",
+        "windows": 7.2884215639738295e-06
+      },
+      {
+        "macos": 7.667683338164451e-06,
+        "path": "/payload/slots/0/fit_report/fit/events/0/train_objective",
+        "windows": 7.667683338164433e-06
+      },
+      {
+        "macos": 7.2884215639738346e-06,
+        "path": "/payload/slots/0/fit_report/fit/events/1/selected_objective",
+        "windows": 7.2884215639738295e-06
+      },
+      {
+        "macos": 7.667683338164451e-06,
+        "path": "/payload/slots/0/fit_report/fit/events/1/train_objective",
+        "windows": 7.667683338164433e-06
+      },
+      {
+        "macos": 9.661144450034632e-07,
+        "path": "/payload/slots/0/fit_report/fit/events/2/selected_objective",
+        "windows": 9.661144450034615e-07
+      },
+      {
+        "macos": 1.2160077701310473e-06,
+        "path": "/payload/slots/0/fit_report/fit/events/2/train_objective",
+        "windows": 1.2160077701310422e-06
+      },
+      {
+        "macos": 2.9780632176614932e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/3/selected_objective",
+        "windows": 2.978063217661367e-09
+      },
+      {
+        "macos": 2.706245544866798e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/3/train_objective",
+        "windows": 2.706245544866746e-09
+      },
+      {
+        "macos": 2.9780632176614932e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/4/selected_objective",
+        "windows": 2.978063217661367e-09
+      },
+      {
+        "macos": 2.706245544866798e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/4/train_objective",
+        "windows": 2.706245544866746e-09
+      },
+      {
+        "macos": 2.9780632176614932e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/5/selected_objective",
+        "windows": 2.978063217661367e-09
+      },
+      {
+        "macos": 2.706245544866798e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/5/train_objective",
+        "windows": 2.706245544866746e-09
+      },
+      {
+        "macos": 2.9780632176614932e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/6/selected_objective",
+        "windows": 2.978063217661367e-09
+      },
+      {
+        "macos": 2.706245544866798e-09,
+        "path": "/payload/slots/0/fit_report/fit/events/6/train_objective",
+        "windows": 2.706245544866746e-09
+      },
+      {
+        "macos": 2.4071616583558693e-33,
+        "path": "/payload/slots/0/fit_report/fit/events/7/selected_objective",
+        "windows": 2.65743224227494e-33
+      },
+      {
+        "macos": 3.0300561148565994e-33,
+        "path": "/payload/slots/0/fit_report/fit/events/7/train_objective",
+        "windows": 2.7660949400649523e-33
+      },
+      {
+        "macos": 7.2884215639738346e-06,
+        "path": "/payload/slots/0/fit_report/fit/initial_selection_objective",
+        "windows": 7.2884215639738295e-06
+      },
+      {
+        "macos": 7.667683338164451e-06,
+        "path": "/payload/slots/0/fit_report/fit/initial_train_objective",
+        "windows": 7.667683338164433e-06
+      },
+      {
+        "macos": "ed84e850f66990020109e3da65fe45c0dbd4298cd93483e573b1e7c3b9f105d4",
+        "path": "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+        "windows": "2d227aa1bdbef6be0af06f1b5b416900fc37046d4df63db99ebdec4b0e660e0a"
+      },
+      {
+        "macos": "9c1bc9d346174ba8003d12e0467f1aa542d3120b8bba6d9b0b7f7ff6db6d8c44",
+        "path": "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+        "windows": "5f9707a2fe19d33c9765d9065d2f139df3e3c2310b2e8d2c4e299ba6b539a482"
+      },
+      {
+        "macos": "7af1f14df6258d54cc7781c12b3490dfe1b930f6cc7ea92c1b06f74131e08f25",
+        "path": "/payload/slots/0/fit_report/fit/samples_sha256/train",
+        "windows": "7ce64aaa28485a3d3ecac98e5d75f2e2a8901188158d99a2558470cb97a34bbc"
+      },
+      {
+        "macos": 2.4071616583558693e-33,
+        "path": "/payload/slots/0/fit_report/fit/selected_selection_objective",
+        "windows": 2.65743224227494e-33
+      },
+      {
+        "macos": 3.0300561148565994e-33,
+        "path": "/payload/slots/0/fit_report/fit/selected_train_objective",
+        "windows": 2.7660949400649523e-33
+      },
+      {
+        "macos": 0.0025920928074096654,
+        "path": "/payload/slots/0/fit_report/initial_holdout_metrics/rgb_rmse",
+        "windows": 0.002592092807409666
+      },
+      {
+        "macos": 1.6737348562575562e-17,
+        "path": "/payload/slots/0/fit_report/metrics/rgb_mae",
+        "windows": 1.434383292076345e-17
+      },
+      {
+        "macos": 4.268023883456768e-15,
+        "path": "/payload/slots/0/fit_report/metrics/rgb_mae_8bit",
+        "windows": 3.6576773947946796e-15
+      },
+      {
+        "macos": 4.258549219022004e-17,
+        "path": "/payload/slots/0/fit_report/metrics/rgb_rmse",
+        "windows": 3.895853871784459e-17
+      },
+      {
+        "macos": 1.6737348562575562e-17,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae",
+        "windows": 1.434383292076345e-17
+      },
+      {
+        "macos": 4.268023883456768e-15,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae_8bit",
+        "windows": 3.6576773947946796e-15
+      },
+      {
+        "macos": 4.258549219022004e-17,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_rmse",
+        "windows": 3.895853871784459e-17
+      },
+      {
+        "macos": 2.417770844642675e-17,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae",
+        "windows": 2.584015177757119e-17
+      },
+      {
+        "macos": 6.165315653838821e-15,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae_8bit",
+        "windows": 6.589238703280653e-15
+      },
+      {
+        "macos": 4.90628337782875e-17,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_rmse",
+        "windows": 5.1550288479066145e-17
+      },
+      {
+        "macos": 2.7660707925536432e-17,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae",
+        "windows": 2.474691458698164e-17
+      },
+      {
+        "macos": 7.05348052101179e-15,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae_8bit",
+        "windows": 6.310463219680318e-15
+      },
+      {
+        "macos": 5.504594548971431e-17,
+        "path": "/payload/slots/0/fit_report/metrics_by_split/train/rgb_rmse",
+        "windows": 5.259367775754946e-17
+      },
+      {
+        "macos": "0fd5c6a5b82dceb96b0b4bcf0cb49fbbd55889a630172abdf1e72f5744b7b045",
+        "path": "/sha256",
+        "windows": "ca5afbe4f5fde8744f0c79765d23cc1a8d2c6103ba4081135623a76ba8893a71"
+      }
+    ],
+    "float_fields": 33,
+    "interpretation": "Do not claim byte-identical experimental report JSON or cross-OS floating sample arrays; sampled numerical statistics differ and remain model-only experimental evidence.",
+    "maximum_absolute_float_difference": 7.430173013314723e-16,
+    "sample_digest_fields": 3,
+    "scope": "experimental project fit-report metadata only; portable recipe integers, residuals, icons and experimental BIN are byte-identical",
+    "source_cube_and_model_bytes_equal": true,
+    "windows_portable_and_installed_project_exact": true
+  },
+  "ok": true,
+  "physical_sd_io": false,
+  "publication_performed": false,
+  "reviewed_source_closure_matches_frozen_commit": true,
+  "reviewer": "runtime_270_audit",
+  "schema": "a7cr-runtime-270-studio-native-review/1",
+  "scope": {
+    "execution_evidence": "Reviewed native CI Cocoa/Windows GUI and installed Windows execution records, plus their actual output artifacts and screenshots. Applications were not independently executed by this reviewer.",
+    "fitting": "Synthetic/user-experimental model path only; validated A7CR response model remains unavailable.",
+    "hardware": "No camera, ISP latch, capture output or calibrated colour accuracy acceptance.",
+    "local_byte_validation": "Actual downloaded archives, complete checksums, Windows portable files, Git source closure, direct binary numeric re-derivation, every-slot and combined reset/save/reopen/restore"
+  },
+  "signing_status": {
+    "apple_notarized": false,
+    "macos_developer_id": false,
+    "windows_authenticode": false
+  },
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "source_modified_by_reviewer": false,
+  "status": "passed_native_software_artifacts"
+}

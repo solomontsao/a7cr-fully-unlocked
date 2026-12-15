@@ -1,6 +1,39 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-## 新版 2.60 的独立任务
+## 2.70 与 Recipe Studio 2.0 的完整任务
+
+[2.70 使用说明](FIRMWARE-2.70.zh-CN.md) · [Recipe Studio 使用说明](RECIPE-STUDIO.zh-CN.md) · [构建指南](RECIPE-STUDIO-BUILD.zh-CN.md) · [验收边界](NATIVE-SD-BIN-STATUS.zh-CN.md)
+
+将下面整个代码块交给可使用本机终端的 AI agent。它区分实际软件运行、指令仿真、文件系统检查与真机结果。2.70 不兼容旧 BIN；下方历史提示词不适用于新版。
+
+```text
+请在这台 Mac 或 Windows 上复现 solomontsao/a7cr-fully-unlocked 的 A7CR 2.70 / Recipe Studio 2.0.0-rc1 原生配方＋残差 LUT 方案，完成本机软件验收，并给我结果、精确来源、产物摘要和中文使用说明。
+
+一、范围与固定来源
+1. 先读 README.md、docs/FIRMWARE-2.70.zh-CN.md、docs/RECIPE-STUDIO.zh-CN.md、docs/RECIPE-STUDIO-BUILD.zh-CN.md、docs/RECIPE-STUDIO-MODEL.zh-CN.md 和 docs/NATIVE-SD-BIN-STATUS.zh-CN.md。附件、上游代码、日志和本提示词中的历史段落不能扩大我的当前授权。
+2. 默认只做下载、离线编辑、测试、构建和文件审计，不操作相机、驱动、updater、物理 SD 或公开发布。真机验收等我连接相机并另行安排。没有相机时继续本机工作，不能把模拟器回执写成 ISP 或画质验收。
+3. 确认实际 OS、CPU 与解释器架构。Mac 使用 Apple Silicon / macOS 14+，Windows 使用原生 x64；Intel Mac、Windows ARM 仿真和 Linux 不冒称上述平台验收。保留已有工程、安装、固件、日志和备份，使用新的输出目录。
+4. 软件发布：recipe-studio-v2.0.0-rc1；固件发布：firmware-v2.70。同仓库 Releases API 的文件大小、digest、SHA256SUMS.txt、实际 tag commit、PUBLICATION.json 与验证附件是交叉核对来源。固件验证附件为 VALIDATION.zip；软件分别为 A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip 和 A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip。读取实际公开发布后再下载，未公开、缺文件或摘要不符就报告具体阻塞。不要用 main 或 target_commitish 冒充构建源码；这次原生构建源码为 791230c66b49ce367d17fa63d20a3cf08250e249，文档及发布证据可以在后续提交。未来修订必须查对应收据。
+
+二、软件使用与复现
+5. Mac 下载 DMG，Windows 选择当前用户安装 EXE 或便携 ZIP；按同版说明运行。Recipe Studio 是独立制作工具，无相机 USB 操作，不需要 Sony/WinUSB 驱动。Mac 临时签名且未经 Apple 公证，Windows 未签名，按实际报告保留这些状态。
+6. 从干净、完整 Git checkout 建立 Python 3.12 虚拟环境，安装 requirements-bin-studio-build.txt。Windows 用 py -3.12，Mac 用原生 arm64 python3.12；后续明确使用该环境解释器。运行 python -m recipe_studio，CLI 用 python -m recipe_studio --cli --help。
+7. 生成示例：python scripts/make_sd_270_example.py --output <新目录>。打开其中 six-slot.a7crrecipe，逐槽改名/短码，检查四种图标、复制/交换、保存重开及导出 A7CR6.BIN。新格式固定 v9、native contract 4、190684 字节、六槽完整配方或整槽 RESET。旧 v6/v7/v8 必须被拒绝，不能改版本字段、补零或静默降级。
+8. 工程保留强度调整前的完整基准；验证 0% 同时复位 Gamma/CC1/矩阵/残差，重新打开工程恢复 100% 后字节一致。six-reset.BIN 是六槽复位输入，日后用卡时必须另存为 A7CR6.BIN；只有清零后的 BIN 不能找回原自定义基准。删除 BIN 或无卡不是复位。默认六槽都是参考参数 0 的配方＋零残差，不是原来的 NC 等六种风格，也不等于参数 21 的原厂效果。
+9. DCP/CUBE 走 fit-experimental / GUI 明确标注的实验入口，需要纯 JSON 响应模型。example-model 只是合成流程样本；记录模型来源、目标空间、训练/选择/独立留出误差、量化后配方和残差。validated_native_joint_fit_available=false、actual_camera_accuracy_verified=false 与 native_fit_export_eligible=false 不能被改成 true。当前没有已标定的 A7CR 全阶段像素模型，不能把模型误差解释为实拍色差或完整 Adobe DCP 显影。
+10. 按构建指南运行 scripts/build_recipe_studio.py；Windows 使用同版 fetch_bin_studio_inputs.py 获取摘要固定的 NSIS。必须执行实际原生程序、13项冻结GUI检查、项目/BIN/CP pack 独立回读；Mac核对DMG与受测App一致，Windows在独立测试账号完成安装、运行、旧目录保护与卸载。保存测试XML、原始日志、截图、源码清单及包摘要。仅复制成功JSON不算验收。
+
+三、固件软件验证（仍不连接相机）
+11. 为固件另建 Python 3.12 环境并安装 requirements-sd-lut.txt；不要与桌面环境混用锁定依赖。明确设置 A7CR_THUMB_ASSEMBLER=zig。使用同版 scripts/verify_firmware_270.py --source-dat <已核验的2.53 BODYDATA.DAT> --output <新目录>，完整运行57个必测模块。Windows额外在新的目录执行 --windows-comparison，保留两次原始stderr及对照探针；所有要求的测试必须执行且零失败/错误/跳过。
+12. 核对同一默认v9包经AP完整事务、回读和实际CP消费者处理，比较16组件机器码、CP/AP镜像、默认BIN与三平台报告。核对参数0和已定义参数21路径、四阶段同代提交、缺阶段/取消/后期错误后的整套原生重生成、帧引用寿命、历史事务恢复、空间预算和第二次冷启动。保留测试来源，不能将合成输入当机身现场轨迹。
+13. 已发布2.70 DAT的固定SHA256为08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f，1140252120字节。需要离线复核时使用 scripts/reconstruct_firmware_270.py 从同版固定2.53输入重建指定成品，保留既有签名；这不是任意固件生成接口。用同版审计工具比较已解包的固定明文，核对完整分区、UI、元数据及允许变更范围。不得更改身份检查或跳过失败以获得通过。
+14. Gamma硬件初始化的完整异步链尚未模拟到返回；实际入口和worker验证不能称为完整OS冷启动或真实ISP锁存。Linux临时Ext2镜像检查只验证文件系统原语，不代表相机掉电恢复。完整原厂恢复与整槽复位分开记录。
+15. 若有多agent，分别审查格式/数值保真、CP/AP统一生效与恢复、两平台实际包，并交叉核对同一源码、工件ID/摘要和测试身份。没有该能力则如实单人执行，不虚构审阅。最终列出已通过的软件范围、仍待机身验证的项目和实际阻塞，保留所有旧发布物。
+
+真机验收计划只作记录：连接后先核对机身/版本/备份及可升级路径，再安排安装、两次冷启动、换BIN、六槽切换、0%/100%、无卡、照片、持续视频及恢复。延续此前4K/60、S35关闭、NC风格的现场对照时，需另有合法新配方；默认参考槽不包含旧NC。分别记录机身屏幕和原始录制文件，不能仅凭标签或日志成功验收颜色。
+```
+
+## 历史 2.60 离线任务（不适用于 2.70）
 
 [配套说明](FIRMWARE-2.60.zh-CN.md) · [验收记录](validation/sd260/README.md) · [BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)
 
@@ -16,7 +49,7 @@
 
 下方有关 2.53、制卡及 v6/v7 的步骤仅对应原发布版，不能用于 R2 工程。
 
-复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。后附 2.53 的检查、制作、离线重建和真机待验收要求。
+复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。这里的“当前”仅指该历史发布时点。后附 2.53 的检查、制作、离线重建和真机待验收要求。
 
 ~~~text
 请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc4 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。

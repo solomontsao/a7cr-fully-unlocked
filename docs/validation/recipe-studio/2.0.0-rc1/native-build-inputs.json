@@ -1,0 +1,16 @@
+{
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706230,
+  "artifacts": {
+    "macos": {
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+    },
+    "windows": {
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+    }
+  }
+}

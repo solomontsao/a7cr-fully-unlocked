@@ -1,0 +1,130 @@
+{
+  "schema": "a7cr-recipe-studio-native-review/1",
+  "reviewer": "studio-native-791",
+  "agent": "/root/studio_270_audit",
+  "reviewer_role": "Recipe Studio implementation agent; independent downloaded-artifact execution and cross-review of the format/runtime contract",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706230,
+  "ok": true,
+  "artifacts": {
+    "macos": {
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+    },
+    "windows": {
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+    }
+  },
+  "review_scope": [
+    "Recomputed each original downloaded artifact ZIP SHA-256 and matched the exact API artifact ID/name/digest in download metadata.",
+    "Inspected nested distribution checksums and archives; independently compared all 142 source files and Git blob identities to the fixed source commit and to the other native platform.",
+    "Parsed actual Mac and Windows JUnit XML: 100 testcases each, no failures, errors or skips, all required source modules present.",
+    "Inspected native frozen source identity and all 13 real-GUI checks, including explicit existing-output refusal with exit code 2.",
+    "Loaded complete, reset and experimental archived projects, rebuilt every v9 BIN, restored the saved zero-strength baseline, and compiled A7NRRUN4 from the archived complete native integers and residual bytes.",
+    "Compared every Windows portable member with its native package inventory and independently read all 216 application/runtime PE headers as AMD64.",
+    "Read Windows native CI installation, installed-app self-test and uninstallation evidence; 425 installed files matched their tested payload, existing directories and installation records were protected, and a user-created file was preserved on removal.",
+    "Viewed both archived CI screenshots: all six slots, four label views, complete recipe dimensions, whole-strength/reset controls and the unvalidated experimental-model notice were visible.",
+    "Read-only mounted the downloaded Mac DMG on this Mac, compared the entire app with the CI inventory, checked the Applications symlink and verified the actual ad-hoc signature, all 211 arm64 Mach-O images and their library dependencies.",
+    "Executed the downloaded mounted Mac app locally on the Cocoa window system; all 13 GUI checks, exact project/BIN/pack reparse and existing-output preservation passed. The DMG was detached afterwards."
+  ],
+  "checks": {
+    "original_zip_digests_match_api": true,
+    "source_file_count": 142,
+    "source_closure_exact": true,
+    "macos_junit": {
+      "tests": 100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "windows_junit": {
+      "tests": 100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gui_check_count_each_platform": 13,
+    "macos_native_binaries": 211,
+    "windows_amd64_binaries": 216,
+    "windows_setup_bootstrap_machine": "0x14c",
+    "windows_installed_files": 425,
+    "windows_install_uninstall_evidence_passed": true,
+    "local_windows_execution": false,
+    "local_downloaded_macos_execution": true,
+    "downloaded_dmg_mounted_readonly": true,
+    "dmg_detached": true,
+    "all_four_bin_outputs_equal_across_platforms": true,
+    "full_and_reset_projects_equal_across_platforms": true,
+    "experimental_project_roundtrip_each_platform": true,
+    "experimental_project_equal_across_platforms": false,
+    "compiled_cp_pack_equal_across_platforms": true,
+    "reviewed_ci_screenshots": true,
+    "macos_signature": "ad-hoc; no Developer ID or notarization",
+    "windows_authenticode": "NotSigned"
+  },
+  "output_sha256": {
+    "project.a7crrecipe": "c3d30a528682c115c1e1307fd458fa06f445eeaae597a370d12860d6852af1b5",
+    "reset-project.a7crrecipe": "a47e4f80f42f31064157a44c1a4d1fd4d382c06d11eb2de607c858fa22598b52",
+    "experimental-project.a7crrecipe": "89070ae400cd4483030a63c6db0f9305f6ad9b033855e5dac4fe5f183b5c18b8",
+    "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+    "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+    "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+    "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+  },
+  "windows_experimental_project_sha256": "9f13b27e7b1e167db7c457757713a05b3317449b84049dcdfcb16d92adcc3b49",
+  "compiled_cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+  "evidence": [
+    {
+      "artifact": "macos",
+      "path": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip",
+      "members": [
+        "provenance.json",
+        "pytest.xml",
+        "package/result.json",
+        "package/frozen/result.json",
+        "package/frozen/中文 self-test output/gui.png"
+      ]
+    },
+    {
+      "artifact": "windows",
+      "path": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip",
+      "members": [
+        "provenance.json",
+        "pytest.xml",
+        "package/result.json",
+        "package/frozen/result.json",
+        "installer/result.json",
+        "installer/installed-frozen/result.json",
+        "package/frozen/中文 self-test output/gui.png"
+      ]
+    },
+    {
+      "kind": "additional-local-recheck",
+      "path": "macos-local-download-recheck/result.json",
+      "sha256": "eef75b2e27846a0358a24dbd9c35b483533a333749013df04e43e10eee21d4d3",
+      "published_native_artifact": false
+    }
+  ],
+  "observations": [
+    {
+      "severity": "informational",
+      "subject": "Experimental report precision differs across architectures",
+      "detail": "Experimental project JSON differs only in fit-report floating objectives/metrics, the three sampling hashes and its resulting envelope digest. The complete recipes, residuals, labels, all four exported BINs and CP data pack are byte-identical. Each experimental project independently reproduces its own BIN. No claim of byte-identical experimental reports is made.",
+      "max_observed_absolute_float_difference": 7.430173013314723e-16,
+      "difference_record_sha256": "4d3527a19254e6bafa929c98ef684b6c6a2d0515cb95f698536e81c7b0956b40"
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "Windows execution and installer/uninstaller checks were performed by the artifact-bound native Windows CI; this review inspected those outputs and PE files on macOS and did not locally run Windows.",
+    "The extra local Mac run used the downloaded release candidate without re-signing or altering application bytes; it is additional acceptance evidence, not a replacement artifact build.",
+    "This approval covers Recipe Studio 2.0.0-rc1 desktop artifacts only. It does not approve a firmware DAT, updater operation, physical SD card preparation or hardware camera behavior.",
+    "No real A7CR full-pipeline pixel model has been validated. Experimental fit metrics remain model-only evidence; physical photo/video and ISP latching acceptance are pending."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "actual_camera_accuracy_verified": false
+}

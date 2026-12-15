@@ -2,6 +2,18 @@
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 
+## 2.70：完整原生配方与残差 LUT
+
+**[2.70 固件与 SD 配套文件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
+
+2.70 使用重新设计的 **v9 / native contract 4**：每个槽位包含完整 Gamma、CC1、矩阵和残差 LUT，六槽共 24 张标签图。固件的 AP 文件事务与 CP 原生消费者使用同一契约，处理统一代次提交、错误后的整套原生重生成和历史未完成事务恢复。新工具与新固件不接收旧 v6/v7/v8 BIN；旧软件、固件和文件继续保留在对应历史发布中。
+
+Recipe Studio 提供 macOS 14+ Apple Silicon DMG、Windows x64 安装版与便携版。工程保存完整基准，0% 整套复位，恢复强度后可重新生成原配方；默认配套六槽都是参考原生配方与零残差，**不包含旧 NC、X1D 等六种风格**。制作工具不访问相机 USB，无需驱动，固件与桌面软件分别下载。
+
+DCP/CUBE 联合拟合已接入明确的实验入口，需要纯 JSON 响应模型；目前没有经 A7CR 实拍标定的完整像素模型，误差属于模型评价，不能解释为机内色彩精度。研究预发布保留原生软件测试、实际安装包、固定 DAT 全量校验及多智能体交叉审查证据。**真机安装、ISP 实际生效、照片/视频画质与恢复验收待连接相机后进行。**
+
+## 既有 Firmware Studio 维修工具
+
 **1.1.0-rc4** 面向 macOS Apple Silicon 和 Windows 原生 x64，继承 rc3 三项修复，并将新收到的 rc1 真机报告纳入精确回归：空 boot_id、UAC 后旧 jobs 权限、DAT2/DAT3 四字节 FAT 时间差异。报告完整 updater SHA 已通过四个字节的离线重建精确复现。原生构建另发现 DAT 最后阶段失败信息不够明确，本版补充文件稳定性诊断，保留全部身份和内容检查。
 
 **[下载 macOS / Windows 1.1.0-rc4](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/v1.1.0-rc4)** · **[下载自定义固件 2.30](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.30)**
@@ -10,17 +22,17 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [逐项定位与修复说明](docs/RC4-FIELD-REPORT.zh-CN.md) · [本版软件验收](docs/RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动安装](docs/WINDOWS.zh-CN.md) · [macOS 使用说明](docs/USAGE.zh-CN.txt) · [Mac / Windows 通用 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
-## 准备新版 2.60 的滤镜文件
+## 历史 2.60 离线研究（v8 revision 2）
 
-**升级 2.60 前，建议先在电脑上用 BIN Studio 1.1.0-rc3 重新制作并检查 v8 revision 2 的 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
+下述 2.60 候选与离线包保留作历史对照；新任务请使用上方 2.70 与 Recipe Studio。**2.60 研究使用 BIN Studio 1.1.0-rc3 制作的 v8 revision 2 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
 
 [离线准备包](docs/examples/sd260/A7CR-2.60-offline-kit.zip) · [两平台使用说明](docs/FIRMWARE-2.60.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [交叉验收](docs/validation/sd260/README.md)
 
 **尚无可刷的 2.60 DAT。** 已发布的 [firmware-v2.53](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53) 仍使用 v6/v7。请保留原卡。六槽在颜色参数 0 下通过离线联测，参数 21 下均会恢复为整套原生。备用显影后的帧已限制复用，真实视频路径和 ISP 生效仍待核对。
 
-## BIN Studio：制作自己的六槽滤镜
+## 历史 BIN Studio：为旧固件制作六槽滤镜
 
-**[下载 A7CR BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [v8 迁移指南](docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
+**[下载 A7CR BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [v8 迁移指南](docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [历史验收范围](docs/NATIVE-SD-BIN-STATUS-2.60-ARCHIVE.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
 
 独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。给原发布版 2.53 使用时选择 v7 或 v6。准备 2.60 时从上方六槽项目另存副本，再导出 v8 revision 2。
 
@@ -30,9 +42,9 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## 原生配方与残差 SD BIN 的历史研究
 
-[运行、恢复与双平台验收](docs/NATIVE-RUNTIME.zh-CN.md) · [版本记录](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [开发说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
+[运行、恢复与双平台验收](docs/NATIVE-RUNTIME.zh-CN.md) · [历史版本记录](docs/NATIVE-SD-BIN-STATUS-2.60-ARCHIVE.zh-CN.md) · [开发说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
-**在 2.53 上请继续使用 v7 或 v6。2.53 及以前版本不能加载 v8，本次没有发布新 DAT。** BIN Studio RC3 支持三种 v8 修订。原工程保留原修订。需要离线试验参数 21 时，先另存副本，按顺序从 revision 1 迁移到 revision 2，再用“文件 → 启用参数 21（v8 revision 3）…”并另存。
+以下内容对应历史 v8 研究阶段。**在 2.53 上请继续使用 v7 或 v6；2.53 及以前版本不能加载 v8。当时没有发布 v8 DAT，新的 2.70 使用独立 v9 格式。** BIN Studio RC3 支持三种 v8 修订。原工程保留原修订。需要离线试验参数 21 时，先另存副本，按顺序从 revision 1 迁移到 revision 2，再用“文件 → 启用参数 21（v8 revision 3）…”并另存。
 
 [固件候选 54a8dc4](docs/validation/native-runtime-r3/README.md)在指定参数 21 输入上通过六槽原始算法对照。队列中断时等候全部工作完成，重复初始化不会清除正在使用的颜色缓冲。注入后期错误后，下一代重算整套原生结果。四阶段的同代提交与恢复范围见[运行说明](docs/NATIVE-RUNTIME.zh-CN.md)。
 
@@ -106,7 +118,7 @@ App 保持 1.1.0-rc4。已有指定 pin 且实时版本低于 2.50（包括 2.49
 
 用户报告记录了 rc1 加本地补丁后的备份、pin 写入、2.01 冷启动读回和菜单升级至 2.30；未测试完整恢复 2.01。这些是**用户报告的历史真机结果**，新 rc4 原生软件验收与待做的相机验收分别记录。
 
-## Windows 安装
+## 既有 Firmware Studio rc4：Windows 安装
 
 下载 A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe 或完整 portable ZIP，先与同版 SHA256SUMS.txt 核对。无需另装 Python。便携版解压到新目录；安装版正常卸载旧版、保留任务数据，再安装到空目录。启动后运行“软件自检”，确认版本为 1.1.0-rc4。
 
@@ -116,13 +128,13 @@ GUI 以普通用户运行，设备维护通过可见 UAC 执行。若旧 jobs �
 
 包包含运行时、USB 库、两种 updater、验证公钥和 Sony 原始 2.01 DAT。Windows 包未进行 Authenticode 签名。任务记录在用户 LocalAppData 的 A7CR Firmware Studio/jobs；卸载保留备份和用户新增文件。
 
-## macOS 安装
+## 既有 Firmware Studio rc4：macOS 安装
 
 适用于 **Apple Silicon、macOS 14+**。下载 A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg 并核对同版清单，将 App 拖入“应用程序”，推出 DMG 后启动，运行“软件自检”。包已包含运行时与 Sony 原始 2.01 DAT，无需安装 Python 或 Homebrew。
 
 本版采用 ad-hoc 签名、未 Apple 公证。若系统拦截，对已经核验的本应用在“系统设置 → 隐私与安全性”选择“仍要打开”。Mac 使用可见 Terminal/sudo 和 POSIX 所有权路径；共享 boot_id 与 FAT 兼容逻辑相同，Windows ACL 修复入口不适用于 Mac。
 
-## 功能与固件
+## 既有 Firmware Studio rc4：功能与固件
 
 | 功能 | 实现范围 |
 |---|---|

@@ -1,0 +1,290 @@
+{
+  "schema": "a7cr-recipe-studio-format-review/1",
+  "reviewer": "format_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "source_tree": "48fa93a261c65a335bf30c706357e4465fce9c88",
+  "build_run_id": 49519706230,
+  "ok": true,
+  "artifacts": {
+    "macos": {
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+    },
+    "windows": {
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Independent archive/hash/source/JUnit review and pure-data replay; native launch, DMG mounting and installer execution evidence was inspected, not repeated by this reviewer.",
+  "application_executed_by_this_reviewer": false,
+  "dmg_mounted_by_this_reviewer": false,
+  "source_edits": false,
+  "source_closure": {
+    "files": 142,
+    "test_files": [
+      "tests/test_bin_native_joint_fit.py",
+      "tests/test_recipe_studio_gui.py",
+      "tests/test_recipe_studio_model.py",
+      "tests/test_recipe_studio_project.py",
+      "tests/test_recipe_studio_publication.py"
+    ]
+  },
+  "platforms": {
+    "macos": {
+      "raw_archive_bytes": 66237911,
+      "raw_archive_sha256": "36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b",
+      "archive_member_sha256": {
+        "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip": "73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a",
+        "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg": "c4bbc78337b44f18940b80e95e51a9d97fe6445a8e678997b0d32c92739f012b",
+        "A7CR-Recipe-Studio-2.0.0-rc1-source.zip": "9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7",
+        "RECIPE-STUDIO-USAGE.zh-CN.txt": "75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9"
+      },
+      "github_job_id": 152455650342,
+      "source_files_verified": 142,
+      "junit": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_cases_by_module": {
+        "tests.test_bin_native_joint_fit": 34,
+        "tests.test_recipe_studio_gui": 7,
+        "tests.test_recipe_studio_model": 16,
+        "tests.test_recipe_studio_project": 17,
+        "tests.test_recipe_studio_publication.TestPublicationPayload": 26
+      },
+      "source_zip_sha256": "9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7",
+      "validation_zip_sha256": "73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a",
+      "dmg_verified_by_native_ci": true,
+      "local_dmg_execution_not_repeated": true
+    },
+    "windows": {
+      "raw_archive_bytes": 166052257,
+      "raw_archive_sha256": "a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5",
+      "archive_member_sha256": {
+        "A7CR-Recipe-Studio-2.0.0-rc1-source.zip": "86368541f93085ee1340cc65c1bf0cdba030cba054f7fe82cd94e0bb3c3d60b6",
+        "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip": "1d27a2eaeeb10898cc191503418ee8be9beff2681781169bc651504b821cb5d0",
+        "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe": "a408be5a8e0c5639e3a10c289da3e2894e9141cef3d3341783a10ff0fe6dc3fd",
+        "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip": "de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6",
+        "RECIPE-STUDIO-USAGE.zh-CN.txt": "75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9"
+      },
+      "github_job_id": 152455650838,
+      "source_files_verified": 142,
+      "junit": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_cases_by_module": {
+        "tests.test_bin_native_joint_fit": 34,
+        "tests.test_recipe_studio_gui": 7,
+        "tests.test_recipe_studio_model": 16,
+        "tests.test_recipe_studio_project": 17,
+        "tests.test_recipe_studio_publication.TestPublicationPayload": 26
+      },
+      "source_zip_sha256": "86368541f93085ee1340cc65c1bf0cdba030cba054f7fe82cd94e0bb3c3d60b6",
+      "validation_zip_sha256": "de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6",
+      "portable_files_verified": 425,
+      "portable_amd64_binaries_verified": 216,
+      "installer_evidence_verified": true
+    }
+  },
+  "outputs": {
+    "macos:package/frozen": {
+      "bin_sha256": {
+        "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+        "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+      },
+      "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+      "active_mask": 63,
+      "reset_mask": 62,
+      "native_parameters_per_slot": {
+        "gamma": 1806,
+        "matrix": 288,
+        "cc1": 24
+      },
+      "native_numeric_fidelity_all_six": true,
+      "icons_verified": 24,
+      "whole_recipe_reset_restore": true,
+      "reset_bin_cannot_recover_missing_baseline": true,
+      "independent_cp_numerics": true,
+      "native_gui_checks": 13,
+      "four_view_icons_match_generated_slot_codes": true
+    },
+    "windows:package/frozen": {
+      "bin_sha256": {
+        "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+        "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+      },
+      "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+      "active_mask": 63,
+      "reset_mask": 62,
+      "native_parameters_per_slot": {
+        "gamma": 1806,
+        "matrix": 288,
+        "cc1": 24
+      },
+      "native_numeric_fidelity_all_six": true,
+      "icons_verified": 24,
+      "whole_recipe_reset_restore": true,
+      "reset_bin_cannot_recover_missing_baseline": true,
+      "independent_cp_numerics": true,
+      "native_gui_checks": 13,
+      "four_view_icons_match_generated_slot_codes": true
+    },
+    "windows:installer/installed-frozen": {
+      "bin_sha256": {
+        "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+        "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+      },
+      "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+      "active_mask": 63,
+      "reset_mask": 62,
+      "native_parameters_per_slot": {
+        "gamma": 1806,
+        "matrix": 288,
+        "cc1": 24
+      },
+      "native_numeric_fidelity_all_six": true,
+      "icons_verified": 24,
+      "whole_recipe_reset_restore": true,
+      "reset_bin_cannot_recover_missing_baseline": true,
+      "independent_cp_numerics": true,
+      "native_gui_checks": 13,
+      "four_view_icons_match_generated_slot_codes": true
+    }
+  },
+  "limits": [
+    "This review is offline software and data fidelity acceptance; no camera, sensor or ISP color-accuracy acceptance.",
+    "The actual native GUI fixture changes all four stages in slot 1 and retains complete reference recipes in slots 2–6; additional six-distinct-recipe replay is pure source/data execution.",
+    "Experimental joint fitting uses a synthetic supplied response model; its model prediction and cross-platform floating-point report bytes are not certified camera color accuracy.",
+    "macOS is Apple Silicon arm64 only; Windows is native x64. Mac Intel is not built or reviewed.",
+    "macOS is ad-hoc signed without Developer ID or notarization; Windows is unsigned. Hardware acceptance remains pending.",
+    "A RESET BIN omits its native baseline. Full restore requires the saved project or complete original recipe/BIN.",
+    "This reviewer did not execute packaged applications or mount the DMG; the linked native CI evidence and separate packaging review cover those actions."
+  ],
+  "cross_platform_bin_and_cp_byte_exact": true,
+  "independent_cp_source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "independent_six_distinct_recipe_replay": {
+    "ok": true,
+    "native_bin_sha256": "7d748049ec8f631160ef51a4e47515e83f03d90995c0d9c6decc63f38c63f527",
+    "cp_pack_sha256": "e3d10bbbf144f03565fe4fcf96b82f4c783ab34e7351304cddcc28f4afc1451a",
+    "reset_restore_all_six": true
+  },
+  "experimental_project_json_differences": {
+    "windows:package/frozen": [
+      "/payload/slots/0/fit_report/fit/events/0/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/0/train_objective",
+      "/payload/slots/0/fit_report/fit/events/1/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/1/train_objective",
+      "/payload/slots/0/fit_report/fit/events/2/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/2/train_objective",
+      "/payload/slots/0/fit_report/fit/events/3/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/3/train_objective",
+      "/payload/slots/0/fit_report/fit/events/4/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/4/train_objective",
+      "/payload/slots/0/fit_report/fit/events/5/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/5/train_objective",
+      "/payload/slots/0/fit_report/fit/events/6/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/6/train_objective",
+      "/payload/slots/0/fit_report/fit/events/7/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/7/train_objective",
+      "/payload/slots/0/fit_report/fit/initial_selection_objective",
+      "/payload/slots/0/fit_report/fit/initial_train_objective",
+      "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+      "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+      "/payload/slots/0/fit_report/fit/samples_sha256/train",
+      "/payload/slots/0/fit_report/fit/selected_selection_objective",
+      "/payload/slots/0/fit_report/fit/selected_train_objective",
+      "/payload/slots/0/fit_report/initial_holdout_metrics/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics/rgb_mae",
+      "/payload/slots/0/fit_report/metrics/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae",
+      "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae",
+      "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae",
+      "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics_by_split/train/rgb_rmse",
+      "/sha256"
+    ],
+    "windows:installer/installed-frozen": [
+      "/payload/slots/0/fit_report/fit/events/0/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/0/train_objective",
+      "/payload/slots/0/fit_report/fit/events/1/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/1/train_objective",
+      "/payload/slots/0/fit_report/fit/events/2/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/2/train_objective",
+      "/payload/slots/0/fit_report/fit/events/3/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/3/train_objective",
+      "/payload/slots/0/fit_report/fit/events/4/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/4/train_objective",
+      "/payload/slots/0/fit_report/fit/events/5/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/5/train_objective",
+      "/payload/slots/0/fit_report/fit/events/6/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/6/train_objective",
+      "/payload/slots/0/fit_report/fit/events/7/selected_objective",
+      "/payload/slots/0/fit_report/fit/events/7/train_objective",
+      "/payload/slots/0/fit_report/fit/initial_selection_objective",
+      "/payload/slots/0/fit_report/fit/initial_train_objective",
+      "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+      "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+      "/payload/slots/0/fit_report/fit/samples_sha256/train",
+      "/payload/slots/0/fit_report/fit/selected_selection_objective",
+      "/payload/slots/0/fit_report/fit/selected_train_objective",
+      "/payload/slots/0/fit_report/initial_holdout_metrics/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics/rgb_mae",
+      "/payload/slots/0/fit_report/metrics/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae",
+      "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae",
+      "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_rmse",
+      "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae",
+      "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae_8bit",
+      "/payload/slots/0/fit_report/metrics_by_split/train/rgb_rmse",
+      "/sha256"
+    ]
+  },
+  "experimental_project_difference_summary": {
+    "windows:package/frozen": {
+      "float_fields": 33,
+      "maximum_absolute_float_difference": 7.430173013314723e-16,
+      "digest_fields": [
+        "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+        "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+        "/payload/slots/0/fit_report/fit/samples_sha256/train",
+        "/sha256"
+      ],
+      "recipe_and_residual_and_icons_unchanged": true
+    },
+    "windows:installer/installed-frozen": {
+      "float_fields": 33,
+      "maximum_absolute_float_difference": 7.430173013314723e-16,
+      "digest_fields": [
+        "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+        "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+        "/payload/slots/0/fit_report/fit/samples_sha256/train",
+        "/sha256"
+      ],
+      "recipe_and_residual_and_icons_unchanged": true
+    }
+  }
+}

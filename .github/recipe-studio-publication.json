@@ -1,0 +1,38 @@
+{
+  "schema": "a7cr-recipe-studio-publication-request-v1",
+  "version": "2.0.0-rc1",
+  "tag": "recipe-studio-v2.0.0-rc1",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706230,
+  "artifacts": {
+    "macos": {
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+    },
+    "windows": {
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+    }
+  },
+  "reviewers": [
+    "studio-native-791",
+    "runtime_270_audit",
+    "format_270_audit"
+  ],
+  "review_records": {
+    "studio-native-791": {
+      "path": "docs/validation/recipe-studio/2.0.0-rc1/studio-native-791.json",
+      "sha256": "083ce6afcee69ecd9ca069c1d39b1a4efb2b02782ddfad1622b9e0be1e943ef3"
+    },
+    "runtime_270_audit": {
+      "path": "docs/validation/recipe-studio/2.0.0-rc1/runtime-studio-native-791.json",
+      "sha256": "107aaa9256eab97466b3d880d359b8a36830047225f880b5ee7f2b5c652b3826"
+    },
+    "format_270_audit": {
+      "path": "docs/validation/recipe-studio/2.0.0-rc1/format-studio-native-791.json",
+      "sha256": "4924a6114f21e76c9e123434dc7c99cc48328b3f015e0eb7ba59cb96c491be4a"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "a7cr-recipe-studio-additional-review-summary/1",
+  "reviewer": "studio-native-791",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706230,
+  "artifacts": {
+    "macos": {
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+    },
+    "windows": {
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+    }
+  },
+  "macos_downloaded_dmg_recheck": {
+    "passed": true,
+    "native_architecture": "arm64",
+    "native_runtime_files": 211,
+    "readonly_mount": true,
+    "dmg_verified": true,
+    "mounted_application_equals_ci_manifest": true,
+    "applications_symlink_verified": true,
+    "ad_hoc_signature_verified": true,
+    "developer_id_signed": false,
+    "apple_notarized": false,
+    "actual_cocoa_execution": true,
+    "frozen": true,
+    "gui_checks": {
+      "bin_exported_and_reparsed": true,
+      "experimental_fit_scope_visible": true,
+      "experimental_joint_fit_completed": true,
+      "experimental_project_and_bin_roundtrip": true,
+      "failed_import_preserved_slot": true,
+      "full_recipe_and_residual_preserved": true,
+      "metadata_and_four_icons_updated": true,
+      "old_bin_rejected_without_mutation": true,
+      "project_saved_and_reopened": true,
+      "screenshot_saved": true,
+      "six_slots_visible": true,
+      "whole_recipe_reset_restore": true,
+      "window_created": true
+    },
+    "existing_output_preserved": true,
+    "existing_output_exit_code": 2,
+    "full_bin_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+    "reset_bin_sha256": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+    "restored_bin_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+    "experimental_bin_sha256": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+    "compiled_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+    "dmg_detached_after_check": true,
+    "local_result_relative_path": "studio-native-791-work/macos-local-download-recheck/result.json",
+    "local_result_sha256": "eef75b2e27846a0358a24dbd9c35b483533a333749013df04e43e10eee21d4d3"
+  },
+  "cross_platform_experimental_report": {
+    "byte_identical": false,
+    "all_output_bin_and_cp_pack_bytes_identical": true,
+    "each_experimental_project_rebuilds_its_bin": true,
+    "differences_confined_to": "Floating fit objectives/metrics, three sampling hashes, and the resulting project envelope digest.",
+    "different_fields": 37,
+    "detail_relative_path": "studio-native-791-work/experimental-project-platform-differences.json",
+    "detail_sha256": "4d3527a19254e6bafa929c98ef684b6c6a2d0515cb95f698536e81c7b0956b40",
+    "blocking": false
+  },
+  "local_windows_execution": false,
+  "windows_execution_evidence": "Artifact-bound native Windows CI only",
+  "camera_io": false,
+  "physical_sd_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Desktop artifact evidence only; no firmware DAT or camera acceptance approval."
+}
