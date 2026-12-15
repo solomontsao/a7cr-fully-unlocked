@@ -97,3 +97,15 @@ def test_gui_missing_experimental_model_preserves_project(window,app):
     before=window.project.to_bin();window.fit_button.click();app.processEvents()
     assert window.worker is None and window.last_error
     assert window.project.to_bin()==before
+def test_self_test_preserves_existing_output_before_qt_start(tmp_path, monkeypatch):
+    from recipe_studio import gui
+    folder = tmp_path / 'existing'
+    folder.mkdir()
+    user_file = folder / 'user-project.a7crrecipe'
+    user_file.write_bytes(b'preserve exact user bytes')
+    def unexpected(*args, **kwargs):
+        raise AssertionError('Existing output must be rejected before constructing the editor')
+    monkeypatch.setattr(gui, 'Window', unexpected)
+    assert gui.self_test(folder) == 2
+    assert list(folder.iterdir()) == [user_file]
+    assert user_file.read_bytes() == b'preserve exact user bytes'

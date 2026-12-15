@@ -1,8 +1,11 @@
 """Verify the 2.70 software candidate on a native host without camera I/O.
 
-This executes the full historical and new CP/AP test scope, then binds the
-strict v9 package, complete CP image and AP worker to the same source checkout.
-It retains raw process streams and does not sign or publish a DAT.
+This executes every native CP module, the fixed native/2.60 and new 2.70 AP
+modules, and the direct generic AP core/transaction/staging/factory/diagnostic
+regressions. Historical release/signature-chain tests and desktop application
+tests have separate runners. It then binds the strict v9 package, complete CP
+image and AP worker to the same source checkout. Raw process streams are kept;
+this runner does not sign or publish a DAT.
 """
 from __future__ import annotations
 
@@ -26,6 +29,12 @@ from scripts.bin_studio_release import source_identity
 
 NEW_CP = ('tests/test_native_cp_sd270.py', 'tests/test_native_cp_cold270.py')
 NEW_AP = ('tests/test_sd_270.py', 'tests/test_sd_270_image_transaction.py')
+AP_REGRESSION = tuple('tests/test_sd_'+name+'.py' for name in (
+    'runtime', 'cp_staging', 'core_v7', 'factory', 'factory_integration',
+    'diagnostics', 'diagnostics_252', 'diagnostics_253', 'diagnostics_format',
+    'startup', 'startup_252', 'startup_format',
+))
+VERIFIER_TESTS = ('tests/test_firmware_270_verifier.py',)
 
 
 def sha(raw):
@@ -49,9 +58,15 @@ def manifest():
 
 def test_scope():
     cp = {p.relative_to(ROOT).as_posix() for p in (ROOT/'tests').glob('test_native_cp_*.py')}
-    if not set(MINIMUM+NEW_CP) <= cp or any(not (ROOT/p).is_file() for p in AP_FILES+NEW_AP):
+    other = AP_FILES + NEW_AP + AP_REGRESSION + VERIFIER_TESTS
+    if not set(MINIMUM+NEW_CP) <= cp or any(not (ROOT/p).is_file() for p in other):
         raise ValueError('Historical and 2.70-specific CP/AP modules must all be present')
-    return sorted(cp | set(AP_FILES+NEW_AP))
+    return sorted(cp | set(other))
+
+
+def require_source_unchanged(before, identity, *, allow_dirty=False):
+    if manifest() != before or source_identity(allow_dirty) != identity:
+        raise ValueError('Source or Git identity changed during verification')
 
 
 def inspect_junit(path, files):
@@ -185,8 +200,7 @@ def verify(args):
             cp_image_sha256=image.report['cp_sha256'], ap_image_sha256=ap_report['appFw_sha256'],
             ap_worker_code_sha256=worker['code_sha256'], reference=reference,
             linked_image_verified=True, full_source_scope_executed=True)
-        if manifest() != before or source_identity(args.allow_dirty) != (source_commit, source_dirty):
-            raise ValueError('Source or Git identity changed during verification')
+        require_source_unchanged(before, (source_commit, source_dirty), allow_dirty=args.allow_dirty)
         summary.update(source_stable=True, passed=True)
     except Exception as error:
         summary['error'] = type(error).__name__+': '+str(error)

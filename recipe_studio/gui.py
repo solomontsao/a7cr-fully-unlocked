@@ -25,7 +25,7 @@ from .storage import read_json, sha, write_json
 
 STYLE = '''
 QMainWindow { background:#f2f5f9; }
-QWidget { color:#1c2b3c; font-size:13px; }
+QWidget { background:#f2f5f9; color:#1c2b3c; font-size:13px; }
 QLabel#brand { font-size:24px; font-weight:650; }
 QLabel#scope { background:#fff4dc; padding:10px; border-radius:7px; color:#785b20; }
 QLabel#status { background:#e4eee8; padding:8px; border-radius:6px; }
@@ -85,7 +85,7 @@ class Window(QMainWindow):
         self.last_error = None
         self.confirm_close = confirm_close
         self._busy_controls = []
-        self.setWindowTitle('BIN Studio 2.0 · A7CR 2.70')
+        self.setWindowTitle('Recipe Studio 2.0 · A7CR 2.70')
         self.resize(1080, 830)
         self.setMinimumSize(900, 720)
         root = QWidget(); outer = QVBoxLayout(root); outer.setContentsMargins(22, 18, 22, 18)
@@ -350,7 +350,16 @@ def run():
 
 def self_test(output):
     """Real widget interactions with deterministic local fixtures; no device IO."""
-    output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
+    requested=Path(output).absolute()
+    if requested.exists() or requested.is_symlink():
+        if sys.stderr:print('Self-test output must be a new directory.',file=sys.stderr)
+        return 2
+    output=requested.resolve()
+    try:
+        output.mkdir(parents=True,exist_ok=False)
+    except OSError as error:
+        if sys.stderr:print('Cannot create self-test output: '+str(error),file=sys.stderr)
+        return 2
     app=QApplication.instance() or QApplication(['recipe-studio-self-test'])
     app.setStyleSheet(STYLE)
     result={'app_version':__version__,'frozen':bool(getattr(sys,'frozen',False)),
