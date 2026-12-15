@@ -95,6 +95,16 @@ def review(path):
                   input_json_sha256=canonical(inputs), python=result['python'],
                   dependencies=result['dependencies'], cp_sha256=inputs['cp_sha256'],
                   ap_sha256=inputs['ap_sha256'], dat_sha256=inputs['dat_sha256'])
+    if 'tests/test_native_cp_sd253_r2.py' in result['test_files']:
+        require(layout.get('sd_input') == dict(target='2.53-R2', format=8, native_contract=2,
+                accepts_legacy=False, parameter21=False), 'Inconsistent 2.53-R2 policy')
+        worker = layout['sd_worker']
+        require(worker['native_transaction']['native_contracts'] == [2]
+                and worker['native_transaction']['accepted_bin_versions'] == [8]
+                and not worker['native_transaction']['consumer_installation_proven_by_this_build'],
+                'Inconsistent 2.53-R2 worker')
+        shared['sd_input'] = layout['sd_input']
+        shared['sd_worker_sha256'] = worker['code_sha256']
     return shared, receipt
 
 

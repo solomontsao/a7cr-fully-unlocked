@@ -24,7 +24,9 @@ class RuntimeImage:
     source_sha256: str
 
 
-def build_runtime(*, immutable=False) -> RuntimeImage:
+def build_runtime(*, immutable=False, sd253_r2=False) -> RuntimeImage:
+    if type(sd253_r2) is not bool or (sd253_r2 and immutable is not True):
+        raise ValueError('2.53-R2 requires the immutable frame-linked controller')
     from elftools.elf.elffile import ELFFile
     source = Path(__file__).with_suffix('.c')
     raw = source.read_bytes()
@@ -45,6 +47,8 @@ def build_runtime(*, immutable=False) -> RuntimeImage:
                                        ('NR_CP_BYTES', CP_SHA256))]
         if immutable:
             defines.append('-DNR_IMMUTABLE=1')
+        if sd253_r2:
+            defines.append('-DNR_SD253_R2=1')
         required = ({'nr_validate_pack', 'nr_validate_full'} if immutable else
                     {'nr_prepare', 'nr_component', 'nr_end', 'nr_validate_pack'})
         entry = 'nr_validate_pack' if immutable else 'nr_prepare'

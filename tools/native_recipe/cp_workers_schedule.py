@@ -123,7 +123,7 @@ def source_adapter_patches(cp,image):
             0x4D9C9E-CP_BASE:asm(f'b.w {image.entries["ns_begin_hook"]}',0x4D9C9E)}
 
 
-def build_schedule_images(*,frame_pool=None):
+def build_schedule_images(*,frame_pool=None,sd253_r2=False):
     """Resolve the publication-return cycle and verify the final bindings."""
     from types import SimpleNamespace
     from .cp_lifecycle import build_lifecycle
@@ -133,8 +133,8 @@ def build_schedule_images(*,frame_pool=None):
     from .cp_publication import build_publication
     from .cp_workers_recovery import build_recovery
     lifecycle=build_lifecycle(source_guard=True)
-    runtime=build_runtime(immutable=frame_pool is not None)
-    policy=build_policy(runtime.entries['nr_validate_pack'])
+    runtime=build_runtime(immutable=frame_pool is not None,sd253_r2=sd253_r2)
+    policy=build_policy(runtime.entries['nr_validate_pack'],sd253_r2=sd253_r2)
     preliminary=build_publication(frame_pool=frame_pool)
     first_commit=build_commit(lifecycle,policy,preliminary,frame_pool=frame_pool)
     first_source=build_source_adapters(lifecycle,first_commit,preliminary,runtime,frame_pool=frame_pool)

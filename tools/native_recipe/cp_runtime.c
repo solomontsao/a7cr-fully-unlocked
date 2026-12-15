@@ -96,7 +96,10 @@ __attribute__((used)) int nr_validate_pack(void) {
     u32 mask, slot, c, j, version = rd(p+8);
     /* Only the immutable frame-linked runtime has the extended consumers.
      * The earlier mutable experiment retains its revision-1/2 validator. */
-#ifdef NR_IMMUTABLE
+#if defined(NR_SD253_R2)
+    if (version != 2) return 0;
+    const u8 *expected = absolute_abi;
+#elif defined(NR_IMMUTABLE)
     if (version != 2 && version != 3) return 0;
     const u8 *expected = version == 2 ? absolute_abi : profile_abi;
 #else
@@ -154,7 +157,12 @@ __attribute__((used)) int nr_validate_pack(void) {
  * CP load zeroes both words together with the rest of the ticket window. */
 __attribute__((used)) int nr_validate_pack(void) {
     volatile u32 *receipt=(volatile u32 *)0x111f80u;
+#ifdef NR_SD253_R2
+    /* Check the revision even on the immutable-pack receipt fast path. */
+    if (rd(PACK+8)!=2u) return 0;
+#else
     if (rd(PACK+8)-2u>1u) return 0;
+#endif
     if (__atomic_load_n(receipt,__ATOMIC_ACQUIRE)!=0x3256524eu
         || receipt[1]!=rd(PACK+64)) {
         if (!nr_validate_full()) return 0;

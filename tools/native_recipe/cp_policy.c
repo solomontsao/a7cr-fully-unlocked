@@ -37,6 +37,11 @@ __attribute__((used)) u32 nr_classify(struct nr_admission *out, u32 slot) {
     const u8 *grid;
     for(i=0;i<6;i++) ((volatile u32 *)out)[i]=0;
     if(slot>=6) return INVALID;
+#ifdef NR_SD253_R2
+    /* An empty pack is never permission to expose an old A7L6 mirror.
+     * A deliberate reset is a full, checksummed RUN2 pack with empty slots. */
+    if(rd(PACK+8)!=2u || !((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
+#else
     if(zero(PACK,PACK_N)) {
         if(!old_valid()) return INVALID;
         out->mode=LEGACY; out->slot=slot;
@@ -46,6 +51,7 @@ __attribute__((used)) u32 nr_classify(struct nr_admission *out, u32 slot) {
     /* Revision 1 promised live basis equality. The absolute producer does
      * not provide that promise and must not silently reinterpret old v8. */
     if(rd(PACK+8)-2u>1u || !((int (*)(void))(NR_VALIDATOR|1u))()) return INVALID;
+#endif
     grid=PACK+0xf400+slot*GRID_N;
     mode=rd(PACK+16)&(1u<<slot) ? NATIVE : zero(grid,GRID_N) ? RESET : RESIDUAL_ONLY;
     out->mode=mode; out->slot=slot; out->pack_crc=rd(PACK+64);

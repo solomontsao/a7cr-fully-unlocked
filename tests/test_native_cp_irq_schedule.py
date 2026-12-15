@@ -1,4 +1,4 @@
-"""AP v8.3 -> comparator -> queues -> real workers -> retained frame -> CPU copy.
+"""AP v8 -> comparator -> queues -> real workers -> retained frame -> CPU copy.
 
 One CPU is time sliced at a native Gamma instruction. RTOS event producers,
 task backing storage and the comparator tick are explicit fixture inputs.
@@ -101,13 +101,19 @@ def test_irq_preempts_gamma_other_queues_finish_before_all_four_stages(frame_lin
     cp, bundle = frame_linked
     window = install_ap_window(frame_linked, compiled, contract=3)
     joint = JointFrames(cp, bundle, machine_factory=ComparatorMachine, contract=3, ap_window=window)
+    replay_irq(cp, bundle, joint, profile21=True)
+
+
+def replay_irq(cp, bundle, joint, *, profile21):
+    """Use the same preemption points and transfer checks with either colour input."""
     m = joint.machine
     m.extra_messages = []
     a, u = m.a, m.u
     m.fixture['slot'] = 5
     _initialize(m)
-    install_profile21(m)
-    profile_inputs(m, MASTER, SNAPSHOT)
+    if profile21:
+        install_profile21(m)
+        profile_inputs(m, MASTER, SNAPSHOT)
     joint.pool.call(0xADB6A2)
     request = prepare_comparator(m)
     start = len(m.records)
@@ -147,7 +153,8 @@ def test_irq_preempts_gamma_other_queues_finish_before_all_four_stages(frame_lin
     for i in range(3, 10):
         receive(i+4, COLOUR if i == 5 else AUXILIARY[i][0])
     assert m.state()['gamma'] == 3 and m.state()['colour'] == 4
-    assert m.read32(STAGES+60) == 22 and m.parameters[-16:] == [21]*16
+    param = 21 if profile21 else 0
+    assert m.read32(STAGES+60) == param+1 and m.parameters[-16:] == [param]*16
     assert stages() == (1, 1, 0, 0, 1)
     assert m.call(0x7A78EE, TIMER, count=300000) == 1
     assert m.read32(TIMER+28) == 2 and len(m.records) == start+14
@@ -159,7 +166,7 @@ def test_irq_preempts_gamma_other_queues_finish_before_all_four_stages(frame_lin
     u.emu_start(stop | 1, 0x300EF000, count=16000000)
     m.receiver = False
     assert u.reg_read(a.UC_ARM_REG_PC) == 0x510266 and not m.incoming
-    assert m.state()['gamma'] == 4 and m.read32(STAGES+68) == 1
+    assert m.state()['gamma'] == 4 and m.read32(STAGES+68) == int(profile21)
     assert stages() == (1, 1, 0, 1, 1) and not m.read32(STAGES+20)
 
     # Respect FIFO within each queue. Let the native final companion set

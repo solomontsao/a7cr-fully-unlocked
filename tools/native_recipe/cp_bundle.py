@@ -34,7 +34,10 @@ class ComponentBundle:
     images: dict
 
 
-def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) -> ComponentBundle:
+def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
+                 sd253_r2=False) -> ComponentBundle:
+    if type(sd253_r2) is not bool or (sd253_r2 and frames is not True):
+        raise ValueError('2.53-R2 requires --frames and the immutable controller')
     layout = audit_layout(cp)
     source = recovery = frame_pool = None
     if frames:
@@ -43,7 +46,7 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
         schedule = True
     if schedule:
         from .cp_workers_schedule import build_schedule_images, source_adapter_patches
-        linked = build_schedule_images(frame_pool=frame_pool) if frames else build_schedule_images()
+        linked = build_schedule_images(frame_pool=frame_pool, sd253_r2=sd253_r2)
         runtime, policy, lifecycle = linked.runtime, linked.policy, linked.lifecycle
         commit, pub, source = linked.commit, linked.publication, linked.source
         recovery = linked.recovery
@@ -196,6 +199,9 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
         unresolved=['exhaustive concurrent parent, companion, timer and restart schedules',
                     'unresolved indirect readers, frame modes, external ISP reset and hardware acknowledgements',
                     'hardware resource ownership, progress and complete recovery'])
+    if sd253_r2:
+        report['sd_input'] = dict(target='2.53-R2', format=8, native_contract=2,
+                                  accepts_legacy=False, parameter21=False)
     return ComponentBundle({low:data for low, high, name, data in spans}, report, images)
 
 
@@ -209,9 +215,11 @@ def main():
                         help='also link source/parent/collector adapters; still non-installable')
     parser.add_argument('--frames', action='store_true',
                         help='link scheduler and bounded frame storage for offline instruction tests')
+    parser.add_argument('--sd253-r2', action='store_true',
+                        help='constrain the frame-linked consumer to v8 revision 2')
     args = parser.parse_args()
     result = build_bundle(args.cp.read_bytes(), publication=args.publication,
-                          schedule=args.schedule,frames=args.frames).report
+                          schedule=args.schedule, frames=args.frames, sd253_r2=args.sd253_r2).report
     with args.json.open('x', encoding='utf-8') as handle:
         json.dump(result, handle, indent=2)
         handle.write('\n')
