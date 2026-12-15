@@ -1,0 +1,117 @@
+{
+  "accepted_bin_versions": [
+    9
+  ],
+  "all_file_tail_slack_unchanged": true,
+  "ap_worker_bytes": 30672,
+  "artifacts": {
+    "A7CR6.BIN": {
+      "bytes": 190684,
+      "sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9"
+    },
+    "appFw.so": {
+      "bytes": 99960744,
+      "sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8"
+    },
+    "cpapp-b.bin": {
+      "bytes": 18085024,
+      "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+    },
+    "n15.img": {
+      "bytes": 770073600,
+      "sha256": "b23dacd2d841348e5dcf24bbf5b7072b97cdb818f2b83ded93b9968ffd65a988"
+    },
+    "n8.img": {
+      "bytes": 25096192,
+      "sha256": "892f02c843cf040069cdada9b710a0e3f9d2f2e1f33063b05c9eeb0c3e40badb"
+    },
+    "part_image.sum": {
+      "bytes": 454,
+      "sha256": "b95da9aa3b3ac13f2d54287bfa3b1ad000e75bc151d9cb4f0e7eb6e0ce40c226"
+    },
+    "release.fdat": {
+      "bytes": 1135797248,
+      "sha256": "d182adb77a04beb534555fe650e9c70ce6b5e6f4a63f271b8f8b5064f7be4e34"
+    }
+  },
+  "cp_component_count": 16,
+  "dat_created": false,
+  "device_io": false,
+  "encryption_performed": false,
+  "fdat_header_changes": [
+    "crc32",
+    "version_bcd"
+  ],
+  "firmware_version": "2.70",
+  "hardware_acceptance": false,
+  "independently_read_files": 72,
+  "inputs": {
+    "appFw.so": {
+      "bytes": 99960744,
+      "sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f"
+    },
+    "cpapp-b.bin": {
+      "bytes": 18085024,
+      "sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c"
+    },
+    "n15.img": {
+      "bytes": 770073600,
+      "sha256": "7bcb7c30453496486b220f01178d185bba0da813bab8bb0dbe5663d3e4421210"
+    },
+    "n8.img": {
+      "bytes": 25096192,
+      "sha256": "708e0d4869308fce772671a617d1feb025dcd435d65734145f231aa98488018b"
+    },
+    "part_image.sum": {
+      "bytes": 454,
+      "sha256": "958b0b4621ccc0f68e778c8bd71e18c8437203e7698560489dd4911c7345b506"
+    },
+    "release.fdat": {
+      "bytes": 1135797248,
+      "sha256": "23bc1440056079abe6fe22666556bcbd5c4f339e56a8190295bb29fbaf04cfbc"
+    }
+  },
+  "no_filesystem_allocation_changed": true,
+  "no_filesystem_metadata_changed": true,
+  "only_sum_entries": [
+    "dev/nflasha15",
+    "dev/nflasha8"
+  ],
+  "only_tar_members": [
+    "0700_part_image/dev/nflasha15",
+    "0700_part_image/dev/nflasha8",
+    "0701_part_image_sum/part_image.sum"
+  ],
+  "package_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+  "passed": true,
+  "physical_sd_io": false,
+  "private_builder_sha256": "3774fa88314e34273d48c93552aedb3a0d2141d0f007d4f084b4c15eb1c6fe7a",
+  "published": false,
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "remaining": [
+    "parent cross-check against the unified frozen-source software verification",
+    "hardware first cold boot, ISP latching, actual multicore scheduling and rendered video/photo output",
+    "hardware-dependent complete Gamma cold-initializer body is not emulated end-to-end"
+  ],
+  "report_files": [
+    "cp_components.json",
+    "cp_image.json",
+    "ap-worker/build.json",
+    "ap_image.json",
+    "ui_materialization.json",
+    "n15_ranges.json",
+    "n8_ranges.json",
+    "part_image_sum_ranges.json",
+    "fdat_ranges.json"
+  ],
+  "schema": "a7cr-270-offline-partition-candidate/1",
+  "sdroute_sha256": "9aec0cb24ff3d1c70eb9a8171d018f7484563d6c54ecc557c3e0ecec09b3260c",
+  "signature_performed": false,
+  "signing_material_read": false,
+  "source_clean": true,
+  "source_commit": "b14be2a65d0cdd61d585a64837611785dc261445",
+  "source_tree": "cf0317729b379eec6eb81cf13c94bba58163f276",
+  "strict_native_contract": 4,
+  "ui_files": 70,
+  "validation_scope": "byte-exact offline partition/container preparation; unified tests are separate"
+}

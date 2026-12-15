@@ -1,0 +1,26 @@
+{
+  "actual_camera_accuracy_verified": false,
+  "appFw_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+  "assembly_source_commit": "b14be2a65d0cdd61d585a64837611785dc261445",
+  "assembly_source_tree": "cf0317729b379eec6eb81cf13c94bba58163f276",
+  "base_dat_sha256": "27b037f52d113d32f23a397dbaf7f063a4fbde7f79c781f73b4582021e22dadd",
+  "bin_version": 9,
+  "bytes": 1140252120,
+  "camera_io": false,
+  "companion_bin_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+  "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+  "dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "hardware_acceptance": "pending",
+  "native_contract": 4,
+  "partitions": {
+    "n15.img": "b23dacd2d841348e5dcf24bbf5b7072b97cdb818f2b83ded93b9968ffd65a988",
+    "n8.img": "892f02c843cf040069cdada9b710a0e3f9d2f2e1f33063b05c9eeb0c3e40badb",
+    "part_image.sum": "b95da9aa3b3ac13f2d54287bfa3b1ad000e75bc151d9cb4f0e7eb6e0ce40c226"
+  },
+  "plaintext_sha256": "d182adb77a04beb534555fe650e9c70ce6b5e6f4a63f271b8f8b5064f7be4e34",
+  "schema": "a7cr-firmware-270-build/1",
+  "software_verification": "Exact native workflow and source identity are recorded separately in PUBLICATION.json",
+  "version": "2.70",
+  "worker_code_bytes": 30672,
+  "worker_code_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b"
+}

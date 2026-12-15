@@ -1,0 +1,77 @@
+{
+  "compiler": "zig 0.13.0",
+  "host": "Darwin",
+  "machine": "arm64",
+  "entry": "0x3e96000",
+  "cave_end": "0x3e9e000",
+  "code_bytes": 30672,
+  "code_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+  "symbols": {
+    "a7cr_sync_entry": "0x3e96000",
+    "a7cr_sync_start": "0x3e97200",
+    "a7cr_languages": "0x3e9cca8",
+    "a7cr_startup_state": "0x98a1f00",
+    "a7cr_once": "0x98a1f00"
+  },
+  "camera_io": false,
+  "native_transaction": {
+    "journal_version": 3,
+    "targets": 71,
+    "cp_snapshot_offset": 32768,
+    "cp_snapshot_bytes": 78464,
+    "pack_offset": 40960,
+    "pack_bytes": 70272,
+    "capability_offset": 111360,
+    "capability_bytes": 64,
+    "native_contracts": [
+      4
+    ],
+    "accepted_v8_revisions_by_capability": {},
+    "accepted_v9_revisions_by_capability": {
+      "4": [
+        4
+      ]
+    },
+    "capability_package_contract_must_match": true,
+    "exact_match_exceptions": [],
+    "absolute_capability_legacy_input_clears_entire_pack": false,
+    "requires_independent_complete_consumer_installation": true,
+    "consumer_installation_proven_by_this_build": false,
+    "diagnostic_schema": 3,
+    "runtime_activation_verified": false,
+    "accepted_bin_versions": [
+      9
+    ],
+    "recovery_journal_versions": [
+      2,
+      3
+    ],
+    "recovery_precedes_new_admission": true,
+    "full_recipe_or_reset_only": true,
+    "native_abi_sha256": "9086aa8ef4100edbf76036561ad1729ae9d09c45ff028d1ac170d6852a0ad291",
+    "bin_magic_hex": "4137435232373000",
+    "bin_bytes": 190684
+  },
+  "startup_state": {
+    "address": "0x98a1f00",
+    "bytes": 256,
+    "allocation": "2.52 explicit RW PT_LOAD zero-filled extension"
+  },
+  "sources": {
+    "sync_core.c": "c3c462edcdc0f3987d22af81d35c20507f63f343aa2b94a88c49dc55d4767308",
+    "sync_native.c": "e5d6caf5b1493f781ddcb3b3de987e483a5589e51514b5f3bd7aa5287707858c",
+    "sync_v9.c": "d9fac23079cd2fb0d451b8e7b195a7627868f5639ce53ee854f89887bcff953e",
+    "sync_native_pack.c": "62408e6b2956ed507b7e82a04d01a31fed069f4210ab33e8a890d936d4d6b91a",
+    "sync_worker.c": "3f184dd84008800e15abd677208e08949626fe5ed40edded98a16771ee20e73b",
+    "sync_factory.c": "50d2a9fb4988296b408da8106f7a41c3999b569f1df6a0fea897aad32874ab5f",
+    "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+    "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb"
+  },
+  "sd270": true,
+  "diagnostics": {
+    "firmware_version": "2.70",
+    "firmware_bcd": "0x00000270",
+    "startup_schema": 1,
+    "sd_schema": 3
+  }
+}

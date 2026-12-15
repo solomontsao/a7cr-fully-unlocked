@@ -86,7 +86,12 @@ def archive(files):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, 'w') as z:
         for name, raw in files.items():
-            z.writestr(name, raw)
+            # ZipInfo(name) normalizes the host path separator on Windows.
+            # Write the exact intended archive bytes so negative path fixtures
+            # remain malformed on every host, then let the reader normalize.
+            entry = zipfile.ZipInfo()
+            entry.filename = entry.orig_filename = name
+            z.writestr(entry, raw)
     stream.seek(0)
     return zipfile.ZipFile(stream)
 
@@ -191,6 +196,7 @@ class TestPublicationPayload:
     @pytest.mark.parametrize('path', ['../outside', '/absolute', 'folder\\file', 'folder/../outside', './normalized'])
     def test_archive_path_boundaries(self, path):
         with archive({path: b'x'}) as z:
+            assert z.infolist()[0].orig_filename == path
             with pytest.raises((ValueError, RuntimeError)):
                 pub.safe_members(z)
 

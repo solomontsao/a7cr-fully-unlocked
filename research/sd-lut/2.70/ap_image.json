@@ -1,0 +1,55 @@
+{
+  "actual_changed_bytes": 29101,
+  "appFw_bytes": 99960744,
+  "appFw_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+  "base_appFw_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+  "camera_io": false,
+  "candidate_build_report_sha256": "beec09c2e8d96c599291a5474dd7322e319c935a7e33d77b461e0d267dec76d2",
+  "combined_runtime_verified": false,
+  "component_only": true,
+  "cp_capability_emitted": false,
+  "diagnostic_marker_unchanged": true,
+  "elf_headers_unchanged": true,
+  "external_branches": [
+    [
+      "0x3e958b8",
+      "0x3e97200"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e97200"
+    ]
+  ],
+  "firmware_version_changed": false,
+  "hardware_acceptance": "pending",
+  "installable": false,
+  "language_table_bytes_preserved": true,
+  "outside_whitelist_unchanged": true,
+  "patched_ap_ranges": [
+    [
+      "0x3e958b8",
+      "0x3e958bc"
+    ],
+    [
+      "0x3e959cc",
+      "0x3e959d0"
+    ],
+    [
+      "0x3e96000",
+      "0x3e9e000"
+    ]
+  ],
+  "schema": "a7cr-native-ap-component/1",
+  "startup_memory": {
+    "additional_bytes": 0,
+    "existing_rw_end": "0x98a2000",
+    "loader_zero_initialized": true,
+    "p_memsz": "0x46ea8e8",
+    "state_address": "0x98a1f00",
+    "state_bytes": 256,
+    "zero_filled_rw_start": "0x5f63fb8"
+  },
+  "worker_code_bytes": 30672,
+  "worker_code_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+  "worker_elf_sha256": "449691f23d445c18b2b8d80e5810a8e3520650c6958a44a36fba4a4fef8c9a8d"
+}

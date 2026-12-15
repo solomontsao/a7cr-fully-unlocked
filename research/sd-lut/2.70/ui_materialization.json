@@ -1,0 +1,2463 @@
+{
+  "allocation_changed": false,
+  "changed_files": 70,
+  "device_io": false,
+  "files": 70,
+  "filesystem_written": false,
+  "firmware": "2.70",
+  "hardware_acceptance": false,
+  "icons": 24,
+  "language_files": 68,
+  "native_contract": 4,
+  "package_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+  "replaced_string_fields": 408,
+  "resources": [
+    {
+      "bytes": 10099172,
+      "changed": true,
+      "path": "/usr/share/app/image_00_32_IPSX.uxc",
+      "permitted_ranges": [
+        {
+          "end": 10099156,
+          "start": 9997516
+        }
+      ],
+      "sha256": "62f54b17b83c9131a5e4bad16f12f66eda75fb1d308fe6a72bae1cbc7eb764cd",
+      "source_sha256": "4b4e36d6105f51d1617b65573577ca9874e5ab59724352f0589129146f8a5470"
+    },
+    {
+      "bytes": 9721316,
+      "changed": true,
+      "path": "/usr/share/app/image_01_32_IPSX.uxc",
+      "permitted_ranges": [
+        {
+          "end": 9721300,
+          "start": 9695356
+        }
+      ],
+      "sha256": "ef2053dbe5c44a438e7a187af4a78bf10efd1e0f10c570648126b806405ede71",
+      "source_sha256": "fe560c0d22a2ec94a80df828ab44781ccf4a8a990d060b173e83d648a607eb71"
+    },
+    {
+      "bytes": 162020,
+      "changed": true,
+      "path": "/usr/share/app/string_arabic_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 161824,
+          "start": 161792
+        },
+        {
+          "end": 161860,
+          "start": 161828
+        },
+        {
+          "end": 161896,
+          "start": 161864
+        },
+        {
+          "end": 161932,
+          "start": 161900
+        },
+        {
+          "end": 161968,
+          "start": 161936
+        },
+        {
+          "end": 162004,
+          "start": 161972
+        }
+      ],
+      "sha256": "8c4d5abe1c69f28e81f031136a41226dac552a9d6c587dcbea1d6e9851e98c2b",
+      "source_sha256": "8f7998ca7cc195408fcf75170e725e530364475200884153055e6b3d99460ee2"
+    },
+    {
+      "bytes": 162192,
+      "changed": true,
+      "path": "/usr/share/app/string_arabic_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 161996,
+          "start": 161964
+        },
+        {
+          "end": 162032,
+          "start": 162000
+        },
+        {
+          "end": 162068,
+          "start": 162036
+        },
+        {
+          "end": 162104,
+          "start": 162072
+        },
+        {
+          "end": 162140,
+          "start": 162108
+        },
+        {
+          "end": 162176,
+          "start": 162144
+        }
+      ],
+      "sha256": "df875407cbb1864a88b88608660b346b4d82db0c904bf4e9eb7976f5310eabe0",
+      "source_sha256": "4900666197ce6d9e24eb7e0a65920c9dd5cf17f21eabdb72dc9d1621b52959cc"
+    },
+    {
+      "bytes": 122944,
+      "changed": true,
+      "path": "/usr/share/app/string_brazilianportuguese_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 122748,
+          "start": 122716
+        },
+        {
+          "end": 122784,
+          "start": 122752
+        },
+        {
+          "end": 122820,
+          "start": 122788
+        },
+        {
+          "end": 122856,
+          "start": 122824
+        },
+        {
+          "end": 122892,
+          "start": 122860
+        },
+        {
+          "end": 122928,
+          "start": 122896
+        }
+      ],
+      "sha256": "50272c4fa2e73e28f537ed6923c340292eafa8b0172260b8b937d8de1bf05273",
+      "source_sha256": "2585e5ecdd3c7231b51e41a0f975eb3c65d9913e2005b05ec43c5c828c07d340"
+    },
+    {
+      "bytes": 123756,
+      "changed": true,
+      "path": "/usr/share/app/string_brazilianportuguese_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 123560,
+          "start": 123528
+        },
+        {
+          "end": 123596,
+          "start": 123564
+        },
+        {
+          "end": 123632,
+          "start": 123600
+        },
+        {
+          "end": 123668,
+          "start": 123636
+        },
+        {
+          "end": 123704,
+          "start": 123672
+        },
+        {
+          "end": 123740,
+          "start": 123708
+        }
+      ],
+      "sha256": "d4db6b219e6ea05c357aeec1f999328db9cf0beaa11145cee54848fe675ed357",
+      "source_sha256": "c311ef417ecb33f9b81a5ca0e64b35e610b768d3b2f83685c2d4dc91d552b577"
+    },
+    {
+      "bytes": 177700,
+      "changed": true,
+      "path": "/usr/share/app/string_bulgarian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 177504,
+          "start": 177472
+        },
+        {
+          "end": 177540,
+          "start": 177508
+        },
+        {
+          "end": 177576,
+          "start": 177544
+        },
+        {
+          "end": 177612,
+          "start": 177580
+        },
+        {
+          "end": 177648,
+          "start": 177616
+        },
+        {
+          "end": 177684,
+          "start": 177652
+        }
+      ],
+      "sha256": "560de85fd40978aaf393d4dc2fb946efea29a4b218bf601ad4fa429e6c4da1ab",
+      "source_sha256": "8c8a27a292badb409e5034f4a71c4ad6a9c0066a4ff40a215307591e122b6ac5"
+    },
+    {
+      "bytes": 179824,
+      "changed": true,
+      "path": "/usr/share/app/string_bulgarian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 179628,
+          "start": 179596
+        },
+        {
+          "end": 179664,
+          "start": 179632
+        },
+        {
+          "end": 179700,
+          "start": 179668
+        },
+        {
+          "end": 179736,
+          "start": 179704
+        },
+        {
+          "end": 179772,
+          "start": 179740
+        },
+        {
+          "end": 179808,
+          "start": 179776
+        }
+      ],
+      "sha256": "ec2d42f91163d4575606bc30bdc285ddc0bddd5115876aa775ec1f0d9aaca32b",
+      "source_sha256": "8fe9b1eeeccc6300f772fda33239b9ded5df978edcfe4cbb7a27a80d7bca9c8f"
+    },
+    {
+      "bytes": 44540,
+      "changed": true,
+      "path": "/usr/share/app/string_canadianfrench_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 44344,
+          "start": 44312
+        },
+        {
+          "end": 44380,
+          "start": 44348
+        },
+        {
+          "end": 44416,
+          "start": 44384
+        },
+        {
+          "end": 44452,
+          "start": 44420
+        },
+        {
+          "end": 44488,
+          "start": 44456
+        },
+        {
+          "end": 44524,
+          "start": 44492
+        }
+      ],
+      "sha256": "45f4ca12fd497ee3b71ba4f50e6664770eb2edfb07b39b9045ca1adb7a30ba49",
+      "source_sha256": "6061b9ae8fe5fba0564518912ffed95bc48cae8d9344190b159544029da686d0"
+    },
+    {
+      "bytes": 35208,
+      "changed": true,
+      "path": "/usr/share/app/string_canadianfrench_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 35012,
+          "start": 34980
+        },
+        {
+          "end": 35048,
+          "start": 35016
+        },
+        {
+          "end": 35084,
+          "start": 35052
+        },
+        {
+          "end": 35120,
+          "start": 35088
+        },
+        {
+          "end": 35156,
+          "start": 35124
+        },
+        {
+          "end": 35192,
+          "start": 35160
+        }
+      ],
+      "sha256": "03fa6c0204611e52a8e2cb97cb45cfc78b72670977e3616a02bdfe11c6a7a8df",
+      "source_sha256": "d687b934644279fcb0c1140a654f8d026c42e0f1939bf4e8e9521c572cc0ec10"
+    },
+    {
+      "bytes": 119108,
+      "changed": true,
+      "path": "/usr/share/app/string_croatian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 118912,
+          "start": 118880
+        },
+        {
+          "end": 118948,
+          "start": 118916
+        },
+        {
+          "end": 118984,
+          "start": 118952
+        },
+        {
+          "end": 119020,
+          "start": 118988
+        },
+        {
+          "end": 119056,
+          "start": 119024
+        },
+        {
+          "end": 119092,
+          "start": 119060
+        }
+      ],
+      "sha256": "91117b847bf1acf70a58719aefe1f67e4b86e04e7f50aa480b039e3c15ad929f",
+      "source_sha256": "32c75c527f72f086d7c7c1b015be3c3f5b06b6ca3ea9ec7d4805534579176dc3"
+    },
+    {
+      "bytes": 119820,
+      "changed": true,
+      "path": "/usr/share/app/string_croatian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 119624,
+          "start": 119592
+        },
+        {
+          "end": 119660,
+          "start": 119628
+        },
+        {
+          "end": 119696,
+          "start": 119664
+        },
+        {
+          "end": 119732,
+          "start": 119700
+        },
+        {
+          "end": 119768,
+          "start": 119736
+        },
+        {
+          "end": 119804,
+          "start": 119772
+        }
+      ],
+      "sha256": "8a1e2b598a787640a9cfd19f473d3fcabe135874d5d92af404fb9db2a55db41f",
+      "source_sha256": "0aba3cfdcc8190c3f82dab963961eb0e2d152f593d96c956bb95c9abcb3b5cf2"
+    },
+    {
+      "bytes": 121840,
+      "changed": true,
+      "path": "/usr/share/app/string_czech_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 121644,
+          "start": 121612
+        },
+        {
+          "end": 121680,
+          "start": 121648
+        },
+        {
+          "end": 121716,
+          "start": 121684
+        },
+        {
+          "end": 121752,
+          "start": 121720
+        },
+        {
+          "end": 121788,
+          "start": 121756
+        },
+        {
+          "end": 121824,
+          "start": 121792
+        }
+      ],
+      "sha256": "ce8b591775fac9708101ad81a291e4f6263ed01c22f166ababf676ab844f7055",
+      "source_sha256": "ccb9295d7cc14a2b34fb3308b93c9fbb2059560a1880023bb567f29615467ef5"
+    },
+    {
+      "bytes": 122616,
+      "changed": true,
+      "path": "/usr/share/app/string_czech_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 122420,
+          "start": 122388
+        },
+        {
+          "end": 122456,
+          "start": 122424
+        },
+        {
+          "end": 122492,
+          "start": 122460
+        },
+        {
+          "end": 122528,
+          "start": 122496
+        },
+        {
+          "end": 122564,
+          "start": 122532
+        },
+        {
+          "end": 122600,
+          "start": 122568
+        }
+      ],
+      "sha256": "b0d3a6d357d9f578653f68123f7ce5285901a8293c2724a5faa177774a63632d",
+      "source_sha256": "ef6706d2c6badfe071af2d637ce4016d399f099cdcadba7c0fddec83a338d1da"
+    },
+    {
+      "bytes": 115584,
+      "changed": true,
+      "path": "/usr/share/app/string_danish_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 115388,
+          "start": 115356
+        },
+        {
+          "end": 115424,
+          "start": 115392
+        },
+        {
+          "end": 115460,
+          "start": 115428
+        },
+        {
+          "end": 115496,
+          "start": 115464
+        },
+        {
+          "end": 115532,
+          "start": 115500
+        },
+        {
+          "end": 115568,
+          "start": 115536
+        }
+      ],
+      "sha256": "9f181236ffecb65a76a236789dd832c358abe1121769fd63e6f90e8c57454290",
+      "source_sha256": "dad49cf3c2de4d6a924d6a23953c9dc8a2b22c1355b871576a28dc94cbb56df2"
+    },
+    {
+      "bytes": 116040,
+      "changed": true,
+      "path": "/usr/share/app/string_danish_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 115844,
+          "start": 115812
+        },
+        {
+          "end": 115880,
+          "start": 115848
+        },
+        {
+          "end": 115916,
+          "start": 115884
+        },
+        {
+          "end": 115952,
+          "start": 115920
+        },
+        {
+          "end": 115988,
+          "start": 115956
+        },
+        {
+          "end": 116024,
+          "start": 115992
+        }
+      ],
+      "sha256": "ab5b9b364eec38c41e69dfac69dea7b286e336f16ef1fec91af00bde28807b6f",
+      "source_sha256": "cf36faffcf33daf8f1a1867acfb920d8d9a7c07c2429e1da4fec722c26de0df4"
+    },
+    {
+      "bytes": 119528,
+      "changed": true,
+      "path": "/usr/share/app/string_dutch_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 119332,
+          "start": 119300
+        },
+        {
+          "end": 119368,
+          "start": 119336
+        },
+        {
+          "end": 119404,
+          "start": 119372
+        },
+        {
+          "end": 119440,
+          "start": 119408
+        },
+        {
+          "end": 119476,
+          "start": 119444
+        },
+        {
+          "end": 119512,
+          "start": 119480
+        }
+      ],
+      "sha256": "3ff5d837f76b2ec94befc8a11be05453466de8088fc12fa33318aa79189723f7",
+      "source_sha256": "867cb3dac1d922f0b4c494900c01380e443b9cba4fd697782c5a6868fcfb1e3a"
+    },
+    {
+      "bytes": 120180,
+      "changed": true,
+      "path": "/usr/share/app/string_dutch_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 119984,
+          "start": 119952
+        },
+        {
+          "end": 120020,
+          "start": 119988
+        },
+        {
+          "end": 120056,
+          "start": 120024
+        },
+        {
+          "end": 120092,
+          "start": 120060
+        },
+        {
+          "end": 120128,
+          "start": 120096
+        },
+        {
+          "end": 120164,
+          "start": 120132
+        }
+      ],
+      "sha256": "9930dc54b0edcf7b2f6ec03bf4c851dd61813f62e8e2e55121d19eeeda1c8270",
+      "source_sha256": "536b40a32ae1153d84da39be42e5505aa2ff5af9897118f204804def982c372b"
+    },
+    {
+      "bytes": 108932,
+      "changed": true,
+      "path": "/usr/share/app/string_english_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 108736,
+          "start": 108704
+        },
+        {
+          "end": 108772,
+          "start": 108740
+        },
+        {
+          "end": 108808,
+          "start": 108776
+        },
+        {
+          "end": 108844,
+          "start": 108812
+        },
+        {
+          "end": 108880,
+          "start": 108848
+        },
+        {
+          "end": 108916,
+          "start": 108884
+        }
+      ],
+      "sha256": "271b70500a9ea6f4f1fd62614f51aa8cd1de78117cd3c6703db5a6f79742cb31",
+      "source_sha256": "56ad768dcd0e361bbefc8f5e5655272dc124a9fb02d5aeb2f93e18c898b7c577"
+    },
+    {
+      "bytes": 109384,
+      "changed": true,
+      "path": "/usr/share/app/string_english_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 109188,
+          "start": 109156
+        },
+        {
+          "end": 109224,
+          "start": 109192
+        },
+        {
+          "end": 109260,
+          "start": 109228
+        },
+        {
+          "end": 109296,
+          "start": 109264
+        },
+        {
+          "end": 109332,
+          "start": 109300
+        },
+        {
+          "end": 109368,
+          "start": 109336
+        }
+      ],
+      "sha256": "57b95288a073c6193dad062f827525fe9035a9dfc8f331be721552fa2adf4d88",
+      "source_sha256": "81690003be7f3e21a16de82977dd3f26aa51fe0ae60432c2774c579e76dcf5b6"
+    },
+    {
+      "bytes": 114892,
+      "changed": true,
+      "path": "/usr/share/app/string_finnish_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 114696,
+          "start": 114664
+        },
+        {
+          "end": 114732,
+          "start": 114700
+        },
+        {
+          "end": 114768,
+          "start": 114736
+        },
+        {
+          "end": 114804,
+          "start": 114772
+        },
+        {
+          "end": 114840,
+          "start": 114808
+        },
+        {
+          "end": 114876,
+          "start": 114844
+        }
+      ],
+      "sha256": "5091c8fe9ed6a41e7e9a1f6d90eb50e20ede9d633fab21c147645b8b0add53c0",
+      "source_sha256": "2415da3bf8ecf2f61202b7b85e20a9ec4930fa0afa492e2008dfd511ff779901"
+    },
+    {
+      "bytes": 115728,
+      "changed": true,
+      "path": "/usr/share/app/string_finnish_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 115532,
+          "start": 115500
+        },
+        {
+          "end": 115568,
+          "start": 115536
+        },
+        {
+          "end": 115604,
+          "start": 115572
+        },
+        {
+          "end": 115640,
+          "start": 115608
+        },
+        {
+          "end": 115676,
+          "start": 115644
+        },
+        {
+          "end": 115712,
+          "start": 115680
+        }
+      ],
+      "sha256": "ccf440259c38cf4a56ce51bec335207758cfa5c58b837e48c71e6f89c607ecfb",
+      "source_sha256": "3a981f050ee580c9bbf3dda7c36bb68ceb553e49a3ae214d3b3fcdacbff25636"
+    },
+    {
+      "bytes": 130252,
+      "changed": true,
+      "path": "/usr/share/app/string_french_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 130056,
+          "start": 130024
+        },
+        {
+          "end": 130092,
+          "start": 130060
+        },
+        {
+          "end": 130128,
+          "start": 130096
+        },
+        {
+          "end": 130164,
+          "start": 130132
+        },
+        {
+          "end": 130200,
+          "start": 130168
+        },
+        {
+          "end": 130236,
+          "start": 130204
+        }
+      ],
+      "sha256": "c076e9a9b9bc8b616354dfd9e853cf089c728e64ba6f9cc480c502f2c8c475dc",
+      "source_sha256": "1e9bd4d6e2335a70e2144aa160392adb08fdd7d2f606c6b8baf30ad650e5c7f1"
+    },
+    {
+      "bytes": 131468,
+      "changed": true,
+      "path": "/usr/share/app/string_french_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 131272,
+          "start": 131240
+        },
+        {
+          "end": 131308,
+          "start": 131276
+        },
+        {
+          "end": 131344,
+          "start": 131312
+        },
+        {
+          "end": 131380,
+          "start": 131348
+        },
+        {
+          "end": 131416,
+          "start": 131384
+        },
+        {
+          "end": 131452,
+          "start": 131420
+        }
+      ],
+      "sha256": "dc58e3369264ef932371e86b59ce1f6e0c66245a3336fc78c1985f9b988083c9",
+      "source_sha256": "a38e534a4d5d25dec7919ce5ba1087152e99ffb6787285a2cfe36fc7dfe9f37f"
+    },
+    {
+      "bytes": 123576,
+      "changed": true,
+      "path": "/usr/share/app/string_german_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 123380,
+          "start": 123348
+        },
+        {
+          "end": 123416,
+          "start": 123384
+        },
+        {
+          "end": 123452,
+          "start": 123420
+        },
+        {
+          "end": 123488,
+          "start": 123456
+        },
+        {
+          "end": 123524,
+          "start": 123492
+        },
+        {
+          "end": 123560,
+          "start": 123528
+        }
+      ],
+      "sha256": "30eaac212ff5570a8445985c3f95a59412a98df35a90b1d848ab3305aa8ed16f",
+      "source_sha256": "8dda2f660abaebd8ea3f597ba95baba1f33f5d94c8ec8aad5f5c73f0d290aa5e"
+    },
+    {
+      "bytes": 124984,
+      "changed": true,
+      "path": "/usr/share/app/string_german_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 124788,
+          "start": 124756
+        },
+        {
+          "end": 124824,
+          "start": 124792
+        },
+        {
+          "end": 124860,
+          "start": 124828
+        },
+        {
+          "end": 124896,
+          "start": 124864
+        },
+        {
+          "end": 124932,
+          "start": 124900
+        },
+        {
+          "end": 124968,
+          "start": 124936
+        }
+      ],
+      "sha256": "a96bdfe85c00f1c2b6e69a6b1a7598a27f089df4cf00bf61c0954c862fdbe42f",
+      "source_sha256": "589babe32cea65fcfa80daf39a108c98391b681e10b5d5f654182bb6fac105f9"
+    },
+    {
+      "bytes": 192872,
+      "changed": true,
+      "path": "/usr/share/app/string_greek_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 192676,
+          "start": 192644
+        },
+        {
+          "end": 192712,
+          "start": 192680
+        },
+        {
+          "end": 192748,
+          "start": 192716
+        },
+        {
+          "end": 192784,
+          "start": 192752
+        },
+        {
+          "end": 192820,
+          "start": 192788
+        },
+        {
+          "end": 192856,
+          "start": 192824
+        }
+      ],
+      "sha256": "3b514ca7f8aba020f6399ba64693dfbfba388957c76985f9848e50fde62660ee",
+      "source_sha256": "dfd2c18eb1adcc0dcb6e7ee11c6eb247639bdfd92938e5d7674b218a26950423"
+    },
+    {
+      "bytes": 194728,
+      "changed": true,
+      "path": "/usr/share/app/string_greek_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 194532,
+          "start": 194500
+        },
+        {
+          "end": 194568,
+          "start": 194536
+        },
+        {
+          "end": 194604,
+          "start": 194572
+        },
+        {
+          "end": 194640,
+          "start": 194608
+        },
+        {
+          "end": 194676,
+          "start": 194644
+        },
+        {
+          "end": 194712,
+          "start": 194680
+        }
+      ],
+      "sha256": "0594e717606695648781c83b3186f581c8ff5188c8dd7fee300b88f6a1997862",
+      "source_sha256": "2cc4aab782484022c8904a20bbd070fc588b570eac81a9fa83996dabe05a9989"
+    },
+    {
+      "bytes": 238180,
+      "changed": true,
+      "path": "/usr/share/app/string_hindi_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 237984,
+          "start": 237952
+        },
+        {
+          "end": 238020,
+          "start": 237988
+        },
+        {
+          "end": 238056,
+          "start": 238024
+        },
+        {
+          "end": 238092,
+          "start": 238060
+        },
+        {
+          "end": 238128,
+          "start": 238096
+        },
+        {
+          "end": 238164,
+          "start": 238132
+        }
+      ],
+      "sha256": "df278270f6999571f75494de43458a9a52005fe6e9d84661dc22aabcb222dba6",
+      "source_sha256": "e78ca01024283001b83ea2c4f3465c6e86b5f0562f2ede1f9099caa25e27511d"
+    },
+    {
+      "bytes": 238408,
+      "changed": true,
+      "path": "/usr/share/app/string_hindi_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 238212,
+          "start": 238180
+        },
+        {
+          "end": 238248,
+          "start": 238216
+        },
+        {
+          "end": 238284,
+          "start": 238252
+        },
+        {
+          "end": 238320,
+          "start": 238288
+        },
+        {
+          "end": 238356,
+          "start": 238324
+        },
+        {
+          "end": 238392,
+          "start": 238360
+        }
+      ],
+      "sha256": "d1af519372e7446206f820852d902055b708163de026fdabcafa3c4ff7756df5",
+      "source_sha256": "3de5b8f14f11a1e24de5740c2fd23a91c116456774158793799d3477838b33f3"
+    },
+    {
+      "bytes": 125764,
+      "changed": true,
+      "path": "/usr/share/app/string_hungarian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 125568,
+          "start": 125536
+        },
+        {
+          "end": 125604,
+          "start": 125572
+        },
+        {
+          "end": 125640,
+          "start": 125608
+        },
+        {
+          "end": 125676,
+          "start": 125644
+        },
+        {
+          "end": 125712,
+          "start": 125680
+        },
+        {
+          "end": 125748,
+          "start": 125716
+        }
+      ],
+      "sha256": "32b9a43f9c5d3a09ee9a62914f5decdf7a32c99e48410662face8044703dfab0",
+      "source_sha256": "bfa6fa6778c6de47f434212ab561a14737134b43380b5d773d4f36d35b37a728"
+    },
+    {
+      "bytes": 126908,
+      "changed": true,
+      "path": "/usr/share/app/string_hungarian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 126712,
+          "start": 126680
+        },
+        {
+          "end": 126748,
+          "start": 126716
+        },
+        {
+          "end": 126784,
+          "start": 126752
+        },
+        {
+          "end": 126820,
+          "start": 126788
+        },
+        {
+          "end": 126856,
+          "start": 126824
+        },
+        {
+          "end": 126892,
+          "start": 126860
+        }
+      ],
+      "sha256": "01aa95a9685384bb2d838966c78db38727e58f2deb1143d093b35f816f60f0da",
+      "source_sha256": "b50cae46a2509f6ad42fd885ddb6bd8f923d92dc665fe22be7183ccae8ab6bb0"
+    },
+    {
+      "bytes": 114168,
+      "changed": true,
+      "path": "/usr/share/app/string_indonesia_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 113972,
+          "start": 113940
+        },
+        {
+          "end": 114008,
+          "start": 113976
+        },
+        {
+          "end": 114044,
+          "start": 114012
+        },
+        {
+          "end": 114080,
+          "start": 114048
+        },
+        {
+          "end": 114116,
+          "start": 114084
+        },
+        {
+          "end": 114152,
+          "start": 114120
+        }
+      ],
+      "sha256": "f7be064f77ec6025c99eab0d8fb43c2581c01ef1b69ecbf561133a3ff7647207",
+      "source_sha256": "972b7e5dfdd1462b0e4a107ce2ac3041b5dc715113c8d206d1aac0a051a64998"
+    },
+    {
+      "bytes": 114892,
+      "changed": true,
+      "path": "/usr/share/app/string_indonesia_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 114696,
+          "start": 114664
+        },
+        {
+          "end": 114732,
+          "start": 114700
+        },
+        {
+          "end": 114768,
+          "start": 114736
+        },
+        {
+          "end": 114804,
+          "start": 114772
+        },
+        {
+          "end": 114840,
+          "start": 114808
+        },
+        {
+          "end": 114876,
+          "start": 114844
+        }
+      ],
+      "sha256": "4e9c4366ff9f7c130aae302ade5a37ec5dcb3e73505ce0e20c78ddb1ead88696",
+      "source_sha256": "16e1bb06437e60e5d307c909986e3abc6850b52b672f27673027708cd0c0e2e1"
+    },
+    {
+      "bytes": 123620,
+      "changed": true,
+      "path": "/usr/share/app/string_italian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 123424,
+          "start": 123392
+        },
+        {
+          "end": 123460,
+          "start": 123428
+        },
+        {
+          "end": 123496,
+          "start": 123464
+        },
+        {
+          "end": 123532,
+          "start": 123500
+        },
+        {
+          "end": 123568,
+          "start": 123536
+        },
+        {
+          "end": 123604,
+          "start": 123572
+        }
+      ],
+      "sha256": "a0c973dbbbaf1457297c6e89526371121bbac1a672fea7f9ac1f18cf03707633",
+      "source_sha256": "bb5eb7c996256559ae23c0eacb90140da91636a9bcdde9208c141c9785db2702"
+    },
+    {
+      "bytes": 126452,
+      "changed": true,
+      "path": "/usr/share/app/string_italian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 126256,
+          "start": 126224
+        },
+        {
+          "end": 126292,
+          "start": 126260
+        },
+        {
+          "end": 126328,
+          "start": 126296
+        },
+        {
+          "end": 126364,
+          "start": 126332
+        },
+        {
+          "end": 126400,
+          "start": 126368
+        },
+        {
+          "end": 126436,
+          "start": 126404
+        }
+      ],
+      "sha256": "4f29709400e2a7021bbc138b1d66b1dc34cc98cac809cfc65d8a9ba088b0d19e",
+      "source_sha256": "325eec1e1559b1a91a58b3cbed12a1a71c424ec192efe612edc1c11f6a35a70c"
+    },
+    {
+      "bytes": 137324,
+      "changed": true,
+      "path": "/usr/share/app/string_japanese_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 137128,
+          "start": 137096
+        },
+        {
+          "end": 137164,
+          "start": 137132
+        },
+        {
+          "end": 137200,
+          "start": 137168
+        },
+        {
+          "end": 137236,
+          "start": 137204
+        },
+        {
+          "end": 137272,
+          "start": 137240
+        },
+        {
+          "end": 137308,
+          "start": 137276
+        }
+      ],
+      "sha256": "0d70e19da41907d8ae11b44b010c98074509a0ae8d692dcd55b9e95b80e7f32e",
+      "source_sha256": "8b00e08d84e07a433887595b2ddbff861f11b8c2777024019468794e6f0cc520"
+    },
+    {
+      "bytes": 137424,
+      "changed": true,
+      "path": "/usr/share/app/string_japanese_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 137228,
+          "start": 137196
+        },
+        {
+          "end": 137264,
+          "start": 137232
+        },
+        {
+          "end": 137300,
+          "start": 137268
+        },
+        {
+          "end": 137336,
+          "start": 137304
+        },
+        {
+          "end": 137372,
+          "start": 137340
+        },
+        {
+          "end": 137408,
+          "start": 137376
+        }
+      ],
+      "sha256": "8bbc10a41c69ae02f15f3869750e5b7dfa96665ed05bb196a82ad8a8ac21956b",
+      "source_sha256": "9a558d4dc782c7115c96b7c953cc6b4a64bee86c2bca3f06fa937c4ad2befee4"
+    },
+    {
+      "bytes": 130868,
+      "changed": true,
+      "path": "/usr/share/app/string_korean_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 130672,
+          "start": 130640
+        },
+        {
+          "end": 130708,
+          "start": 130676
+        },
+        {
+          "end": 130744,
+          "start": 130712
+        },
+        {
+          "end": 130780,
+          "start": 130748
+        },
+        {
+          "end": 130816,
+          "start": 130784
+        },
+        {
+          "end": 130852,
+          "start": 130820
+        }
+      ],
+      "sha256": "e5891c86ddf881b91781bcaad8e5ff0c43dff9adfb1f0e467aafb8e8a8452266",
+      "source_sha256": "0d6183034ed6570527bfcdd3505c6654ff140562d7c0d8913eca66c50278bf76"
+    },
+    {
+      "bytes": 131552,
+      "changed": true,
+      "path": "/usr/share/app/string_korean_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 131356,
+          "start": 131324
+        },
+        {
+          "end": 131392,
+          "start": 131360
+        },
+        {
+          "end": 131428,
+          "start": 131396
+        },
+        {
+          "end": 131464,
+          "start": 131432
+        },
+        {
+          "end": 131500,
+          "start": 131468
+        },
+        {
+          "end": 131536,
+          "start": 131504
+        }
+      ],
+      "sha256": "a1d333d3c9de86893d94edabeef5bd3048c6ab6b8607bb26acaaff6f321afdeb",
+      "source_sha256": "0a9b4c187a81b502ebfc4ac3ae3e86c571d77fe99170a06acacdcf38f65b51af"
+    },
+    {
+      "bytes": 112284,
+      "changed": true,
+      "path": "/usr/share/app/string_malay_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 112088,
+          "start": 112056
+        },
+        {
+          "end": 112124,
+          "start": 112092
+        },
+        {
+          "end": 112160,
+          "start": 112128
+        },
+        {
+          "end": 112196,
+          "start": 112164
+        },
+        {
+          "end": 112232,
+          "start": 112200
+        },
+        {
+          "end": 112268,
+          "start": 112236
+        }
+      ],
+      "sha256": "1bf12cc5722bb903a6318759a3fde289828ea341e0592f0d4742c1793c653635",
+      "source_sha256": "dc5b2d690d29d676b31334a04f3ec95e1255178fa01e40416e08b15fe32d8227"
+    },
+    {
+      "bytes": 112740,
+      "changed": true,
+      "path": "/usr/share/app/string_malay_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 112544,
+          "start": 112512
+        },
+        {
+          "end": 112580,
+          "start": 112548
+        },
+        {
+          "end": 112616,
+          "start": 112584
+        },
+        {
+          "end": 112652,
+          "start": 112620
+        },
+        {
+          "end": 112688,
+          "start": 112656
+        },
+        {
+          "end": 112724,
+          "start": 112692
+        }
+      ],
+      "sha256": "98a7c5b41f025068f915572c6b6ab620b2bcaa0345b3ff7a1a9cc410d2dc944b",
+      "source_sha256": "e6387f24a2b0a4337dcda268af25bd99849875d47a0339d534aae232990d07ff"
+    },
+    {
+      "bytes": 112748,
+      "changed": true,
+      "path": "/usr/share/app/string_norwegian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 112552,
+          "start": 112520
+        },
+        {
+          "end": 112588,
+          "start": 112556
+        },
+        {
+          "end": 112624,
+          "start": 112592
+        },
+        {
+          "end": 112660,
+          "start": 112628
+        },
+        {
+          "end": 112696,
+          "start": 112664
+        },
+        {
+          "end": 112732,
+          "start": 112700
+        }
+      ],
+      "sha256": "ba8e5bf2e85ade10d01a8c47e0d84171db87f3bf274ef561f9807561e0d3b156",
+      "source_sha256": "aeee03dc2738e4958ead3d3965ec7f5196d116361e127e7d14b3bd795f83c815"
+    },
+    {
+      "bytes": 113012,
+      "changed": true,
+      "path": "/usr/share/app/string_norwegian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 112816,
+          "start": 112784
+        },
+        {
+          "end": 112852,
+          "start": 112820
+        },
+        {
+          "end": 112888,
+          "start": 112856
+        },
+        {
+          "end": 112924,
+          "start": 112892
+        },
+        {
+          "end": 112960,
+          "start": 112928
+        },
+        {
+          "end": 112996,
+          "start": 112964
+        }
+      ],
+      "sha256": "b62ab00437a46cb7f91b36f336c0b1b94eac6599b2865a0b9db6933423fe7421",
+      "source_sha256": "9f3d2f95dc6b808c4bfa269cb393406feb2ba38ed05055c8b84f74882c7eda15"
+    },
+    {
+      "bytes": 171856,
+      "changed": true,
+      "path": "/usr/share/app/string_persian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 171660,
+          "start": 171628
+        },
+        {
+          "end": 171696,
+          "start": 171664
+        },
+        {
+          "end": 171732,
+          "start": 171700
+        },
+        {
+          "end": 171768,
+          "start": 171736
+        },
+        {
+          "end": 171804,
+          "start": 171772
+        },
+        {
+          "end": 171840,
+          "start": 171808
+        }
+      ],
+      "sha256": "ab4f8ae7e63f45df8fb37e66944a7c01d4aad3263e8c3076b44b7b45e3602e07",
+      "source_sha256": "13b37b00e31cdcfa7e2d5f87ed42d97bfb29d933652e7fc0ae1a02daaa9186f6"
+    },
+    {
+      "bytes": 172024,
+      "changed": true,
+      "path": "/usr/share/app/string_persian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 171828,
+          "start": 171796
+        },
+        {
+          "end": 171864,
+          "start": 171832
+        },
+        {
+          "end": 171900,
+          "start": 171868
+        },
+        {
+          "end": 171936,
+          "start": 171904
+        },
+        {
+          "end": 171972,
+          "start": 171940
+        },
+        {
+          "end": 172008,
+          "start": 171976
+        }
+      ],
+      "sha256": "d9a4dbda24a007e1d9b045628e5b4e79fe6b8dbac7a00887cece7d1a0d124175",
+      "source_sha256": "574cc48d2710d10f53485a0a8fbcf0b31f77d3364c700110e9ce75a38a584112"
+    },
+    {
+      "bytes": 119340,
+      "changed": true,
+      "path": "/usr/share/app/string_polish_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 119144,
+          "start": 119112
+        },
+        {
+          "end": 119180,
+          "start": 119148
+        },
+        {
+          "end": 119216,
+          "start": 119184
+        },
+        {
+          "end": 119252,
+          "start": 119220
+        },
+        {
+          "end": 119288,
+          "start": 119256
+        },
+        {
+          "end": 119324,
+          "start": 119292
+        }
+      ],
+      "sha256": "db121c4d60afc043b9adc616e9aec8851c55d93ce403873956f01ea41cd819a4",
+      "source_sha256": "30e53040e2d0f7d06da48063d22ed703704518a7465e7c50855b3feb9e5cb440"
+    },
+    {
+      "bytes": 120972,
+      "changed": true,
+      "path": "/usr/share/app/string_polish_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 120776,
+          "start": 120744
+        },
+        {
+          "end": 120812,
+          "start": 120780
+        },
+        {
+          "end": 120848,
+          "start": 120816
+        },
+        {
+          "end": 120884,
+          "start": 120852
+        },
+        {
+          "end": 120920,
+          "start": 120888
+        },
+        {
+          "end": 120956,
+          "start": 120924
+        }
+      ],
+      "sha256": "e75bca0aaa52a6e2c9adcb92905e0bb3b392a735449f4e9fae9dc11df6e23edb",
+      "source_sha256": "9811b7852b87205fa2be02dc381a8ca3aa6b0bfa188a719364b5b22cce46779b"
+    },
+    {
+      "bytes": 122024,
+      "changed": true,
+      "path": "/usr/share/app/string_portuguese_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 121828,
+          "start": 121796
+        },
+        {
+          "end": 121864,
+          "start": 121832
+        },
+        {
+          "end": 121900,
+          "start": 121868
+        },
+        {
+          "end": 121936,
+          "start": 121904
+        },
+        {
+          "end": 121972,
+          "start": 121940
+        },
+        {
+          "end": 122008,
+          "start": 121976
+        }
+      ],
+      "sha256": "2b548f9d8e42426c58e837bf8c297bc6da16ba0c4b21bafe314b070e46f28121",
+      "source_sha256": "cf75443828a6df8ad81dbe28bd68b4b17b227a38da29354c0c5544ef4ad7e676"
+    },
+    {
+      "bytes": 123324,
+      "changed": true,
+      "path": "/usr/share/app/string_portuguese_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 123128,
+          "start": 123096
+        },
+        {
+          "end": 123164,
+          "start": 123132
+        },
+        {
+          "end": 123200,
+          "start": 123168
+        },
+        {
+          "end": 123236,
+          "start": 123204
+        },
+        {
+          "end": 123272,
+          "start": 123240
+        },
+        {
+          "end": 123308,
+          "start": 123276
+        }
+      ],
+      "sha256": "adcd957ba46379a16ddb79f23e0312ab37476c9f811f659998af074f17c4eb97",
+      "source_sha256": "d721afe09132009ddf37628753c508128c91f1d1143cdb774b10f472b2a4cfd9"
+    },
+    {
+      "bytes": 123660,
+      "changed": true,
+      "path": "/usr/share/app/string_romanian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 123464,
+          "start": 123432
+        },
+        {
+          "end": 123500,
+          "start": 123468
+        },
+        {
+          "end": 123536,
+          "start": 123504
+        },
+        {
+          "end": 123572,
+          "start": 123540
+        },
+        {
+          "end": 123608,
+          "start": 123576
+        },
+        {
+          "end": 123644,
+          "start": 123612
+        }
+      ],
+      "sha256": "55a9a98eaa208298f96b51a6ef38c5fc39db18908dac87df053d7640d3209ef2",
+      "source_sha256": "06dd679f9be397ac3e15b9cc9de7b0047c0f2695930c0a6c6e2459d9c6d19b9d"
+    },
+    {
+      "bytes": 125096,
+      "changed": true,
+      "path": "/usr/share/app/string_romanian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 124900,
+          "start": 124868
+        },
+        {
+          "end": 124936,
+          "start": 124904
+        },
+        {
+          "end": 124972,
+          "start": 124940
+        },
+        {
+          "end": 125008,
+          "start": 124976
+        },
+        {
+          "end": 125044,
+          "start": 125012
+        },
+        {
+          "end": 125080,
+          "start": 125048
+        }
+      ],
+      "sha256": "86a33085bd9733ac161025f4a6ce57cdfbd2b0b4bbacafd3509c5cbd7c7d85c6",
+      "source_sha256": "887374072c56a1c1eb723b3be2824ff4103a12c0054f780cc2798f9a677765a1"
+    },
+    {
+      "bytes": 177788,
+      "changed": true,
+      "path": "/usr/share/app/string_russian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 177592,
+          "start": 177560
+        },
+        {
+          "end": 177628,
+          "start": 177596
+        },
+        {
+          "end": 177664,
+          "start": 177632
+        },
+        {
+          "end": 177700,
+          "start": 177668
+        },
+        {
+          "end": 177736,
+          "start": 177704
+        },
+        {
+          "end": 177772,
+          "start": 177740
+        }
+      ],
+      "sha256": "123a590fec51a100ce0f38d77d487f1bcc591b7e483746802ebd924e24551713",
+      "source_sha256": "15e124052bd7961868a455a03e892508db3d992b9c6844cda482f5867bbabe33"
+    },
+    {
+      "bytes": 180188,
+      "changed": true,
+      "path": "/usr/share/app/string_russian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 179992,
+          "start": 179960
+        },
+        {
+          "end": 180028,
+          "start": 179996
+        },
+        {
+          "end": 180064,
+          "start": 180032
+        },
+        {
+          "end": 180100,
+          "start": 180068
+        },
+        {
+          "end": 180136,
+          "start": 180104
+        },
+        {
+          "end": 180172,
+          "start": 180140
+        }
+      ],
+      "sha256": "4840d8df03eb1902b9276eaa4811d8f67492e7bc1c08f911f5b3609e02227e80",
+      "source_sha256": "530f3010036b2dbd10818f7b46b2deb55aa713928aa50cf35aaf25dcc8e4c121"
+    },
+    {
+      "bytes": 101140,
+      "changed": true,
+      "path": "/usr/share/app/string_simplifiedchinese_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 100944,
+          "start": 100912
+        },
+        {
+          "end": 100980,
+          "start": 100948
+        },
+        {
+          "end": 101016,
+          "start": 100984
+        },
+        {
+          "end": 101052,
+          "start": 101020
+        },
+        {
+          "end": 101088,
+          "start": 101056
+        },
+        {
+          "end": 101124,
+          "start": 101092
+        }
+      ],
+      "sha256": "5a531472050ed3fd685392a1645ec75d96c0115c364db6072f8300f1f891be55",
+      "source_sha256": "4a1aab3decd23ef6c8b6e2f9c3dddcfe3d350033e08091df3fe77f6e0b27d15d"
+    },
+    {
+      "bytes": 101232,
+      "changed": true,
+      "path": "/usr/share/app/string_simplifiedchinese_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 101036,
+          "start": 101004
+        },
+        {
+          "end": 101072,
+          "start": 101040
+        },
+        {
+          "end": 101108,
+          "start": 101076
+        },
+        {
+          "end": 101144,
+          "start": 101112
+        },
+        {
+          "end": 101180,
+          "start": 101148
+        },
+        {
+          "end": 101216,
+          "start": 101184
+        }
+      ],
+      "sha256": "8c2962664dc562bcdc260f0f29ac0d57dfc8a1c3bd0afb9a83612b99ec94fa8d",
+      "source_sha256": "05bdbc50a30dc9f91b425f637d52a86fa620809cefa6c6449e5b5b60b8e5fe1e"
+    },
+    {
+      "bytes": 122416,
+      "changed": true,
+      "path": "/usr/share/app/string_spanish_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 122220,
+          "start": 122188
+        },
+        {
+          "end": 122256,
+          "start": 122224
+        },
+        {
+          "end": 122292,
+          "start": 122260
+        },
+        {
+          "end": 122328,
+          "start": 122296
+        },
+        {
+          "end": 122364,
+          "start": 122332
+        },
+        {
+          "end": 122400,
+          "start": 122368
+        }
+      ],
+      "sha256": "9dd6885c0394592c1339b40191cf87051c5742085cb20d95fa63758e8a96032d",
+      "source_sha256": "51fd55c21e18a669e0cdbee9d837b0c019a537e94f639eb282f21ac9897a3da6"
+    },
+    {
+      "bytes": 123948,
+      "changed": true,
+      "path": "/usr/share/app/string_spanish_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 123752,
+          "start": 123720
+        },
+        {
+          "end": 123788,
+          "start": 123756
+        },
+        {
+          "end": 123824,
+          "start": 123792
+        },
+        {
+          "end": 123860,
+          "start": 123828
+        },
+        {
+          "end": 123896,
+          "start": 123864
+        },
+        {
+          "end": 123932,
+          "start": 123900
+        }
+      ],
+      "sha256": "fa410b4129c67d8d02e96b7853cc1a074ef2d6a131bdd1ab3c1955c2859e8ba3",
+      "source_sha256": "b16d5b44cd79772d32aa570905c079c4836fb1896717a482d66a8303e2c0f6d4"
+    },
+    {
+      "bytes": 115044,
+      "changed": true,
+      "path": "/usr/share/app/string_swedish_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 114848,
+          "start": 114816
+        },
+        {
+          "end": 114884,
+          "start": 114852
+        },
+        {
+          "end": 114920,
+          "start": 114888
+        },
+        {
+          "end": 114956,
+          "start": 114924
+        },
+        {
+          "end": 114992,
+          "start": 114960
+        },
+        {
+          "end": 115028,
+          "start": 114996
+        }
+      ],
+      "sha256": "e9fdac6c0209229a399b7899391d766971587a847e692c2d07e59e0ea7d8440d",
+      "source_sha256": "32c8f9763c3055b88334fb99f454bf5b351589175be705ce28c76ccc6e4e9ac9"
+    },
+    {
+      "bytes": 116484,
+      "changed": true,
+      "path": "/usr/share/app/string_swedish_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 116288,
+          "start": 116256
+        },
+        {
+          "end": 116324,
+          "start": 116292
+        },
+        {
+          "end": 116360,
+          "start": 116328
+        },
+        {
+          "end": 116396,
+          "start": 116364
+        },
+        {
+          "end": 116432,
+          "start": 116400
+        },
+        {
+          "end": 116468,
+          "start": 116436
+        }
+      ],
+      "sha256": "81b4b305fb64675485bfe725ff940645c64d926957ea3416d61306ed22cfa18b",
+      "source_sha256": "9be05afc2080d1b88727875df6d516cb18a1ff8a8012b2e337dc69baf50db2d4"
+    },
+    {
+      "bytes": 242512,
+      "changed": true,
+      "path": "/usr/share/app/string_thai_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 242316,
+          "start": 242284
+        },
+        {
+          "end": 242352,
+          "start": 242320
+        },
+        {
+          "end": 242388,
+          "start": 242356
+        },
+        {
+          "end": 242424,
+          "start": 242392
+        },
+        {
+          "end": 242460,
+          "start": 242428
+        },
+        {
+          "end": 242496,
+          "start": 242464
+        }
+      ],
+      "sha256": "25af2290a75c1d938323893e0a5ad40041b5890f431fa3b6e015937c815382e6",
+      "source_sha256": "716186b4e7ab999351a41be19637b8277e56978b8504dd555d64d72675f6f7f2"
+    },
+    {
+      "bytes": 245352,
+      "changed": true,
+      "path": "/usr/share/app/string_thai_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 245156,
+          "start": 245124
+        },
+        {
+          "end": 245192,
+          "start": 245160
+        },
+        {
+          "end": 245228,
+          "start": 245196
+        },
+        {
+          "end": 245264,
+          "start": 245232
+        },
+        {
+          "end": 245300,
+          "start": 245268
+        },
+        {
+          "end": 245336,
+          "start": 245304
+        }
+      ],
+      "sha256": "719031ad36ec819e34a79afa107d89de7cde00ab188f49e6c84baed3046a0405",
+      "source_sha256": "973cdac3ff8a433e16b9991c4d88ceb1fed4be5107098296b6ee0cb6f4343299"
+    },
+    {
+      "bytes": 102992,
+      "changed": true,
+      "path": "/usr/share/app/string_traditionalchinese_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 102796,
+          "start": 102764
+        },
+        {
+          "end": 102832,
+          "start": 102800
+        },
+        {
+          "end": 102868,
+          "start": 102836
+        },
+        {
+          "end": 102904,
+          "start": 102872
+        },
+        {
+          "end": 102940,
+          "start": 102908
+        },
+        {
+          "end": 102976,
+          "start": 102944
+        }
+      ],
+      "sha256": "57d9ff8bb716866714759a1656839b4d13860eac4b85259a31564384666e4fbc",
+      "source_sha256": "858b109f0e497f3ffbdeddd4d1593359b3f55963c3b8741fd3d93fe2b18220d8"
+    },
+    {
+      "bytes": 102880,
+      "changed": true,
+      "path": "/usr/share/app/string_traditionalchinese_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 102684,
+          "start": 102652
+        },
+        {
+          "end": 102720,
+          "start": 102688
+        },
+        {
+          "end": 102756,
+          "start": 102724
+        },
+        {
+          "end": 102792,
+          "start": 102760
+        },
+        {
+          "end": 102828,
+          "start": 102796
+        },
+        {
+          "end": 102864,
+          "start": 102832
+        }
+      ],
+      "sha256": "3060ab112e45f919cae571caa80babba6f4ebe589148ff32cc902a3b48280d41",
+      "source_sha256": "cf247a97b8da666f31ff4682226b7ae64abe70528868ba8ae0895c9d7cdcad01"
+    },
+    {
+      "bytes": 116196,
+      "changed": true,
+      "path": "/usr/share/app/string_turkish_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 116000,
+          "start": 115968
+        },
+        {
+          "end": 116036,
+          "start": 116004
+        },
+        {
+          "end": 116072,
+          "start": 116040
+        },
+        {
+          "end": 116108,
+          "start": 116076
+        },
+        {
+          "end": 116144,
+          "start": 116112
+        },
+        {
+          "end": 116180,
+          "start": 116148
+        }
+      ],
+      "sha256": "e3fe3f85aa577e7c73d93f9f7401d8974ad3c03dad0f9cfc982635a312c39226",
+      "source_sha256": "e265158026b32c8fc7c73ab251745d53dc06c72235224d3ec0029804cb3263c2"
+    },
+    {
+      "bytes": 117400,
+      "changed": true,
+      "path": "/usr/share/app/string_turkish_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 117204,
+          "start": 117172
+        },
+        {
+          "end": 117240,
+          "start": 117208
+        },
+        {
+          "end": 117276,
+          "start": 117244
+        },
+        {
+          "end": 117312,
+          "start": 117280
+        },
+        {
+          "end": 117348,
+          "start": 117316
+        },
+        {
+          "end": 117384,
+          "start": 117352
+        }
+      ],
+      "sha256": "b5142d0f02f1b51be3e4e3675db2f4b514d99a8f31e4759cf2024abfca84d2ef",
+      "source_sha256": "95bc10fb30ad98a14d505376b862476792e61bf80fda080b254df43a20fd9be8"
+    },
+    {
+      "bytes": 177268,
+      "changed": true,
+      "path": "/usr/share/app/string_ukrainian_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 177072,
+          "start": 177040
+        },
+        {
+          "end": 177108,
+          "start": 177076
+        },
+        {
+          "end": 177144,
+          "start": 177112
+        },
+        {
+          "end": 177180,
+          "start": 177148
+        },
+        {
+          "end": 177216,
+          "start": 177184
+        },
+        {
+          "end": 177252,
+          "start": 177220
+        }
+      ],
+      "sha256": "c3860e8b09b3012ae54b2fe885e0fe1957d61d2968942241c5858c3922c04803",
+      "source_sha256": "477ee809889abf2757afdd18268fdb2f8902050ce5b2dad8bf9913a6b74cbb2c"
+    },
+    {
+      "bytes": 179972,
+      "changed": true,
+      "path": "/usr/share/app/string_ukrainian_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 179776,
+          "start": 179744
+        },
+        {
+          "end": 179812,
+          "start": 179780
+        },
+        {
+          "end": 179848,
+          "start": 179816
+        },
+        {
+          "end": 179884,
+          "start": 179852
+        },
+        {
+          "end": 179920,
+          "start": 179888
+        },
+        {
+          "end": 179956,
+          "start": 179924
+        }
+      ],
+      "sha256": "6009c52418f493aec4b4005dd1075af92efc4a32e7e4c85fe63eb7e46ba5d4d3",
+      "source_sha256": "7240967ed78020168efc8e7aa191ecdb7bf2926a0867b078097065b11a3becad"
+    },
+    {
+      "bytes": 130208,
+      "changed": true,
+      "path": "/usr/share/app/string_vietnamese_horizontal.uxc",
+      "permitted_ranges": [
+        {
+          "end": 130012,
+          "start": 129980
+        },
+        {
+          "end": 130048,
+          "start": 130016
+        },
+        {
+          "end": 130084,
+          "start": 130052
+        },
+        {
+          "end": 130120,
+          "start": 130088
+        },
+        {
+          "end": 130156,
+          "start": 130124
+        },
+        {
+          "end": 130192,
+          "start": 130160
+        }
+      ],
+      "sha256": "419729747857385fefa9e597ab37a35b514eb2c6b0aa62a88dbe4f6ca74aa790",
+      "source_sha256": "15a01fb78fe4151267f97dba03ec872e2a9da914737b5bc77fb57c9aaad62618"
+    },
+    {
+      "bytes": 131348,
+      "changed": true,
+      "path": "/usr/share/app/string_vietnamese_vertical.uxc",
+      "permitted_ranges": [
+        {
+          "end": 131152,
+          "start": 131120
+        },
+        {
+          "end": 131188,
+          "start": 131156
+        },
+        {
+          "end": 131224,
+          "start": 131192
+        },
+        {
+          "end": 131260,
+          "start": 131228
+        },
+        {
+          "end": 131296,
+          "start": 131264
+        },
+        {
+          "end": 131332,
+          "start": 131300
+        }
+      ],
+      "sha256": "625f7a28c11fa546453b348b58827a814ee19c308f219a2c3f87659b10e597f4",
+      "source_sha256": "bd4dcae31fc04b348c10ae8c689a041cd1549eeae5fc636cbf5a48608ee36b90"
+    }
+  ],
+  "same_file_lengths": true,
+  "schema": "a7cr-ui-270/1",
+  "slots": [
+    {
+      "code": "N1",
+      "mode": "native",
+      "name": "Native 1",
+      "slot": 1,
+      "views": [
+        {
+          "payload_sha256": "83d0b59ae343e4f349e2c23125cfa6be7e988b4e132d81a4b24f6de3b595593b",
+          "raster_sha256": "69966ba941361f34dcf97f25e79d3ff5efb42154accde0e501758b9222fc7048",
+          "view": "normal"
+        },
+        {
+          "payload_sha256": "3a3089f8f4bdb09bb13a593ae0a5d01f8a67d4df0b2bccf6b19e2cba6f8229ae",
+          "raster_sha256": "ace37f78172926df5c397ce6382309a2a98c787cbb1d8ad4d559c1057b95ad3c",
+          "view": "selected"
+        },
+        {
+          "payload_sha256": "d19b2591bc979a4d90e7b1b347d2e2c209bd31d9a9050863895a2fbc1c0dd912",
+          "raster_sha256": "ea7e169ec8311bf670af00ccf44205952a09dcfa6d63ad94088adb600229c18d",
+          "view": "compact"
+        },
+        {
+          "payload_sha256": "d19b2591bc979a4d90e7b1b347d2e2c209bd31d9a9050863895a2fbc1c0dd912",
+          "raster_sha256": "ea7e169ec8311bf670af00ccf44205952a09dcfa6d63ad94088adb600229c18d",
+          "view": "portrait"
+        }
+      ]
+    },
+    {
+      "code": "N2",
+      "mode": "native",
+      "name": "Native 2",
+      "slot": 2,
+      "views": [
+        {
+          "payload_sha256": "ecfe973dc799e040892e4a1a4dafbe3c978660e22265696459ada6cbc64f7f76",
+          "raster_sha256": "e646c8b5bb5f18b9b2ae52af06da7e4ebb501180000872005bf3dd0dc5ad7596",
+          "view": "normal"
+        },
+        {
+          "payload_sha256": "134cafe66037524be0e517fd312faad247e5d3e64d095ec6b9ee6300cd392b4d",
+          "raster_sha256": "45236b6f507ec47416377eead6872f9f15ed348754208e8799356ed16ce52a68",
+          "view": "selected"
+        },
+        {
+          "payload_sha256": "ae88f736da7b5d1acc99c27014b6afb9c4341076ecf641f20cff1dd4c9901417",
+          "raster_sha256": "4c0ef13ee9cb7fcdb78304d2ff0f77b25f84581b0ea8884cb4489e79588f3e99",
+          "view": "compact"
+        },
+        {
+          "payload_sha256": "ae88f736da7b5d1acc99c27014b6afb9c4341076ecf641f20cff1dd4c9901417",
+          "raster_sha256": "4c0ef13ee9cb7fcdb78304d2ff0f77b25f84581b0ea8884cb4489e79588f3e99",
+          "view": "portrait"
+        }
+      ]
+    },
+    {
+      "code": "N3",
+      "mode": "native",
+      "name": "Native 3",
+      "slot": 3,
+      "views": [
+        {
+          "payload_sha256": "e9bded7f7c3ba0d1f74ab4a8002038fbd24dcdf227d12adbf77e8fe6f888083c",
+          "raster_sha256": "2639a22e4107cca3400598e91bb7b91ededfa2f7a873e07dd85582701fec0bfb",
+          "view": "normal"
+        },
+        {
+          "payload_sha256": "c06f59f2889deaadb36e8e3e71cb3ccdf726a36ca80d247466264d7626675686",
+          "raster_sha256": "6e9a38af08a00673d483d257afa767d12d13cab9bfbd768647591d75ba585220",
+          "view": "selected"
+        },
+        {
+          "payload_sha256": "383bb0f0f8381de80da9cf6b599767ac65a5050602198a32dac8456ff3da55c6",
+          "raster_sha256": "08f327f2763470e856673c2a25ae184c0b226bd6f356b4ff6deeeba7a2b698d6",
+          "view": "compact"
+        },
+        {
+          "payload_sha256": "383bb0f0f8381de80da9cf6b599767ac65a5050602198a32dac8456ff3da55c6",
+          "raster_sha256": "08f327f2763470e856673c2a25ae184c0b226bd6f356b4ff6deeeba7a2b698d6",
+          "view": "portrait"
+        }
+      ]
+    },
+    {
+      "code": "N4",
+      "mode": "native",
+      "name": "Native 4",
+      "slot": 4,
+      "views": [
+        {
+          "payload_sha256": "933f65e30f7127ff6027a2e9d67fe61194a03c303621f8e8a56c8b13d0c3ef2d",
+          "raster_sha256": "21eeb7cecc3e38a289c372e7fcd32f4276d4677a18ad1fe1a1c5ba89058a722d",
+          "view": "normal"
+        },
+        {
+          "payload_sha256": "00ee052110200a7019ab7326bc4cf44362444c7d2c4a902ee72a8a04ef8780f6",
+          "raster_sha256": "a88948f52ac2e6a831f02e3a00a413cdaff1f9245e817b457405fb4129e5b88e",
+          "view": "selected"
+        },
+        {
+          "payload_sha256": "b6347f0ef44519e486faf94dd0ce066a886deaa73a2257fe10d08b1aef7dcb69",
+          "raster_sha256": "865972081f39f4422191e973686643882c0cbf5b8079dfd32993d6638b37f98e",
+          "view": "compact"
+        },
+        {
+          "payload_sha256": "b6347f0ef44519e486faf94dd0ce066a886deaa73a2257fe10d08b1aef7dcb69",
+          "raster_sha256": "865972081f39f4422191e973686643882c0cbf5b8079dfd32993d6638b37f98e",
+          "view": "portrait"
+        }
+      ]
+    },
+    {
+      "code": "N5",
+      "mode": "native",
+      "name": "Native 5",
+      "slot": 5,
+      "views": [
+        {
+          "payload_sha256": "464b3c474c26f0699225a1adf70e1f6d071c4afce9041a4ffcc2ad546f9edf61",
+          "raster_sha256": "80751f988f2acb27e2ab7d93b13a7abd15e6656c8611c495bcd061eb41b33325",
+          "view": "normal"
+        },
+        {
+          "payload_sha256": "2122539245ca59cb3372b375d02a877af13659be63a82b0272facbe350a52618",
+          "raster_sha256": "31dd8e80174fa54df95e9730bd7258f6dfa6931d9cc787cdd1ac1c9fc00fdf61",
+          "view": "selected"
+        },
+        {
+          "payload_sha256": "cca2a7c76edf25738777c853997381759a3afcedc29879c8ed6e4fadba5e60a4",
+          "raster_sha256": "903f9c30543a30a4d2b6d2aa406c74b12fb44e3b17d0e64ebf8b0208e57ad3c5",
+          "view": "compact"
+        },
+        {
+          "payload_sha256": "cca2a7c76edf25738777c853997381759a3afcedc29879c8ed6e4fadba5e60a4",
+          "raster_sha256": "903f9c30543a30a4d2b6d2aa406c74b12fb44e3b17d0e64ebf8b0208e57ad3c5",
+          "view": "portrait"
+        }
+      ]
+    },
+    {
+      "code": "N6",
+      "mode": "native",
+      "name": "Native 6",
+      "slot": 6,
+      "views": [
+        {
+          "payload_sha256": "1561731c76601c567a028712901d3c494f46b736d50514b190d28fc68df5d44a",
+          "raster_sha256": "4833d2925273878912b562e88a91c48d560eb345c26f01bedc8855343e709739",
+          "view": "normal"
+        },
+        {
+          "payload_sha256": "3ff5e89fd77226154bbe8d3fb245df8d55d56318712c6c8f9c74681f576cd5cb",
+          "raster_sha256": "b0761dbe71ee0ec5f15e1cd39aaf5ddc75a506df9d41bb780453f4d2e923f95d",
+          "view": "selected"
+        },
+        {
+          "payload_sha256": "c7511c6f51f3f4c55a89cce34fcf603647ae7e3ae60c1d992a8086761f5a9cb6",
+          "raster_sha256": "4fb8b197db772c9630f06f8387622a33b727b42c6c874780c0321933851cf953",
+          "view": "compact"
+        },
+        {
+          "payload_sha256": "c7511c6f51f3f4c55a89cce34fcf603647ae7e3ae60c1d992a8086761f5a9cb6",
+          "raster_sha256": "4fb8b197db772c9630f06f8387622a33b727b42c6c874780c0321933851cf953",
+          "view": "portrait"
+        }
+      ]
+    }
+  ],
+  "source_bytes": 28989212,
+  "source_ui_sha256": "3c4910667b78b7e33609067e13860aab6c87f9a954ae41964cc351ae5020575d",
+  "target_bytes": 28989212,
+  "transport_version": 9,
+  "ui_sha256": "00a10eae769da795ad6038dedd29e54f16806eb511ab0d2531d355df50a6f189"
+}

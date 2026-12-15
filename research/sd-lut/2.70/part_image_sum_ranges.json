@@ -1,0 +1,33 @@
+{
+  "actual_changed_ranges": [
+    [
+      147,
+      150
+    ],
+    [
+      151,
+      155
+    ],
+    [
+      225,
+      233
+    ]
+  ],
+  "all_other_bytes_unchanged": true,
+  "allowed_ranges": [
+    [
+      147,
+      155
+    ],
+    [
+      225,
+      233
+    ]
+  ],
+  "bytes": 454,
+  "changed_bytes": 15,
+  "changed_entries": [
+    "dev/nflasha15",
+    "dev/nflasha8"
+  ]
+}
