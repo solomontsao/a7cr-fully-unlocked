@@ -1,8 +1,8 @@
 # 原生配方＋残差 SD BIN：交付状态与验收边界
 
-本轮完成 v8 六槽文件、Mac/Windows 离线制作工具、AP 原生持久化与恢复实现，并补齐矩阵、两路 CC1、Gamma 的原指令组件验证。**相机运行时四阶段统一生效与整套回退尚未打通，因此没有发布新的 v8 DAT。原生 DCP/CUBE 联合拟合内核已实现，但产品入口仍等待 A7CR 像素模型与标定证据。** 真机验收依用户要求留待连接相机后进行。
+**当前可下载 BIN Studio 1.1.0-rc2。已发布的 2.53 DAT 继续使用 v6/v7，v8 仅供桌面制作和离线回放。** DCP/CUBE 的联合优化内核仍需 A7CR 实测标定。真机验收留待连接相机后进行。
 
-后续固件侧更新已加入绝对矩阵／CC1、实际接纳／取值调用点、独立 Gamma 默认表、代次队列、残差 descriptor 与收集前检查，并提供共同链接和双平台复跑工具。完整实现、最新证据与明确阻断见 [固件侧更新说明](NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)。这些代码不属于下文固定 c9 源码的桌面包，也没有替换 2.53 DAT；下文原有 CP 测试数字保留为上一检查点的历史结果，不能当作最新总数。
+[当前固件运行、恢复与双平台验收](NATIVE-RUNTIME.zh-CN.md)记录了共用代次、原始 worker、跨队列收集、帧持有与重算。早期[组件检查点](NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)及下文 c9、RC1 数据仅对应当时的源码。
 
 ## 当前桌面工具 1.1.0-rc2
 
@@ -10,12 +10,12 @@
 
 [固定源码 c21612d](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c21612d2ae7ed441e5e0d37527bc68a89877c8b6)在 [macOS 和 Windows 原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48968264589)中各通过 304 项测试、22 项打包后 GUI 检查，均无跳过。核对了 [Mac DMG 中的 App](validation/bin-studio/1.1.0-rc2/native-macos-review.json)、[Windows 便携及安装结果](validation/bin-studio/1.1.0-rc2/native-windows-review.json)和[六槽格式与数值](validation/bin-studio/1.1.0-rc2/native-recipe-contract-review.json)。[发布任务](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49455161162)已完成，标签指向该固定源码。Mac 要求 macOS 14+、Apple Silicon，采用临时签名，未公证。Windows x64 包未签名。
 
-RC2 支持显式迁移 revision 1 到 revision 2。请保留旧文件，迁移后另存并重新检查契约。只想继续在 2.53 使用滤镜的用户请选择 v7 或 v6。BIN Studio 是制作工具，v8 是文件格式，Firmware Studio 1.1.0-rc4 用于维护 updater。
+RC2 支持显式迁移 revision 1 到 revision 2。请先用“项目另存为…”复制旧工程，核对路径后迁移并检查契约。只想继续在 2.53 使用滤镜的用户请选择 v7 或 v6。BIN Studio 是制作工具，v8 是文件格式，Firmware Studio 1.1.0-rc4 用于维护 updater。
 
 ## 可以使用的功能
 
 - 六槽项目可保存 Gamma、CC1、矩阵和残差，导入/导出原生配方 JSON，复制、交换槽位。原生参数有固定 ABI、数值范围及基底约束，不能填写任意地址或执行代码。
-- 统一强度作用于完整配方和残差：0% 编码为原生复位及零残差；100% 精确恢复导入的基准数据；恢复原强度后 BIN 逐字节一致。此结论属于编辑器和文件契约，尚不等于相机运行时恢复。
+- 选中槽的统一强度同时作用于配方及残差。0% 编码为原生复位加零残差，100% 从仍保存基准的项目中恢复原始值。从已复位的 BIN 单独导入不能找回基准。
 - v6/v7 旧 BIN 继续可读写；旧 v1 项目可打开，重新保存使用 v2 项目格式，不保证旧版软件能重开。原生项目不能静默导出为旧 BIN。即使当前强度为 0%，也须明确“清除原生配方”后才能导出 v6/v7，以免丢失可恢复的原生基准。清除保留当前残差。
 - 旧网格模型的 DCP/CUBE 导入、色表拟合与预览继续可用。原生模式没有经过验证的模型时，拟合拒绝执行且保留原项目，界面明确说明原生照片预览不可用。
 - v8 产物当前用于离线编辑、验证和后续固件开发。现有 2.53 研究固件使用 v6/v7；更早研究版本按对应指南选择其支持的旧格式，2.53 及以前版本均不支持 v8。
@@ -44,20 +44,13 @@ RC2 支持显式迁移 revision 1 到 revision 2。请保留旧文件，迁移�
 
 三份桌面审阅记录见 [macOS](validation/bin-studio/1.1.0-rc1/native-macos-review.json)、[Windows](validation/bin-studio/1.1.0-rc1/native-windows-review.json)、[原生文件契约](validation/bin-studio/1.1.0-rc1/native-recipe-contract-review.json)。其来源、构建 run、artifact ID/name/digest 完全相同。详细原指令结果和复跑入口见 [研究索引](../research/native-bin/README.md)。
 
-## 为什么没有直接发新固件
+## 当前固件候选的边界
 
-原指令的构造输入回放显示，收集器分别取得 Gamma 与颜色结果，允许一侧用新结果、另一侧保留旧结果。入队失败同样会清掉 busy；构造的空闲收集序列还会再次归并 Gamma 工作副本中的旧 apply 标志。这些是代码行为证据，不是已观测到的相机故障。因此，清零 busy、撤销 token 或在最后两个调用前加条件，都不足以撤回此前已经写出的自定义矩阵、CC1 或内部 Gamma 状态。
+[运行时源码](https://github.com/solomontsao/a7cr-fully-unlocked/commit/8424ffcbdd7c3fe1e2374f6906ec64fc8ae759ad)已将四阶段的代次、双 worker 整套重算、收集器排他、异步回调和帧读取连接起来。v8 revision 2 的绝对系数契约已覆盖制作端、AP 事务和 CP 组件。原始协议及早期风险见[统一更新设计](../research/native-bin/native/joint-update-design.md)。
 
-共同输入向量的复制也是浅复制：两项任务可以指向同一份、但随后被修改的输入。事件回调还会更新全局矩阵/CC1 基底。组件前后校验能发现部分变化，却不能证明整个生成过程没有发生检查与使用之间的变化。
+[最新回放和限制](NATIVE-RUNTIME.zh-CN.md)包含一个反例。在已有有效代次时强制重新执行初始化，原帧内容仍在，两个颜色缓冲却会被清空。已知静态启动顺序未显示正常运行时会再次走这一路径。还需要核对完整启动、定时器并发、其他间接视频读取及不同工作域的上传和回执。模拟器里的 AP 测试文件系统使用合成的能力描述符，发布用安装文件尚未取得该能力。
 
-下一步固件实现必须同时解决：
-
-1. 给两路真实 worker 分配同一代、不可复用的事务票据，固定输入与包的生命周期；入队失败、过期回调、取消及重新调度不能完成新一代票据。
-2. 记录实际运行过的 Gamma、矩阵、CC1 与残差阶段及其输出地址；原生 skip/override 分支必须明确分类，不能把 worker 返回当作四阶段成功。
-3. 在结果指针收集、Gamma prepared 归并、内部 bank 及最终 apply 之前统一判断提交或丢弃；失败时有一整套已生成的原生默认输出可用，或有经过证明不会产生额外副作用的完整重生成。
-4. 证明硬件锁存/任务排队边界与排他关系，随后组合互不重叠的补丁布局、缓存和生命周期约束；仅在完整验证后写能力描述符、构建新的 DAT。
-
-早期组件探针分别选择过相同测试地址；新 `cp_bundle` 已给实际组件分配共同、不重叠的布局并链接真实 callbacks，但这不等于生产安装通过。最新仍缺真实强制恢复调度、跨队列收集排他及全部读取入口约束，还需明确绝对消费者与现有 v8 ABI 的运行时语义迁移。具体地址和可执行证据见 [最新固件侧说明](NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)，原方案见 [统一更新设计](../research/native-bin/native/joint-update-design.md)。若静态分析与完整原指令回放仍不能证明输入所有权或硬件提交顺序，需要连接后的只读运行轨迹来确认，不能以测试桩代替这些条件。
+目前没有可安装的 v8 DAT。请继续按机身对应版本导出旧格式，保留已知可用的 BIN、项目和备份。已发布的 2.53 不会通过安装新桌面工具获得 v8 支持。
 
 ## 联合拟合与后续机身验收
 

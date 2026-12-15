@@ -1,0 +1,157 @@
+{
+  "schema": "a7cr-native-queue-review/1",
+  "reviewer": "queue-restore",
+  "result": "offline_cases_passed",
+  "scope": "A7CR 2.53 离线组件交叉复核，涵盖任务排队、发布排他、帧读取与 v8 契约",
+  "ok": true,
+  "camera_io": false,
+  "physical_sd_io": false,
+  "hardware_acceptance": "pending",
+  "release_approved": false,
+  "installable_dat_tested": false,
+  "inputs": {
+    "firmware": "2.53",
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "n8_sha256": "708e0d4869308fce772671a617d1feb025dcd435d65734145f231aa98488018b"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "unicorn": "2.1.4",
+    "pytest": "9.2.0",
+    "zig": "0.13.0",
+    "A7CR_THUMB_ASSEMBLER": "zig"
+  },
+  "replay": "将 A7CR_NATIVE_CP_SOURCE 与 A7CR_NATIVE_N8_SOURCE 指向相同哈希的离线输入。分组以 python -m pytest -q 运行 pytest_selectors。各组用例标识为 JUnit classname::name，排序后逐行写入 UTF-8，保留末尾换行。",
+  "tests": {
+    "passed": 85,
+    "failed": 0,
+    "skipped": 0,
+    "by_file": {
+      "tests/test_native_cp_workers_parent.py": 3,
+      "tests/test_native_cp_workers_timer.py": 4,
+      "tests/test_native_cp_source_adapters.py": 32,
+      "tests/test_native_cp_workers_schedule.py": 3,
+      "tests/test_native_cp_workers_recovery.py": 3,
+      "tests/test_sd_native_contract.py": 23,
+      "tests/test_bin_native_contract.py": 11,
+      "tests/test_native_cp_publication.py": 3,
+      "tests/test_native_cp_commit.py": 2,
+      "tests/test_native_cp_frame_pool.py": 1
+    }
+  },
+  "groups": [
+    {
+      "group": "source_worker_timer",
+      "passed": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "by_file": {
+        "test_native_cp_workers_parent": 3,
+        "test_native_cp_workers_timer": 4,
+        "test_native_cp_source_adapters": 32,
+        "test_native_cp_workers_schedule": 3
+      },
+      "pytest_selectors": [
+        "tests/test_native_cp_workers_parent.py",
+        "tests/test_native_cp_workers_timer.py",
+        "tests/test_native_cp_source_adapters.py",
+        "tests/test_native_cp_workers_schedule.py"
+      ],
+      "sorted_case_ids_sha256": "948610da41b0a5c5d58c525dfd7bb5fc88ca6b3173a35ae6113f481f05dcb0ca"
+    },
+    {
+      "group": "queued_native_recovery",
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "by_file": {
+        "test_native_cp_workers_recovery": 3
+      },
+      "pytest_selectors": [
+        "tests/test_native_cp_workers_recovery.py"
+      ],
+      "sorted_case_ids_sha256": "a0d9487d105a8ad5a583f6e8794b261b6bf1dc5a6ff78c970bdcef0c141004eb"
+    },
+    {
+      "group": "independent_contract_and_runtime_review",
+      "passed": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "by_file": {
+        "test_sd_native_contract": 23,
+        "test_bin_native_contract": 11,
+        "test_native_cp_publication": 3,
+        "test_native_cp_commit": 2,
+        "test_native_cp_frame_pool": 1
+      },
+      "pytest_selectors": [
+        "tests/test_sd_native_contract.py",
+        "tests/test_bin_native_contract.py",
+        "tests/test_native_cp_publication.py::test_native_mutex_queue_transfer_and_context_errors",
+        "tests/test_native_cp_publication.py::test_owned_frame_copy_and_all_five_current_stale_readiness_paths",
+        "tests/test_native_cp_publication.py::test_pending_discard_cancels_intent_without_reopening_failed_native_state",
+        "tests/test_native_cp_commit.py::test_rejected_discard_restores_phase_without_touching_published_baseline",
+        "tests/test_native_cp_commit.py::test_collector_cannot_publish_a_new_epoch_using_old_component_checks",
+        "tests/test_native_cp_frame_pool.py::test_static_configured_capacity_matches_two_original_files_and_both_fat_copies"
+      ],
+      "sorted_case_ids_sha256": "22599acfc705a2f801ad16c147283b794c59e227f6675f1b158e89e8ab6c0023"
+    }
+  ],
+  "observations": [
+    "槽位 6 在受控任务提交条件下执行完整父任务、Gamma 与色彩 worker、原收集回调和两项 apply。749C94 读取的帧代号与非均匀 LUT 展开结果均匹配。",
+    "同域伴随任务在途时，即使两项 worker 返回且主收集器观察到忙位为零，也不会切换选择器或发布新代。异域输入触发原生 Gamma 跳过，未误判整组成功。",
+    "槽位 1 和 6 经原队列重生成原生结果并保留槽号。Gamma 输入不可用时，恢复尝试保留缺失状态，未发布该代。新父任务到来后整组原生恢复成功。",
+    "真实定时器登记、显式过期、重新登记和子回调返回已回放。旧序号、重复回调、传输拒绝、已封口来源和全零旧包均有测试。",
+    "独立复核原任务互斥转交、已识别的五个读取入口对新旧帧的判断、写入意向取消、拒绝丢弃时保留旧代，以及两份配置和两个 FAT 副本的静态容量。",
+    "独立复核旧版 v8 金样、显式迁移、Python 与 C 读端一致性、契约不符时 AP 写前拒绝、v8 修订 2 与 v7、v6 和重置往返、三处事务中断及制作工具导入导出。"
+  ],
+  "boundaries_and_release_blockers": [
+    "完整父任务正例从首条父任务发送处进入，测试输入令六项非配方子任务传输遭拒，并通过原 SetFlag 提供主收集所需事件。全队列同时正常接收后的调度、等待和进展尚需复核。",
+    "定时器测试显式调用过期入口，硬件寄存器按存储模型处理。子任务回放覆盖原生过期请求拒绝分支。每个来源最多登记 32 项定时器子任务，未验证设备时序和多核高负载。",
+    "恢复测试覆盖发布前候选丢弃与重新生成。进入 COLLECTING 后发生故障、互斥失败、冷启动时资源不足的全程进展与硬件端回滚尚未完整验收。",
+    "视频检查截止于软件读取和准入。静态容量、受控分配响应及五个已识别入口的测试无法确定真机可用容量、异步硬件消费、完整视频通路或实际画质。",
+    "仅列出的测试与源码快照接受复核。尚未在相机上安装、冷启动、拍摄、读回或验证恢复，未批准新固件与 capability 发布。"
+  ],
+  "review_snapshot_sha256": {
+    "bin_studio/cli.py": "2e88bea9f10e1a15a0629a2c341c57a71bc712968a8cb6bf0d30291888263baa",
+    "bin_studio/project.py": "3b081f4dfc2e0219891afebf801438381670981fd30a3cd07c8264f2cd89629d",
+    "tests/test_bin_native_contract.py": "5c86676484b53b0b8b544d8de76177a6768e4eb62cdda95d1f9b42693e6388c9",
+    "tests/test_native_cp_commit.py": "5aff79034cf216b138c0fccf47b13cbe543afedce1d8e27ef377929c831e781c",
+    "tests/test_native_cp_frame_pool.py": "88c73a78bccd915e75489e1d0c1108cbcaab87157fae09a28d24b9cc9ff4fb23",
+    "tests/test_native_cp_publication.py": "37f3823db3904a344d0fe725a957bc26d3baa41bcd1a71ca2e7bd56b900fa061",
+    "tests/test_native_cp_source_adapters.py": "5f4de6d7ce161d0d2aef3e4956ade6f0b32b79afe4e2689c28d718abfe431a50",
+    "tests/test_native_cp_workers_parent.py": "f0f300352c0793fa1cb08fa725a46bb06f3a0bd3768b3ae7b57e164e544cf239",
+    "tests/test_native_cp_workers_recovery.py": "75918e8078fd00e551210d25be44837204d93745761c69236fe0c2271bd454e4",
+    "tests/test_native_cp_workers_schedule.py": "9f98c422b4673da3665a55199918f00c52a878643d28ad0a0133273d688a5076",
+    "tests/test_native_cp_workers_timer.py": "7a5f6e5eb5c941bb1dfe3b221abf456912ba736836f528b184fcc1dd1d1273b4",
+    "tests/test_sd_native_contract.py": "5be3dcf8e7b602d71c7df7e5fcff9995de76ffc7f9206f67bda4bc4258e9a4ee",
+    "tools/native_recipe/capability.py": "e4e26f356f08fce121924096cf7e8b24d37dea9598af091b42290a7d40b1d477",
+    "tools/native_recipe/cp_commit.c": "03e5acc3d04d0a7d3da7e3f9388101dc76886ef773c9a51741e96e4dbf208f8b",
+    "tools/native_recipe/cp_commit.py": "1c61d8617703513a2d6af70a68f1d1cec44028bce5029308d4d9108315d3b748",
+    "tools/native_recipe/cp_frame_pool.c": "f9a053c231f89a4c5abfd4ad224dc398cbccef023af43edc35615eaaee4b22cc",
+    "tools/native_recipe/cp_frame_pool.py": "0c83d62e6e6ba05d449683c49da74f3aacdf048086a4f2df1d49e88ac4874dcb",
+    "tools/native_recipe/cp_frame_pool_capacity.py": "5f1805631ada7a0f010965df795f24efae267e2e21b025cd141f2a69b59ad477",
+    "tools/native_recipe/cp_joint_frames_probe.py": "538ccba834c164edc8971ced5fe59329586e771873b4be65a3240d9c30a62c7f",
+    "tools/native_recipe/cp_lifecycle.c": "c373ae3472441e6c7c1f43c408b5c72d92bc155686052d02dc5b31d683df8a73",
+    "tools/native_recipe/cp_lifecycle.py": "0e9646b6e7809396b93c8ab8c63a38e3ed27112b5b67202aa62e9a96399beb8a",
+    "tools/native_recipe/cp_pack.py": "22f444fcd89eb0d138928e174b133ae10938d7789a0ec1ae213c8efa719a9356",
+    "tools/native_recipe/cp_policy.c": "4c1db46a8455d89b8ecbc655226a8276a1f898233d9c3961ec2d7dd4d071f01a",
+    "tools/native_recipe/cp_publication.c": "a246c45bb63197e4500d03f622db6f1242da9702f2a01d2f02e5a303ace88e91",
+    "tools/native_recipe/cp_publication.py": "096481e3172fddb99ced9056613486ebcdfbbb281b03f6465f7321e260be763f",
+    "tools/native_recipe/cp_publication_mutex.py": "7af664ee41321c32b57f115a417b4435bff967e80841e2a58846e5626586192f",
+    "tools/native_recipe/cp_workers_parent_probe.py": "b82728da7af357c5b384f37788b80064897561934262adc7685a36455c802b1d",
+    "tools/native_recipe/cp_workers_recovery.c": "45ec721f8607ed86a21cbc06e8b8781d36270475e40982bca21e5f55215977ed",
+    "tools/native_recipe/cp_workers_recovery.py": "f68d5637a881e4d73a1709cd43b659fdf061abfebb318ef5800214f40e01c309",
+    "tools/native_recipe/cp_workers_recovery_probe.py": "a2372af486ba7d28a208169a6c6ad0f2840d47713e182a2a8223603528cd1f2d",
+    "tools/native_recipe/cp_workers_schedule.c": "e6ba04a8f31aa9d01b6a88ab3f79734c80c4a61ae70416296d199ecd350c3798",
+    "tools/native_recipe/cp_workers_schedule.py": "5fc8bcb3aa909fd769d51251d571a39891c3ea33a72be22af3aa9da1bf005faf",
+    "tools/native_recipe/cp_workers_timer.c": "607e99b7a629f6d1f9c48906b9e99633cd78e1bd4a5288ae42709689756e0f95",
+    "tools/native_recipe/cp_workers_timer.py": "49066ca222f4e18cf60c745ff5065e375ef8da37bff9e8f5495c73f37a59c646",
+    "tools/native_recipe/schema.py": "25504af6c0713825e5406721c04e1a2750a7a281744669802810a70a3a7a30f2",
+    "tools/sd_lut/native_bin.py": "98711a088eeac7cd23020cbe7fb78df2cba0503b773c572b31460084c35d5119",
+    "tools/sd_lut/runtime/sync_native_pack.c": "8adce1f5a759fd08c984f7de263cc23f9f8b632c7ae03d5da6ed96253845f5e6"
+  }
+}

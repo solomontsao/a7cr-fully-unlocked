@@ -1,0 +1,340 @@
+[
+  {
+    "schema": "a7cr-native-joint-frames/1",
+    "scenario": "reuse",
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "pack_sha256": "a9524acb3f35941d95832e8da8ffc1c9bd1bcc6745656f1c4756571742992af1",
+    "code_sha256": {
+      "timer": "6ba78cc0eb2a46898f90649b7ba4d52db4cfc88e7f7807db1d85e1d821b982cf",
+      "publication": "01f71b80b709b443227a3bb94bb82655da5e21dc4331b7335232d16b5082ba26",
+      "frame_pool": "3c3c92809333f90ffa81d42b55d690c7f904074a06d8c0ce3f0d839177a219bd",
+      "runtime": "4b7b2ec8ddc35076236cc4923da0f856ffb33aa9b410e7991825fcf4ad4b6e6b",
+      "residual": "ae456833e1050eb75ff8020748fd7c20a989eb1c18d68bfc0f440fd545792393",
+      "source": "fbe8f7379eafdb2bb4b72808f6e3d0b67e6bec91d6014fc2333bf1b4693a92fd",
+      "policy": "1279206c80bb111ade7d344cd7f49ca269c1f97a21c823cf659bcc1d62d754cd",
+      "recovery": "40c8497db5cf10d6a35c1788c1c0c34d2c208a7c83c0424c68cfaaa9d19380e7",
+      "absolute": "a85c1417c83c964bd8a3f7934471f9de321e2a7bf039639bb546f602b81297d0",
+      "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+      "gamma": "2838d501ed332047c5883704b018e38d6ab7e3e623f0526846281c81abcb5460",
+      "lifecycle": "e390a83518978f1a510fc499c5c82a068f095e3be52ebc0f938cf801df2ae25b",
+      "commit": "d24aedeabc25b929e08e4972f2ea0b1201288e4f9fa42b2530ef6ca067a1e821",
+      "workspace": "179fe9e835d0c8ddc9bdec420d214bd055399915d0d4156448e4ee526d988949"
+    },
+    "generations": [
+      {
+        "slot": 1,
+        "epoch": 1,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": true,
+        "scratch_overwritten_after_unlock": true,
+        "expanded_stores": 405,
+        "expected_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 1
+      },
+      {
+        "slot": 6,
+        "epoch": 2,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+        "selectors": [
+          0,
+          0
+        ],
+        "published_epoch": 2
+      },
+      {
+        "slot": 3,
+        "epoch": 3,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "192fb69dd58ad51b3b6856d7f555504e87fd34956c3a601573d5e682bca302cb",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 3
+      },
+      {
+        "slot": 3,
+        "epoch": 4,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "192fb69dd58ad51b3b6856d7f555504e87fd34956c3a601573d5e682bca302cb",
+        "selectors": [
+          0,
+          0
+        ],
+        "published_epoch": 4
+      },
+      {
+        "slot": 4,
+        "epoch": 5,
+        "mode": 3,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "363a54f624c2545037ec96cd86fc4d1313a6785408a31371e3eaa4b572b0d110",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 5
+      },
+      {
+        "slot": 5,
+        "epoch": 6,
+        "mode": 2,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+        "selectors": [
+          0,
+          0
+        ],
+        "published_epoch": 6
+      },
+      {
+        "slot": 1,
+        "epoch": 7,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 7
+      }
+    ],
+    "retained_frames": 7,
+    "native_raw_input": "authored 1215-byte grid at 0x1acaf37",
+    "service_bytes": {
+      "frame_pool": 13107200,
+      "resource39d": 6480
+    },
+    "full_parent_executed": false,
+    "explicit_admission_and_retirement": true,
+    "external_set_flag_per_generation": "0x1000100",
+    "stage_success_stub": false,
+    "camera_io": false,
+    "hardware_acceptance": false,
+    "installable": false
+  },
+  {
+    "schema": "a7cr-native-joint-frames/1",
+    "scenario": "recovery",
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "pack_sha256": "a9524acb3f35941d95832e8da8ffc1c9bd1bcc6745656f1c4756571742992af1",
+    "code_sha256": {
+      "timer": "6ba78cc0eb2a46898f90649b7ba4d52db4cfc88e7f7807db1d85e1d821b982cf",
+      "publication": "01f71b80b709b443227a3bb94bb82655da5e21dc4331b7335232d16b5082ba26",
+      "frame_pool": "3c3c92809333f90ffa81d42b55d690c7f904074a06d8c0ce3f0d839177a219bd",
+      "runtime": "4b7b2ec8ddc35076236cc4923da0f856ffb33aa9b410e7991825fcf4ad4b6e6b",
+      "residual": "ae456833e1050eb75ff8020748fd7c20a989eb1c18d68bfc0f440fd545792393",
+      "source": "fbe8f7379eafdb2bb4b72808f6e3d0b67e6bec91d6014fc2333bf1b4693a92fd",
+      "policy": "1279206c80bb111ade7d344cd7f49ca269c1f97a21c823cf659bcc1d62d754cd",
+      "recovery": "40c8497db5cf10d6a35c1788c1c0c34d2c208a7c83c0424c68cfaaa9d19380e7",
+      "absolute": "a85c1417c83c964bd8a3f7934471f9de321e2a7bf039639bb546f602b81297d0",
+      "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+      "gamma": "2838d501ed332047c5883704b018e38d6ab7e3e623f0526846281c81abcb5460",
+      "lifecycle": "e390a83518978f1a510fc499c5c82a068f095e3be52ebc0f938cf801df2ae25b",
+      "commit": "d24aedeabc25b929e08e4972f2ea0b1201288e4f9fa42b2530ef6ca067a1e821",
+      "workspace": "179fe9e835d0c8ddc9bdec420d214bd055399915d0d4156448e4ee526d988949"
+    },
+    "generations": [
+      {
+        "slot": 1,
+        "epoch": 1,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": true,
+        "scratch_overwritten_after_unlock": true,
+        "expanded_stores": 405,
+        "expected_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 1
+      },
+      {
+        "slot": 6,
+        "epoch": 2,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 0,
+        "native_replacement": false,
+        "invalid_pointer_injected": true,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 1
+      },
+      {
+        "slot": 6,
+        "epoch": 3,
+        "mode": 4,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": true,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+        "selectors": [
+          0,
+          0
+        ],
+        "published_epoch": 3
+      },
+      {
+        "slot": 6,
+        "epoch": 4,
+        "mode": 4,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "original_apply_bits": 3,
+        "native_replacement": false,
+        "invalid_pointer_injected": false,
+        "reader_drain": false,
+        "scratch_overwritten_after_unlock": false,
+        "expanded_stores": 405,
+        "expected_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+        "selectors": [
+          1,
+          1
+        ],
+        "published_epoch": 4
+      }
+    ],
+    "retained_frames": 3,
+    "native_raw_input": "authored 1215-byte grid at 0x1acaf37",
+    "service_bytes": {
+      "frame_pool": 13107200,
+      "resource39d": 6480
+    },
+    "full_parent_executed": false,
+    "explicit_admission_and_retirement": true,
+    "external_set_flag_per_generation": "0x1000100",
+    "stage_success_stub": false,
+    "camera_io": false,
+    "hardware_acceptance": false,
+    "installable": false
+  }
+]

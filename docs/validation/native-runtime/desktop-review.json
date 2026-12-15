@@ -1,0 +1,106 @@
+{
+  "schema": "a7cr-desktop-cross-review/1",
+  "reviewer": "release_review",
+  "result": "offline_cases_passed",
+  "sources": {
+    "scope": "当前工作树的桌面源码、修订说明和仓库所存旧版 BIN。另核对已归档 RC2 构建产物。",
+    "worktree_base": "4ed41d17606378c11f561921091effb6b296ca03",
+    "modified_worktree": true,
+    "python": "3.12.15",
+    "platform": "Darwin arm64",
+    "qt": "offscreen"
+  },
+  "tests": {
+    "passed": 100,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "by_file": {
+      "tests/test_bin_native_contract.py": 11,
+      "tests/test_bin_native_gui.py": 5,
+      "tests/test_bin_native_project.py": 19,
+      "tests/test_bin_native_model_cli.py": 13,
+      "tests/test_bin_studio_project.py": 33,
+      "tests/test_bin_project_review.py": 19
+    }
+  },
+  "legacy_roundtrip": [
+    {
+      "firmware": [
+        "2.47"
+      ],
+      "format_version": 6,
+      "bytes": 83802,
+      "sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+      "byte_exact": true
+    },
+    {
+      "firmware": [
+        "2.49",
+        "2.50",
+        "2.51",
+        "2.52",
+        "2.53"
+      ],
+      "format_version": 7,
+      "bytes": 136026,
+      "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "byte_exact": true
+    }
+  ],
+  "native_checks": [
+    "六槽分别配置非零残差与不同矩阵。revision 1 到 2 的项目迁移和 BIN 迁移输出逐字节相同，旧文件不变。",
+    "第 4 槽强度降至 0% 后仅该槽复位。通过项目恢复到 100% 后整包逐字节相同，单独重读复位 BIN 无法恢复基准。",
+    "含原生基准的项目拒绝直接导出 v6/v7。model-check 报告缺少经验证的 A7CR 像素模型。"
+  ],
+  "guide_example": {
+    "guide": "docs/BIN-STUDIO.zh-CN.md",
+    "file": "docs/examples/recipe-v8-r2.json",
+    "sha256": "7382aafb0bb85f29a829a4ef497d021be9225a550a1599ff2473358e7f5524e2",
+    "matches_neutral_recipe_contract_2": true,
+    "commands": [
+      "python -m bin_studio --cli new --neutral --format 8 --output six.a7crproject",
+      "python -m bin_studio --cli native-import six.a7crproject docs/examples/recipe-v8-r2.json --slot 1 --output six-native.a7crproject",
+      "python -m bin_studio --cli export six-native.a7crproject --format 8 --output A7CR6.BIN",
+      "python -m bin_studio --cli inspect A7CR6.BIN"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "format_version": 8,
+    "native_contract": 2,
+    "native_slots": [
+      1
+    ],
+    "all_residuals_zero": true,
+    "bytes": 191452,
+    "bin_sha256": "ef01f0830da75ebe39fb9251eff61a75aac48958296217a5f8235a99a1a3eeb0",
+    "checks": "独立核对头部、CRC、整包 SHA-256、首槽记录及其余空记录。当前源码和 RC2 源码加新版示例均通过，导出一致。"
+  },
+  "archived_rc2": {
+    "source_commit": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+    "build_run": 48968264589,
+    "verified_local_asset_hashes_and_sizes": 7,
+    "identical_source_files": 134,
+    "tests_passed_per_platform": 304,
+    "gui_checks_passed_per_build": 22,
+    "identical_bin_sets": 5,
+    "scope": "Mac、Windows 便携及安装版取自归档验证包，未在独立 Windows 主机复跑。仅核对两平台程序、验证包、公开源码及使用说明共七项本地副本。"
+  },
+  "documentation": [
+    "GUI 迁移前须先另存项目副本。已复现普通保存写回当前路径。",
+    "2.47/2.48 选 v6，2.49 至 2.53 可选 v6/v7。2.51 起有 SD 诊断日志，2.53 换卡同步后需再次冷启动核对。",
+    "示例 JSON 与修订说明属于当前工作树。原 RC2 源码 ZIP 未内含新版示例。"
+  ],
+  "limits": [
+    "2.53 及以前不支持 v8。未验证相机加载、恢复、视频或色彩。示例只验证格式，不能保证实拍中性。",
+    "原生联合拟合和原生照片预览仍缺经验证的 A7CR 像素模型。"
+  ],
+  "camera_io": false,
+  "physical_sd_io": false,
+  "firmware_release_approved": false,
+  "hardware_acceptance": "pending"
+}

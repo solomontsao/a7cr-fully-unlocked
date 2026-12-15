@@ -1,5 +1,7 @@
 # Firmware component implementation checkpoint
 
+This is the historical `535e6e3` checkpoint. See the [current runtime and recovery guide](../../../docs/NATIVE-RUNTIME.zh-CN.md) for the linked worker, collector, frame and recovery tests.
+
 This directory accompanies the new native CP components, common linkage audit,
 and their independent instruction reviews. The exact base CP is A7CR 2.53,
 SHA256 `1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c`.

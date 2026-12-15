@@ -1,0 +1,81 @@
+{
+  "schema": "a7cr-native-reader-review/2",
+  "reviewer": "reader-gate",
+  "source_commit": "8424ffcbdd7c3fe1e2374f6906ec64fc8ae759ad",
+  "source_tree": "9e6585f66b1084e0066a9eb468148b7c5601a5d6",
+  "verified_git_blobs": {
+    "scope": [
+      "scripts",
+      "tests",
+      "tools"
+    ],
+    "matched": 248,
+    "mismatched": 0
+  },
+  "inputs": {
+    "software": "2.53",
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "n8_sha256": "708e0d4869308fce772671a617d1feb025dcd435d65734145f231aa98488018b",
+    "runtime": "Python 3.12.15, Zig 0.13.0, Unicorn 2.1.4, Capstone 5.0.6"
+  },
+  "result": "offline_cases_passed",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "release_approved": false,
+  "installable_dat_approved": false,
+  "tests": {
+    "passed": 191,
+    "failed": 0,
+    "skipped": 0,
+    "by_file": {
+      "tests/test_native_cp_companions.py": 3,
+      "tests/test_native_cp_frame_pool.py": 9,
+      "tests/test_native_cp_hot_init.py": 3,
+      "tests/test_native_cp_joint_frames.py": 6,
+      "tests/test_native_cp_kernel.py": 7,
+      "tests/test_native_cp_publication.py": 153,
+      "tests/test_native_cp_workers_late_recovery.py": 1,
+      "tests/test_native_cp_workers_post.py": 5,
+      "tests/test_native_cp_workers_timer.py": 4
+    }
+  },
+  "assertions": [
+    "离线执行 AP 安装器，在合成文件系统完成 v8→v7→v6→v8，返回窗口供 CP 连续处理自定义槽、恢复、再选槽。完整 B0C242 外层及 749C94 内层在四处暂停。写入先行时撤销过期帧凭据。",
+    "六个辅助队列与 Gamma、色彩和 HS_Main 回调完成后才允许发布。POST 暂停时阻止新来源和写入。两次中途取消后隔离仍保留，直到新的原生代次完成。",
+    "检查原生任务互斥、定时器、POST 传输、五个视频准备或主入口与五对备用入口，以及帧池耗尽、归还、旧代拒绝和 39D 工作区重用。",
+    "B2DF9E 与活动准备读者交错时八处绑定同代，写者占用时拒绝改绑。但两种情况下源标记和请求均被重置。强制再执行完整 74C508 会清空两份色彩 bank，保留帧及已发布代次仍在。"
+  ],
+  "additional_startup_control": {
+    "scope": "独立核对原始 2.53 CP 的启动表与任务激活片段，不计入 pytest 数量。",
+    "observation": "枚举四个处理器编号与三种模式，USER_TSK_INIT2 单项仅在编号 1、模式 2 时进入。可见静态路径对任务 0x99 单次激活。强制第二次可排队，第三次返回 -43。没有证据表明实机会重复触发。",
+    "dispatcher_cases": 12,
+    "full_boot_executed": false,
+    "task_body_executed": false
+  },
+  "limits_and_release_blockers": [
+    "启动表实验未覆盖全部启动项和间接调度。若允许已发布后再次初始化，须阻止跨代读取并重建成套状态。",
+    "使用显式调度边界、模拟 RTOS 传输和资源答复。未验证完整多核中断、真实并行队列、所有异步消费者与全部视频路径。",
+    "尚无真机缓存与 ISP 一致性、4K60 连续录制、镜像安装、回读或故障恢复证据。"
+  ],
+  "source_sha256": {
+    "tests/test_native_cp_companions.py": "a7eed95cdc08dae7b442d180768f80a29acb6973431eda9adec58d43ad93d2b7",
+    "tests/test_native_cp_frame_pool.py": "88c73a78bccd915e75489e1d0c1108cbcaab87157fae09a28d24b9cc9ff4fb23",
+    "tests/test_native_cp_hot_init.py": "2b4b7cfac368cccc8e3bee869d60c8f162f0c13174711d5a13e50d5066cf955e",
+    "tests/test_native_cp_joint_frames.py": "27444d43aed25f564cdc3472879cc06d5d2a59018a477912250c211bc31cd388",
+    "tests/test_native_cp_kernel.py": "40de849f380fb4bcf3cb22e17d2d7b0589c0882e5c10a3744fd6d4d29d4569cb",
+    "tests/test_native_cp_publication.py": "e350dbb8e6d9bd04be56d3837c8aa925526eaf14815cd40bf029d1c7b61c1e21",
+    "tests/test_native_cp_workers_late_recovery.py": "6e0cb6f5ae135de25b8ce8dd9b420843bcde724f65dc995ac654ce8e58d63476",
+    "tests/test_native_cp_workers_post.py": "b6155beeb9629e869864c55b87cb878e30eaf9b66d7f1a3c3501904488b71148",
+    "tests/test_native_cp_workers_timer.py": "7a5f6e5eb5c941bb1dfe3b221abf456912ba736836f528b184fcc1dd1d1273b4",
+    "tools/native_recipe/cp_bundle.py": "91fd384062841d4a9d757ad25292f727ff000f5ab05c1de290777ea8cd59a73d",
+    "tools/native_recipe/cp_commit.c": "03e5acc3d04d0a7d3da7e3f9388101dc76886ef773c9a51741e96e4dbf208f8b",
+    "tools/native_recipe/cp_frame_pool.c": "f9a053c231f89a4c5abfd4ad224dc398cbccef023af43edc35615eaaee4b22cc",
+    "tools/native_recipe/cp_joint_frames_probe.py": "532de23847a63f100ce5ccb77789dd20b0b454eaf953ba213c2990fb8d3615f6",
+    "tools/native_recipe/cp_publication.c": "13d37cb7579b23263ce1ba4dd0a0a9104330f46eadd59797518bf1247dfafd55",
+    "tools/native_recipe/cp_publication.py": "3df8fcfc4acc6bded26599dd415ff9afb020363e635cfe677c4816dcfe60b0f3",
+    "tools/native_recipe/cp_publication_mutex.py": "31f944b32c35bd102b5f63967209a0fe4c512edb6582143265757cd778095b6b",
+    "tools/native_recipe/cp_workers_recovery.c": "45ec721f8607ed86a21cbc06e8b8781d36270475e40982bca21e5f55215977ed",
+    "tools/native_recipe/cp_workers_schedule.c": "ea84af1b414d53067e653839b28fa0d66b8d2c064d28a32f3ef66496d66aaed7",
+    "tools/native_recipe/cp_workers_timer.c": "92f1a0a6602976bdfd2244684ef1733f3af19d731f9ca04867c9b5e97497adbd"
+  }
+}

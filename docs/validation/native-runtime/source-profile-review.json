@@ -1,0 +1,91 @@
+{
+  "schema": "a7cr-native-source-profile-review/1",
+  "reviewer": "reader-gate",
+  "runtime_source_commit": "8424ffcbdd7c3fe1e2374f6906ec64fc8ae759ad",
+  "script_scope": "profile-matrix.py 为独立复核输入，单独按 SHA-256 核对，不属于上述运行时代码快照。",
+  "sources_sha256": {
+    "research/native-bin/firmware/commit/profile-matrix.py": "2d6e29e0e07e1a16886f28278c87f3d6baa86e5d91a652a7782aede7c7ef8ea6",
+    "tools/native_recipe/cp_commit.c": "03e5acc3d04d0a7d3da7e3f9388101dc76886ef773c9a51741e96e4dbf208f8b",
+    "tools/native_recipe/cp_workers_parent_probe.py": "bc40c34bf724fa92aac3967a4acd702053140b6c19b177d40720e2691f062799",
+    "tools/native_recipe/cp_joint_frames_probe.py": "532de23847a63f100ce5ccb77789dd20b0b454eaf953ba213c2990fb8d3615f6"
+  },
+  "observer_output_sha256": "468eeb3b4368c37695df2ecf94876b65d6a171ed16c94d13679ab163fbb14225",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "result": "representative_cases_reproduced",
+  "scope": "第 6 槽，父任务入口 4D71B2，固定 +0xA8=2、+0xB4=0，仅改变 +0x3C。相对起点为 MASTER 或 SNAPSHOT 加 0xE18。",
+  "samples": [
+    {
+      "slot": 6,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 14,
+        "stages": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "native_rebuild": {
+        "epoch": 2,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "published_epoch": 2,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    },
+    {
+      "slot": 6,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a"
+    }
+  ],
+  "observed": [
+    "(0,2,0) 原脚本与仅增加寄存器、内存观测的重放结果一致。37982C 与 24E1A2 分别验证主输入和工作副本，(0,2,0) 在两代均保留。",
+    "每代 AD6662 调用两次，输入字节 +4=1、+2C=0，均返回 1。首代 Gamma 阶段完成，尚未发布。首个 nc_absolute_acquire 是主 CC1，参数 21，进入前错误 0、返回后错误 14。随后 16 次矩阵调用均为参数 21，此时错误已记录。",
+    "第二代原生重算保留域 1 和参数 21，主 CC1 与 16 次矩阵回调均未报告错误。仅第二代发布。749C94 帧引用的 1620 字节与测试原生网格展开相同。",
+    "对照 (1,2,0) 的 Gamma 域和绝对参数均为 0，第一代直接发布，帧载荷与自定义网格展开相同。"
+  ],
+  "limits": [
+    "输入来自离线模型，未映射真实机身的分辨率、帧率或拍摄模式。仅复核第 6 槽的两组输入。",
+    "六个非配方队列传输被拒，事件输入显式提供。只比较残差载荷和软件状态，未验证输出像素、实机校准、缓存与 ISP 锁存。"
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "installable_dat_approved": false
+}

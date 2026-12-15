@@ -59,7 +59,7 @@ python scripts/inspect_sd_lut.py migrate-native old-A7CR6.BIN absolute-A7CR6.BIN
 python -m bin_studio migrate-native old.a7crproject --output absolute.a7crproject
 ```
 
-GUI 使用“文件 → 迁移旧 v8 原生配方契约…”。说明窗口明确提示取消 live-basis-equality 条件，确认后才修改内存中的工程，随后可另存新文件。读取旧文件和普通保存均不会触发迁移。默认不覆盖已有输出；旧文件保持不变。
+命令行默认拒绝已有输出。图形界面请先用“文件 → 项目另存为…”复制工程并确认路径，再选择“文件 → 迁移旧 v8 原生配方契约…”。确认后会修改内存中的工程。普通“保存项目”会写回当前工程路径。打开旧文件和普通保存均不会自行触发契约迁移。请将新 BIN 也导出到新的文件名。
 
 revision 2 工程使用 `a7cr-bin-studio-project/3`，asset manifest 使用 `a7cr-sd-lut-assets/3`，两者显式保存 `native_contract=2`，确保全复位状态也不丢版本。旧工程 schema 1/2、旧 asset manifest 1/2 和旧 v8 输出保持可读取。新版 Mac/Windows 使用相同实现；旧已发布桌面包会拒绝新契约，不会丢弃原生部分。
 

@@ -1,0 +1,146 @@
+[
+  {
+    "slot": 1,
+    "epoch": 1,
+    "mode": 4,
+    "stages": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_apply_bits": 3,
+    "native_replacement": false,
+    "invalid_pointer_injected": false,
+    "reader_drain": true,
+    "scratch_overwritten_after_unlock": true,
+    "expanded_stores": 405,
+    "expected_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+    "selectors": [
+      1,
+      1
+    ],
+    "published_epoch": 1
+  },
+  {
+    "slot": 2,
+    "epoch": 2,
+    "mode": 4,
+    "stages": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_apply_bits": 3,
+    "native_replacement": false,
+    "invalid_pointer_injected": false,
+    "reader_drain": false,
+    "scratch_overwritten_after_unlock": false,
+    "expanded_stores": 405,
+    "expected_sha256": "d0714c3ee12bbac633cf121ddeafd5db7f6336155e2a6ec450fcabb172307380",
+    "selectors": [
+      0,
+      0
+    ],
+    "published_epoch": 2
+  },
+  {
+    "slot": 3,
+    "epoch": 3,
+    "mode": 4,
+    "stages": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_apply_bits": 3,
+    "native_replacement": false,
+    "invalid_pointer_injected": false,
+    "reader_drain": true,
+    "scratch_overwritten_after_unlock": true,
+    "expanded_stores": 405,
+    "expected_sha256": "192fb69dd58ad51b3b6856d7f555504e87fd34956c3a601573d5e682bca302cb",
+    "selectors": [
+      1,
+      1
+    ],
+    "published_epoch": 3
+  },
+  {
+    "slot": 4,
+    "epoch": 4,
+    "mode": 3,
+    "stages": [
+      6,
+      6,
+      0,
+      6,
+      1
+    ],
+    "original_apply_bits": 3,
+    "native_replacement": false,
+    "invalid_pointer_injected": false,
+    "reader_drain": false,
+    "scratch_overwritten_after_unlock": false,
+    "expanded_stores": 405,
+    "expected_sha256": "363a54f624c2545037ec96cd86fc4d1313a6785408a31371e3eaa4b572b0d110",
+    "selectors": [
+      0,
+      0
+    ],
+    "published_epoch": 4
+  },
+  {
+    "slot": 5,
+    "epoch": 5,
+    "mode": 2,
+    "stages": [
+      6,
+      6,
+      0,
+      6,
+      6
+    ],
+    "original_apply_bits": 3,
+    "native_replacement": false,
+    "invalid_pointer_injected": false,
+    "reader_drain": true,
+    "scratch_overwritten_after_unlock": true,
+    "expanded_stores": 405,
+    "expected_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+    "selectors": [
+      1,
+      1
+    ],
+    "published_epoch": 5
+  },
+  {
+    "slot": 6,
+    "epoch": 6,
+    "mode": 4,
+    "stages": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_apply_bits": 3,
+    "native_replacement": false,
+    "invalid_pointer_injected": false,
+    "reader_drain": false,
+    "scratch_overwritten_after_unlock": false,
+    "expanded_stores": 405,
+    "expected_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+    "selectors": [
+      0,
+      0
+    ],
+    "published_epoch": 6
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "camera_io": false,
+  "common": {
+    "ap_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+    "case_count": 685,
+    "case_ids_sha256": "ccd5f3ac2fc5273a0f38360df1fa6b0a5ac916b44f7e117cdc7019c66e5893fc",
+    "commit": "8424ffcbdd7c3fe1e2374f6906ec64fc8ae759ad",
+    "component_code_sha256": {
+      "absolute": "a85c1417c83c964bd8a3f7934471f9de321e2a7bf039639bb546f602b81297d0",
+      "commit": "d24aedeabc25b929e08e4972f2ea0b1201288e4f9fa42b2530ef6ca067a1e821",
+      "frame_pool": "3c3c92809333f90ffa81d42b55d690c7f904074a06d8c0ce3f0d839177a219bd",
+      "gamma": "2838d501ed332047c5883704b018e38d6ab7e3e623f0526846281c81abcb5460",
+      "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+      "lifecycle": "e390a83518978f1a510fc499c5c82a068f095e3be52ebc0f938cf801df2ae25b",
+      "policy": "1279206c80bb111ade7d344cd7f49ca269c1f97a21c823cf659bcc1d62d754cd",
+      "publication": "01f71b80b709b443227a3bb94bb82655da5e21dc4331b7335232d16b5082ba26",
+      "recovery": "40c8497db5cf10d6a35c1788c1c0c34d2c208a7c83c0424c68cfaaa9d19380e7",
+      "residual": "ae456833e1050eb75ff8020748fd7c20a989eb1c18d68bfc0f440fd545792393",
+      "runtime": "4b7b2ec8ddc35076236cc4923da0f856ffb33aa9b410e7991825fcf4ad4b6e6b",
+      "source": "fbe8f7379eafdb2bb4b72808f6e3d0b67e6bec91d6014fc2333bf1b4693a92fd",
+      "timer": "6ba78cc0eb2a46898f90649b7ba4d52db4cfc88e7f7807db1d85e1d821b982cf",
+      "workspace": "179fe9e835d0c8ddc9bdec420d214bd055399915d0d4156448e4ee526d988949"
+    },
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "dat_sha256": "27b037f52d113d32f23a397dbaf7f063a4fbde7f79c781f73b4582021e22dadd",
+    "dependencies": {
+      "capstone": "5.0.6",
+      "pyelftools": "0.32",
+      "pytest": "9.2.0",
+      "unicorn": "2.1.4",
+      "ziglang": "0.13.0"
+    },
+    "input_json_sha256": "ce4f05ff2128c99b7f372db91040bcd57f134ef8fd2a644b23f6af3371237b2c",
+    "layout_json_sha256": "45ca338198506045d2c1630864bf2360245baf77151e9f7272df402bbe29a38a",
+    "module_count": 33,
+    "python": "3.12.10",
+    "source_count": 125,
+    "source_manifest_sha256": "e95e96bea919d496cda92a3f2306825432a7f904f6f1a9f1fd7b4d17d0456b4b"
+  },
+  "dat_built": false,
+  "hardware_acceptance": "pending",
+  "hosts": {
+    "Darwin": {
+      "access_violation_blocks": 0,
+      "archive_sha256": "e0eeec05c51720ec88727d79cc9aaa846894f7bfcdc45837b614af5219797d31",
+      "first_functions": {},
+      "host": "Darwin",
+      "layout_file_sha256": "ffc594d9cb8b4c0984e190e53ef95b38d26e83545fcdbe34a75e2241c2cafb62",
+      "machine": "arm64",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Windows": {
+      "access_violation_blocks": 1105,
+      "archive_sha256": "eb0a4eed53d6f5c8a5dc9ef885f2754421f1f4105026a9a7ea8e38ec2cfd5d6c",
+      "first_functions": {
+        "emu_start": 154,
+        "mem_map": 951
+      },
+      "host": "Windows",
+      "layout_file_sha256": "bc2c6949f6efa60e205be4360ddcf032d11aa49223ccdaea905306ca8b798c06",
+      "machine": "AMD64",
+      "stderr_bytes": 4798854,
+      "stderr_sha256": "478543b7910ea43b6b8f6bfbecdf2f408e69cd5bff4d43919d618b109184b235"
+    },
+    "Windows-comparison": {
+      "access_violation_blocks": 0,
+      "archive_sha256": "14725f710f62ee5259325736594b075ba92b07ba2167d33265558d51132c544c",
+      "controlled_probe": {
+        "off": 0,
+        "on": 1
+      },
+      "first_functions": {},
+      "host": "Windows-comparison",
+      "layout_file_sha256": "bc2c6949f6efa60e205be4360ddcf032d11aa49223ccdaea905306ca8b798c06",
+      "machine": "AMD64",
+      "same_results_and_guest_error": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "matching_test_cases_and_code": true,
+  "schema": "a7cr-offline-cross-platform/1",
+  "windows_events_individually_attributed": false
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "a7cr-historical-basis-control/1",
+  "historical_only": true,
+  "current_device_readback": false,
+  "camera_io": false,
+  "measured_pixel_error": false,
+  "reference": "repository parameter 0",
+  "results": [
+    {
+      "parameter": 0,
+      "cc1": {
+        "bank": 0,
+        "compared_bytes": 64,
+        "bytes_different_from_reference": 0
+      },
+      "matrix": {
+        "bank": 0,
+        "compared_bytes": 576,
+        "bytes_different_from_reference": 0
+      }
+    },
+    {
+      "parameter": 21,
+      "cc1": {
+        "bank": 1,
+        "compared_bytes": 64,
+        "bytes_different_from_reference": 24
+      },
+      "matrix": {
+        "bank": 1,
+        "compared_bytes": 576,
+        "bytes_different_from_reference": 367
+      }
+    },
+    {
+      "parameter": 36,
+      "cc1": {
+        "bank": 35,
+        "compared_bytes": 64,
+        "bytes_different_from_reference": 30
+      },
+      "matrix": {
+        "bank": 0,
+        "compared_bytes": 576,
+        "bytes_different_from_reference": 0
+      }
+    }
+  ]
+}

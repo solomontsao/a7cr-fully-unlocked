@@ -1,0 +1,366 @@
+{
+  "schema": "a7cr-native-source-profiles/1",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "component_code_sha256": {
+    "timer": "6ba78cc0eb2a46898f90649b7ba4d52db4cfc88e7f7807db1d85e1d821b982cf",
+    "publication": "01f71b80b709b443227a3bb94bb82655da5e21dc4331b7335232d16b5082ba26",
+    "frame_pool": "3c3c92809333f90ffa81d42b55d690c7f904074a06d8c0ce3f0d839177a219bd",
+    "runtime": "4b7b2ec8ddc35076236cc4923da0f856ffb33aa9b410e7991825fcf4ad4b6e6b",
+    "residual": "ae456833e1050eb75ff8020748fd7c20a989eb1c18d68bfc0f440fd545792393",
+    "source": "fbe8f7379eafdb2bb4b72808f6e3d0b67e6bec91d6014fc2333bf1b4693a92fd",
+    "policy": "1279206c80bb111ade7d344cd7f49ca269c1f97a21c823cf659bcc1d62d754cd",
+    "recovery": "40c8497db5cf10d6a35c1788c1c0c34d2c208a7c83c0424c68cfaaa9d19380e7",
+    "absolute": "a85c1417c83c964bd8a3f7934471f9de321e2a7bf039639bb546f602b81297d0",
+    "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+    "gamma": "2838d501ed332047c5883704b018e38d6ab7e3e623f0526846281c81abcb5460",
+    "lifecycle": "e390a83518978f1a510fc499c5c82a068f095e3be52ebc0f938cf801df2ae25b",
+    "commit": "d24aedeabc25b929e08e4972f2ea0b1201288e4f9fa42b2530ef6ca067a1e821",
+    "workspace": "179fe9e835d0c8ddc9bdec420d214bd055399915d0d4156448e4ee526d988949"
+  },
+  "scope": "Authored parent inputs at +0xE18. Slots 1/2/3/6 carry records, 4 residual only, 5 reset.",
+  "unrelated_transports_rejected": 6,
+  "initial_scheduling_boundary": "4D71B2",
+  "event_input": "0x1000100",
+  "camera_mode_mapping_verified": false,
+  "hardware_acceptance": false,
+  "camera_io": false,
+  "installable": false,
+  "cases": [
+    {
+      "slot": 1,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187"
+    },
+    {
+      "slot": 1,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 14,
+        "stages": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "native_rebuild": {
+        "epoch": 2,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "published_epoch": 2,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    },
+    {
+      "slot": 2,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "d0714c3ee12bbac633cf121ddeafd5db7f6336155e2a6ec450fcabb172307380"
+    },
+    {
+      "slot": 2,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 14,
+        "stages": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "native_rebuild": {
+        "epoch": 2,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "published_epoch": 2,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    },
+    {
+      "slot": 3,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "192fb69dd58ad51b3b6856d7f555504e87fd34956c3a601573d5e682bca302cb"
+    },
+    {
+      "slot": 3,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 14,
+        "stages": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "native_rebuild": {
+        "epoch": 2,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "published_epoch": 2,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    },
+    {
+      "slot": 4,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "363a54f624c2545037ec96cd86fc4d1313a6785408a31371e3eaa4b572b0d110"
+    },
+    {
+      "slot": 4,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "363a54f624c2545037ec96cd86fc4d1313a6785408a31371e3eaa4b572b0d110"
+    },
+    {
+      "slot": 5,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    },
+    {
+      "slot": 5,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    },
+    {
+      "slot": 6,
+      "field_3c": 1,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 0,
+        "domain": 0,
+        "failure": 0,
+        "stages": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "native_rebuild": null,
+      "published_epoch": 1,
+      "frame_payload": "authored",
+      "frame_bytes": 1620,
+      "frame_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a"
+    },
+    {
+      "slot": 6,
+      "field_3c": 0,
+      "field_a8": 2,
+      "field_b4": 0,
+      "candidate": {
+        "epoch": 1,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 14,
+        "stages": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "native_rebuild": {
+        "epoch": 2,
+        "parameter": 21,
+        "domain": 1,
+        "failure": 0,
+        "stages": [
+          6,
+          6,
+          0,
+          6,
+          6
+        ]
+      },
+      "published_epoch": 2,
+      "frame_payload": "native",
+      "frame_bytes": 1620,
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    }
+  ]
+}

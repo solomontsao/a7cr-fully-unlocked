@@ -22,13 +22,15 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## 原生配方 + 残差 SD BIN：开发进度
 
-[交付状态与未完成项](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [固件侧最新实现与双平台复跑](docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md) · [完整开发与恢复说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
+[运行、恢复与双平台验收](docs/NATIVE-RUNTIME.zh-CN.md) · [版本记录](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [开发说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
 1.1.0-rc2 兼容 v6、v7 和两种 v8 契约。旧 v8 默认保留 revision 1。选用绝对参数的 revision 2 需要在“文件”菜单明确迁移并另存。Gamma、CC1、矩阵和残差的整数数据保持一致，适用条件发生变化。**目前没有可用于 v8 的已发布 DAT。2.53 及以前固件不支持 v8。**
 
-固件侧新增绝对矩阵／CC1 消费者、独立 Gamma 回退表、按值携带代次的原生队列、残差与提交前检查，以及共同代码布局和只读页表验证。修复了旧 BIN 清除 native pack 后 Gamma 默认表同时丢失的组件缺陷。完整 worker 与恢复调度、不同队列的收集排他和全部视频读取入口仍待闭合；本次发布的是固件开发代码、复跑工具和交叉证据，未新增可刷机包。具体范围以[固件侧说明](docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)为准。
+固件侧已在 2.53 原始指令回放中执行两条 worker、主收集器、原生重生成和逐帧读取。Gamma、CC1、矩阵和残差按同一代次核对。迟到的撤销会阻止继续读取，直到整套原生重生成成功。实测覆盖与仍需验证的队列、视频读取和硬件边界见[运行与恢复说明](docs/NATIVE-RUNTIME.zh-CN.md)。
 
-该固件组件提交 `535e6e3` 已在 macOS arm64 与 Windows x64 各通过 207 项测试，并完成源码、机器码与原始 CI 产物的独立复核；Windows 异常日志另有固定源码的受控诊断。见[双平台 CI 与证据归档](research/native-bin/firmware/ci/README.md)。这些结果不替代统一生效、完整恢复与机身验收。
+[组件版本 8424ffc 的三路验收](docs/validation/native-runtime/README.md)在 macOS arm64、Windows x64 和 Windows 独立对照上各通过 685 项，14 个组件的机器码一致。测试输入选中参数 0 时整套生效，选中参数 21 时整套回退原生。强制重复初始化会清空颜色缓冲，旧代次仍显示有效。完整跨任务调度、间接视频入口和实际上传回执仍待验证。Windows 常规运行的 1,105 个访问异常诊断块已单列记录。
+
+上一阶段的 `535e6e3` 在 macOS arm64 与 Windows x64 各通过 207 项测试。[历史 CI 与证据归档](research/native-bin/firmware/ci/README.md)保留该版的 Windows 异常诊断。请按源码提交查看对应的验收数据。
 
 联合优化内核已实现，原生 DCP/CUBE 自动拟合与照片预览仍需经验证的 A7CR 全阶段像素模型。当前界面不会把旧网格转换显示成原生联合拟合。源码测试、原生安装包验收、固件指令回放与真实机身验收分别记录；真机验收待连接相机后进行。
 

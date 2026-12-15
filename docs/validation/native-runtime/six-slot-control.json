@@ -1,0 +1,342 @@
+{
+  "schema": "a7cr-six-slot-worker-control/1",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "component_code_sha256": {
+    "runtime": "b6df367fff9df05b2e5d6b52d878a5871c6c5e8645531fd01fe08c8ae30edc61",
+    "policy": "0d5c7ef9c70f7a082d02ef871bb7c14acbd81e375c75a07eee4fb7112a9f99b5",
+    "absolute": "a85c1417c83c964bd8a3f7934471f9de321e2a7bf039639bb546f602b81297d0",
+    "publication": "64b2d1df40f655a68c3cdcc5138d5b4a3687ae503c127a4916a9c54c3d0d2775",
+    "gamma": "7870b882c86d23e2281da2ab349f2e07fbf0aa890cfe044fdcb16f56b86c98e6",
+    "lifecycle": "023eaa6a255bece5785a7ab4d48cbe346bae6dc429b15b9218b3091712ba0c2a",
+    "commit": "2e6f7e57d6991bdfe68673bd86990c325566dfac6baf94b4fae79fe64e44a7f3",
+    "residual": "9c8f63520d31c40a1407c30d627e3abf8c37d1f4df60b6c7c199c73273906980"
+  },
+  "scope": "Paired worker outputs before collection. Both synthetic inputs select domain 0.",
+  "shared_write_control_slots": [
+    1
+  ],
+  "full_frame_storage_linked": false,
+  "camera_io": false,
+  "installable": false,
+  "real_colour_accuracy_measured": false,
+  "cases": [
+    {
+      "slot": 1,
+      "input_mode": "0x307",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "d0e81b271e467f9ae6ac747ff9e8b5092975daf7d373ffe06ecf50bb51262900",
+      "colour_bytes": 6652,
+      "colour_sha256": "646853736354179bf8727192f9847f7f67c1216c885e2bc4376fcc3ca5c5b9cb",
+      "compact_bytes_per_grid": 1215,
+      "row": 52,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024,
+      "outside_output_banks": {
+        "compared_bytes": 49393,
+        "different_bytes": 9,
+        "deferred_selectors": 2,
+        "gamma_row_bytes": 3,
+        "counter_bytes": 4,
+        "unclassified_differences": 0,
+        "reader_isolation_proven": false
+      }
+    },
+    {
+      "slot": 2,
+      "input_mode": "0x307",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "9b8cbeabf63e860dba0c82ae863f468d19d6c56b8523e5442afaeedce811af8b",
+      "colour_bytes": 6652,
+      "colour_sha256": "bf57aa9f4b3d5a4488ddd8496a3d4e5814562936914901c883d49d39d67206b4",
+      "compact_bytes_per_grid": 1215,
+      "row": 54,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 3,
+      "input_mode": "0x307",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "f1c3e4232e45c185caa555fc8b07fba99f53e6bc7628dbcb2698d214889e70e1",
+      "colour_bytes": 6652,
+      "colour_sha256": "0c71f9892053e4aea5ade5968ef6c3aa748622d6042a5ced65f807bb4994a4f5",
+      "compact_bytes_per_grid": 1215,
+      "row": 56,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 4,
+      "input_mode": "0x307",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "7008e304cb5fdd9e9d5f627d3f34939a87a1bb721e3dd357254aa7d28dc4c37c",
+      "colour_bytes": 6652,
+      "colour_sha256": "a282b07d651ef907e6652c80bc2eb44025cef656dd75fbdd27210f8f1487dfff",
+      "compact_bytes_per_grid": 1215,
+      "row": 58,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 5,
+      "input_mode": "0x307",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "35bd7f60a92373683165cb4a88969379e0c2097d9025e78bd0f9ccc628ae2b88",
+      "colour_bytes": 6652,
+      "colour_sha256": "346dd0a7537855bfaf768a9f4f2d29d35297a132d7b66302884392215889736c",
+      "compact_bytes_per_grid": 1215,
+      "row": 60,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 6,
+      "input_mode": "0x307",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "1468fd2c55674676acb582a2650c81ca9776b5829a27be6f68fb86460cea6ff0",
+      "colour_bytes": 6652,
+      "colour_sha256": "b91dcb88f12cb2a23e5658d3654d6670d8a4c280a4108f5d679bb8096519586a",
+      "compact_bytes_per_grid": 1215,
+      "row": 62,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 1,
+      "input_mode": "0x302",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "d0e81b271e467f9ae6ac747ff9e8b5092975daf7d373ffe06ecf50bb51262900",
+      "colour_bytes": 6652,
+      "colour_sha256": "646853736354179bf8727192f9847f7f67c1216c885e2bc4376fcc3ca5c5b9cb",
+      "compact_bytes_per_grid": 1215,
+      "row": 52,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024,
+      "outside_output_banks": {
+        "compared_bytes": 50171,
+        "different_bytes": 9,
+        "deferred_selectors": 2,
+        "gamma_row_bytes": 3,
+        "counter_bytes": 4,
+        "unclassified_differences": 0,
+        "reader_isolation_proven": false
+      }
+    },
+    {
+      "slot": 2,
+      "input_mode": "0x302",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "9b8cbeabf63e860dba0c82ae863f468d19d6c56b8523e5442afaeedce811af8b",
+      "colour_bytes": 6652,
+      "colour_sha256": "bf57aa9f4b3d5a4488ddd8496a3d4e5814562936914901c883d49d39d67206b4",
+      "compact_bytes_per_grid": 1215,
+      "row": 54,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 3,
+      "input_mode": "0x302",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "f1c3e4232e45c185caa555fc8b07fba99f53e6bc7628dbcb2698d214889e70e1",
+      "colour_bytes": 6652,
+      "colour_sha256": "0c71f9892053e4aea5ade5968ef6c3aa748622d6042a5ced65f807bb4994a4f5",
+      "compact_bytes_per_grid": 1215,
+      "row": 56,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 4,
+      "input_mode": "0x302",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "7008e304cb5fdd9e9d5f627d3f34939a87a1bb721e3dd357254aa7d28dc4c37c",
+      "colour_bytes": 6652,
+      "colour_sha256": "a282b07d651ef907e6652c80bc2eb44025cef656dd75fbdd27210f8f1487dfff",
+      "compact_bytes_per_grid": 1215,
+      "row": 58,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 5,
+      "input_mode": "0x302",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "35bd7f60a92373683165cb4a88969379e0c2097d9025e78bd0f9ccc628ae2b88",
+      "colour_bytes": 6652,
+      "colour_sha256": "346dd0a7537855bfaf768a9f4f2d29d35297a132d7b66302884392215889736c",
+      "compact_bytes_per_grid": 1215,
+      "row": 60,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    },
+    {
+      "slot": 6,
+      "input_mode": "0x302",
+      "observed_domain": 0,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_bytes": 2708,
+      "gamma_sha256": "1468fd2c55674676acb582a2650c81ca9776b5829a27be6f68fb86460cea6ff0",
+      "colour_bytes": 6652,
+      "colour_sha256": "b91dcb88f12cb2a23e5658d3654d6670d8a4c280a4108f5d679bb8096519586a",
+      "compact_bytes_per_grid": 1215,
+      "row": 62,
+      "relocated_row_offsets": [
+        24,
+        32,
+        448,
+        452
+      ],
+      "relocated_pointer_offset": 2024
+    }
+  ]
+}

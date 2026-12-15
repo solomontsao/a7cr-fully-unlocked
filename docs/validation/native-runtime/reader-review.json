@@ -1,0 +1,125 @@
+{
+  "schema": "a7cr-native-reader-review/1",
+  "reviewer": "reader-gate",
+  "scope": "复核视频入口、帧引用、工作区排他、真实父任务、辅助队列和恢复调度在指定离线环境中的表现。",
+  "result": "offline_cases_passed",
+  "release_approved": false,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "inputs": {
+    "firmware": "2.53",
+    "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+    "n8_sha256": "708e0d4869308fce772671a617d1feb025dcd435d65734145f231aa98488018b",
+    "runtime": "Unicorn ARM/Thumb, Zig 0.13.0, synthetic OS resource replies and explicit scheduling boundaries"
+  },
+  "tests": {
+    "passed": 201,
+    "failed": 0,
+    "skipped": 0,
+    "by_file": {
+      "tests/test_native_cp_frame_pool.py": 9,
+      "tests/test_native_cp_joint_frames.py": 2,
+      "tests/test_native_cp_publication.py": 145,
+      "tests/test_native_cp_source_adapters.py": 32,
+      "tests/test_native_cp_workers_parent.py": 3,
+      "tests/test_native_cp_workers_recovery.py": 3,
+      "tests/test_native_cp_workers_schedule.py": 3,
+      "tests/test_native_cp_workers_timer.py": 4
+    }
+  },
+  "measured": {
+    "report": "research/native-bin/firmware/commit/owned-frame-readers.json",
+    "component_epochs": [
+      0,
+      11,
+      12,
+      13
+    ],
+    "stale_frame_refusals": 30,
+    "readiness_entries": [
+      "0x4c30ec",
+      "0xb2b3c0",
+      "0xb2b892",
+      "0xb2bf1c",
+      "0xb2bf54"
+    ],
+    "alternate_pairs": [
+      {
+        "callsite": "0x486880",
+        "builder": "0x74a6d6",
+        "uploader": "0xadadc6",
+        "domain": 3
+      },
+      {
+        "callsite": "0xb1cc62",
+        "builder": "0x74a6d6",
+        "uploader": "0xadb006",
+        "domain": 3
+      },
+      {
+        "callsite": "0xb1cc92",
+        "builder": "0x74a6d6",
+        "uploader": "0xadadc6",
+        "domain": 3
+      },
+      {
+        "callsite": "0xb1cae4",
+        "builder": "0x74a9d4",
+        "uploader": "0xadaf68",
+        "domain": 2
+      },
+      {
+        "callsite": "0x4ab75a",
+        "builder": "0x74b364",
+        "uploader": "0xadb00e",
+        "domain": 1
+      }
+    ],
+    "active_hardware_upload_executed": false,
+    "checks": [
+      "在 749C94 早期复制及 771930 三次读取之间插入完整收集器，三次读取保持同一 bank。复制结束前申请新来源被拒。",
+      "复核三个主调用点、两个准备入口、无尾返回、独立 ACK、两类状态和初始化成对绑定。备用五对入口均保留原生计算，观察到旧地址被移除，既有帧副本内容未变。",
+      "两个任务分别执行原生互斥排队、归还和持有者转移。测试在内核调度边界显式切换当前任务，验证嵌套拒绝与 IRQ 失败。",
+      "保留 490 帧与原步长。56 个不同代际被占满时推迟切换，归还后原生收集器重试成功。worker 解锁后覆盖原始 39D 仍读取到捕获时的 1620 字节。",
+      "联合回放包含连续七代、重复选槽、原生恢复、受损展开地址与同槽重选。隔离非配方队列时，原生父任务与两个生产者通至帧读取。辅助任务未还时禁止提前发布。",
+      "另复核真实定时器重入、过期与重复回调拒绝、调度重试、空配方兼容和原生替代队列。"
+    ]
+  },
+  "limits_and_release_blockers": [
+    "本次源码快照尚未证明同一帧由普通入口读取和备用入口原地改写时全程互斥，备用路径也未执行完整代次准入。发生部分应用后中断时的隔离与整套恢复需另验。",
+    "未穷尽所有间接读者、完整 B0C242 构造和 B2DF9E 热初始化。备用入口的测试使用优先级零、显式输入和禁用的硬件通道。",
+    "辅助队列完整排空、连续 IRQ、实际调度器切换和全域锁顺序尚无完整证据。探针含显式调度边界和系统服务输入。",
+    "真机的缓存一致性、ISP 锁存、驱动响应、长时间录制、回读与恢复均待验收。未授权生成安装能力或发布 DAT。"
+  ],
+  "source_sha256": {
+    "research/native-bin/firmware/commit/owned-frame-readers.json": "505e6849365693904312db6a37c1e839fe86c1b55c9b7b155dff1f0e96ebcbca",
+    "tests/test_native_cp_frame_pool.py": "88c73a78bccd915e75489e1d0c1108cbcaab87157fae09a28d24b9cc9ff4fb23",
+    "tests/test_native_cp_joint_frames.py": "fb7eb629ac8898744e71c36c58dcbe3f358d1b3564c26e73287620ba0be79acd",
+    "tests/test_native_cp_publication.py": "37f3823db3904a344d0fe725a957bc26d3baa41bcd1a71ca2e7bd56b900fa061",
+    "tests/test_native_cp_source_adapters.py": "5f4de6d7ce161d0d2aef3e4956ade6f0b32b79afe4e2689c28d718abfe431a50",
+    "tests/test_native_cp_workers_parent.py": "f0f300352c0793fa1cb08fa725a46bb06f3a0bd3768b3ae7b57e164e544cf239",
+    "tests/test_native_cp_workers_recovery.py": "75918e8078fd00e551210d25be44837204d93745761c69236fe0c2271bd454e4",
+    "tests/test_native_cp_workers_schedule.py": "9f98c422b4673da3665a55199918f00c52a878643d28ad0a0133273d688a5076",
+    "tests/test_native_cp_workers_timer.py": "7a5f6e5eb5c941bb1dfe3b221abf456912ba736836f528b184fcc1dd1d1273b4",
+    "tools/native_recipe/cp_bundle.py": "7c4c782c7cd5a22ec305608d0d380d2dff94a7cddd77e9d67e26524a72b5adde",
+    "tools/native_recipe/cp_commit.c": "03e5acc3d04d0a7d3da7e3f9388101dc76886ef773c9a51741e96e4dbf208f8b",
+    "tools/native_recipe/cp_commit.py": "1c61d8617703513a2d6af70a68f1d1cec44028bce5029308d4d9108315d3b748",
+    "tools/native_recipe/cp_frame_pool.c": "f9a053c231f89a4c5abfd4ad224dc398cbccef023af43edc35615eaaee4b22cc",
+    "tools/native_recipe/cp_frame_pool.py": "0c83d62e6e6ba05d449683c49da74f3aacdf048086a4f2df1d49e88ac4874dcb",
+    "tools/native_recipe/cp_frame_pool_probe.py": "d71f54998701f2d6f9a7ffebe75175b3dac3cc946a4eb0ed93a42f095a704b72",
+    "tools/native_recipe/cp_joint_frames_probe.py": "538ccba834c164edc8971ced5fe59329586e771873b4be65a3240d9c30a62c7f",
+    "tools/native_recipe/cp_lifecycle.c": "c373ae3472441e6c7c1f43c408b5c72d92bc155686052d02dc5b31d683df8a73",
+    "tools/native_recipe/cp_publication.c": "a246c45bb63197e4500d03f622db6f1242da9702f2a01d2f02e5a303ace88e91",
+    "tools/native_recipe/cp_publication.py": "096481e3172fddb99ced9056613486ebcdfbbb281b03f6465f7321e260be763f",
+    "tools/native_recipe/cp_publication_frame_probe.py": "03a758e4fd645c1b1e351b8113bf43fa03a0cf3d44b2c469b9fbfbbdd9e464d0",
+    "tools/native_recipe/cp_publication_mutex.py": "7af664ee41321c32b57f115a417b4435bff967e80841e2a58846e5626586192f",
+    "tools/native_recipe/cp_publication_trace.py": "fa869cd1bd30a29dc7e5cb8df4a429ca602b8956964d8d9ec155fa91869c8ae7",
+    "tools/native_recipe/cp_workers_parent_probe.py": "b82728da7af357c5b384f37788b80064897561934262adc7685a36455c802b1d",
+    "tools/native_recipe/cp_workers_recovery.c": "45ec721f8607ed86a21cbc06e8b8781d36270475e40982bca21e5f55215977ed",
+    "tools/native_recipe/cp_workers_recovery.py": "f68d5637a881e4d73a1709cd43b659fdf061abfebb318ef5800214f40e01c309",
+    "tools/native_recipe/cp_workers_schedule.c": "e6ba04a8f31aa9d01b6a88ab3f79734c80c4a61ae70416296d199ecd350c3798",
+    "tools/native_recipe/cp_workers_schedule.py": "5fc8bcb3aa909fd769d51251d571a39891c3ea33a72be22af3aa9da1bf005faf",
+    "tools/native_recipe/cp_workers_timer.c": "607e99b7a629f6d1f9c48906b9e99633cd78e1bd4a5288ae42709689756e0f95",
+    "tools/native_recipe/cp_workers_timer.py": "49066ca222f4e18cf60c745ff5065e375ef8da37bff9e8f5495c73f37a59c646"
+  }
+}

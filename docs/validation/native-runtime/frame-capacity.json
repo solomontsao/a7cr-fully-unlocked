@@ -1,0 +1,136 @@
+{
+  "schema": "a7cr-native-frame-pool-static-capacity/1",
+  "n8_sha256": "708e0d4869308fce772671a617d1feb025dcd435d65734145f231aa98488018b",
+  "dmmcfg_sha256": "a89728ffe892f5113a6c598f13302b6b3f33229a944116427caf518c2b378bf0",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "dmmcfg_bytes": 43700,
+  "both_fat_copies_equal": true,
+  "rows": [
+    {
+      "name": "frame_pool",
+      "resource_id": "0x2b4",
+      "lookup_offset": "0x9dc0",
+      "mapping_words": [
+        "0x2b4",
+        "0x0",
+        "0x3c2",
+        "0xffffffff"
+      ],
+      "unit_id": "0x3c2",
+      "allocation_offset": "0x490",
+      "allocation_words": [
+        "0x3c2",
+        "0xc80000",
+        "0x10f",
+        "0x0",
+        "0x8"
+      ],
+      "configured_bytes": 13107200
+    },
+    {
+      "name": "secondary",
+      "resource_id": "0x2b5",
+      "lookup_offset": "0x9dd0",
+      "mapping_words": [
+        "0x2b5",
+        "0x0",
+        "0x3c3",
+        "0xffffffff"
+      ],
+      "unit_id": "0x3c3",
+      "allocation_offset": "0x4a4",
+      "allocation_words": [
+        "0x3c3",
+        "0xf000",
+        "0x10f",
+        "0x0",
+        "0x8"
+      ],
+      "configured_bytes": 61440
+    },
+    {
+      "name": "expanded",
+      "resource_id": "0x39d",
+      "lookup_offset": "0xa020",
+      "mapping_words": [
+        "0x39d",
+        "0x0",
+        "0x4df",
+        "0xffffffff"
+      ],
+      "unit_id": "0x4df",
+      "allocation_offset": "0x1c8c",
+      "allocation_words": [
+        "0x4df",
+        "0x1950",
+        "0x10f",
+        "0x0",
+        "0xc"
+      ],
+      "configured_bytes": 6480
+    }
+  ],
+  "cp_evidence": [
+    {
+      "va": "0x479622",
+      "bytes": "0ff2580a",
+      "role": "address of two resource IDs at 47967C"
+    },
+    {
+      "va": "0x47962c",
+      "bytes": "5af82460",
+      "role": "load ID by native loop index"
+    },
+    {
+      "va": "0x47963a",
+      "bytes": "30f08ffa",
+      "role": "call original resource opener 4A9B5C"
+    },
+    {
+      "va": "0x479642",
+      "bytes": "039909eb",
+      "role": "read returned handle at +0x0C"
+    },
+    {
+      "va": "0x47964c",
+      "bytes": "4160edd3",
+      "role": "store handle before the next iteration"
+    },
+    {
+      "va": "0x4796a8",
+      "bytes": "4ff4f572",
+      "role": "limit main pool to 490 elements"
+    },
+    {
+      "va": "0x479852",
+      "bytes": "46f2b873",
+      "role": "advance by original 0x67B8 stride"
+    },
+    {
+      "va": "0x23d234",
+      "bytes": "40f29d31",
+      "role": "select expansion resource 0x39D"
+    }
+  ],
+  "handles": "runtime replies to 479610, never fixed IDs",
+  "native_count": 490,
+  "native_stride": 26552,
+  "native_frame_bytes": 13010480,
+  "configured_free_tail": 96720,
+  "rejected_larger_stride_bytes": 13806240,
+  "slot_bytes": 1632,
+  "slot_count": 56,
+  "frame_and_bank_links_bytes": 1968,
+  "tail_bytes": 93360,
+  "unchanged_pool_bytes_remaining": 3360,
+  "native_expansion_slots_reserved": 4,
+  "snapshot_addresses": [
+    "0x10f000",
+    "0x10f654"
+  ],
+  "static_configuration_only": true,
+  "device_reply_captured": false,
+  "runtime_capacity_recheck_required": true,
+  "hardware_acceptance": "pending",
+  "camera_io": false
+}
