@@ -1,0 +1,201 @@
+{
+  "schema": "a7cr-bin-studio-native-windows-review-v3",
+  "reviewer": "native-windows-review",
+  "source_commit": "c5f7a6005c05de6b303a0288039f427de999debb",
+  "build_run_id": 49470044596,
+  "artifacts": {
+    "macos": {
+      "id": 16846787499,
+      "name": "bin-studio-macos-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:08cf752e7d582b8ef3e2a2908b66586fca22ee653a9b64a93e084763613efef9"
+    },
+    "windows": {
+      "id": 16845819980,
+      "name": "bin-studio-windows-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:76438882e983c341cf01acf9b4bfd9254c87062189e3c7a834b8e6af6c8c419c"
+    }
+  },
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "scope": "Independent offline byte review of the Windows distribution with cross-checks on the macOS distribution. Native execution, installation and uninstallation were observed by CI. No Windows programs were executed by the reviewer.",
+  "platforms": {
+    "windows": {
+      "platform": "Windows-x64",
+      "artifact_sha256_verified": true,
+      "verified_asset_sha256": {
+        "A7CR-BIN-Studio-1.1.0-rc3-source.zip": "49748aa41445303f2d6de4ab1113d888aa13fe4831d1f9e57a666a94e53f5cf7",
+        "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-portable.zip": "818995ae9263200d75342091b96df3e5598962ec3cd34ea4974757a1e5f45980",
+        "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-Setup.exe": "e95c29810321e63d9b0e6410f68f7c18127365963088dc598a27b2b6e2636b2e",
+        "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-validation.zip": "7d7df7cb4fa5b270bf9d7c11d5d506528f83f990fd4cf1734b2ea259e7d4398c",
+        "BIN-STUDIO-USAGE.zh-CN.txt": "77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0"
+      },
+      "source_files_compared_to_git": 169,
+      "tests": {
+        "tests": 315,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "source_test_modules": 14,
+      "junit_case_ids_sha256": "f873e8010a2acb1014e8942c8e7bd2810f3766eabb33e9883106c12adc43e8e6",
+      "frozen": {
+        "gui_checks": 25,
+        "screenshot_size": [
+          1040,
+          749
+        ],
+        "screenshot_sha256": "a1f8d26549cf7799f9db5af5d27d470dbb6531ed19aea442cd3e26325ff17796",
+        "qt_platform": "windows",
+        "clean_environment": true,
+        "roundtrip_recomputed": true,
+        "native_strength_endpoints_recomputed": true,
+        "legacy_downgrade_denied": true
+      },
+      "installer": {
+        "ok": true,
+        "installed_payload_byte_exact": true,
+        "existing_destination_rejected": true,
+        "registered_installation_elsewhere_rejected": true,
+        "existing_installation_records_preserved": true,
+        "user_file_preserved": true,
+        "registry_and_shortcuts_removed": true,
+        "actual_uninstaller_process_waited": true,
+        "installed_file_count": 425,
+        "uninstaller_sha256": "a6ed295550480c921a9cb5c51584bb5376c5a156b6245b7e55bc99d9b9a0faac",
+        "setup_pe_machine": "0x14c",
+        "installed_frozen": {
+          "gui_checks": 25,
+          "screenshot_size": [
+            1040,
+            749
+          ],
+          "screenshot_sha256": "a1f8d26549cf7799f9db5af5d27d470dbb6531ed19aea442cd3e26325ff17796",
+          "qt_platform": "windows",
+          "clean_environment": true,
+          "roundtrip_recomputed": true,
+          "native_strength_endpoints_recomputed": true,
+          "legacy_downgrade_denied": true
+        }
+      },
+      "portable_amd64_pe_files": 218,
+      "authenticode_signed": false,
+      "installer_payload_identical_to_portable_by_ci_manifest": true,
+      "all_portable_files_rehashed": true,
+      "authoring_parameter0_and_default_package_byte_exact": true,
+      "recipe_examples_in_source_archive": [
+        "docs/examples/recipe-v8-r2.json",
+        "docs/examples/recipe-v8-r3.json"
+      ],
+      "diagnostic_files_rechecked": 78
+    },
+    "macos": {
+      "platform": "macOS-arm64",
+      "artifact_sha256_verified": true,
+      "verified_asset_sha256": {
+        "A7CR-BIN-Studio-1.1.0-rc3-macOS-arm64-validation.zip": "82a80872fa54d8c69f31468a1f826ac73464c438454efe6990606c1dee347330",
+        "A7CR-BIN-Studio-1.1.0-rc3-macOS-arm64.dmg": "adfb414c3ebd81b2437c86106e411de1a2166550bd89346ce4d3f8364d5cfe36",
+        "A7CR-BIN-Studio-1.1.0-rc3-source.zip": "7eb75963097c8b9d53b5faf2543dfe57dfef46f03e8920ece4056c2b2a3b40c8",
+        "BIN-STUDIO-USAGE.zh-CN.txt": "77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0"
+      },
+      "source_files_compared_to_git": 169,
+      "tests": {
+        "tests": 315,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "source_test_modules": 14,
+      "junit_case_ids_sha256": "f873e8010a2acb1014e8942c8e7bd2810f3766eabb33e9883106c12adc43e8e6",
+      "frozen": {
+        "gui_checks": 25,
+        "screenshot_size": [
+          1040,
+          740
+        ],
+        "screenshot_sha256": "adf945450490c5cabd63dc8d9c24c01252d642dae93a0e8861b484884d7828a8",
+        "qt_platform": "cocoa",
+        "clean_environment": true,
+        "roundtrip_recomputed": true,
+        "native_strength_endpoints_recomputed": true,
+        "legacy_downgrade_denied": true
+      },
+      "dmg_matches_frozen_app_in_ci": true,
+      "notarized": false,
+      "diagnostic_files_rechecked": 63
+    }
+  },
+  "diagnostic_inputs": {
+    "windows": {
+      "id": 16845839857,
+      "name": "bin-studio-windows-diagnostics-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:8148a30c22c4325e69f5ee34bc7acfcc5516abe8d5293611dd032978972ec3ea"
+    },
+    "macos": {
+      "id": 16845709742,
+      "name": "bin-studio-macos-diagnostics-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:19ddfe2233d31a05d03010f1c692a811fe5926c2193d6a2a01d48f57662d3ccb"
+    }
+  },
+  "repository_blob_manifests_agree": true,
+  "native_workflow_conclusions": {
+    "windows": "success",
+    "macos": "success"
+  },
+  "cross_platform_junit_ids_identical": true,
+  "cross_platform_source_and_guide_identical": true,
+  "identical_exports_from_macos_portable_and_installed_windows": {
+    "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+    "native-A7CR6.BIN": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+    "absolute-reset-A7CR6.BIN": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+    "absolute-full-A7CR6.BIN": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f",
+    "absolute-A7CR6.BIN": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+    "profile-A7CR6.BIN": "30f62b0d1b711b9015421e1d2c98651af01e04af191bf9a9ddcadf871e8e7734"
+  },
+  "revision_checks": {
+    "explicit_migrations": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "v8_bytes": 191452,
+    "embedded_v7_assets_preserved": true,
+    "native_record_coefficients_preserved": true,
+    "projects_rebuilt_from_archived_bytes": true,
+    "strength_levels_recomputed": [
+      0,
+      1,
+      0.5
+    ],
+    "reset_clears_target_and_residual": true,
+    "full_strength_restores_authored_target": true,
+    "raw_header_crc_and_whole_package_sha256_recomputed": true,
+    "windows_frozen_and_installed_project_bytes_identical": true
+  },
+  "local_project_codec_legacy_checks": [
+    {
+      "version": 6,
+      "slots": 6,
+      "icons": 12,
+      "sha256": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+      "byte_exact": true
+    },
+    {
+      "version": 7,
+      "slots": 6,
+      "icons": 24,
+      "sha256": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+      "byte_exact": true
+    }
+  ],
+  "windows_gui_visual_check": "The archived Windows screenshot shows rc3, four label variants, the 50% recipe control, revision 3 and a successful profile export with the v6/v7 notice for firmware 2.53.",
+  "limitations": [
+    "The Windows application and setup are unsigned. The macOS application lacks notarization.",
+    "These checks cover editor files and offline tests. Camera loading, ISP completion, live rendering and recovery remain unverified."
+  ]
+}

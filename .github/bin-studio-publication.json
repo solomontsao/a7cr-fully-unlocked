@@ -1,19 +1,19 @@
 {
   "schema": "a7cr-bin-studio-publication-request-v1",
-  "version": "1.1.0-rc2",
-  "tag": "bin-studio-v1.1.0-rc2",
-  "source_commit": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
-  "build_run_id": 48968264589,
+  "version": "1.1.0-rc3",
+  "tag": "bin-studio-v1.1.0-rc3",
+  "source_commit": "c5f7a6005c05de6b303a0288039f427de999debb",
+  "build_run_id": 49470044596,
   "artifacts": {
     "macos": {
-      "id": 16613958890,
-      "name": "bin-studio-macos-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
-      "digest": "sha256:ad1dafbd8c0e7af97b79098f7bf4db96a4c7ad842252c7f64d7c482581b2296e"
+      "id": 16846787499,
+      "name": "bin-studio-macos-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:08cf752e7d582b8ef3e2a2908b66586fca22ee653a9b64a93e084763613efef9"
     },
     "windows": {
-      "id": 16614048822,
-      "name": "bin-studio-windows-c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
-      "digest": "sha256:6a818c200181e5aecc67c01093adfaaf0d280e5de75d485606895d2be6388fd6"
+      "id": 16845819980,
+      "name": "bin-studio-windows-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:76438882e983c341cf01acf9b4bfd9254c87062189e3c7a834b8e6af6c8c419c"
     }
   },
   "reviewers": [
@@ -23,16 +23,16 @@
   ],
   "review_records": {
     "native-macos-review": {
-      "path": "docs/validation/bin-studio/1.1.0-rc2/native-macos-review.json",
-      "sha256": "f820402b6993d42ed09497c54221bef700bde1bfc992b7c4f0b11f83ab319624"
+      "path": "docs/validation/bin-studio/1.1.0-rc3/native-macos-review.json",
+      "sha256": "019e33dfaf6a2578ffbac7e330a48efaa4f0f1a114184facd009d5ca939137e5"
     },
     "native-recipe-contract-review": {
-      "path": "docs/validation/bin-studio/1.1.0-rc2/native-recipe-contract-review.json",
-      "sha256": "eb841619c9449e36c2333a08a119ca6b136741f77b3c4d2f906a5047f19d2b52"
+      "path": "docs/validation/bin-studio/1.1.0-rc3/native-recipe-contract-review.json",
+      "sha256": "56d2b6e1cc6236bbf7fc9f995ae7d9b74aff113c5a05b22edec090881ae62161"
     },
     "native-windows-review": {
-      "path": "docs/validation/bin-studio/1.1.0-rc2/native-windows-review.json",
-      "sha256": "ab485d0bb7cb72981d9aa532e4e528efe5a569b145e03266573761c698f811e7"
+      "path": "docs/validation/bin-studio/1.1.0-rc3/native-windows-review.json",
+      "sha256": "22d337ff98f2cf5ef838ce8362cf6707c9c2471796f9116af7c4441603ad059b"
     }
   }
 }
