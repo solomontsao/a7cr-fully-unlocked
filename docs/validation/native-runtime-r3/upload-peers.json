@@ -1,0 +1,464 @@
+{
+  "schema": "a7cr-upload-peer-control/1",
+  "cases": [
+    {
+      "slot": 1,
+      "epoch": 1,
+      "delivery": [
+        1,
+        2,
+        3
+      ],
+      "masks": [
+        1,
+        3,
+        7,
+        15
+      ],
+      "copies": 8,
+      "target": "0xf3830000",
+      "same_epoch_reuse": true,
+      "interruptions": [
+        {
+          "responding": [],
+          "masks": [
+            1
+          ],
+          "missing": [
+            1,
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            1
+          ],
+          "masks": [
+            1,
+            3
+          ],
+          "missing": [
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            1,
+            2
+          ],
+          "masks": [
+            1,
+            3,
+            7
+          ],
+          "missing": [
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        }
+      ],
+      "fresh_retry_ticket": true
+    },
+    {
+      "slot": 2,
+      "epoch": 2,
+      "delivery": [
+        1,
+        3,
+        2
+      ],
+      "masks": [
+        1,
+        3,
+        11,
+        15
+      ],
+      "copies": 8,
+      "target": "0xf3930000",
+      "same_epoch_reuse": true,
+      "interruptions": [
+        {
+          "responding": [],
+          "masks": [
+            1
+          ],
+          "missing": [
+            1,
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            1
+          ],
+          "masks": [
+            1,
+            3
+          ],
+          "missing": [
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            1,
+            3
+          ],
+          "masks": [
+            1,
+            3,
+            11
+          ],
+          "missing": [
+            2
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        }
+      ],
+      "fresh_retry_ticket": true
+    },
+    {
+      "slot": 3,
+      "epoch": 3,
+      "delivery": [
+        2,
+        1,
+        3
+      ],
+      "masks": [
+        1,
+        5,
+        7,
+        15
+      ],
+      "copies": 8,
+      "target": "0xf3a30000",
+      "same_epoch_reuse": true,
+      "interruptions": [
+        {
+          "responding": [],
+          "masks": [
+            1
+          ],
+          "missing": [
+            1,
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            2
+          ],
+          "masks": [
+            1,
+            5
+          ],
+          "missing": [
+            1,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            2,
+            1
+          ],
+          "masks": [
+            1,
+            5,
+            7
+          ],
+          "missing": [
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        }
+      ],
+      "fresh_retry_ticket": true
+    },
+    {
+      "slot": 4,
+      "epoch": 4,
+      "delivery": [
+        2,
+        3,
+        1
+      ],
+      "masks": [
+        1,
+        5,
+        13,
+        15
+      ],
+      "copies": 8,
+      "target": "0xf3c30000",
+      "same_epoch_reuse": true,
+      "interruptions": [
+        {
+          "responding": [],
+          "masks": [
+            1
+          ],
+          "missing": [
+            1,
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            2
+          ],
+          "masks": [
+            1,
+            5
+          ],
+          "missing": [
+            1,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            2,
+            3
+          ],
+          "masks": [
+            1,
+            5,
+            13
+          ],
+          "missing": [
+            1
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        }
+      ],
+      "fresh_retry_ticket": true
+    },
+    {
+      "slot": 5,
+      "epoch": 5,
+      "delivery": [
+        3,
+        1,
+        2
+      ],
+      "masks": [
+        1,
+        9,
+        11,
+        15
+      ],
+      "copies": 8,
+      "target": "0xf3830000",
+      "same_epoch_reuse": true,
+      "interruptions": [
+        {
+          "responding": [],
+          "masks": [
+            1
+          ],
+          "missing": [
+            1,
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            3
+          ],
+          "masks": [
+            1,
+            9
+          ],
+          "missing": [
+            1,
+            2
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            3,
+            1
+          ],
+          "masks": [
+            1,
+            9,
+            11
+          ],
+          "missing": [
+            2
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        }
+      ],
+      "fresh_retry_ticket": true
+    },
+    {
+      "slot": 6,
+      "epoch": 6,
+      "delivery": [
+        3,
+        2,
+        1
+      ],
+      "masks": [
+        1,
+        9,
+        13,
+        15
+      ],
+      "copies": 8,
+      "target": "0xf3930000",
+      "same_epoch_reuse": true,
+      "interruptions": [
+        {
+          "responding": [],
+          "masks": [
+            1
+          ],
+          "missing": [
+            1,
+            2,
+            3
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            3
+          ],
+          "masks": [
+            1,
+            9
+          ],
+          "missing": [
+            1,
+            2
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        },
+        {
+          "responding": [
+            3,
+            2
+          ],
+          "masks": [
+            1,
+            9,
+            13
+          ],
+          "missing": [
+            1
+          ],
+          "status": -41,
+          "copies": 0,
+          "receipt": false,
+          "late_handler_left_response_clear": true
+        }
+      ],
+      "fresh_retry_ticket": true
+    }
+  ],
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "component_code_sha256": {
+    "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+    "publication": "e21b0e9b68bffffc2b7fa1125c923ac0cbd06dd6e801117d5f3e076176be26fd",
+    "frame_pool": "537fc6e63b96cef37d113f5730e17c362a6ff3dc0ce4e9a86ae09e6934ff487e",
+    "runtime": "fef88a9a8855a5e8f176f0ecad24afbbba915ec49ab853a298ddaa800964c9a0",
+    "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+    "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+    "policy": "5b6333bcb7aecd69a7e18892e5fbcbada39ae8b710e1e84a6b675f14da7800da",
+    "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+    "absolute": "4cd7364b598905b8adced56a9083f5a5d0fc7e9701aadd34cbba52e044398db2",
+    "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+    "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+    "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+    "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+    "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+    "commit": "da21b9c197318f2e4b3950be36ddecf392d51b2b1703b728f648eefd04907ebf",
+    "workspace": "a1150c52cf243b82d8d1789c34fe1aba0ad763f24ecf2e94ad3fec84d582f66b"
+  },
+  "inputs": [
+    "CPU IDs",
+    "peer interrupt delivery order",
+    "WFE resumption",
+    "register storage",
+    "explicit fault flag",
+    "synthetic slot data, declared worker admission and collector events"
+  ],
+  "actual_handler_executions": 54,
+  "distinct_incomplete_orders": 10,
+  "physical_multicore_timing": false,
+  "hardware_latch_confirmed": false,
+  "camera_io": false,
+  "installable": false
+}

@@ -1,0 +1,270 @@
+{
+  "schema": "a7cr-profile21-six-slot-read-recovery/1",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "code_sha256": {
+    "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+    "publication": "e21b0e9b68bffffc2b7fa1125c923ac0cbd06dd6e801117d5f3e076176be26fd",
+    "frame_pool": "537fc6e63b96cef37d113f5730e17c362a6ff3dc0ce4e9a86ae09e6934ff487e",
+    "runtime": "fef88a9a8855a5e8f176f0ecad24afbbba915ec49ab853a298ddaa800964c9a0",
+    "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+    "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+    "policy": "5b6333bcb7aecd69a7e18892e5fbcbada39ae8b710e1e84a6b675f14da7800da",
+    "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+    "absolute": "4cd7364b598905b8adced56a9083f5a5d0fc7e9701aadd34cbba52e044398db2",
+    "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+    "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+    "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+    "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+    "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+    "commit": "da21b9c197318f2e4b3950be36ddecf392d51b2b1703b728f648eefd04907ebf",
+    "workspace": "a1150c52cf243b82d8d1789c34fe1aba0ad763f24ecf2e94ad3fec84d582f66b"
+  },
+  "parameter": 21,
+  "domain": 1,
+  "contract": 3,
+  "pack_sha256": "d0b8e435a94b247035c439b9625346372393338c82e679781575ef7999f73452",
+  "matrix_calls_per_generation": 16,
+  "generations": [
+    {
+      "slot": 1,
+      "epoch": 1,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": true,
+      "scratch_overwritten_after_unlock": true,
+      "expanded_stores": 405,
+      "expected_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+      "selectors": [
+        1,
+        1
+      ],
+      "published_epoch": 1,
+      "copies_this_generation": 32
+    },
+    {
+      "slot": 2,
+      "epoch": 2,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "d0714c3ee12bbac633cf121ddeafd5db7f6336155e2a6ec450fcabb172307380",
+      "selectors": [
+        0,
+        0
+      ],
+      "published_epoch": 2,
+      "copies_this_generation": 32
+    },
+    {
+      "slot": 3,
+      "epoch": 3,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "192fb69dd58ad51b3b6856d7f555504e87fd34956c3a601573d5e682bca302cb",
+      "selectors": [
+        1,
+        1
+      ],
+      "published_epoch": 3,
+      "copies_this_generation": 32
+    },
+    {
+      "slot": 4,
+      "epoch": 4,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "363a54f624c2545037ec96cd86fc4d1313a6785408a31371e3eaa4b572b0d110",
+      "selectors": [
+        0,
+        0
+      ],
+      "published_epoch": 4,
+      "copies_this_generation": 32
+    },
+    {
+      "slot": 5,
+      "epoch": 5,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "d4c4e015ea228d26eec3d822598fe20a7d9fc56e536ca167edc43c42bcf6cc49",
+      "selectors": [
+        1,
+        1
+      ],
+      "published_epoch": 5,
+      "copies_this_generation": 32
+    },
+    {
+      "slot": 6,
+      "epoch": 6,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+      "selectors": [
+        0,
+        0
+      ],
+      "published_epoch": 6,
+      "copies_this_generation": 32
+    },
+    {
+      "slot": 5,
+      "epoch": 7,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 0,
+      "native_replacement": false,
+      "invalid_pointer_injected": true,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "d4c4e015ea228d26eec3d822598fe20a7d9fc56e536ca167edc43c42bcf6cc49",
+      "selectors": [
+        0,
+        0
+      ],
+      "published_epoch": 6,
+      "copies_this_generation": 0
+    },
+    {
+      "slot": 5,
+      "epoch": 8,
+      "mode": 4,
+      "stages": [
+        6,
+        6,
+        0,
+        6,
+        6
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": true,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+      "selectors": [
+        1,
+        1
+      ],
+      "published_epoch": 8,
+      "copies_this_generation": 64
+    },
+    {
+      "slot": 5,
+      "epoch": 9,
+      "mode": 4,
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "original_apply_bits": 3,
+      "native_replacement": false,
+      "invalid_pointer_injected": false,
+      "reader_drain": false,
+      "scratch_overwritten_after_unlock": false,
+      "expanded_stores": 405,
+      "expected_sha256": "d4c4e015ea228d26eec3d822598fe20a7d9fc56e536ca167edc43c42bcf6cc49",
+      "selectors": [
+        0,
+        0
+      ],
+      "published_epoch": 9,
+      "copies_this_generation": 32
+    }
+  ],
+  "active_direct_and_queued_reads": 175,
+  "refused_stale_reads": 175,
+  "cpu_transfers": 36,
+  "native_cpu_memcpy_calls": 288,
+  "all_targets_reused_same_epoch": 28,
+  "retained_frames": 8,
+  "evidence_scope": [
+    "six synthetic v8.3 slots and a synthetic native grid",
+    "explicit admission, retirement and external events",
+    "supplied mode, callbacks and queue order",
+    "three peer responses and storage-backed target registers"
+  ],
+  "hardware_latch_confirmed": false,
+  "camera_io": false,
+  "installable": false,
+  "full_scheduler_execution": false
+}

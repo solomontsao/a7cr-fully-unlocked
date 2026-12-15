@@ -12,23 +12,25 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## BIN Studio：制作自己的六槽滤镜
 
-**[下载 A7CR BIN Studio 1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [v8 迁移指南](docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
+**[下载 A7CR BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [v8 迁移指南](docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
 
 独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。推荐配合 2.53 研究固件，制卡、冷启动与视频待验收步骤见同版指南。
 
 现有 DCP/CUBE 转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 是独立制作工具，不刷写固件；硬件效果验收仍待连接相机完成。
 
-1.1.0-rc2 提供 macOS 14+ Apple Silicon DMG、Windows x64 便携 ZIP 与安装 EXE、源码和验证附件。[同一源码](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c21612d2ae7ed441e5e0d37527bc68a89877c8b6)在两平台各通过 304 项测试与 22 项打包后 GUI 检查。三份独立复核覆盖 Mac、Windows 和 v8 数值契约。Mac 使用临时签名，未经 Apple 公证。Windows 包未签名。下载前请核对[九项附件与摘要](docs/validation/bin-studio/1.1.0-rc2/published-assets.json)。
+1.1.0-rc3 提供 macOS 14+ Apple Silicon DMG、Windows x64 便携 ZIP 与安装 EXE、源码和验证附件。[同一源码](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c5f7a6005c05de6b303a0288039f427de999debb)在[两平台](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49470044596)各通过 315 项测试。Mac、Windows 便携版和安装版各通过 25 项打包后界面检查。Mac 使用临时签名，未经 Apple 公证。Windows 包未签名。请核对[九项附件与摘要](docs/validation/bin-studio/1.1.0-rc3/published-assets.json)。
 
 ## 原生配方 + 残差 SD BIN：开发进度
 
 [运行、恢复与双平台验收](docs/NATIVE-RUNTIME.zh-CN.md) · [版本记录](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [开发说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
-1.1.0-rc2 兼容 v6、v7 和两种 v8 契约。旧 v8 默认保留 revision 1。选用绝对参数的 revision 2 需要在“文件”菜单明确迁移并另存。Gamma、CC1、矩阵和残差的整数数据保持一致，适用条件发生变化。**目前没有可用于 v8 的已发布 DAT。2.53 及以前固件不支持 v8。**
+**在 2.53 上请继续使用 v7 或 v6。2.53 及以前版本不能加载 v8，本次没有发布新 DAT。** BIN Studio RC3 支持三种 v8 修订。原工程保留原修订。需要离线试验参数 21 时，先另存副本，按顺序从 revision 1 迁移到 revision 2，再用“文件 → 启用参数 21（v8 revision 3）…”并另存。
 
-固件侧已在 2.53 原始指令回放中执行两条 worker、主收集器、原生重生成和逐帧读取。Gamma、CC1、矩阵和残差按同一代次核对。迟到的撤销会阻止继续读取，直到整套原生重生成成功。实测覆盖与仍需验证的队列、视频读取和硬件边界见[运行与恢复说明](docs/NATIVE-RUNTIME.zh-CN.md)。
+[固件候选 54a8dc4](docs/validation/native-runtime-r3/README.md)在指定参数 21 输入上通过六槽原始算法对照。队列中断时等候全部工作完成，重复初始化不会清除正在使用的颜色缓冲。注入后期错误后，下一代重算整套原生结果。四阶段的同代提交与恢复范围见[运行说明](docs/NATIVE-RUNTIME.zh-CN.md)。
 
-[组件版本 8424ffc 的三路验收](docs/validation/native-runtime/README.md)在 macOS arm64、Windows x64 和 Windows 独立对照上各通过 685 项，14 个组件的机器码一致。测试输入选中参数 0 时整套生效，选中参数 21 时整套回退原生。强制重复初始化会清空颜色缓冲，旧代次仍显示有效。完整跨任务调度、间接视频入口和实际上传回执仍待验证。Windows 常规运行的 1,105 个访问异常诊断块已单列记录。
+[macOS、Windows 与 Windows 独立对照](docs/validation/native-runtime-r3/README.md)各通过 760 项，16 个组件机器码一致。常规 Windows 模拟器运行记录了 1,304 段访问异常诊断，对照组测试标准错误流为空，尚未逐条归因。
+
+视频侧核对了 15 个直接调用点、10 个队列回调和 5 组备用入口。主路径有与代次和目标地址绑定的 CPU 传输回执。备用工作域仍需确认用途和相应配方，模拟器无法确认真实 ISP 是否已采用数据。当前不签发可安装的 v8 能力记录。[上一版验收](docs/validation/native-runtime/README.md)保留参数 21 回退及重复初始化的原始对照。
 
 上一阶段的 `535e6e3` 在 macOS arm64 与 Windows x64 各通过 207 项测试。[历史 CI 与证据归档](research/native-bin/firmware/ci/README.md)保留该版的 Windows 异常诊断。请按源码提交查看对应的验收数据。
 

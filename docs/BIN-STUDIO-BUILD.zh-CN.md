@@ -4,11 +4,12 @@
 
 ## 源码与依赖
 
-开发阶段从功能分支获取源码；正式发布后，将分支名替换为固定 tag `bin-studio-v1.1.0-rc3`：
+若要复现已发布的工具，请检出固定标签 `bin-studio-v1.1.0-rc3`。`git rev-parse HEAD` 应输出 `c5f7a6005c05de6b303a0288039f427de999debb`。源码 ZIP 内的旧构建说明保留了开发分支示例，克隆仓库时请使用下面的标签。
 
 ```sh
-git clone --branch feat/native-joint-firmware --single-branch https://github.com/solomontsao/a7cr-fully-unlocked.git a7cr-bin-studio
+git clone --branch bin-studio-v1.1.0-rc3 --single-branch https://github.com/solomontsao/a7cr-fully-unlocked.git a7cr-bin-studio
 cd a7cr-bin-studio
+git rev-parse HEAD
 ```
 
 发布页的 `*-source.zip` 包含 BIN Studio 对应源码、内置默认 BIN、转换模型、原生配方格式及基底资产、生成器、测试、示例、许可证和本文档，是本工具的源代码快照；它不是旧固件所有大型研究资源的完整备份。CP/AP 指令回放和固件构建需完整仓库、额外研究依赖与指定固件输入，不属于仅靠 App 源码 ZIP 就能复现的桌面软件测试。运行 GUI 可使用源码快照；正式构建要求完整 Git checkout，并把输出目录放在 checkout 之外。

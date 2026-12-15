@@ -1,0 +1,197 @@
+{
+  "schema": "a7cr-upload-peers-independent-review/1",
+  "reviewer": "peers-review",
+  "ok": true,
+  "source_commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "git_tree": "20b251d01ede0546b50c4b84c7eb9f9af857c5a6",
+  "verified_input_git_blobs": 96,
+  "source_scope": "Matched native recipe .c, .h, .py and .json files, native CP tests, BIN codec and Thumb compiler helper against the recorded commit blob manifest. The replay script is tracked separately by SHA-256.",
+  "input_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "script": "docs/validation/native-runtime-r3/upload_peers.py",
+  "script_sha256": "7b9430da1d58022c6eabf44dec4be83ee65c6a8b44975506a2b74722860659a4",
+  "replay_sha256": "ca00b63765aface652caab5e36519490767a6a61db607750e8d455cf7efebb69",
+  "independent_replay_byte_identical": true,
+  "component_code_sha256": {
+    "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+    "publication": "e21b0e9b68bffffc2b7fa1125c923ac0cbd06dd6e801117d5f3e076176be26fd",
+    "frame_pool": "537fc6e63b96cef37d113f5730e17c362a6ff3dc0ce4e9a86ae09e6934ff487e",
+    "runtime": "fef88a9a8855a5e8f176f0ecad24afbbba915ec49ab853a298ddaa800964c9a0",
+    "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+    "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+    "policy": "5b6333bcb7aecd69a7e18892e5fbcbada39ae8b710e1e84a6b675f14da7800da",
+    "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+    "absolute": "4cd7364b598905b8adced56a9083f5a5d0fc7e9701aadd34cbba52e044398db2",
+    "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+    "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+    "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+    "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+    "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+    "commit": "da21b9c197318f2e4b3950be36ddecf392d51b2b1703b728f648eefd04907ebf",
+    "workspace": "a1150c52cf243b82d8d1789c34fe1aba0ad763f24ecf2e94ad3fec84d582f66b"
+  },
+  "matching_linked_components": 16,
+  "method": [
+    "Reused the independent frame-aware local build after confirming all 16 linked component hashes against the pinned reset control.",
+    "Ran the new script with additional observation of guest response stores, interrupt requests, target data windows, software receipts and the eight original transfer calls. Rejected any direct host write to the response word during a transfer.",
+    "Decoded the pinned control paths in ARM mode and the copy calls in Thumb mode. No link fragment overrides the five original peer-control ranges. The caller has two known return adapters at 0x78ac52 and 0x78ace4."
+  ],
+  "static_control": {
+    "checked_instructions": 24,
+    "unmodified_control_ranges": [
+      {
+        "role": "initiator",
+        "first": "0x60747c",
+        "end_exclusive": "0x6075bc",
+        "sha256": "cae6062699b6d6e8ee1d49ce98828a2612ef048470d41191291b6fbd25e4464f",
+        "bytes": 320,
+        "unchanged": true
+      },
+      {
+        "role": "release",
+        "first": "0x6075dc",
+        "end_exclusive": "0x607618",
+        "sha256": "b55c53b08d5fa1e74676451c7a2496f5ebc066196395ecb8dd5640b63274fb1e",
+        "bytes": 60,
+        "unchanged": true
+      },
+      {
+        "role": "peer_handler",
+        "first": "0x607618",
+        "end_exclusive": "0x6076d8",
+        "sha256": "af3ad27cf086ac98c6ac75d0895d551162678e1e5c92c6f0ab93f4ea4beeff79",
+        "bytes": 192,
+        "unchanged": true
+      },
+      {
+        "role": "core_id_reader",
+        "first": "0x613c8c",
+        "end_exclusive": "0x613c98",
+        "sha256": "0425820e158ad4b2ac3b216098fa1dff1904a0b637f701e125fb7627c901638b",
+        "bytes": 12,
+        "unchanged": true
+      },
+      {
+        "role": "ipi_request",
+        "first": "0x60f358",
+        "end_exclusive": "0x60f3b0",
+        "sha256": "b860be3dd75257a75fa14f00a7d7bb2035ca1905d26fe2b04995ca284f2d493b",
+        "bytes": 88,
+        "unchanged": true
+      }
+    ],
+    "initiator_wait": "After WFE the initiating CPU tests its own bit and the supplied failure flag, then requires (response & 15) == 15 before normal completion.",
+    "peer_update": "The original handler tests for an active request and an absent local bit, ORs in one core bit, stores it at 0x607660, signals and waits for release.",
+    "payload_copy_sites": [
+      "0x78ac5e",
+      "0x78ac70",
+      "0x78ac82",
+      "0x78ac94",
+      "0x78aca6",
+      "0x78acb8",
+      "0x78acca",
+      "0x78acdc"
+    ]
+  },
+  "dynamic_control": {
+    "transactions": 24,
+    "distinct_tickets": 24,
+    "response_word": "0x1a8ef84",
+    "host_response_writes": 0,
+    "native_response_stores_by_pc": {
+      "0x6074f8": 24,
+      "0x60759c": 18,
+      "0x607660": 36,
+      "0x6075fc": 6
+    },
+    "emulated_dispatch_request_writes": 54,
+    "handler_entries": 54,
+    "responding_handler_stores": 36,
+    "delayed_handlers_after_clear": 18,
+    "distinct_full_orders": 6,
+    "full_case_cpu_upload_memcpy_calls": 48,
+    "target_payload_bytes_per_success": 1620,
+    "full_case_written_bytes": 9720,
+    "same_epoch_reuses_without_repeat_transfer": 6,
+    "distinct_incomplete_orders": 10,
+    "incomplete_attempts": 18,
+    "failed_payload_memcpy_calls": 0,
+    "failed_target_payload_bytes": 0,
+    "failed_software_credits": 0,
+    "aborted_after_explicit_fault": -41,
+    "single_missing_core_controls": [
+      {
+        "absent": 3,
+        "order": [
+          1,
+          2
+        ],
+        "final_mask": 7,
+        "status": -41,
+        "target_bytes": 0
+      },
+      {
+        "absent": 2,
+        "order": [
+          1,
+          3
+        ],
+        "final_mask": 11,
+        "status": -41,
+        "target_bytes": 0
+      },
+      {
+        "absent": 3,
+        "order": [
+          2,
+          1
+        ],
+        "final_mask": 7,
+        "status": -41,
+        "target_bytes": 0
+      },
+      {
+        "absent": 1,
+        "order": [
+          2,
+          3
+        ],
+        "final_mask": 13,
+        "status": -41,
+        "target_bytes": 0
+      },
+      {
+        "absent": 2,
+        "order": [
+          3,
+          1
+        ],
+        "final_mask": 11,
+        "status": -41,
+        "target_bytes": 0
+      },
+      {
+        "absent": 1,
+        "order": [
+          3,
+          2
+        ],
+        "final_mask": 13,
+        "status": -41,
+        "target_bytes": 0
+      }
+    ]
+  },
+  "conclusion": "All three distinct peer bits were required before the original CPU copied the emulated payload. No tested partial order produced a payload write or reusable software receipt. A fresh successful retry followed each group of explicit aborts.",
+  "limitations": [
+    "One emulated CPU time-slices task contexts. Core identity, interrupt order and WFE wakeups are controlled inputs. No real simultaneous execution, cache or scheduling guarantee is established.",
+    "A missing peer leaves the initiator waiting until the fixture supplies the explicit fault flag. No automatic timeout is claimed.",
+    "Delayed peer calls ran after clear and before the next transaction. A delayed interrupt arriving during a later active transaction was not distinguished by a native transaction identifier.",
+    "Targets are emulated storage. These tests do not confirm ISP acceptance, video output, physical device recovery or a complete camera boot."
+  ],
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "hardware_latch_confirmed": false,
+  "physical_multicore_timing": false,
+  "installable": false
+}

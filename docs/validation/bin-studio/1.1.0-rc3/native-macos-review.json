@@ -1,0 +1,184 @@
+{
+  "all_six_exported_bins_equal_across_platforms": true,
+  "application_version": "1.1.0-rc3",
+  "artifacts": {
+    "macos": {
+      "digest": "sha256:08cf752e7d582b8ef3e2a2908b66586fca22ee653a9b64a93e084763613efef9",
+      "id": 16846787499,
+      "name": "bin-studio-macos-c5f7a6005c05de6b303a0288039f427de999debb"
+    },
+    "windows": {
+      "digest": "sha256:76438882e983c341cf01acf9b4bfd9254c87062189e3c7a834b8e6af6c8c419c",
+      "id": 16845819980,
+      "name": "bin-studio-windows-c5f7a6005c05de6b303a0288039f427de999debb"
+    }
+  },
+  "build_run_id": 49470044596,
+  "camera_io": false,
+  "git_tree": "93affd7d76943310504a568e303f80d39f6e67e5",
+  "hardware_acceptance": "pending",
+  "identical_junit_test_ids": true,
+  "identical_six_bin_files_in_local_macos_and_both_native_ci_builds": true,
+  "limitations": [
+    "Ad hoc macOS signature without Developer ID or notarization.",
+    "Windows installers and executables ran on native Windows CI only. Local review used their evidence, source and exported files.",
+    "The desktop review did not connect a camera or a physical SD card.",
+    "The test window can require scrolling to reach slot 6. Navigation was verified in the archived Qt source.",
+    "Camera operation, rendering, firmware, ISP and native DCP/CUBE fit calibration remain outside desktop acceptance."
+  ],
+  "native_jobs_succeeded": [
+    "macos",
+    "windows"
+  ],
+  "ok": true,
+  "platforms": {
+    "macos": {
+      "all_application_files_and_symlinks_matched_manifest": 542,
+      "all_source_and_provenance_blobs_equal": true,
+      "application_version": "1.1.0-rc3",
+      "archive_sha256_verified": true,
+      "archived_source_cocoa_navigation": {
+        "1040x740": {
+          "after_scroll_visible_centres": [
+            4,
+            5,
+            6
+          ],
+          "fully_addressable_rows": 6,
+          "initial_visible_centres": [
+            1,
+            2,
+            3
+          ],
+          "keyboard_navigation_to_final_row": true,
+          "preserves_bytes": true
+        },
+        "1220x850": {
+          "after_scroll_visible_centres": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fully_addressable_rows": 6,
+          "initial_visible_centres": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "keyboard_navigation_to_final_row": true,
+          "preserves_bytes": true
+        }
+      },
+      "binary_sha256": {
+        "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "absolute-A7CR6.BIN": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "absolute-full-A7CR6.BIN": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f",
+        "absolute-reset-A7CR6.BIN": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "native-A7CR6.BIN": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "profile-A7CR6.BIN": "30f62b0d1b711b9015421e1d2c98651af01e04af191bf9a9ddcadf871e8e7734"
+      },
+      "case_ids_sha256": "d94c798be92d24b3ac867177cdbf8369e4a09fde19b0358ac8c861f6dd88d61e",
+      "codesign_deep_strict": "ad hoc",
+      "contract_replacement_regressions_verified": true,
+      "distribution_crc_and_sha256_verified": true,
+      "dmg_sha256": "adfb414c3ebd81b2437c86106e411de1a2166550bd89346ce4d3f8364d5cfe36",
+      "frozen_qt_platform": "cocoa",
+      "guide_sha256": "77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0",
+      "hdiutil_verified": true,
+      "independent_native_diagnostics": {
+        "all_matching_validation": true,
+        "digest": "sha256:19ddfe2233d31a05d03010f1c692a811fe5926c2193d6a2a01d48f57662d3ccb",
+        "files_rechecked": 63,
+        "id": 16845709742,
+        "name": "bin-studio-macos-diagnostics-c5f7a6005c05de6b303a0288039f427de999debb"
+      },
+      "independent_project_and_bin_reparse": true,
+      "local_application_reparsed_bin_matches_ci": true,
+      "local_cli_cross_revision_replacements_refused": 12,
+      "local_cli_legacy_downgrade_refused": true,
+      "local_cli_replacement_checked_while_zero_and_active": true,
+      "local_cli_revision2_migration_byte_exact": true,
+      "local_cli_revision3_migration_byte_exact": true,
+      "local_cli_same_revision_replacements_accepted": 6,
+      "local_cli_strength_reset_and_restore_exact": true,
+      "local_frozen_gui_checks": 25,
+      "local_frozen_gui_screenshot_reviewed": true,
+      "local_frozen_legacy_roundtrip": {
+        "2.47": "731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+        "2.49": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+        "2.50": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+        "2.51": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+        "2.52": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+        "2.53": "56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3"
+      },
+      "local_self_test_refuses_overwrite": true,
+      "mac_build_version": "1.1.3",
+      "mac_short_version": "1.1.0",
+      "native_gui_checks": 25,
+      "native_mach_o_arm64_headers_and_digests_checked": 213,
+      "readonly_mounted_locally": true,
+      "source_archive_verified_git_blobs": 169,
+      "source_commit_verified": true,
+      "source_test_modules": 14,
+      "source_tree_sha256": "a0c798d29cb20585c150e834cebe37db9d4d3859b8778ce6186f79dedbb4c7ec",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 315
+      },
+      "unique_legacy_fixture_digests": 2
+    },
+    "windows": {
+      "all_source_and_provenance_blobs_equal": true,
+      "application_version": "1.1.0-rc3",
+      "archive_sha256_verified": true,
+      "binary_sha256": {
+        "A7CR6.BIN": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "absolute-A7CR6.BIN": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "absolute-full-A7CR6.BIN": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f",
+        "absolute-reset-A7CR6.BIN": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "native-A7CR6.BIN": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "profile-A7CR6.BIN": "30f62b0d1b711b9015421e1d2c98651af01e04af191bf9a9ddcadf871e8e7734"
+      },
+      "case_ids_sha256": "d94c798be92d24b3ac867177cdbf8369e4a09fde19b0358ac8c861f6dd88d61e",
+      "contract_replacement_regressions_verified": true,
+      "distribution_crc_and_sha256_verified": true,
+      "execution_scope": "Windows CI only. Local inspection and independent project/BIN reparse on macOS.",
+      "frozen_qt_platform": "windows",
+      "guide_sha256": "77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0",
+      "independent_native_diagnostics": {
+        "all_matching_validation": true,
+        "digest": "sha256:8148a30c22c4325e69f5ee34bc7acfcc5516abe8d5293611dd032978972ec3ea",
+        "files_rechecked": 78,
+        "id": 16845839857,
+        "name": "bin-studio-windows-diagnostics-c5f7a6005c05de6b303a0288039f427de999debb"
+      },
+      "independent_project_and_bin_reparse": true,
+      "installed_portable_crc_and_frozen_outputs_checked": true,
+      "native_gui_checks": 25,
+      "portable_amd64_pe_headers_rechecked": 218,
+      "portable_files_and_digests_rechecked": 425,
+      "source_archive_verified_git_blobs": 169,
+      "source_commit_verified": true,
+      "source_test_modules": 14,
+      "source_tree_sha256": "a0c798d29cb20585c150e834cebe37db9d4d3859b8778ce6186f79dedbb4c7ec",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 315
+      }
+    }
+  },
+  "reviewer": "native-macos-review",
+  "schema": "a7cr-bin-studio-native-macos-review-v3",
+  "scope": "Offline desktop editor, project migrations, legacy formats and binary package validation.",
+  "source_commit": "c5f7a6005c05de6b303a0288039f427de999debb",
+  "source_tree_and_guide_equal_across_platforms": true,
+  "workflow": ".github/workflows/bin-studio.yml"
+}

@@ -1,9 +1,16 @@
 # Portable native recipe revision 1 and v8 transport
 
-This is the preserved revision-1 contract. The new absolute revision 2 uses
+This is the preserved revision-1 contract. Absolute revision 2 uses
 different recipe, pack and capability identities; it is never inferred from
 old bytes. See [the migration contract](../../docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md)
-for both revisions, explicit conversion, reset-only envelopes and admission.
+for all three revisions, explicit conversion, reset-only envelopes and admission.
+
+Revision 3 adds the explicit parameter-21 profile. Authored values retain
+parameter 0 as their basis. When the native selector chooses 21, the consumer
+checks Gamma domain 1 and the matrix and CC1 bank 1 reference. Rejection
+invalidates the whole generation. The revision-3 consumer accepts revision 2
+with its original eligibility rules. Revision 1 still needs explicit migration.
+These are offline contracts. No released camera firmware loads v8.
 
 The portable recipe describes authored values, not a CP memory image. The
 camera consumer must verify the selected native matrix and chroma records

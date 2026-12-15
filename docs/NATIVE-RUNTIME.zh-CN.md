@@ -1,10 +1,17 @@
 # A7CR 六槽原生配方的运行、恢复与验收
 
-**给正在使用 2.53 的用户**　请继续导出 v7 或 v6。BIN Studio RC2 支持在电脑上制作和迁移 v8，2.53 及更早的机身固件均无法加载 v8。没有通过运行时验收的 DAT 时，请保留原卡、机身版本和可用的旧 BIN。本文的固件测试在电脑上运行，不会连接相机。
+**给正在使用 2.53 的用户**　请继续导出 v7 或 v6。BIN Studio RC3 支持在电脑上制作和迁移 v8，2.53 及更早的机身固件均无法加载 v8。没有通过运行时验收的 DAT 时，请保留原卡、机身版本和可用的旧 BIN。本文的固件测试在电脑上运行，不会连接相机。
 
-[工具下载](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2) · [桌面安装及六槽制作](BIN-STUDIO.zh-CN.md) · [v8 迁移](NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [2.53 旧卡使用步骤](FIRMWARE-2.53-SD.zh-CN.md)
+[工具下载](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) · [桌面安装及六槽制作](BIN-STUDIO.zh-CN.md) · [v8 迁移](NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [2.53 旧卡使用步骤](FIRMWARE-2.53-SD.zh-CN.md)
 
-**结论**　[候选 8424ffc](https://github.com/solomontsao/a7cr-fully-unlocked/commit/8424ffcbdd7c3fe1e2374f6906ec64fc8ae759ad)在选中颜色参数 0 的输入中完成了整套自定义配方的软件发布。在另一组输入中，机内原算法选择颜色参数 21，当前契约要求整套转回原生。现场若遇到“同步完成但滤镜没有变化”，应先分清卡文件、AP 持久化和 CP 实际选择三个阶段。无法用这项合成试验认定某台机身的故障原因。
+**本轮结果**　[候选 54a8dc4](https://github.com/solomontsao/a7cr-fully-unlocked/commit/54a8dc4807b90de6f465db12f32a321d96f77925)的 revision 3 在指定参数 21 输入上完成四个阶段的同代计算、收集、帧保留和 CPU 上传。收集前改变 CC1，故障代不会生效，下一代会重新计算整套原生结果。参数 0 继续使用原来的路径。以下区分已通过的[离线验收](validation/native-runtime-r3/README.md)、早期反例和机身待验项目。
+
+| 使用场景 | 本轮可核对的结果 |
+| --- | --- |
+| 同一会话收到重复初始化 | 六个入口按顺序准入，在途生产或已发布内容不被第二次初始化清空。外设单独复位后仍缺少重建证据 |
+| 中断发生在 Gamma 或颜色任务中间 | 独立栈交错回放通过。先完成的任务不能单独发布。硬件多核调度和连续负载待测 |
+| 已识别的视频路径 | 核对 15 处直接调用、10 个队列回调、5 组备用构造入口和四个目标。另有未覆盖的动态派发 |
+| 真实画面 | 没有读取或写入相机。无法认定所有域已应用滤镜，也未验证编码视频或屏幕输出 |
 
 ## 选择导出格式
 
@@ -13,10 +20,11 @@
 | 在 2.53 上继续使用现有滤镜 | 打开旧项目，选 v7 的 24 图或 v6 的 12 图 | 旧网格和标签。v7 文件 136,026 字节，v6 文件 83,802 字节 |
 | 保留已有 v8 的数值和版本 | 打开 revision 1 并另存，未迁移时保留原契约 | 旧配方仍要求实际基底相等 |
 | 使用新版绝对参数契约 | 先选“文件 → 项目另存为…”新建副本，核对路径，再执行“迁移旧 v8 原生配方契约…”并保存副本 | v8 revision 2，191,452 字节。使用配方系数，保留原生动态行和及本次用户调整 |
-| 测试整套复位和恢复 | 在项目副本中把所选槽的“整套参数强度”设为 0%，再恢复到 100% 并导出比较 | 0% 清除本次生效的原生记录及残差，项目保留基准。只有保有原始基准才能回到 100%，单独重新导入 0% 的 BIN 无法找回历史 |
+| 离线启用参数 21 | 在 revision 2 的工程副本中，选择“文件 → 启用参数 21（v8 revision 3）…”，确认并另存 | 保留整数及残差，启用额外的基底核对。不会强制机身选择参数 21 |
+| 测试整套复位和恢复 | 在项目副本中把所选槽的“整套参数强度”设为 0%，再恢复到 100% 并导出比较 | 0% 清除生效配方及残差。只有项目保留原配方。重新导入零强度 BIN 无法找回原配方 |
 | 从含原生配方的项目导出旧格式 | 先另存项目，逐一清除所有含原生基准的槽的原生配方，然后选择 v6/v7 | 保留当时残差，丢弃该副本的原生历史。仅调低强度不能降级格式 |
 
-在 Mac 或 Windows 上安装 [RC2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2) 后，先在电脑上保存项目，再逐槽导入配方 JSON、设置短码和强度。保存 `.a7crproject` 便于恢复基准。导出后重新打开，检查六槽、标签视图、目标格式、契约和文件大小。原生项目仅用于离线验证。DCP/CUBE 当前提供旧网格拟合，完整原生联合拟合及照片预览仍缺经标定的 A7CR 像素模型。
+在 Mac 或 Windows 上安装 [RC3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) 后，先在电脑上保存项目，再逐槽导入配方 JSON、设置短码和强度。保存 `.a7crproject` 便于恢复基准。导出后重新打开，检查六槽、标签视图、目标格式、契约和文件大小。原生项目仅用于离线验证。DCP/CUBE 当前提供旧网格拟合，完整原生联合拟合及照片预览仍缺经标定的 A7CR 像素模型。
 
 源码用户可在安装同版桌面依赖后使用以下命令。请换用自己的输入路径和新的输出文件名，保留旧文件。
 
@@ -25,13 +33,16 @@ python -m bin_studio --cli inspect old-v8.BIN
 python scripts/inspect_sd_lut.py migrate-native old-v8.BIN absolute-v8.BIN
 python -m bin_studio --cli inspect absolute-v8.BIN
 python -m bin_studio --cli migrate-native old-native.a7crproject --output absolute.a7crproject
+python -m bin_studio --cli enable-profile21 absolute.a7crproject --output profile21.a7crproject
+python scripts/inspect_sd_lut.py enable-profile21 absolute-v8.BIN profile21-v8.BIN
+python -m bin_studio --cli inspect profile21-v8.BIN
 ```
 
 文件迁移保留配方整数、残差和标签。revision 变更会改变适用条件，不能据此推断两者实拍颜色完全相同。当前 2.53 只应使用其支持的旧格式，根目录文件名为 `A7CR6.BIN`。换卡前备份可用版本并核对 SHA-256，实际制卡和冷启动请遵循[对应固件指南](FIRMWARE-2.53-SD.zh-CN.md)。删除卡上 BIN 不会自动清除已持久化的数据。
 
 ## 六槽实测范围和参数适用条件
 
-[桌面验收](validation/native-runtime/desktop-review.json)逐一检查 2.47 的 v6 和 2.49 至 2.53 的五份 v7 历史样本，打开后按原格式重导，六份均逐字节一致。RC2 源码包未包含新增加的[单槽示例](examples/recipe-v8-r2.json)。使用该 ZIP 时，请先将示例保存到项目的 `docs/examples/recipe-v8-r2.json`，再按[四步命令](BIN-STUDIO.zh-CN.md#制作-v8-原生配方项目)试跑。新版文档也补充了迁移前另存副本的操作。
+[RC3 桌面验收](validation/bin-studio/1.1.0-rc3/native-recipe-contract-review.json)包含 2.47 的 v6 和 2.49 至 2.53 的五份 v7 样本，共两种不同的文件内容。导出与原件逐字节相同。RC3 源码 ZIP 的 `docs/examples/` 内含 [revision 2](examples/recipe-v8-r2.json) 及 [revision 3](examples/recipe-v8-r3.json) 的示例。请在新工程试用，保留可恢复的原工程。
 
 ### 六个槽位的原始计算能否复现
 
@@ -39,9 +50,19 @@ python -m bin_studio --cli migrate-native old-native.a7crproject --output absolu
 
 该项在收集前读取软件输出。额外检查槽 1 两次回放的共享写入区，除输出缓冲和协议状态外，当次各观察到 9 个不同字节。其中两个选择器等待共同提交，三个字节为 Gamma 行号，其余四个来自计时器。这里只核对指定内存范围，无法证明所有读取者都已隔离，也不是实拍色差测量。
 
-### 为什么部分输入会正确同步却保持原生颜色
+### 参数 21 的修正和早期回退对照
 
-[来源输入对照](validation/native-runtime/profile-matrix.json)在原始父任务执行前设置输入，随后由原始算法决定参数编号与 Gamma 域。输入字段相对主输入区加 `0xE18` 的位置计算。只按偏移描述 `+0x3C`、`+0xA8`、`+0xB4` 三个输入。它们没有与具体录制规格建立真机对应关系。下表使用合成六槽文件，槽位分工与 2.53 默认 BIN 不同。
+新版 revision 3 使用参数 0 的创作基底。原始算法选择参数 21 时，必须选中 Gamma 域 1，并分别核对矩阵与 CC1 的第 1 组选择器和参考系数。任一项不符或在收集前发生变化，整代失效。核对通过时，把作者的绝对系数带入机身算法，保留本次动态行和、调节量和选择逻辑。创作基底与机身实际选择可能不同。0% 是完整复位，1% 从文件中的创作基底插值，两者可能出现色彩跳变。
+
+[本轮六槽对照](validation/native-runtime-r3/profile21.json)在每个槽上独立运行原算法，交替改变两个任务的先后顺序。六组均在第一代提交。每组核对 2,708 字节 Gamma、6,652 字节颜色和展开后的 1,620 字节残差。原始计算中槽号、行号和临时地址的对齐规则见[对照实现](../tools/native_recipe/cp_absolute_profile_probe.py)。这是软件数据对照，不能把这些数量换算成实拍色差。
+
+[恢复对照](validation/native-runtime-r3/reset-pair.json)在第 6 槽两条生产任务返回后改变 CC1，并与第 5 槽复位后再计算一次的对照比较。两组均走完两次计算后，全部三个缓冲逐字节相同，未屏蔽或重定位任何字节。只将初次计算与第二次计算比较时，颜色缓冲的 `0x634`、`0x66b` 有差异，尚未确认字段用途。
+
+#### 旧 revision 2 的拒绝原因
+
+以下表格是上一版的对照。revision 2 沿用该约束。请勿将这张表读成 revision 3 的验收结果。
+
+[来源输入对照](validation/native-runtime/profile-matrix.json)在原始父任务执行前设置输入，随后由原始算法决定参数编号与 Gamma 域。输入字段相对主输入区加 `0xE18` 的位置计算。该对照只按偏移描述 `+0x3C`、`+0xA8`、`+0xB4` 三个输入。它们没有与具体录制规格建立真机对应关系。下表使用合成六槽文件，槽位分工与 2.53 默认 BIN 不同。
 
 | 测试槽位 | 输入 (1, 2, 0) | 输入 (0, 2, 0) |
 | --- | --- | --- |
@@ -51,11 +72,11 @@ python -m bin_studio --cli migrate-native old-native.a7crproject --output absolu
 
 [第 6 槽的独立复核](validation/native-runtime/source-profile-review.json)和[原始观测](validation/native-runtime/profile-trace-independent.json)显示，参数 21 的拒绝点在颜色处理。Gamma 域 1 已被接纳，第一条主 CC1 回调收到参数 21，无法使用仅声明参数 0 的绝对配方，记录内部失败码 14。该代没有发布。重新调度后参数仍为 21，双 worker 重新计算完整原生结果。帧读取的全部 1,620 字节与单独计算的原生网格吻合。内部失败码与 SD 事务错误码分开记录。测试在这组对照中显式控制非配方传输的拒绝结果。
 
-[历史基底对照](validation/native-runtime/historical-bases.json)用同一份历史读回资料核实了映射。参数 0 选 CC1 和矩阵的第 0 组，参数 21 选第 1 组。后者的 64 字节 CC1 中有 24 字节不同，576 字节矩阵中有 367 字节不同。字节数无法换算为色差。这里只公布计数，不含原始机身资料。若要支持该类模式，需在契约中明确目标参数和对应基底，验证行和、插值、CC1 动态调节和各模式下的整套复位。当前版本保留参数不匹配时的原生退路。
+[历史基底对照](validation/native-runtime/historical-bases.json)核实了参数 0 与参数 21 的选择器。两套基底的 64 字节 CC1 有 24 字节不同，576 字节矩阵有 367 字节不同。当前仅使用[共用系数参考](../tools/native_recipe/assets/parameter21.json)，不能推断为某台相机的个体标定。
 
 ## 一次变化怎样生效
 
-1. AP 先检查文件、整包摘要、契约、记录和空间预算。v8 必须匹配 CP 消费者能力。合成文件系统中的测试描述符只为回放匹配或拒绝的分支提供输入。测试不会给现有 DAT 增加这种能力。
+1. AP 先检查文件、包摘要、契约、记录和空间预算。模拟能力 3 接受 revision 2 和 3，保留各自的资格规则。revision 1 需显式迁移。测试描述符只用于合成文件系统，未写入已发布的 DAT。
 2. AP 按原事务保存资源和 CP 窗口，最后提交 CP。重启时优先处理日志。用有效 v6/v7 切回时会恢复旧六槽网格并清空 70,272 字节原生包。数据区之外的默认 Gamma 表、锁和状态初始值须保持原样。
 3. CP 将每个请求关联到独立代次。获取新输入之前先排除未完成的任务。父任务、两个 worker、伴随队列和定时器的执行或拒绝分别记账。入队返回、busy 清零和真实算法执行有不同的意义。
 4. 原生矩阵、CC1、Gamma 和残差分别留下本代处理结果。两条 CC1 路径择一生效。全部必需阶段匹配，且生产者已返回、无未结束的源任务，主收集器才允许推进两个选择器。备用收集器不能单独推进 Gamma。
@@ -67,7 +88,9 @@ python -m bin_studio --cli migrate-native old-native.a7crproject --output absolu
 
 [跨格式回放](../tests/test_native_cp_joint_frames.py)先在合成文件系统中运行实际编译的 AP worker，依次写入 v8 revision 2、v7、v6、同一份 v8。每轮都再执行一次相同输入，验证没有二次换写。每次写后按整个文件比对，保留锁和代次的初始值。最后把 AP 产生的 78,464 字节数据窗口交给带帧存储的 CP 组合，依次应用槽 6、槽 5 的整套复位、槽 6 的原配方，并验证已持有的帧。
 
-此测试固定给 AP 一份匹配候选的合成能力记录。交给 CP 的窗口不含该记录，也不含合成文件系统的可执行组件。测试支持判断 AP 与 CP 的数据是否衔接。它没有在同一台相机上安装两个组件。v8 契约不一致的用例在写目标之前拒绝。
+[中断与队列回放](../tests/test_native_cp_irq_schedule.py)又执行 revision 3 → v7 → v6 → revision 3，将最终 AP 数据窗口直接交给 CP。它经过比较器入口、父任务、两个主要和六个辅助处理任务、定时器、收集器、帧构造、尾部回调及 CPU 上传。暂停 Gamma 后触发下一次中断，颜色先返回，收集仍被拒绝。相反顺序及晚期失配见[颜色任务抢占](validation/native-runtime-r3/colour-schedule.json)。
+
+两个场景均固定给 AP 一份合成能力记录。CP 数据窗口不含该记录和合成文件系统的可执行组件。中断时间、外部事件、其他核心应答及部分存储由离线环境提供，实际硬件时序仍需测量。
 
 ## 恢复与排查
 
@@ -110,18 +133,30 @@ python -m bin_studio --cli migrate-native old-native.a7crproject --output absolu
 | --- | --- | --- |
 | 帧构造与复制 | 进入整个构造器时登记，内层复制也单独登记。若参数切换跨过构造起点，返回前取消该帧的代次资格 | [外层构造器测试](../tests/test_native_cp_joint_frames.py)使用 3840 × 2160 的输入尺寸，不能推断帧率、编码器或录制状态 |
 | 主上传和两条准备路径 | 先尝试获取互斥锁，再检查原生就绪与帧代次，返回时归还。超时设为 0 | 在同一工作区有其他任务时会走原有拒绝路径。争用对帧率的影响仍需测量 |
-| 五组备用构造与上传 | 取锁后重新检查代次与写者，整组结束才归还。拒绝时跳过该对调用 | 对照全零包和容量不足时的原始帧内容。部分传输通道在回放中未启用 |
-| 状态缓存和残差回执 | 保留原来的上传掩码、状态写入与回执判断 | 未给未执行的硬件上传制造回执。不能穷尽其他间接调用 |
+| 五组备用构造与上传 | 取锁后复核代次，整组结束才归还。拒绝时跳过该对调用 | 三组域 3 收到空描述符，域 1、2 各一组使用自己的原生数据。未给这些传输发放主域回执 |
+| 状态缓存和残差回执 | 核对代次、稳定快照地址和完整目标地址。原始获取锁、八段复制、释放锁及清门状态完成后才允许复用 | 失败、撤销、重复完成、地址复用、目标变化和强制上传均有负控。真实 ISP 锁存和输出仍待验 |
 
-证据包含[入口回放](../tests/test_native_cp_publication.py)、[早期入口清单](../research/native-bin/firmware/commit/publication-readers-v2.json)与[独立交叉复核](validation/native-runtime/reader-review-8424ffc.json)。清单用于定位，早期地址和覆盖状态以对应提交为准。
+两个颜色描述符过去可能分别指向稳定快照和已归还的临时区。新实现使两处指针和标记对应同一代。在已发布快照与另一帧共存时，旧帧不能获取新一代回执。非空 v8 包在首次准入前禁止使用旧缓存。空包的 v6/v7 路线保留原有行为。
+
+[入口及回执测试](../tests/test_native_cp_publication_ack.py)对照[指令清单生成器](../tools/native_recipe/cp_publication_trace.py)，覆盖本次观察到的入口。[九代复验](validation/native-runtime-r3/six-ack-profile21.json)使用六槽合成输入。第 7 代注入损坏指针，保留第 6 代。第 8 代整套复位。第 9 代恢复第 5 槽，与先前同槽哈希一致。此槽位与 NC 实拍没有等价关系。
+
+[五组备用显影入口](validation/native-runtime-r3/alternate-paths.json)分别关联一般显影、检测显影和预览显影。对同一合成帧先调用主入口，再调用备用入口，最后再进主入口，五次对照中的最后一次主读取都被拒绝。备用计算会更新残差指针，使旧代次失效。这是保护机制在指定顺序下的表现，无法据此断定相机会按该次序执行。需要能关联同一帧的拍摄参数、帧编号、调用顺序、目标通道和相机屏幕或原片结果，才能决定应保留独立原生处理还是适用同一套配方。
+
+### 三个同伴核心的中断应答
+
+主路径回归用给定的同伴应答检查接收器和失败处理。新增的[中断应答回放](validation/native-runtime-r3/upload_peers.py)再运行三个同伴核心各自的原始处理函数。模拟器只提供核心编号、调度顺序、事件唤醒、目标寄存器存储和故障输入，不直接填充成功掩码。六个槽分别采用三核心排列的六种顺序。收到全部应答后才能完成八段复制。每次先测试零个、一个、两个核心响应后出现故障，故障输入触发的 18 次退出均返回 `-41`，没有复制或可复用的回执。迟到处理函数不会恢复已清空的状态，重试使用新的票据。详见[结果](validation/native-runtime-r3/upload-peers.json)。
+
+[跨代迟到响应实验](validation/native-runtime-r3/late-peer.json)进一步暂停上一轮的同伴处理函数，等下一轮已经发出请求后才让其退出。三个同伴核心分别测试，旧函数退出都没有给本轮记账，必须等待本轮新的应答。
+
+同一解释器按顺序切换寄存器上下文。它可以验证先后关系，不能测量真实的多核延迟、缓存一致性、总线完成时刻、实际中断路由或 ISP 采用了哪一帧。
 
 ## 为什么还不能生成新的可安装 DAT
 
-[初始化负控](../tests/test_native_cp_hot_init.py)强制把启动流程放到已经发布首代的状态之后。主输入和请求会被改写，随后两组颜色缓冲被清空并重新初始化。保留帧的字节和已发布代次仍然有效。仅凭这两个标志不能承诺重启后状态一致。
+[初始化对照](../tests/test_native_cp_hot_init.py)复现了旧版强制重启清空颜色缓冲、帧代次依然有效的情况。现在用同一生命周期锁约束六个启动入口，只允许匹配原生顺序的首次初始化。重复任务、错序、在途与取消状态不会重置正在使用的缓冲。两条初始化函数完整执行，其余覆盖入口或注册片段。
 
-[调度对照](validation/native-runtime/startup-order.json)覆盖 4 个处理器编号与 3 个启动模式的 12 种组合。已知启动表只有一组进入初始化，未在已查路径观察到重复激活。额外强制发送时，内核可将第二次激活排队，第三次返回 -43。这个对照没有执行整套系统启动，无法证明正常设备会出现热重入。必须先确认初始化与运行中事务互斥，或者证明重入时能撤销旧代并安全重建。
+[历史启动表对照](validation/native-runtime/startup-order.json)覆盖 4 个处理器编号与 3 个启动模式。强制重复激活是测试输入，没有证据说明正常机身一定发生该事件。尚未完成整机冷启动或 ISP 在 CP 存活时单独复位的恢复验证。
 
-完整首次中断、父任务与定时器的连续并发调度、尚未识别的间接读取、不同工作域的上传与回执仍缺完整证据。当前布局报告明确标记 `installable=false`、`all_reader_entries_covered=false`、`joint_runtime_accepted=false`。本次未生成安装能力记录，也未修改已发布的 2.53。
+[独立复核](validation/native-runtime-r3/ack-restart-review.json)确认同会话重复激活受到保护。三个同伴核心的应答及模拟寄存器无法证明 ISP 锁存。备用域尚未确认适用的色彩逻辑，间接读取和持续并发没有完整证据。布局报告保持 `installable=false`、`all_reader_entries_covered=false`、`joint_runtime_accepted=false`，没有发行安装能力记录。
 
 ## Mac 和 Windows 复跑
 
@@ -175,9 +210,9 @@ python research/native-bin/firmware/commit/compare-profile-bases.py --units "<�
 
 ## 验收归档与交叉校验
 
-[组件版本 8424ffc 的三路结果](validation/native-runtime/final-ci.json)包含 macOS arm64、Windows x64 常规运行和 Windows 独立对照。各 685 项均通过，无失败、错误或跳过。125 份输入和源码、14 个组件的机器码、测试标识与布局内容一致。常规 Windows 运行另有 1,105 个访问异常诊断块，对照测试的标准错误流为空。不能把对照结果用作所有异常的归因。
+[当前三路对照与复核](validation/native-runtime-r3/README.md)单列本次源码、机器码与验证范围。[历史版本 8424ffc](validation/native-runtime/final-ci.json)的 685 项测试和 14 个组件只对应上一次提交。
 
-复查时以[验收索引](validation/native-runtime/README.md)为准。下载同一轮 GitHub Actions 的三份原始 ZIP 并对照索引中的存档 SHA-256。以下命令中的文件名请换成下载的实际名称。
+复查时以[验收索引](validation/native-runtime-r3/README.md)为准。下载同一轮 GitHub Actions 的三份原始 ZIP 并对照索引中的存档 SHA-256。以下命令中的文件名请换成下载的实际名称。
 
 ```text
 python scripts/compare_native_runs.py mac.zip windows.zip windows-comparison.zip --output comparison.json

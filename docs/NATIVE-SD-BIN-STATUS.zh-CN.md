@@ -1,16 +1,16 @@
 # 原生配方＋残差 SD BIN：交付状态与验收边界
 
-**当前可下载 BIN Studio 1.1.0-rc2。已发布的 2.53 DAT 继续使用 v6/v7，v8 仅供桌面制作和离线回放。** DCP/CUBE 的联合优化内核仍需 A7CR 实测标定。真机验收留待连接相机后进行。
+**当前可下载 BIN Studio 1.1.0-rc3。已发布的 2.53 DAT 继续使用 v6/v7，v8 仅供桌面制作和离线回放。** DCP/CUBE 的联合优化内核仍需 A7CR 实测标定。真机验收留待连接相机后进行。
 
 [当前固件运行、恢复与双平台验收](NATIVE-RUNTIME.zh-CN.md)记录了共用代次、原始 worker、跨队列收集、帧持有与重算。早期[组件检查点](NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)及下文 c9、RC1 数据仅对应当时的源码。
 
-## 当前桌面工具 1.1.0-rc2
+## 当前桌面工具 1.1.0-rc3
 
-[下载 Mac 与 Windows 软件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2) · [使用说明](BIN-STUDIO.zh-CN.md) · [v8 契约与迁移](NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [九项附件摘要](validation/bin-studio/1.1.0-rc2/published-assets.json)
+[下载 Mac 与 Windows 软件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) · [使用说明](BIN-STUDIO.zh-CN.md) · [v8 契约与迁移](NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [九项附件摘要](validation/bin-studio/1.1.0-rc3/published-assets.json)
 
-[固定源码 c21612d](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c21612d2ae7ed441e5e0d37527bc68a89877c8b6)在 [macOS 和 Windows 原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48968264589)中各通过 304 项测试、22 项打包后 GUI 检查，均无跳过。核对了 [Mac DMG 中的 App](validation/bin-studio/1.1.0-rc2/native-macos-review.json)、[Windows 便携及安装结果](validation/bin-studio/1.1.0-rc2/native-windows-review.json)和[六槽格式与数值](validation/bin-studio/1.1.0-rc2/native-recipe-contract-review.json)。[发布任务](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49455161162)已完成，标签指向该固定源码。Mac 要求 macOS 14+、Apple Silicon，采用临时签名，未公证。Windows x64 包未签名。
+[源码 c5f7a60](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c5f7a6005c05de6b303a0288039f427de999debb)在[双平台原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49470044596)中各通过 315 项测试。三个打包程序各有 25 项界面检查，导出的六种 BIN 分别完全相同。独立复核覆盖 [macOS](validation/bin-studio/1.1.0-rc3/native-macos-review.json)、[Windows](validation/bin-studio/1.1.0-rc3/native-windows-review.json) 和[配方契约](validation/bin-studio/1.1.0-rc3/native-recipe-contract-review.json)。[发布程序](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49471164671)核对受审归档后原样取出软件包。
 
-RC2 支持显式迁移 revision 1 到 revision 2。请先用“项目另存为…”复制旧工程，核对路径后迁移并检查契约。只想继续在 2.53 使用滤镜的用户请选择 v7 或 v6。BIN Studio 是制作工具，v8 是文件格式，Firmware Studio 1.1.0-rc4 用于维护 updater。
+使用工程副本迁移。revision 1 的文件先经“迁移旧 v8 原生配方契约…”转成 revision 2，再显式启用参数 21 并另存成 revision 3。首个配方可决定空项目的修订，已有基础配方时禁止通过替换最后一个槽来切换修订。旧版文件不会自动重写。BIN Studio 不会安装或更新机身固件。
 
 ## 可以使用的功能
 
@@ -46,9 +46,9 @@ RC2 支持显式迁移 revision 1 到 revision 2。请先用“项目另存为�
 
 ## 当前固件候选的边界
 
-[运行时源码](https://github.com/solomontsao/a7cr-fully-unlocked/commit/8424ffcbdd7c3fe1e2374f6906ec64fc8ae759ad)已将四阶段的代次、双 worker 整套重算、收集器排他、异步回调和帧读取连接起来。v8 revision 2 的绝对系数契约已覆盖制作端、AP 事务和 CP 组件。原始协议及早期风险见[统一更新设计](../research/native-bin/native/joint-update-design.md)。
+[固件候选 54a8dc4](https://github.com/solomontsao/a7cr-fully-unlocked/commit/54a8dc4807b90de6f465db12f32a321d96f77925)将 Gamma、CC1、矩阵、残差与同一代次绑定。revision 3 在选中颜色参数 21、Gamma 域 1 且基底匹配时允许应用。旧 revision 2 保持原有选择约束。参数不符或收集前发生变化，将放弃该代并整套重算。
 
-[最新回放和限制](NATIVE-RUNTIME.zh-CN.md)包含一个反例。在已有有效代次时强制重新执行初始化，原帧内容仍在，两个颜色缓冲却会被清空。已知静态启动顺序未显示正常运行时会再次走这一路径。还需要核对完整启动、定时器并发、其他间接视频读取及不同工作域的上传和回执。模拟器里的 AP 测试文件系统使用合成的能力描述符，发布用安装文件尚未取得该能力。
+[运行与恢复记录](NATIVE-RUNTIME.zh-CN.md)涵盖重复初始化、跨队列中断、帧代次与四通道 CPU 上传回执。热重入保护适用于同一会话。外设另行复位、其他工作域的实际用途、动态间接派发与 ISP 硬件生效仍未验证。[验收记录](validation/native-runtime-r3/README.md)区分原始指令、合成输入和机身验收。
 
 目前没有可安装的 v8 DAT。请继续按机身对应版本导出旧格式，保留已知可用的 BIN、项目和备份。已发布的 2.53 不会通过安装新桌面工具获得 v8 支持。
 

@@ -1,0 +1,113 @@
+{
+  "schema": "a7cr-bin-studio-native-recipe-contract-review-v3",
+  "reviewer": "native-recipe-contract-review",
+  "source_commit": "c5f7a6005c05de6b303a0288039f427de999debb",
+  "build_run_id": 49470044596,
+  "artifacts": {
+    "macos": {
+      "id": 16846787499,
+      "name": "bin-studio-macos-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:08cf752e7d582b8ef3e2a2908b66586fca22ee653a9b64a93e084763613efef9"
+    },
+    "windows": {
+      "id": 16845819980,
+      "name": "bin-studio-windows-c5f7a6005c05de6b303a0288039f427de999debb",
+      "digest": "sha256:76438882e983c341cf01acf9b4bfd9254c87062189e3c7a834b8e6af6c8c419c"
+    }
+  },
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "reviewed_platforms": {
+    "macos": {
+      "platform": "macOS-arm64",
+      "files_compared_to_git_blobs": 169,
+      "tests": {
+        "tests": 315,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_modules": 14,
+      "gui_checks": 25,
+      "verified_paths": [
+        "package/frozen/"
+      ],
+      "distribution_sha_crc_and_validation_match": true,
+      "all_6_bin_sha256": {
+        "v7": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "revision_1": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "revision_2": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "revision_3": "30f62b0d1b711b9015421e1d2c98651af01e04af191bf9a9ddcadf871e8e7734",
+        "zero_strength": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "full_strength": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+      },
+      "usage_sha256": "77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0"
+    },
+    "windows": {
+      "platform": "Windows-x64",
+      "files_compared_to_git_blobs": 169,
+      "tests": {
+        "tests": 315,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_modules": 14,
+      "gui_checks": 25,
+      "verified_paths": [
+        "package/frozen/",
+        "installer/installed-frozen/"
+      ],
+      "distribution_sha_crc_and_validation_match": true,
+      "all_6_bin_sha256": {
+        "v7": "b0514bffa5c7ee73741c08b60795d1dba10e2261f93218db5835bd9784f8ca2c",
+        "revision_1": "1bbc578bf9a423b9f243cd8c00556495f196dd06c0426b1e8b40989a13fbd7b0",
+        "revision_2": "72269043afe0f370ea45fd3b7d875b1edcf5f9645dbb9adb048884d9bd8722db",
+        "revision_3": "30f62b0d1b711b9015421e1d2c98651af01e04af191bf9a9ddcadf871e8e7734",
+        "zero_strength": "821c4063105c4e2a7268cc50b752ea580513fd58dec2bd2e44da8bd5c5a404f8",
+        "full_strength": "619db18c247a738bd816f80fcbc5232b3fbb59b5c30bec7282682ab1cfeb5b5f"
+      },
+      "usage_sha256": "77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0"
+    }
+  },
+  "abi_sha256": {
+    "1": "d38d78532b5eb5a0a27695422b3001a4e62791c3c801001140f40d18e4b030de",
+    "2": "14a07bcd09b582859145db5219b701ee01c43c3dc83fae6224e1db9a87e65b44",
+    "3": "30079557e492d4b03f2b9798c79b21ba159edd3f3daf8831053c1e7745538bdb"
+  },
+  "additional_source_checks": {
+    "platform": "macOS-arm64 Qt offscreen",
+    "tests": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "legacy_fixtures": 6,
+    "unique_legacy_bins": 2,
+    "sole_slot_cross_revision_rejections": 18,
+    "six_slot_initial_masks": [
+      63,
+      62,
+      0
+    ],
+    "strengths_after_migration": [
+      0,
+      0.2,
+      0.5,
+      0.95,
+      1
+    ]
+  },
+  "checks": [
+    "Matched the completed workflow, two native jobs, outer artifact IDs and both downloaded SHA-256 digests. Compared the complete desktop source snapshots to Git blobs, reviewed JUnit data, archive CRCs, distribution checksums and saved DMG and installer checks. Compared Windows portable bytes to the package manifest.",
+    "Independently parsed six BIN files from each frozen workflow, including CRCs, digests, six residuals, all 24 icon records and pixels, slot labels and contiguous native records. Independently recomputed nearest-even interpolation from the authoring bases and signed residuals. Compared each active recipe to project data including 1806 Gamma samples, 288 matrix coefficients and 24 CC1 integers.",
+    "Verified v8 revision 1 to 2 and 2 to 3 preserve authored numbers, inactive records and all v7 assets. Rebuilt the projects, checked zero and full endpoints and rejected direct v6/v7 export. All six BIN files match across the macOS, Windows portable and installed Windows workflows.",
+    "Ran separate six-slot GUI and CLI source checks with active, mixed and zero strengths. Checked cancellation, explicit opt-in, destination preservation and rejection when the only authored slot is replaced with a different revision at 0, 50 and 100 percent."
+  ],
+  "limitations": [
+    "The frozen workflows use one active slot. The independent six-slot GUI exercise used macOS source with offscreen Qt and controlled confirmation results. Packaged applications were reviewed through their archived CI evidence.",
+    "Revision 3 preserves the parameter 0 authoring basis. This desktop review establishes no camera compatibility, on-device activation, hardware recovery or native color accuracy."
+  ]
+}

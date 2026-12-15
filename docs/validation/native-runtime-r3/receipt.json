@@ -1,0 +1,158 @@
+{
+  "schema": "a7cr-cpu-transfer/1",
+  "contract": 3,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "cases": [
+    {
+      "slot": 1,
+      "epoch": 1,
+      "targets": 4,
+      "payload_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+      "snapshot": "0x10f654",
+      "same_epoch_reuse": true,
+      "hardware_latch_confirmed": false
+    },
+    {
+      "slot": 6,
+      "epoch": 2,
+      "targets": 4,
+      "payload_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+      "snapshot": "0x10f000",
+      "same_epoch_reuse": true,
+      "hardware_latch_confirmed": false
+    },
+    {
+      "slot": 3,
+      "epoch": 3,
+      "targets": 4,
+      "payload_sha256": "192fb69dd58ad51b3b6856d7f555504e87fd34956c3a601573d5e682bca302cb",
+      "snapshot": "0x10f654",
+      "same_epoch_reuse": true,
+      "hardware_latch_confirmed": false
+    },
+    {
+      "slot": 5,
+      "epoch": 4,
+      "targets": 4,
+      "payload_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+      "snapshot": "0x10f000",
+      "same_epoch_reuse": false,
+      "hardware_latch_confirmed": false
+    },
+    {
+      "slot": 1,
+      "epoch": 5,
+      "targets": 4,
+      "payload_sha256": "ab8620bedc8a1befab790c5fc09a337c0ca13b6d5bd2538ee3a74ba5954c4187",
+      "snapshot": "0x10f654",
+      "same_epoch_reuse": true,
+      "hardware_latch_confirmed": false
+    }
+  ],
+  "cpu_transfers": 24,
+  "cpu_transfer_bytes": 1620,
+  "original_cpu_sync": true,
+  "original_cpu_memcpy_calls": 192,
+  "entered_direct_callers": [
+    "0x4c30ec",
+    "0xb2b3c0",
+    "0xb2b892",
+    "0x4c75d2",
+    "0x4c7ac6",
+    "0x4c7b60",
+    "0x4c7b82",
+    "0xb2b3b4",
+    "0xb2b7d8",
+    "0xb2b886",
+    "0xb2bc7c",
+    "0x4c3110",
+    "0xb2afdc",
+    "0xb2b0a0",
+    "0xb2b0c8"
+  ],
+  "original_queued_callbacks": [
+    {
+      "setup": "0x4c2808",
+      "pointer": "0x4c281c",
+      "enqueue": "0x4c282e",
+      "descriptor": 812384264,
+      "kind": 6
+    },
+    {
+      "setup": "0x4c2ae2",
+      "pointer": "0x4c2b08",
+      "enqueue": "0x4c2b2a",
+      "descriptor": 812384344,
+      "kind": 6
+    },
+    {
+      "setup": "0x4c3d4e",
+      "pointer": "0x4c3d80",
+      "enqueue": "0x4c3dac",
+      "descriptor": 812384424,
+      "kind": 6
+    },
+    {
+      "setup": "0x4c52c0",
+      "pointer": "0x4c52d2",
+      "enqueue": "0x4c52ee",
+      "descriptor": 812384464,
+      "kind": 6
+    },
+    {
+      "setup": "0x4c61ac",
+      "pointer": "0x4c61c2",
+      "enqueue": "0x4c61ce",
+      "descriptor": 812384504,
+      "kind": 4
+    },
+    {
+      "setup": "0x4c80a4",
+      "pointer": "0x4c80b4",
+      "enqueue": "0x4c80c2",
+      "descriptor": 812384544,
+      "kind": 1
+    },
+    {
+      "setup": "0x4ca2d4",
+      "pointer": "0x4ca2e6",
+      "enqueue": "0x4ca2f8",
+      "descriptor": 812384584,
+      "kind": 6
+    },
+    {
+      "setup": "0x4cbd72",
+      "pointer": "0x4cbd84",
+      "enqueue": "0x4cbd96",
+      "descriptor": 812384624,
+      "kind": 6
+    },
+    {
+      "setup": "0x4cc6b2",
+      "pointer": "0x4cc6c2",
+      "enqueue": "0x4cc6d0",
+      "descriptor": 812384664,
+      "kind": 0
+    },
+    {
+      "setup": "0x4cd832",
+      "pointer": "0x4cd842",
+      "enqueue": "0x4cd850",
+      "descriptor": 812384704,
+      "kind": 0
+    }
+  ],
+  "rejected_stale_reads": 100,
+  "supplied_boundaries": [
+    "pinned 2.53 input digest",
+    "explicit worker admission and retirement",
+    "video frame kind and queue selection",
+    "three peer CPU responses at WFE",
+    "storage-only target registers and resource transport"
+  ],
+  "exhaustive_indirect_dispatch": false,
+  "hardware_latch_confirmed": false,
+  "real_video_frames": false,
+  "camera_io": false,
+  "installable": false
+}

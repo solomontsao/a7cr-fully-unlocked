@@ -134,6 +134,35 @@ def test_capability_decoders_bind_version_magic_abi_and_layout(compiled, contrac
             require_package_contract(value, package(3))
 
 
+def test_build_metadata_matches_python_and_ap_for_every_revision_pair(compiled):
+    elf, _, report = compiled
+    info = report['native_transaction']
+    assert info['native_contracts'] == sorted(CONTRACTS) == [1, 2, 3]
+    assert info['capability_package_contract_must_match'] is False
+    assert info['exact_match_exceptions'] == [{'capability': 3, 'package': 2}]
+    assert info['accepted_v8_revisions_by_capability'] == {'1': [1], '2': [2], '3': [2, 3]}
+    for cap in CONTRACTS:
+        for revision in CONTRACTS:
+            desc = descriptor(cap)
+            payload = package(revision)
+            languages, files = capable_fixture(elf)
+            data = bytearray(files[CP].data)
+            data[CAPABILITY:CAPABILITY+64] = desc
+            files[CP].data = bytes(data)
+            before = raw(files, files)
+            machine = Machine(elf, languages, files, payload)
+            status = machine.run()['status']
+            if revision in info['accepted_v8_revisions_by_capability'][str(cap)]:
+                assert require_package_contract(desc, payload).contract == cap
+                assert status == 0
+                assert_clean(machine)
+            else:
+                with pytest.raises(ValueError, match='explicit migration'):
+                    require_package_contract(desc, payload)
+                assert status == -90 and not transaction_events(machine)
+                assert raw(machine.files, before) == before
+
+
 @pytest.mark.parametrize('cap,bin_contract,mask', [(1,2,0),(1,2,63),(2,1,0),(2,1,63),(3,1,63),(2,3,0),(2,3,63),(1,3,63)])
 def test_actual_ap_cross_contract_rejection_precedes_all_target_writes(compiled, cap, bin_contract, mask):
     elf, _, _ = compiled

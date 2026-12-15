@@ -1,0 +1,162 @@
+{
+  "schema": "a7cr-offline-ack-restart-review/1",
+  "reviewer": "ack-restart-review",
+  "commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "source_commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "git_tree": "20b251d01ede0546b50c4b84c7eb9f9af857c5a6",
+  "verified_input_git_blobs": 118,
+  "input_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "coverage_method": [
+    "Matched the local colour pipeline, video helpers and CP tests against the named Git tree. Repeated the bounded instruction inventory on the pinned 2.53 CP input.",
+    "Executed independent CPU emulation for three immutable pack states and four initialization or admission phases. Each case started with a synthetic old pointer acknowledgement. The authored pack used contract 2. The last-byte-only input is a negative control.",
+    "Compared the separate contract 3 replay record against the instruction inventory, enumerated callbacks, generation order, transfer counts and stale-read totals.",
+    "Reviewed the warm duplicate-entry injection, cancellation, retained-frame, recovery and cold-start negative controls from the previous test runs. These observations and the separate transfer fixture do not establish an uninterrupted hardware boot."
+  ],
+  "direct_reader_call_sites": {
+    "main": 3,
+    "preparation": 8,
+    "conditional": 4
+  },
+  "constructed_queue_callbacks": 10,
+  "alternate_builder_upload_pairs_in_inventory": 5,
+  "replay_cross_check": {
+    "sha256": "af52dfbff53ada6fb21806bfd77c745a4f95d7fc449a565e060ce927d53a5205",
+    "contract": 3,
+    "slot_sequence": [
+      1,
+      6,
+      3,
+      5,
+      1
+    ],
+    "same_generation_reuse": [
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "targets_per_generation": 4,
+    "cpu_transfers": 24,
+    "payload_bytes_per_transfer": 1620,
+    "cpu_copy_calls": 192,
+    "stale_reads_rejected": 100,
+    "supplied_inputs": [
+      "pinned 2.53 input digest",
+      "explicit worker admission and retirement",
+      "video frame kind and queue selection",
+      "three peer CPU responses at WFE",
+      "storage-only target registers and resource transport"
+    ]
+  },
+  "independent_ack_cases": [
+    {
+      "pack": "empty",
+      "phase": "preboot",
+      "prior_native_ack_reused": true,
+      "legacy_begin": true,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "empty",
+      "phase": "task",
+      "prior_native_ack_reused": true,
+      "legacy_begin": true,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "empty",
+      "phase": "lease",
+      "prior_native_ack_reused": true,
+      "legacy_begin": true,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "empty",
+      "phase": "admitted",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "native",
+      "phase": "preboot",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "native",
+      "phase": "task",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "native",
+      "phase": "lease",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "native",
+      "phase": "admitted",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "nonzero_tail",
+      "phase": "preboot",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "nonzero_tail",
+      "phase": "task",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "nonzero_tail",
+      "phase": "lease",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    },
+    {
+      "pack": "nonzero_tail",
+      "phase": "admitted",
+      "prior_native_ack_reused": false,
+      "legacy_begin": false,
+      "private_ack_issued": false
+    }
+  ],
+  "independent_ack_cases_passed": 12,
+  "negative_controls": [
+    "In the original forced initialization replay, the master cleared the request and marker. The colour initializer cleared both banks while retained frame storage remained readable. The forced call does not prove a spontaneous camera restart.",
+    "Before the acknowledgement correction, a nonzero native pack in early startup could select a stale acknowledged pointer. The corrected helper denied reuse in all eight nonempty-pack cases. None of the twelve probes created a private transfer receipt.",
+    "For an entirely empty pack the old acknowledgement path remained available before managed admission, including the source-lease fixture. A managed admission closed the old path.",
+    "The duplicate-entry controls kept the state and retained frames intact during source ownership, reader and writer ownership, interrupted Gamma and colour workers, cancellation and the simulated full recovery cycle.",
+    "For the simulated generation failure, the previous published generation remained visible until regeneration. The observed publication sequence was 1, 1, 3, 4."
+  ],
+  "limitations": [
+    "Cold execution covered the original master and colour initializers with fixture resources. Gamma, apply and registration were checked at entry or call boundaries. Their complete hardware initialization was not exercised.",
+    "Duplicate startup in one live context does not recover an independent peripheral or ISP reset, lost device state or a full power cycle.",
+    "Computed dispatch outside the bounded inventory, unconstrained concurrent scheduling and physical frame timing remain unverified.",
+    "The receipt confirms a target-bound CPU transfer in emulated storage. It cannot confirm a physical ISP latch, the rendered frame or real video output."
+  ],
+  "conclusion": "The bounded offline acknowledgement and duplicate-initialization controls passed. Physical ISP acceptance, complete boot, external reset recovery and exhaustive video-path coverage remain open. Do not release a DAT on this evidence.",
+  "ok": true,
+  "offline_checks_passed": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "hardware_latch_confirmed": false,
+  "exhaustive_indirect_dispatch": false,
+  "installable": false,
+  "dat_release_allowed": false,
+  "can_publish_dat": false
+}

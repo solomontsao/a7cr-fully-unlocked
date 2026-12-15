@@ -1,0 +1,109 @@
+{
+  "schema": "a7cr-alternate-develop-readers/1",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "path_groups": [
+    {
+      "diagnostic_name": "SetDevelopParam",
+      "builder": "0x74a6d6",
+      "name_pointer_loads": [
+        "0x74a716",
+        "0x74a71e"
+      ],
+      "name_address": "0xf5cca5",
+      "copy_call": "0x74a9b6",
+      "environment_byte_0xc": 6,
+      "residual_domain": 3,
+      "sites": [
+        {
+          "caller": "0x486880",
+          "upload": "0xadadc6"
+        },
+        {
+          "caller": "0xb1cc62",
+          "upload": "0xadb006"
+        },
+        {
+          "caller": "0xb1cc92",
+          "upload": "0xadadc6"
+        }
+      ],
+      "fixture_read_pointer": "0x0",
+      "payload_matches_native_control": null,
+      "fixture_cpu_transfers_per_site": 0
+    },
+    {
+      "diagnostic_name": "SetDevDetectDevelopParam",
+      "builder": "0x74a9d4",
+      "name_pointer_loads": [
+        "0x74aa14",
+        "0x74aa1c"
+      ],
+      "name_address": "0xf5cd24",
+      "copy_call": "0x74acb4",
+      "environment_byte_0xc": 8,
+      "residual_domain": 2,
+      "sites": [
+        {
+          "caller": "0xb1cae4",
+          "upload": "0xadaf68"
+        }
+      ],
+      "fixture_read_pointer": "0x80100ca8",
+      "payload_matches_native_control": true,
+      "fixture_cpu_transfers_per_site": 2
+    },
+    {
+      "diagnostic_name": "SetPreReviewDevelopParam",
+      "builder": "0x74b364",
+      "name_pointer_loads": [
+        "0x74b3a4",
+        "0x74b3ac"
+      ],
+      "name_address": "0xf5d19e",
+      "copy_call": "0x74b644",
+      "environment_byte_0xc": 11,
+      "residual_domain": 1,
+      "sites": [
+        {
+          "caller": "0x4ab75a",
+          "upload": "0xadb00e"
+        }
+      ],
+      "fixture_read_pointer": "0x80100654",
+      "payload_matches_native_control": true,
+      "fixture_cpu_transfers_per_site": 2
+    }
+  ],
+  "shared_read_path": {
+    "domain_selector": "0x23d3a0",
+    "copy_routine": "0x75e0ba",
+    "readers": [
+      "0xadae8a",
+      "0xadaf42"
+    ],
+    "main_domain": 0,
+    "fixture_alternate_root_byte_1": 1,
+    "frame_state": "frame+0x33d4",
+    "alternate_read_pointer": "frame+0x3370",
+    "recomputed_pointer": "frame+0x33f4",
+    "alternate_receipt_for_main_domain": false,
+    "synthetic_same_frame_sequence": [
+      "main",
+      "alternate",
+      "main"
+    ],
+    "retained_epoch_after_each_alternate": 0,
+    "last_main_refused_all_five": true
+  },
+  "scope": [
+    "Labels are native diagnostics. Addresses are virtual addresses in the pinned CP.",
+    "Domain and pointer observations use synthetic slot 1, parameter 21, revision 3 and two active targets.",
+    "The forced order does not establish real call order or image output."
+  ],
+  "mapped_to_video_specifications": false,
+  "missing_evidence": [
+    "Matched capture settings, frame identity, call order, target, and recorded or display output."
+  ],
+  "camera_io": false,
+  "hardware_latch_confirmed": false
+}

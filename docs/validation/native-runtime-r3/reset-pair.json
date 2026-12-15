@@ -1,0 +1,74 @@
+{
+  "camera_io": false,
+  "candidate": "Slot 6 accepts parameter 21, then byte 63 of CC1 changes before collection.",
+  "candidate_and_control_second_stages": [
+    6,
+    6,
+    0,
+    6,
+    6
+  ],
+  "candidate_first_stages": [
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "compared": [
+    {
+      "field": "gamma",
+      "matching_bytes": 2708,
+      "sha256": "271b5845aedeb3cada86e434cf3e09b6ab36f280fc03e705dee0e97ec494438a"
+    },
+    {
+      "field": "colour",
+      "matching_bytes": 6652,
+      "sha256": "78ae00e1687fec4348b3d3c1804b5e14e0a53d184d66b84150b41f90d5680f97"
+    },
+    {
+      "field": "frame_residual",
+      "matching_bytes": 1620,
+      "sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9"
+    }
+  ],
+  "component_code_sha256": {
+    "absolute": "4cd7364b598905b8adced56a9083f5a5d0fc7e9701aadd34cbba52e044398db2",
+    "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+    "commit": "da21b9c197318f2e4b3950be36ddecf392d51b2b1703b728f648eefd04907ebf",
+    "frame_pool": "537fc6e63b96cef37d113f5730e17c362a6ff3dc0ce4e9a86ae09e6934ff487e",
+    "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+    "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+    "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+    "policy": "5b6333bcb7aecd69a7e18892e5fbcbada39ae8b710e1e84a6b675f14da7800da",
+    "publication": "e21b0e9b68bffffc2b7fa1125c923ac0cbd06dd6e801117d5f3e076176be26fd",
+    "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+    "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+    "runtime": "fef88a9a8855a5e8f176f0ecad24afbbba915ec49ab853a298ddaa800964c9a0",
+    "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+    "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+    "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+    "workspace": "a1150c52cf243b82d8d1789c34fe1aba0ad763f24ecf2e94ad3fec84d582f66b"
+  },
+  "control": "Slot 5 requests reset with the same final CC1 reference. Cancel after both jobs and rerun.",
+  "control_first_stages": [
+    6,
+    6,
+    0,
+    6,
+    6
+  ],
+  "controller_field_meaning_proven": false,
+  "first_native_vs_second_native_colour_difference_offsets": [
+    "0x634",
+    "0x66b"
+  ],
+  "full_equal_after_matching_two_generations": true,
+  "hardware_acceptance": false,
+  "installable": false,
+  "parent_scheduler_model": "Isolated paired workers and explicitly supplied event input",
+  "physical_colour_accuracy_measured": false,
+  "relocation_or_masking": false,
+  "schema": "a7cr-profile21-cancellation-control/1",
+  "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c"
+}

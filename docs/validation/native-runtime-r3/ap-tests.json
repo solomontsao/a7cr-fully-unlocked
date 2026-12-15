@@ -1,0 +1,42 @@
+{
+  "schema": "a7cr-ap-report-regression/1",
+  "base_commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "changed_sources_sha256": {
+    "tests/test_sd_native_contract.py": "9d9219c21c66ab83f8c6ffe4d18911b41555f1bfa9d0e073421af0a68f102d58",
+    "tools/sd_lut/runtime/build.py": "374a56efc266ea55e23b638b57373628f4ad24310aa840684aeaf97ff112222b"
+  },
+  "unchanged_source_count": 132,
+  "python": "3.12.15",
+  "system": "Darwin",
+  "machine": "arm64",
+  "dependencies": {
+    "pytest": "9.2.0",
+    "unicorn": "2.1.4",
+    "capstone": "5.0.6",
+    "pyelftools": "0.32",
+    "ziglang": "0.13.0"
+  },
+  "counts": {
+    "tests": 184,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "previous_ap_cases": 183,
+  "additional_test": "tests.test_sd_native_contract.test_build_metadata_matches_python_and_ap_for_every_revision_pair",
+  "test_files": [
+    "tests/test_sd_native_format.py",
+    "tests/test_sd_native_pack.py",
+    "tests/test_sd_native_transaction.py",
+    "tests/test_sd_native_contract.py",
+    "tests/test_sd_native_ap_patch.py"
+  ],
+  "removed_test_cases": [],
+  "case_list_sha256": "183168daa797d7841f96f8deef0891034094020c43f58118494d5a7d5a8cfb82",
+  "local_junit_sha256": "fca0c0b56ee592ca34eeddfda46d542c7e103a3b0d162f1a5ab7435b99b4f54c",
+  "local_junit": "CI/macOS-AP-tests.xml",
+  "scope": "Local AP regression after correcting build report only. Separate from fixed candidate CI.",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "dat_built": false
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "a7cr-irq-colour/1",
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "component_code_sha256": {
+    "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+    "publication": "e21b0e9b68bffffc2b7fa1125c923ac0cbd06dd6e801117d5f3e076176be26fd",
+    "frame_pool": "537fc6e63b96cef37d113f5730e17c362a6ff3dc0ce4e9a86ae09e6934ff487e",
+    "runtime": "fef88a9a8855a5e8f176f0ecad24afbbba915ec49ab853a298ddaa800964c9a0",
+    "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+    "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+    "policy": "5b6333bcb7aecd69a7e18892e5fbcbada39ae8b710e1e84a6b675f14da7800da",
+    "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+    "absolute": "4cd7364b598905b8adced56a9083f5a5d0fc7e9701aadd34cbba52e044398db2",
+    "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+    "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+    "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+    "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+    "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+    "commit": "da21b9c197318f2e4b3950be36ddecf392d51b2b1703b728f648eefd04907ebf",
+    "workspace": "a1150c52cf243b82d8d1789c34fe1aba0ad763f24ecf2e94ad3fec84d582f66b"
+  },
+  "ap_code_sha256": "30fe4a8f416c12ecc52954f87d64e3fdf5130b65e1acbf5ece997c1293e55842",
+  "cases": [
+    {
+      "case": "colour_preemption",
+      "slot": 6,
+      "initial_stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_sha256": "c2c47e1e6b5c138d1480eef633d3763d200bd53bfc067574b7006f500aee1821",
+      "colour_sha256": "330581e6ec4b50d68b9c9f36d02e5bda54d4812011b3373ddca3d33fd820c81b",
+      "colour_paused_at": "0x23cf20",
+      "task_completion_order": [
+        0,
+        1,
+        13,
+        8,
+        10,
+        6,
+        11,
+        12,
+        7,
+        9,
+        2,
+        4,
+        3,
+        5,
+        14,
+        15
+      ],
+      "external_masks": [
+        "0xe0040",
+        "0x1000000",
+        "0x8080"
+      ],
+      "request_epoch": 1,
+      "published_epoch": 1,
+      "published_stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "frame_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+      "transfers": 4,
+      "hardware_latch_confirmed": false
+    },
+    {
+      "case": "late_cc1",
+      "slot": 6,
+      "initial_stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "gamma_sha256": "271b5845aedeb3cada86e434cf3e09b6ab36f280fc03e705dee0e97ec494438a",
+      "colour_sha256": "aedb9cb69c988836478e956277176dd15ea791ec730efa57ce6047573785e258",
+      "colour_paused_at": "0x23cf20",
+      "task_completion_order": [
+        0,
+        1,
+        13,
+        8,
+        10,
+        6,
+        11,
+        12,
+        7,
+        9,
+        2,
+        4,
+        3,
+        5,
+        14,
+        16,
+        15,
+        17,
+        18
+      ],
+      "external_masks": [
+        "0xe0040",
+        "0x1000000",
+        "0x8080"
+      ],
+      "request_epoch": 1,
+      "published_epoch": 2,
+      "published_stages": [
+        6,
+        6,
+        0,
+        6,
+        6
+      ],
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+      "transfers": 4,
+      "hardware_latch_confirmed": false
+    },
+    {
+      "case": "reset_control",
+      "slot": 5,
+      "initial_stages": [
+        6,
+        6,
+        0,
+        6,
+        6
+      ],
+      "gamma_sha256": "271b5845aedeb3cada86e434cf3e09b6ab36f280fc03e705dee0e97ec494438a",
+      "colour_sha256": "aedb9cb69c988836478e956277176dd15ea791ec730efa57ce6047573785e258",
+      "colour_paused_at": "0x23cf20",
+      "task_completion_order": [
+        0,
+        1,
+        13,
+        8,
+        10,
+        6,
+        11,
+        12,
+        7,
+        9,
+        2,
+        4,
+        3,
+        5,
+        14,
+        16,
+        15,
+        17,
+        18
+      ],
+      "external_masks": [
+        "0xe0040",
+        "0x1000000",
+        "0x8080"
+      ],
+      "request_epoch": 1,
+      "published_epoch": 2,
+      "published_stages": [
+        6,
+        6,
+        0,
+        6,
+        6
+      ],
+      "frame_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+      "transfers": 4,
+      "hardware_latch_confirmed": false
+    }
+  ],
+  "recovered_matches_control_without_mask": true,
+  "boundaries": [
+    "single emulated CPU, private stacks",
+    "explicit input tick and event masks",
+    "synthetic AP files and capability",
+    "storage-backed transfer targets",
+    "three modeled peer responses and dormant task descriptors"
+  ],
+  "hardware_latch_confirmed": false,
+  "camera_io": false,
+  "installable": false
+}

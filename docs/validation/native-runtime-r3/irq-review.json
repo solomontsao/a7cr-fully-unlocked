@@ -1,0 +1,111 @@
+{
+  "schema": "a7cr-offline-irq-review/1",
+  "reviewer": "irq-review",
+  "commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "source_commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "git_tree": "20b251d01ede0546b50c4b84c7eb9f9af857c5a6",
+  "verified_input_git_blobs": 156,
+  "input_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "ap_code_sha256": "30fe4a8f416c12ecc52954f87d64e3fdf5130b65e1acbf5ece997c1293e55842",
+  "matching_linked_components": 16,
+  "ap_window_bytes": 78464,
+  "ap_window_sha256": "b6fe720343c7fc965b33723ab996d846a8c5066b1362de85174d1a9fc215628e",
+  "coverage_method": [
+    "Built the AP and linked CP once in an isolated copy of the pinned sources and fixtures. All 16 CP code hashes matched the two-cycle reset control. Ran the original comparator test unmodified.",
+    "Replayed the verified AP window with late input changes. Repeated the normal path and the matrix control with instruction counters. Checked the peer error and retry on a second target after the normal first-target receipt.",
+    "Reviewed AP window construction, revision checks, worker accounting, native return tracking, collector admission and CPU transfer observations. No test assignment of a successful stage, collector apply bit, selected generation or CPU transfer receipt was found."
+  ],
+  "compatibility": {
+    "ap_interleaved_input": [
+      "v8 revision 3",
+      "v7",
+      "v6",
+      "v8 revision 3"
+    ],
+    "same_input_no_transaction": true,
+    "separate_replay": "AP capability 3 accepted revision 2 without promotion. Capability 3 rejected revision 1. Capabilities 1 and 2 rejected revision 3 before any target write.",
+    "metadata_discrepancy": "At this commit the AP build report still lists revisions 1 and 2 and exact revision matching. Its runtime and tests also support revision 3 and the explicit 3-to-2 compatibility case. Update this report before distribution."
+  },
+  "comparator": {
+    "slot": 6,
+    "parameter": 21,
+    "gamma_domain": 1,
+    "irq_entries": 3,
+    "native_matrix_calls": 16,
+    "native_primary_cc1_calls": 1,
+    "stages_during_gamma": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "completed_stage_status": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "apply_bits_before_collector": 0,
+    "apply_returns": [
+      1,
+      2
+    ],
+    "published_epoch": 1,
+    "retained_payload_bytes": 1620,
+    "retained_payload_sha256": "2a95d4fd4b2a2f3d445842f100600a47a7aa4a3eb259b86cd4174501bef8b60a",
+    "repeated_primary_receipt_reused": true
+  },
+  "negative_controls": {
+    "late_changes": [
+      "flip one bit of the last matrix coefficient byte",
+      "change CC1 selector from 1 to 0"
+    ],
+    "both_requeued_parent_before_publication": true,
+    "initial_epoch_published": false,
+    "replacement_epoch": 2,
+    "replacement_stage_status": [
+      6,
+      6,
+      0,
+      6,
+      6
+    ],
+    "replacement_apply_bits": 3,
+    "replacement_native_payload_bytes": 1620,
+    "replacement_native_payload_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+    "matrix_replay_counts": {
+      "ns_irq": 4,
+      "nc_begin": 2,
+      "nl_gamma_job": 2,
+      "nl_colour_job": 2,
+      "nc_discard": 1,
+      "nq_restart": 1,
+      "nq_collect": 1,
+      "nc_apply_return": 2
+    },
+    "second_target_peer_error": -41,
+    "peer_error_copy_count": 0,
+    "peer_error_credited": false,
+    "retry_new_ticket": true,
+    "retry_copy_count": 8
+  },
+  "limitations": [
+    "The AP filesystem and capability descriptor are fixtures. Only the AP data window enters the CP replay. No complete installation, cold boot or capability issuance was exercised.",
+    "The comparator uses one emulated CPU with explicit time slicing, ticks, task storage, event producers and transport acceptance. Asynchronous consumers, arbitrary multicore interleavings and video format coverage remain open.",
+    "Parameter 21 uses supplied selectors, reference coefficients and synthetic source inputs. This case exercises primary CC1. It cannot associate the profile with a recording mode or measure rendered color.",
+    "An optional additional memory-write probe in Unicorn 2.1.4 altered Thumb IT execution. A 66-byte isolated reproduction skipped a MOVW only with the extra write hook. Conclusions use the original run and instruction-only counters.",
+    "Peer responses and target registers are modeled. CPU copies and tickets cannot establish ISP latch, DMA completion or recorded-image quality."
+  ],
+  "conclusion": "The scoped offline controls passed. Keep DAT publication blocked pending an integrated installable image, boot and reader acceptance, and independent device-side transfer verification.",
+  "ok": true,
+  "offline_checks_passed": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "hardware_latch_confirmed": false,
+  "exhaustive_indirect_dispatch": false,
+  "installable": false,
+  "dat_release_allowed": false,
+  "can_publish_dat": false
+}

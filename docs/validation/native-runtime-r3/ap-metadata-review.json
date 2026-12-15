@@ -1,0 +1,101 @@
+{
+  "schema": "a7cr-offline-ap-metadata-review/1",
+  "reviewer": "ap-metadata-review",
+  "source_commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "base_commit": "54a8dc4807b90de6f465db12f32a321d96f77925",
+  "base_git_tree": "20b251d01ede0546b50c4b84c7eb9f9af857c5a6",
+  "scope": "Two changes relative to the named base commit. The reviewed file digests identify the changes independently of a later publication commit.",
+  "verified_input_files": 134,
+  "unchanged_git_blobs": 132,
+  "changed_files_sha256": {
+    "tools/sd_lut/runtime/build.py": "374a56efc266ea55e23b638b57373628f4ad24310aa840684aeaf97ff112222b",
+    "tests/test_sd_native_contract.py": "9d9219c21c66ab83f8c6ffe4d18911b41555f1bfa9d0e073421af0a68f102d58"
+  },
+  "base_files_sha256": {
+    "tools/sd_lut/runtime/build.py": "c61ec5bea607709db82ee1581fc24d19332634a2ef8bda7782245365907f3f5a",
+    "tests/test_sd_native_contract.py": "8ab9b1de17d6fa4abfc70f15b94d44c1ca63e53a0519ec856ccac85464be6349"
+  },
+  "verified_metadata_fields": [
+    "accepted_v8_revisions_by_capability",
+    "capability_package_contract_must_match",
+    "exact_match_exceptions",
+    "native_contracts"
+  ],
+  "accepted_v8_revisions_by_capability": {
+    "1": [
+      1
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      2,
+      3
+    ]
+  },
+  "package_revision_columns": [
+    1,
+    2,
+    3
+  ],
+  "ap_status_by_capability": {
+    "1": [
+      0,
+      -90,
+      -90
+    ],
+    "2": [
+      -90,
+      0,
+      -90
+    ],
+    "3": [
+      -90,
+      0,
+      0
+    ]
+  },
+  "supplied_test_passed": true,
+  "supplied_test_pairs": 9,
+  "supplied_active_mask": 63,
+  "independent_pairs": 9,
+  "independent_active_masks": [
+    0,
+    37
+  ],
+  "independent_ap_runs": 18,
+  "independent_accepted": 8,
+  "independent_rejected": 10,
+  "python_capability_matches_ap": true,
+  "host_c_window_matches_ap": true,
+  "all_accepted_cp_bytes_match_python": true,
+  "all_rejections_preserved_prior_targets": true,
+  "all_rejections_before_target_writes": true,
+  "revision_2_window_preserved_on_capability_3": true,
+  "worker": {
+    "compiler": "zig 0.13.0",
+    "entry": "0x3e96000",
+    "code_bytes": 32424,
+    "base_code_sha256": "30fe4a8f416c12ecc52954f87d64e3fdf5130b65e1acbf5ece997c1293e55842",
+    "reviewed_code_sha256": "30fe4a8f416c12ecc52954f87d64e3fdf5130b65e1acbf5ece997c1293e55842",
+    "machine_code_byte_identical": true,
+    "entry_and_load_address_identical": true,
+    "reported_symbols_identical": true,
+    "reported_worker_sources_identical": true
+  },
+  "coverage_method": [
+    "Verified the provided snapshot against the Git tree and compared both changed files with the base versions. Rebuilt in a fresh temporary directory and compared the complete AArch64 .code section and raw worker bytes with the independent base build.",
+    "Executed the supplied full-mask regression and a separate all-pairs check with reset and mixed-slot inputs. Compared Python admission, the host C window transform and the emulated AArch64 transaction. Checked accepted CP contents and unchanged targets after every rejection."
+  ],
+  "limitations": [
+    "Synthetic descriptors and a modeled filesystem were used. Revision 1 on capability 1 is an AP contract case. The current absolute CP consumer still requires explicit revision 1 migration.",
+    "This verifies AP metadata and machine code only. It cannot establish a real capability, camera boot, ISP receipt or release readiness."
+  ],
+  "ok": true,
+  "offline_checks_passed": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "installable": false,
+  "dat_release_allowed": false,
+  "can_publish_dat": false
+}
