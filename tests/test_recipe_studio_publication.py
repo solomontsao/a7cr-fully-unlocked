@@ -11,8 +11,8 @@ from pathlib import Path
 import sys
 import subprocess
 import tempfile
-import unittest
 import zipfile
+import pytest
 
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE/'scripts'))
@@ -98,24 +98,29 @@ def change_project(files, name, mutate):
     files[PREFIX+name] = canonical(value)+b'\n'
 
 
-class PublicationPayloadTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.files, cls.frozen = make_fixture()
+@pytest.fixture(scope='module')
+def publication_fixture():
+    return make_fixture()
+
+
+class TestPublicationPayload:
+    @pytest.fixture(autouse=True)
+    def setup_payload(self, publication_fixture):
+        self.files, self.frozen = publication_fixture
 
     def test_reproducible_project_payload_and_standard_library_only(self):
         with archive(self.files) as z:
             result = pub.inspect_payload(z, self.frozen)
-        self.assertTrue(result['independently_reparsed'])
-        self.assertEqual(result['native_contract'], 4)
-        self.assertEqual(result['sha256']['A7CR6.BIN'], result['sha256']['restored-A7CR6.BIN'])
+        assert result['independently_reparsed'] is True
+        assert result['native_contract'] == 4
+        assert result['sha256']['A7CR6.BIN'] == result['sha256']['restored-A7CR6.BIN']
         script = "import sys;sys.path.insert(0,sys.argv[1]);import publish_recipe_studio;from recipe_studio.project import Project;Project.new().to_bin();assert 'numpy' not in sys.modules;assert 'PySide6' not in sys.modules"
         subprocess.run([sys.executable, '-I', '-S', '-c', script, str(SOURCE/'scripts')], check=True)
 
     def assert_rejected(self, files, frozen=None):
         frozen = self.frozen if frozen is None else frozen
         with archive(files) as z:
-            with self.assertRaises((ValueError, RuntimeError)):
+            with pytest.raises((ValueError, RuntimeError)):
                 pub.inspect_payload(z, frozen)
 
     def test_legacy_bin_not_relabelled(self):
@@ -144,13 +149,12 @@ class PublicationPayloadTests(unittest.TestCase):
         files = dict(self.files); files[PREFIX+'restored-A7CR6.BIN'] = files[PREFIX+'reset-A7CR6.BIN']
         self.assert_rejected(files)
 
-    def test_experimental_cannot_claim_validated(self):
-        for field in ('actual_camera_accuracy_verified', 'native_fit_export_eligible'):
-            with self.subTest(field=field):
-                files = dict(self.files)
-                change_project(files, 'experimental-project.a7crrecipe',
-                    lambda payload: payload['slots'][0]['fit_report'].update({field: True}))
-                self.assert_rejected(files)
+    @pytest.mark.parametrize('field', ['actual_camera_accuracy_verified', 'native_fit_export_eligible'])
+    def test_experimental_cannot_claim_validated(self, field):
+        files = dict(self.files)
+        change_project(files, 'experimental-project.a7crrecipe',
+            lambda payload: payload['slots'][0]['fit_report'].update({field: True}))
+        self.assert_rejected(files)
 
     def test_experimental_intake_cannot_claim_validated(self):
         files = dict(self.files)
@@ -184,11 +188,11 @@ class PublicationPayloadTests(unittest.TestCase):
     def test_report_digest_must_match_archived_output(self):
         self.assert_rejected(self.files, dict(self.frozen, export_sha256='0'*64))
 
-    def test_archive_path_boundaries(self):
-        for path in ('../outside', '/absolute', 'folder\\file', 'folder/../outside', './normalized'):
-            with self.subTest(path=path), archive({path: b'x'}) as z:
-                with self.assertRaises((ValueError, RuntimeError)):
-                    pub.safe_members(z)
+    @pytest.mark.parametrize('path', ['../outside', '/absolute', 'folder\\file', 'folder/../outside', './normalized'])
+    def test_archive_path_boundaries(self, path):
+        with archive({path: b'x'}) as z:
+            with pytest.raises((ValueError, RuntimeError)):
+                pub.safe_members(z)
 
     def test_archive_symlink_rejected(self):
         stream = io.BytesIO()
@@ -198,11 +202,11 @@ class PublicationPayloadTests(unittest.TestCase):
             z.writestr(info, '../outside')
         stream.seek(0)
         with zipfile.ZipFile(stream) as z:
-            with self.assertRaises((ValueError, RuntimeError)):
+            with pytest.raises((ValueError, RuntimeError)):
                 pub.safe_members(z)
 
-    def test_native_frozen_scope_checks(self):
-        record = dict(ok=True, frozen=True, source_commit='a'*40, camera_io=False,
+    def frozen_record(self):
+        return dict(ok=True, frozen=True, source_commit='a'*40, camera_io=False,
             hardware_acceptance='pending', camera_accuracy_verified=False, qt_platform='cocoa',
             bin_version=9, native_contract=4, target_firmware='2.70', export_bytes=190684,
             native_active_mask=63, gui_checks={key: True for key in pub.REQUIRED_GUI_CHECKS},
@@ -212,17 +216,19 @@ class PublicationPayloadTests(unittest.TestCase):
             build_info=dict(source_commit='a'*40, source_dirty=False, app_version=pub.VERSION,
                             platform='macOS-arm64', camera_io=False, target_firmware='2.70',
                             bin_version=9, native_contract=4))
+
+    def test_native_frozen_scope_checks(self):
+        record = self.frozen_record()
         pub.verify_frozen(record, 'macOS-arm64', 'a'*40)
-        for field, value in (('frozen', False), ('camera_accuracy_verified', True), ('native_contract', 3),
-                             ('qt_platform', 'offscreen'), ('existing_output_exit_code', 0)):
-            with self.subTest(field=field):
-                changed = dict(record); changed[field] = value
-                with self.assertRaises((ValueError, RuntimeError)):
-                    pub.verify_frozen(changed, 'macOS-arm64', 'a'*40)
         changed = copy.deepcopy(record); changed['gui_checks'].pop('experimental_joint_fit_completed')
-        with self.assertRaises((ValueError, RuntimeError)):
+        with pytest.raises((ValueError, RuntimeError)):
             pub.verify_frozen(changed, 'macOS-arm64', 'a'*40)
 
-
-if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    @pytest.mark.parametrize(('field', 'value'), [
+        ('frozen', False), ('camera_accuracy_verified', True), ('native_contract', 3),
+        ('qt_platform', 'offscreen'), ('existing_output_exit_code', 0),
+    ])
+    def test_native_frozen_rejects_incorrect_scope(self, field, value):
+        changed = self.frozen_record(); changed[field] = value
+        with pytest.raises((ValueError, RuntimeError)):
+            pub.verify_frozen(changed, 'macOS-arm64', 'a'*40)
