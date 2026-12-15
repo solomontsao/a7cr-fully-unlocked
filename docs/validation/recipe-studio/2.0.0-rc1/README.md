@@ -2,7 +2,7 @@
 
 [软件发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1) · [完整使用说明](../../../RECIPE-STUDIO.zh-CN.md) · [源码构建](../../../RECIPE-STUDIO-BUILD.zh-CN.md)
 
-原生构建来自同一源码 `791230c66b49ce367d17fa63d20a3cf08250e249`，对应 [run 49519706230](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49519706230)。发布流程在复核三份独立审阅后直接取出这些安装包，不重新编译或替换内部文件。实际公开附件身份以同版 `PUBLICATION.json`、`SHA256SUMS.txt` 与发布后记录为准。
+原生构建来自同一源码 `791230c66b49ce367d17fa63d20a3cf08250e249`，对应 [run 49519706230](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49519706230)。发布流程在复核三份独立审阅后直接取出这些安装包，不重新编译或替换内部文件。[发布 run 49522787997](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49522787997)已通过，9项附件的大小与摘要均与受审文件相符，17个既有发布记录及附件未变。实际公开附件见[文件清单](published-assets.json)、[发布收据](PUBLICATION.json)、[摘要](SHA256SUMS.txt)及[额外 API 复核](release-api-verification.json)。
 
 | 范围 | 已执行的结果 | 边界 |
 | --- | --- | --- |

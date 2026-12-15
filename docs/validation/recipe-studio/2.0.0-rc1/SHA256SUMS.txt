@@ -1,0 +1,8 @@
+a408be5a8e0c5639e3a10c289da3e2894e9141cef3d3341783a10ff0fe6dc3fd  A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe
+1d27a2eaeeb10898cc191503418ee8be9beff2681781169bc651504b821cb5d0  A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip
+de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6  A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip
+73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a  A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip
+c4bbc78337b44f18940b80e95e51a9d97fe6445a8e678997b0d32c92739f012b  A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg
+9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7  A7CR-Recipe-Studio-2.0.0-rc1-source.zip
+a6247a621b8eaaa730e41538601433e971404f20a9994df65968f53bfcca3ff3  PUBLICATION.json
+75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9  RECIPE-STUDIO-USAGE.zh-CN.txt

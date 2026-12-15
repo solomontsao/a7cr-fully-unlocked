@@ -1,0 +1,90 @@
+{
+  "run_id": 49538179977,
+  "workflow_commit": "bbb7431ae06dafb2babf5b1dfef716f09d4073aa",
+  "reviewed_source_commit": "a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+  "artifact": {
+    "id": 16879086205,
+    "name": "publication-270-linux-preflight-a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+    "size_in_bytes": 997961,
+    "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16879086205",
+    "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16879086205/zip",
+    "expired": false,
+    "created_at": "2026-12-15T12:18:39Z",
+    "expires_at": "2027-03-15T12:18:13Z",
+    "updated_at": "2026-12-15T12:18:39Z",
+    "digest": "sha256:b153bd48405f00f4b1aa5634953293890a6bd4388a9adebb67f89965fd47a026",
+    "workflow_run": {
+      "id": 49538179977,
+      "repository_id": 1424394976,
+      "head_repository_id": 1424394976,
+      "head_branch": "maintenance/preflight-publication-270",
+      "head_sha": "bbb7431ae06dafb2babf5b1dfef716f09d4073aa"
+    }
+  },
+  "jobs": [
+    {
+      "id": 152519972583,
+      "name": "evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49538179977,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-sd-lut.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Test publication boundaries and preserve all three native archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    }
+  ]
+}

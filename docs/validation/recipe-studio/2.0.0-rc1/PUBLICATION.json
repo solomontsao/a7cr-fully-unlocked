@@ -1,0 +1,2436 @@
+{
+  "schema": "a7cr-recipe-studio-publication-v1",
+  "version": "2.0.0-rc1",
+  "tag": "recipe-studio-v2.0.0-rc1",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706230,
+  "reviewers": [
+    "studio-native-791",
+    "runtime_270_audit",
+    "format_270_audit"
+  ],
+  "artifact_inputs": {
+    "macos": {
+      "id": 16869055910,
+      "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+    },
+    "windows": {
+      "id": 16868448213,
+      "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+    }
+  },
+  "reviews": {
+    "studio-native-791": {
+      "path": "docs/validation/recipe-studio/2.0.0-rc1/studio-native-791.json",
+      "sha256": "083ce6afcee69ecd9ca069c1d39b1a4efb2b02782ddfad1622b9e0be1e943ef3",
+      "record": {
+        "schema": "a7cr-recipe-studio-native-review/1",
+        "reviewer": "studio-native-791",
+        "agent": "/root/studio_270_audit",
+        "reviewer_role": "Recipe Studio implementation agent; independent downloaded-artifact execution and cross-review of the format/runtime contract",
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "build_run_id": 49519706230,
+        "ok": true,
+        "artifacts": {
+          "macos": {
+            "id": 16869055910,
+            "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+            "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+          },
+          "windows": {
+            "id": 16868448213,
+            "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+            "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+          }
+        },
+        "review_scope": [
+          "Recomputed each original downloaded artifact ZIP SHA-256 and matched the exact API artifact ID/name/digest in download metadata.",
+          "Inspected nested distribution checksums and archives; independently compared all 142 source files and Git blob identities to the fixed source commit and to the other native platform.",
+          "Parsed actual Mac and Windows JUnit XML: 100 testcases each, no failures, errors or skips, all required source modules present.",
+          "Inspected native frozen source identity and all 13 real-GUI checks, including explicit existing-output refusal with exit code 2.",
+          "Loaded complete, reset and experimental archived projects, rebuilt every v9 BIN, restored the saved zero-strength baseline, and compiled A7NRRUN4 from the archived complete native integers and residual bytes.",
+          "Compared every Windows portable member with its native package inventory and independently read all 216 application/runtime PE headers as AMD64.",
+          "Read Windows native CI installation, installed-app self-test and uninstallation evidence; 425 installed files matched their tested payload, existing directories and installation records were protected, and a user-created file was preserved on removal.",
+          "Viewed both archived CI screenshots: all six slots, four label views, complete recipe dimensions, whole-strength/reset controls and the unvalidated experimental-model notice were visible.",
+          "Read-only mounted the downloaded Mac DMG on this Mac, compared the entire app with the CI inventory, checked the Applications symlink and verified the actual ad-hoc signature, all 211 arm64 Mach-O images and their library dependencies.",
+          "Executed the downloaded mounted Mac app locally on the Cocoa window system; all 13 GUI checks, exact project/BIN/pack reparse and existing-output preservation passed. The DMG was detached afterwards."
+        ],
+        "checks": {
+          "original_zip_digests_match_api": true,
+          "source_file_count": 142,
+          "source_closure_exact": true,
+          "macos_junit": {
+            "tests": 100,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "windows_junit": {
+            "tests": 100,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "gui_check_count_each_platform": 13,
+          "macos_native_binaries": 211,
+          "windows_amd64_binaries": 216,
+          "windows_setup_bootstrap_machine": "0x14c",
+          "windows_installed_files": 425,
+          "windows_install_uninstall_evidence_passed": true,
+          "local_windows_execution": false,
+          "local_downloaded_macos_execution": true,
+          "downloaded_dmg_mounted_readonly": true,
+          "dmg_detached": true,
+          "all_four_bin_outputs_equal_across_platforms": true,
+          "full_and_reset_projects_equal_across_platforms": true,
+          "experimental_project_roundtrip_each_platform": true,
+          "experimental_project_equal_across_platforms": false,
+          "compiled_cp_pack_equal_across_platforms": true,
+          "reviewed_ci_screenshots": true,
+          "macos_signature": "ad-hoc; no Developer ID or notarization",
+          "windows_authenticode": "NotSigned"
+        },
+        "output_sha256": {
+          "project.a7crrecipe": "c3d30a528682c115c1e1307fd458fa06f445eeaae597a370d12860d6852af1b5",
+          "reset-project.a7crrecipe": "a47e4f80f42f31064157a44c1a4d1fd4d382c06d11eb2de607c858fa22598b52",
+          "experimental-project.a7crrecipe": "89070ae400cd4483030a63c6db0f9305f6ad9b033855e5dac4fe5f183b5c18b8",
+          "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+        },
+        "windows_experimental_project_sha256": "9f13b27e7b1e167db7c457757713a05b3317449b84049dcdfcb16d92adcc3b49",
+        "compiled_cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "evidence": [
+          {
+            "artifact": "macos",
+            "path": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip",
+            "members": [
+              "provenance.json",
+              "pytest.xml",
+              "package/result.json",
+              "package/frozen/result.json",
+              "package/frozen/中文 self-test output/gui.png"
+            ]
+          },
+          {
+            "artifact": "windows",
+            "path": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip",
+            "members": [
+              "provenance.json",
+              "pytest.xml",
+              "package/result.json",
+              "package/frozen/result.json",
+              "installer/result.json",
+              "installer/installed-frozen/result.json",
+              "package/frozen/中文 self-test output/gui.png"
+            ]
+          },
+          {
+            "kind": "additional-local-recheck",
+            "path": "macos-local-download-recheck/result.json",
+            "sha256": "eef75b2e27846a0358a24dbd9c35b483533a333749013df04e43e10eee21d4d3",
+            "published_native_artifact": false
+          }
+        ],
+        "observations": [
+          {
+            "severity": "informational",
+            "subject": "Experimental report precision differs across architectures",
+            "detail": "Experimental project JSON differs only in fit-report floating objectives/metrics, the three sampling hashes and its resulting envelope digest. The complete recipes, residuals, labels, all four exported BINs and CP data pack are byte-identical. Each experimental project independently reproduces its own BIN. No claim of byte-identical experimental reports is made.",
+            "max_observed_absolute_float_difference": 7.430173013314723e-16,
+            "difference_record_sha256": "4d3527a19254e6bafa929c98ef684b6c6a2d0515cb95f698536e81c7b0956b40"
+          }
+        ],
+        "findings": [],
+        "limitations": [
+          "Windows execution and installer/uninstaller checks were performed by the artifact-bound native Windows CI; this review inspected those outputs and PE files on macOS and did not locally run Windows.",
+          "The extra local Mac run used the downloaded release candidate without re-signing or altering application bytes; it is additional acceptance evidence, not a replacement artifact build.",
+          "This approval covers Recipe Studio 2.0.0-rc1 desktop artifacts only. It does not approve a firmware DAT, updater operation, physical SD card preparation or hardware camera behavior.",
+          "No real A7CR full-pipeline pixel model has been validated. Experimental fit metrics remain model-only evidence; physical photo/video and ISP latching acceptance are pending."
+        ],
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "actual_camera_accuracy_verified": false
+      }
+    },
+    "runtime_270_audit": {
+      "path": "docs/validation/recipe-studio/2.0.0-rc1/runtime-studio-native-791.json",
+      "sha256": "107aaa9256eab97466b3d880d359b8a36830047225f880b5ee7f2b5c652b3826",
+      "record": {
+        "artifacts": {
+          "macos": {
+            "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b",
+            "id": 16869055910,
+            "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249"
+          },
+          "windows": {
+            "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5",
+            "id": 16868448213,
+            "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249"
+          }
+        },
+        "build_run_id": 49519706230,
+        "camera_io": false,
+        "checked_utc": "2026-12-15T10:45:10.945845+00:00",
+        "cross_platform_and_windows_installed_binary_outputs_byte_identical": true,
+        "dmg_mounted": false,
+        "hardware_acceptance": "pending",
+        "independent_cross_checks": {
+          "macos": {
+            "frozen": {
+              "actual_bin_sha256": {
+                "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+                "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+                "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+                "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca"
+              },
+              "all_reset_pack_sha256": "29a15a4753d679a8ebe999937d2f20f9632bb185912823c02228d3b4f41dd6bf",
+              "all_reset_sha256": "75a933867886be2529e65da00368d36115f92d58bd73e21829f8aef30cc2431f",
+              "each_slot_and_all_slots_reset_save_reopen_restore_exact": true,
+              "full_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "independent_integer_derivation": {
+                "all_records_and_directory_hashes_equal": true,
+                "cc1_targets": 144,
+                "gamma_curves": 84,
+                "gamma_ordinates": 10836,
+                "matrix_target_coefficients": 1728,
+                "residual_bytes": 7290,
+                "slots": 6
+              },
+              "other_slots_and_24_icons_preserved": true,
+              "pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+              "reset_bin_without_authoring_baseline_cannot_restore": true
+            }
+          },
+          "windows": {
+            "frozen": {
+              "actual_bin_sha256": {
+                "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+                "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+                "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+                "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca"
+              },
+              "all_reset_pack_sha256": "29a15a4753d679a8ebe999937d2f20f9632bb185912823c02228d3b4f41dd6bf",
+              "all_reset_sha256": "75a933867886be2529e65da00368d36115f92d58bd73e21829f8aef30cc2431f",
+              "each_slot_and_all_slots_reset_save_reopen_restore_exact": true,
+              "full_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "independent_integer_derivation": {
+                "all_records_and_directory_hashes_equal": true,
+                "cc1_targets": 144,
+                "gamma_curves": 84,
+                "gamma_ordinates": 10836,
+                "matrix_target_coefficients": 1728,
+                "residual_bytes": 7290,
+                "slots": 6
+              },
+              "other_slots_and_24_icons_preserved": true,
+              "pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+              "reset_bin_without_authoring_baseline_cannot_restore": true
+            },
+            "installed": {
+              "actual_bin_sha256": {
+                "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+                "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+                "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+                "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca"
+              },
+              "all_reset_pack_sha256": "29a15a4753d679a8ebe999937d2f20f9632bb185912823c02228d3b4f41dd6bf",
+              "all_reset_sha256": "75a933867886be2529e65da00368d36115f92d58bd73e21829f8aef30cc2431f",
+              "each_slot_and_all_slots_reset_save_reopen_restore_exact": true,
+              "full_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "independent_integer_derivation": {
+                "all_records_and_directory_hashes_equal": true,
+                "cc1_targets": 144,
+                "gamma_curves": 84,
+                "gamma_ordinates": 10836,
+                "matrix_target_coefficients": 1728,
+                "residual_bytes": 7290,
+                "slots": 6
+              },
+              "other_slots_and_24_icons_preserved": true,
+              "pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+              "reset_bin_without_authoring_baseline_cannot_restore": true
+            }
+          }
+        },
+        "junit_identity_sha256": "96563c45655e2aae4d23cc985ab44f8ae866a1fb3ea3b3991f0b80f97703830f",
+        "local_app_execution": false,
+        "native": {
+          "macos": {
+            "distribution_checksums_verified": true,
+            "gui_checks": {
+              "bin_exported_and_reparsed": true,
+              "experimental_fit_scope_visible": true,
+              "experimental_joint_fit_completed": true,
+              "experimental_project_and_bin_roundtrip": true,
+              "failed_import_preserved_slot": true,
+              "full_recipe_and_residual_preserved": true,
+              "metadata_and_four_icons_updated": true,
+              "old_bin_rejected_without_mutation": true,
+              "project_saved_and_reopened": true,
+              "screenshot_saved": true,
+              "six_slots_visible": true,
+              "whole_recipe_reset_restore": true,
+              "window_created": true
+            },
+            "native_ci_dmg_evidence": {
+              "application_byte_exact": true,
+              "verified": true
+            },
+            "native_runtime_files": 211,
+            "qt_platform": "cocoa",
+            "screenshot_visual_review": {
+              "archive_member": "package/frozen/中文 self-test output/gui.png",
+              "observed": [
+                "six slots visible",
+                "four label views visible",
+                "complete recipe and residual counts visible",
+                "whole-recipe reset/recovery explanation visible",
+                "experimental unvalidated-model scope visible"
+              ],
+              "passed": true
+            },
+            "source_files": 142,
+            "source_manifest_sha256": "2d4459374143b2a4a46b5babacf92822924e2283344ad48406d9add3e057e629",
+            "test_files": [
+              "tests/test_bin_native_joint_fit.py",
+              "tests/test_recipe_studio_gui.py",
+              "tests/test_recipe_studio_model.py",
+              "tests/test_recipe_studio_project.py",
+              "tests/test_recipe_studio_publication.py"
+            ],
+            "tests": {
+              "errors": 0,
+              "failures": 0,
+              "skipped": 0,
+              "tests": 100
+            }
+          },
+          "windows": {
+            "distribution_checksums_verified": true,
+            "gui_checks": {
+              "bin_exported_and_reparsed": true,
+              "experimental_fit_scope_visible": true,
+              "experimental_joint_fit_completed": true,
+              "experimental_project_and_bin_roundtrip": true,
+              "failed_import_preserved_slot": true,
+              "full_recipe_and_residual_preserved": true,
+              "metadata_and_four_icons_updated": true,
+              "old_bin_rejected_without_mutation": true,
+              "project_saved_and_reopened": true,
+              "screenshot_saved": true,
+              "six_slots_visible": true,
+              "whole_recipe_reset_restore": true,
+              "window_created": true
+            },
+            "independent_pe_header_check": {
+              "all_machine_amd64": true,
+              "files": 216
+            },
+            "installed_screenshot_visual_review": {
+              "archive_member": "installer/installed-frozen/中文 self-test output/gui.png",
+              "passed": true
+            },
+            "native_ci_installer_evidence": {
+              "actual_uninstaller_process_waited": true,
+              "existing_destination_rejected": true,
+              "existing_installation_records_preserved": true,
+              "installed_file_count": 425,
+              "installed_payload_byte_exact": true,
+              "ok": true,
+              "registered_installation_elsewhere_rejected": true,
+              "registry_and_shortcuts_removed": true,
+              "uninstaller_sha256": "4b8ef1da19d0b4cab0ffc0c36e947ac0e26b8475a38f1ba843a892254ee2214d",
+              "user_file_preserved": true
+            },
+            "native_runtime_files": 216,
+            "qt_platform": "windows",
+            "screenshot_visual_review": {
+              "archive_member": "package/frozen/中文 self-test output/gui.png",
+              "observed": [
+                "six slots visible",
+                "four label views visible",
+                "complete recipe and residual counts visible",
+                "whole-recipe reset/recovery explanation visible",
+                "experimental unvalidated-model scope visible"
+              ],
+              "passed": true
+            },
+            "source_files": 142,
+            "source_manifest_sha256": "2d4459374143b2a4a46b5babacf92822924e2283344ad48406d9add3e057e629",
+            "test_files": [
+              "tests/test_bin_native_joint_fit.py",
+              "tests/test_recipe_studio_gui.py",
+              "tests/test_recipe_studio_model.py",
+              "tests/test_recipe_studio_project.py",
+              "tests/test_recipe_studio_publication.py"
+            ],
+            "tests": {
+              "errors": 0,
+              "failures": 0,
+              "skipped": 0,
+              "tests": 100
+            }
+          }
+        },
+        "nonblocking_difference": {
+          "details": [
+            {
+              "macos": 7.2884215639738346e-06,
+              "path": "/payload/slots/0/fit_report/fit/events/0/selected_objective",
+              "windows": 7.2884215639738295e-06
+            },
+            {
+              "macos": 7.667683338164451e-06,
+              "path": "/payload/slots/0/fit_report/fit/events/0/train_objective",
+              "windows": 7.667683338164433e-06
+            },
+            {
+              "macos": 7.2884215639738346e-06,
+              "path": "/payload/slots/0/fit_report/fit/events/1/selected_objective",
+              "windows": 7.2884215639738295e-06
+            },
+            {
+              "macos": 7.667683338164451e-06,
+              "path": "/payload/slots/0/fit_report/fit/events/1/train_objective",
+              "windows": 7.667683338164433e-06
+            },
+            {
+              "macos": 9.661144450034632e-07,
+              "path": "/payload/slots/0/fit_report/fit/events/2/selected_objective",
+              "windows": 9.661144450034615e-07
+            },
+            {
+              "macos": 1.2160077701310473e-06,
+              "path": "/payload/slots/0/fit_report/fit/events/2/train_objective",
+              "windows": 1.2160077701310422e-06
+            },
+            {
+              "macos": 2.9780632176614932e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/3/selected_objective",
+              "windows": 2.978063217661367e-09
+            },
+            {
+              "macos": 2.706245544866798e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/3/train_objective",
+              "windows": 2.706245544866746e-09
+            },
+            {
+              "macos": 2.9780632176614932e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/4/selected_objective",
+              "windows": 2.978063217661367e-09
+            },
+            {
+              "macos": 2.706245544866798e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/4/train_objective",
+              "windows": 2.706245544866746e-09
+            },
+            {
+              "macos": 2.9780632176614932e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/5/selected_objective",
+              "windows": 2.978063217661367e-09
+            },
+            {
+              "macos": 2.706245544866798e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/5/train_objective",
+              "windows": 2.706245544866746e-09
+            },
+            {
+              "macos": 2.9780632176614932e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/6/selected_objective",
+              "windows": 2.978063217661367e-09
+            },
+            {
+              "macos": 2.706245544866798e-09,
+              "path": "/payload/slots/0/fit_report/fit/events/6/train_objective",
+              "windows": 2.706245544866746e-09
+            },
+            {
+              "macos": 2.4071616583558693e-33,
+              "path": "/payload/slots/0/fit_report/fit/events/7/selected_objective",
+              "windows": 2.65743224227494e-33
+            },
+            {
+              "macos": 3.0300561148565994e-33,
+              "path": "/payload/slots/0/fit_report/fit/events/7/train_objective",
+              "windows": 2.7660949400649523e-33
+            },
+            {
+              "macos": 7.2884215639738346e-06,
+              "path": "/payload/slots/0/fit_report/fit/initial_selection_objective",
+              "windows": 7.2884215639738295e-06
+            },
+            {
+              "macos": 7.667683338164451e-06,
+              "path": "/payload/slots/0/fit_report/fit/initial_train_objective",
+              "windows": 7.667683338164433e-06
+            },
+            {
+              "macos": "ed84e850f66990020109e3da65fe45c0dbd4298cd93483e573b1e7c3b9f105d4",
+              "path": "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+              "windows": "2d227aa1bdbef6be0af06f1b5b416900fc37046d4df63db99ebdec4b0e660e0a"
+            },
+            {
+              "macos": "9c1bc9d346174ba8003d12e0467f1aa542d3120b8bba6d9b0b7f7ff6db6d8c44",
+              "path": "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+              "windows": "5f9707a2fe19d33c9765d9065d2f139df3e3c2310b2e8d2c4e299ba6b539a482"
+            },
+            {
+              "macos": "7af1f14df6258d54cc7781c12b3490dfe1b930f6cc7ea92c1b06f74131e08f25",
+              "path": "/payload/slots/0/fit_report/fit/samples_sha256/train",
+              "windows": "7ce64aaa28485a3d3ecac98e5d75f2e2a8901188158d99a2558470cb97a34bbc"
+            },
+            {
+              "macos": 2.4071616583558693e-33,
+              "path": "/payload/slots/0/fit_report/fit/selected_selection_objective",
+              "windows": 2.65743224227494e-33
+            },
+            {
+              "macos": 3.0300561148565994e-33,
+              "path": "/payload/slots/0/fit_report/fit/selected_train_objective",
+              "windows": 2.7660949400649523e-33
+            },
+            {
+              "macos": 0.0025920928074096654,
+              "path": "/payload/slots/0/fit_report/initial_holdout_metrics/rgb_rmse",
+              "windows": 0.002592092807409666
+            },
+            {
+              "macos": 1.6737348562575562e-17,
+              "path": "/payload/slots/0/fit_report/metrics/rgb_mae",
+              "windows": 1.434383292076345e-17
+            },
+            {
+              "macos": 4.268023883456768e-15,
+              "path": "/payload/slots/0/fit_report/metrics/rgb_mae_8bit",
+              "windows": 3.6576773947946796e-15
+            },
+            {
+              "macos": 4.258549219022004e-17,
+              "path": "/payload/slots/0/fit_report/metrics/rgb_rmse",
+              "windows": 3.895853871784459e-17
+            },
+            {
+              "macos": 1.6737348562575562e-17,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae",
+              "windows": 1.434383292076345e-17
+            },
+            {
+              "macos": 4.268023883456768e-15,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae_8bit",
+              "windows": 3.6576773947946796e-15
+            },
+            {
+              "macos": 4.258549219022004e-17,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_rmse",
+              "windows": 3.895853871784459e-17
+            },
+            {
+              "macos": 2.417770844642675e-17,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae",
+              "windows": 2.584015177757119e-17
+            },
+            {
+              "macos": 6.165315653838821e-15,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae_8bit",
+              "windows": 6.589238703280653e-15
+            },
+            {
+              "macos": 4.90628337782875e-17,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_rmse",
+              "windows": 5.1550288479066145e-17
+            },
+            {
+              "macos": 2.7660707925536432e-17,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae",
+              "windows": 2.474691458698164e-17
+            },
+            {
+              "macos": 7.05348052101179e-15,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae_8bit",
+              "windows": 6.310463219680318e-15
+            },
+            {
+              "macos": 5.504594548971431e-17,
+              "path": "/payload/slots/0/fit_report/metrics_by_split/train/rgb_rmse",
+              "windows": 5.259367775754946e-17
+            },
+            {
+              "macos": "0fd5c6a5b82dceb96b0b4bcf0cb49fbbd55889a630172abdf1e72f5744b7b045",
+              "path": "/sha256",
+              "windows": "ca5afbe4f5fde8744f0c79765d23cc1a8d2c6103ba4081135623a76ba8893a71"
+            }
+          ],
+          "float_fields": 33,
+          "interpretation": "Do not claim byte-identical experimental report JSON or cross-OS floating sample arrays; sampled numerical statistics differ and remain model-only experimental evidence.",
+          "maximum_absolute_float_difference": 7.430173013314723e-16,
+          "sample_digest_fields": 3,
+          "scope": "experimental project fit-report metadata only; portable recipe integers, residuals, icons and experimental BIN are byte-identical",
+          "source_cube_and_model_bytes_equal": true,
+          "windows_portable_and_installed_project_exact": true
+        },
+        "ok": true,
+        "physical_sd_io": false,
+        "publication_performed": false,
+        "reviewed_source_closure_matches_frozen_commit": true,
+        "reviewer": "runtime_270_audit",
+        "schema": "a7cr-runtime-270-studio-native-review/1",
+        "scope": {
+          "execution_evidence": "Reviewed native CI Cocoa/Windows GUI and installed Windows execution records, plus their actual output artifacts and screenshots. Applications were not independently executed by this reviewer.",
+          "fitting": "Synthetic/user-experimental model path only; validated A7CR response model remains unavailable.",
+          "hardware": "No camera, ISP latch, capture output or calibrated colour accuracy acceptance.",
+          "local_byte_validation": "Actual downloaded archives, complete checksums, Windows portable files, Git source closure, direct binary numeric re-derivation, every-slot and combined reset/save/reopen/restore"
+        },
+        "signing_status": {
+          "apple_notarized": false,
+          "macos_developer_id": false,
+          "windows_authenticode": false
+        },
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "source_modified_by_reviewer": false,
+        "status": "passed_native_software_artifacts"
+      }
+    },
+    "format_270_audit": {
+      "path": "docs/validation/recipe-studio/2.0.0-rc1/format-studio-native-791.json",
+      "sha256": "4924a6114f21e76c9e123434dc7c99cc48328b3f015e0eb7ba59cb96c491be4a",
+      "record": {
+        "schema": "a7cr-recipe-studio-format-review/1",
+        "reviewer": "format_270_audit",
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "source_tree": "48fa93a261c65a335bf30c706357e4465fce9c88",
+        "build_run_id": 49519706230,
+        "ok": true,
+        "artifacts": {
+          "macos": {
+            "id": 16869055910,
+            "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+            "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+          },
+          "windows": {
+            "id": 16868448213,
+            "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+            "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+          }
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "scope": "Independent archive/hash/source/JUnit review and pure-data replay; native launch, DMG mounting and installer execution evidence was inspected, not repeated by this reviewer.",
+        "application_executed_by_this_reviewer": false,
+        "dmg_mounted_by_this_reviewer": false,
+        "source_edits": false,
+        "source_closure": {
+          "files": 142,
+          "test_files": [
+            "tests/test_bin_native_joint_fit.py",
+            "tests/test_recipe_studio_gui.py",
+            "tests/test_recipe_studio_model.py",
+            "tests/test_recipe_studio_project.py",
+            "tests/test_recipe_studio_publication.py"
+          ]
+        },
+        "platforms": {
+          "macos": {
+            "raw_archive_bytes": 66237911,
+            "raw_archive_sha256": "36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b",
+            "archive_member_sha256": {
+              "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip": "73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a",
+              "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg": "c4bbc78337b44f18940b80e95e51a9d97fe6445a8e678997b0d32c92739f012b",
+              "A7CR-Recipe-Studio-2.0.0-rc1-source.zip": "9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7",
+              "RECIPE-STUDIO-USAGE.zh-CN.txt": "75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9"
+            },
+            "github_job_id": 152455650342,
+            "source_files_verified": 142,
+            "junit": {
+              "tests": 100,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "test_cases_by_module": {
+              "tests.test_bin_native_joint_fit": 34,
+              "tests.test_recipe_studio_gui": 7,
+              "tests.test_recipe_studio_model": 16,
+              "tests.test_recipe_studio_project": 17,
+              "tests.test_recipe_studio_publication.TestPublicationPayload": 26
+            },
+            "source_zip_sha256": "9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7",
+            "validation_zip_sha256": "73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a",
+            "dmg_verified_by_native_ci": true,
+            "local_dmg_execution_not_repeated": true
+          },
+          "windows": {
+            "raw_archive_bytes": 166052257,
+            "raw_archive_sha256": "a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5",
+            "archive_member_sha256": {
+              "A7CR-Recipe-Studio-2.0.0-rc1-source.zip": "86368541f93085ee1340cc65c1bf0cdba030cba054f7fe82cd94e0bb3c3d60b6",
+              "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip": "1d27a2eaeeb10898cc191503418ee8be9beff2681781169bc651504b821cb5d0",
+              "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe": "a408be5a8e0c5639e3a10c289da3e2894e9141cef3d3341783a10ff0fe6dc3fd",
+              "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip": "de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6",
+              "RECIPE-STUDIO-USAGE.zh-CN.txt": "75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9"
+            },
+            "github_job_id": 152455650838,
+            "source_files_verified": 142,
+            "junit": {
+              "tests": 100,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "test_cases_by_module": {
+              "tests.test_bin_native_joint_fit": 34,
+              "tests.test_recipe_studio_gui": 7,
+              "tests.test_recipe_studio_model": 16,
+              "tests.test_recipe_studio_project": 17,
+              "tests.test_recipe_studio_publication.TestPublicationPayload": 26
+            },
+            "source_zip_sha256": "86368541f93085ee1340cc65c1bf0cdba030cba054f7fe82cd94e0bb3c3d60b6",
+            "validation_zip_sha256": "de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6",
+            "portable_files_verified": 425,
+            "portable_amd64_binaries_verified": 216,
+            "installer_evidence_verified": true
+          }
+        },
+        "outputs": {
+          "macos:package/frozen": {
+            "bin_sha256": {
+              "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+              "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+            },
+            "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+            "active_mask": 63,
+            "reset_mask": 62,
+            "native_parameters_per_slot": {
+              "gamma": 1806,
+              "matrix": 288,
+              "cc1": 24
+            },
+            "native_numeric_fidelity_all_six": true,
+            "icons_verified": 24,
+            "whole_recipe_reset_restore": true,
+            "reset_bin_cannot_recover_missing_baseline": true,
+            "independent_cp_numerics": true,
+            "native_gui_checks": 13,
+            "four_view_icons_match_generated_slot_codes": true
+          },
+          "windows:package/frozen": {
+            "bin_sha256": {
+              "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+              "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+            },
+            "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+            "active_mask": 63,
+            "reset_mask": 62,
+            "native_parameters_per_slot": {
+              "gamma": 1806,
+              "matrix": 288,
+              "cc1": 24
+            },
+            "native_numeric_fidelity_all_six": true,
+            "icons_verified": 24,
+            "whole_recipe_reset_restore": true,
+            "reset_bin_cannot_recover_missing_baseline": true,
+            "independent_cp_numerics": true,
+            "native_gui_checks": 13,
+            "four_view_icons_match_generated_slot_codes": true
+          },
+          "windows:installer/installed-frozen": {
+            "bin_sha256": {
+              "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+              "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+              "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+            },
+            "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+            "active_mask": 63,
+            "reset_mask": 62,
+            "native_parameters_per_slot": {
+              "gamma": 1806,
+              "matrix": 288,
+              "cc1": 24
+            },
+            "native_numeric_fidelity_all_six": true,
+            "icons_verified": 24,
+            "whole_recipe_reset_restore": true,
+            "reset_bin_cannot_recover_missing_baseline": true,
+            "independent_cp_numerics": true,
+            "native_gui_checks": 13,
+            "four_view_icons_match_generated_slot_codes": true
+          }
+        },
+        "limits": [
+          "This review is offline software and data fidelity acceptance; no camera, sensor or ISP color-accuracy acceptance.",
+          "The actual native GUI fixture changes all four stages in slot 1 and retains complete reference recipes in slots 2–6; additional six-distinct-recipe replay is pure source/data execution.",
+          "Experimental joint fitting uses a synthetic supplied response model; its model prediction and cross-platform floating-point report bytes are not certified camera color accuracy.",
+          "macOS is Apple Silicon arm64 only; Windows is native x64. Mac Intel is not built or reviewed.",
+          "macOS is ad-hoc signed without Developer ID or notarization; Windows is unsigned. Hardware acceptance remains pending.",
+          "A RESET BIN omits its native baseline. Full restore requires the saved project or complete original recipe/BIN.",
+          "This reviewer did not execute packaged applications or mount the DMG; the linked native CI evidence and separate packaging review cover those actions."
+        ],
+        "cross_platform_bin_and_cp_byte_exact": true,
+        "independent_cp_source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+        "independent_six_distinct_recipe_replay": {
+          "ok": true,
+          "native_bin_sha256": "7d748049ec8f631160ef51a4e47515e83f03d90995c0d9c6decc63f38c63f527",
+          "cp_pack_sha256": "e3d10bbbf144f03565fe4fcf96b82f4c783ab34e7351304cddcc28f4afc1451a",
+          "reset_restore_all_six": true
+        },
+        "experimental_project_json_differences": {
+          "windows:package/frozen": [
+            "/payload/slots/0/fit_report/fit/events/0/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/0/train_objective",
+            "/payload/slots/0/fit_report/fit/events/1/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/1/train_objective",
+            "/payload/slots/0/fit_report/fit/events/2/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/2/train_objective",
+            "/payload/slots/0/fit_report/fit/events/3/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/3/train_objective",
+            "/payload/slots/0/fit_report/fit/events/4/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/4/train_objective",
+            "/payload/slots/0/fit_report/fit/events/5/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/5/train_objective",
+            "/payload/slots/0/fit_report/fit/events/6/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/6/train_objective",
+            "/payload/slots/0/fit_report/fit/events/7/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/7/train_objective",
+            "/payload/slots/0/fit_report/fit/initial_selection_objective",
+            "/payload/slots/0/fit_report/fit/initial_train_objective",
+            "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+            "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+            "/payload/slots/0/fit_report/fit/samples_sha256/train",
+            "/payload/slots/0/fit_report/fit/selected_selection_objective",
+            "/payload/slots/0/fit_report/fit/selected_train_objective",
+            "/payload/slots/0/fit_report/initial_holdout_metrics/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics/rgb_mae",
+            "/payload/slots/0/fit_report/metrics/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae",
+            "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae",
+            "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae",
+            "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics_by_split/train/rgb_rmse",
+            "/sha256"
+          ],
+          "windows:installer/installed-frozen": [
+            "/payload/slots/0/fit_report/fit/events/0/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/0/train_objective",
+            "/payload/slots/0/fit_report/fit/events/1/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/1/train_objective",
+            "/payload/slots/0/fit_report/fit/events/2/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/2/train_objective",
+            "/payload/slots/0/fit_report/fit/events/3/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/3/train_objective",
+            "/payload/slots/0/fit_report/fit/events/4/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/4/train_objective",
+            "/payload/slots/0/fit_report/fit/events/5/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/5/train_objective",
+            "/payload/slots/0/fit_report/fit/events/6/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/6/train_objective",
+            "/payload/slots/0/fit_report/fit/events/7/selected_objective",
+            "/payload/slots/0/fit_report/fit/events/7/train_objective",
+            "/payload/slots/0/fit_report/fit/initial_selection_objective",
+            "/payload/slots/0/fit_report/fit/initial_train_objective",
+            "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+            "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+            "/payload/slots/0/fit_report/fit/samples_sha256/train",
+            "/payload/slots/0/fit_report/fit/selected_selection_objective",
+            "/payload/slots/0/fit_report/fit/selected_train_objective",
+            "/payload/slots/0/fit_report/initial_holdout_metrics/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics/rgb_mae",
+            "/payload/slots/0/fit_report/metrics/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae",
+            "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics_by_split/holdout/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae",
+            "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics_by_split/selection/rgb_rmse",
+            "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae",
+            "/payload/slots/0/fit_report/metrics_by_split/train/rgb_mae_8bit",
+            "/payload/slots/0/fit_report/metrics_by_split/train/rgb_rmse",
+            "/sha256"
+          ]
+        },
+        "experimental_project_difference_summary": {
+          "windows:package/frozen": {
+            "float_fields": 33,
+            "maximum_absolute_float_difference": 7.430173013314723e-16,
+            "digest_fields": [
+              "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+              "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+              "/payload/slots/0/fit_report/fit/samples_sha256/train",
+              "/sha256"
+            ],
+            "recipe_and_residual_and_icons_unchanged": true
+          },
+          "windows:installer/installed-frozen": {
+            "float_fields": 33,
+            "maximum_absolute_float_difference": 7.430173013314723e-16,
+            "digest_fields": [
+              "/payload/slots/0/fit_report/fit/samples_sha256/holdout",
+              "/payload/slots/0/fit_report/fit/samples_sha256/selection",
+              "/payload/slots/0/fit_report/fit/samples_sha256/train",
+              "/sha256"
+            ],
+            "recipe_and_residual_and_icons_unchanged": true
+          }
+        }
+      }
+    }
+  },
+  "native": {
+    "macos": {
+      "tests": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_files": [
+        "tests/test_bin_native_joint_fit.py",
+        "tests/test_recipe_studio_gui.py",
+        "tests/test_recipe_studio_model.py",
+        "tests/test_recipe_studio_project.py",
+        "tests/test_recipe_studio_publication.py"
+      ],
+      "payload_verification": {
+        "independently_reparsed": true,
+        "bin_version": 9,
+        "native_contract": 4,
+        "target_firmware": "2.70",
+        "sha256": {
+          "project.a7crrecipe": "c3d30a528682c115c1e1307fd458fa06f445eeaae597a370d12860d6852af1b5",
+          "reset-project.a7crrecipe": "a47e4f80f42f31064157a44c1a4d1fd4d382c06d11eb2de607c858fa22598b52",
+          "experimental-project.a7crrecipe": "89070ae400cd4483030a63c6db0f9305f6ad9b033855e5dac4fe5f183b5c18b8",
+          "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+        },
+        "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "project_roundtrip_byte_exact": true,
+        "whole_recipe_reset_restore": true,
+        "experimental_project_roundtrip_byte_exact": true,
+        "actual_camera_accuracy_verified": false
+      },
+      "package": {
+        "ok": true,
+        "version": "2.0.0-rc1",
+        "platform": "macOS-arm64",
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "source_dirty": false,
+        "native_runtime_files": 211,
+        "frozen_workflow": {
+          "ok": true,
+          "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+          "gui_checks": {
+            "bin_exported_and_reparsed": true,
+            "experimental_fit_scope_visible": true,
+            "experimental_joint_fit_completed": true,
+            "experimental_project_and_bin_roundtrip": true,
+            "failed_import_preserved_slot": true,
+            "full_recipe_and_residual_preserved": true,
+            "metadata_and_four_icons_updated": true,
+            "old_bin_rejected_without_mutation": true,
+            "project_saved_and_reopened": true,
+            "screenshot_saved": true,
+            "six_slots_visible": true,
+            "whole_recipe_reset_restore": true,
+            "window_created": true
+          },
+          "frozen": true,
+          "build_info": {
+            "app_version": "2.0.0-rc1",
+            "bin_version": 9,
+            "camera_io": false,
+            "native_contract": 4,
+            "platform": "macOS-arm64",
+            "python": "3.12.10",
+            "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+            "source_dirty": false,
+            "target_firmware": "2.70"
+          },
+          "qt_platform": "cocoa",
+          "screenshot_dimensions": [
+            1024,
+            720
+          ],
+          "existing_output_preserved": true,
+          "existing_output_exit_code": 2,
+          "empty_cwd_and_clean_environment": true,
+          "camera_io": false,
+          "hardware_acceptance": "pending",
+          "bin_version": 9,
+          "native_contract": 4,
+          "target_firmware": "2.70",
+          "export_bytes": 190684,
+          "export_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "native_active_mask": 63,
+          "reset_sha256": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "compiled_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+          "experimental_bin_sha256": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+          "experimental_project_roundtrip_byte_exact": true,
+          "project_roundtrip_byte_exact": true,
+          "whole_recipe_reset_restore": true,
+          "camera_accuracy_verified": false
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "developer_id_signed": false,
+        "apple_notarized": false,
+        "authenticode_signed": false,
+        "dmg_verified": true,
+        "dmg_application_byte_exact": true
+      },
+      "frozen": {
+        "ok": true,
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "gui_checks": {
+          "bin_exported_and_reparsed": true,
+          "experimental_fit_scope_visible": true,
+          "experimental_joint_fit_completed": true,
+          "experimental_project_and_bin_roundtrip": true,
+          "failed_import_preserved_slot": true,
+          "full_recipe_and_residual_preserved": true,
+          "metadata_and_four_icons_updated": true,
+          "old_bin_rejected_without_mutation": true,
+          "project_saved_and_reopened": true,
+          "screenshot_saved": true,
+          "six_slots_visible": true,
+          "whole_recipe_reset_restore": true,
+          "window_created": true
+        },
+        "frozen": true,
+        "build_info": {
+          "app_version": "2.0.0-rc1",
+          "bin_version": 9,
+          "camera_io": false,
+          "native_contract": 4,
+          "platform": "macOS-arm64",
+          "python": "3.12.10",
+          "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+          "source_dirty": false,
+          "target_firmware": "2.70"
+        },
+        "qt_platform": "cocoa",
+        "screenshot_dimensions": [
+          1024,
+          720
+        ],
+        "existing_output_preserved": true,
+        "existing_output_exit_code": 2,
+        "empty_cwd_and_clean_environment": true,
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "bin_version": 9,
+        "native_contract": 4,
+        "target_firmware": "2.70",
+        "export_bytes": 190684,
+        "export_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "native_active_mask": 63,
+        "reset_sha256": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+        "restored_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "compiled_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "experimental_bin_sha256": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+        "experimental_project_roundtrip_byte_exact": true,
+        "project_roundtrip_byte_exact": true,
+        "whole_recipe_reset_restore": true,
+        "camera_accuracy_verified": false
+      }
+    },
+    "windows": {
+      "tests": {
+        "tests": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_files": [
+        "tests/test_bin_native_joint_fit.py",
+        "tests/test_recipe_studio_gui.py",
+        "tests/test_recipe_studio_model.py",
+        "tests/test_recipe_studio_project.py",
+        "tests/test_recipe_studio_publication.py"
+      ],
+      "payload_verification": {
+        "independently_reparsed": true,
+        "bin_version": 9,
+        "native_contract": 4,
+        "target_firmware": "2.70",
+        "sha256": {
+          "project.a7crrecipe": "c3d30a528682c115c1e1307fd458fa06f445eeaae597a370d12860d6852af1b5",
+          "reset-project.a7crrecipe": "a47e4f80f42f31064157a44c1a4d1fd4d382c06d11eb2de607c858fa22598b52",
+          "experimental-project.a7crrecipe": "9f13b27e7b1e167db7c457757713a05b3317449b84049dcdfcb16d92adcc3b49",
+          "A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "reset-A7CR6.BIN": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored-A7CR6.BIN": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "experimental-A7CR6.BIN": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7"
+        },
+        "cp_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "project_roundtrip_byte_exact": true,
+        "whole_recipe_reset_restore": true,
+        "experimental_project_roundtrip_byte_exact": true,
+        "actual_camera_accuracy_verified": false
+      },
+      "package": {
+        "ok": true,
+        "version": "2.0.0-rc1",
+        "platform": "Windows-x64",
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "source_dirty": false,
+        "native_runtime_files": 216,
+        "frozen_workflow": {
+          "ok": true,
+          "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+          "gui_checks": {
+            "bin_exported_and_reparsed": true,
+            "experimental_fit_scope_visible": true,
+            "experimental_joint_fit_completed": true,
+            "experimental_project_and_bin_roundtrip": true,
+            "failed_import_preserved_slot": true,
+            "full_recipe_and_residual_preserved": true,
+            "metadata_and_four_icons_updated": true,
+            "old_bin_rejected_without_mutation": true,
+            "project_saved_and_reopened": true,
+            "screenshot_saved": true,
+            "six_slots_visible": true,
+            "whole_recipe_reset_restore": true,
+            "window_created": true
+          },
+          "frozen": true,
+          "build_info": {
+            "app_version": "2.0.0-rc1",
+            "bin_version": 9,
+            "camera_io": false,
+            "native_contract": 4,
+            "platform": "Windows-x64",
+            "python": "3.12.10",
+            "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+            "source_dirty": false,
+            "target_firmware": "2.70"
+          },
+          "qt_platform": "windows",
+          "screenshot_dimensions": [
+            1028,
+            749
+          ],
+          "existing_output_preserved": true,
+          "existing_output_exit_code": 2,
+          "empty_cwd_and_clean_environment": true,
+          "camera_io": false,
+          "hardware_acceptance": "pending",
+          "bin_version": 9,
+          "native_contract": 4,
+          "target_firmware": "2.70",
+          "export_bytes": 190684,
+          "export_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "native_active_mask": 63,
+          "reset_sha256": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+          "restored_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+          "compiled_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+          "experimental_bin_sha256": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+          "experimental_project_roundtrip_byte_exact": true,
+          "project_roundtrip_byte_exact": true,
+          "whole_recipe_reset_restore": true,
+          "camera_accuracy_verified": false
+        },
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "developer_id_signed": false,
+        "apple_notarized": false,
+        "authenticode_signed": false,
+        "dmg_verified": false,
+        "dmg_application_byte_exact": false,
+        "windows_identity": {
+          "file_version": "2.0.0-rc1",
+          "product_name": "A7CR Recipe Studio",
+          "authenticode_status": "NotSigned",
+          "signer_present": false,
+          "powershell_version": "5.1.20348.5773",
+          "powershell_home": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+          "security_manifest": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+          "security_module_name": "Microsoft.PowerShell.Security",
+          "security_module_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+          "module_path": "C:\\Users\\runneradmin\\Documents\\WindowsPowerShell\\Modules;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\",
+          "process_execution_policy": "Bypass",
+          "effective_execution_policy": "Bypass"
+        }
+      },
+      "frozen": {
+        "ok": true,
+        "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+        "gui_checks": {
+          "bin_exported_and_reparsed": true,
+          "experimental_fit_scope_visible": true,
+          "experimental_joint_fit_completed": true,
+          "experimental_project_and_bin_roundtrip": true,
+          "failed_import_preserved_slot": true,
+          "full_recipe_and_residual_preserved": true,
+          "metadata_and_four_icons_updated": true,
+          "old_bin_rejected_without_mutation": true,
+          "project_saved_and_reopened": true,
+          "screenshot_saved": true,
+          "six_slots_visible": true,
+          "whole_recipe_reset_restore": true,
+          "window_created": true
+        },
+        "frozen": true,
+        "build_info": {
+          "app_version": "2.0.0-rc1",
+          "bin_version": 9,
+          "camera_io": false,
+          "native_contract": 4,
+          "platform": "Windows-x64",
+          "python": "3.12.10",
+          "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+          "source_dirty": false,
+          "target_firmware": "2.70"
+        },
+        "qt_platform": "windows",
+        "screenshot_dimensions": [
+          1028,
+          749
+        ],
+        "existing_output_preserved": true,
+        "existing_output_exit_code": 2,
+        "empty_cwd_and_clean_environment": true,
+        "camera_io": false,
+        "hardware_acceptance": "pending",
+        "bin_version": 9,
+        "native_contract": 4,
+        "target_firmware": "2.70",
+        "export_bytes": 190684,
+        "export_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "native_active_mask": 63,
+        "reset_sha256": "cd77bff58fb23b41b680c355c177dbb87ad31d1ba0cd302eaae3ed70d2294a6f",
+        "restored_sha256": "81c1dcf25b6690580c35b27c68c4da81efebc824ddfba303b715e05a7d446aca",
+        "compiled_pack_sha256": "dfd7bcaea8d5bd3487d596941cce2e4f19e9af30f21a8898f35381ca39c88532",
+        "experimental_bin_sha256": "3080d9bd7a47c56c56e8e9a23e7d75f8a1c38277da2bb9b41c843eb6fe37a5d7",
+        "experimental_project_roundtrip_byte_exact": true,
+        "project_roundtrip_byte_exact": true,
+        "whole_recipe_reset_restore": true,
+        "camera_accuracy_verified": false
+      }
+    }
+  },
+  "previous_releases": {
+    "482722292": {
+      "id": 482722292,
+      "tag_name": "bin-studio-v1.1.0-rc3",
+      "tag_object": {
+        "sha": "c5f7a6005c05de6b303a0288039f427de999debb",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/c5f7a6005c05de6b303a0288039f427de999debb"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 883472403,
+          "name": "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-Setup.exe",
+          "size": 71035315,
+          "digest": "sha256:e95c29810321e63d9b0e6410f68f7c18127365963088dc598a27b2b6e2636b2e",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472404,
+          "name": "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-validation.zip",
+          "size": 661123,
+          "digest": "sha256:7d7df7cb4fa5b270bf9d7c11d5d506528f83f990fd4cf1734b2ea259e7d4398c",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472406,
+          "name": "A7CR-BIN-Studio-1.1.0-rc3-macOS-arm64-validation.zip",
+          "size": 462717,
+          "digest": "sha256:82a80872fa54d8c69f31468a1f826ac73464c438454efe6990606c1dee347330",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472407,
+          "name": "A7CR-BIN-Studio-1.1.0-rc3-macOS-arm64.dmg",
+          "size": 65568506,
+          "digest": "sha256:adfb414c3ebd81b2437c86106e411de1a2166550bd89346ce4d3f8364d5cfe36",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472409,
+          "name": "A7CR-BIN-Studio-1.1.0-rc3-Windows-x64-portable.zip",
+          "size": 94418706,
+          "digest": "sha256:818995ae9263200d75342091b96df3e5598962ec3cd34ea4974757a1e5f45980",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472450,
+          "name": "A7CR-BIN-Studio-1.1.0-rc3-source.zip",
+          "size": 890204,
+          "digest": "sha256:7eb75963097c8b9d53b5faf2543dfe57dfef46f03e8920ece4056c2b2a3b40c8",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472458,
+          "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+          "size": 16569,
+          "digest": "sha256:77945294dd7f26c08b6422e0724c179ffcf9c5f1e74cd11522523df134e45ed0",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472495,
+          "name": "PUBLICATION.json",
+          "size": 57878,
+          "digest": "sha256:b193fe96d9ed52cac5a15942f5f37841a26c3f54fabd9a3b42c49abcf94ad534",
+          "state": "uploaded"
+        },
+        {
+          "id": 883472498,
+          "name": "SHA256SUMS.txt",
+          "size": 856,
+          "digest": "sha256:b48e9b7c55b0ee0b7a6ad65e6d793774cd2883b870d099b734a553909a4cf6fa",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "482632896": {
+      "id": 482632896,
+      "tag_name": "bin-studio-v1.1.0-rc2",
+      "tag_object": {
+        "sha": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/c21612d2ae7ed441e5e0d37527bc68a89877c8b6"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 883072505,
+          "name": "A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64-validation.zip",
+          "size": 402852,
+          "digest": "sha256:90d456259f9ed99eef21c8a9bb2fb45d0abbbf90f7029ba92a823e43f02cf8fe",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072509,
+          "name": "A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64.dmg",
+          "size": 65435579,
+          "digest": "sha256:cfa0d7e21a6908eea42bf21b04a5dacef3294d11e4bf1104086b2f11546f9f39",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072510,
+          "name": "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-validation.zip",
+          "size": 552359,
+          "digest": "sha256:de15defdfb7c74ad5c1a64a892b0591e5d75f99913b6338e677a75798e63edaa",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072511,
+          "name": "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-portable.zip",
+          "size": 94390239,
+          "digest": "sha256:9b1bd948f6218d227a033f8a78b6bbc4ddbbf1a55451ac66d180185eb276e8d5",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072512,
+          "name": "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-Setup.exe",
+          "size": 71008173,
+          "digest": "sha256:b743cc5dd6207dee26093f1e4a71e87b1feed052a8b43582a51abb50f0e13218",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072543,
+          "name": "A7CR-BIN-Studio-1.1.0-rc2-source.zip",
+          "size": 753083,
+          "digest": "sha256:a3ce122cdb7f4d45b73565e06b53bc1d5441a3020e66759ba69cb4da204a300a",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072547,
+          "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+          "size": 14425,
+          "digest": "sha256:aee131462e3e29af0e7c0bb0b1be7bdd149ca35154c4418fb3bd5929723c252d",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072600,
+          "name": "PUBLICATION.json",
+          "size": 42649,
+          "digest": "sha256:51bb05295717dfbcbf6aab97b7c663b0b3800ee930f169dada1f3aa54811479c",
+          "state": "uploaded"
+        },
+        {
+          "id": 883072601,
+          "name": "SHA256SUMS.txt",
+          "size": 856,
+          "digest": "sha256:c0af353d68c7c0e58c56e14fab872919feef36be295c0fcacff53d7d5b67ec28",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "479178634": {
+      "id": 479178634,
+      "tag_name": "bin-studio-v1.1.0-rc1",
+      "tag_object": {
+        "sha": "c9b0e8baebdc907a60d23b97a59d4b7501f0ce97",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/c9b0e8baebdc907a60d23b97a59d4b7501f0ce97"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 868681984,
+          "name": "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64-validation.zip",
+          "size": 314570,
+          "digest": "sha256:094a3b882c7826760db08ee66f36b38a6be6d93525f17d2f2c4adbbb9e958be6",
+          "state": "uploaded"
+        },
+        {
+          "id": 868681986,
+          "name": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-Setup.exe",
+          "size": 70978057,
+          "digest": "sha256:468edf7f248f3af6762b255ad6e602007b71b307172ed57b69fe94960415dbcb",
+          "state": "uploaded"
+        },
+        {
+          "id": 868681987,
+          "name": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-validation.zip",
+          "size": 369542,
+          "digest": "sha256:bc0eba3b7fbf16f047c3901dcd495989de2ed905d4760528dfc8991e10844be7",
+          "state": "uploaded"
+        },
+        {
+          "id": 868681988,
+          "name": "A7CR-BIN-Studio-1.1.0-rc1-macOS-arm64.dmg",
+          "size": 65239662,
+          "digest": "sha256:19e2f93400a048f60971d563644041ad823cec03d21a7f998e339ae5809f7000",
+          "state": "uploaded"
+        },
+        {
+          "id": 868681989,
+          "name": "A7CR-BIN-Studio-1.1.0-rc1-Windows-x64-portable.zip",
+          "size": 94359360,
+          "digest": "sha256:f2e64af9d7879f5182170b6a1b9d25e9d57d5ca1d355f7cce805775485e3f1f2",
+          "state": "uploaded"
+        },
+        {
+          "id": 868682016,
+          "name": "A7CR-BIN-Studio-1.1.0-rc1-source.zip",
+          "size": 483900,
+          "digest": "sha256:a81de4d750fad868969a2cafab11d08a98829b4fb5a580dca27e1182757b1a6f",
+          "state": "uploaded"
+        },
+        {
+          "id": 868682018,
+          "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+          "size": 13030,
+          "digest": "sha256:fe1f6b80cf569b4dbf3881f88cdfd32f7a8831ab12a8a6f9716ba0869fb18320",
+          "state": "uploaded"
+        },
+        {
+          "id": 868682046,
+          "name": "PUBLICATION.json",
+          "size": 53820,
+          "digest": "sha256:7bb61957d0f9859bfe8b0557a1df18cb92486850958c9c5ccce03d6212cd81a4",
+          "state": "uploaded"
+        },
+        {
+          "id": 868682047,
+          "name": "SHA256SUMS.txt",
+          "size": 856,
+          "digest": "sha256:fa93b324d15cf578377edc07c4bf6c969c60e96567652c1f5e338be872dc0dc1",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "474799881": {
+      "id": 474799881,
+      "tag_name": "firmware-v2.53",
+      "tag_object": {
+        "sha": "385140ffe2aaa72814f77495a37a85f32e3131c4",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/385140ffe2aaa72814f77495a37a85f32e3131c4"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 854193469,
+          "name": "A7CR-2.53-SD-companion.zip",
+          "size": 51904,
+          "digest": "sha256:ab2534ba4cafe2efecbfe1bba105fc1791c9d3ee848a048b7885b19a7797ae7b",
+          "state": "uploaded"
+        },
+        {
+          "id": 854193496,
+          "name": "A7CR-2.53-research.zip",
+          "size": 2252664,
+          "digest": "sha256:b5c8257413f72bda3c2b171213d86e0d44f4095919cfe46fbe095cc60b2b693d",
+          "state": "uploaded"
+        },
+        {
+          "id": 854193538,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 854193561,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:27b037f52d113d32f23a397dbaf7f063a4fbde7f79c781f73b4582021e22dadd",
+          "state": "uploaded"
+        },
+        {
+          "id": 854195317,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 28606,
+          "digest": "sha256:60ce407ab5f592e861ba1199dc86f177ae73f991f6ab15f086bc34df2a234af2",
+          "state": "uploaded"
+        },
+        {
+          "id": 854195357,
+          "name": "PUBLICATION.json",
+          "size": 755049,
+          "digest": "sha256:188795e7173af4ace9b1720015b5aea798fa07ac70372b92d1dedfbd3a53be02",
+          "state": "uploaded"
+        },
+        {
+          "id": 854195386,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:5025e0681b1635ededd92ba4d17665b1fb35373c00e59d13897d1dc30d1a0622",
+          "state": "uploaded"
+        },
+        {
+          "id": 854195457,
+          "name": "VALIDATION.zip",
+          "size": 723590,
+          "digest": "sha256:90cf355e34914a89f01deb570f0c330c6ca27b188fa5ae52707fbe235c8eb0f9",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "474611579": {
+      "id": 474611579,
+      "tag_name": "firmware-v2.52",
+      "tag_object": {
+        "sha": "808029f8a16a49db7727229ae33a647f2526f2eb",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/808029f8a16a49db7727229ae33a647f2526f2eb"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 853393435,
+          "name": "A7CR-2.52-SD-companion.zip",
+          "size": 50453,
+          "digest": "sha256:79aab8e1b43264b72e08ec7ea615f91562a33971268b2101d6fbd7146eefd42c",
+          "state": "uploaded"
+        },
+        {
+          "id": 853393465,
+          "name": "A7CR-2.52-research.zip",
+          "size": 1834517,
+          "digest": "sha256:b0b4bea83824ceabe330c64602025504df0d64a72abdf9a45674a6afb84a6d05",
+          "state": "uploaded"
+        },
+        {
+          "id": 853393493,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 853393517,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:a132534e7f2e3060225db25ec24930d331f0a5de9b1ed8b2c0c0bed74f3600e3",
+          "state": "uploaded"
+        },
+        {
+          "id": 853394575,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 25423,
+          "digest": "sha256:506cc4d5c7e133234af2f9f63830b1aa8f7ae6f1ea1fccc2b92a50e0e3ab2694",
+          "state": "uploaded"
+        },
+        {
+          "id": 853394617,
+          "name": "PUBLICATION.json",
+          "size": 613590,
+          "digest": "sha256:6c05d3601609769977ada36627bfa18a3a8392a334f114979a71e06a7c81a2ef",
+          "state": "uploaded"
+        },
+        {
+          "id": 853394668,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:5a8294ead1e4c6b14f2ffdb5151c4b7c36891124bd1467b5d3ad31bacb3d89e5",
+          "state": "uploaded"
+        },
+        {
+          "id": 853394708,
+          "name": "VALIDATION.zip",
+          "size": 639036,
+          "digest": "sha256:fcebc0491f0e0ff9bdb93e0e46731c22278b9dc035a25e2f917a6f8405bfe3b7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473629362": {
+      "id": 473629362,
+      "tag_name": "v1.1.0-rc4",
+      "tag_object": {
+        "sha": "5597eb186095e1cebbdc67838d828fa598219599",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/5597eb186095e1cebbdc67838d828fa598219599"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 850134603,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-source.zip",
+          "size": 38189752,
+          "digest": "sha256:46098bf85983570ab83645f86cb03637ddb173f36977e8c17df4e763e0767e0a",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134606,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-Setup.exe",
+          "size": 1199357684,
+          "digest": "sha256:b802bf3a4208a75d2c7af683286b5b9e6375a3150a8ae199c894fd84e40d28d7",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134608,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-validation.zip",
+          "size": 127781,
+          "digest": "sha256:ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134611,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-portable.zip",
+          "size": 1206911505,
+          "digest": "sha256:be706e2d5fde4853e01a747f05f95a2f283f317cf0133da81f591792fc5771a5",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134619,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-Windows-x64-source.zip",
+          "size": 38189752,
+          "digest": "sha256:3dd39559e3064a56579ff33eaf814ef900604e78e1de2ab54702d933e5b83119",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134664,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64-validation.zip",
+          "size": 62174,
+          "digest": "sha256:678b510234f80f3c9838e8cea20033eb3c493ff292040dd14fe44fc58b2e827f",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134687,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc4-macOS-arm64.dmg",
+          "size": 1206653832,
+          "digest": "sha256:0ee52c9956e7450697d7a1d30a56b4f62f22a3ec34305145fc5a5e04b9f8cb8d",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134746,
+          "name": "MACOS-USAGE.zh-CN.txt",
+          "size": 9543,
+          "digest": "sha256:22eb365c3fff3185119ab21cc41d4e6a6dbc4c425e7ca53a1a586992e92a906d",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134750,
+          "name": "SHA256SUMS.txt",
+          "size": 1020,
+          "digest": "sha256:a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178",
+          "state": "uploaded"
+        },
+        {
+          "id": 850134786,
+          "name": "WINDOWS-USAGE.zh-CN.txt",
+          "size": 23118,
+          "digest": "sha256:08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473576563": {
+      "id": 473576563,
+      "tag_name": "v1.1.0-rc3",
+      "tag_object": {
+        "sha": "c68d3f144f46583635397c954f35381945c522c6",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/c68d3f144f46583635397c954f35381945c522c6"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 849969453,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-validation.zip",
+          "size": 125655,
+          "digest": "sha256:da18a4225188a52ef7a416693cdfb18a9dcdc7840600cda29648380b77b4a3f4",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969454,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-portable.zip",
+          "size": 1206875138,
+          "digest": "sha256:14e1feee7bd9eccd5ceba1cfd68f9ba04faf0e47db4203a7cc9aa0c34ceefc76",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969455,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-source.zip",
+          "size": 38150710,
+          "digest": "sha256:47b5a4f0168971e8c07309739b6d189cdf4ef3959e6451c5c2431d3fc838c941",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969456,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-source.zip",
+          "size": 38150710,
+          "digest": "sha256:7e117d87401ec1640a3fc13f63e4ccc6e1693d7daa0da656a44ed85aaa3773ae",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969461,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-Windows-x64-Setup.exe",
+          "size": 1199325682,
+          "digest": "sha256:beb564874630c9d80dbce5f3b08ef831c06b1edd6cd6f8a2bd7b8b7cfe1e08b4",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969488,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64-validation.zip",
+          "size": 59747,
+          "digest": "sha256:ff77989a5ae6cdbddecf12477f381dc29d8da60e2dcf4a4729c91d869dabca23",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969547,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc3-macOS-arm64.dmg",
+          "size": 1204913464,
+          "digest": "sha256:eeddb4663e03f115b0643ebabbc3ff63e186d6fe60d1985059521b329ab52eef",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969600,
+          "name": "MACOS-USAGE.zh-CN.txt",
+          "size": 8418,
+          "digest": "sha256:c5344581dfec0199fdb80138f52ab9e344b3e6aff6ff73f90afff26425c87e06",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969612,
+          "name": "SHA256SUMS.txt",
+          "size": 1020,
+          "digest": "sha256:b06178a029e74ec0a99ede95a86bd90f44400f05492ee9886b400168a2c86f4b",
+          "state": "uploaded"
+        },
+        {
+          "id": 849969645,
+          "name": "WINDOWS-USAGE.zh-CN.txt",
+          "size": 22745,
+          "digest": "sha256:ac87c1a3d1636693c067a4d5d2e5794e2fac0302c20e85d7fa8ecd6d1bfa8160",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473490076": {
+      "id": 473490076,
+      "tag_name": "v1.1.0-rc2",
+      "tag_object": {
+        "sha": "6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/6de7b3d8b2fd02e3d45bfad6c0d2035a73ba5793"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 849710506,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-validation.zip",
+          "size": 109957,
+          "digest": "sha256:4b563871696f300aaa3851feb731f6fe63c7a513c4b3fd807dae68cb20a0fcaa",
+          "state": "uploaded"
+        },
+        {
+          "id": 849710512,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-portable.zip",
+          "size": 1206812031,
+          "digest": "sha256:aedaa28016f316211367214970c4764ca1b9e3e03a18e2542565ee187e3bafb9",
+          "state": "uploaded"
+        },
+        {
+          "id": 849710529,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-Setup.exe",
+          "size": 1199262325,
+          "digest": "sha256:0da74bf764741219b68fbe4de357c991346b138acde418529d6eb841d049b8ba",
+          "state": "uploaded"
+        },
+        {
+          "id": 849710530,
+          "name": "SHA256SUMS.txt",
+          "size": 580,
+          "digest": "sha256:06b8525b74522f842d31e1561491e67aa630d61414f3bb055609356b5b227889",
+          "state": "uploaded"
+        },
+        {
+          "id": 849710531,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc2-Windows-x64-source.zip",
+          "size": 37226616,
+          "digest": "sha256:6219e5d99c75a3a2019c7138c8d1aa0c3894d5539978e764df7d472ed20a8bfb",
+          "state": "uploaded"
+        },
+        {
+          "id": 849710579,
+          "name": "WINDOWS-USAGE.zh-CN.txt",
+          "size": 21216,
+          "digest": "sha256:69e8e8e725623911a1e9c2b0a760879754128e9b23adf85c67201ed5b3109f3b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473064108": {
+      "id": 473064108,
+      "tag_name": "v1.1.0-rc1",
+      "tag_object": {
+        "sha": "6dd6fcd424c1e0827f7aca4dd9e6a42c9cb98f92",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/6dd6fcd424c1e0827f7aca4dd9e6a42c9cb98f92"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 847991846,
+          "name": "SHA256SUMS.txt",
+          "size": 580,
+          "digest": "sha256:7f8a4fd64c40e2d97f8159cf0c0911e57ec2989b86f17a9b193dc82d306948ba",
+          "state": "uploaded"
+        },
+        {
+          "id": 847991847,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-source.zip",
+          "size": 37197972,
+          "digest": "sha256:37748dcd7042663e7b5df9728360826421c532e3e2271ce0211e35df4f37b0ca",
+          "state": "uploaded"
+        },
+        {
+          "id": 847991850,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-validation.zip",
+          "size": 109082,
+          "digest": "sha256:e284c5a0a3334158ff20a369e5684993c2b957946c90b603b130071df2404fc5",
+          "state": "uploaded"
+        },
+        {
+          "id": 847991852,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-portable.zip",
+          "size": 1206787094,
+          "digest": "sha256:50ba3d6b1ecf1e29ed151925c7a781f68d97df8a0915de864d8f669cc9dfdefb",
+          "state": "uploaded"
+        },
+        {
+          "id": 847991854,
+          "name": "A7CR-Firmware-Studio-1.1.0-rc1-Windows-x64-Setup.exe",
+          "size": 1199241305,
+          "digest": "sha256:6d49b54204a5e87117e08f554700e1358c83ad037110ffb5e2643e866c617c31",
+          "state": "uploaded"
+        },
+        {
+          "id": 847991874,
+          "name": "WINDOWS-USAGE.zh-CN.txt",
+          "size": 19810,
+          "digest": "sha256:c0e4a4c025a8dc354f8709f7f1cec9633842a8c3b5087e62901f5a1a216f424a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "474196232": {
+      "id": 474196232,
+      "tag_name": "firmware-v2.51",
+      "tag_object": {
+        "sha": "cd14a2d4a368d23d7c569e4e154cad181297de14",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/cd14a2d4a368d23d7c569e4e154cad181297de14"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 851848167,
+          "name": "A7CR-2.51-research.zip",
+          "size": 1197006,
+          "digest": "sha256:7273707695c8c1af1eee9cdbe9c44513c19a8dde386bca516833bad65657ddba",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848168,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848174,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:c8fe5345a8240c5d071fba9b635c553454ec90fd0a7829b2c80bee938fc8ba0c",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848175,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 21482,
+          "digest": "sha256:73dd7ca7369d11d3bc87157c1ccdb403da88cfa1d126877014592eddace1f304",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848179,
+          "name": "A7CR-2.51-SD-companion.zip",
+          "size": 45251,
+          "digest": "sha256:b3de12985f9ed190f51e131d3fd277cb3adf5df59e9a91f54343c3fea2a016f8",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848215,
+          "name": "VALIDATION.zip",
+          "size": 513155,
+          "digest": "sha256:3c348956572f7ed9c668f7e30eb870d90f4613ac425da95a87196755e60d2ddd",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848217,
+          "name": "PUBLICATION.json",
+          "size": 75588,
+          "digest": "sha256:de380bc108a5b9a060553c314caf221a6c6ff024c4fa95dd3c5c93d1c805be3e",
+          "state": "uploaded"
+        },
+        {
+          "id": 851848218,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:60a031aaed3d99c349b569aa2cd250e269de6bc3c755f0b2d63abf2379194ce1",
+          "state": "uploaded"
+        },
+        {
+          "id": 851896834,
+          "name": "A7CR-2.51-documentation-r1.zip",
+          "size": 38294,
+          "digest": "sha256:b8f16f1a510c905a9fa49e66235cecd2197038a77ce6fa4ba19647872d1a5889",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "474057737": {
+      "id": 474057737,
+      "tag_name": "firmware-v2.50",
+      "tag_object": {
+        "sha": "278d6f982a983ee7c09e8c7c0bb1b75fdf110081",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/278d6f982a983ee7c09e8c7c0bb1b75fdf110081"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 851410413,
+          "name": "A7CR-2.50-SD-companion.zip",
+          "size": 31783,
+          "digest": "sha256:97624e03336a1c504a05348480efb43a1fa8aefa135b00c90823cae05522200b",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410414,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 18984,
+          "digest": "sha256:a662768a7036ad4b350114e4c7027cd7fb5fac490819f5b3cd9625bdf25d0625",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410416,
+          "name": "A7CR-2.50-research.zip",
+          "size": 969115,
+          "digest": "sha256:c4cf3b8c8bca3d847ffa730097e9b365eceba026886c273a73b917c24bfb073b",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410417,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:0a797c10374813e54d4cf08cc91bc24565d40b291a7c0e448a5cb0ef2b22b676",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410420,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410485,
+          "name": "PUBLICATION.json",
+          "size": 8121,
+          "digest": "sha256:e9713057f1466ad65d0a2c26c33daf3884185b99834e55d23e2155df51760422",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410489,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:3138fba2b5391cb96420f0483d05f3dc27b2eab27412d793b11d509d0d3c588e",
+          "state": "uploaded"
+        },
+        {
+          "id": 851410497,
+          "name": "VALIDATION.zip",
+          "size": 426544,
+          "digest": "sha256:ef3dc8abb0045bdb5fb955a64fa44a248c752a9751122c5034209956b9744d6a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473997792": {
+      "id": 473997792,
+      "tag_name": "firmware-v2.49",
+      "tag_object": {
+        "sha": "e59c92ca5d956373990bbe3316286de0ea3527ef",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/e59c92ca5d956373990bbe3316286de0ea3527ef"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 851228709,
+          "name": "A7CR-2.49-research.zip",
+          "size": 805624,
+          "digest": "sha256:c23b66e5690fdf67be8c0040099259be3d81672385914ec4f1acbab1fefe0c8f",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228711,
+          "name": "A7CR6.BIN",
+          "size": 136026,
+          "digest": "sha256:56d9be3ca72224c391c71e294cd4431ad64587cccfbcd2ba5e747d182e65b9c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228714,
+          "name": "A7CR-2.49-SD-companion.zip",
+          "size": 30348,
+          "digest": "sha256:d7b17b3c599a1a5f9cd28768d7f2d2287a152e8e6762417e452865905e4192e2",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228717,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:1b691a51a09775358ae423b25f3626a92a5ecdf472c83c311315225aca5e0320",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228718,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 15856,
+          "digest": "sha256:9c198951509e8e6d84a904779f7f77ada0a289e4251bda0b8feac2f53bac3060",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228792,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:951b82a2316fef306414c285c76a3738313accb16e12b9da2c9b0f545cd632af",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228794,
+          "name": "PUBLICATION.json",
+          "size": 5289,
+          "digest": "sha256:6f103cef5732aea51ed9b4b2bfc31703a96280f498fa534310034bb8aac8d205",
+          "state": "uploaded"
+        },
+        {
+          "id": 851228801,
+          "name": "VALIDATION.zip",
+          "size": 422291,
+          "digest": "sha256:b06dae3f6ae3b4dbfe41691cbb1403f51557564c3227fa3ab3a900f1844b5b6a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473887900": {
+      "id": 473887900,
+      "tag_name": "firmware-v2.48",
+      "tag_object": {
+        "sha": "9bd88ae4b79336d954e083d79f892671d24607a1",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/9bd88ae4b79336d954e083d79f892671d24607a1"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 850906770,
+          "name": "A7CR-2.48-research.zip",
+          "size": 651290,
+          "digest": "sha256:2e05e348acf63d4a8600004a9d8e0b4cdeea809739027572026f11fcf0852ff2",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906771,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 16285,
+          "digest": "sha256:594251ef7c5972626d467fd4ebcb4713533897887e9de7e682c40ffe14fa4704",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906772,
+          "name": "A7CR-2.48-SD-companion.zip",
+          "size": 22577,
+          "digest": "sha256:92f14adc04bd631ca11114dd4e83726f72cce1ade339ce3820f2d982222896f3",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906773,
+          "name": "A7CR6.BIN",
+          "size": 83802,
+          "digest": "sha256:731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906775,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:d2e1d455b2cebe46effb789c096b0ccbb73ce275cc857d9a7583badf76ab58f1",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906844,
+          "name": "PUBLICATION.json",
+          "size": 3379,
+          "digest": "sha256:a545c076a0345166476bbef60c365fddcddee9c918860d546b716d3f922e8415",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906848,
+          "name": "VALIDATION.zip",
+          "size": 373068,
+          "digest": "sha256:d1a63ae2cbfb30323006b01f4643f88d546b6e1f1e9ce47072eb964395996e4a",
+          "state": "uploaded"
+        },
+        {
+          "id": 850906849,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:d48af55ce4fb7880b68fc6fa05ce41134bf2ca95c82c2cfe61c9457b8af5501f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473873510": {
+      "id": 473873510,
+      "tag_name": "firmware-v2.47",
+      "tag_object": {
+        "sha": "92161468d8bebf25de7dc60fdfa9ddd49667613a",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/92161468d8bebf25de7dc60fdfa9ddd49667613a"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 850867844,
+          "name": "A7CR-2.47-research.zip",
+          "size": 648645,
+          "digest": "sha256:519ccab25a308f168ab7fb3f991c6726815381ef529c3a180b07bdb214c61b11",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867845,
+          "name": "A7CR6.BIN",
+          "size": 83802,
+          "digest": "sha256:731a2abbb051ef4cfda484183799b22a2347c4ae3ae6102a6abb5870b50245f7",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867846,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:4b529bc636454ac40784efd0fa2cab792d92b2ecc79750196ef277f3442c1bdf",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867847,
+          "name": "A7CR-2.47-SD-companion.zip",
+          "size": 21340,
+          "digest": "sha256:4643438f266f867324a6fc028334e60ce02b3f45a92b0f34d7ca601dc0168f93",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867856,
+          "name": "FIRMWARE-USAGE.zh-CN.md",
+          "size": 13524,
+          "digest": "sha256:ec65da935d666be60ed4ea19917491028dae594ab1367b6102723892dc343415",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867915,
+          "name": "PUBLICATION.json",
+          "size": 3379,
+          "digest": "sha256:9aded088dfd08556cfa1d5a3dfa21a86f839a8b10c559d7b592a94d821530fbd",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867926,
+          "name": "SHA256SUMS.txt",
+          "size": 591,
+          "digest": "sha256:58e1d8df66b90490680d7a4d7882776c4c6f86c244ad7864626c0dd0c2ce318e",
+          "state": "uploaded"
+        },
+        {
+          "id": 850867928,
+          "name": "VALIDATION.zip",
+          "size": 356668,
+          "digest": "sha256:104e47eaa66f43f563cd1d21af6cf8d99ca26927b3a7d2771268c1b698dad558",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "473081857": {
+      "id": 473081857,
+      "tag_name": "firmware-v2.30",
+      "tag_object": {
+        "sha": "0fb9511b2b85b236627764bb8a7bd29c8a0424b5",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/0fb9511b2b85b236627764bb8a7bd29c8a0424b5"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 848062948,
+          "name": "BODYDATA.DAT",
+          "size": 1140252120,
+          "digest": "sha256:248f4032381a81dd64796dabc6a1cf3f44d339856f5dd0bd603b7c7ab2e311d7",
+          "state": "uploaded"
+        },
+        {
+          "id": 848129979,
+          "name": "FIRMWARE-USAGE.zh-CN.txt",
+          "size": 11011,
+          "digest": "sha256:7d6fedce18e0feb3b8b180444b7848b954c114614b8899ff11f4ee76f25c8d65",
+          "state": "uploaded"
+        },
+        {
+          "id": 848130059,
+          "name": "FIRMWARE-VALIDATION.json",
+          "size": 1791,
+          "digest": "sha256:c6b33509f414d8779e563f39b3cbc4e643d188526a0027770c258a8c4bd92370",
+          "state": "uploaded"
+        },
+        {
+          "id": 848130107,
+          "name": "SHA256SUMS.txt",
+          "size": 261,
+          "digest": "sha256:2a63d23e819b65f76fbf414fc36f705f8467cebddb18cd8b926e7ab6249e6753",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "474338052": {
+      "id": 474338052,
+      "tag_name": "bin-studio-v1.0.0-rc1",
+      "tag_object": {
+        "sha": "be225447aaac3f65b7be0dbc9c1cf739a5b0644d",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/be225447aaac3f65b7be0dbc9c1cf739a5b0644d"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 852313349,
+          "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-portable.zip",
+          "size": 94280929,
+          "digest": "sha256:ebba374ed0501bc819c44e5d441ac1dc03588b991278aac9f7755626c8294186",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313351,
+          "name": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64.dmg",
+          "size": 65459647,
+          "digest": "sha256:e9cc564d7034bdc4a4b3523f2c601488792f3bc3ec3230b0de110a82073feabd",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313353,
+          "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-Setup.exe",
+          "size": 70903421,
+          "digest": "sha256:f4f47bd35d657899be7db92d20e0af8eef0c34fcb59226b7a1b01b84f34d7de0",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313355,
+          "name": "A7CR-BIN-Studio-1.0.0-rc1-Windows-x64-validation.zip",
+          "size": 251845,
+          "digest": "sha256:faa54cd89e215af52310f6a30b4809a78a101405612b576abeb331379bfc8578",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313356,
+          "name": "A7CR-BIN-Studio-1.0.0-rc1-macOS-arm64-validation.zip",
+          "size": 234883,
+          "digest": "sha256:d4b8478215be7fc0769e241519d85b5e6e3c9af8bbb3d589d07034e673809971",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313394,
+          "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+          "size": 9188,
+          "digest": "sha256:f1746dc1f1e9d6c2925c0a81dd4b4d695825bc4c7695c348ebc3f8db4a8f264b",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313396,
+          "name": "A7CR-BIN-Studio-1.0.0-rc1-source.zip",
+          "size": 383472,
+          "digest": "sha256:985c8dd54a2140bc94bb45604edffcf93aa8d6654565ca05875cfe9f9f5c241f",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313451,
+          "name": "PUBLICATION.json",
+          "size": 60919,
+          "digest": "sha256:48690e63070798ada9c0a143f8c4a164ef2662f2585cca1da2fc99ae9fde1dc2",
+          "state": "uploaded"
+        },
+        {
+          "id": 852313455,
+          "name": "SHA256SUMS.txt",
+          "size": 856,
+          "digest": "sha256:7aeee8605c4eb40a285eb3c14b420f0788f5a0ca0a9e35af2f10566ffbec3eb4",
+          "state": "uploaded"
+        }
+      ]
+    },
+    "472479730": {
+      "id": 472479730,
+      "tag_name": "v1.0.0-rc1",
+      "tag_object": {
+        "sha": "5713c03ed8f1ef2cd95211d62cc1328454ecbef5",
+        "type": "commit",
+        "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/5713c03ed8f1ef2cd95211d62cc1328454ecbef5"
+      },
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "id": 846102516,
+          "name": "A7CR-Firmware-Studio-1.0.0-rc1-macOS-arm64.dmg",
+          "size": 1198731880,
+          "digest": "sha256:9277ffa7872abdcb047e85b99169b86eb613dd6de104e04083d239314f2e338c",
+          "state": "uploaded"
+        },
+        {
+          "id": 846420238,
+          "name": "A7CR-Firmware-Studio-1.0.0-rc1-source.zip",
+          "size": 37046728,
+          "digest": "sha256:8f658cd0e9a445bf928c52b91eaf20936eea6862ccb494bbdbbaeaa1b20ef1c9",
+          "state": "uploaded"
+        },
+        {
+          "id": 846428780,
+          "name": "A7CR-Firmware-Studio-1.0.0-rc1-validation.zip",
+          "size": 125831,
+          "digest": "sha256:1225a7b6d3111425d6f4ae191e6cd283d9414a755649a9f223fdbd36b61d04bb",
+          "state": "uploaded"
+        },
+        {
+          "id": 846428851,
+          "name": "SHA256SUMS.txt",
+          "size": 502,
+          "digest": "sha256:b3424253c4dbaf8c1fcbd84cef51c5dea18951d64895e939b2d56e5cdfb8817d",
+          "state": "uploaded"
+        },
+        {
+          "id": 846428931,
+          "name": "USAGE.zh-CN.txt",
+          "size": 6054,
+          "digest": "sha256:97dc5e4a37bbf9b8c1c7a73cadab690b15b7ed27f7c9b2b0a7b2e80188269b8c",
+          "state": "uploaded"
+        },
+        {
+          "id": 846428980,
+          "name": "VALIDATION.zh-CN.txt",
+          "size": 7717,
+          "digest": "sha256:65a51bb5d02e195edeb4d58989bf6c99fef1e089b13ed586a7193e738c3feb64",
+          "state": "uploaded"
+        }
+      ]
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "actual_camera_accuracy_verified": false,
+  "assets": [
+    {
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe",
+      "bytes": 70821723,
+      "sha256": "a408be5a8e0c5639e3a10c289da3e2894e9141cef3d3341783a10ff0fe6dc3fd"
+    },
+    {
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip",
+      "bytes": 94162382,
+      "sha256": "1d27a2eaeeb10898cc191503418ee8be9beff2681781169bc651504b821cb5d0"
+    },
+    {
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip",
+      "bytes": 365104,
+      "sha256": "de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6"
+    },
+    {
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip",
+      "bytes": 274649,
+      "sha256": "73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a"
+    },
+    {
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg",
+      "bytes": 65260555,
+      "sha256": "c4bbc78337b44f18940b80e95e51a9d97fe6445a8e678997b0d32c92739f012b"
+    },
+    {
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-source.zip",
+      "bytes": 696296,
+      "sha256": "9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7"
+    },
+    {
+      "name": "RECIPE-STUDIO-USAGE.zh-CN.txt",
+      "bytes": 5132,
+      "sha256": "75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9"
+    }
+  ]
+}

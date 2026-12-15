@@ -1,0 +1,105 @@
+{
+  "schema": "a7cr-publication-270-independent-linux-preflight-review/1",
+  "reviewer": "format_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "publication_checkout_commit": "a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+  "workflow_commit": "bbb7431ae06dafb2babf5b1dfef716f09d4073aa",
+  "build_run_id": 49538179977,
+  "github_job_id": 152519972583,
+  "artifact": {
+    "id": 16879086205,
+    "name": "publication-270-linux-preflight-a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+    "digest": "sha256:b153bd48405f00f4b1aa5634953293890a6bd4388a9adebb67f89965fd47a026"
+  },
+  "publication_source_sha256": {
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6",
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838"
+  },
+  "publication_preflight_checks_passed": true,
+  "final_firmware_approved": false,
+  "camera_io": false,
+  "physical_sd_io": false,
+  "hardware_acceptance": "pending",
+  "archive_bytes": 997961,
+  "archive_members": 62,
+  "all_evidence_hashes_verified": 61,
+  "acceptance_sha256": "8ab218da6f193df8c93badce68c3b9a246ae790079c82aa4bda89c99c7042380",
+  "native_preflight_sha256": "5c229124cee9bf3f9b03155e83ce1181c385a349f6719376a5aed3fbe261ec13",
+  "workflow_blob_sha1": "f7ede5575bee0d3137eb998cfffca348abac1ef6",
+  "workflow_sha256": "247e5afb6fc7fdfe11977f0a39e156bae7882516561c40a962eea7ad3fa43d10",
+  "workflow_checkout_and_readonly_boundary_verified": true,
+  "remote_run_job_artifact_verified": true,
+  "publication_files_committed_and_regular": true,
+  "native_source_critical_entries": 398,
+  "native_source_membership_modes_and_blobs_unchanged": true,
+  "fixed_artifact_provenance_unchanged": true,
+  "dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "regression_tests": 34,
+  "regression_failures": 0,
+  "regression_errors": 0,
+  "regression_skips": 0,
+  "regression_test_identity_sha256": "e06f1df68b4fb7632812cbd34edbe34f70eea7b0eb0fbfd653e18425f1da3013",
+  "regression_stderr_bytes": 0,
+  "native_artifacts": {
+    "macos": {
+      "artifact": {
+        "id": 16874226150,
+        "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34"
+      },
+      "members": 15,
+      "all_original_members_byte_exact": true,
+      "all_repacked_members_byte_exact": true,
+      "archive_sha256": "83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34",
+      "repacked_zip_sha256": "863cfe3931bd8ab16a1ab66a8645f7f4f04d4820bf6e5bef1e69ed70b4642d76",
+      "junit_sha256": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd",
+      "junit_crlf_count": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_access_violation_count": 0
+    },
+    "windows": {
+      "artifact": {
+        "id": 16873627994,
+        "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7"
+      },
+      "members": 15,
+      "all_original_members_byte_exact": true,
+      "all_repacked_members_byte_exact": true,
+      "archive_sha256": "ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7",
+      "repacked_zip_sha256": "7e2595aa0b41ca3f1fb4004bd7b4699959085edd57ecc45848b6c2838159f4c2",
+      "junit_sha256": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b",
+      "junit_crlf_count": 1,
+      "stderr_sha256": "7a36f3cef2e2012e119ecbc852ed50c7ea2f680a546c5bf6dcb17b18b706a8c6",
+      "stderr_bytes": 8531985,
+      "stderr_access_violation_count": 1990
+    },
+    "windows-comparison": {
+      "artifact": {
+        "id": 16876655914,
+        "name": "firmware-270-windows-2022-comparison-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546"
+      },
+      "members": 24,
+      "all_original_members_byte_exact": true,
+      "all_repacked_members_byte_exact": true,
+      "archive_sha256": "47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546",
+      "repacked_zip_sha256": "4526ccd183ef62fe1af5eb40ea1105dac893a7c137f6bcba3fb81b3d7c850d5b",
+      "junit_sha256": "bceeb0273caae939a229bea89b1981fa8b5f021aa0aaa663721dd18c459eccae",
+      "junit_crlf_count": 1,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_access_violation_count": 0
+    }
+  },
+  "publication_performed_by_reviewer": false,
+  "source_edits": false,
+  "limitations": [
+    "This validates the read-only Linux publication preflight and original native artifact preservation; no release was published by this review.",
+    "The exact fixed DAT audit and all three native runs are reviewed separately before final software acceptance.",
+    "Windows regular diagnostics are preserved in full; this does not individually attribute all 1990 events.",
+    "Camera cold initialization, runtime ISP latching, multicore timing and rendered photo/video quality remain hardware acceptance work."
+  ]
+}

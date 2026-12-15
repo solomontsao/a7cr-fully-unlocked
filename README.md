@@ -4,13 +4,15 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## 2.70：完整原生配方与残差 LUT
 
-**[2.70 固件与 SD 配套文件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
+**[2.70 固件与 SD 配套文件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [连接后的验收计划](docs/FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
 2.70 使用重新设计的 **v9 / native contract 4**：每个槽位包含完整 Gamma、CC1、矩阵和残差 LUT，六槽共 24 张标签图。固件的 AP 文件事务与 CP 原生消费者使用同一契约，处理统一代次提交、错误后的整套原生重生成和历史未完成事务恢复。新工具与新固件不接收旧 v6/v7/v8 BIN；旧软件、固件和文件继续保留在对应历史发布中。
 
 Recipe Studio 提供 macOS 14+ Apple Silicon DMG、Windows x64 安装版与便携版。工程保存完整基准，0% 整套复位，恢复强度后可重新生成原配方；默认配套六槽都是参考原生配方与零残差，**不包含旧 NC、X1D 等六种风格**。制作工具不访问相机 USB，无需驱动，固件与桌面软件分别下载。
 
 DCP/CUBE 联合拟合已接入明确的实验入口，需要纯 JSON 响应模型；目前没有经 A7CR 实拍标定的完整像素模型，误差属于模型评价，不能解释为机内色彩精度。研究预发布保留原生软件测试、实际安装包、固定 DAT 全量校验及多智能体交叉审查证据。**真机安装、ISP 实际生效、照片/视频画质与恢复验收待连接相机后进行。**
+
+Mac 与两组 Windows 固件验证各通过同一组 1422 项测试；完整 CP/AP、worker 代码与默认/RESET 文件一致。两平台制作工具各通过 100 项源码测试，实际冻结 GUI、Windows 安装和卸载均有独立记录。Windows 仿真诊断及硬件证据边界详见[2.70 软件验收](docs/FIRMWARE-2.70-VALIDATION.zh-CN.md)，原始证据和发布摘要随包提供。
 
 ## 既有 Firmware Studio 维修工具
 

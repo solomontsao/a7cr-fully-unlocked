@@ -1,0 +1,66 @@
+{
+  "schema": "a7cr-windows-faulthandler-source-review/1",
+  "reviewer": "format_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706318,
+  "kind": "read-only diagnostic mechanism supplement",
+  "mechanism_supported_by_official_sources": true,
+  "full_suite_events_individually_attributed": false,
+  "firmware_release_approved": false,
+  "final_native_review": "pending comparison artifact",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "observed_regular_evidence": {
+    "artifact_id": 16873627994,
+    "archive_sha256": "ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7",
+    "stderr_bytes": 8531985,
+    "stderr_sha256": "7a36f3cef2e2012e119ecbc852ed50c7ea2f680a546c5bf6dcb17b18b706a8c6",
+    "access_violation_diagnostic_count": 1990,
+    "first_python_frame_counts": {"unicorn.mem_map": 1609, "unicorn.emu_start": 381},
+    "test_counts": {"tests": 1422, "failures": 0, "errors": 0, "skipped": 0},
+    "test_exit_code": 0,
+    "original_stderr_preserved": true
+  },
+  "sources": [
+    {
+      "name": "CPython 3.12.10 faulthandler implementation",
+      "url": "https://github.com/python/cpython/blob/v3.12.10/Modules/faulthandler.c#L334-L375",
+      "additional_url": "https://github.com/python/cpython/blob/v3.12.10/Modules/faulthandler.c#L450-L453",
+      "finding": "The Windows handler prints a diagnostic and traceback, returns EXCEPTION_CONTINUE_SEARCH, and is registered at the front of the vectored handler chain."
+    },
+    {
+      "name": "Microsoft vectored exception handler order and return semantics",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredexceptionhandler",
+      "additional_url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/nc-winnt-pvectored_exception_handler",
+      "finding": "Handler priority and continuation are separate: later handlers may still handle an exception after an earlier handler logs it and continues the search."
+    },
+    {
+      "name": "pytest 9.2.0 faulthandler plugin",
+      "url": "https://github.com/pytest-dev/pytest/blob/9.2.0/src/_pytest/faulthandler.py#L30-L42",
+      "additional_url": "https://docs.pytest.org/en/stable/how-to/failures.html#fault-handler",
+      "finding": "pytest enables faulthandler during configuration and sends its diagnostic output to stderr."
+    },
+    {
+      "name": "Unicorn 2.1.4 Windows code-generation buffer handler",
+      "url": "https://github.com/unicorn-engine/unicorn/blob/2.1.4/qemu/accel/tcg/translate-all.c#L804-L838",
+      "additional_url": "https://github.com/unicorn-engine/unicorn/blob/2.1.4/qemu/accel/tcg/translate-all.c#L922-L929",
+      "finding": "A handler registered at the end of the chain can commit pages for accesses within its own reserved code buffer, then request continuation. Other addresses or failed commits continue the handler search."
+    },
+    {
+      "name": "Unicorn upstream discussion 2264",
+      "url": "https://github.com/unicorn-engine/unicorn/issues/2264",
+      "finding": "Corroborating upstream discussion of the same handler-order mechanism; not proof of individual events in this test run."
+    }
+  ],
+  "conclusion": "The fixed upstream sources support the possibility of a fatal-worded diagnostic preceding a recoverable Windows exception. They do not identify every original event in this archive. Independent fresh-process controls and the complete comparison suite remain required.",
+  "limitations": [
+    "The Python tracebacks do not contain each native fault address, code-buffer ownership or later handler return value.",
+    "No statement is made that all 1990 events are harmless or share a single root cause.",
+    "Silencing a diagnostic is not evidence of emulator or firmware correctness.",
+    "This supplement does not establish the provenance of every native wheel binary from source, replace artifact review, or establish camera behavior."
+  ],
+  "code_modified": false,
+  "tests_reduced": false,
+  "dependency_changed": false,
+  "stderr_rewritten": false
+}

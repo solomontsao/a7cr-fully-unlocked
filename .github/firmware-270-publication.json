@@ -1,0 +1,46 @@
+{
+  "schema": "a7cr-firmware-270-publication-request/1",
+  "tag": "firmware-v2.70",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706318,
+  "dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "build_report_sha256": "e819300b2ecf60f9a4d435c1bed8266bec8f052e364f0f35d8a411e7564ff39c",
+  "firmware_validation_sha256": "26ac19d8642dc62c548c868f935554a33e34a0bbf1e7c248d50cd82a963966d2",
+  "ext2_script_sha256": "b983787da3a97509acd478fbe3df2a62826b607b0d516c9a118aa037853bb9c4",
+  "publication_source_sha256": {
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6",
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838"
+  },
+  "artifacts": {
+    "macos": {
+      "id": 16874226150,
+      "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34"
+    },
+    "windows": {
+      "id": 16873627994,
+      "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7"
+    },
+    "windows-comparison": {
+      "id": 16876655914,
+      "name": "firmware-270-windows-2022-comparison-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546"
+    }
+  },
+  "review_records": {
+    "runtime_270_audit": {
+      "path": "docs/validation/sd270/runtime-firmware-native-791.json",
+      "sha256": "cb4695ed187077b3a4bdaf18e54b23ccbee0065aed4a2bc8f4cf5d4f11cfcc21"
+    },
+    "format_270_audit": {
+      "path": "docs/validation/sd270/format-firmware-native-791.json",
+      "sha256": "4b6afea271b07d2a872eb90bce3162d1773a5d7f10632df1489315b7c8f38202"
+    },
+    "studio-firmware-native-791": {
+      "path": "docs/validation/sd270/studio-firmware-native-791.json",
+      "sha256": "59da1c07f6628d502caf1b064d384c3cf228bb709e614bd67d86e1f787f52d67"
+    }
+  }
+}

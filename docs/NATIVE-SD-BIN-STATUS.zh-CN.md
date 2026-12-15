@@ -15,7 +15,7 @@ Recipe Studio 的 `.a7crrecipe` 工程保留完整基准；0% 导出整槽原生
 软件原生构建源码固定为 `791230c66b49ce367d17fa63d20a3cf08250e249`。文档与发布收据可在后续提交；实际工件、run、源码与三份独立审阅的绑定以两份 Release 的 `PUBLICATION.json` 为准。
 
 - 桌面：[双平台构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49519706230)。两平台各 100 项源码测试；Mac、Windows 便携程序与安装后程序各 13 项真实冻结 GUI 检查，独立回读完整/复位/恢复/实验工程、BIN 与 CP pack。Windows 安装与卸载证据来自原生 Windows CI，Mac 文件与程序另作本机复核。
-- 固件：[三组原生测试](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49519706318)。Mac arm64、Windows x64 常规及 Windows 独立对照运行同一 57 模块闭包；最终数量、测试身份、标准错误流与产物一致性见同次验证附件，未完成前不签发其通过结论。
+- 固件：[三组原生测试](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49519706318)均通过同一组 57 模块、1422 项唯一测试，零失败、错误和跳过。三组的 16 组件机器码、完整 CP/AP、worker、默认与 RESET 工程/BIN 一致。Windows 常规仿真保留 1990 条诊断，独立对照标准错误流为零；未逐一归因常规运行的全部诊断，详见[固件软件验收](FIRMWARE-2.70-VALIDATION.zh-CN.md)。发布器的三份专用源码单独绑定审阅摘要，原生固件闭包不变。
 - 固定文件：完整 DAT 容器、研究签名、全部块校验、版本、明文、CP/AP 重编译、70 项 UI、FAT/Ext2 元数据与允许变更之外的字节保真分别审计。固定重建必须得到与独立检查相同的 DAT，不能只验证组件。
 - 文件系统：发布工作流在新建临时 Linux Ext2 镜像内检查文件事务原语和清理状态，避免把普通文件模拟直接等同于相机文件系统行为。
 - 真机：按用户安排尚未执行。本次没有相机连接、物理 SD 制卡、updater 操作或硬件画质验收。

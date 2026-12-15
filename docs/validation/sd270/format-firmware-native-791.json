@@ -1,0 +1,300 @@
+{
+  "schema": "a7cr-firmware-270-independent-native-review/1",
+  "reviewer": "format_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706318,
+  "artifacts": {
+    "macos": {
+      "id": 16874226150,
+      "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34"
+    },
+    "windows": {
+      "id": 16873627994,
+      "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7"
+    },
+    "windows-comparison": {
+      "id": 16876655914,
+      "name": "firmware-270-windows-2022-comparison-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546"
+    }
+  },
+  "dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "publication_source_sha256": {
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6",
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838"
+  },
+  "status": "passed_offline_software_review",
+  "native_jobs_passed": true,
+  "publication_preflight_checked": true,
+  "reviewed_roles": [
+    "macos",
+    "windows",
+    "windows-comparison"
+  ],
+  "pending_roles": [],
+  "native_checks": {
+    "macos": {
+      "archive_sha256": "83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34",
+      "archive_bytes": 154435,
+      "archive_members": 15,
+      "github_job_id": 152465727912,
+      "cp_layout_capacity_reports_equal_to_local": true,
+      "ap_and_worker_semantic_reports_equal_to_local": true,
+      "intermediate_worker_elf_sha256": "d3567c3836b0d03adfa0b2a4a9bdc581de535110df5ec54f303de8b82bb84365",
+      "local_intermediate_worker_elf_sha256": "d223365817698c93117fb5b4396530f6060b4275f4f65cddcfa147a27a574d03",
+      "intermediate_elf_byte_exact_claimed": false,
+      "worker_build_host": "Darwin",
+      "worker_build_machine": "arm64",
+      "reference_assets": 4,
+      "reset_restore_all_six": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_access_violation_count": 0
+    },
+    "windows": {
+      "archive_sha256": "ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7",
+      "archive_bytes": 239802,
+      "archive_members": 15,
+      "github_job_id": 152465727977,
+      "cp_layout_capacity_reports_equal_to_local": true,
+      "ap_and_worker_semantic_reports_equal_to_local": true,
+      "intermediate_worker_elf_sha256": "003cf8d0a6f52a99c9f5d28d019e63dab6ad729e8c4e288a6e6e3b08c1db8d9e",
+      "local_intermediate_worker_elf_sha256": "d223365817698c93117fb5b4396530f6060b4275f4f65cddcfa147a27a574d03",
+      "intermediate_elf_byte_exact_claimed": false,
+      "worker_build_host": "Windows",
+      "worker_build_machine": "AMD64",
+      "reference_assets": 4,
+      "reset_restore_all_six": true,
+      "stderr_sha256": "7a36f3cef2e2012e119ecbc852ed50c7ea2f680a546c5bf6dcb17b18b706a8c6",
+      "stderr_bytes": 8531985,
+      "stderr_access_violation_count": 1990,
+      "raw_stderr_first_frame_counts": [
+        {
+          "file": "unicorn.py",
+          "line": 763,
+          "function": "emu_start",
+          "count": 381
+        },
+        {
+          "file": "unicorn.py",
+          "line": 831,
+          "function": "mem_map",
+          "count": 1609
+        }
+      ],
+      "all_regular_diagnostics_individually_attributed": false
+    },
+    "windows-comparison": {
+      "archive_sha256": "47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546",
+      "archive_bytes": 160510,
+      "archive_members": 24,
+      "github_job_id": 152465727377,
+      "cp_layout_capacity_reports_equal_to_local": true,
+      "ap_and_worker_semantic_reports_equal_to_local": true,
+      "intermediate_worker_elf_sha256": "003cf8d0a6f52a99c9f5d28d019e63dab6ad729e8c4e288a6e6e3b08c1db8d9e",
+      "local_intermediate_worker_elf_sha256": "d223365817698c93117fb5b4396530f6060b4275f4f65cddcfa147a27a574d03",
+      "intermediate_elf_byte_exact_claimed": false,
+      "worker_build_host": "Windows",
+      "worker_build_machine": "AMD64",
+      "reference_assets": 4,
+      "reset_restore_all_six": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_access_violation_count": 0,
+      "probe_comparison": {
+        "identical_emulated_results": true,
+        "controlled_av_reproduced": true,
+        "raw_child_streams_verified": true,
+        "children": {
+          "on": {
+            "returncode": 0,
+            "stderr_bytes": 552,
+            "stderr_sha256": "2e7fc4436342c4dd88f2cdd332e07be354b0829661ec7ba0ff127ad059c64879",
+            "access_violation_diagnostics": 1,
+            "stdout_sha256": "575df46f397959c917740bdd24767eb87f91719b8bcc86514bea930a4edc5ded",
+            "positive_register_memory_oracle": true,
+            "negative_invalid_access": "UcError:6"
+          },
+          "off": {
+            "returncode": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "access_violation_diagnostics": 0,
+            "stdout_sha256": "d8d78310c4370707566998a38ce9df4c787aa8f61245eed9a20433a7387d1d29",
+            "positive_register_memory_oracle": true,
+            "negative_invalid_access": "UcError:6"
+          }
+        },
+        "all_regular_events_individually_attributed": false,
+        "full_suite_stderr_empty": true
+      }
+    }
+  },
+  "native_results": {
+    "macos": {
+      "role": "macos",
+      "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+      "receipt_sha256": "a646633595216fbeb9d75585cefb7eb9af7e865190f974bcc7422d15caa94c41",
+      "counts": {
+        "tests": 1422,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "test_identity_sha256": "8b1c214c77ae86144971566f3df0ba39ef1e46b9b8a6327ce025b97423b2c8d7",
+      "component_code_sha256": {
+        "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+        "publication": "071a0b82ad841f9276986c502e16c4bb90fb3e57438019b18a62d83d94088ca0",
+        "frame_pool": "1576b2e97e373127dd76d36631104736cb9b052be88bf11510759c3d303c321b",
+        "runtime": "516d0ad18007ecbdb3fd22b5759250cd6b82d716754d820ac489a0715e3f9fe6",
+        "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+        "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+        "policy": "3eae00022fa2e2b21b8f8d99d49005cd2686c7256f9eb57e2f5ec64e2681bfe5",
+        "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+        "absolute": "35e3eabaa7d5bc01ab37335921cd8da49f43fcd2bd7ab4d2a12c4df14118e74f",
+        "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+        "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+        "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+        "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+        "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+        "commit": "49cd7551f243b18544c92719d2668d35844f56073d13a56e0e317b8d29156b0d",
+        "workspace": "1d15a9f779dd5644133f8805ccdc4b7ff2d8483d87b10ef3fb18caa8d8cc9713"
+      },
+      "cp_image_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "ap_image_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "ap_worker_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+      "package_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+      "stderr_bytes": 0,
+      "stderr_access_violation_count": 0,
+      "source_manifest_entries": 1005,
+      "evidence_files": 13
+    },
+    "windows": {
+      "role": "windows",
+      "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+      "receipt_sha256": "2ac38ea736d8615d3406b602e63493c52aec9b87f9cfc357a7d4026115da4801",
+      "counts": {
+        "tests": 1422,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "test_identity_sha256": "8b1c214c77ae86144971566f3df0ba39ef1e46b9b8a6327ce025b97423b2c8d7",
+      "component_code_sha256": {
+        "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+        "publication": "071a0b82ad841f9276986c502e16c4bb90fb3e57438019b18a62d83d94088ca0",
+        "frame_pool": "1576b2e97e373127dd76d36631104736cb9b052be88bf11510759c3d303c321b",
+        "runtime": "516d0ad18007ecbdb3fd22b5759250cd6b82d716754d820ac489a0715e3f9fe6",
+        "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+        "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+        "policy": "3eae00022fa2e2b21b8f8d99d49005cd2686c7256f9eb57e2f5ec64e2681bfe5",
+        "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+        "absolute": "35e3eabaa7d5bc01ab37335921cd8da49f43fcd2bd7ab4d2a12c4df14118e74f",
+        "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+        "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+        "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+        "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+        "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+        "commit": "49cd7551f243b18544c92719d2668d35844f56073d13a56e0e317b8d29156b0d",
+        "workspace": "1d15a9f779dd5644133f8805ccdc4b7ff2d8483d87b10ef3fb18caa8d8cc9713"
+      },
+      "cp_image_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "ap_image_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "ap_worker_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+      "package_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+      "stderr_bytes": 8531985,
+      "stderr_access_violation_count": 1990,
+      "source_manifest_entries": 1005,
+      "evidence_files": 13
+    },
+    "windows-comparison": {
+      "role": "windows-comparison",
+      "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+      "receipt_sha256": "a46e91267bbf873fd0da83496c8f8aa659e4170cf09cd6536b06cd6232bb9509",
+      "counts": {
+        "tests": 1422,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "test_identity_sha256": "8b1c214c77ae86144971566f3df0ba39ef1e46b9b8a6327ce025b97423b2c8d7",
+      "component_code_sha256": {
+        "timer": "13df79e78583a40bb582313a71c7db8a1e914b415115e6a75b472548fb313f10",
+        "publication": "071a0b82ad841f9276986c502e16c4bb90fb3e57438019b18a62d83d94088ca0",
+        "frame_pool": "1576b2e97e373127dd76d36631104736cb9b052be88bf11510759c3d303c321b",
+        "runtime": "516d0ad18007ecbdb3fd22b5759250cd6b82d716754d820ac489a0715e3f9fe6",
+        "residual": "aa18c30d0924e088088860af058b22ca20af3cf1140991744c30889666c5b6c5",
+        "source": "8f52b90d9ba5479e45e4b1c5e7f048b9972565be8375fe4d1ed496ca1c6b9442",
+        "policy": "3eae00022fa2e2b21b8f8d99d49005cd2686c7256f9eb57e2f5ec64e2681bfe5",
+        "recovery": "bcc6b6bb6faa21cdd77cd297c933b5d56fdf149ca2470bdbbd27546f1dbf7709",
+        "absolute": "35e3eabaa7d5bc01ab37335921cd8da49f43fcd2bd7ab4d2a12c4df14118e74f",
+        "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
+        "ack": "367d32587091be933c7fb158890bdb60663acb2aa75a8feb81add5cd679dfb68",
+        "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
+        "gamma": "364962ea44d178068ffc61355c4ca43790bf8693ebe2472e48a7cae0201faee8",
+        "lifecycle": "f8ed7514149947c201f13e4ba751d0df9da7ec1ac26389ff2372a8677a06e9ca",
+        "commit": "49cd7551f243b18544c92719d2668d35844f56073d13a56e0e317b8d29156b0d",
+        "workspace": "1d15a9f779dd5644133f8805ccdc4b7ff2d8483d87b10ef3fb18caa8d8cc9713"
+      },
+      "cp_image_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "ap_image_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "ap_worker_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+      "package_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+      "stderr_bytes": 0,
+      "stderr_access_violation_count": 0,
+      "source_manifest_entries": 1005,
+      "evidence_files": 22
+    }
+  },
+  "source_manifest_entries": 1005,
+  "test_modules": 57,
+  "test_cases": 1422,
+  "test_identity_sha256": "8b1c214c77ae86144971566f3df0ba39ef1e46b9b8a6327ce025b97423b2c8d7",
+  "local_report_sha256": "00d964498200271fe38d2154528da545f59fe08f8fd8ed79067e8e11c707fafd",
+  "fixed_artifact_preflight_review": {
+    "file": "format-linux-preflight-791.json",
+    "sha256": "b924cd15309e63ac78f30d40abdb7faeb671ad5b1cf45c92037322d5cce15b85",
+    "preflight_checks_passed": true
+  },
+  "publication_fix_review": {
+    "file": "format-publication-fix-review-791.json",
+    "sha256": "db3d483164bf491ba8617a438ca045863412ad8212b759c782ed57f9ddf8fdc3",
+    "publication_fix_checks_passed": true
+  },
+  "diagnostic_mechanism_review": {
+    "file": "windows-faulthandler-official-source-review-791.json",
+    "sha256": "b90b5461caffc70599b5a88c59d1df845fe7cedd59010803c9571ff72e418461",
+    "all_regular_events_individually_attributed": false
+  },
+  "publication_preflight_review": {
+    "file": "format-publication-linux-preflight-791.json",
+    "sha256": "f5d1dd2efa9d97713ad7ef05d85fadb12a74330b0bf9215cbde0492975a25b95",
+    "publication_preflight_checks_passed": true,
+    "build_run_id": 49538179977,
+    "github_job_id": 152519972583,
+    "artifact": {
+      "id": 16879086205,
+      "name": "publication-270-linux-preflight-a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+      "digest": "sha256:b153bd48405f00f4b1aa5634953293890a6bd4388a9adebb67f89965fd47a026"
+    },
+    "publication_checkout_commit": "a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+    "workflow_commit": "bbb7431ae06dafb2babf5b1dfef716f09d4073aa"
+  },
+  "source_unchanged": true,
+  "source_edits": false,
+  "device_or_physical_sd_actions": false,
+  "limitations": [
+    "This is software, artifact and offline execution acceptance; actual camera cold initialization, ISP latching, multicore timing and rendered photo/video quality remain pending.",
+    "The default six slots contain reference native recipes with zero residual, not six fitted or camera-calibrated looks.",
+    "The fixed DAT identity and partition audit are bound to a separate independently reviewed complete artifact record; no firmware is authored or signed by this review.",
+    "The AP worker ELF is an intermediate built with debug information and is not uploaded in the CI evidence. Its whole-file hash can differ. The admitted code, symbols, memory ownership and resulting entire AP image are checked; this review does not claim identical intermediate ELF bytes.",
+    "Windows regular stderr is retained with its exact hash and diagnostic count. A controlled faulthandler comparison is required separately; no claim is made that each regular diagnostic has individually been attributed.",
+    "Final software approval requires all three exact native archives, their complete workflow and the independently reviewed Linux publication preflight. It does not constitute hardware acceptance."
+  ]
+}

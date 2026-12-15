@@ -1,0 +1,88 @@
+{
+  "release_id": 483069486,
+  "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1",
+  "draft": false,
+  "prerelease": true,
+  "tag_name": "recipe-studio-v2.0.0-rc1",
+  "tag_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "publication_run_id": 49522787997,
+  "publication_commit": "2ae82bc679c5dd3a39e95161fca0e02dfc2fd3b9",
+  "assets": [
+    {
+      "id": 884648763,
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip",
+      "size": 274649,
+      "digest": "sha256:73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip"
+    },
+    {
+      "id": 884648772,
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg",
+      "size": 65260555,
+      "digest": "sha256:c4bbc78337b44f18940b80e95e51a9d97fe6445a8e678997b0d32c92739f012b",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg"
+    },
+    {
+      "id": 884648834,
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-source.zip",
+      "size": 696296,
+      "digest": "sha256:9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-source.zip"
+    },
+    {
+      "id": 884648775,
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip",
+      "size": 94162382,
+      "digest": "sha256:1d27a2eaeeb10898cc191503418ee8be9beff2681781169bc651504b821cb5d0",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip"
+    },
+    {
+      "id": 884648766,
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe",
+      "size": 70821723,
+      "digest": "sha256:a408be5a8e0c5639e3a10c289da3e2894e9141cef3d3341783a10ff0fe6dc3fd",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe"
+    },
+    {
+      "id": 884648777,
+      "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip",
+      "size": 365104,
+      "digest": "sha256:de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip"
+    },
+    {
+      "id": 884648846,
+      "name": "PUBLICATION.json",
+      "size": 103642,
+      "digest": "sha256:a6247a621b8eaaa730e41538601433e971404f20a9994df65968f53bfcca3ff3",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/PUBLICATION.json"
+    },
+    {
+      "id": 884648910,
+      "name": "RECIPE-STUDIO-USAGE.zh-CN.txt",
+      "size": 5132,
+      "digest": "sha256:75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/RECIPE-STUDIO-USAGE.zh-CN.txt"
+    },
+    {
+      "id": 884648911,
+      "name": "SHA256SUMS.txt",
+      "size": 877,
+      "digest": "sha256:1c9acbb90e561d7f8a199c4b3fa01f1572f7388b59a5b07abeba1c76bb5ded3a",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/SHA256SUMS.txt"
+    }
+  ],
+  "ok": true,
+  "local_native_files_match_release_digests": true,
+  "publication_archive_sha256": "5abca98cdc7264485e6a126da63e09c220c80d0504be55f55380cc26b1ed520f",
+  "previous_releases_unchanged": true
+}

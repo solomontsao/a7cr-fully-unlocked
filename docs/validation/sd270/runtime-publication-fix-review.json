@@ -1,0 +1,111 @@
+{
+  "actual_native_artifacts": {
+    "macos": {
+      "all_members_preserved": true,
+      "archive_digest_unchanged": true,
+      "artifact": {
+        "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34",
+        "id": 16874226150,
+        "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1422
+      },
+      "evidence_sha256": {
+        "ap-image.json": "71ebc0683c197c2844b341d3637da210f9dbca3d6e15d1e7542bf7f6be72f199",
+        "ap-worker.json": "ea183da7650ef0a923879f0d4a4275e23890e36ff8e76490e828ee5f95c1bdfc",
+        "capacity.json": "bd4edcc3aa2c8185f95dfe046b46cfaf7b88ec28abfd8226b233bc46321df315",
+        "cp-image.json": "e561051d255ff85091acb523c0e580eeb8f90333b54ea17faf4a454eb088a246",
+        "layout.json": "15700383576432b75202f8b57b44431f0bf0b16ade1d00e8f56f0c6b13bc8d3c",
+        "reference/A7CR6.BIN": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reference/reference.json": "93435717cd1887dc403153e1114a7b68a2e1b17cdd77eb236f0460c64feb4abd",
+        "reference/six-reset.BIN": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "reference/six-reset.a7crrecipe": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "reference/six-slot.a7crrecipe": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests.stdout.txt": "9e0cad890e7e5953a50cf89221dfaa83c9090a9542c0052dafa2b63d5aa6041d",
+        "tests.xml": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd"
+      },
+      "member_count": 15,
+      "original_junit_bytes": 193223,
+      "original_junit_crlf_count": 0,
+      "original_junit_sha256": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd",
+      "repacked_members_preserved": true
+    },
+    "windows": {
+      "all_members_preserved": true,
+      "archive_digest_unchanged": true,
+      "artifact": {
+        "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7",
+        "id": 16873627994,
+        "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1422
+      },
+      "evidence_sha256": {
+        "ap-image.json": "cd1bc2f7b256579afdfeb651f9d2bf822914f962d2fa973c97f13e1a82765f83",
+        "ap-worker.json": "57dfb4c79f69bb54a1aa65f6957ea5c2b7418b534f9ee63346828f29a9141bb5",
+        "capacity.json": "edd33864ecf38ac45a55b8a58a2f469d967de0b8bf0eafee9816f872a4613a36",
+        "cp-image.json": "80cd8fdd68c5f2dff7977f120593c707fef8e120517fed107821fd4ed1af2c6e",
+        "layout.json": "1ba01bd8808ee77eee10ad910e944d063c9088ee31eaa59f8ed8977bdbefa2df",
+        "reference/A7CR6.BIN": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reference/reference.json": "0adc50954708e78834f61c3e533c19fd9565d74e9f4c153c94ef948047805931",
+        "reference/six-reset.BIN": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "reference/six-reset.a7crrecipe": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "reference/six-slot.a7crrecipe": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "tests.stderr.txt": "7a36f3cef2e2012e119ecbc852ed50c7ea2f680a546c5bf6dcb17b18b706a8c6",
+        "tests.stdout.txt": "d520659e55364f2bea10bab40338da8b6f57cc5dc5428777e2168e708c25bbaf",
+        "tests.xml": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b"
+      },
+      "member_count": 15,
+      "original_junit_bytes": 193224,
+      "original_junit_crlf_count": 1,
+      "original_junit_sha256": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b",
+      "repacked_members_preserved": true
+    }
+  },
+  "all_original_evidence_checked_before_after_and_before_packaging": true,
+  "camera_io": false,
+  "checked_utc": "2026-12-15T12:07:14.655428+00:00",
+  "extra_scripts_including_shell_and_powershell_rejected": true,
+  "final_firmware_approved": false,
+  "hardware_acceptance": "pending",
+  "native_build_run_id": 49519706318,
+  "native_module_count": 57,
+  "native_scope_unchanged": true,
+  "original_junit_test_output_preserved_in_workflow": true,
+  "other_native_sources_and_membership_remain_strict": true,
+  "physical_sd_io": false,
+  "publication_performed": false,
+  "publication_request_and_each_review_must_bind_exact_sources": true,
+  "publication_source_added_to_publication_receipt": true,
+  "publication_source_files_exact": [
+    ".github/workflows/publish-firmware-270.yml",
+    "scripts/publish_firmware_270.py",
+    "tests/test_firmware_270_publication.py"
+  ],
+  "publication_source_sha256": {
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838",
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6"
+  },
+  "reviewer": "runtime_270_audit",
+  "schema": "a7cr-publication-270-readonly-fix-review/1",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "status": "implemented_locally_tested_pending_cross_review_and_publication_ci",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "junit_file": "runtime-publication-regression.xml",
+    "junit_sha256": "74b92e23bb8ca248a070cba8e15a288f646623016deb10109970452cb744be93",
+    "skipped": 0,
+    "total": 34
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "schema": "a7cr-studio-firmware-native-review/1",
+  "reviewer": "studio-firmware-native-791",
+  "reviewing_agent": "/root/studio_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706318,
+  "artifacts": {
+    "macos": {
+      "id": 16874226150,
+      "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34"
+    },
+    "windows": {
+      "id": 16873627994,
+      "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7"
+    },
+    "windows-comparison": {
+      "id": 16876655914,
+      "name": "firmware-270-windows-2022-comparison-791230c66b49ce367d17fa63d20a3cf08250e249",
+      "digest": "sha256:47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546"
+    }
+  },
+  "dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "ok": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "checked_fixed_dat_bytes": 1140252120,
+  "scope": "Read-only local archive, source, JUnit, component-report and exact companion-data validation; no local Windows firmware run or camera execution",
+  "native": {
+    "macos": {
+      "archive_members_checked": 15,
+      "source_files_against_git": 1005,
+      "junit": {
+        "tests": 1422,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_modules": 57,
+      "evidence_files_checked": 13,
+      "stderr_bytes": 0,
+      "stderr_access_violation_diagnostics": 0,
+      "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "worker_code_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+      "worker_elf_sha256": "d3567c3836b0d03adfa0b2a4a9bdc581de535110df5ec54f303de8b82bb84365",
+      "component_code_count": 16,
+      "reference": {
+        "full_bin_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reset_bin_sha256": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "full_project_sha256": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "reset_project_sha256": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "compiled_pack_sha256": "eccc6cb69eae18b54b33359d98f0a3e866a9243c414c00d262ce98b9749f8114",
+        "complete_and_reset_projects_reproduce_bins": true,
+        "all_six_reset_restore_byte_exact": true,
+        "six_native_parameter_0_references": true,
+        "zero_residual_bytes": 7290,
+        "icons": 24,
+        "color_scope": "Authoring references; not six fitted styles or verified camera color"
+      },
+      "component_report_limits": {
+        "component_only": true,
+        "installable": false,
+        "combined_runtime_verified": false
+      }
+    },
+    "windows": {
+      "archive_members_checked": 15,
+      "source_files_against_git": 1005,
+      "junit": {
+        "tests": 1422,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_modules": 57,
+      "evidence_files_checked": 13,
+      "stderr_bytes": 8531985,
+      "stderr_access_violation_diagnostics": 1990,
+      "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "worker_code_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+      "worker_elf_sha256": "003cf8d0a6f52a99c9f5d28d019e63dab6ad729e8c4e288a6e6e3b08c1db8d9e",
+      "component_code_count": 16,
+      "reference": {
+        "full_bin_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reset_bin_sha256": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "full_project_sha256": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "reset_project_sha256": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "compiled_pack_sha256": "eccc6cb69eae18b54b33359d98f0a3e866a9243c414c00d262ce98b9749f8114",
+        "complete_and_reset_projects_reproduce_bins": true,
+        "all_six_reset_restore_byte_exact": true,
+        "six_native_parameter_0_references": true,
+        "zero_residual_bytes": 7290,
+        "icons": 24,
+        "color_scope": "Authoring references; not six fitted styles or verified camera color"
+      },
+      "component_report_limits": {
+        "component_only": true,
+        "installable": false,
+        "combined_runtime_verified": false
+      }
+    },
+    "windows-comparison": {
+      "archive_members_checked": 24,
+      "source_files_against_git": 1005,
+      "junit": {
+        "tests": 1422,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_modules": 57,
+      "evidence_files_checked": 22,
+      "stderr_bytes": 0,
+      "stderr_access_violation_diagnostics": 0,
+      "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "worker_code_sha256": "e38cdf93e84f75a5fa23177993ceb4691b6c207330181e3274f9041faba3421b",
+      "worker_elf_sha256": "003cf8d0a6f52a99c9f5d28d019e63dab6ad729e8c4e288a6e6e3b08c1db8d9e",
+      "component_code_count": 16,
+      "reference": {
+        "full_bin_sha256": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reset_bin_sha256": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "full_project_sha256": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "reset_project_sha256": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "compiled_pack_sha256": "eccc6cb69eae18b54b33359d98f0a3e866a9243c414c00d262ce98b9749f8114",
+        "complete_and_reset_projects_reproduce_bins": true,
+        "all_six_reset_restore_byte_exact": true,
+        "six_native_parameter_0_references": true,
+        "zero_residual_bytes": 7290,
+        "icons": 24,
+        "color_scope": "Authoring references; not six fitted styles or verified camera color"
+      },
+      "component_report_limits": {
+        "component_only": true,
+        "installable": false,
+        "combined_runtime_verified": false
+      }
+    }
+  },
+  "controlled_windows_probe": {
+    "raw_process_streams_checked": true,
+    "on_access_violation_diagnostics": 1,
+    "off_access_violation_diagnostics": 0,
+    "identical_registers_and_memory": true,
+    "invalid_access_still_raises_UcError_6": true,
+    "original_1990_events_individually_attributed": false
+  },
+  "independent_six_distinct_recipe_check": {
+    "ok": true,
+    "numerical_values_checked": {
+      "gamma": 10836,
+      "matrix": 1728,
+      "cc1": 144
+    },
+    "six_different_recipes_roundtrip": true,
+    "six_signed_residuals_exact": true,
+    "compiled_gamma_endpoints_and_template_metadata_exact": true,
+    "compiled_matrix_inverse_matches_authored_coefficients": true,
+    "compiled_cc1_inverse_matches_authored_coefficients": true,
+    "all_six_reset_and_restore_byte_exact": true,
+    "reset_keeps_all_24_icons": true,
+    "old_formats_not_used": true,
+    "validated_pixel_model_available": false,
+    "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+    "bin_sha256": "5022f2cfba8ea59a768fdbabda8de6e943a8762495207f8018a24a0f840e6ed2",
+    "pack_sha256": "57f48e81e3066b2c7ad2888a0f2107a39d5fe4c73dadb2b3eccb1741e0fb4f7f",
+    "device_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "paired_recipe_studio_review": {
+    "reviewer": "studio-native-791",
+    "build_run_id": 49519706230,
+    "review_sha256": "083ce6afcee69ecd9ca069c1d39b1a4efb2b02782ddfad1622b9e0be1e943ef3",
+    "artifacts": {
+      "macos": {
+        "id": 16869055910,
+        "name": "recipe-studio-macos-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:36cccb1b5a3d42656df18edda6f4046e07c0b5ed8f2f780816005375c2a8a66b"
+      },
+      "windows": {
+        "id": 16868448213,
+        "name": "recipe-studio-windows-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:a6d1fffa2f6d9f80420439d6f50414de3bed57e7e124ef6762c9240ca74046f5"
+      }
+    },
+    "note": "Previously independently checked actual downloaded Mac/Windows native app payloads, source, exact BIN/pack and install evidence; local Mac DMG app ran, Windows execution evidence was CI only"
+  },
+  "observations": [
+    "Actual CP/AP executable images are not members of these small native evidence ZIPs; their reported digests bind the CI-built outputs. This reviewer independently checks actual companion BIN/project bytes and the fixed local DAT digest.",
+    "Worker ELF reports differ across hosts; only linked worker .code, AP image, CP image and 16 component machine-code digests are asserted equal.",
+    "Windows regular run retained 1990 access-violation diagnostic occurrences and 8531985 stderr bytes despite all 1422 tests passing. A second Windows run retained the same 1422 unique test identities and all 16 machine-code digests with empty test stderr. The controlled single-instance probe produced one diagnostic with faulthandler on and none with it off, while keeping registers, memory and invalid-access UcError identical; it does not individually attribute all 1990 regular-run events.",
+    "No physical SD or camera test, live ISP/image-quality observation, full hardware Gamma initializer execution or camera recovery acceptance is claimed.",
+    "Experimental DCP/CUBE models remain unvalidated for camera color. The Studio report records cross-platform floating-metric/project differences while authored numeric recipe/residual/BIN/pack outputs agree."
+  ],
+  "publication_source_sha256": {
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838",
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6"
+  },
+  "publication_fix_cross_review": {
+    "record": "studio-publication-fix-cross-review.json",
+    "sha256": "8c67005e1e23acc0abcb15b711328fedc87a7aabc877a685b7d9673eeb33d495",
+    "regression_tests": 34
+  },
+  "independent_github_check": {
+    "record": "studio-firmware-github-791.json",
+    "sha256": "404db7c1b0b5ba0b22b4026b7238b92473877af03f825349b9ea1ae7663ebb0c",
+    "run_success": true,
+    "all_three_jobs_success": true,
+    "exact_artifacts_match": true
+  },
+  "pending": null,
+  "comparison_publication_preservation": {
+    "all_original_members_preserved": true,
+    "all_repacked_members_preserved": true,
+    "member_count": 24,
+    "junit_sha256": "bceeb0273caae939a229bea89b1981fa8b5f021aa0aaa663721dd18c459eccae",
+    "junit_crlf_count": 1
+  },
+  "linux_publication_preflight": {
+    "run_id": 49538179977,
+    "job_id": 152519972583,
+    "reviewed_source_commit": "a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+    "workflow_commit": "bbb7431ae06dafb2babf5b1dfef716f09d4073aa",
+    "artifact": {
+      "id": 16879086205,
+      "name": "publication-270-linux-preflight-a12d43ec0af2219e599947e7e12f10d1d90cbc63",
+      "digest": "sha256:b153bd48405f00f4b1aa5634953293890a6bd4388a9adebb67f89965fd47a026"
+    },
+    "archive_bytes": 997961,
+    "evidence_hashes_checked": 61,
+    "actual_junit": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tests_stderr_bytes": 0,
+    "acceptance_sha256": "8ab218da6f193df8c93badce68c3b9a246ae790079c82aa4bda89c99c7042380",
+    "preflight_sha256": "5c229124cee9bf3f9b03155e83ce1181c385a349f6719376a5aed3fbe261ec13",
+    "raw_junit_sha256": "7428cf0fb277b0b0e3edc9a9f3ae524ab6b179e23a71c1eae093930cc96cf7b8",
+    "independent_github_record": "studio-publication-linux-github.json",
+    "independent_github_record_sha256": "9d57b40c9567d7150aead90faee5830169102cc69a503c455a9f1d4e45a36dc1",
+    "exact_three_publication_sources_match_git_commit_and_current_files": true,
+    "native_archive_preservation": {
+      "macos": {
+        "original_member_count": 15,
+        "all_extracted_and_repacked_members_byte_identical": true,
+        "junit_sha256": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd",
+        "junit_crlf_count": 0
+      },
+      "windows": {
+        "original_member_count": 15,
+        "all_extracted_and_repacked_members_byte_identical": true,
+        "junit_sha256": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b",
+        "junit_crlf_count": 1
+      },
+      "windows-comparison": {
+        "original_member_count": 24,
+        "all_extracted_and_repacked_members_byte_identical": true,
+        "junit_sha256": "bceeb0273caae939a229bea89b1981fa8b5f021aa0aaa663721dd18c459eccae",
+        "junit_crlf_count": 1
+      }
+    },
+    "scope": "Linux publication regression and exact native-evidence preservation; no publication or hardware execution"
+  },
+  "approval_scope": "Fixed 2.70 software research artifact and Recipe Studio pairing; camera acceptance remains pending. The future publication workflow must still enforce its fixed DAT audit, ext2 and immutable release gates."
+}

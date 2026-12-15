@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "reconstruction": {
+    "ok": true,
+    "sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+    "bytes": 1140252120,
+    "version": "2.70",
+    "original_signature_preserved": true,
+    "camera_io": false,
+    "hardware_acceptance": "pending"
+  },
+  "audit_passed": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

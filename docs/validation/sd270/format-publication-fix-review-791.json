@@ -1,0 +1,172 @@
+{
+  "schema": "a7cr-publication-270-independent-boundary-review/1",
+  "reviewer": "format_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "build_run_id": 49519706318,
+  "publication_source_sha256": {
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6",
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838"
+  },
+  "publication_fix_checks_passed": true,
+  "final_firmware_approved": false,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "production_or_native_source_modified": false,
+  "publication_performed": false,
+  "artifacts": {
+    "macos": {
+      "artifact": {
+        "id": 16874226150,
+        "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34"
+      },
+      "all_original_members_preserved": true,
+      "repacked_members_byte_exact": true,
+      "all_original_member_sha256": {
+        "cp-image.json": "e561051d255ff85091acb523c0e580eeb8f90333b54ea17faf4a454eb088a246",
+        "capacity.json": "bd4edcc3aa2c8185f95dfe046b46cfaf7b88ec28abfd8226b233bc46321df315",
+        "tests.xml": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd",
+        "tests.stdout.txt": "9e0cad890e7e5953a50cf89221dfaa83c9090a9542c0052dafa2b63d5aa6041d",
+        "ap-image.json": "71ebc0683c197c2844b341d3637da210f9dbca3d6e15d1e7542bf7f6be72f199",
+        "layout.json": "15700383576432b75202f8b57b44431f0bf0b16ade1d00e8f56f0c6b13bc8d3c",
+        "verification.json": "a646633595216fbeb9d75585cefb7eb9af7e865190f974bcc7422d15caa94c41",
+        "tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ap-worker.json": "ea183da7650ef0a923879f0d4a4275e23890e36ff8e76490e828ee5f95c1bdfc",
+        "reference/six-reset.a7crrecipe": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "reference/reference.json": "93435717cd1887dc403153e1114a7b68a2e1b17cdd77eb236f0460c64feb4abd",
+        "reference/six-reset.BIN": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "reference/A7CR6.BIN": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reference/six-slot.a7crrecipe": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "inputs/inputs.json": "8d4328e0ddb38d5b1f23363f8661b39d37bf61169d78b1a1cc4027543caac0a3"
+      },
+      "original_junit_sha256": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd",
+      "original_junit_bytes": 193223,
+      "original_junit_crlf_count": 0,
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1422
+      }
+    },
+    "windows": {
+      "artifact": {
+        "id": 16873627994,
+        "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7"
+      },
+      "all_original_members_preserved": true,
+      "repacked_members_byte_exact": true,
+      "all_original_member_sha256": {
+        "cp-image.json": "80cd8fdd68c5f2dff7977f120593c707fef8e120517fed107821fd4ed1af2c6e",
+        "capacity.json": "edd33864ecf38ac45a55b8a58a2f469d967de0b8bf0eafee9816f872a4613a36",
+        "tests.xml": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b",
+        "tests.stdout.txt": "d520659e55364f2bea10bab40338da8b6f57cc5dc5428777e2168e708c25bbaf",
+        "ap-image.json": "cd1bc2f7b256579afdfeb651f9d2bf822914f962d2fa973c97f13e1a82765f83",
+        "layout.json": "1ba01bd8808ee77eee10ad910e944d063c9088ee31eaa59f8ed8977bdbefa2df",
+        "verification.json": "2ac38ea736d8615d3406b602e63493c52aec9b87f9cfc357a7d4026115da4801",
+        "tests.stderr.txt": "7a36f3cef2e2012e119ecbc852ed50c7ea2f680a546c5bf6dcb17b18b706a8c6",
+        "ap-worker.json": "57dfb4c79f69bb54a1aa65f6957ea5c2b7418b534f9ee63346828f29a9141bb5",
+        "reference/six-reset.a7crrecipe": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "reference/reference.json": "0adc50954708e78834f61c3e533c19fd9565d74e9f4c153c94ef948047805931",
+        "reference/six-reset.BIN": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "reference/A7CR6.BIN": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reference/six-slot.a7crrecipe": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "inputs/inputs.json": "59f211cb342b0a664d02cb9ef59e8effd82f1162a9fb99751da80291eab32823"
+      },
+      "original_junit_sha256": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b",
+      "original_junit_bytes": 193224,
+      "original_junit_crlf_count": 1,
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1422
+      }
+    },
+    "windows-comparison": {
+      "artifact": {
+        "id": 16876655914,
+        "name": "firmware-270-windows-2022-comparison-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:47638974bfd38b20fdba023bf8dfeda77c4af636da12838832254525e2ae4546"
+      },
+      "all_original_members_preserved": true,
+      "repacked_members_byte_exact": true,
+      "all_original_member_sha256": {
+        "probe-on.stdout.txt": "575df46f397959c917740bdd24767eb87f91719b8bcc86514bea930a4edc5ded",
+        "cp-image.json": "80cd8fdd68c5f2dff7977f120593c707fef8e120517fed107821fd4ed1af2c6e",
+        "probe-off.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe-off.json": "57cb187cf4ef3c8b78f8fce1df5a3293efb74ee6e6930ddcd4eb10457de11221",
+        "capacity.json": "edd33864ecf38ac45a55b8a58a2f469d967de0b8bf0eafee9816f872a4613a36",
+        "tests.xml": "bceeb0273caae939a229bea89b1981fa8b5f021aa0aaa663721dd18c459eccae",
+        "tests.stdout.txt": "f9d14a90c73ad7b588b5edd87daf17608c7e443d50452936d601a22733444b0e",
+        "ap-image.json": "cd1bc2f7b256579afdfeb651f9d2bf822914f962d2fa973c97f13e1a82765f83",
+        "probe-on.stderr.txt": "2e7fc4436342c4dd88f2cdd332e07be354b0829661ec7ba0ff127ad059c64879",
+        "layout.json": "1ba01bd8808ee77eee10ad910e944d063c9088ee31eaa59f8ed8977bdbefa2df",
+        "verification.json": "a46e91267bbf873fd0da83496c8f8aa659e4170cf09cd6536b06cd6232bb9509",
+        "probe-off.stdout.txt": "d8d78310c4370707566998a38ce9df4c787aa8f61245eed9a20433a7387d1d29",
+        "probe-comparison.json": "90e2488c71fac43a7246bb08f49fa188c386a371308e5aeb940eb73c91913654",
+        "probe-on.json": "d4c7e50cc03aa540c9db2bf5500da04d0169c2dba28c3bb69c38e58f7f86d28a",
+        "tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe-on.process.json": "91c1de9d301c6f1658b4550886869a71932200ad1a75d4022c91256a9ab942e3",
+        "probe-off.process.json": "77c214f6bbf72052e0f6a92a8c5f05b751632f9e87d189b54bb33011d0a0ae9e",
+        "ap-worker.json": "57dfb4c79f69bb54a1aa65f6957ea5c2b7418b534f9ee63346828f29a9141bb5",
+        "reference/six-reset.a7crrecipe": "b710ff8d4820b39db448ddfb083fa51e9f243bec2b6735d7802a60c912a250ea",
+        "reference/reference.json": "0adc50954708e78834f61c3e533c19fd9565d74e9f4c153c94ef948047805931",
+        "reference/six-reset.BIN": "3e99bf6b2583bd00ab88d5d65d8e3f4f48ac8a1f7cc991c937269043bde000da",
+        "reference/A7CR6.BIN": "abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "reference/six-slot.a7crrecipe": "50ec9c1dfd401b68b76a14419a94122bfb63fca04bdf312106e424c3818500e0",
+        "inputs/inputs.json": "59f211cb342b0a664d02cb9ef59e8effd82f1162a9fb99751da80291eab32823"
+      },
+      "original_junit_sha256": "bceeb0273caae939a229bea89b1981fa8b5f021aa0aaa663721dd18c459eccae",
+      "original_junit_bytes": 193224,
+      "original_junit_crlf_count": 1,
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1422
+      }
+    }
+  },
+  "negative_controls": [
+    "missing_publication_key",
+    "extra_publication_key",
+    "incorrect_publication_hash",
+    "wrong_hash_type",
+    "review_without_publication_binding",
+    "review_with_wrong_publication_hash",
+    "native_change:tools/native_recipe/cp_runtime.c",
+    "native_change:tools/sd_lut/runtime/sync_worker.c",
+    "native_change:scripts/verify_firmware_270.py",
+    "native_change:scripts/audit_firmware_270.py",
+    "native_change:scripts/reconstruct_firmware_270.py",
+    "extra_script:scripts/extra.py",
+    "extra_script:scripts/extra.sh",
+    "extra_script:scripts/extra.ps1",
+    "extra_script:scripts/extra.bat",
+    "untracked_publication_file",
+    "real_windows_junit_line_ending_change",
+    "real_windows_other_member_change",
+    "real_windows_extra_member"
+  ],
+  "native_scope_unchanged": true,
+  "native_verifier_byte_exact": true,
+  "fixed_dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "publication_files_tracked_in_working_checkout_at_review": false,
+  "independent_publication_regressions": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_boundary_checked_in_real_temporary_git_index": true,
+  "request_review_receipt_binding_static_review": true,
+  "workflow_runs_bound_publication_regressions_before_publish": true,
+  "limitations": [
+    "This checks the three publication-only files; no native firmware behavior or 1422-test source file was changed.",
+    "Only disposable copies were inspected and repacked. All original GitHub ZIPs and their member bytes remained unchanged.",
+    "Actual network publication was not invoked. Final firmware approval still requires the complete three native artifacts and exact publication-source binding."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "a7cr-studio-publication-cross-review/1",
+  "reviewer": "studio_270_audit",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "native_build_run_id": 49519706318,
+  "publication_source_sha256": {
+    ".github/workflows/publish-firmware-270.yml": "7103b90e4826cd5182bbf7a0933c088d48ce524e836cd524717cd744fe4c3838",
+    "scripts/publish_firmware_270.py": "2b16623b875eb6fc82084303dc0bebedbe16aaebc9f3c5249f61a17524cf39d2",
+    "tests/test_firmware_270_publication.py": "1502aec8256c02c2a402d216ad3b3c9bd850e89121ea7496615e5b6e4af65ca6"
+  },
+  "publication_performed": false,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "final_firmware_approved": false,
+  "native": {
+    "macos": {
+      "artifact": {
+        "id": 16874226150,
+        "name": "firmware-270-macos-15-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:83a2e90ac166136b9fcc391ce3bb62bd5b2c67e8a6e95c5daa26948f22cabb34"
+      },
+      "all_original_archive_members_preserved": true,
+      "member_count": 15,
+      "all_repackaged_members_byte_identical": true,
+      "junit_sha256": "930f037ec91dc7278c9b43045ad1e7da37edd759009283803301022ce240e2fd",
+      "junit_crlf_count": 0
+    },
+    "windows": {
+      "artifact": {
+        "id": 16873627994,
+        "name": "firmware-270-windows-2022-regular-791230c66b49ce367d17fa63d20a3cf08250e249",
+        "digest": "sha256:ce219032daa8d700a5a6828ba5d6d0bee97d041bde2b1cebe4fb05f534d3f4b7"
+      },
+      "all_original_archive_members_preserved": true,
+      "member_count": 15,
+      "all_repackaged_members_byte_identical": true,
+      "junit_sha256": "a9c63fe6fbef64e344c663c25f088ddb2866d259c6af51ff1ef7d67b0d18036b",
+      "junit_crlf_count": 1
+    }
+  },
+  "publication_regression": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_file": "studio-publication-regression.xml",
+    "junit_sha256": "ca572c4d54ab7cff54557897ccd42de5a88a05fd84fd7ef02b08f98a0b2fe327"
+  },
+  "source_boundary": {
+    "exact_three_publication_files": true,
+    "request_and_every_review_bind_sha_dictionary": true,
+    "publication_receipt_records_sha_dictionary": true,
+    "other_native_code_hashes_and_file_membership_preserved": true,
+    "native_verifier_unchanged": true,
+    "native_source_commit_pinned": true,
+    "all_script_extensions_strict": true
+  },
+  "unchanged_gate_source_review": [
+    "three artifact reviews and exact source/run/artifact/DAT identities",
+    "all three native jobs succeeded before external write",
+    "native archive hash before and after inspection",
+    "full raw native evidence membership/hash before and after inspection and before packaging",
+    "fixed DAT reconstruction and full plaintext audit",
+    "ext2 script/hash/release-commit and temporary image cleanup checks",
+    "default and RESET companion project/BIN identities",
+    "clean source identity and full tracked snapshot immediately before creating new tag",
+    "existing tag or release rejected; historical releases snapshotted before and compared after",
+    "draft asset size/digest/state verified before making a prerelease public"
+  ],
+  "status": "publication-fix-independent-review-passed; firmware approval awaits third artifact and publication workflow evidence"
+}
