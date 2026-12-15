@@ -559,10 +559,14 @@ class StudioWindow(QMainWindow):
             candidate.apply_native_recipe(self.current_index, **read_native_file(path))
         except Exception as exc:
             self._message(f'原生配方未导入，原槽位已保留：{exc}', True); return False
+        changed = self.project.native_contract != candidate.native_contract
+        if changed:
+            self.project_path = None
         self.project = candidate
         self.format_combo.setCurrentIndex(self.format_combo.findData(8))
         self._mark_dirty(); self._refresh_slots(); self._refresh_current()
-        self._message('已导入并核验原生配方。纯配方 JSON 使用零残差；原生槽位文件同时恢复其残差和强度。')
+        note = f'工程已切换到 revision {candidate.native_contract}，请另存为新工程。' if changed else ''
+        self._message('已导入并核验原生配方。纯配方 JSON 使用零残差；原生槽位文件同时恢复其残差和强度。' + note)
         return True
 
     def export_native_dialog(self):

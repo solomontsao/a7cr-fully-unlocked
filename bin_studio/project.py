@@ -298,7 +298,11 @@ class Project:
         prospective = self._slots[:]
         prospective[index] = checked
         recipes = [s['base_native_recipe'] for s in prospective]
-        contract = resolve_contract(recipes, None if any(r is not None for r in recipes) else self.native_contract)
+        # A first recipe may select the revision of an empty project. Replacing
+        # the last authored slot (even at zero strength) is not a migration.
+        authored = any(s['base_native_recipe'] is not None for s in self._slots)
+        first = not authored and checked['base_native_recipe'] is not None
+        contract = resolve_contract(recipes, None if first else self.native_contract)
         self._slots[index] = checked
         self.native_contract = contract
         if checked["base_native_recipe"] is not None:

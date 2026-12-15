@@ -10,6 +10,8 @@
 
 参数 0 继续作为创作基底。只有新契约可以在原算法选中参数 21 时，核对域 1、矩阵和 CC1 的第 1 组基底并应用绝对配方。任一条件不满足时按整套原生恢复处理。不同拍摄条件仍可能产生不同颜色。参数 21 没有与具体帧率建立一一对应关系。
 
+强度为 0% 会复位整套参数。1% 起按文件内的创作基底插值。若机身选中参数 21、文件基底为参数 0，0% 与 1% 之间可能存在可见差异。保留任一基础配方时，包括强度已降至 0% 的槽位，不能用另一修订的配方覆盖。先显式迁移，或在新工程里导入。清空全部基础配方后，导入首份配方可以选定新修订，图形界面会清除原工程保存路径，请另存。
+
 | 待处理文件 | revision 2 消费者 | revision 3 消费者 |
 | --- | --- | --- |
 | v6 / v7 | 使用旧路径 | 使用旧路径 |
@@ -82,7 +84,7 @@ revision 2 工程使用 `a7cr-bin-studio-project/3`，asset manifest 使用 `a7c
 
 ## 实现所有者与验收条件
 
-- `tools/native_recipe/schema.py`：双版本严格解析、数值约束、显式配方迁移。
+- `tools/native_recipe/schema.py`：三版严格解析、数值约束、显式配方迁移。
 - `tools/sd_lut/native_bin.py`：包版本、混合契约拒绝、显式整包迁移。
 - `tools/native_recipe/cp_pack.py`、`cp_runtime.c`、`cp_policy.c`：编译数据身份、严格校验、绝对运行链版本准入。
 - `tools/native_recipe/capability.py`、`tools/sd_lut/runtime/sync_native*.c`、`sync_worker.c`：能力解码、C/Python 一致性和 AP 整体持久化/恢复。

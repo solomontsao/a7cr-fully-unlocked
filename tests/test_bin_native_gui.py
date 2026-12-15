@@ -38,6 +38,25 @@ def import_recipe(window, tmp_path, monkeypatch):
     return value
 
 
+def test_last_authored_slot_does_not_silently_change_contract(window, tmp_path, monkeypatch):
+    import_recipe(window, tmp_path, monkeypatch)
+    window.project.set_strength(0, 0)
+    previous = tmp_path/'original.a7crproject'
+    window.project.save(previous)
+    window.project_path = previous
+    original = previous.read_bytes()
+    newer = tmp_path/'recipe3.json'
+    newer.write_text(json.dumps(neutral_recipe(contract=3)))
+    before = window.project.slots
+    assert not window.import_native_recipe(newer)
+    assert window.project.native_contract == 1 and window.project.slots == before
+    assert window.project_path == previous
+    assert window.clear_native_recipe()
+    assert window.import_native_recipe(newer)
+    assert window.project_path is None and window.project.native_contract == 3
+    assert previous.read_bytes() == original
+
+
 def test_native_import_button_strength_preview_and_roundtrip(window, tmp_path, monkeypatch):
     value = import_recipe(window, tmp_path, monkeypatch)
     assert window.format_combo.currentData() == 8

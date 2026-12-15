@@ -65,6 +65,16 @@ def test_mixed_import_cannot_mutate_project_or_change_contract():
     assert value.slots == before and value.revision == revision and value.native_contract == 1
 
 
+@pytest.mark.parametrize('old,new', [(1, 2), (2, 1), (2, 3), (3, 2), (3, 1)])
+def test_replace_last_authored_slot_cannot_switch_revisions(old, new):
+    value = Project.new_neutral()
+    value.apply_native_recipe(0, neutral_recipe(contract=old))
+    before = value.slots
+    with pytest.raises(ValueError, match='native contract'):
+        value.apply_native_recipe(0, neutral_recipe(contract=new))
+    assert value.slots == before and value.native_contract == old
+
+
 def test_explicit_cli_migration_keeps_original_and_reports_change(tmp_path, capsys):
     value = project(); source = tmp_path/'旧工程.a7crproject'; target = tmp_path/'新工程.a7crproject'
     value.save(source); old = source.read_bytes()
