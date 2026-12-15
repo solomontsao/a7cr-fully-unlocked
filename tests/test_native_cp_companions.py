@@ -6,14 +6,11 @@ inputs. Queue arrival, pre-publication withdrawal and a paused POST reader use
 real callbacks. The RTOS inputs do not model a complete IRQ or parallel CPUs.
 """
 import hashlib
-import os
-from pathlib import Path
 import struct
 from types import SimpleNamespace
 
 import pytest
 
-from tools.native_recipe.cp_bundle import build_bundle
 from tools.native_recipe.cp_gamma_worker_probe import GAMMA_BANK, GAMMA_BYTES
 from tools.native_recipe.cp_joint_frames_probe import (
     DST, MODE, OWNER, JointFrames, compact_expansion_oracle,
@@ -117,15 +114,11 @@ def _initialize(m):
 
 
 @pytest.fixture(scope='module')
-def linked_companion_images():
-    path = os.environ.get('A7CR_NATIVE_CP_SOURCE')
-    if not path:
-        pytest.skip('Set A7CR_NATIVE_CP_SOURCE to the pinned offline 2.53 CP')
-    cp = Path(path).read_bytes()
-    return cp, build_bundle(cp, frames=True)
+def linked_companion_images(frame_linked):
+    return frame_linked
 
 
-@pytest.mark.parametrize('scenario', ('complete', 'pause_post', 'revoke_before_finish'))
+@pytest.mark.parametrize('scenario', ('complete', 'pause_post', 'revoke_before_finish', 'busy_after_hs'))
 def test_all_six_auxiliaries_and_hs_main_return_before_publication(linked_companion_images, scenario):
     from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ
 
@@ -169,6 +162,15 @@ def test_all_six_auxiliaries_and_hs_main_return_before_publication(linked_compan
     remaining -= {2, 3}
     assert busy() == remaining and m.state()['gamma'] == m.state()['colour'] == 4
     assert struct.unpack('<5I', u.mem_read(0x111D80+92, 20)) == (1, 1, 0, 1, 1)
+    if scenario == 'busy_after_hs':
+        receive(1, PARENT, 0x4DA0D9)
+        assert not m.state()['source_aux'] and busy() == remaining
+        # Even a stale zero aggregate cannot bypass six active callbacks.
+        assert m.call(images.lifecycle.entries['nl_publication_seal'], 1) == 0
+        assert m.call(images.commit.entries['nc_collector_mask'], 0) == 12
+        assert m.selector() == m.gamma_selector() == m.read32(0x111E80+52) == 0
+        assert not m.state()['failed'] and m.state()['source_lease']
+        return
     for index, (queue, _, _, _, target, component) in AUXILIARY.items():
         receive(index, queue, target)
         remaining.remove(component)

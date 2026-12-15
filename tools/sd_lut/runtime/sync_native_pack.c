@@ -19,8 +19,8 @@ static const u32 native_capability_layout[5]={CP_WINDOW_FILE,NATIVE_CP_BYTES,NAT
  * Neither descriptor is evidence that its promised implementation is complete. */
 API int sync_native_capability(const u8*p,u32 n){
  if(n!=64)return -88;if(zeros(p,n))return 0;u32 v=r32(p+8);
- if((v!=1&&v!=2)||!eq(p,(const u8*)(v==1?"A7NRAP01":"A7NRAP02"),8)||
-    !eq(p+12,(const u8*)native_capability_layout,20)||!eq(p+32,v==1?native_abi:absolute_abi,32))return -88;
+ if(!native_matches(p,"A7NRAP0",v)||
+    !eq(p+12,(const u8*)native_capability_layout,20)||!eq(p+32,contract_abi(v),32))return -88;
  return v;
 }
 static const u8 native_template_hashes[3][32]={{0x0e,0x2b,0x1d,0x1d,0xa8,0x20,0x14,0x74,0xf3,0x51,0xec,0xc1,0x8a,0x49,0xc9,0xf1,0xe4,0xdf,0x6a,0xd5,0x97,0x98,0x4a,0x96,0x5e,0x7c,0x06,0xc2,0x3e,0xbd,0x1b,0x50},{0x6c,0xb6,0xc9,0x4b,0xbb,0x2e,0x59,0xa8,0x39,0x8b,0x7f,0xbf,0xba,0xed,0xcf,0x8e,0x4a,0x49,0x83,0x4b,0xd7,0xe6,0x36,0x8f,0x26,0x1e,0xc7,0x58,0x69,0x86,0x44,0x3b},{0xe3,0x4e,0x30,0x7e,0xca,0x6a,0xe1,0x31,0x16,0xf6,0x20,0x7d,0xc0,0x88,0xa7,0x12,0x35,0x01,0xac,0xe1,0x8c,0xd5,0xf5,0x2d,0xfe,0xa3,0x76,0xd4,0xe8,0x97,0xf6,0xc1}};
@@ -35,9 +35,9 @@ API int sync_compile_native_pack(u8*out,u32 cap,const u8*b,u32 bn,const u8*templ
  u8 digest[32];for(u32 i=0;i<3;i++){sync_sha256(templates+576*i,576,digest);if(!eq(digest,native_template_hashes[i],32))return -86;}
  sync_sha256(table_routes,1624,digest);if(!eq(digest,native_table_routes_hash,32))return -87;
  const u8*legacy=bin_legacy(b);u32 mask=r32(b+8)==8?r32(b+52):0,contract=r32(b+8)==8?r32(b+48):1;
- zero(out,NATIVE_PACK_BYTES);cp(out,(const u8*)(contract==1?"A7NRRUN1":"A7NRRUN2"),8);
+ zero(out,NATIVE_PACK_BYTES);cp(out,(const u8*)"A7NRRUN",7);out[7]=(u8)('0'+contract);
  w32(out+8,contract);w32(out+12,NATIVE_PACK_BYTES);w32(out+16,mask);w32(out+20,6);w32(out+24,NATIVE_RUNTIME_RECORD);
- cp(out+32,contract==1?native_abi:absolute_abi,32);w32(out+68,sync_crc(table_routes,1456));cp(out+80,native_source_cp_hash,32);
+ cp(out+32,contract_abi(contract),32);w32(out+68,sync_crc(table_routes,1456));cp(out+80,native_source_cp_hash,32);
  w32(out+112,NATIVE_PACK_VA+0x100);w32(out+116,52);w32(out+120,64);w32(out+124,NATIVE_PACK_VA+0x800);
  w32(out+128,NATIVE_PACK_VA+0x8a8);w32(out+132,NATIVE_PACK_VA+0x1000);w32(out+136,NATIVE_PACK_VA+0xf400);
  cp(out+0x100,table_routes,1456);cp(out+0x800,table_routes+1456,168);
@@ -67,11 +67,16 @@ API int sync_compile_native_pack(u8*out,u32 cap,const u8*b,u32 bn,const u8*templ
  }
  w32(out+64,sync_native_pack_crc(out,NATIVE_PACK_BYTES));return NATIVE_PACK_BYTES;
 }
+/* Revision 3 can still run a revision-2 file under the exact older rules.
+ * Never promote its record or permit revision 3 on an older target. */
+static int accepts_contract(u32 consumer,u32 package){
+ return consumer>=1&&consumer<=3&&(consumer==package||(consumer==3&&package==2));
+}
 API int sync_cp_native_window_contract(u8*p,u32 n,const u8*b,u32 bn,const u8*templates,u32 tn,const u8*table_routes,u32 trn,u32 contract){
  if(n!=NATIVE_CP_BYTES||!eq(p,(const u8*)"A7L6",4)||r32(p+4)!=0x10006)return -88;
  int valid=sync_validate(b,bn);if(valid)return valid;
- if((contract!=1&&contract!=2)||(r32(b+8)==8&&r32(b+48)!=contract))return -90;
- if(contract==2&&r32(b+8)!=8){
+ if(contract<1||contract>3||(r32(b+8)==8&&!accepts_contract(contract,r32(b+48))))return -90;
+ if(contract>=2&&r32(b+8)!=8){
   /* v6/v7 keep their native semantics. No leftover native pack or residual
    * binding may survive this transition; A7L6 carries their original grids. */
   sync_cp_window(p,LEGACY_CP_BYTES,b);zero(p+NATIVE_PACK_FILE-CP_WINDOW_FILE,NATIVE_PACK_BYTES);return n;

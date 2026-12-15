@@ -84,7 +84,15 @@ def _compile(src: str, arch: str) -> bytes:
             cmd += ["-mthumb", "-c", str(s), "-o", str(o)]
         else:
             cmd = ["clang", "--target=aarch64-none-elf", "-march=armv8-a", "-c", str(s), "-o", str(o)]
-        p = subprocess.run(cmd, capture_output=True, text=True)
+        # Each .org file is unique to a TemporaryDirectory and is already
+        # cached by the in-process assembler. Zig otherwise retains up to
+        # the full address span of every such object in the user cache.
+        environment = None
+        if arch == 'thumb' and backend == 'zig':
+            environment = dict(os.environ,
+                               ZIG_GLOBAL_CACHE_DIR=str(Path(td) / 'zig-global'),
+                               ZIG_LOCAL_CACHE_DIR=str(Path(td) / 'zig-local'))
+        p = subprocess.run(cmd, capture_output=True, text=True, env=environment)
         if p.returncode:
             raise RuntimeError("clang assembly failed (%s):\n%s\n--- source ---\n%s"
                                % (arch, p.stderr[:4000], src))

@@ -31,7 +31,7 @@ def decode_capability(raw):
     if not any(raw):
         return None
     magic, version, offset, size, pack_offset, pack_size, flags, abi = struct.unpack('<8s6I32s', raw)
-    if (version not in CONTRACTS or magic != (b'A7NRAP01' if version == 1 else b'A7NRAP02')
+    if (version not in CONTRACTS or magic != f'A7NRAP0{version}'.encode('ascii')
             or (offset, size, pack_offset, pack_size, flags) !=
             (SNAPSHOT_OFFSET, SNAPSHOT_BYTES, PROPOSED_FILE_OFFSET, PACK_BYTES, 1)
             or abi.hex() != CONTRACTS[version][2]):
@@ -45,6 +45,7 @@ def require_package_contract(raw_descriptor, raw_package):
     capability = decode_capability(raw_descriptor)
     package = parse_package(raw_package)
     if isinstance(package, NativeBIN) and (
-            capability is None or package.native_contract != capability.contract):
+            capability is None or (package.native_contract != capability.contract
+                                   and (capability.contract, package.native_contract) != (3, 2))):
         raise ValueError('BIN native contract differs from target capability; explicit migration is required')
     return capability

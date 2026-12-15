@@ -52,7 +52,7 @@ def _compile(base):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         linker, target = root/'absolute.ld', root/'absolute.elf'
-        linker.write_text(f'SECTIONS {{ . = {base}; .code : {{ *(.text*) *(.rodata*) }} '
+        linker.write_text(f'SECTIONS {{ . = {base}; .code : {{ KEEP(*(.profile)) *(.text*) *(.rodata*) }} '
                           '/DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment*) } }')
         defines = [f'-DNR_MATRIX_BASIS={BASIS_MATRIX_OFFSET}', f'-DNR_CC1_BASIS={BASIS_CC1_OFFSET}',
                    f'-DNR_CC1_DELTA={CC1_DELTA_OFFSET}']
@@ -68,6 +68,10 @@ def _compile(base):
             code = section.data()
             entry, = [s['st_value'] & ~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
                       if s.name == 'nr_absolute_finish']
+            check, = [s['st_value'] & ~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
+                      if s.name == 'nr_profile21']
+            if check != base:
+                raise ValueError('Absolute colour profile entry differs from the linked location')
             if elf.header['e_machine'] != 'EM_ARM' or section['sh_addr'] != base:
                 raise ValueError('Absolute compiler architecture/address differs')
             if any(s['sh_flags'] & 2 and s['sh_size'] and s.name != '.code' for s in elf.iter_sections()):
@@ -112,7 +116,11 @@ def _clone(cp, start, end, destination, capture_after, adjustment_register, over
 
 
 def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> AbsoluteImage:
-    """Build components at 125000..126000; native four-register ABIs unchanged.
+    """Build components at 125000..126000 with unchanged four-register ABIs.
+
+    The initial parameter-21 reference guard is called by the complete frame
+    runtime at acquisition and at the joint barrier. It has no data output.
+    The scheduled variant reserves the second half for other components.
 
     acquire(context, parameter, stage, domain) returns a 16-byte binding or 0.
     Stages: 1 matrix, 2 primary CC1, 3 secondary CC1. Only stage 3 has an
@@ -129,7 +137,7 @@ def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> A
         raise ValueError('Expected aligned code-window and Thumb callback addresses')
     code, finish, source_sha = _compile(base)
     chunks = bytearray(code)
-    entries, sources = {'finish': finish}, {}
+    entries, sources = {'finish': finish, 'profile21': base}, {}
 
     def append(name, make):
         while len(chunks) & 3:
@@ -146,19 +154,23 @@ def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> A
         ('primary_cc1', 2, entries['primary_clone'], ('mov r0, r2', 'movs r2, #2', 'mov.w r3, #-1')),
         ('secondary_cc1', 3, entries['secondary_clone'], ('mov r0, r3', 'mov r3, r2', 'movs r2, #3')),
     )
+    def call(target):
+        if abs(target-base) < (1 << 24) - (CODE_END-CODE_START):
+            return (f'bl {target}',)
+        return (f'movw r12, #{(target | 1) & 65535}', f'movt r12, #{target >> 16}', 'blx r12')
+
     for name, stage, native, arguments in definitions:
         def wrapper(at, stage=stage, native=native, arguments=arguments):
             source = '\n'.join((
                 # 52 saved bytes + 36 locals = 88, maintaining 8-byte alignment.
                 'push.w {r0-r11, lr}', 'sub sp, #36', *arguments,
-                f'movw r12, #{(activation_callback | 1) & 65535}',
-                f'movt r12, #{activation_callback >> 16}', 'blx r12', 'str r0, [sp]',
+                *call(activation_callback), 'str r0, [sp]',
                 'add.w r10, sp, #8', 'movs r0, #0', 'str r0, [sp, #24]',
                 'add r6, sp, #36', 'ldmia r6, {r0-r3}',
-                f'movw r12, #{(native | 1) & 65535}', f'movt r12, #{native >> 16}', 'blx r12',
+                *call(native),
                 'str r0, [sp, #4]', f'movs r0, #{stage}', 'add r1, sp, #36',
                 'ldr r2, [sp]', 'mov r3, r10',
-                f'movw r12, #{(finish | 1) & 65535}', f'movt r12, #{finish >> 16}', 'blx r12',
+                *call(finish),
                 'ldr r0, [sp, #4]', 'str r0, [sp, #36]', 'add sp, #36', 'pop.w {r0-r11, pc}',
             ))
             return asm(source, at), source

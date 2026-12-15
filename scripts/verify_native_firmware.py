@@ -31,6 +31,7 @@ MINIMUM = tuple('tests/test_native_cp_'+name+'.py' for name in (
     'gamma_worker', 'publication', 'gamma_dirty', 'joint_workers', 'joint_frames',
     'source_adapters', 'workers_recovery', 'frame_pool', 'workers_timer', 'workers_parent',
     'workers_late_recovery', 'companions', 'workers_post', 'hot_init',
+    'absolute_profile', 'publication_ack', 'irq_schedule',
 ))
 TEST_FILES = tuple(sorted({*MINIMUM, *(p.relative_to(ROOT).as_posix()
                        for p in (ROOT/'tests').glob('test_native_cp_*.py'))}))
@@ -171,7 +172,7 @@ def verify(output: Path, cp: Path | None = None, *, ap=None, n8=None, source_dat
     from tools.native_recipe.cp_bundle import build_bundle
     layout = build_bundle(cp.read_bytes(), frames=True).report
     if not (layout['source_adapters_linked'] and layout['frame_storage_linked']
-            and {'timer','workspace','frame_pool','source','recovery'} <= {r['name'] for r in layout['code']}
+            and {'timer','workspace','frame_pool','source','recovery','ack','startup'} <= {r['name'] for r in layout['code']}
             and layout['publication_component_linked'] and not layout['installable']):
         raise ValueError('Incomplete candidate layout')
     (output/'layout.json').write_text(json.dumps(layout, indent=2)+'\n', encoding='utf-8')

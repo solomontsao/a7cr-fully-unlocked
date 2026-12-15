@@ -1,20 +1,13 @@
 """Real producers, original collector, retained-frame ABA and whole recovery."""
-import os
-from pathlib import Path
 
 import pytest
 
-from tools.native_recipe.cp_bundle import build_bundle
 from tools.native_recipe.cp_joint_frames_probe import replay
 
 
 @pytest.fixture(scope='module')
-def source():
-    path = os.environ.get('A7CR_NATIVE_CP_SOURCE')
-    if not path:
-        pytest.skip('Pinned 2.53 CP fixture is required')
-    cp = Path(path).read_bytes()
-    bundle = build_bundle(cp, frames=True)
+def source(frame_linked):
+    cp, bundle = frame_linked
     assert {'timer','workspace','frame_pool','source','recovery'} <= bundle.images.keys()
     assert bundle.images['frame_pool'].base == 0x10E000
     assert bundle.images['timer'].base == 0x10D000
@@ -69,7 +62,7 @@ def test_frame_built_inside_writer_never_inherits_a_previous_bank_stamp(source):
     j.verify_retained()
 
 
-def test_ap_installed_v8_and_legacy_roundtrip_preserve_linked_cp_state(source, compiled):
+def install_ap_window(source, compiled, contract=2):
     """Feed actual AP output to the real workers, never a bootable image."""
     from test_sd_native_contract import descriptor, expected_cp
     from test_sd_native_transaction import (BIN, BIN7, CP, CAPABILITY, WINDOW, WINDOW_BYTES,
@@ -78,7 +71,6 @@ def test_ap_installed_v8_and_legacy_roundtrip_preserve_linked_cp_state(source, c
     from tools.sd_lut.native_bin import build
     from tools.sd_lut.runtime.emulate import Machine
     from tools.native_recipe.cp_expanded_probe import authored_grids
-    from tools.native_recipe.cp_joint_frames_probe import JointFrames
     from tools.native_recipe.cp_joint_workers_probe import authored_recipe
     cp, bundle = source
     elf, _, _ = compiled
@@ -89,7 +81,10 @@ def test_ap_installed_v8_and_legacy_roundtrip_preserve_linked_cp_state(source, c
     for slot, grid in zip(slots, grids, strict=True):
         slot['table'] = grid
     recipes = [authored_recipe(i) if i not in (3,4) else None for i in range(6)]
-    package = build(build_legacy(slots,format_version=7), recipes, native_contract=2)
+    if contract == 3:
+        from tools.native_recipe.schema import migrate_to_profile
+        recipes = [migrate_to_profile(r) for r in recipes]
+    package = build(build_legacy(slots,format_version=7), recipes, native_contract=contract)
     # Mirror only the initialized state interval. No CP executable fragments
     # are installed into the synthetic AP filesystem.
     data = bytearray(files[CP].data)
@@ -98,7 +93,7 @@ def test_ap_installed_v8_and_legacy_roundtrip_preserve_linked_cp_state(source, c
         if 0x9D00<=off<0xA000:
             assert off+len(raw)<=0xA000
             data[off:off+len(raw)] = raw
-    data[CAPABILITY:CAPABILITY+64] = descriptor(2)
+    data[CAPABILITY:CAPABILITY+64] = descriptor(contract)
     files[CP].data = bytes(data)
     for payload in (package, BIN7, BIN, package):
         before = bytes(files[CP].data)
@@ -111,7 +106,12 @@ def test_ap_installed_v8_and_legacy_roundtrip_preserve_linked_cp_state(source, c
         repeated=Machine(elf,languages,ap.files,payload)
         assert repeated.run()['changed']==0 and not transaction_events(repeated)
         files = repeated.files
-    joint = JointFrames(cp,bundle,ap_window=after[WINDOW:WINDOW+WINDOW_BYTES])
+    return after[WINDOW:WINDOW+WINDOW_BYTES]
+
+
+def test_ap_installed_v8_and_legacy_roundtrip_preserve_linked_cp_state(source, compiled):
+    from tools.native_recipe.cp_joint_frames_probe import JointFrames
+    joint = JointFrames(*source,ap_window=install_ap_window(source,compiled))
     assert joint.generation(5)['original_apply_bits']==3
     assert joint.generation(4)['stages']==[6,6,0,6,6]
     assert joint.generation(5)['original_apply_bits']==3

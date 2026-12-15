@@ -41,6 +41,7 @@ class PublicationImage:
     assembly: dict
     source_sha256: str
     extra: object | None=None
+    ack: object | None=None
 
 
 def initial_state():
@@ -53,6 +54,7 @@ def build_publication(*, collector_return=None, frame_pool=None, post_return=Non
     source=Path(__file__).with_suffix('.c')
     base=FRAME_CODE_VA if frame_pool is not None else CODE_VA
     options=[]
+    ack=None
     if frame_pool is not None:
         from .cp_frame_pool import CODE_VA as frame_base, CODE_LIMIT as frame_limit
         if (frame_pool.base!=frame_base or not frame_pool.code
@@ -62,6 +64,9 @@ def build_publication(*, collector_return=None, frame_pool=None, post_return=Non
                        for name in ('nf_frame_copy','nf_frame_epoch','nf_worker_capture'))):
             raise ValueError('Invalid frame ownership callback allocation')
         options.append(f'-DNF_FRAME_EPOCH={frame_pool.entries["nf_frame_epoch"]}u')
+        from .cp_publication_ack import build_ack
+        ack=build_ack()
+        options.append(f'-DNA_REUSE={ack.entries["na_reuse"]}u')
     zig=[sys.executable,'-m','ziglang']
     if subprocess.check_output(zig+['version'],text=True).strip()!='0.13.0':
         raise ValueError('Publication adapter requires Zig 0.13.0')
@@ -245,7 +250,8 @@ def build_publication(*, collector_return=None, frame_pool=None, post_return=Non
     if frame_pool is not None:
         from .cp_publication_mutex import build_workspace
         extra=build_workspace(frame_pool,entries)
-    return PublicationImage(base,bytes(code),entries,assembly,hashlib.sha256(source.read_bytes()).hexdigest(),extra)
+    return PublicationImage(base,bytes(code),entries,assembly,
+                            hashlib.sha256(source.read_bytes()).hexdigest(),extra,ack)
 
 
 def publication_patches(cp,image,*,collector_guard=False):
@@ -264,6 +270,9 @@ def publication_patches(cp,image,*,collector_guard=False):
             raise ValueError('POST state is not vacant')
         if image.extra is None:raise ValueError('Missing native colour workspace ownership')
         patches.update(workspace_patches(cp,image.extra))
+        from .cp_publication_ack import ack_patches
+        if image.ack is None:raise ValueError('Missing transfer receipt callbacks')
+        patches.update(ack_patches(cp,image.ack))
     hooks=[
         (READINESS_CALL,'bl 0xb2724e',f'bl {image.entries["np_readiness"]}'),
         (UPLOAD_TAIL,'b.w 0x4e2628',f'b.w {image.entries["np_upload_return"]}'),

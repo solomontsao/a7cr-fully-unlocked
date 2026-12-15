@@ -30,6 +30,15 @@ def test_absolute_consumers_native_oracles_and_bank_changes(cp):
     assert report['capability_descriptor_release_allowed'] is report['camera_io'] is False
 
 
+def test_profile21_actual_matrix_row_sums_and_cc1_user_controls(cp):
+    report = probe_absolute(cp, profile21=True)
+    assert report['passed'] and report['case_count'] == 402
+    counts = report['counts']
+    assert (counts['matrix'], counts['primary_cc1'], counts['secondary_cc1']) == (324, 36, 36)
+    assert counts['fallback'] == 6 and report['parameter'] == 21 and report['contract'] == 3
+    assert report['full_worker_or_joint_commit_accepted'] is report['camera_io'] is False
+
+
 def test_pinned_callsite_rewrites_preserve_original_native_entries(cp):
     image = build_absolute(cp, 0x127F00)
     patches = caller_patches(cp, image)

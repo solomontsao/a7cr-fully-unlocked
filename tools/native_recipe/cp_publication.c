@@ -264,6 +264,10 @@ u32 np_collector_end(void) {
  * helper nor a bank ACK is proof that a hardware upload completed. */
 u32 np_residual_reuse(u32 descriptor,u32 handle,u32 flags) {
     if (!(flags&128) || !np_read_try()) return 0;
+#ifdef NA_REUSE
+    u32 receipt=((u32 (*)(u32,u32))(NA_REUSE|1u))(descriptor,handle);
+    if (receipt!=~0u) { np_read_end(); return receipt; }
+#endif
     u32 bank=((u32 (*)(void))0x74c409u)(),result=0;
     /* 42D0F8 admits selectors 0 and 1 only. The getter adds an unsigned
      * byte times 0x19fc, so a larger result must never be dereferenced. */

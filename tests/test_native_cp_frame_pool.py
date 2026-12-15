@@ -127,9 +127,8 @@ def test_static_configured_capacity_matches_two_original_files_and_both_fat_copi
             audit(changed)
 
 
-def test_actual_collector_retries_full_pool_without_exposing_recycled_scratch():
+def test_actual_collector_retries_full_pool_without_exposing_recycled_scratch(frame_linked):
     """Direct admission and pressure inputs. Real workers, collector and 749C94."""
-    from tools.native_recipe.cp_bundle import build_bundle
     from tools.native_recipe.cp_expanded_probe import compact_expansion_oracle
     from tools.native_recipe.cp_frame_pool import CAPTURE_VA
     from tools.native_recipe.cp_frame_pool_probe import TAIL
@@ -140,11 +139,7 @@ def test_actual_collector_retries_full_pool_without_exposing_recycled_scratch():
     from tools.native_recipe.cp_workers_probe import COLOUR_BANK, COLOUR_BYTES, SNAPSHOT
     from tools.native_recipe.cp_workers_services import BUFFER_VIRTUAL
     from tools.native_recipe.cp_workers_timer import STATE_VA as TIMER
-    path=os.environ.get('A7CR_NATIVE_CP_SOURCE')
-    if not path:
-        pytest.skip('Set A7CR_NATIVE_CP_SOURCE to pinned offline CP; no device is read')
-    cp=Path(path).read_bytes()
-    bundle=build_bundle(cp,frames=True)
+    cp, bundle = frame_linked
     joint=JointFrames(cp,bundle);m=joint.machine;x=joint.pool
     # Foreign timer events must not fabricate input ownership, pending
     # children, a producer return or a valid generation.

@@ -20,6 +20,7 @@ PROPOSED_VA = CP_BASE + PROPOSED_FILE_OFFSET
 PACK_BYTES = 0x11280
 MAGIC = b'A7NRRUN1'
 ABSOLUTE_MAGIC = b'A7NRRUN2'
+PROFILE_MAGIC = b'A7NRRUN3'
 HEADER_BYTES = 0x100
 TABLE_OFFSET = 0x100
 NATIVE_ROWS = 52
@@ -148,7 +149,7 @@ def compile_pack_records(templates, table_routes, recipes, grids, *, contract=No
         raise CPContractError('Expected six canonical signed-seven-bit residual grids')
     out = bytearray(PACK_BYTES)
     mask = sum(1 << i for i, value in enumerate(recipes) if value is not None)
-    struct.pack_into('<8s6I', out, 0, MAGIC if contract == 1 else ABSOLUTE_MAGIC,
+    struct.pack_into('<8s6I', out, 0, {1: MAGIC, 2: ABSOLUTE_MAGIC, 3: PROFILE_MAGIC}[contract],
                      contract, PACK_BYTES, mask, 6, RECORD_BYTES, 0)
     out[32:64] = bytes.fromhex(CONTRACTS[contract][2])
     struct.pack_into('<I', out, 68, zlib.crc32(native_table))

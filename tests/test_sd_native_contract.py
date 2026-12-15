@@ -24,7 +24,7 @@ from test_sd_native_transaction import (BIN, BIN7, CP, JOURNAL, CAPABILITY, WIND
 
 def descriptor(contract):
     """Test precondition only, not a production capability emitter."""
-    return struct.pack('<8s6I32s', b'A7NRAP01' if contract == 1 else b'A7NRAP02',
+    return struct.pack('<8s6I32s', f'A7NRAP0{contract}'.encode('ascii'),
         contract, WINDOW, WINDOW_BYTES, 0xA000, cp_pack.PACK_BYTES, 1,
         bytes.fromhex(CONTRACTS[contract][2]))
 
@@ -103,13 +103,13 @@ def test_resigned_contract_confusion_rejected_by_both_readers(compiled, mutation
     elif mutation == 'record_only': data[NATIVE_OFFSET:NATIVE_OFFSET+9216] = encode_recipe(neutral_recipe())
     elif mutation == 'old_abi': data[NATIVE_OFFSET+32:NATIVE_OFFSET+64] = bytes.fromhex(ABI_SHA256)
     elif mutation == 'foreign_abi': data[NATIVE_OFFSET+32] ^= 1
-    else: struct.pack_into('<I', data, 48, 3)
+    else: struct.pack_into('<I', data, 48, 4)
     data[64:96] = _digest(data)
     with pytest.raises(FormatError): NativeBIN.parse(bytes(data))
     assert core.lib.sync_validate(bytes(data), len(data)) < 0
 
 
-@pytest.mark.parametrize('contract', [1, 2])
+@pytest.mark.parametrize('contract', [1, 2, 3])
 def test_capability_decoders_bind_version_magic_abi_and_layout(compiled, contract):
     _, core, _ = compiled
     core.lib.sync_native_capability.argtypes = [ctypes.c_char_p, ctypes.c_uint]
@@ -126,10 +126,15 @@ def test_capability_decoders_bind_version_magic_abi_and_layout(compiled, contrac
     require_package_contract(value, BIN7)
     require_package_contract(value, package(contract))
     with pytest.raises(ValueError, match='explicit migration'):
-        require_package_contract(value, package(3-contract))
+        require_package_contract(value, package(2 if contract == 1 else 1))
+    if contract == 3:
+        require_package_contract(value, package(2))
+    else:
+        with pytest.raises(ValueError, match='explicit migration'):
+            require_package_contract(value, package(3))
 
 
-@pytest.mark.parametrize('cap,bin_contract,mask', [(1,2,0),(1,2,63),(2,1,0),(2,1,63)])
+@pytest.mark.parametrize('cap,bin_contract,mask', [(1,2,0),(1,2,63),(2,1,0),(2,1,63),(3,1,63),(2,3,0),(2,3,63),(1,3,63)])
 def test_actual_ap_cross_contract_rejection_precedes_all_target_writes(compiled, cap, bin_contract, mask):
     elf, _, _ = compiled
     languages, files = capable_fixture(elf)
@@ -147,17 +152,18 @@ def expected_cp(before, data):
     out = bytearray(before)
     struct.pack_into('<6I', out, WINDOW+8, *(fnv1a32(g) for g in grids))
     out[WINDOW+32:WINDOW+7322] = b''.join(grids)
-    pack = cp_pack.compile_pack_records(TEMPLATES, TABLE_ROUTES, doc.native_recipes, grids, contract=2)[0] if isinstance(doc, NativeBIN) else bytes(cp_pack.PACK_BYTES)
+    pack = cp_pack.compile_pack_records(TEMPLATES, TABLE_ROUTES, doc.native_recipes, grids, contract=doc.native_contract)[0] if isinstance(doc, NativeBIN) else bytes(cp_pack.PACK_BYTES)
     out[0xA000:0xA000+len(pack)] = pack
     return bytes(out)
 
 
-def test_actual_ap_v82_v7_v6_reset_and_reentry_keep_old_assets(compiled):
+@pytest.mark.parametrize('version', (2, 3))
+def test_actual_ap_v82_v7_v6_reset_and_reentry_keep_old_assets(compiled, version):
     elf, _, _ = compiled
     languages, files = capable_fixture(elf)
-    data = bytearray(files[CP].data); data[CAPABILITY:CAPABILITY+64] = descriptor(2); files[CP].data = bytes(data)
+    data = bytearray(files[CP].data); data[CAPABILITY:CAPABILITY+64] = descriptor(version); files[CP].data = bytes(data)
     targets = tuple(files)
-    for target in (package(2, 21), BIN7, package(2, 0), BIN, package(2, 63)):
+    for target in (package(version, 21), BIN7, package(version, 0), BIN, package(2, 63), package(version, 63)):
         before = raw(files, targets)
         machine = Machine(elf, languages, files, target)
         assert machine.run()['status'] == 0
@@ -166,7 +172,7 @@ def test_actual_ap_v82_v7_v6_reset_and_reentry_keep_old_assets(compiled):
         legacy = NativeBIN.parse(target).legacy.raw if len(target) > len(BIN7) else target
         check_resources({p:b for p,b in before.items() if p != CP}, after, legacy)
         assert_clean(machine)
-        assert after[CP][CAPABILITY:CAPABILITY+64] == descriptor(2)
+        assert after[CP][CAPABILITY:CAPABILITY+64] == descriptor(version)
         if target in (BIN, BIN7): assert after[CP][0xA000:0xA000+cp_pack.PACK_BYTES] == bytes(cp_pack.PACK_BYTES)
         files = machine.files
         repeated = Machine(elf, languages, files, target)
@@ -175,11 +181,12 @@ def test_actual_ap_v82_v7_v6_reset_and_reentry_keep_old_assets(compiled):
 
 
 @pytest.mark.parametrize('cut', ['first_rename', 'partial_pack', 'commit_rename'])
-def test_actual_ap_revision2_interruption_restores_or_finishes_without_card(compiled, cut):
+@pytest.mark.parametrize('version', (2, 3))
+def test_actual_ap_interruption_restores_or_finishes_without_card(compiled, cut, version):
     elf, _, _ = compiled
     languages, files = capable_fixture(elf)
-    data = bytearray(files[CP].data); data[CAPABILITY:CAPABILITY+64] = descriptor(2); files[CP].data = bytes(data)
-    before = raw(files, files); target = package(2, 21); first = next(iter(files))
+    data = bytearray(files[CP].data); data[CAPABILITY:CAPABILITY+64] = descriptor(version); files[CP].data = bytes(data)
+    before = raw(files, files); target = package(version, 21); first = next(iter(files))
     def fault(machine, event):
         if cut == 'partial_pack' and event['op'] == 'pwrite': return 40000
         if (cut == 'first_rename' and event['op'] == 'after_rename' and event.get('target') == first

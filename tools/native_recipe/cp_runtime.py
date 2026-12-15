@@ -10,7 +10,7 @@ import tempfile
 
 from .cp_memory import CODE_VA, CODE_BYTES
 from .cp_pack import CP_SHA256
-from .schema import ABI_SHA256, ABSOLUTE_ABI_SHA256
+from .schema import ABI_SHA256, ABSOLUTE_ABI_SHA256, PROFILE_ABI_SHA256
 
 REQUEST_BYTES = 24
 TOKEN_BYTES = 48
@@ -41,6 +41,7 @@ def build_runtime(*, immutable=False) -> RuntimeImage:
         defines = ['-D' + name + '={' + ','.join(str(x) for x in bytes.fromhex(value)) + '}'
                    for name, value in (('NR_ABI_BYTES', ABI_SHA256),
                                        ('NR_ABSOLUTE_ABI_BYTES', ABSOLUTE_ABI_SHA256),
+                                       ('NR_PROFILE_ABI_BYTES', PROFILE_ABI_SHA256),
                                        ('NR_CP_BYTES', CP_SHA256))]
         if immutable:
             defines.append('-DNR_IMMUTABLE=1')

@@ -93,12 +93,23 @@ __attribute__((naked)) void nf_expanded_bound(void) {
                      "pop {r0, lr}\nldr r8, [sp], #4\npop {r4-r7, pc}\n");
 }
 
+/* Invalidate a pending CPU transfer and all cached target receipts on
+ * either resource close. Never reset the ticket sequence. A losing finish
+ * must retract its tentative credit before releasing the workspace. */
+__attribute__((used,noinline)) static void invalidate_transfers(void) {
+    if (*(vu32 *)0x111fa4u!=0x314d584eu) return;
+    vu32 *ack=(vu32 *)0x111facu;
+    __atomic_store_n(ack+13,0,__ATOMIC_RELEASE);
+    for (u32 i=0;i<4;i++) __atomic_store_n(ack+3*i,0,__ATOMIC_RELEASE);
+}
+
 /* Revoke the retired resource before its original close path can return
  * the segment to the OS. A later bind starts with no published snapshots. */
 __attribute__((naked)) void nf_expanded_close(void) {
     __asm__ volatile("push {r4, r6, r7, lr}\nadd r7, sp, #8\n"
                      "movw r2, #0x1f40\nmovt r2, #0x11\nmovs r3, #0\n"
                      "str r3, [r2, #32]\ndmb sy\nstrd r3, r3, [r2, #44]\n"
+                     "push {r0-r3}\nbl invalidate_transfers\npop {r0-r3}\n"
                      "ldr.w pc, 1f\n.align 2\n1: .word 0x23d319\n");
 }
 
@@ -167,6 +178,13 @@ u32 nf_snapshot_available(void) {
     return result;
 }
 
+/* 74C830 -> 75E0BA builds the video table from the mirror at 2DC+350.
+ * It is separate from the descriptor in the per-frame copy at 640+44. */
+static __attribute__((noinline)) u32 aliases_match(u32 bank,u32 source) {
+    return *(vu32 *)(bank+0x62cu)==source &&
+        *(volatile unsigned char *)(bank+0x630u)==*(volatile unsigned char *)(bank+0x688u);
+}
+
 /* Only a worker belonging to the still-live transaction may seal an
  * inactive BOOT image. The selector is read before the original tail
  * records the candidate index. A 0x201 descriptor is not a native reset. */
@@ -179,6 +197,7 @@ static __attribute__((noinline)) u32 owns(u32 bank,u32 epoch,u32 phase) {
     u32 status=G[27],source=*(vu32 *)(bank+0x684),raw=*(vu32 *)(bank+0x7e8);
     u32 tag=*(volatile unsigned short *)(bank+0x7ec);
     u32 flag=*(volatile unsigned char *)(bank+0x688);
+    if (!aliases_match(bank,source)) return 0;
     u32 enable=*(volatile unsigned char *)(bank+0x67c);
     if (!source) return status==6 && G[6] && !flag && !enable && !raw && !tag;
     if (source!=S->shared || !raw || enable!=1) return 0;
@@ -207,6 +226,7 @@ u32 nf_expanded_stage(u32 bank,u32 epoch) {
     u32 result=0;
     if (!nf_admission_ready()) goto out;
     u32 source=*(vu32 *)(bank+0x684u), p=S->shared;
+    if (!aliases_match(bank,source)) goto out;
     if (!source) {
         if (*(volatile unsigned char *)(bank+0x688u)) goto out;
     } else if (source!=p && source!=p+PAYLOAD && source!=p+2*PAYLOAD) goto out;
@@ -222,6 +242,8 @@ u32 nf_expanded_stage(u32 bank,u32 epoch) {
     bind_bank((u32)index,id,epoch,target);
     S->epoch[index]=epoch; barrier();
     *(vu32 *)(bank+0x684u)=target;
+    *(vu32 *)(bank+0x62cu)=target;
+    barrier();
     result=1;
 out:
     unlock();
@@ -310,7 +332,7 @@ u32 nf_pool_close(struct pool *pool) {
         return ((u32 (*)(struct pool *))0x4798c1u)(pool);
     if (!acquire()) return 0;
     u32 result=((u32 (*)(struct pool *))0x4798c1u)(pool);
-    if (pool->handle==~0u) { S->ready=0; barrier(); }
+    if (pool->handle==~0u) { S->ready=0; barrier(); invalidate_transfers(); }
     unlock();
     return result;
 }

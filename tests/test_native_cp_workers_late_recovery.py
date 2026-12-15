@@ -5,14 +5,11 @@ of the six unrelated queue transports and supplies the native SetFlag input.
 The overlapping collector uses its real registration ABI. Frame tokens are
 held across specific instruction boundaries without fabricating stage results.
 """
-import os
-from pathlib import Path
 import struct
 from types import SimpleNamespace
 
 import pytest
 
-from tools.native_recipe.cp_bundle import build_bundle
 from tools.native_recipe.cp_joint_frames_probe import (
     DST, MODE, OWNER, JointFrames, compact_expansion_oracle,
 )
@@ -20,15 +17,10 @@ from tools.native_recipe.cp_workers_parent_probe import ParentMachine, run_paren
 from tools.native_recipe.cp_workers_recovery_probe import receive_scheduler
 
 
-def test_held_frame_and_two_late_cancellations_require_a_fresh_native_source():
+def test_held_frame_and_two_late_cancellations_require_a_fresh_native_source(frame_linked):
     """Replay two mid-collector cancellations and both recovery-queue windows."""
-    path = os.environ.get('A7CR_NATIVE_CP_SOURCE')
-    if not path:
-        pytest.skip('Set A7CR_NATIVE_CP_SOURCE to the pinned offline CP')
     from unicorn import UC_HOOK_CODE
-
-    cp = Path(path).read_bytes()
-    bundle = build_bundle(cp, frames=True)
+    cp, bundle = frame_linked
     joint = JointFrames(cp, bundle, machine_factory=ParentMachine)
     m, images = joint.machine, SimpleNamespace(**joint.images)
     a, u = m.a, m.u

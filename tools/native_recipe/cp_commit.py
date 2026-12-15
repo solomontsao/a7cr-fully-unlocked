@@ -90,6 +90,8 @@ def build_commit(lifecycle, policy, publication=None, *, frame_pool=None) -> Com
                 NP_ACTIVE=publication.entries['np_publication_active'],
                 NP_SOURCE=publication.entries['np_source_active'])
         if stage is not None:
+            from .cp_absolute import CODE_START
+            defines['NR_PROFILE_ENTRY'] = CODE_START
             defines['NF_STAGE'] = stage
             defines['NF_AVAILABLE'] = available
             defines['NL_SEAL'] = lifecycle.entries['nl_publication_seal']

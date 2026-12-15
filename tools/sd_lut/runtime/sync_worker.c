@@ -293,7 +293,7 @@ static int run(struct Context*c){
  if(r32(c->bin+8)==8)w32(c->diag+8,3);
  status=select_cp(c);if(status)return status;if(c->cp_size==NATIVE_CP_BYTES)w32(c->diag+8,3);
  if(r32(c->bin+8)==8&&c->cp_size!=NATIVE_CP_BYTES)return -88;
- if(r32(c->bin+8)==8&&r32(c->bin+48)!=c->cp_contract)return -90;
+ if(r32(c->bin+8)==8&&!accepts_contract(c->cp_contract,r32(c->bin+48)))return -90;
  zero(c->journal,JLEN);cp(c->journal,(const u8*)"A7CSYNC2",8);w32(c->journal+8,c->cp_size==NATIVE_CP_BYTES?3:2);w32(c->journal+12,COUNT);w32(c->journal+16,sync_crc(c->bin,c->bin_size));
  c->changed=0;struct Metadata meta;phase(c,4);
  for(u32 i=0;i<COUNT;i++){

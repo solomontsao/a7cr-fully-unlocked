@@ -28,7 +28,11 @@ struct nr_token {
     u32 pack_crc, record, grid, route, seal;
 };
 
+#ifdef NR_IMMUTABLE
+static const u8 profile_abi[32] = NR_PROFILE_ABI_BYTES;
+#else
 static const u8 abi[32] = NR_ABI_BYTES;
+#endif
 static const u8 absolute_abi[32] = NR_ABSOLUTE_ABI_BYTES;
 static const u8 cp_hash[32] = NR_CP_BYTES;
 static const u32 templates[3] = {0xe050c4u, 0xe05304u, 0xe062c4u};
@@ -90,10 +94,18 @@ __attribute__((used)) int nr_validate_pack(void) {
 #endif
     const u8 *p = PACK;
     u32 mask, slot, c, j, version = rd(p+8);
-    if ((version != 1 && version != 2) ||
-        !equal(p, (const u8 *)(version == 1 ? "A7NRRUN1" : "A7NRRUN2"), 8) || rd(p+12) != PACK_N ||
+    /* Only the immutable frame-linked runtime has the extended consumers.
+     * The earlier mutable experiment retains its revision-1/2 validator. */
+#ifdef NR_IMMUTABLE
+    if (version != 2 && version != 3) return 0;
+    const u8 *expected = version == 2 ? absolute_abi : profile_abi;
+#else
+    if (version != 1 && version != 2) return 0;
+    const u8 *expected = version == 1 ? abi : absolute_abi;
+#endif
+    if (!equal(p, (const u8 *)"A7NRRUN", 7) || p[7] != '0' + version || rd(p+12) != PACK_N ||
         rd(p+20) != 6 || rd(p+24) != REC_N || rd(p+28) ||
-        !equal(p+32, version == 1 ? abi : absolute_abi, 32) || !equal(p+80, cp_hash, 32) ||
+        !equal(p+32, expected, 32) || !equal(p+80, cp_hash, 32) ||
         !zero(p+72, 8) || !zero(p+140, 116)) return 0;
     mask = rd(p+16);
     if (mask & ~63u || rd(p+112) != 0x112100u || rd(p+116) != 52 ||
@@ -142,7 +154,7 @@ __attribute__((used)) int nr_validate_pack(void) {
  * CP load zeroes both words together with the rest of the ticket window. */
 __attribute__((used)) int nr_validate_pack(void) {
     volatile u32 *receipt=(volatile u32 *)0x111f80u;
-    if (rd(PACK+8)!=2) return 0;
+    if (rd(PACK+8)-2u>1u) return 0;
     if (__atomic_load_n(receipt,__ATOMIC_ACQUIRE)!=0x3256524eu
         || receipt[1]!=rd(PACK+64)) {
         if (!nr_validate_full()) return 0;

@@ -1,9 +1,9 @@
 /* Absolute post-processing of actual native consumer results.
  *
  * The wrapper executes the native body once. CC1 captures that body's real
- * 7515DA adjustment output in owned stack storage. No live matrix/chroma
- * coefficient bank is read here. The binding and record are caller-owned and
- * must remain immutable for this invocation; result/backup are owned outputs.
+ * 7515DA adjustment output in owned stack storage. The profile 21 guard reads
+ * the two bank fingerprints separately. Reconstruction uses only the immutable
+ * binding and record, the actual sums and the captured adjustments.
  * This is a component, not a producer, pack validator or commit mechanism.
  */
 typedef unsigned int u32;
@@ -40,6 +40,24 @@ static void result(volatile u32 *word, u32 value) {
     }
 }
 
+static __attribute__((noinline)) u32 fnv(const u8 *p,u32 n) {
+    u32 h=2166136261u;
+    while (n--) h=(h^*p++)*16777619u;
+    return h;
+}
+
+/* Parameter 21 chooses full, not compact, A7CR matrix and CC1 banks.
+ * The two hashes identify the independent reference data in parameter21.json.
+ * These are change detectors for the pinned local tables. They never supply
+ * coefficients. The absolute consumer still uses its immutable record. */
+__attribute__((section(".profile"),used))
+int nr_profile21(void) {
+    const u8 *matrix=(const u8 *)0x1794e60u, *chroma=(const u8 *)0x1792960u;
+    return matrix[0x196+21]==1 && chroma[0x1200+21]==1
+        && fnv(matrix+0x1e0+768,576)==0x21b5b9c0u
+        && fnv(chroma+0x1250+64,64)==0x0c6a4792u;
+}
+
 static u16 get16(const u8 *p) { return *(const u16 *)p; }
 
 void nr_absolute_finish(u32 stage, const u32 *args, const struct binding *b,
@@ -58,7 +76,10 @@ void nr_absolute_finish(u32 stage, const u32 *args, const struct binding *b,
         else result(b->result, NATIVE_ONLY);
         return;
     }
-    if (parameter != 0) {
+    /* Only a revision-3 producer may bind profile 21. The producer pins
+     * the native selectors and reference, then checks the Gamma domain
+     * once both workers return. Never reinterpret an older pack. */
+    if (parameter != 0 && (parameter != 21 || *(const u32 *)0x112008u != 3)) {
         result(b->result, NATIVE_PARAMETER); return;
     }
     if (stage == 3 && args[2] > 1) {

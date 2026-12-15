@@ -27,7 +27,8 @@ SIZE, DST = 0x654, 0x2E7C
 
 
 class JointFrames:
-    def __init__(self, cp, bundle, *, machine_factory=CollectorMachine, ap_window=None):
+    def __init__(self, cp, bundle, *, machine_factory=CollectorMachine, ap_window=None, contract=2,
+                 all_authored=False):
         self.cp, self.images = cp, bundle.images
         self.commit = self.images['commit'].entries
         self.publication = self.images['publication'].entries
@@ -37,11 +38,16 @@ class JointFrames:
             m.u.mem_write(CP_BASE+offset, data)
             m.u.ctl_remove_cache(CP_BASE+offset, CP_BASE+offset+len(data))
         self.grids = authored_grids()
-        # Slot 4 is residual only. Slot 5 is a whole-recipe reset. Both are
-        # represented by absent records in the same immutable revision-2 pack.
-        recipes = [authored_recipe(i) if i not in (3, 4) else None for i in range(6)]
-        self.grids[4] = bytes(1215)
-        pack, _ = compile_pack(cp, recipes, self.grids, contract=2)
+        # The mixed fixture uses slot 4 for residual only and 5 for reset.
+        # The six-slot numerical comparison gives every slot a full recipe.
+        self.all_authored = all_authored
+        recipes = [authored_recipe(i) if all_authored or i not in (3, 4) else None for i in range(6)]
+        if not all_authored:
+            self.grids[4] = bytes(1215)
+        if contract == 3:
+            from .schema import migrate_to_profile
+            recipes = [migrate_to_profile(value) for value in recipes]
+        pack, _ = compile_pack(cp, recipes, self.grids, contract=contract)
         if ap_window is None:
             m.u.mem_write(PROPOSED_VA, pack)
             install_legacy_grids(m, self.grids)
@@ -102,7 +108,7 @@ class JointFrames:
         epoch = m.admit()
         assert epoch and m.state()['native_only'] == int(recover)
         mode = m.call(self.commit['nc_begin'], OWNER, epoch, slot, SNAPSHOT, count=12000000)
-        assert mode == {3: 3, 4: 2}.get(slot, 4)
+        assert mode == (4 if self.all_authored else {3: 3, 4: 2}.get(slot, 4))
         if self.frames:
             # A distinct per-frame descriptor must not acquire this worker's
             # recipe, advance a stage or cancel a concurrent BUILDING epoch.

@@ -21,7 +21,9 @@ struct binding { u32 record,tail,result,backup; };
 struct generation {
     u32 magic,epoch,owner,snapshot,phase,failure,native_only,requested_slot;
     struct policy policy;
-    u32 colour_context,colour_output,gamma_input,gamma_domain,gamma_selected;
+    /* +60 was reserved for an unused colour output pointer. Now it binds
+     * every colour call to one parameter+1. nc_begin clears it each epoch. */
+    u32 colour_context,colour_profile,gamma_input,gamma_domain,gamma_selected;
     u32 inner_bank,residual_state,grid,grid_fnv;
     u32 status[5]; /* matrix, primary CC1, secondary CC1, Gamma, residual */
     struct binding bindings[3];
@@ -137,12 +139,28 @@ static u32 colour(u32 context) {
     return root;
 }
 
+#ifdef NF_STAGE
+/* The profile validator is linked at the start of the absolute image. */
+static __attribute__((noinline)) int profile21(void) {
+    return *(const u32 *)0x112008u == 3 && ((int (*)(void))(NR_PROFILE_ENTRY|1u))();
+}
+#endif
+
 /* Exact absolute-consumer callback ABI. A zero record explicitly requests
  * NATIVE_ONLY; status 6 is written only after the original consumer wrote. */
 u32 nc_absolute_acquire(u32 context,u32 parameter,u32 stage,u32 domain) {
     if (stage<1 || stage>3 || !colour(context)) return 0;
-    if (!STATE->native_only && (parameter || (stage==3 && domain>1))) {
-        fail(14); return 0;
+    if (!STATE->native_only) {
+#ifdef NF_STAGE
+        u32 prior=STATE->colour_profile;
+        if ((prior && prior!=parameter+1) || (stage==3 && domain>1)
+           || (parameter && (parameter!=21 || (stage==3 && domain!=1) || !profile21()))) {
+            fail(14); return 0;
+        }
+        STATE->colour_profile=parameter+1;
+#else
+        if (parameter || (stage==3 && domain>1)) { fail(14); return 0; }
+#endif
     }
     return (u32)&STATE->bindings[stage-1];
 }
@@ -248,6 +266,12 @@ void nc_residual_completed(u32 context,u32 native_state,u32 pointer,u32 tag) {
 }
 
 static u32 stages(void) {
+#ifdef NF_STAGE
+    /* Gamma and colour jobs may execute in either order. Only compare their
+     * routes at the joint barrier, then recheck the reference after the last
+     * colour call so a late bank change forces whole native regeneration. */
+    if (STATE->colour_profile==22 && (STATE->gamma_domain!=1 || !profile21())) return 0;
+#endif
     u32 expected=STATE->native_only ? NATIVE_ONLY : APPLIED;
     u32 primary=load(&STATE->status[1]),secondary=load(&STATE->status[2]);
     if (load(&STATE->status[0])!=expected || load(&STATE->status[3])!=expected) return 0;

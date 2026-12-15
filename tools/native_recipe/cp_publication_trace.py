@@ -27,6 +27,19 @@ TARGETS={
     0xB1CC3A:'other_upload_control',0xB13DCA:'other_upload_dispatch',
     0x42CF40:'residual_native_uploader',0xADB76A:'published_parameter_table',
     0xACD34C:'parameter_status_query',0xACD37E:'parameter_status_query_2',
+    0xADB760:'parameter_table_for_apply_or_status',
+    0x74C830:'apply_colour',0x75E0BA:'apply_lut_pointer',
+    0xADB58A:'applied_lut_descriptor',0xADB2EA:'main_lut_table_reader',
+    0xADB29E:'main_table_first_group',0xADB316:'main_table_third_group',
+    0xADB420:'prepare_table_first',0xADB448:'prepare_table_second',
+    0xB30726:'frame_first_group',0xB3074E:'frame_prepare_first',
+    0xB307AE:'frame_prepare_second',0xB3080E:'frame_residual_group',
+    0xB3086E:'frame_third_group',0xB2E73E:'master_bind',
+    0x74A6D6:'alternate_builder_a',0x74A9D4:'alternate_builder_b',
+    0x74B364:'alternate_builder_c',0xADAF68:'alternate_upload_b',
+    0xADB006:'alternate_upload_a',0xADB00E:'alternate_upload_c',
+    0x78AC38:'cpu_upload',0x42D0AA:'sync_release',
+    0xB289E8:'enqueue_video_record',
 }
 
 # Exact function starts avoid interpreting the second halfword of an earlier
@@ -76,6 +89,14 @@ def trace(cp):
                     constructed.append(dict(movw=hex(at),movt=hex(CP_BASE+2*j),
                         register=reg,target=hex(target),name=TARGETS[target&~1]))
                 break
+    # Include 16-bit unconditional tails too. A candidate is not a proof
+    # of execution. Search just their signed 11-bit halfword interval.
+    short=[]
+    for target,name in TARGETS.items():
+        for at in range(max(CP_BASE,target-2050),min(CP_BASE+len(cp)-1,target+2046),2):
+            ins=words[(at-CP_BASE)//2]
+            if ins&0xF800==0xE000 and ins&0x7FF==((target-at-4)//2)&0x7FF:
+                short.append(dict(at=hex(at),target=hex(target),name=name))
     literals=[]
     for target,name in TARGETS.items():
         needle=struct.pack('<I',target|1);at=0
@@ -94,7 +115,7 @@ def trace(cp):
         runtime_acceptance=False,capability_issued=False,
         limitations=['Direct encodings and pointer construction are not whole-program reachability.',
                      'No hardware, task wait, allocator failure, or upload is replaced here.'],
-        direct_branch_candidates=refs,split_pointer_candidates=constructed,
+        direct_branch_candidates=refs,short_tail_candidates=short,split_pointer_candidates=constructed,
         aligned_literal_candidates=literals,spans=spans)
 
 

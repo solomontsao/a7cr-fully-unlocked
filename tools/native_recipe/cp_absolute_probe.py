@@ -25,7 +25,7 @@ OUTPUT, BACKUP, BINDING, RESULT, TAIL, LEASE = (0x30003000, 0x30004000, 0x300050
 STACK, STOP, GATE = 0x3001F000, 0x3001E000, 0x127F00
 
 
-def probe_absolute(cp):
+def probe_absolute(cp, *, profile21=False):
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_PROT_READ
     from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
         UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8,
@@ -37,7 +37,7 @@ def probe_absolute(cp):
     fragments = caller_patches(cp, image)
     recipes = []
     for slot in range(6):
-        r = copy.deepcopy(neutral_recipe(contract=2))
+        r = copy.deepcopy(neutral_recipe(contract=3 if profile21 else 2))
         for p in range(3):
             for s in range(16):
                 for j in range(6):
@@ -114,6 +114,11 @@ def probe_absolute(cp):
             cc = recipe['cc1'][0]+[(recipe['cc1'][p][i]-recipe['cc1'][0][i]) & 65535
                                  for p in (1, 2) for i in range(8)]
             chroma = struct.pack('<24H', *[x & 65535 for x in cc])+bytes(16)
+        elif profile21 and parameter == 21:
+            from .cp_absolute_profile_probe import profile21_reference
+            matrix, chroma = profile21_reference()
+            values = struct.unpack('<288h', matrix)
+            m = [[list(values[p*96+s*6:p*96+s*6+6]) for s in range(16)] for p in range(3)]
         else:
             values = struct.unpack('<288h', bytes.fromhex(recipe['basis']['matrix_hex']))
             m = [[list(values[p*96+s*6:p*96+s*6+6]) for s in range(16)] for p in range(3)]
@@ -205,6 +210,29 @@ def probe_absolute(cp):
         assert actual['helper'] == baseline['helper'] == (0 if stage == 1 else 1)
         assert actual['result'] == 1
         counts[NAMES[stage]] += 1
+    if profile21:
+        # Exercise the actual matrix and single-call CC1 arithmetic *after*
+        # an explicit synthetic acquisition. This control is independent of
+        # the linked worker tests which exercise admission and restoration.
+        for slot in range(6):
+            opts = dict(slot=slot, parameter=21, domain=1, matrix_bank=1, cc1_bank=1)
+            for selector in (*range(16), 16, 255):
+                for sums in ((1024,)*3, (997, 1003, 1109), (65535, 0, 32768)):
+                    accepted(1, selector=selector, sums=sums, **opts)
+            for source in ('global', 'context', 'disabled'):
+                for adjustments in ((0,)*8, (-128, 127, -1, 1, 0, 255, 1, 254)):
+                    for stage in (2, 3):
+                        accepted(stage, adjustment_source=source,
+                                 adjustments=adjustments, **opts)
+            denied = run(2, override=(1, 1, 1, 2), **opts)
+            original = run(2, override=(1, 1, 1, 2), native=True, **opts)
+            assert denied['output'] == original['output'] and denied['result'] == 4
+            assert denied['ret'] == original['ret'] and denied['helper'] == original['helper'] == 1
+            counts['fallback'] += 1
+        return dict(passed=True, contract=3, parameter=21, counts=counts,
+                    case_count=sum(counts.values()), maximum_observed_stack_bytes=max_stack_bytes,
+                    acquire='synthetic per-call lease', camera_io=False,
+                    full_worker_or_joint_commit_accepted=False)
     for slot in range(6):
         for selector in (*range(16), 16, 255):
             for sums in ((1024,)*3, (997, 1003, 1109), (65535, 0, 32768)):

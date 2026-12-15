@@ -19,3 +19,14 @@ def compiled(tmp_path_factory):
     out=Path(configured) if configured else tmp_path_factory.mktemp('runtime-build')
     elf,library,report=build(out)
     return elf,Core(library),report
+
+
+@pytest.fixture(scope='session')
+def frame_linked():
+    """Build one read-only layout. Each replay constructs its own CPU and RAM."""
+    from tools.native_recipe.cp_bundle import build_bundle
+    path = os.environ.get('A7CR_NATIVE_CP_SOURCE')
+    if not path:
+        pytest.skip('Pinned 2.53 CP fixture is required')
+    cp = Path(path).read_bytes()
+    return cp, build_bundle(cp, frames=True)

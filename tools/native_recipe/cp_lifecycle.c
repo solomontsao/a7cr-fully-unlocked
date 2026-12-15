@@ -63,6 +63,47 @@ static NL_SHARED u32 live(u32 epoch) {
     return epoch && epoch != CLAIM && load(&S->magic) == MAGIC && load(&S->epoch) == epoch;
 }
 
+#ifdef NL_SOURCE_GUARD
+/* One immutable-pack boot. The five native SYS_EVENT_START stages are
+ * serialized by the same lock as the first source and recipe admission.
+ * The original first comparator registration is the boundary *after* all
+ * four child calls return. The word is initially zero, immediately after
+ * the workspace mutex. No reset in a live session, even on cancellation.
+ * This is an entry-order latch, NOT an allocation or readiness receipt. */
+#define START (*(volatile u32 *)0x111ff0u)
+enum { START_ARM = 6 };
+static u32 starting(void) {
+    u32 stage = START;
+    return stage && stage != START_ARM;
+}
+u32 nl_start_claim(u32 step, u32 caller) {
+    /* Do not take a spin lock across a 70,272-byte scan. The legacy route
+     * requires an entirely empty immutable pack, including the last word.
+     * Never let a zero pack re-open startup after a managed admission. */
+    if (!load(&S->serial) && !load(&S->source_serial) && !load(&START)) {
+        const u32 *pack = (const u32 *)0x112000u;
+        u32 i=0;
+        while (i<0x11280u/4 && !pack[i]) ++i;
+        if (i==0x11280u/4) return 1;
+    }
+    /* Both variants of the original task have the same cold order.
+     * Validate the actual link register, not only the ordinal. */
+    static const u32 sites[][2] = {
+        {0x4b72abu,0x4b72abu}, {0x4b7303u,0x4b7323u},
+        {0x4b73a9u,0x4b7409u}, {0x4b743bu,0x4b7469u},
+        {0x4b74a7u,0x4b74a7u}
+    };
+    if (!step || step > START_ARM || (step>1 && caller!=sites[step-2][0]
+            && caller!=sites[step-2][1])) return 0;
+    u32 irq;
+    if (!enter(&irq)) return 0;
+    u32 ok = !S->serial && !S->source_serial && START == step-1;
+    if (ok) START=step;
+    leave(irq);
+    return ok;
+}
+#endif
+
 /* Only the initialized external 128-byte state can admit. Serial saturation
  * fails closed until a separate cold boot; epochs are never reused. */
 #ifdef NL_SOURCE_GUARD
@@ -72,6 +113,9 @@ u32 nl_admit(u32 request) {
 #endif
     u32 irq;
     if (!enter(&irq)) return 0;
+#ifdef NL_SOURCE_GUARD
+    if (starting()) { leave(irq); return 0; }
+#endif
     if (S->epoch) {
         S->deferred_request=request; ++S->denied;
         leave(irq); return 0;
@@ -360,7 +404,7 @@ u32 nl_source_try(u32 tick) {
     u32 irq, result=0;
     if (!source_enter(&irq)) return 0;
     S->source_pending_tick=tick; S->source_pending=1;
-    if (S->source_lease || S->epoch || S->source_aux || S->source_irq_open
+    if (starting() || S->source_lease || S->epoch || S->source_aux || S->source_irq_open
         || S->recovery_queued_epoch || BUSY[2] || BUSY[3]
         || S->source_serial==0xffffffffu) { ++S->source_denied; goto done; }
     result=++S->source_serial;
@@ -527,7 +571,7 @@ u32 nl_publication_seal(u32 epoch) {
     if (pair(epoch)) {
         if (!S->source_lease) result=1;
         else if (S->source_phase==4 && S->source_epoch==epoch
-                 && !S->source_irq_open && !S->source_aux) {
+                 && !S->source_irq_open && !S->source_aux && native_idle()) {
             S->source_collected|=4;
             result=1;
         }

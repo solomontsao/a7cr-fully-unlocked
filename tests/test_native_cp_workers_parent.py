@@ -1,11 +1,8 @@
 """Full original parent and joint frame consumers on declared CP fixtures."""
-import os
-from pathlib import Path
 import struct
 from types import SimpleNamespace
 import pytest
 
-from tools.native_recipe.cp_bundle import build_bundle
 from tools.native_recipe.cp_joint_frames_probe import (JointFrames,OWNER,MODE,DST,
                                                        compact_expansion_oracle)
 from tools.native_recipe.cp_workers_parent_probe import ParentMachine,run_parent
@@ -13,11 +10,8 @@ from tools.native_recipe.cp_workers_recovery_probe import receive_scheduler
 
 
 @pytest.fixture(scope='module')
-def linked():
-    path=os.environ.get('A7CR_NATIVE_CP_SOURCE')
-    if not path:pytest.skip('Set A7CR_NATIVE_CP_SOURCE to the pinned offline CP')
-    cp=Path(path).read_bytes()
-    return cp,build_bundle(cp,frames=True)
+def linked(frame_linked):
+    return frame_linked
 
 
 @pytest.mark.parametrize('isolated',(True,False))

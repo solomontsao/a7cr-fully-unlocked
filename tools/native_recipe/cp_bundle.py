@@ -85,6 +85,12 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
             images['workspace'] = pub.extra
             address = pub.extra.base-CP_BASE
             groups['workspace'] = {address:groups['publication'].pop(address)}
+        if getattr(pub, 'ack', None) is not None:
+            if not frames:
+                raise ValueError('Upload receipts require frame integration')
+            images['ack'] = pub.ack
+            address = pub.ack.base-CP_BASE
+            groups['ack'] = {address:groups['publication'].pop(address)}
     if source is not None:
         images['source'] = source
         groups['source'] = source_adapter_patches(cp, source)
@@ -105,6 +111,9 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
             raise ValueError('Missing expanded snapshot callback in common commit')
         images['frame_pool'] = frame_pool
         groups['frame_pool'] = probe_patches(cp, frame_pool)
+        from .cp_hot_start import build_hot_start, startup_patches
+        images['startup'] = build_hot_start(lifecycle)
+        groups['startup'] = startup_patches(cp, images['startup'])
     spans = sorted((at, at+len(data), name, data)
                    for name, pieces in groups.items() for at, data in pieces.items())
     for previous, current in zip(spans, spans[1:]):
@@ -125,6 +134,13 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
         if name == 'workspace':
             if not AUX_CODE_VA == low < high <= AUX_CODE_LIMIT:
                 raise ValueError('Workspace guard exceeds the original RX allocation')
+        elif name == 'startup':
+            from .cp_hot_start import CODE_VA as start, LIMIT as stop
+            if not frames or not start == low < high <= stop:
+                raise ValueError('Startup component exceeds its allocation')
+        elif name == 'ack':
+            if not frames or not 0x125900 == low < high <= 0x125E80:
+                raise ValueError('Upload receipt component exceeds its allocation')
         elif name == 'frame_pool':
             if not FRAME_CODE_VA == low < high <= FRAME_CODE_VA+FRAME_CODE_BYTES:
                 raise ValueError('Frame component exceeds the dedicated code page')
@@ -146,7 +162,7 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
     for module in ('cp_absolute', 'cp_commit', 'cp_gamma', 'cp_lifecycle', 'cp_memory',
                    'cp_policy', 'cp_runtime', 'cp_residual', 'cp_publication',
                    'cp_workers_schedule', 'cp_workers_recovery', 'cp_gamma_dirty', 'cp_frame_pool',
-                   'cp_workers_timer', 'cp_publication_mutex'):
+                   'cp_workers_timer', 'cp_publication_mutex', 'cp_publication_ack', 'cp_hot_start'):
         for suffix in ('.py', '.c'):
             path = Path(__file__).with_name(module+suffix)
             if path.is_file(): source_paths.add(path)
@@ -173,9 +189,12 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False) 
         publication_component_linked=publication,
         source_adapters_linked=schedule,
         frame_storage_linked=frames,
+        startup_guard_linked=frames,
+        upload_receipt_linked=frames,
+        hardware_latch_confirmed=False,
         all_reader_entries_covered=False,
-        unresolved=['all parent, companion and timer schedules under concurrent load',
-                    'all frame reprocessing modes, video upload and acknowledgement lifetimes',
+        unresolved=['exhaustive concurrent parent, companion, timer and restart schedules',
+                    'unresolved indirect readers, frame modes, external ISP reset and hardware acknowledgements',
                     'hardware resource ownership, progress and complete recovery'])
     return ComponentBundle({low:data for low, high, name, data in spans}, report, images)
 
