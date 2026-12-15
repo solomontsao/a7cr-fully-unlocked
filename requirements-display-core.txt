@@ -1,0 +1,4 @@
+# Numerical and image dependencies for the independent Display Studio.
+numpy==2.5.5
+scipy==1.18.1
+Pillow==13.0.0

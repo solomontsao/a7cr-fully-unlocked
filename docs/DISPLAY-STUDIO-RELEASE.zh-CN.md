@@ -1,6 +1,6 @@
 # A7CR Display Studio 1.0.0-rc1 — 后屏调色研究
 
-独立的 macOS Apple Silicon / Windows x64 研究应用，提供相对显示参数预览、可重开的工程、标准 sRGB 色卡、仪器/合成测量导入、色差评估，以及 A7CR 普通后屏显示消费者的 CP 候选生成和完整文件恢复。
+独立的 macOS 15+ Apple Silicon / Windows x64 研究应用，提供相对显示参数预览、可重开的工程、标准 sRGB 色卡、仪器/合成测量导入、色差评估，以及 A7CR 普通后屏显示消费者的 CP 候选生成和完整文件恢复。
 
 参考源为用户提供的 Android 项目和其引用的 a7c2-tools 后屏校色 PR。本应用独立实现色彩数学和界面；A7CR 原生显示消费者单独核对，不沿用 A7C II 地址与机身结论。
 

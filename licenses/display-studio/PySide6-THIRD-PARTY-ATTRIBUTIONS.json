@@ -1,0 +1,96 @@
+{
+  "excluded_attributions": [
+    {
+      "module": "pyside-setup",
+      "path": "examples/demos/colorpaletteclient/icons/qt_attribution.json",
+      "reason": "examples/tests or outside selected runtime/build-source scope"
+    },
+    {
+      "module": "pyside-setup",
+      "path": "examples/webenginewidgets/markdowneditor/resources/3rdparty/qt_attribution.json",
+      "reason": "examples/tests or outside selected runtime/build-source scope"
+    },
+    {
+      "module": "pyside-setup",
+      "path": "examples/webenginewidgets/simplebrowser/data/3rdparty/qt_attribution.json",
+      "reason": "examples/tests or outside selected runtime/build-source scope"
+    }
+  ],
+  "records": [
+    {
+      "attributions": [
+        {
+          "Copyright": "© Copyright 2001-2018, Python Software Foundation.",
+          "Description": "Qt for Python is an add-on for Python. The libshiboken packages of PySide uses certain parts of the source files (bufferprocs_py37.cpp, bufferprocs_py37.h). See the folder sources/shiboken6/libshiboken .",
+          "Homepage": "http://www.python.org/",
+          "Id": "python",
+          "License": "PSF LICENSE AGREEMENT FOR PYTHON 3.7.0",
+          "LicenseFile": "bufferprocs_py37.h",
+          "Name": "Python",
+          "QDocModule": "QtForPython",
+          "QtUsage": "Used for Qt for Python in the signature extension.",
+          "Version": "3.7.0"
+        }
+      ],
+      "bytes": 609,
+      "commit": "057cda38d369d042c59fd48544398cb917540718",
+      "git_blob": "36e7f686842e0e3ba6403cce9e13c71f1058ca0d",
+      "module": "pyside-setup",
+      "original_utf8": "{\n    \"Id\": \"python\",\n    \"Name\": \"Python\",\n    \"QDocModule\": \"QtForPython\",\n    \"QtUsage\": \"Used for Qt for Python in the signature extension.\",\n    \"Description\": \"Qt for Python is an add-on for Python. The libshiboken packages of PySide uses certain parts of the source files (bufferprocs_py37.cpp, bufferprocs_py37.h). See the folder sources/shiboken6/libshiboken .\",\n    \"Homepage\": \"http://www.python.org/\",\n    \"Version\": \"3.7.0\",\n    \"License\": \"PSF LICENSE AGREEMENT FOR PYTHON 3.7.0\",\n    \"LicenseFile\": \"bufferprocs_py37.h\",\n    \"Copyright\": \"© Copyright 2001-2018, Python Software Foundation.\"\n}\n",
+      "path": "sources/shiboken6/libshiboken/qt_attribution.json",
+      "referenced_license_files": [
+        {
+          "git_blob": "f381369e017eb4a16fc44b6b6a518dec2d034b2f",
+          "path": "sources/shiboken6/libshiboken/bufferprocs_py37.h",
+          "sha256": "6cd29a9c24b774a16421665fedeefd1f5054aeba60e74ecb7fafd3ebed34e633"
+        }
+      ],
+      "repository": "pyside/pyside-setup",
+      "roles": [
+        "attribution"
+      ],
+      "sha256": "056d368770a9ff66d85dd5209afabee964e3095659ea715396409328bc27ba6b",
+      "source": "https://github.com/pyside/pyside-setup/blob/057cda38d369d042c59fd48544398cb917540718/sources/shiboken6/libshiboken/qt_attribution.json",
+      "upstream_json_strict": true
+    },
+    {
+      "attributions": [
+        {
+          "Copyright": "© Copyright 2001-2018, Python Software Foundation.",
+          "Description": "Qt for Python is an add-on for Python. The signature packages of PySide uses certain copied and adapted source files. See the folder sources/shiboken6/files.dir/shibokensupport .",
+          "Homepage": "http://www.python.org/",
+          "Id": "python",
+          "License": "Python License 2.0",
+          "LicenseFile": "PSF-3.7.0.txt",
+          "LicenseId": "Python-2.0",
+          "Name": "Python",
+          "QDocModule": "QtForPython",
+          "QtUsage": "Used for Qt for Python in the signature extension.",
+          "Version": "3.7.0"
+        }
+      ],
+      "bytes": 590,
+      "commit": "057cda38d369d042c59fd48544398cb917540718",
+      "git_blob": "0f05aea8bcfd99c4cd14dd682dda506a2b377433",
+      "module": "pyside-setup",
+      "original_utf8": "{\n    \"Id\": \"python\",\n    \"Name\": \"Python\",\n    \"QDocModule\": \"QtForPython\",\n    \"QtUsage\": \"Used for Qt for Python in the signature extension.\",\n    \"Description\": \"Qt for Python is an add-on for Python. The signature packages of PySide uses certain copied and adapted source files. See the folder sources/shiboken6/files.dir/shibokensupport .\",\n    \"Homepage\": \"http://www.python.org/\",\n    \"Version\": \"3.7.0\",\n    \"LicenseId\": \"Python-2.0\",\n    \"License\": \"Python License 2.0\",\n    \"LicenseFile\": \"PSF-3.7.0.txt\",\n    \"Copyright\": \"© Copyright 2001-2018, Python Software Foundation.\"\n}\n",
+      "path": "sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature/qt_attribution.json",
+      "referenced_license_files": [
+        {
+          "git_blob": "be42010dd293c9481ed98ee98a4b8028e414dedf",
+          "path": "sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature/PSF-3.7.0.txt",
+          "sha256": "e5bdc4b568f0016df16652c4769bafde76641b61409149100ee53b708c8f1219"
+        }
+      ],
+      "repository": "pyside/pyside-setup",
+      "roles": [
+        "attribution"
+      ],
+      "sha256": "093d38e8ec6d682433d286bdba94777f2f55797937e725bc40e1526c41e2dda1",
+      "source": "https://github.com/pyside/pyside-setup/blob/057cda38d369d042c59fd48544398cb917540718/sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature/qt_attribution.json",
+      "upstream_json_strict": true
+    }
+  ],
+  "scope": "Exact-tag attribution superset for the named source modules; not a claim that every optional/build/platform component is shipped",
+  "version": "6.10.2"
+}

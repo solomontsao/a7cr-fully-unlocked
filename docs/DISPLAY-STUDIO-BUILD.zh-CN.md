@@ -4,13 +4,13 @@
 
 ## 运行源码
 
-使用 Python 3.12，在仓库根目录创建独立环境。项目复用已锁定的 Qt、NumPy、SciPy、Pillow 和 PyInstaller 版本，不要求安装相机驱动。
+使用 Python 3.12，在仓库根目录创建独立环境。本工具使用独立锁定的 Qt/PySide6/shiboken6 6.10.2、NumPy、SciPy、Pillow 和 PyInstaller 版本，不要求安装相机驱动。不要混装其他 Studio 的 Qt 依赖。
 
 macOS：
 
 ```sh
 python3.12 -m venv .venv-display
-.venv-display/bin/python -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
+.venv-display/bin/python -m pip install --only-binary=:all: -r requirements-display-studio-build.txt
 .venv-display/bin/python -m display_studio
 ```
 
@@ -18,7 +18,7 @@ Windows PowerShell：
 
 ```powershell
 py -3.12 -m venv .venv-display
-.\.venv-display\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-bin-studio-build.txt
+.\.venv-display\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-display-studio-build.txt
 .\.venv-display\Scripts\python.exe -m display_studio
 ```
 
@@ -28,7 +28,7 @@ CLI 用法以 `python -m display_studio --help` 为准。`--self-test --output �
 
 ## 原生构建
 
-从明确的干净 Git 提交构建。macOS 使用 Apple Silicon、macOS 14.4 或更新版本；Windows 使用原生 x64 Python。两个平台分别构建，不将交叉编译称为原生执行。
+从明确的干净 Git 提交构建。macOS 使用 Apple Silicon、macOS 15 或更新版本；Windows 使用原生 x64 Python。两个平台分别构建，不将交叉编译称为原生执行。
 
 构建与发布验证还需要固定固件输入和研究依赖；它们不会要求最终用户安装 Python 或模拟器。先安装只读提取和原指令回放依赖，再从既有公开 2.70 DAT 准备输入：
 
@@ -54,6 +54,8 @@ python scripts/build_display_studio.py --output C:\new-display-build --makensis 
 开发时可显式 `--allow-dirty`，此类证据不能用于发布。GitHub Actions 的 `.github/workflows/display-studio.yml` 对同一提交分别使用 `macos-15` arm64 与 `windows-2022` x64。源码测试、Python/依赖版本、文件 SHA、Git blob、冻结 GUI 结果及错误日志进入验证附件。
 
 macOS 包验证包括实际冻结 App、原生 cocoa 插件、Mach-O 架构、动态库依赖、临时签名、DMG 校验和只读挂载后逐项对照。Windows 验证包括实际冻结 EXE、原生 windows 插件、PE 架构、版本资源、便携 ZIP、真实 NSIS 安装/卸载、非空目录保护和用户文件保留。应用与安装包不带商业签名；macOS 未做 Apple 公证。
+
+macOS 最低版本为 15.0。验包逐个读取实际 Mach-O 的最低系统版本，要求所有库不高于 App 声明；不能只依据 wheel 文件名的系统标签。当前 Qt Python 绑定要求 15.0，Qt framework 的较低要求不能替代整个应用的要求。云端原生运行使用 macOS 15。
 
 两平台均使用精确 2.70 输入运行独立消费者审计和打包后原生候选自检；Windows 安装后的 EXE 另跑一次候选导出与恢复。验证器在应用进程外重新构建候选、重读报告，并把还原结果与固定原始 CP 全文件比较。已有输出重复执行必须拒绝且字节不变。普通 GUI 检查、真实 CP 文件操作、原始指令回放与未完成的真机验收分开记载。
 

@@ -1,3 +1,3 @@
 # Build/research only. The desktop application does not decrypt firmware.
--r requirements-bin-studio.txt
+-r requirements-display-core.txt
 pycryptodomex==3.24.2

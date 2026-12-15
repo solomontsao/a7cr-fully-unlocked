@@ -19,7 +19,8 @@ from display_studio_release import *
 
 
 def check_dependencies():
-    for filename in ('requirements-bin-studio.txt', 'requirements-bin-studio-build.txt',
+    for filename in ('requirements-display-core.txt', 'requirements-display-studio.txt',
+                     'requirements-display-studio-build.txt',
                      'requirements-display-fixtures.txt', 'requirements-display-research.txt'):
         for line in (ROOT / filename).read_text().splitlines():
             line = line.strip()

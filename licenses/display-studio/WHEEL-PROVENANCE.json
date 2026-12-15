@@ -1,0 +1,81 @@
+{
+  "schema": "a7cr-display-qt-wheel-provenance/1",
+  "scope": "Mac wheels actually read; Windows entries are PyPI release references, not locally inspected wheels",
+  "version": "6.10.2",
+  "wheels": [
+    {
+      "bytes": 105913067,
+      "download_url": "https://files.pythonhosted.org/packages/1d/2e/5f18a77f5e0bd730bacec93a690d0ef3c96a9711d213653eacecbf241b8d/pyside6_essentials-6.10.2-cp39-abi3-macosx_13_0_universal2.whl",
+      "filename": "pyside6_essentials-6.10.2-cp39-abi3-macosx_13_0_universal2.whl",
+      "macos_minimum_proved_by_wheel_tag": false,
+      "metadata": {
+        "License": [
+          "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only"
+        ],
+        "License-Expression": null,
+        "License-File": null,
+        "Name": [
+          "PySide6_Essentials"
+        ],
+        "Version": [
+          "6.10.2"
+        ]
+      },
+      "package": "PySide6-Essentials",
+      "pypi_url": "https://pypi.org/pypi/PySide6-Essentials/6.10.2/json",
+      "record_hashes_verified": 2666,
+      "sha256": "1dee2cb9803ff135f881dadeb5c0edcef793d1ec4f8a9140a1348cecb71074e1",
+      "version": "6.10.2",
+      "wheel_license_files": [],
+      "wheel_tags": [
+        "cp39-abi3-macosx_13_0_universal2"
+      ],
+      "windows_published_wheels": [
+        {
+          "bytes": 74546490,
+          "filename": "pyside6_essentials-6.10.2-cp39-abi3-win_amd64.whl",
+          "locally_inspected": false,
+          "sha256": "0741018c2b6395038cad4c41775cfae3f13a409e87995ac9f7d89e5b1fb6b22a",
+          "url": "https://files.pythonhosted.org/packages/22/a8/616bbbd009efd3e17bf9a2db09d90c6764c010565cd2bdea2a240bfd18f7/pyside6_essentials-6.10.2-cp39-abi3-win_amd64.whl"
+        }
+      ]
+    },
+    {
+      "bytes": 479829,
+      "download_url": "https://files.pythonhosted.org/packages/fb/38/3912eb08a3b865b5fcdb4bdce8076cacc211986cee587f5cb62e637791af/shiboken6-6.10.2-cp39-abi3-macosx_13_0_universal2.whl",
+      "filename": "shiboken6-6.10.2-cp39-abi3-macosx_13_0_universal2.whl",
+      "macos_minimum_proved_by_wheel_tag": false,
+      "metadata": {
+        "License": [
+          "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only"
+        ],
+        "License-Expression": null,
+        "License-File": null,
+        "Name": [
+          "shiboken6"
+        ],
+        "Version": [
+          "6.10.2"
+        ]
+      },
+      "package": "shiboken6",
+      "pypi_url": "https://pypi.org/pypi/shiboken6/6.10.2/json",
+      "record_hashes_verified": 56,
+      "sha256": "3bd4e94e9a3c8c1fa8362fd752d399ef39265d5264e4e37bae61cdaa2a00c8c7",
+      "version": "6.10.2",
+      "wheel_license_files": [],
+      "wheel_tags": [
+        "cp39-abi3-macosx_13_0_universal2"
+      ],
+      "windows_published_wheels": [
+        {
+          "bytes": 1222052,
+          "filename": "shiboken6-6.10.2-cp39-abi3-win_amd64.whl",
+          "locally_inspected": false,
+          "sha256": "10f3c8c5e1b8bee779346f21c10dbc14cff068f0b0b4e62420c82a6bf36ac2e7",
+          "url": "https://files.pythonhosted.org/packages/71/5d/5ca52c0ef86b3d01572131b6709bd531a080995f7e680720e9424328ce1d/shiboken6-6.10.2-cp39-abi3-win_amd64.whl"
+        }
+      ]
+    }
+  ]
+}

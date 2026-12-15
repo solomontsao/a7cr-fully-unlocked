@@ -1,4 +1,4 @@
 # Optional original-instruction display research; never needed by the GUI.
--r requirements-bin-studio.txt
+-r requirements-display-core.txt
 unicorn==2.1.4
 capstone==5.0.6

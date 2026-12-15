@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.metadata
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import xml.etree.ElementTree as ET
 
 from bin_studio_release import (
-    ROOT, command, digest, distribution_licenses as _licenses, junit_result,
+    ROOT, RUNTIME_DISTRIBUTIONS, command, digest, junit_result,
     nsis_literal, nsis_manifests, pe_machine, require, save, snapshot,
     source_identity, source_test_environment, zip_files,
 )
@@ -17,7 +18,7 @@ VERSION = '1.0.0-rc1'
 WINDOWS_VERSION = (1, 0, 0, 1)
 MAC_SHORT_VERSION = '1.0.0'
 MAC_BUILD_VERSION = '1.0.1'
-MAC_MINIMUM_VERSION = '14.4'
+MAC_MINIMUM_VERSION = '15.0'
 APP_NAME = 'A7CR Display Studio'
 BUNDLE_ID = 'local.a7cr.displaystudio'
 TAG = 'display-studio-v' + VERSION
@@ -41,7 +42,7 @@ REQUIRED_NATIVE_CHECKS = {
 
 def included_source(name):
     return (
-        name.startswith(('display_studio/', 'tools/display_calibration/', 'licenses/bin-studio/'))
+        name.startswith(('display_studio/', 'tools/display_calibration/', 'licenses/display-studio/'))
         or name.startswith(('engine/vendor/fwtool/archive/', 'engine/vendor/fwtool/io/',
                             'engine/vendor/fwtool/util/', 'engine/vendor/fwtool/lz77/'))
         or name.startswith(('tests/test_display_', 'tests/research/test_display_')) and name.endswith('.py')
@@ -49,7 +50,8 @@ def included_source(name):
         or name.startswith(('docs/DISPLAY-STUDIO', 'docs/examples/display/'))
         or name.startswith('research/display-calibration/')
         or name in {
-            'requirements-bin-studio.txt', 'requirements-bin-studio-build.txt',
+            'requirements-display-core.txt', 'requirements-display-studio.txt',
+            'requirements-display-studio-build.txt',
             'requirements-display-fixtures.txt',
             '.github/workflows/display-studio.yml', '.github/workflows/publish-display-studio.yml',
             'scripts/bin_studio_release.py', 'scripts/fetch_bin_studio_inputs.py',
@@ -104,9 +106,36 @@ def source_manifest():
 
 
 def distribution_licenses(destination):
-    result = _licenses(destination)
-    (Path(destination)/'A7CR-Display-Studio-LICENSE.txt').write_bytes(
-        (ROOT/'display_studio/LICENSE.txt').read_bytes())
+    destination = Path(destination); destination.mkdir(parents=True, exist_ok=False)
+    result = {}
+    for name in RUNTIME_DISTRIBUTIONS + ('pyinstaller',):
+        distribution = importlib.metadata.distribution(name)
+        files = []
+        for member in distribution.files or []:
+            relative = str(member).replace('\\', '/')
+            if not any(word in relative.lower() for word in ('license', 'copying')):
+                continue
+            require(not PurePosixPath(relative).is_absolute() and '..' not in PurePosixPath(relative).parts,
+                    'Dependency license path is not contained in its distribution')
+            source = Path(distribution.locate_file(member))
+            if source.is_file():
+                target = destination/name/relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes()); files.append(target.relative_to(destination).as_posix())
+        require(files or name in ('PySide6-Essentials', 'shiboken6'), 'Runtime license missing: '+name)
+        result[name] = {'version': distribution.version,
+                        'license_expression': distribution.metadata.get('License-Expression'), 'files': files}
+    for path in (ROOT/'licenses/display-studio').rglob('*'):
+        if path.is_file():
+            target = destination/'upstream-notices'/path.relative_to(ROOT/'licenses/display-studio')
+            target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(path.read_bytes())
+    require((destination/'upstream-notices/Python-3.12-LICENSE.txt').is_file()
+            and (destination/'upstream-notices/Qt6-LICENSES.txt').is_file()
+            and (destination/'upstream-notices/NOTICE.md').is_file(),
+            'Version-specific Display Studio dependency notices are missing')
+    (destination/'A7CR-Display-Studio-LICENSE.txt').write_bytes((ROOT/'display_studio/LICENSE.txt').read_bytes())
+    (destination/'Shared-build-helper-LICENSE.txt').write_bytes((ROOT/'bin_studio/LICENSE.txt').read_bytes())
+    save(destination/'DEPENDENCIES.json', result)
     return result
 
 
