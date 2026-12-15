@@ -1,8 +1,11 @@
 """Real Qt interaction tests for the independent offline display workspace."""
 import copy
+import hashlib
 import json
 import os
+import sys
 import time
+import types
 
 import numpy as np
 import pytest
@@ -15,7 +18,7 @@ from display_studio.cli import main
 from display_studio.color import DEFAULT_PARAMETERS
 from display_studio.measurements import compare_measurements, load_csv
 from display_studio.project import Project
-from display_studio.selftest import REQUIRED_CHECKS, self_test, write_synthetic_csv
+from display_studio.selftest import REQUIRED_CHECKS, self_test, self_test_native, write_synthetic_csv, _wait_native_window
 
 
 @pytest.fixture(scope='module')
@@ -33,6 +36,9 @@ def window(app):
     yield value
     if value.inspection_worker is not None:
         value.inspection_worker.wait(5000)
+        app.processEvents()
+    if value.native_worker is not None:
+        value.native_worker.wait(5000)
         app.processEvents()
     value.close()
     app.processEvents()
@@ -327,3 +333,167 @@ def test_firmware_inspection_is_read_only_and_rejects_wrong_images(tmp_path, win
     assert not window.native_export_button.isEnabled()
     assert before == (cp.read_bytes(), ap.read_bytes(), window.project.to_dict())
     assert window.inspect_button.isEnabled()
+
+
+@pytest.fixture
+def mock_candidate_boundary(tmp_path, monkeypatch):
+    """UI/file lifecycle fixture only; this does not exercise camera firmware."""
+    import display_studio.app as ui
+    from tools.display_calibration import evidence
+
+    cp, ap = b'CP mock GUI input only', b'AP mock GUI input only'
+    cp_path, ap_path = tmp_path/'mock-cp.bin', tmp_path/'mock-ap.bin'
+    cp_path.write_bytes(cp)
+    ap_path.write_bytes(ap)
+    sha = lambda raw: hashlib.sha256(raw).hexdigest()
+    identity = {'schema': 'mock-identity/1', 'firmware': '2.70',
+                'cp_sha256': sha(cp), 'ap_sha256': sha(ap)}
+    def read_pair(cp_source, ap_source):
+        if ui.read_bytes(cp_source) != cp or ui.read_bytes(ap_source) != ap:
+            raise ValueError('Mock source changed')
+        return cp, ap, copy.deepcopy(identity)
+    monkeypatch.setattr(ui, '_read_firmware_pair', read_pair)
+    monkeypatch.setitem(evidence.BASELINES, '2.70', {'cp_bytes': len(cp), 'ap_bytes': len(ap)})
+    module = types.ModuleType('tools.display_calibration.candidate')
+    calls = []
+    candidate_bytes = bytes([cp[0] ^ 1])+cp[1:]
+    def build(source_cp, source_ap, parameters, *, enabled=True):
+        assert (source_cp, source_ap) == (cp, ap)
+        calls.append({'parameters': copy.deepcopy(parameters), 'enabled': enabled})
+        return {'image': candidate_bytes,
+                'restoration': {'schema': 'mock-restoration/1', 'candidate_cp_sha256': sha(candidate_bytes)},
+                'report': {'schema': 'mock-candidate-api/1', 'parameters': copy.deepcopy(parameters),
+                           'source_kind': 'synthetic-unit-boundary', 'camera_io': False}}
+    def restore(candidate, record):
+        if candidate != candidate_bytes or record.get('candidate_cp_sha256') != sha(candidate):
+            raise ValueError('Mock candidate or restore record differs')
+        return cp
+    module.build_candidate, module.restore_candidate = build, restore
+    monkeypatch.setitem(sys.modules, 'tools.display_calibration.candidate', module)
+    return {'cp': cp, 'ap': ap, 'cp_path': cp_path, 'ap_path': ap_path,
+            'identity': identity, 'calls': calls, 'module': module}
+
+
+def _verify_mock_pair(window, app, fixture):
+    for key in ('CP', 'AP'):
+        window.firmware_path_edits[key].setText(str(fixture[key.lower()+'_path']))
+    window.inspect_button.click()
+    _wait_native_window(app, window, timeout=5)
+    assert window.identity_report == fixture['identity']
+    assert window.native_export_button.isEnabled()
+
+
+def test_mock_boundary_gui_candidate_restore_preserves_parameters_and_inputs(tmp_path, window, app, mock_candidate_boundary):
+    fixture = mock_candidate_boundary
+    assert not window.export_candidate_from_controls()
+    _verify_mock_pair(window, app, fixture)
+    precise = {'temperature_mired': 3.123456, 'tint_duv': .00123456,
+               'rgb_gain': [.987654, .976543, .965432]}
+    assert window.apply_parameters(precise)
+    document = window.project.to_dict()
+    folder = tmp_path/'candidate'
+    window.native_output_edit.setText(str(folder))
+    window.native_export_button.click()
+    assert window.native_worker is not None
+    assert not window.parameter_controls['gamma_relative'].isEnabled()
+    _wait_native_window(app, window, timeout=5)
+    assert fixture['calls'] == [{'parameters': window.project.parameters, 'enabled': True}]
+    assert window.last_candidate_result['local_restore_byte_exact'] is True
+    assert set(path.name for path in folder.iterdir()) == {'cpapp-display-research.bin', 'RESTORE.json', 'REPORT.json'}
+    window.restore_button.click()
+    _wait_native_window(app, window, timeout=5)
+    assert window.last_restore_result is not None
+    assert (tmp_path/'cpapp-restored.bin').read_bytes() == fixture['cp']
+    assert fixture['cp_path'].read_bytes() == fixture['cp']
+    assert fixture['ap_path'].read_bytes() == fixture['ap']
+    assert window.project.to_dict() == document
+    assert window.parameter_controls['gamma_relative'].isEnabled()
+
+
+def test_mock_boundary_path_change_disables_export_until_identity_matches(window, app, mock_candidate_boundary):
+    fixture = mock_candidate_boundary
+    _verify_mock_pair(window, app, fixture)
+    window.firmware_path_edits['CP'].setText('different-file.bin')
+    assert not window.native_export_button.isEnabled()
+    assert not window.export_candidate_from_controls()
+    assert window.native_worker is None
+    assert fixture['calls'] == []
+
+
+def test_mock_boundary_existing_outputs_and_invalid_candidate_preserve_valid_result(tmp_path, window, app, mock_candidate_boundary):
+    fixture = mock_candidate_boundary
+    _verify_mock_pair(window, app, fixture)
+    folder = tmp_path/'candidate'
+    window.native_output_edit.setText(str(folder))
+    window.native_export_button.click()
+    _wait_native_window(app, window, timeout=5)
+    expected = {path.name: path.read_bytes() for path in folder.iterdir()}
+    previous = copy.deepcopy(window.last_candidate_result)
+    window.native_export_button.click()
+    _wait_native_window(app, window, timeout=5)
+    assert window.last_error and window.last_candidate_result == previous
+    assert expected == {path.name: path.read_bytes() for path in folder.iterdir()}
+    window.restore_button.click()
+    _wait_native_window(app, window, timeout=5)
+    restored = tmp_path/'cpapp-restored.bin'
+    restore_result = copy.deepcopy(window.last_restore_result)
+    window.restore_button.click()
+    _wait_native_window(app, window, timeout=5)
+    assert window.last_error and window.last_restore_result == restore_result
+    assert restored.read_bytes() == fixture['cp']
+    corrupt = tmp_path/'corrupt.bin'
+    corrupt.write_bytes(b'invalid candidate')
+    rejected = tmp_path/'must-not-exist.bin'
+    window.restore_path_edits['candidate'].setText(str(corrupt))
+    window.restore_path_edits['output'].setText(str(rejected))
+    window.restore_button.click()
+    _wait_native_window(app, window, timeout=5)
+    assert window.last_error and not rejected.exists()
+    assert window.last_restore_result == restore_result
+    assert expected == {path.name: path.read_bytes() for path in folder.iterdir()}
+
+
+def test_mock_boundary_adapter_failure_creates_no_output(tmp_path, window, app, mock_candidate_boundary, monkeypatch):
+    fixture = mock_candidate_boundary
+    _verify_mock_pair(window, app, fixture)
+    def fail(*args, **kwargs):
+        raise ValueError('Intentional mock adapter failure')
+    monkeypatch.setattr(fixture['module'], 'build_candidate', fail)
+    output = tmp_path/'must-not-exist'
+    window.native_output_edit.setText(str(output))
+    before = window.project.to_dict()
+    window.native_export_button.click()
+    _wait_native_window(app, window, timeout=5)
+    assert window.last_error and not output.exists()
+    assert window.last_candidate_result is None
+    assert window.project.to_dict() == before
+    assert fixture['cp_path'].read_bytes() == fixture['cp']
+    assert fixture['ap_path'].read_bytes() == fixture['ap']
+
+
+def test_native_self_test_preserves_existing_output_before_reading_images(tmp_path, monkeypatch):
+    import display_studio.app as ui
+    output = tmp_path/'existing'
+    output.mkdir()
+    marker = output/'user-data.txt'
+    marker.write_bytes(b'preserve')
+    def unexpected(*args, **kwargs):
+        raise AssertionError('Existing output must be rejected before constructing Qt')
+    monkeypatch.setattr(ui, 'Window', unexpected)
+    assert self_test_native(output, tmp_path/'missing-cp', tmp_path/'missing-ap') == 2
+    assert list(output.iterdir()) == [marker]
+    assert marker.read_bytes() == b'preserve'
+
+
+def test_native_self_test_unknown_images_are_not_firmware_acceptance(tmp_path):
+    cp, ap = tmp_path/'unknown-cp.bin', tmp_path/'unknown-ap.bin'
+    cp.write_bytes(b'not firmware')
+    ap.write_bytes(b'not firmware')
+    output = tmp_path/'failed-native-check'
+    assert self_test_native(output, cp, ap) == 1
+    result = json.loads((output/'result.native.json').read_bytes())
+    assert result['ok'] is False
+    assert not any(result['native_checks'].values())
+    assert result['camera_io'] is False and result['hardware_acceptance'] == 'pending'
+    assert not (output/'candidate').exists()
+    assert cp.read_bytes() == ap.read_bytes() == b'not firmware'

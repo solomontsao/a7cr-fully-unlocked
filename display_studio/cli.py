@@ -12,6 +12,9 @@ def parser():
     result = argparse.ArgumentParser(description=f'{APP_NAME} — 后屏相对预览与测量评估')
     result.add_argument('--version', action='version', version=f'{APP_NAME} {__version__}')
     result.add_argument('--self-test', action='store_true', help='运行真实 GUI 离线验收，不访问相机')
+    result.add_argument('--self-test-native', action='store_true', help='使用明确提供的 CP/AP 运行独立原生候选导出与本地还原 GUI 验收')
+    result.add_argument('--cp', type=Path, help='原生候选 GUI 验收所用的固定本地 CP 映像')
+    result.add_argument('--ap', type=Path, help='原生候选 GUI 验收所用的同版本地 AP 映像')
     result.add_argument('--output', type=Path, help='--self-test 的新输出文件夹；拒绝已存在的目标')
     commands = result.add_subparsers(dest='command')
     create = commands.add_parser('new', help='新建中性工程')
@@ -59,13 +62,22 @@ def execute(args):
 def main(argv=None):
     argument_parser = parser()
     args = argument_parser.parse_args(argv)
+    if args.self_test and args.self_test_native:
+        argument_parser.error('Select only one self-test workflow')
+    if args.self_test_native:
+        if args.command or args.output is None or args.cp is None or args.ap is None:
+            argument_parser.error('--self-test-native requires --cp, --ap, --output and no other command')
+        from .selftest import self_test_native
+        return self_test_native(args.output, args.cp, args.ap)
+    if args.cp is not None or args.ap is not None:
+        argument_parser.error('--cp/--ap are only valid with --self-test-native')
     if args.self_test:
         if args.command or args.output is None:
             argument_parser.error('--self-test requires --output and no other command')
         from .selftest import self_test
         return self_test(args.output)
     if args.output is not None:
-        argument_parser.error('--output at top level is only valid with --self-test')
+        argument_parser.error('--output at top level is only valid with a self-test workflow')
     if args.command is None:
         from .app import run
         return run()

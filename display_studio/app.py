@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -10,9 +11,9 @@ import numpy as np
 from PySide6.QtCore import Qt, QSignalBlocker, QThread, Signal
 from PySide6.QtGui import QCloseEvent, QImage, QPixmap
 from PySide6.QtWidgets import (
-    QApplication, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
+    QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
     QHBoxLayout, QLabel, QLineEdit, QListWidget, QMainWindow,
-    QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QStackedWidget,
+    QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QStackedWidget, QTabWidget,
     QVBoxLayout, QWidget,
 )
 
@@ -20,7 +21,7 @@ from . import APP_NAME, __version__
 from .color import apply_rgb
 from .measurements import compare_measurements, evaluate_measurements, load_csv, save_report
 from .patches import generate_patches
-from .project import Project, read_bytes
+from .project import Project, atomic_write, read_bytes, strict_json_loads
 
 
 STYLE = '''
@@ -95,8 +96,8 @@ def _pixmap(rgb):
     return QPixmap.fromImage(image)
 
 
-def inspect_local_firmware(cp_path, ap_path):
-    """Identify two bounded local images; never edit or execute their contents."""
+def _read_firmware_pair(cp_path, ap_path):
+    """Read and identify bounded local images; never edit or execute them."""
     from tools.display_calibration.evidence import BASELINES, inspect_firmware
 
     paths = [('CP', Path(cp_path), BASELINES['2.70']['cp_bytes']),
@@ -107,7 +108,101 @@ def inspect_local_firmware(cp_path, ap_path):
     images = [read_bytes(path, limit=size) for _, path, size in paths]
     if any(len(raw) != item[2] for raw, item in zip(images, paths)):
         raise ValueError('固件文件在核验时发生变化。')
-    return inspect_firmware(*images)
+    return images[0], images[1], inspect_firmware(*images)
+
+
+def inspect_local_firmware(cp_path, ap_path):
+    return _read_firmware_pair(cp_path, ap_path)[2]
+
+
+def _sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _json_bytes(value):
+    return (json.dumps(value, sort_keys=True, ensure_ascii=False, indent=2,
+                       allow_nan=False)+'\n').encode('utf-8')
+
+
+def _new_bundle(output, members):
+    """Reserve a new directory; every file commit independently forbids replacement."""
+    output = Path(output)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError('研究输出文件夹必须是尚不存在的新目录。')
+    if not output.parent.is_dir():
+        raise ValueError('请先选择一个已有的本地父目录。')
+    output.mkdir(exist_ok=False)
+    written = []
+    try:
+        for name, raw in members.items():
+            target = output/name
+            atomic_write(target, raw)
+            written.append((target, _sha(raw)))
+    except Exception:
+        # Remove only successfully written, unchanged files owned by this call.
+        # Never recursively remove a directory that could contain another file.
+        for target, digest in reversed(written):
+            try:
+                if not target.is_symlink() and target.is_file() and _sha(read_bytes(target, limit=max(len(members[target.name]), 1))) == digest:
+                    target.unlink()
+            except (OSError, ValueError):
+                pass
+        try:
+            output.rmdir()
+        except OSError:
+            pass
+        raise
+    return {name: {'bytes': len(raw), 'sha256': _sha(raw)} for name, raw in members.items()}
+
+
+def export_local_candidate(cp_path, ap_path, parameters, output, *, expected_identity, enabled=True):
+    """Create an offline research bundle and prove full local restoration first."""
+    from tools.display_calibration.candidate import build_candidate, restore_candidate
+
+    if Path(output).exists() or Path(output).is_symlink():
+        raise FileExistsError('研究输出文件夹已存在，保留其中原有文件。')
+    cp, ap, identity = _read_firmware_pair(cp_path, ap_path)
+    if not isinstance(expected_identity, dict) or any(identity.get(key) != expected_identity.get(key)
+            for key in ('firmware', 'cp_sha256', 'ap_sha256')):
+        raise ValueError('所选固件与最近一次身份核验不同，请重新核验。')
+    candidate = build_candidate(cp, ap, parameters, enabled=enabled)
+    if (type(candidate) is not dict or type(candidate.get('image')) is not bytes
+            or len(candidate['image']) != len(cp) or type(candidate.get('restoration')) is not dict
+            or type(candidate.get('report')) is not dict):
+        raise ValueError('研究适配器返回了不完整的候选结果。')
+    if restore_candidate(candidate['image'], candidate['restoration']) != cp:
+        raise ValueError('候选未通过完整 CP 字节恢复验证，拒绝导出。')
+    if read_bytes(cp_path, limit=len(cp)) != cp or read_bytes(ap_path, limit=len(ap)) != ap:
+        raise ValueError('原始输入在计算期间发生变化，拒绝导出。')
+    members = {'cpapp-display-research.bin': candidate['image'],
+               'RESTORE.json': _json_bytes(candidate['restoration']),
+               'REPORT.json': _json_bytes(candidate['report'])}
+    files = _new_bundle(output, members)
+    return {'output_name': Path(output).name, 'files': files, 'report': candidate['report'],
+            'restoration': candidate['restoration'], 'cp_sha256': _sha(cp), 'ap_sha256': _sha(ap),
+            'candidate_sha256': _sha(candidate['image']), 'local_restore_byte_exact': True,
+            'camera_io': False, 'hardware_acceptance': 'pending'}
+
+
+def restore_local_candidate(candidate_path, record_path, output):
+    """Restore a validated candidate to a new file; preserve both input files."""
+    from tools.display_calibration.candidate import restore_candidate
+    from tools.display_calibration.evidence import BASELINES
+
+    if Path(output).exists() or Path(output).is_symlink():
+        raise FileExistsError('恢复目标已存在，请使用新的文件名。')
+    candidate = read_bytes(candidate_path, limit=BASELINES['2.70']['cp_bytes'])
+    raw_record = read_bytes(record_path)
+    record = strict_json_loads(raw_record)
+    restored = restore_candidate(candidate, record)
+    if type(restored) is not bytes or len(restored) != BASELINES['2.70']['cp_bytes']:
+        raise ValueError('还原结果不是完整的 CP 映像。')
+    if read_bytes(candidate_path, limit=len(candidate)) != candidate or read_bytes(record_path) != raw_record:
+        raise ValueError('还原输入在计算期间发生变化，拒绝保存。')
+    digest = atomic_write(output, restored)
+    return {'output_name': Path(output).name, 'bytes': len(restored), 'sha256': digest,
+            'candidate_sha256': _sha(candidate), 'restoration_sha256': _sha(raw_record),
+            'camera_io': False, 'hardware_acceptance': 'pending'}
 
 
 class IdentityWorker(QThread):
@@ -121,6 +216,21 @@ class IdentityWorker(QThread):
     def run(self):
         try:
             self.succeeded.emit(inspect_local_firmware(self.cp_path, self.ap_path))
+        except Exception as error:
+            self.failed.emit(str(error))
+
+
+class NativeFileWorker(QThread):
+    succeeded = Signal(object)
+    failed = Signal(str)
+
+    def __init__(self, operation, args, kwargs=None):
+        super().__init__()
+        self.operation, self.args, self.kwargs = operation, args, kwargs or {}
+
+    def run(self):
+        try:
+            self.succeeded.emit(self.operation(*self.args, **self.kwargs))
         except Exception as error:
             self.failed.emit(str(error))
 
@@ -139,6 +249,11 @@ class Window(QMainWindow):
         self.patch_manifest = None
         self.identity_report = None
         self.inspection_worker = None
+        self.native_worker = None
+        self.last_candidate_result = None
+        self.last_restore_result = None
+        self._verified_paths = None
+        self._submitted_identity_paths = None
         self.reference_rgb = preview_reference()
         self.preview_rgb = self.reference_rgb.copy()
         self._saved_document = self.project.to_dict()
@@ -370,40 +485,91 @@ class Window(QMainWindow):
 
     def _firmware_page(self):
         page, box = self._page('全局后屏研究适配', '目标是研究普通后屏显示参数。这项工作不替代相机官方的视频 Display LUT 功能，也不改变当前离线工程的验证范围。')
-        self.firmware_scope_label = QLabel('适配状态：尚未接入机身\n相机 I/O：未实现\n机身配置导出：未启用\n硬件验收：待完成')
+        self.firmware_scope_label = QLabel('离线研究候选 · 尚未接入机身\n输出是 CP 研究模块，不是可直接升级的 DAT\n原始 CP / AP 保留；不连接或刷写相机；机身验收待完成')
         self.firmware_scope_label.setObjectName('scope')
         self.firmware_scope_label.setWordWrap(True)
         box.addWidget(self.firmware_scope_label)
-        explanation = QLabel('固件普通显示消费者的离线寄存器回放，需要分别核对参数基线、通道选择与恢复行为。当前尚未证明后屏槽位与物理通道的对应关系，也未排除取景器共用。\n\n电脑预览采用 sRGB 线性计算；原生显示曲线作用于不同的输出码域。预览中的色温、色调、饱和度、色相、Gamma、对比度和 RGB 倍率不能直接视为已验证的机身参数。')
+        explanation = QLabel('固件显示路径与消费者证据由每个候选的报告记录。后屏物理效果、EVF / HDMI 隔离及完整使用模式仍须真机验收。\n电脑预览使用 sRGB 线性计算；原生曲线作用于不同输出码域，不能将预览视为机身像素等效结果。')
         explanation.setWordWrap(True)
         box.addWidget(explanation)
+        self.native_tabs = QTabWidget()
+        export_page, restore_page, identity_page = QWidget(), QWidget(), QWidget()
+        export_box, restore_box, identity_box = QVBoxLayout(export_page), QVBoxLayout(restore_page), QVBoxLayout(identity_page)
+        self.native_tabs.addTab(export_page, '候选导出')
+        self.native_tabs.addTab(restore_page, '本地恢复')
+        self.native_tabs.addTab(identity_page, '身份详情')
+        box.addWidget(self.native_tabs, 1)
         form = QFormLayout()
         self.firmware_path_edits = {}
+        self.firmware_browse_buttons = []
         for kind in ('CP', 'AP'):
             edit = QLineEdit()
             edit.setPlaceholderText(f'已持有的本地 {kind} 映像；不由本工具提取或修改')
             row = QHBoxLayout()
             row.addWidget(edit, 1)
-            row.addWidget(self._button('浏览…', lambda kind=kind: self.firmware_file_dialog(kind)))
+            browse = self._button('浏览…', lambda kind=kind: self.firmware_file_dialog(kind))
+            self.firmware_browse_buttons.append(browse)
+            row.addWidget(browse)
             form.addRow(kind+' 映像', row)
             self.firmware_path_edits[kind] = edit
-        box.addLayout(form)
+            edit.textChanged.connect(self._firmware_paths_changed)
+        export_box.addLayout(form)
         self.inspect_button = self._button('只读核验 CP / AP 身份', self.inspect_from_controls, primary=True)
-        box.addWidget(self.inspect_button)
-        self.identity_status = QLabel('核验支持已研究的 2.53 / 2.70 同版 CP 与 AP 文件；识别通过不表示可以部署后屏校色。')
+        export_box.addWidget(self.inspect_button)
+        self.identity_status = QLabel('先核验已持有的同版 2.53 / 2.70 CP 与 AP 文件。身份通过后可生成本地研究候选；不代表机身安装或测色通过。')
         self.identity_status.setWordWrap(True)
         self.identity_status.setObjectName('muted')
-        box.addWidget(self.identity_status)
+        export_box.addWidget(self.identity_status)
         self.identity_details = QPlainTextEdit()
         self.identity_details.setReadOnly(True)
         self.identity_details.setPlaceholderText('身份核验详情将在这里显示。未知文件会被拒绝，不会自动修正或写入。')
-        self.identity_details.setMinimumHeight(170)
-        box.addWidget(self.identity_details)
-        self.native_export_button = self._button('机身配置导出尚未开放', lambda: None)
+        identity_box.addWidget(self.identity_details)
+        export_form = QFormLayout()
+        self.native_output_edit = QLineEdit()
+        self.native_output_edit.setPlaceholderText('候选、还原记录与报告写入尚不存在的新文件夹')
+        export_row = QHBoxLayout()
+        export_row.addWidget(self.native_output_edit, 1)
+        self.native_directory_button = self._button('选择父目录…', self.native_directory_dialog)
+        export_row.addWidget(self.native_directory_button)
+        export_form.addRow('候选输出目录', export_row)
+        self.native_enabled_checkbox = QCheckBox('候选配置中启用相对调色（研究用途，尚未应用到相机）')
+        self.native_enabled_checkbox.setChecked(True)
+        export_form.addRow('', self.native_enabled_checkbox)
+        export_box.addLayout(export_form)
+        self.native_export_button = self._button('导出本地 CP 研究候选', self.export_candidate_from_controls, primary=True)
         self.native_export_button.setEnabled(False)
-        box.addWidget(self.native_export_button)
-        box.addStretch()
+        export_box.addWidget(self.native_export_button)
+        export_box.addStretch()
+        restore_form = QFormLayout()
+        self.restore_path_edits = {}
+        self.restore_browse_buttons = []
+        for key, label in (('candidate', '待恢复候选 CP'), ('record', '对应 RESTORE.json'), ('output', '新的恢复文件')):
+            edit = QLineEdit()
+            row = QHBoxLayout()
+            row.addWidget(edit, 1)
+            browse = self._button('浏览…', lambda key=key: self.restore_file_dialog(key))
+            self.restore_browse_buttons.append(browse)
+            row.addWidget(browse)
+            restore_form.addRow(label, row)
+            self.restore_path_edits[key] = edit
+        restore_box.addLayout(restore_form)
+        self.restore_button = self._button('验证还原记录并恢复到新文件', self.restore_from_controls)
+        restore_box.addWidget(self.restore_button)
+        self.native_result_view = QPlainTextEdit()
+        self.native_result_view.setReadOnly(True)
+        self.native_result_view.setMinimumHeight(135)
+        self.native_result_view.setPlaceholderText('候选导出或本地还原完成后显示文件摘要和研究报告。原文件不会被覆盖。')
+        restore_box.addWidget(self.native_result_view, 1)
         return page
+
+    def _current_firmware_paths(self):
+        return tuple(self.firmware_path_edits[kind].text().strip() for kind in ('CP', 'AP'))
+
+    def _firmware_paths_changed(self, unused=None):
+        if hasattr(self, 'native_export_button'):
+            self.native_export_button.setEnabled(self.identity_report is not None
+                and self._verified_paths == self._current_firmware_paths()
+                and self.inspection_worker is None and self.native_worker is None)
 
     def firmware_file_dialog(self, kind):
         path, _ = QFileDialog.getOpenFileName(self, '选择本地 '+kind+' 映像', '', '所有文件 (*)')
@@ -411,14 +577,18 @@ class Window(QMainWindow):
             self.firmware_path_edits[kind].setText(path)
 
     def inspect_from_controls(self):
-        if self.inspection_worker is not None:
+        if self.inspection_worker is not None or self.native_worker is not None:
             return False
-        paths = [self.firmware_path_edits[kind].text().strip() for kind in ('CP', 'AP')]
+        paths = self._current_firmware_paths()
         if not all(paths):
             return self._error(ValueError('请先选择同一已研究版本的 CP 与 AP 文件。'))
         self.inspect_button.setEnabled(False)
+        self.native_export_button.setEnabled(False)
         for edit in self.firmware_path_edits.values():
             edit.setEnabled(False)
+        for button in self.firmware_browse_buttons:
+            button.setEnabled(False)
+        self._submitted_identity_paths = paths
         self.identity_status.setText('正在只读核验文件大小与摘要；不会访问相机。')
         self.inspection_worker = IdentityWorker(*paths)
         self.inspection_worker.succeeded.connect(self._identity_succeeded)
@@ -429,12 +599,14 @@ class Window(QMainWindow):
 
     def _identity_succeeded(self, report):
         self.identity_report = report
+        self._verified_paths = self._submitted_identity_paths
         self.identity_details.setPlainText(json.dumps(report, ensure_ascii=False, indent=2))
-        self.identity_status.setText(f"{report['firmware']} 原生路径身份核验通过；LCD 路由、安装与硬件验收仍未完成。")
+        self.identity_status.setText(f"{report['firmware']} 身份核验通过，可生成本地研究候选；安装与机身验收仍未完成。")
         self._status('已核对本地 CP / AP 身份；未修改文件，未操作设备。')
 
     def _identity_failed(self, message):
-        self.identity_status.setText('所选文件未通过身份核验。已有核验记录保持不变；机身导出仍未开放。')
+        self._verified_paths = None
+        self.identity_status.setText('所选文件未通过身份核验。已有核验记录保持不变；候选导出未启用。')
         self._error(message)
 
     def _identity_finished(self):
@@ -443,6 +615,92 @@ class Window(QMainWindow):
         self.inspect_button.setEnabled(True)
         for edit in self.firmware_path_edits.values():
             edit.setEnabled(True)
+        for button in self.firmware_browse_buttons:
+            button.setEnabled(True)
+        self._firmware_paths_changed()
+        if worker is not None:
+            worker.deleteLater()
+
+    def native_directory_dialog(self):
+        parent = QFileDialog.getExistingDirectory(self, '选择新候选文件夹的父目录')
+        if parent:
+            self.native_output_edit.setText(str(Path(parent)/'A7CR-Display-Research'))
+
+    def restore_file_dialog(self, key):
+        if key == 'output':
+            path, _ = QFileDialog.getSaveFileName(self, '恢复到新文件', 'cpapp-restored.bin',
+                'CP 映像 (*.bin);;所有文件 (*)', options=QFileDialog.Option.DontConfirmOverwrite)
+        else:
+            path, _ = QFileDialog.getOpenFileName(self, '选择候选或对应还原记录', '',
+                'JSON (*.json)' if key == 'record' else '所有文件 (*)')
+        if path:
+            self.restore_path_edits[key].setText(path)
+
+    def _native_busy(self, busy):
+        controls = [self.new_button, self.open_button, self.save_button, self.save_as_button,
+                    self.title_edit, self.reset_button, self.inspect_button, self.native_output_edit,
+                    self.native_directory_button, self.native_enabled_checkbox, self.restore_button,
+                    *self.parameter_controls.values(), *self.gain_controls,
+                    *self.firmware_path_edits.values(), *self.firmware_browse_buttons,
+                    *self.restore_path_edits.values(), *self.restore_browse_buttons]
+        for control in controls:
+            control.setEnabled(not busy)
+        self.native_export_button.setEnabled(False)
+        if not busy:
+            self._firmware_paths_changed()
+
+    def _start_native(self, action, operation, args, kwargs=None):
+        if self.native_worker is not None or self.inspection_worker is not None:
+            return False
+        self.native_worker = NativeFileWorker(operation, args, kwargs)
+        self.native_worker.succeeded.connect(lambda result: self._native_succeeded(action, result))
+        self.native_worker.failed.connect(self._error)
+        self.native_worker.finished.connect(self._native_finished)
+        self._native_busy(True)
+        self._status('正在处理本地研究文件；原始文件保留，不访问相机。')
+        self.native_worker.start()
+        return True
+
+    def export_candidate_from_controls(self):
+        if self.native_worker is not None or self.inspection_worker is not None:
+            return False
+        if self.identity_report is None or self._verified_paths != self._current_firmware_paths():
+            return self._error(ValueError('请先核验当前所选 CP / AP 的完整身份。'))
+        output = self.native_output_edit.text().strip()
+        if not output:
+            return self._error(ValueError('请指定尚不存在的新候选输出文件夹。'))
+        if not self.commit_title():
+            return False
+        self._native_submitted_output = output
+        return self._start_native('candidate', export_local_candidate,
+            (*self._current_firmware_paths(), self.project.parameters, output),
+            {'expected_identity': copy.deepcopy(self.identity_report),
+             'enabled': self.native_enabled_checkbox.isChecked()})
+
+    def restore_from_controls(self):
+        paths = [self.restore_path_edits[key].text().strip() for key in ('candidate', 'record', 'output')]
+        if not all(paths):
+            return self._error(ValueError('请选择候选 CP、对应还原记录和新的恢复文件名。'))
+        return self._start_native('restore', restore_local_candidate, paths)
+
+    def _native_succeeded(self, action, result):
+        if action == 'candidate':
+            self.last_candidate_result = result
+            folder = Path(self._native_submitted_output)
+            self.restore_path_edits['candidate'].setText(str(folder/'cpapp-display-research.bin'))
+            self.restore_path_edits['record'].setText(str(folder/'RESTORE.json'))
+            self.restore_path_edits['output'].setText(str(folder.parent/'cpapp-restored.bin'))
+            self._status('本地 CP 研究候选与还原记录已导出；它不是 DAT，尚未应用到相机。')
+        else:
+            self.last_restore_result = result
+            self._status('已恢复到新的 CP 文件并记录摘要；这不是机身恢复或刷写操作。')
+        summary = {key: value for key, value in result.items() if key != 'restoration'}
+        self.native_result_view.setPlainText(json.dumps(summary, ensure_ascii=False, indent=2))
+
+    def _native_finished(self):
+        worker = self.native_worker
+        self.native_worker = None
+        self._native_busy(False)
         if worker is not None:
             worker.deleteLater()
 
@@ -714,7 +972,7 @@ class Window(QMainWindow):
             self.export_report(path)
 
     def closeEvent(self, event: QCloseEvent):
-        if self.inspection_worker is not None and self.inspection_worker.isRunning():
+        if any(worker is not None and worker.isRunning() for worker in (self.inspection_worker, self.native_worker)):
             self._status('请等待当前本地文件核验结束后关闭窗口。')
             event.ignore()
             return

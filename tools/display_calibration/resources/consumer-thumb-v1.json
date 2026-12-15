@@ -1,0 +1,117 @@
+{
+  "abi_sha256": "c420cb0490588006f14e756325e0f517d5adcb4da62989042638f26ba92305d2",
+  "camera_io": false,
+  "compiler": {
+    "flags": [
+      "cc",
+      "-target",
+      "thumb-freestanding-eabi",
+      "-mcpu=cortex_a9",
+      "-mthumb",
+      "-mfloat-abi=soft",
+      "-mfpu=none",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-Oz",
+      "-g",
+      "-fno-lto",
+      "-fno-pic",
+      "-fno-pie",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-nostdlib",
+      "-Wl,--no-undefined",
+      "-Wl,--build-id=none",
+      "-Wl,--no-gc-sections",
+      "-Wl,--entry=dc_matrix_entry",
+      "-ffunction-sections"
+    ],
+    "name": "Zig",
+    "version": "0.13.0"
+  },
+  "firmware_deployed": false,
+  "memory_permissions_modified": false,
+  "resource_bytes": 2200,
+  "resource_sha256": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266",
+  "schema": "a7cr-display-consumer-resource/1",
+  "source_sha256": {
+    "consumer.c": "8df58a2ac58621f5675aa78ac475c1a8f9db6a0d5879ab113329b2baaba5994d",
+    "consumer_entries.S": "d39e9b220f9c9fd56c8ca61efae1f85fde7aa4898141f7a3401c9c6bba469632"
+  },
+  "storage": {
+    "config_file": 12288,
+    "state_bytes": 336,
+    "state_file": 18432
+  },
+  "variants": {
+    "2.53": {
+      "entries": {
+        "dc_gamma": 12777568,
+        "dc_gamma_entry": 12777932,
+        "dc_matrix": 12776956,
+        "dc_matrix_entry": 12777920,
+        "dc_restore": 12776848,
+        "dc_rgb": 12777740,
+        "dc_rgb_entry": 12777940
+      },
+      "segments": [
+        {
+          "address": 12776848,
+          "bytes": 1100,
+          "capacity": 2416,
+          "name": "module",
+          "resource_offset": 0,
+          "sha256": "c94a0fbecc6d3d89f2b9c105f2be27734279ea656e977666c2f848d15260e074"
+        }
+      ]
+    },
+    "2.70": {
+      "entries": {
+        "dc_gamma": 12776416,
+        "dc_gamma_entry": 1103020,
+        "dc_matrix": 12778732,
+        "dc_matrix_entry": 1103008,
+        "dc_restore": 1203766,
+        "dc_rgb": 1203456,
+        "dc_rgb_entry": 1103028
+      },
+      "segments": [
+        {
+          "address": 12778732,
+          "bytes": 482,
+          "capacity": 532,
+          "name": "matrix",
+          "resource_offset": 1100,
+          "sha256": "e86bb18a6883e53157826a6e386298cfc2f2c78096a5b69f664c78680f5a7ac6"
+        },
+        {
+          "address": 1203456,
+          "bytes": 418,
+          "capacity": 512,
+          "name": "misc",
+          "resource_offset": 1582,
+          "sha256": "ffb5c6361c72cdc32c1b6c2cd85a78f95a210ca7a614be9492c9aa404ddb7667"
+        },
+        {
+          "address": 12776416,
+          "bytes": 172,
+          "capacity": 176,
+          "name": "gamma",
+          "resource_offset": 2000,
+          "sha256": "46821e9a176608747841fc664cd56dd172cc9e3ae98ce29ecf0fcadc34584cee"
+        },
+        {
+          "address": 1103008,
+          "bytes": 28,
+          "capacity": 96,
+          "name": "entries",
+          "resource_offset": 2172,
+          "sha256": "3beb5f13509391ec8eb379ea7ca3a5d1ee5bf2a3042b2b7c4bed3712a5e78a1f"
+        }
+      ]
+    }
+  }
+}

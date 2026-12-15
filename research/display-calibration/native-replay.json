@@ -459,16 +459,24 @@
         "rgb_gain_bytes": 3
       },
       "routing": {
+        "actual_bk4_observed": false,
         "channel_0": "native no-op callbacks",
         "channel_1": "native display register callbacks",
-        "configuration_loaded_by": "native read accessor from five per-slot descriptors",
+        "configuration_loaded_by": "native BK4 accessor using five per-slot descriptor IDs",
         "evf_isolation_confirmed": false,
-        "lcd_slot_confirmed": false,
-        "source": "per-slot runtime configuration"
+        "logical_evf_slots": [
+          2,
+          4
+        ],
+        "logical_panel_slot": 0,
+        "physical_channel_isolation": false,
+        "slot_1_lcd_identity_established": false,
+        "software_logical_panel_slot_confirmed": true,
+        "source": "per-slot native BK4 runtime configuration"
       },
       "schema": "a7cr-display-correspondence/1",
       "unresolved": [
-        "A7CR LCD slot identity and runtime channel aliases; the five configuration values are not captured in these CP/AP images",
+        "actual body BK4 channel values and physical output binding; the five configuration values are not captured in these CP/AP images",
         "global photo/movie/playback/menu/power-transition coverage",
         "on-camera baseline capture, lifetime and frame-boundary publication",
         "native transfer domain versus desktop sRGB preview",
@@ -579,16 +587,24 @@
         "rgb_gain_bytes": 3
       },
       "routing": {
+        "actual_bk4_observed": false,
         "channel_0": "native no-op callbacks",
         "channel_1": "native display register callbacks",
-        "configuration_loaded_by": "native read accessor from five per-slot descriptors",
+        "configuration_loaded_by": "native BK4 accessor using five per-slot descriptor IDs",
         "evf_isolation_confirmed": false,
-        "lcd_slot_confirmed": false,
-        "source": "per-slot runtime configuration"
+        "logical_evf_slots": [
+          2,
+          4
+        ],
+        "logical_panel_slot": 0,
+        "physical_channel_isolation": false,
+        "slot_1_lcd_identity_established": false,
+        "software_logical_panel_slot_confirmed": true,
+        "source": "per-slot native BK4 runtime configuration"
       },
       "schema": "a7cr-display-correspondence/1",
       "unresolved": [
-        "A7CR LCD slot identity and runtime channel aliases; the five configuration values are not captured in these CP/AP images",
+        "actual body BK4 channel values and physical output binding; the five configuration values are not captured in these CP/AP images",
         "global photo/movie/playback/menu/power-transition coverage",
         "on-camera baseline capture, lifetime and frame-boundary publication",
         "native transfer domain versus desktop sRGB preview",
@@ -625,6 +641,8 @@
   "hardware_acceptance": "pending",
   "inputs_modified": false,
   "lcd_identity_established": false,
+  "lcd_identity_scope": "physical output binding; software logical panel slot is separately confirmed",
+  "logical_panel_slot": 0,
   "original_instruction_replay_passed": true,
   "parameter_mapping": "native-code-domain experimental mapping; not desktop preview equivalence",
   "python_version": "3.12.15",
@@ -1884,12 +1902,13 @@
     }
   },
   "schema": "a7cr-display-native-research-verification/1",
+  "software_logical_panel_slot_confirmed": true,
   "source_sha256": {
     "display_studio/color.py": "e1adc588e27907aa48660fa5d7d22997f02e36bd1a171a4d3fde5a2b3d41207f",
     "tools/display_calibration/__init__.py": "53858b1a5c82a3dd41af2d32697d3da8b95db6cec8f07f3a427f87d689b1e5b0",
-    "tools/display_calibration/evidence.py": "6c554db0f197123c67e7bd0b12de74ba7ecf681fecd3ffd3e8d3a13d3db6288f",
+    "tools/display_calibration/evidence.py": "cf8723fdd8807b2380df3f8a40e249899544ca0a41963f283a58979b59ffe9c4",
     "tools/display_calibration/native.py": "237adc3b5ce668693d1f3d98b4a8dac4b87ed1af60ee7a234ab66b8aa7328421",
     "tools/display_calibration/native_replay.py": "40066c352d7998bcfa99203d8a8bfc2c6ba5da2892843bd059224762ab54c5c2",
-    "tools/display_calibration/verify_native.py": "9591b6cf24e634ea257cec275384217a195bb9f49154e27c7bdf29cda3c7b190"
+    "tools/display_calibration/verify_native.py": "f2cc23c42677433a2bb57a175fb4de9187b910110ee08b8003e7866d0122ccbe"
   }
 }

@@ -48,6 +48,8 @@ def verify(cp253, ap253, cp270, ap270):
                 relative_parameters=parameters, baseline=baseline.to_dict(), adjusted=adjusted.to_dict(),
                 replays=replays, camera_io=False, inputs_modified=False,
                 firmware_adapter_installed=False, lcd_identity_established=False,
+                lcd_identity_scope='physical output binding; software logical panel slot is separately confirmed',
+                software_logical_panel_slot_confirmed=True, logical_panel_slot=0,
                 hardware_acceptance='pending')
 
 

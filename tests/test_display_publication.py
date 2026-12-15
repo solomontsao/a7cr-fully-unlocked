@@ -11,8 +11,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from publish_display_studio import (_same_numbers, checked_junit, checked_source_snapshot,
                                     json_member, safe_members, verify_frozen, verify_tested_asset,
-                                    verify_measurement_report)
-from display_studio_release import REQUIRED_GUI_CHECKS, VERSION
+                                    verify_measurement_report, verify_native_frozen)
+from display_studio_release import REQUIRED_GUI_CHECKS, REQUIRED_NATIVE_CHECKS, VERSION, checked_research_cases
 
 
 def archive(entries):
@@ -142,3 +142,78 @@ def test_publication_rejects_new_source_files_or_unbound_notes(monkeypatch):
     frozen['display_studio/unreviewed.py'] = dict(frozen[name])
     with pytest.raises(ValueError):
         checked_source_snapshot({name: 'b'*40})
+
+
+def native_record():
+    commit, record = frozen_record()
+    record.update(native_checks={key: True for key in REQUIRED_NATIVE_CHECKS},
+                  independently_rebuilt=True, restored_cp_byte_exact=True,
+                  actual_camera_accuracy_verified=False)
+    return commit, record
+
+
+@pytest.mark.parametrize('key,value', [('independently_rebuilt', False),
+    ('restored_cp_byte_exact', False), ('actual_camera_accuracy_verified', True),
+    ('frozen', False), ('qt_platform', 'offscreen'), ('hardware_acceptance', 'passed')])
+def test_native_candidate_claim_requires_real_frozen_export_and_restoration(key, value):
+    commit, record = native_record()
+    verify_native_frozen(record, 'Windows-x64', commit)
+    record[key] = value
+    with pytest.raises(ValueError):
+        verify_native_frozen(record, 'Windows-x64', commit)
+
+
+def test_preview_checks_cannot_replace_native_candidate_checks():
+    commit, record = native_record()
+    record['native_checks'] = record['gui_checks']
+    with pytest.raises(ValueError):
+        verify_native_frozen(record, 'Windows-x64', commit)
+
+
+def test_logical_routing_evidence_keeps_physical_acceptance_separate():
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root/'research/display-calibration/logical-routing.json').read_bytes())
+    for name, expected in report['source_file_sha256'].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest() == expected
+    assert report['software_logical_panel_slot_established'] is True
+    assert report['physical_channel_isolation_established'] is False
+    assert report['camera_io'] is False
+    assert report['hardware_acceptance'] == 'pending'
+
+
+def test_consumer_replay_evidence_is_bound_to_executed_sources():
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root/'research/display-calibration/consumer-replay.json').read_bytes())
+    for name, expected in report['source_sha256'].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest() == expected
+    assert report['camera_io'] is False
+    assert report['hardware_acceptance'] == 'pending'
+
+
+def test_independent_consumer_review_is_bound_to_its_source_snapshot():
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root/'research/display-calibration/consumer-audit.json').read_bytes())
+    for name, expected in report['source_file_sha256'].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest() == expected
+    assert report['camera_io'] is False
+    assert report['hardware_acceptance'] == 'pending'
+
+
+@pytest.mark.parametrize('group', ['audit', 'replay'])
+def test_research_publication_rejects_missing_or_substituted_actual_cases(group):
+    import xml.etree.ElementTree as ET
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root/'research/display-calibration/ci-test-cases.json').read_bytes())
+    cases = manifest['groups'][group]['cases']
+    suite = ET.Element('testsuite')
+    for case in cases:
+        ET.SubElement(suite, 'testcase', classname='tests.research.'+case['module'], name=case['name'])
+    checked_research_cases(ET.tostring(suite), group)
+    removed = suite[-1]
+    suite.remove(removed)
+    with pytest.raises(ValueError):
+        checked_research_cases(ET.tostring(suite), group)
+    removed.set('name', 'unrelated_case_with_same_total_count')
+    suite.append(removed)
+    with pytest.raises(ValueError):
+        checked_research_cases(ET.tostring(suite), group)

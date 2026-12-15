@@ -9,10 +9,10 @@ import subprocess
 import tempfile
 import time
 from display_studio_release import APP_NAME, VERSION, digest, require, save, snapshot
-from verify_display_studio_package import run_frozen, windows_identity
+from verify_display_studio_package import run_frozen, run_native_frozen, windows_identity
 
 
-def verify_install(setup, portable, output, *, source_commit):
+def verify_install(setup, portable, output, *, source_commit, fixtures):
     import winreg
     output = Path(output); output.mkdir(parents=True, exist_ok=False)
     tested_installer = {'bytes': Path(setup).stat().st_size, 'sha256': digest(setup)}
@@ -74,6 +74,8 @@ def verify_install(setup, portable, output, *, source_commit):
             'A second installation replaced existing ownership records or files')
     frozen = run_frozen(installed / (APP_NAME + '.exe'), output / 'installed-frozen',
                         platform_name='Windows-x64', source_commit=source_commit)
+    native = run_native_frozen(installed/(APP_NAME+'.exe'), output/'installed-native',
+                               fixtures=fixtures, platform_name='Windows-x64', source_commit=source_commit)
     note = installed / 'user-created-project.a7crdisplay'
     note.write_text('Synthetic uninstall preservation marker; not a project.\n', encoding='utf-8')
     note_sha = digest(note); before = snapshot(installed)
@@ -99,6 +101,7 @@ def verify_install(setup, portable, output, *, source_commit):
               'tested_installer': tested_installer,
               'setup_identity': setup_identity, 'installed_file_count': len(expected), 'installed_payload_byte_exact': True,
               'installed_frozen_workflow': frozen, 'existing_destination_rejected': True,
+              'installed_native_candidate_workflow': native,
               'registered_installation_elsewhere_rejected': True, 'existing_installation_records_preserved': True,
               'user_file_preserved': True, 'registry_and_shortcuts_removed': True,
               'actual_uninstaller_process_waited': True, 'uninstaller_sha256': uninstaller_sha,

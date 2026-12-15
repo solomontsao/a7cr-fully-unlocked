@@ -19,7 +19,8 @@ from display_studio_release import *
 
 
 def check_dependencies():
-    for filename in ('requirements-bin-studio.txt', 'requirements-bin-studio-build.txt'):
+    for filename in ('requirements-bin-studio.txt', 'requirements-bin-studio-build.txt',
+                     'requirements-display-fixtures.txt', 'requirements-display-research.txt'):
         for line in (ROOT / filename).read_text().splitlines():
             line = line.strip()
             if not line or line.startswith(('#', '-r')):
@@ -51,13 +52,15 @@ def write_spec(scratch, resources, icon, is_mac):
     spec = f'''from PyInstaller.utils.hooks import collect_data_files
 
 datas = collect_data_files('display_studio')
+datas += collect_data_files('tools.display_calibration')
 datas += [({str(resources / 'build-info.json')!r}, 'display_studio'),
           ({str(resources / 'licenses')!r}, 'licenses'),
           ({str(resources / 'docs')!r}, 'docs')]
 a = Analysis([{str(ROOT / 'scripts/display_studio_entry.py')!r}], pathex=[{str(ROOT)!r}],
              binaries=[], datas=datas, hiddenimports=[], hookspath=[],
              excludes=['tkinter', 'PyQt5', 'PyQt6', 'PySide2', 'PySide6.QtQml',
-                       'PySide6.QtQuick', 'PySide6.QtWebEngineCore'], noarchive=False)
+                       'PySide6.QtQuick', 'PySide6.QtWebEngineCore', 'unicorn',
+                       'capstone', 'elftools', 'ziglang', 'Cryptodome'], noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name={name!r},
           debug=False, bootloader_ignore_signals=False, strip=False, upx=False,
@@ -70,7 +73,7 @@ coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name={name!r})
         spec += f'''app = BUNDLE(coll, name={name + '.app'!r}, icon={str(icon)!r},
              bundle_identifier='local.a7cr.displaystudio',
              info_plist={{'CFBundleShortVersionString': {MAC_SHORT_VERSION!r}, 'CFBundleVersion': {MAC_BUILD_VERSION!r},
-                          'A7CRDisplayStudioVersion': {VERSION!r}, 'LSMinimumSystemVersion': '14.0',
+                          'A7CRDisplayStudioVersion': {VERSION!r}, 'LSMinimumSystemVersion': {MAC_MINIMUM_VERSION!r},
                           'NSHighResolutionCapable': True,
                           'LSApplicationCategoryType': 'public.app-category.photography'}})
 '''
@@ -105,10 +108,12 @@ def build(args):
     sys.path.insert(0, str(ROOT))
     from display_studio import __version__
     require(__version__ == VERSION, 'Build and application versions differ')
+    fixture_before = native_fixtures(args.firmware_fixtures)
     commit, dirty = source_identity(args.allow_dirty)
     source_before = source_manifest()
     out = Path(args.output).resolve(); out.mkdir(parents=True, exist_ok=False)
     evidence = out / 'validation'; evidence.mkdir()
+    save(evidence/'native-fixtures.json', fixture_before)
     scratch = out / 'scratch'; scratch.mkdir()
     resources = scratch / 'resources'; resources.mkdir()
     license_report = distribution_licenses(resources / 'licenses')
@@ -133,6 +138,24 @@ def build(args):
     tests = command([sys.executable, '-m', 'pytest', '-q', *test_files, '--junitxml', evidence / 'pytest.xml'],
                     evidence, 'tests', timeout=1800, env=test_env)
     test_result = junit_result(evidence / 'pytest.xml', expected_test_files=test_files)
+    research_env = dict(test_env, A7CR_DISPLAY_CP270=str(Path(args.firmware_fixtures).resolve()/'cpapp-b.bin'),
+                        A7CR_DISPLAY_AP270=str(Path(args.firmware_fixtures).resolve()/'appFw.so'))
+    for name in ('A7CR_DISPLAY_CP253', 'A7CR_DISPLAY_AP253'):
+        research_env.pop(name, None)
+    command([sys.executable, '-m', 'pytest', '-q', 'tests/research/test_display_consumer_audit.py',
+             '-k', '270 or every_existing', '--junitxml', evidence/'consumer-audit.xml'],
+            evidence, 'consumer-audit', timeout=300, env=research_env)
+    consumer_audit = junit_result(evidence/'consumer-audit.xml')
+    require(consumer_audit['tests'] == 4, 'Incomplete independent 2.70 consumer audit')
+    checked_research_cases((evidence/'consumer-audit.xml').read_bytes(), 'audit')
+    consumer_files = ['tests/research/test_display_consumer.py',
+                      'tests/research/test_display_consumer_controls.py']
+    command([sys.executable, '-m', 'pytest', '-q', *consumer_files,
+             '-k', '270', '--junitxml', evidence/'consumer-replay.xml'],
+            evidence, 'consumer-replay', timeout=300, env=research_env)
+    consumer_replay = junit_result(evidence/'consumer-replay.xml')
+    require(consumer_replay['tests'] == 62, 'Complete 2.70 consumer replay and independent controls are required')
+    checked_research_cases((evidence/'consumer-replay.xml').read_bytes(), 'replay')
     require(source_manifest() == source_before, 'Source changed while source tests were running')
     pytest_summary = next((line for line in reversed(tests.stdout.decode('utf-8', errors='replace').splitlines())
                            if ' passed' in line), '')
@@ -158,7 +181,7 @@ def build(args):
     else:
         save(app / 'PACKAGE-MANIFEST.json', snapshot(app))
     from verify_display_studio_package import verify
-    verified = verify(app, evidence / 'package', source_commit=commit, dmg=dmg)
+    verified = verify(app, evidence / 'package', source_commit=commit, fixtures=args.firmware_fixtures, dmg=dmg)
     installer_report = None
     if not is_mac:
         portable = dist / (prefix + '-portable.zip')
@@ -172,21 +195,31 @@ def build(args):
                  ROOT / 'scripts/display_studio_installer.nsi'], evidence, 'nsis', timeout=900)
         require(pe_machine(setup) in (0x14c, 0x8664), 'Installer is not a Windows executable')
         from verify_display_studio_install import verify_install
-        installer_report = verify_install(setup, app, evidence / 'installer', source_commit=commit)
+        installer_report = verify_install(setup, app, evidence / 'installer', source_commit=commit,
+                                          fixtures=args.firmware_fixtures)
     tree = source_manifest()
+    require(native_fixtures(args.firmware_fixtures) == fixture_before,
+            'Native verification input files changed during the build')
     require(tree == source_before, 'Source changed during frozen build/package verification')
     final_commit, final_dirty = source_identity(args.allow_dirty)
     require((final_commit, final_dirty) == (commit, dirty), 'Git source identity changed during build')
     provenance = {**info, 'source_tree': tree, 'test_files': test_files, 'tests': test_result,
+                  'consumer_audit': consumer_audit, 'consumer_audit_scope': 'exact 2.70 CP/AP only',
+                  'consumer_replay': consumer_replay, 'consumer_replay_files': consumer_files,
                   'pytest_summary': pytest_summary, 'source_stable': True,
                   'source_test_scope_verified': True, 'external_pytest_plugins_disabled': True,
                   'camera_io': False, 'hardware_acceptance': 'pending'}
     save(evidence / 'provenance.json', provenance)
     save(evidence / 'result.json', {'ok': True, **info, 'tests': test_result, 'pytest_summary': pytest_summary,
+         'consumer_audit': consumer_audit, 'consumer_audit_scope': 'exact 2.70 CP/AP only',
+         'consumer_replay': consumer_replay, 'consumer_replay_files': consumer_files,
          'package_verification': verified, 'installer_verification': installer_report,
          'camera_io': False, 'hardware_acceptance': 'pending'})
     zip_files(dist / f'A7CR-Display-Studio-{VERSION}-source.zip',
               [(ROOT / name, 'A7CR-Display-Studio-source/' + name) for name in tree])
+    zip_files(dist / f'A7CR-Display-Studio-{VERSION}-inputs-2.70.zip',
+              [(Path(args.firmware_fixtures)/name, 'A7CR-display-inputs-2.70/'+name)
+               for name in ('cpapp-b.bin', 'appFw.so', 'fixtures.json')])
     zip_files(dist / (prefix + '-validation.zip'),
               [(p, p.relative_to(evidence).as_posix()) for p in evidence.rglob('*') if p.is_file()])
     shutil.copyfile(docs / 'DISPLAY-STUDIO.zh-CN.txt', dist / 'DISPLAY-STUDIO-USAGE.zh-CN.txt')
@@ -200,5 +233,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--makensis', type=Path)
+    parser.add_argument('--firmware-fixtures', type=Path, required=True,
+                        help='Exact read-only CP/AP inputs prepared by fetch_display_studio_fixtures.py')
     parser.add_argument('--allow-dirty', action='store_true', help='Local development only; never publish this evidence')
     build(parser.parse_args())

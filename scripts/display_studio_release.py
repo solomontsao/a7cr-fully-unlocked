@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 import subprocess
+import xml.etree.ElementTree as ET
 
 from bin_studio_release import (
     ROOT, command, digest, distribution_licenses as _licenses, junit_result,
@@ -15,6 +17,7 @@ VERSION = '1.0.0-rc1'
 WINDOWS_VERSION = (1, 0, 0, 1)
 MAC_SHORT_VERSION = '1.0.0'
 MAC_BUILD_VERSION = '1.0.1'
+MAC_MINIMUM_VERSION = '14.4'
 APP_NAME = 'A7CR Display Studio'
 BUNDLE_ID = 'local.a7cr.displaystudio'
 TAG = 'display-studio-v' + VERSION
@@ -28,21 +31,35 @@ REQUIRED_GUI_CHECKS = {
     'existing_output_preserved', 'offline_scope_visible', 'screenshot_saved',
     'firmware_identity_panel_readonly',
 }
+REQUIRED_NATIVE_CHECKS = {
+    'window_created', 'firmware_pair_verified', 'candidate_exported_via_gui',
+    'candidate_inputs_preserved', 'candidate_report_bound', 'project_parameters_preserved',
+    'restored_via_gui', 'restored_cp_byte_exact', 'existing_outputs_preserved',
+    'corrupt_candidate_rejected', 'research_scope_visible', 'screenshot_saved',
+}
 
 
 def included_source(name):
     return (
         name.startswith(('display_studio/', 'tools/display_calibration/', 'licenses/bin-studio/'))
+        or name.startswith(('engine/vendor/fwtool/archive/', 'engine/vendor/fwtool/io/',
+                            'engine/vendor/fwtool/util/', 'engine/vendor/fwtool/lz77/'))
         or name.startswith(('tests/test_display_', 'tests/research/test_display_')) and name.endswith('.py')
         or name.startswith('scripts/') and 'display_studio' in Path(name).name
         or name.startswith(('docs/DISPLAY-STUDIO', 'docs/examples/display/'))
         or name.startswith('research/display-calibration/')
         or name in {
             'requirements-bin-studio.txt', 'requirements-bin-studio-build.txt',
+            'requirements-display-fixtures.txt',
             '.github/workflows/display-studio.yml', '.github/workflows/publish-display-studio.yml',
             'scripts/bin_studio_release.py', 'scripts/fetch_bin_studio_inputs.py',
             'bin_studio/LICENSE.txt', 'tests/conftest.py', 'tests/__init__.py',
             'tools/__init__.py', 'requirements-display-research.txt', 'LICENSE', '.gitignore',
+            'research/sd-lut/2.70/cp_components.json',
+            'scripts/extract_sd_firmware.py', 'scripts/audit_firmware_270.py',
+            'engine/firmware.py', 'engine/vendor/fwtool/__init__.py',
+            'assets/sony-original-public.pem', 'assets/updater-research-pub.pem',
+            'licenses/LICENSE.GPL3', 'licenses/NOTICE.txt', 'licenses/pycryptodomex/LICENSE.rst',
         }
     )
 
@@ -50,6 +67,25 @@ def included_source(name):
 def source_test_files(paths):
     return sorted(name for name in paths if name.startswith('tests/test_display_')
                   and name.endswith('.py'))
+
+
+def checked_research_cases(raw, group):
+    """Require every collected case from this fixed release, not just a count."""
+    pinned = json.loads((ROOT/'research/display-calibration/ci-test-cases.json').read_bytes())
+    require(pinned.get('schema') == 'a7cr-display-fixed-ci-cases/1' and pinned.get('firmware') == '2.70'
+            and group in ('audit', 'replay'), 'Invalid research case manifest')
+    expected = pinned['groups'][group]['cases']
+    root = ET.fromstring(raw)
+    actual = []
+    for case in root.iter('testcase'):
+        module, name = case.get('classname', ''), case.get('name', '')
+        stem = module.rsplit('.', 1)[-1]
+        require(module in (stem, 'tests.'+stem, 'tests.research.'+stem), 'Unexpected research test module identity')
+        actual.append({'module': stem, 'name': name})
+    actual.sort(key=lambda row: (row['module'], row['name']))
+    require(len(expected) == {'audit': 4, 'replay': 62}[group] and actual == expected,
+            'Research case identities differ from the complete fixed collection')
+    return actual
 
 
 def source_manifest():
@@ -72,6 +108,29 @@ def distribution_licenses(destination):
     (Path(destination)/'A7CR-Display-Studio-LICENSE.txt').write_bytes(
         (ROOT/'display_studio/LICENSE.txt').read_bytes())
     return result
+
+
+def native_fixtures(directory):
+    from display_studio.project import strict_json_loads
+    from tools.display_calibration.evidence import inspect_firmware
+    directory = Path(directory)
+    cp, ap = directory/'cpapp-b.bin', directory/'appFw.so'
+    require(all(path.is_file() and not path.is_symlink() for path in (cp, ap)),
+            'Exact regular CP/AP inputs are required for native candidate verification')
+    identity = inspect_firmware(cp.read_bytes(), ap.read_bytes())
+    require(identity['firmware'] == '2.70', 'The packaged application acceptance fixture is firmware 2.70')
+    report = strict_json_loads((directory/'fixtures.json').read_bytes())
+    require(report.get('schema') == 'a7cr-display-native-build-fixtures/1'
+            and report.get('firmware') == '2.70' and report.get('signature_and_container_verified') is True
+            and report.get('source_modified') is False and report.get('camera_io') is False
+            and report.get('hardware_acceptance') == 'pending'
+            and report.get('source_url') == 'https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/BODYDATA.DAT'
+            and report.get('dat_bytes') == 1140252120
+            and report.get('dat_sha256') == '08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f'
+            and report.get('plaintext_sha256') == 'd182adb77a04beb534555fe650e9c70ce6b5e6f4a63f271b8f8b5064f7be4e34'
+            and report.get('files') == {p.name: {'bytes': p.stat().st_size, 'sha256': digest(p)} for p in (cp, ap)},
+            'Native verification fixture provenance differs')
+    return report
 
 
 def windows_version_resource():

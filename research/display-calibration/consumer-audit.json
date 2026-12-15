@@ -1,0 +1,1361 @@
+{
+  "accepted_for_implemented_offline_software_scope": true,
+  "camera_io": false,
+  "candidate_parameters": {
+    "contrast": 0.1,
+    "gamma_relative": 1.08,
+    "hue_degrees": 2,
+    "rgb_gain": [
+      0.9,
+      0.93,
+      0.87
+    ],
+    "saturation": 0.94,
+    "temperature_mired": 12.5,
+    "tint_duv": -0.002
+  },
+  "candidates": {
+    "2.53": {
+      "candidate_cp_sha256": "6e4740b2397942a6374fde494add8c1427fa8ae4d85d54496adf1135c6dd31bf",
+      "config_sha256": "be9a20cf184cfe1fcc0fa84e4c70af1643128100b3fc211f79a146733bcb85fd",
+      "consumer": {
+        "abi_sha256": "c420cb0490588006f14e756325e0f517d5adcb4da62989042638f26ba92305d2",
+        "entries": {
+          "dc_gamma": 12777568,
+          "dc_gamma_entry": 12777932,
+          "dc_matrix": 12776956,
+          "dc_matrix_entry": 12777920,
+          "dc_restore": 12776848,
+          "dc_rgb": 12777740,
+          "dc_rgb_entry": 12777940
+        },
+        "resource_sha256": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266",
+        "source_sha256": {
+          "consumer.c": "8df58a2ac58621f5675aa78ac475c1a8f9db6a0d5879ab113329b2baaba5994d",
+          "consumer_entries.S": "d39e9b220f9c9fd56c8ca61efae1f85fde7aa4898141f7a3401c9c6bba469632"
+        },
+        "variant": "2.53"
+      },
+      "cp_bytes": 18085024,
+      "existing_270_runtime_preservation": null,
+      "modifications": [
+        {
+          "after_sha256": "be9a20cf184cfe1fcc0fa84e4c70af1643128100b3fc211f79a146733bcb85fd",
+          "before_sha256": "e71721e2c1418bf00a46998846ddaefed9c954ac4f1c4d0f12b26be8c8ea3a68",
+          "bytes": 4176,
+          "component": "immutable_config",
+          "file_offset": 12288
+        },
+        {
+          "after_sha256": "3f342b9f2b5df3128afc1672158849ec422a064e1a6d31d4da1d12767d5870e9",
+          "before_sha256": "081f3b27e30503c37473c293e8356c67d787314d8c51ea6a88c0b068e91a7b80",
+          "bytes": 4,
+          "component": "call_matrix",
+          "file_offset": 4527528
+        },
+        {
+          "after_sha256": "6141773eb3eea86e4f0719e9c144e81a5b2b58a6e56433daf2b464eb28874111",
+          "before_sha256": "f9d9b1a09f1ba0bbe7d40bd5e64ae0a01f88c6cff9e9270ac420a0615eac108b",
+          "bytes": 4,
+          "component": "call_gamma",
+          "file_offset": 4527536
+        },
+        {
+          "after_sha256": "311f3f233dd9c6cc6e0cdeeec24344b9100c08c5041410a5b21521d603bcaced",
+          "before_sha256": "f6481efbebcaa6406ec407a2b3165eaf6f8bde761ed59e611fd2d2ffca624978",
+          "bytes": 4,
+          "component": "call_gain_refresh_main",
+          "file_offset": 4527860
+        },
+        {
+          "after_sha256": "2abdeb199cfe00bcd9c8082819c6c15770c658bce554cf9c44f9bd10dc986c43",
+          "before_sha256": "604557768a235dd0103c20206578ed2977fae86a6edd03b21a8cfaf39ad96fad",
+          "bytes": 4,
+          "component": "call_gain_refresh_a",
+          "file_offset": 11376492
+        },
+        {
+          "after_sha256": "f49c898937a529b9f89981853018985481e05a9cd8064f92c39977657fd7ddd9",
+          "before_sha256": "5eb6590cd6a18cfc506f63fc75588fb5d3488fd96e8c1b94d943e43c3c18db5b",
+          "bytes": 4,
+          "component": "call_gain_refresh_b",
+          "file_offset": 11376666
+        },
+        {
+          "after_sha256": "6edd00af0d693e1424e6508f0c2edf3bfae0bd6333a6083ba904cc9292382a25",
+          "before_sha256": "03e0700f9eacffc63b62ee79ff1d0312818439f263b4f6055232657ef3973e5f",
+          "bytes": 4,
+          "component": "call_gain_refresh_c",
+          "file_offset": 11378290
+        },
+        {
+          "after_sha256": "c94a0fbecc6d3d89f2b9c105f2be27734279ea656e977666c2f848d15260e074",
+          "before_sha256": "a805fd6f7ad225e289321ba6e2b079e92c3accc1675a7ba6626101da38f727f2",
+          "bytes": 1100,
+          "component": "consumer_module",
+          "file_offset": 11695504
+        }
+      ],
+      "restoration_sha256": "391f79b712c1e722373cf677e81bf77e89499a37ed9a9ea1f00976ff3f394be7",
+      "source_ap_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "source_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c"
+    },
+    "2.70": {
+      "candidate_cp_sha256": "176d3acdc116c90e1a02431ae18a148881a94884ac647ff1f0a8a2036da76472",
+      "config_sha256": "be9a20cf184cfe1fcc0fa84e4c70af1643128100b3fc211f79a146733bcb85fd",
+      "consumer": {
+        "abi_sha256": "c420cb0490588006f14e756325e0f517d5adcb4da62989042638f26ba92305d2",
+        "entries": {
+          "dc_gamma": 12776416,
+          "dc_gamma_entry": 1103020,
+          "dc_matrix": 12778732,
+          "dc_matrix_entry": 1103008,
+          "dc_restore": 1203766,
+          "dc_rgb": 1203456,
+          "dc_rgb_entry": 1103028
+        },
+        "resource_sha256": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266",
+        "source_sha256": {
+          "consumer.c": "8df58a2ac58621f5675aa78ac475c1a8f9db6a0d5879ab113329b2baaba5994d",
+          "consumer_entries.S": "d39e9b220f9c9fd56c8ca61efae1f85fde7aa4898141f7a3401c9c6bba469632"
+        },
+        "variant": "2.70"
+      },
+      "cp_bytes": 18085024,
+      "existing_270_runtime_preservation": {
+        "all_bytes_preserved": true,
+        "allocation": "fixed unused tails; older broad capacity reservations are not disjoint",
+        "code_components": 16,
+        "fragments": 129,
+        "manifest_sha256": "6ebda04cd4988de31ad160436a8935d01a9969b3d9c5cd96bb10e32b8c406cec"
+      },
+      "modifications": [
+        {
+          "after_sha256": "be9a20cf184cfe1fcc0fa84e4c70af1643128100b3fc211f79a146733bcb85fd",
+          "before_sha256": "e71721e2c1418bf00a46998846ddaefed9c954ac4f1c4d0f12b26be8c8ea3a68",
+          "bytes": 4176,
+          "component": "immutable_config",
+          "file_offset": 12288
+        },
+        {
+          "after_sha256": "3beb5f13509391ec8eb379ea7ca3a5d1ee5bf2a3042b2b7c4bed3712a5e78a1f",
+          "before_sha256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "bytes": 28,
+          "component": "consumer_entries",
+          "file_offset": 21664
+        },
+        {
+          "after_sha256": "ffb5c6361c72cdc32c1b6c2cd85a78f95a210ca7a614be9492c9aa404ddb7667",
+          "before_sha256": "8fdfd77a487ef5f16d1536a2d4b96ac87ba01d3550cf7ca287e7aec78377291f",
+          "bytes": 418,
+          "component": "consumer_misc",
+          "file_offset": 122112
+        },
+        {
+          "after_sha256": "91ac8244ab704cd1d80e5d1106166d4587dcd5e64539cd6a2ad99ebd91ec85a5",
+          "before_sha256": "081f3b27e30503c37473c293e8356c67d787314d8c51ea6a88c0b068e91a7b80",
+          "bytes": 4,
+          "component": "call_matrix",
+          "file_offset": 4527528
+        },
+        {
+          "after_sha256": "86dd985f95ac1fc8e3eb56ac2319f115dfa522cbcec1050bf584957379d394f7",
+          "before_sha256": "f9d9b1a09f1ba0bbe7d40bd5e64ae0a01f88c6cff9e9270ac420a0615eac108b",
+          "bytes": 4,
+          "component": "call_gamma",
+          "file_offset": 4527536
+        },
+        {
+          "after_sha256": "9ad9fe0347108bdd9877c7a02504e5017332e5148d70215327a9040c8de90af6",
+          "before_sha256": "f6481efbebcaa6406ec407a2b3165eaf6f8bde761ed59e611fd2d2ffca624978",
+          "bytes": 4,
+          "component": "call_gain_refresh_main",
+          "file_offset": 4527860
+        },
+        {
+          "after_sha256": "7487a114471f5419d40e753c23bb8f38b43d07b3bf0248cdaf265a602006b823",
+          "before_sha256": "604557768a235dd0103c20206578ed2977fae86a6edd03b21a8cfaf39ad96fad",
+          "bytes": 4,
+          "component": "call_gain_refresh_a",
+          "file_offset": 11376492
+        },
+        {
+          "after_sha256": "34339c84ef4ddbea0b1d0d35bfb1e72ea6a7885ee86986c419a9ac7d230e4f16",
+          "before_sha256": "5eb6590cd6a18cfc506f63fc75588fb5d3488fd96e8c1b94d943e43c3c18db5b",
+          "bytes": 4,
+          "component": "call_gain_refresh_b",
+          "file_offset": 11376666
+        },
+        {
+          "after_sha256": "51606b4f89aa9025674f1ee52c945ef2d655396bb0fa147aef590e86c4efa978",
+          "before_sha256": "03e0700f9eacffc63b62ee79ff1d0312818439f263b4f6055232657ef3973e5f",
+          "bytes": 4,
+          "component": "call_gain_refresh_c",
+          "file_offset": 11378290
+        },
+        {
+          "after_sha256": "46821e9a176608747841fc664cd56dd172cc9e3ae98ce29ecf0fcadc34584cee",
+          "before_sha256": "58f218aeb259309eeb545345a8f5c715987967b0ec724806d448394da578d0b0",
+          "bytes": 172,
+          "component": "consumer_gamma",
+          "file_offset": 11695072
+        },
+        {
+          "after_sha256": "e86bb18a6883e53157826a6e386298cfc2f2c78096a5b69f664c78680f5a7ac6",
+          "before_sha256": "ed758b8430549c34d1fc559d3c308f57dddfd26445871422dcd42b998034db9e",
+          "bytes": 482,
+          "component": "consumer_matrix",
+          "file_offset": 11697388
+        }
+      ],
+      "restoration_sha256": "9f596fddf08c8acb506d49311d7c53d0a3365132af014f08d787f6cc07b16286",
+      "source_ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "source_cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+    }
+  },
+  "checks": {
+    "active_then_matrix_overflow_fallback_equals_entire_fresh_original_baseline": true,
+    "all_129_existing_270_fragments_preserved": true,
+    "all_16_existing_270_code_components_preserved": true,
+    "all_four_original_rgb_getter_calls_unchanged": true,
+    "code_native_page_attributes": "RO, executable, shareable Normal cached memory",
+    "config_state_native_page_attributes": "privileged RW, XN, shareable Normal cached memory",
+    "disabled_and_identity_all_six_callers_equal_original": true,
+    "full_cp_exact_restore_and_corruption_rejection": true,
+    "matrix_first_gamma_first_gain_first_handoff_all_four_nonpanel_slots": true,
+    "memory_permission_instructions_changed": false,
+    "new_config_state_code_have_no_boot_writes": true,
+    "original_boot_and_main_mmu_run_on_actual_candidate": true,
+    "packaged_owners_equal_published_component_manifest": true,
+    "per_selected_version_required_fixtures_no_skip": true,
+    "six_normal_upload_callers_executed": true,
+    "two_firmware_candidates_only_change_independently_listed_ranges": true,
+    "whole_4096_byte_register_page_and_native_bookkeeping_equal_original_controls": true
+  },
+  "firmware_installed": false,
+  "hardware_acceptance": "pending",
+  "inputs": {
+    "2.53": {
+      "ap_bytes": 99960744,
+      "ap_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "cp_bytes": 18085024,
+      "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c"
+    },
+    "2.70": {
+      "ap_bytes": 99960744,
+      "ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "cp_bytes": 18085024,
+      "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+    }
+  },
+  "limitations": [
+    "Independent controls use the shared original-instruction replay engine, with separate transition sequences and whole-page/native-state assertions. This is not a second emulator implementation.",
+    "Direct BL inventory does not prove all possible computed control-flow paths.",
+    "Startup locks, hardware preparation and cache/TLB effects are modeled boundaries; page tables are constructed by original native instructions.",
+    "Live channel/active/factory inputs are synthetic and MMIO is RAM. Actual BK4 values, a full scheduler and cross-core timing are not captured.",
+    "The local 131 tests cover both versions. The 66-test 2.70 selection is a local CI rehearsal and not a remote native CI pass.",
+    "No physical panel/EVF/HDMI separation, same-frame latch, camera readback, colour measurement or installation is established."
+  ],
+  "native_mac_windows_ci_acceptance": "pending",
+  "physical_output_isolation_verified": false,
+  "preview_equivalence_verified": false,
+  "resource_reproduction": {
+    "both_variants_rebuilt": true,
+    "bytes": 2200,
+    "compiler": {
+      "flags": [
+        "cc",
+        "-target",
+        "thumb-freestanding-eabi",
+        "-mcpu=cortex_a9",
+        "-mthumb",
+        "-mfloat-abi=soft",
+        "-mfpu=none",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-Oz",
+        "-g",
+        "-fno-lto",
+        "-fno-pic",
+        "-fno-pie",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdlib",
+        "-Wl,--no-undefined",
+        "-Wl,--build-id=none",
+        "-Wl,--no-gc-sections",
+        "-Wl,--entry=dc_matrix_entry",
+        "-ffunction-sections"
+      ],
+      "name": "Zig",
+      "version": "0.13.0"
+    },
+    "independent_toolchain_implementation": false,
+    "manifest_byte_semantics_identical": true,
+    "sha256": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266"
+  },
+  "reviewer": "format_270_audit",
+  "schema": "a7cr-display-independent-consumer-audit/2",
+  "scope": "fixed-source candidate ranges, original startup/MMU and display upload callers, full original-image controls and exact file reversal",
+  "source_binding": "per-file SHA-256 of the tested working source; no claim that prior HEAD includes these files",
+  "source_file_sha256": {
+    "display_studio/color.py": "e1adc588e27907aa48660fa5d7d22997f02e36bd1a171a4d3fde5a2b3d41207f",
+    "research/sd-lut/2.70/cp_components.json": "15700383576432b75202f8b57b44431f0bf0b16ade1d00e8f56f0c6b13bc8d3c",
+    "tests/research/test_display_consumer.py": "4d12de2a3ac619ab0aba1aac2c70adb88a7562dcb922d5a580f6247a858fe968",
+    "tests/research/test_display_consumer_audit.py": "2f959fa29d715780958b57cff39b7cf638f925611e68f306416d53e7a3d597ef",
+    "tests/research/test_display_consumer_controls.py": "3faf26b5fb15b332198dab7ccf6fe7e2dadf597d75cbe9da01ca3ca9c7bd0b16",
+    "tests/test_display_runtime.py": "fd897790c959f038cbfec3c3f7f55205678cd8a4a720747fb42e61abd9180571",
+    "tools/display_calibration/__init__.py": "53858b1a5c82a3dd41af2d32697d3da8b95db6cec8f07f3a427f87d689b1e5b0",
+    "tools/display_calibration/build_consumer.py": "3b482d1fafb4bb20754b9a7a1028ddaeda262cb9687c4541dc61606f6d1b1888",
+    "tools/display_calibration/candidate.py": "d2072fc67c8b0097fe516bb68ef8fd135e186553aae43134a4d504410dcd39de",
+    "tools/display_calibration/config.py": "e14d8d6b0f15cc082c2a834c5dcbd4e96e918ad1323e5bc72c0828f7a43e4d87",
+    "tools/display_calibration/consumer.c": "8df58a2ac58621f5675aa78ac475c1a8f9db6a0d5879ab113329b2baaba5994d",
+    "tools/display_calibration/consumer_entries.S": "d39e9b220f9c9fd56c8ca61efae1f85fde7aa4898141f7a3401c9c6bba469632",
+    "tools/display_calibration/consumer_replay.py": "7143f67e6d4b36a4c0e69ccc6077c4c85fed9d7ba47cd646e2a2672917203cf4",
+    "tools/display_calibration/evidence.py": "cf8723fdd8807b2380df3f8a40e249899544ca0a41963f283a58979b59ffe9c4",
+    "tools/display_calibration/layout.py": "3fef561b15d4f2915176777e7100f00747ef6777566929cda08c6f5ffd8598ff",
+    "tools/display_calibration/native.py": "237adc3b5ce668693d1f3d98b4a8dac4b87ed1af60ee7a234ab66b8aa7328421",
+    "tools/display_calibration/native_replay.py": "40066c352d7998bcfa99203d8a8bfc2c6ba5da2892843bd059224762ab54c5c2",
+    "tools/display_calibration/resources/consumer-thumb-v1.bin": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266",
+    "tools/display_calibration/resources/consumer-thumb-v1.json": "5c0d39f4cfd06ad1695e8674f42ee27eb979fe734e88329f94a20e1bc588700f",
+    "tools/display_calibration/resources/existing-270-owners.json": "6ebda04cd4988de31ad160436a8935d01a9969b3d9c5cd96bb10e32b8c406cec",
+    "tools/display_calibration/routing.py": "4b2eb410ad8270caa20ff545fe68095f3381c968d3821129eb98cb1cef3467e5",
+    "tools/display_calibration/verify_consumer.py": "9ae0fdd742a4db8dba176f4a239645252fbac3acc2236acd252b79384e54e0c1",
+    "tools/display_calibration/verify_native.py": "f2cc23c42677433a2bb57a175fb4de9187b910110ee08b8003e7866d0122ccbe"
+  },
+  "source_snapshot_sha256": "5e575470029c801fa616fe82e2b87b98be26b332624b557817a391d07aa68873",
+  "source_stable_before_after_tests_and_rebuild": true,
+  "test_runs": [
+    {
+      "deselected": 0,
+      "errors": 0,
+      "failed": 0,
+      "file": "consumer-cross-review-junit.xml",
+      "passed": 131,
+      "per_module": {
+        "tests/research/test_display_consumer.py": 94,
+        "tests/research/test_display_consumer_audit.py": 7,
+        "tests/research/test_display_consumer_controls.py": 30
+      },
+      "sha256": "f343c3eab49fa1e74c6cde0c4a2ce883d1128254e13b84126abde5f3eaa0dc09",
+      "skipped": 0,
+      "test_identity_sha256": "fa16051b2511a38e7bc39865e5e44a6d25e0bd4d12ba8f856d70f9a6f67d0af3",
+      "tests": [
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_candidate_only_changes_independently_allowed_ranges_and_exactly_restores[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_candidate_only_changes_independently_allowed_ranges_and_exactly_restores[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_every_existing_270_component_mapping_caller_and_state_fragment_is_preserved",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_original_direct_call_inventory_has_no_omitted_normal_upload_site[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_original_direct_call_inventory_has_no_omitted_normal_upload_site[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_original_boot_preserves_new_data_and_code_and_retains_native_page_permissions[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_original_boot_preserves_new_data_and_code_and_retains_native_page_permissions[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-1-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-1-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-1-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-2-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-2-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-2-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-3-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-3-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-3-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-4-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-4-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[253-4-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_overflow_after_active_panel_restores_then_uses_entire_fresh_original_baseline[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[253-disabled]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[253-identity]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_overflow_after_active_panel_restores_then_uses_entire_fresh_original_baseline[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[270-disabled]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[270-identity]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_complete_feature_reaches_all_actual_upload_call_sites_and_exact_restore[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-0-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-0-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-0-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-0-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-1-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-1-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-1-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-1-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-2-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-2-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-2-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-2-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-3-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-3-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-3-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-3-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-4-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-4-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-4-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[253-4-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_repeated_fresh_inputs_do_not_accumulate_or_change_native_state[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-main-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-main-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-main-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-main-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-a-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-a-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-a-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-a-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-b-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-b-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-b-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-b-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-c-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-c-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-c-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[253-c-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_non_lcd_other_channel_does_not_release_current_panel_channel[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_panel_remap_restores_old_channel_before_native_noop_channel[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_inactive_panel_releases_complete_snapshot_and_passes_native_values[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_late_gamma_does_not_reapply_custom_curve_after_handoff[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_gain_before_complete_native_baseline_is_available_passes_unchanged[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[253-False-parameters0]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[253-True-parameters1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_matrix_overflow_falls_back_to_complete_native_parameters[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_mid_sequence_restore_uses_complete_unmodified_native_snapshot[253]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_complete_feature_reaches_all_actual_upload_call_sites_and_exact_restore[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_repeated_fresh_inputs_do_not_accumulate_or_change_native_state[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_non_lcd_other_channel_does_not_release_current_panel_channel[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_panel_remap_restores_old_channel_before_native_noop_channel[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_inactive_panel_releases_complete_snapshot_and_passes_native_values[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_late_gamma_does_not_reapply_custom_curve_after_handoff[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_gain_before_complete_native_baseline_is_available_passes_unchanged[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[270-False-parameters0]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[270-True-parameters1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_matrix_overflow_falls_back_to_complete_native_parameters[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_mid_sequence_restore_uses_complete_unmodified_native_snapshot[270]",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "deselected": 65,
+      "errors": 0,
+      "failed": 0,
+      "file": "consumer-cross-review-270-selection.xml",
+      "passed": 66,
+      "per_module": {
+        "tests/research/test_display_consumer.py": 47,
+        "tests/research/test_display_consumer_audit.py": 4,
+        "tests/research/test_display_consumer_controls.py": 15
+      },
+      "sha256": "555d22756413e15b9e82c6331345ff86abcf73ec2e54f75aa9b53b7e1036a852",
+      "skipped": 0,
+      "test_identity_sha256": "afb3fdeef27da1873a2f48f7ecfb67ae1031c164e4149ec8739ecf3101657f01",
+      "tests": [
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_candidate_only_changes_independently_allowed_ranges_and_exactly_restores[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_every_existing_270_component_mapping_caller_and_state_fragment_is_preserved",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_original_direct_call_inventory_has_no_omitted_normal_upload_site[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_audit",
+          "name": "test_original_boot_preserves_new_data_and_code_and_retains_native_page_permissions[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-matrix_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-gamma_only]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-gains]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_overflow_after_active_panel_restores_then_uses_entire_fresh_original_baseline[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[270-disabled]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[270-identity]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_complete_feature_reaches_all_actual_upload_call_sites_and_exact_restore[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-main]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-a]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-b]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-c]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_repeated_fresh_inputs_do_not_accumulate_or_change_native_state[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-2]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-3]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-4]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_non_lcd_other_channel_does_not_release_current_panel_channel[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_panel_remap_restores_old_channel_before_native_noop_channel[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_inactive_panel_releases_complete_snapshot_and_passes_native_values[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_late_gamma_does_not_reapply_custom_curve_after_handoff[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_gain_before_complete_native_baseline_is_available_passes_unchanged[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[270-False-parameters0]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[270-True-parameters1]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_matrix_overflow_falls_back_to_complete_native_parameters[270]",
+          "result": "passed"
+        },
+        {
+          "classname": "tests.research.test_display_consumer",
+          "name": "test_mid_sequence_restore_uses_complete_unmodified_native_snapshot[270]",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "tool_versions": {
+    "host": "Darwin arm64",
+    "numpy": "2.5.5",
+    "pyelftools": "0.32",
+    "pytest": "9.2.0",
+    "python": "3.12.15",
+    "unicorn": "2.1.4",
+    "ziglang": "0.13.0"
+  }
+}

@@ -7,14 +7,15 @@ import os
 from pathlib import Path
 import platform
 import plistlib
+import re
 import subprocess
 import sys
 import tempfile
 
 from display_studio_release import (
-    APP_NAME, VERSION, MAC_SHORT_VERSION, MAC_BUILD_VERSION, REQUIRED_GUI_CHECKS,
-    ROOT,
-    command, digest, pe_machine, require, save, snapshot,
+    APP_NAME, VERSION, MAC_SHORT_VERSION, MAC_BUILD_VERSION, MAC_MINIMUM_VERSION, REQUIRED_GUI_CHECKS,
+    ROOT, REQUIRED_NATIVE_CHECKS,
+    command, digest, native_fixtures, pe_machine, require, save, snapshot,
 )
 sys.path.insert(0, str(ROOT))
 from PIL import Image
@@ -22,6 +23,103 @@ from PIL import Image
 MACHO_MAGICS = {b'\xfe\xed\xfa\xce', b'\xce\xfa\xed\xfe', b'\xfe\xed\xfa\xcf',
                 b'\xcf\xfa\xed\xfe', b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca',
                 b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'}
+
+NATIVE_OUTPUT_PATHS = {
+    'project': 'project.a7crdisplay', 'candidate': 'candidate/cpapp-display-research.bin',
+    'restoration': 'candidate/RESTORE.json', 'report': 'candidate/REPORT.json',
+    'restored': 'cpapp-restored.bin',
+}
+
+
+def frozen_environment():
+    environment = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+    for name in ('PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'QT_QPA_PLATFORM',
+                 'QT_PLUGIN_PATH', 'QML2_IMPORT_PATH'):
+        environment.pop(name, None)
+    environment['PATH'] = (os.pathsep.join([
+        os.path.join(os.environ['SystemRoot'], 'System32'), os.environ['SystemRoot']])
+        if sys.platform == 'win32' else '/usr/bin:/bin:/usr/sbin:/sbin')
+    return environment
+
+
+def verify_native_outputs(output, fixtures):
+    """Rebuild from pinned original inputs, then restore actual GUI output independently."""
+    from display_studio.project import Project, strict_json_loads
+    from tools.display_calibration.candidate import build_candidate, restore_candidate
+    output, fixtures = Path(output), Path(fixtures)
+    inputs = native_fixtures(fixtures)
+    project = Project.load(output/NATIVE_OUTPUT_PATHS['project'])
+    cp, ap = (fixtures/name for name in ('cpapp-b.bin', 'appFw.so'))
+    expected = build_candidate(cp.read_bytes(), ap.read_bytes(), project.parameters, enabled=True)
+    actual = (output/NATIVE_OUTPUT_PATHS['candidate']).read_bytes()
+    restoration = strict_json_loads((output/NATIVE_OUTPUT_PATHS['restoration']).read_bytes())
+    report = strict_json_loads((output/NATIVE_OUTPUT_PATHS['report']).read_bytes())
+    require(actual == expected['image'] and restoration == expected['restoration'] and report == expected['report'],
+            'GUI candidate differs from an independent rebuild of the exact project and firmware')
+    restored = restore_candidate(actual, restoration)
+    require(restored == cp.read_bytes() == (output/NATIVE_OUTPUT_PATHS['restored']).read_bytes(),
+            'Candidate restoration is not byte-exact to the pinned original CP')
+    self_report = strict_json_loads((output/'result.native.json').read_bytes())
+    source = {'firmware': '2.70', 'cp': inputs['files']['cpapp-b.bin'], 'ap': inputs['files']['appFw.so']}
+    outputs = {key: {'path': name, 'bytes': (output/name).stat().st_size, 'sha256': digest(output/name)}
+               for key, name in NATIVE_OUTPUT_PATHS.items()}
+    require(self_report.get('inputs') == source and self_report.get('outputs') == outputs
+            and self_report.get('candidate_report') == report and self_report.get('restoration_record') == restoration,
+            'Actual native output identities differ from the self-test record')
+    return dict(inputs=source, outputs=outputs, candidate_report=report,
+                restoration_record=restoration, project=project.to_dict(),
+                independently_rebuilt=True, restored_cp_byte_exact=True,
+                actual_camera_accuracy_verified=False)
+
+
+def run_native_frozen(executable, evidence, *, fixtures, platform_name, source_commit, source_dirty=False):
+    evidence = Path(evidence); evidence.mkdir(parents=True, exist_ok=False)
+    before_inputs = native_fixtures(fixtures)
+    output = evidence/'中文 native output'
+    argv = [executable, '--self-test-native', '--cp', Path(fixtures)/'cpapp-b.bin',
+            '--ap', Path(fixtures)/'appFw.so', '--output', output]
+    environment = frozen_environment()
+    with tempfile.TemporaryDirectory(prefix='display-native-empty-cwd-') as empty:
+        command(argv, evidence, 'frozen-native-self-test', timeout=300, env=environment, cwd=empty)
+        from display_studio.project import strict_json_loads
+        report = strict_json_loads((output/'result.native.json').read_bytes())
+        checks = report.get('native_checks', {})
+        require(report.get('ok') is True and report.get('app_version') == VERSION
+                and report.get('frozen') is True and report.get('camera_io') is False
+                and report.get('hardware_acceptance') == 'pending'
+                and report.get('actual_camera_accuracy_verified') is False
+                and set(checks) == REQUIRED_NATIVE_CHECKS and all(v is True for v in checks.values()),
+                'Frozen native candidate GUI checks are incomplete')
+        require(report.get('qt_platform') == ('cocoa' if platform_name == 'macOS-arm64' else 'windows'),
+                'Native candidate workflow did not exercise the real window-system plugin')
+        identity = report.get('build_info', {})
+        require(identity.get('source_commit') == source_commit and identity.get('source_dirty') is source_dirty
+                and identity.get('platform') == platform_name and identity.get('app_version') == VERSION
+                and identity.get('target_model') == 'ILCE-7CR' and identity.get('target_display') == 'rear-lcd'
+                and identity.get('camera_io') is False and identity.get('research_build') is True,
+                'Native candidate app identity differs')
+        verified = verify_native_outputs(output, fixtures)
+        with Image.open(output/'gui-native.png') as screenshot:
+            screenshot.load()
+            require(screenshot.width >= 900 and screenshot.height >= 500
+                    and len(screenshot.convert('RGB').getcolors(screenshot.width*screenshot.height) or []) > 40,
+                    'Native candidate GUI screenshot is incomplete')
+            dimensions = list(screenshot.size)
+        before = snapshot(output)
+        repeated = subprocess.run(list(map(str, argv)), cwd=empty, env=environment,
+                                  capture_output=True, timeout=90)
+        (evidence/'existing-native-output.stdout.txt').write_bytes(repeated.stdout)
+        (evidence/'existing-native-output.stderr.txt').write_bytes(repeated.stderr)
+        require(repeated.returncode == 2 and snapshot(output) == before,
+                'Native GUI self-test did not preserve existing output')
+    require(native_fixtures(fixtures) == before_inputs, 'Native GUI workflow modified the original inputs')
+    result = dict(ok=True, source_commit=source_commit, native_checks=checks, frozen=True,
+                  build_info=identity, qt_platform=report['qt_platform'], screenshot_dimensions=dimensions,
+                  existing_output_preserved=True, existing_output_exit_code=2,
+                  empty_cwd_and_clean_environment=True, camera_io=False,
+                  hardware_acceptance='pending', **verified)
+    save(evidence/'result.json', result)
+    return result
 
 
 def verify_outputs(output):
@@ -70,13 +168,7 @@ def verify_outputs(output):
 def run_frozen(executable, evidence, *, platform_name, source_commit, source_dirty=False):
     evidence = Path(evidence); evidence.mkdir(parents=True, exist_ok=False)
     output = evidence/'中文 self-test output'
-    environment = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
-    for name in ('PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'QT_QPA_PLATFORM',
-                 'QT_PLUGIN_PATH', 'QML2_IMPORT_PATH'):
-        environment.pop(name, None)
-    environment['PATH'] = (os.pathsep.join([
-        os.path.join(os.environ['SystemRoot'], 'System32'), os.environ['SystemRoot']])
-        if sys.platform == 'win32' else '/usr/bin:/bin:/usr/sbin:/sbin')
+    environment = frozen_environment()
     with tempfile.TemporaryDirectory(prefix='display-studio-empty-cwd-') as empty:
         command([executable, '--self-test', '--output', output], evidence, 'frozen-self-test',
                 timeout=300, env=environment, cwd=empty)
@@ -170,7 +262,7 @@ Microsoft.PowerShell.Utility\ConvertTo-Json -Compress"""
     return report
 
 
-def verify(app, output, *, source_commit, dmg=None):
+def verify(app, output, *, source_commit, fixtures, dmg=None):
     app = Path(app).resolve(); output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     is_mac = sys.platform == 'darwin'
@@ -193,7 +285,8 @@ def verify(app, output, *, source_commit, dmg=None):
         require(plist.get('CFBundleIdentifier') == 'local.a7cr.displaystudio'
                 and plist.get('A7CRDisplayStudioVersion') == VERSION
                 and plist.get('CFBundleShortVersionString') == MAC_SHORT_VERSION
-                and plist.get('CFBundleVersion') == MAC_BUILD_VERSION, 'Bundle identity differs')
+                and plist.get('CFBundleVersion') == MAC_BUILD_VERSION
+                and plist.get('LSMinimumSystemVersion') == MAC_MINIMUM_VERSION, 'Bundle identity differs')
         command(['/usr/bin/codesign', '--verify', '--deep', '--strict', app], output, 'signature-verify')
         signature = command(['/usr/bin/codesign', '--display', '--verbose=4', app], output, 'signature-display')
         require(b'Signature=adhoc' in signature.stderr, 'Expected explicit ad-hoc signature')
@@ -208,6 +301,13 @@ def verify(app, output, *, source_commit, dmg=None):
                 continue
             arches = subprocess.check_output(['/usr/bin/lipo', '-archs', path], text=True).split()
             require(arches == ['arm64'], f'Non-native Mach-O in package: {name}: {arches}')
+            loads = subprocess.check_output(['/usr/bin/otool', '-l', path], text=True)
+            minimums = re.findall(r'\bminos\s+([\d.]+)', loads)
+            minimums += re.findall(r'cmd LC_VERSION_MIN_MACOSX\s+cmdsize \d+\s+version ([\d.]+)', loads)
+            def version_tuple(value):
+                return tuple(map(int, (value.split('.')+['0','0'])[:3]))
+            require(minimums and all(version_tuple(v) <= version_tuple(MAC_MINIMUM_VERSION) for v in minimums),
+                    'Bundled library requires a newer macOS than the application declares: '+name)
             linked = subprocess.check_output(['/usr/bin/otool', '-L', path], text=True)
             for line in linked.splitlines()[1:]:
                 dep = line.strip().split(' (', 1)[0]
@@ -217,14 +317,19 @@ def verify(app, output, *, source_commit, dmg=None):
             if path.suffix.lower() not in ('.exe', '.dll', '.pyd'):
                 continue
             require(pe_machine(path) == 0x8664, 'Non-AMD64 binary in application: ' + name)
-        binaries.append({'path': name, 'architecture': 'arm64' if is_mac else 'AMD64', 'sha256': row['sha256']})
+        binaries.append({'path': name, 'architecture': 'arm64' if is_mac else 'AMD64', 'sha256': row['sha256'],
+                         **({'minimum_macos': minimums} if is_mac else {})})
     require(len(binaries) >= 10, 'Expected bundled Python, Qt and colour mathematics runtime binaries')
     save(output / 'package-manifest.json', inventory); save(output / 'host-binaries.json', binaries)
     frozen = run_frozen(executable, output / 'frozen', platform_name=label, source_commit=source_commit,
                         source_dirty=identity['source_dirty'])
+    native = run_native_frozen(executable, output/'native', fixtures=fixtures,
+                              platform_name=label, source_commit=source_commit,
+                              source_dirty=identity['source_dirty'])
     result = {'ok': True, 'version': VERSION, 'platform': label, 'source_commit': source_commit,
               'source_dirty': identity['source_dirty'], 'native_runtime_files': len(binaries),
-              'frozen_workflow': frozen, 'camera_io': False, 'hardware_acceptance': 'pending',
+              'frozen_workflow': frozen, 'native_candidate_workflow': native,
+              'camera_io': False, 'hardware_acceptance': 'pending',
               'developer_id_signed': False, 'apple_notarized': False, 'authenticode_signed': False,
               'dmg_verified': False, 'dmg_application_byte_exact': False}
     if not is_mac:
@@ -257,6 +362,8 @@ if __name__ == '__main__':
     parser.add_argument('--app', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--source-commit', required=True)
+    parser.add_argument('--firmware-fixtures', required=True, type=Path)
     parser.add_argument('--dmg', type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.app, args.output, source_commit=args.source_commit, dmg=args.dmg), indent=2))
+    print(json.dumps(verify(args.app, args.output, source_commit=args.source_commit,
+                           fixtures=args.firmware_fixtures, dmg=args.dmg), indent=2))

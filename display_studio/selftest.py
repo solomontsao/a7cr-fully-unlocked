@@ -19,6 +19,13 @@ REQUIRED_CHECKS = (
     'firmware_identity_panel_readonly',
 )
 
+NATIVE_CHECKS = (
+    'window_created', 'firmware_pair_verified', 'candidate_exported_via_gui',
+    'candidate_inputs_preserved', 'candidate_report_bound', 'project_parameters_preserved',
+    'restored_via_gui', 'restored_cp_byte_exact', 'existing_outputs_preserved',
+    'corrupt_candidate_rejected', 'research_scope_visible', 'screenshot_saved',
+)
+
 
 def write_synthetic_csv(path, *, baseline=False):
     """Deterministic test samples, explicitly not measurements from an A7CR."""
@@ -52,6 +59,14 @@ def _new_output(output):
     except OSError:
         return None
     return output
+
+
+def _settle_window(application):
+    # A scrollbar introduced on the first frame posts a second layout pass.
+    # Let the native layout settle before evaluating/capturing the viewport.
+    for _ in range(4):
+        application.processEvents()
+        time.sleep(.02)
 
 
 def self_test(output):
@@ -177,7 +192,7 @@ def self_test(output):
 
         window.navigation.setCurrentRow(1)
         window._status('离线 GUI 验收已完成：工程、预览、色卡与合成测量；机身验收待完成。')
-        application.processEvents()
+        _settle_window(application)
         screenshot = window.grab()
         checks['screenshot_saved'] = screenshot.width() >= 900 and screenshot.height() >= 500 and screenshot.save(str(destination/'gui.png'))
         result['files'] = {path.relative_to(destination).as_posix(): _digest(path)
@@ -194,4 +209,174 @@ def self_test(output):
                                                        indent=2, allow_nan=False)+'\n', encoding='utf-8')
     print(json.dumps({'ok': result['ok'], 'app_version': __version__, 'camera_io': False,
                       'checks': result['checks']}, ensure_ascii=False))
+    return 0 if result['ok'] else 1
+
+
+def _wait_native_window(application, window, *, timeout=120):
+    deadline = time.monotonic()+timeout
+    while any(worker is not None for worker in (window.inspection_worker, window.native_worker)):
+        if time.monotonic() >= deadline:
+            raise TimeoutError('Local native file task did not finish before its deadline')
+        application.processEvents()
+        time.sleep(.01)
+    application.processEvents()
+
+
+def self_test_native(output, cp_path, ap_path):
+    """Separate real-input GUI workflow; this is not one of the synthetic checks."""
+    destination = _new_output(output)
+    if destination is None:
+        print(json.dumps({'ok': False, 'error': 'Native self-test output must be a new directory',
+                          'camera_io': False}, ensure_ascii=False))
+        return 2
+    result = {'app_name': APP_NAME, 'app_version': __version__,
+              'frozen': bool(getattr(sys, 'frozen', False)),
+              'native_checks': {name: False for name in NATIVE_CHECKS},
+              'camera_io': False, 'actual_camera_accuracy_verified': False,
+              'hardware_acceptance': 'pending',
+              'scope': 'local research CP candidate and exact local restoration; not a DAT or device installation'}
+    window = None
+    try:
+        from PySide6.QtCore import qVersion
+        from PySide6.QtWidgets import QApplication
+        from .app import STYLE, Window, build_info
+        from .project import Project, canonical_bytes, read_bytes, strict_json_loads
+        from tools.display_calibration.evidence import BASELINES, inspect_firmware
+
+        cp_path, ap_path = Path(cp_path).resolve(), Path(ap_path).resolve()
+        cp = read_bytes(cp_path, limit=BASELINES['2.70']['cp_bytes'])
+        ap = read_bytes(ap_path, limit=BASELINES['2.70']['ap_bytes'])
+        identity = inspect_firmware(cp, ap)
+        result['inputs'] = {'firmware': identity['firmware'],
+            'cp': {'bytes': len(cp), 'sha256': hashlib.sha256(cp).hexdigest()},
+            'ap': {'bytes': len(ap), 'sha256': hashlib.sha256(ap).hexdigest()}}
+        application = QApplication.instance() or QApplication([APP_NAME, '--self-test-native'])
+        application.setApplicationName(APP_NAME)
+        application.setStyleSheet(STYLE)
+        result.update(qt_platform=application.platformName(), qt_version=qVersion(), build_info=build_info())
+        window = Window(confirm_close=False)
+        window.show()
+        application.processEvents()
+        checks = result['native_checks']
+        checks['window_created'] = window.isVisible() and window.navigation.count() >= 6
+        window.title_edit.setText('A7CR Display Studio native offline acceptance')
+        window.title_edit.editingFinished.emit()
+        # Nontrivial, high-precision values exercise the actual saved project.
+        parameters = {'temperature_mired': 5.125, 'tint_duv': .0012345,
+            'saturation': .987654, 'hue_degrees': 1.25, 'gamma_relative': 1.05,
+            'contrast': .02, 'rgb_gain': [.987654, .976543, .965432]}
+        assert window.apply_parameters(parameters), window.last_error
+        assert window.save_project(destination/'project.a7crdisplay'), window.last_error
+        document = window.project.to_dict()
+
+        window.navigation.setCurrentRow(5)
+        window.native_tabs.setCurrentIndex(0)
+        window.firmware_path_edits['CP'].setText(str(cp_path))
+        window.firmware_path_edits['AP'].setText(str(ap_path))
+        window.inspect_button.click()
+        _wait_native_window(application, window)
+        checks['firmware_pair_verified'] = window.identity_report == identity and window.native_export_button.isEnabled()
+        assert checks['firmware_pair_verified'], window.last_error
+        candidate_dir = destination/'candidate'
+        window.native_output_edit.setText(str(candidate_dir))
+        window.native_export_button.click()
+        submitted = window.native_worker is not None
+        _wait_native_window(application, window)
+        assert window.last_candidate_result is not None, window.last_error
+        candidate_path = candidate_dir/'cpapp-display-research.bin'
+        record_path, report_path = candidate_dir/'RESTORE.json', candidate_dir/'REPORT.json'
+        candidate = read_bytes(candidate_path, limit=len(cp))
+        record, report = strict_json_loads(read_bytes(record_path)), strict_json_loads(read_bytes(report_path))
+        checks['candidate_exported_via_gui'] = submitted and len(candidate) == len(cp) and candidate != cp
+        checks['candidate_report_bound'] = (
+            report == window.last_candidate_result['report']
+            and record == window.last_candidate_result['restoration']
+            and report.get('schema') == 'a7cr-display-cp-candidate/1'
+            and record.get('schema') == 'a7cr-display-cp-restoration/1'
+            and report.get('parameters') == window.project.parameters
+            and report.get('parameters_sha256') == hashlib.sha256(canonical_bytes(window.project.parameters)).hexdigest()
+            and all(item.get('source_cp_sha256') == result['inputs']['cp']['sha256']
+                    and item.get('source_ap_sha256') == result['inputs']['ap']['sha256']
+                    and item.get('candidate_cp_sha256') == hashlib.sha256(candidate).hexdigest()
+                    and item.get('cp_bytes') == len(cp) for item in (report, record))
+            and report.get('camera_io') is False and report.get('dat_created') is False
+            and report.get('firmware_installed') is False and report.get('hardware_acceptance') == 'pending')
+        restored_path = destination/'cpapp-restored.bin'
+        window.native_tabs.setCurrentIndex(1)
+        window.restore_path_edits['output'].setText(str(restored_path))
+        window.restore_button.click()
+        restore_submitted = window.native_worker is not None
+        _wait_native_window(application, window)
+        checks['restored_via_gui'] = restore_submitted and window.last_restore_result is not None and restored_path.is_file()
+        assert checks['restored_via_gui'], window.last_error
+        checks['restored_cp_byte_exact'] = read_bytes(restored_path, limit=len(cp)) == cp
+        checks['project_parameters_preserved'] = window.project.to_dict() == document == Project.load(destination/'project.a7crdisplay').to_dict()
+
+        protected = [candidate_path, record_path, report_path, restored_path]
+        protected_hashes = [_digest(path) for path in protected]
+        previous_candidate, previous_restore = window.last_candidate_result, window.last_restore_result
+        window.native_tabs.setCurrentIndex(0)
+        window.native_export_button.click()
+        _wait_native_window(application, window)
+        duplicate_export_rejected = bool(window.last_error)
+        window.native_tabs.setCurrentIndex(1)
+        window.restore_button.click()
+        _wait_native_window(application, window)
+        checks['existing_outputs_preserved'] = (duplicate_export_rejected and bool(window.last_error)
+            and window.last_candidate_result == previous_candidate and window.last_restore_result == previous_restore
+            and protected_hashes == [_digest(path) for path in protected])
+
+        corrupt = bytearray(candidate)
+        corrupt[0] ^= 1
+        corrupt_path, rejected_output = destination/'corrupt-candidate.bin', destination/'must-not-be-restored.bin'
+        corrupt_path.write_bytes(corrupt)
+        window.restore_path_edits['candidate'].setText(str(corrupt_path))
+        window.restore_path_edits['output'].setText(str(rejected_output))
+        window.restore_button.click()
+        _wait_native_window(application, window)
+        checks['corrupt_candidate_rejected'] = (bool(window.last_error) and not rejected_output.exists()
+            and window.last_restore_result == previous_restore and _digest(candidate_path) == protected_hashes[0])
+        result['negative_case'] = {'operation': 'restore', 'mutated_byte_offset': 0,
+            'xor_value': 1, 'corrupt_candidate_sha256': hashlib.sha256(corrupt).hexdigest(),
+            'output_created': rejected_output.exists()}
+        corrupt_path.unlink()
+        checks['candidate_inputs_preserved'] = (read_bytes(cp_path, limit=len(cp)) == cp
+            and read_bytes(ap_path, limit=len(ap)) == ap)
+        checks['research_scope_visible'] = ('不是可直接升级的 DAT' in window.firmware_scope_label.text()
+            and '不连接或刷写相机' in window.firmware_scope_label.text()
+            and '机身验收待完成' in window.firmware_scope_label.text())
+        window.restore_path_edits['candidate'].setText(str(candidate_path))
+        window.restore_path_edits['record'].setText(str(record_path))
+        window.restore_path_edits['output'].setText(str(restored_path))
+        window.navigation.setCurrentRow(5)
+        window.native_tabs.setCurrentIndex(1)
+        window._status('原生候选导出与完整 CP 本地恢复已验收；没有生成 DAT 或连接相机，机身验收待完成。')
+        _settle_window(application)
+        screenshot = window.grab()
+        checks['screenshot_saved'] = screenshot.width() >= 900 and screenshot.height() >= 500 and screenshot.save(str(destination/'gui-native.png'))
+        paths = {'project': destination/'project.a7crdisplay', 'candidate': candidate_path,
+                 'restoration': record_path, 'report': report_path, 'restored': restored_path}
+        result['outputs'] = {name: {'path': path.relative_to(destination).as_posix(),
+            'bytes': path.stat().st_size, 'sha256': _digest(path)} for name, path in paths.items()}
+        result['candidate_report'], result['restoration_record'] = report, record
+        result['files'] = {path.relative_to(destination).as_posix(): _digest(path)
+                           for path in sorted(destination.rglob('*')) if path.is_file()}
+        result['ok'] = all(checks.values())
+    except Exception as error:
+        result['ok'] = False
+        result['error_type'] = type(error).__name__
+        message = str(error).replace(str(destination.resolve()), '<self-test-output>')
+        for path, marker in ((cp_path, '<source-cp>'), (ap_path, '<source-ap>')):
+            message = message.replace(str(path), marker)
+        result['error'] = message
+    finally:
+        if window is not None:
+            for worker in (window.inspection_worker, window.native_worker):
+                if worker is not None:
+                    worker.wait(5000)
+            window.close()
+        (destination/'result.native.json').write_text(json.dumps(result, ensure_ascii=False, sort_keys=True,
+            indent=2, allow_nan=False)+'\n', encoding='utf-8')
+    print(json.dumps({'ok': result['ok'], 'app_version': __version__, 'camera_io': False,
+                      'native_checks': result['native_checks']}, ensure_ascii=False))
     return 0 if result['ok'] else 1

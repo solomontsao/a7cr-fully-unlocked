@@ -1,0 +1,596 @@
+{
+  "all_examined_regions_identical_across_baselines": true,
+  "baselines": {
+    "2.53": {
+      "evidence": {
+        "alias_source": "native initializer marks equal non-disabled channel values",
+        "bk4_values_observed": false,
+        "camera_io": false,
+        "channel_source": "native per-slot BK4 configuration, not a fixed LCD channel",
+        "complete_scheduler_replayed": false,
+        "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+        "evf": {
+          "command": 3,
+          "external_enums": [
+            2,
+            32
+          ],
+          "internal_enums": [
+            4,
+            6
+          ],
+          "logical_slots": [
+            2,
+            4
+          ],
+          "subsystem_id": "0x9059081a"
+        },
+        "existing_regions": {
+          "backup_init_cpapp": {
+            "bytes": 168,
+            "sha256": "0809c6fd5029bf8a8cb07ab796fe951d447d05d70abb9d64645dc539b7f0d158",
+            "va_start": "0x55debc"
+          },
+          "bk4_group_item_lookup": {
+            "bytes": 150,
+            "sha256": "9d68732e22f1de95ab4615f1bf0829c557d7cd6485527e0d2731435ce3816ad3",
+            "va_start": "0xbe9720"
+          },
+          "bk4_root_initializer": {
+            "bytes": 114,
+            "sha256": "54aae20c0fdeeca42e0aa7a5e5d52a4dfbe20251026d8ba95efb1f4c8f956ac0",
+            "va_start": "0x55e1b4"
+          },
+          "channel_alias_initializer": {
+            "bytes": 106,
+            "sha256": "d01bba25bcc5443b95fadbd7329bbafbdd6fb11420a6f57954c89cc3bc45f9a3",
+            "va_start": "0xbe0cb2"
+          },
+          "configured_channel_getter": {
+            "bytes": 24,
+            "sha256": "150e1b6bfd0c9b16bc6bb59aeb0b3854c0fd20730684f5f2fe6809c6dad55b29",
+            "va_start": "0xbd608a"
+          },
+          "evf_dynamic_channel_read": {
+            "bytes": 34,
+            "sha256": "e0c6247a376fbff69433c0c5c7acbe0b0e47383d5c4ade87ab20185d717a9c74",
+            "va_start": "0xbe22fe"
+          },
+          "evf_enqueue": {
+            "bytes": 102,
+            "sha256": "c1420b0318d739b5ecf7e0685e93b7d900cf9ef09c76196626e6153c3a7f51d6",
+            "va_start": "0xbc1a76"
+          },
+          "evf_enum_to_slot": {
+            "bytes": 68,
+            "sha256": "045e567de8faedca11acd67c42f5010487d2ab5c6a82fbbfb0b6debcad54fff5",
+            "va_start": "0xbe2490"
+          },
+          "evf_external_to_command": {
+            "bytes": 82,
+            "sha256": "bee0374940be46275a4f07957fb18f387d54580d667ff9d9319238d7001bc5db",
+            "va_start": "0x1fa5f0"
+          },
+          "evf_pending_loop": {
+            "bytes": 276,
+            "sha256": "884f765ce8ea09ccdda19c679d53d40537695399da993b4963c67ff1dd6c3ff3",
+            "va_start": "0xbc20c8"
+          },
+          "evf_subsystem_constructor": {
+            "bytes": 64,
+            "sha256": "f730e47f229e808d9873749fd873132d1a63a047911392e08bf1bfa71ec98136",
+            "va_start": "0x6d9804"
+          },
+          "panel_dynamic_channel_read": {
+            "bytes": 64,
+            "sha256": "c7d220be848fdb13f1315a17e2c82b12c561d5b6449a435e542ab92f3f42b097",
+            "va_start": "0x559728"
+          },
+          "panel_enqueue": {
+            "bytes": 84,
+            "sha256": "5780eab3f34bfe2edc7c6a20d41a1690da88fa62e3599751e36539a5961f5416",
+            "va_start": "0xbc1720"
+          },
+          "panel_enum_to_slot": {
+            "bytes": 46,
+            "sha256": "1099676673d62e8e03d14ca428e07617b2a484fd6d5d5f90c1d2d0e823392cfd",
+            "va_start": "0xbe19d4"
+          },
+          "panel_external_to_command": {
+            "bytes": 74,
+            "sha256": "c8bf22daed39c155b7a664f5b9e19318337b46871e2f8138a877a016b729103d",
+            "va_start": "0x1fa684"
+          },
+          "panel_pending_loop": {
+            "bytes": 394,
+            "sha256": "555680c25dc6e63f6c7118cbd3806b8ef7db0070b806dd8d788c509eee401b47",
+            "va_start": "0xbc2efc"
+          },
+          "panel_subsystem_constructor": {
+            "bytes": 64,
+            "sha256": "8fce9cb739a87f7855c078b0c435a828e385c7f3010847f48d83eb5a0fe8ef09",
+            "va_start": "0x6db604"
+          },
+          "queue_packet_builder": {
+            "bytes": 74,
+            "sha256": "6ba1ba670528c9742f3d3e5e403f2685ba91fa1b913469061fe9d544d8104d1c",
+            "va_start": "0xbc6e5e"
+          },
+          "queue_receiver": {
+            "bytes": 1246,
+            "sha256": "8799dfda33f932c9a121a879f244ff732a2e1da9db61171045a84b4c4366cac9",
+            "va_start": "0x54f330"
+          },
+          "shared_subsystem_constructor": {
+            "bytes": 78,
+            "sha256": "896a18b41b556094389509d1328e99a5102213ba69dec027965ecec2c796ef8f",
+            "va_start": "0x6c54d0"
+          },
+          "subsystem_to_external_enum": {
+            "bytes": 78,
+            "sha256": "e5b86e5cfe5bdea61fb0dccd7e4c8a2bc15739aa62ebe5626d53d0aada73f830",
+            "va_start": "0x1f8e5c"
+          }
+        },
+        "firmware": "2.53",
+        "firmware_modified": false,
+        "hardware_acceptance": "pending",
+        "logical_panel_routing_established": true,
+        "panel": {
+          "command": 17,
+          "external_enum": 1,
+          "internal_enum": 2,
+          "logical_slot": 0,
+          "subsystem_id": "0x90590819"
+        },
+        "physical_output_isolation_verified": false,
+        "schema": "a7cr-display-logical-routing/1",
+        "slot_1_lcd_identity_established": false
+      },
+      "input_and_emulated_cp_unchanged": true,
+      "native_routes": [
+        {
+          "actual_bk4_observed": false,
+          "camera_io": false,
+          "command": 17,
+          "complete_scheduler_replayed": false,
+          "configuration_source": "synthetic",
+          "configured_channel": 1,
+          "configured_map": [
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+          "external_enum": 1,
+          "external_evf": false,
+          "firmware": "2.53",
+          "hardware_upload_executed": false,
+          "internal_enum": 2,
+          "logical_slot": 0,
+          "native_instructions": 151,
+          "native_packet_preserved": true,
+          "native_pending_record_preserved": true,
+          "payload_words": [
+            1,
+            2
+          ],
+          "pending_bank_sha256": "3bb8ef09fb216e884d9c8ab6ab7f398e27d9e774c94eaef0137bdcb896241794",
+          "physical_output_isolation_verified": false,
+          "rt_os_services_simulated": true,
+          "schema": "a7cr-display-routing-replay/1",
+          "surface": "panel"
+        },
+        {
+          "actual_bk4_observed": false,
+          "camera_io": false,
+          "command": 3,
+          "complete_scheduler_replayed": false,
+          "configuration_source": "synthetic",
+          "configured_channel": 0,
+          "configured_map": [
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+          "external_enum": 2,
+          "external_evf": false,
+          "firmware": "2.53",
+          "hardware_upload_executed": false,
+          "internal_enum": 4,
+          "logical_slot": 2,
+          "native_instructions": 166,
+          "native_packet_preserved": true,
+          "native_pending_record_preserved": true,
+          "payload_words": [
+            1,
+            1,
+            4
+          ],
+          "pending_bank_sha256": "0ec3d0dc6bd5c0c73efb93bbee886056f62fbe3a947afbbcbd69ddeb85164b70",
+          "physical_output_isolation_verified": false,
+          "rt_os_services_simulated": true,
+          "schema": "a7cr-display-routing-replay/1",
+          "surface": "evf"
+        },
+        {
+          "actual_bk4_observed": false,
+          "camera_io": false,
+          "command": 3,
+          "complete_scheduler_replayed": false,
+          "configuration_source": "synthetic",
+          "configured_channel": 1,
+          "configured_map": [
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+          "external_enum": 32,
+          "external_evf": true,
+          "firmware": "2.53",
+          "hardware_upload_executed": false,
+          "internal_enum": 6,
+          "logical_slot": 4,
+          "native_instructions": 164,
+          "native_packet_preserved": true,
+          "native_pending_record_preserved": true,
+          "payload_words": [
+            1,
+            1,
+            6
+          ],
+          "pending_bank_sha256": "91c1d67d6899b64a0192ab1fa37be999a5a13522c12e43b326160ecc333b2d57",
+          "physical_output_isolation_verified": false,
+          "rt_os_services_simulated": true,
+          "schema": "a7cr-display-routing-replay/1",
+          "surface": "evf"
+        }
+      ],
+      "synthetic_alias_example": {
+        "actual_bk4_observed": false,
+        "aliases": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "camera_io": false,
+        "channels": [
+          1,
+          3,
+          0,
+          3,
+          1
+        ],
+        "configuration_source": "synthetic",
+        "configured_values": [
+          1,
+          3,
+          0,
+          3,
+          1
+        ],
+        "native_instructions": 178
+      }
+    },
+    "2.70": {
+      "evidence": {
+        "alias_source": "native initializer marks equal non-disabled channel values",
+        "bk4_values_observed": false,
+        "camera_io": false,
+        "channel_source": "native per-slot BK4 configuration, not a fixed LCD channel",
+        "complete_scheduler_replayed": false,
+        "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+        "evf": {
+          "command": 3,
+          "external_enums": [
+            2,
+            32
+          ],
+          "internal_enums": [
+            4,
+            6
+          ],
+          "logical_slots": [
+            2,
+            4
+          ],
+          "subsystem_id": "0x9059081a"
+        },
+        "existing_regions": {
+          "backup_init_cpapp": {
+            "bytes": 168,
+            "sha256": "0809c6fd5029bf8a8cb07ab796fe951d447d05d70abb9d64645dc539b7f0d158",
+            "va_start": "0x55debc"
+          },
+          "bk4_group_item_lookup": {
+            "bytes": 150,
+            "sha256": "9d68732e22f1de95ab4615f1bf0829c557d7cd6485527e0d2731435ce3816ad3",
+            "va_start": "0xbe9720"
+          },
+          "bk4_root_initializer": {
+            "bytes": 114,
+            "sha256": "54aae20c0fdeeca42e0aa7a5e5d52a4dfbe20251026d8ba95efb1f4c8f956ac0",
+            "va_start": "0x55e1b4"
+          },
+          "channel_alias_initializer": {
+            "bytes": 106,
+            "sha256": "d01bba25bcc5443b95fadbd7329bbafbdd6fb11420a6f57954c89cc3bc45f9a3",
+            "va_start": "0xbe0cb2"
+          },
+          "configured_channel_getter": {
+            "bytes": 24,
+            "sha256": "150e1b6bfd0c9b16bc6bb59aeb0b3854c0fd20730684f5f2fe6809c6dad55b29",
+            "va_start": "0xbd608a"
+          },
+          "evf_dynamic_channel_read": {
+            "bytes": 34,
+            "sha256": "e0c6247a376fbff69433c0c5c7acbe0b0e47383d5c4ade87ab20185d717a9c74",
+            "va_start": "0xbe22fe"
+          },
+          "evf_enqueue": {
+            "bytes": 102,
+            "sha256": "c1420b0318d739b5ecf7e0685e93b7d900cf9ef09c76196626e6153c3a7f51d6",
+            "va_start": "0xbc1a76"
+          },
+          "evf_enum_to_slot": {
+            "bytes": 68,
+            "sha256": "045e567de8faedca11acd67c42f5010487d2ab5c6a82fbbfb0b6debcad54fff5",
+            "va_start": "0xbe2490"
+          },
+          "evf_external_to_command": {
+            "bytes": 82,
+            "sha256": "bee0374940be46275a4f07957fb18f387d54580d667ff9d9319238d7001bc5db",
+            "va_start": "0x1fa5f0"
+          },
+          "evf_pending_loop": {
+            "bytes": 276,
+            "sha256": "884f765ce8ea09ccdda19c679d53d40537695399da993b4963c67ff1dd6c3ff3",
+            "va_start": "0xbc20c8"
+          },
+          "evf_subsystem_constructor": {
+            "bytes": 64,
+            "sha256": "f730e47f229e808d9873749fd873132d1a63a047911392e08bf1bfa71ec98136",
+            "va_start": "0x6d9804"
+          },
+          "panel_dynamic_channel_read": {
+            "bytes": 64,
+            "sha256": "c7d220be848fdb13f1315a17e2c82b12c561d5b6449a435e542ab92f3f42b097",
+            "va_start": "0x559728"
+          },
+          "panel_enqueue": {
+            "bytes": 84,
+            "sha256": "5780eab3f34bfe2edc7c6a20d41a1690da88fa62e3599751e36539a5961f5416",
+            "va_start": "0xbc1720"
+          },
+          "panel_enum_to_slot": {
+            "bytes": 46,
+            "sha256": "1099676673d62e8e03d14ca428e07617b2a484fd6d5d5f90c1d2d0e823392cfd",
+            "va_start": "0xbe19d4"
+          },
+          "panel_external_to_command": {
+            "bytes": 74,
+            "sha256": "c8bf22daed39c155b7a664f5b9e19318337b46871e2f8138a877a016b729103d",
+            "va_start": "0x1fa684"
+          },
+          "panel_pending_loop": {
+            "bytes": 394,
+            "sha256": "555680c25dc6e63f6c7118cbd3806b8ef7db0070b806dd8d788c509eee401b47",
+            "va_start": "0xbc2efc"
+          },
+          "panel_subsystem_constructor": {
+            "bytes": 64,
+            "sha256": "8fce9cb739a87f7855c078b0c435a828e385c7f3010847f48d83eb5a0fe8ef09",
+            "va_start": "0x6db604"
+          },
+          "queue_packet_builder": {
+            "bytes": 74,
+            "sha256": "6ba1ba670528c9742f3d3e5e403f2685ba91fa1b913469061fe9d544d8104d1c",
+            "va_start": "0xbc6e5e"
+          },
+          "queue_receiver": {
+            "bytes": 1246,
+            "sha256": "8799dfda33f932c9a121a879f244ff732a2e1da9db61171045a84b4c4366cac9",
+            "va_start": "0x54f330"
+          },
+          "shared_subsystem_constructor": {
+            "bytes": 78,
+            "sha256": "896a18b41b556094389509d1328e99a5102213ba69dec027965ecec2c796ef8f",
+            "va_start": "0x6c54d0"
+          },
+          "subsystem_to_external_enum": {
+            "bytes": 78,
+            "sha256": "e5b86e5cfe5bdea61fb0dccd7e4c8a2bc15739aa62ebe5626d53d0aada73f830",
+            "va_start": "0x1f8e5c"
+          }
+        },
+        "firmware": "2.70",
+        "firmware_modified": false,
+        "hardware_acceptance": "pending",
+        "logical_panel_routing_established": true,
+        "panel": {
+          "command": 17,
+          "external_enum": 1,
+          "internal_enum": 2,
+          "logical_slot": 0,
+          "subsystem_id": "0x90590819"
+        },
+        "physical_output_isolation_verified": false,
+        "schema": "a7cr-display-logical-routing/1",
+        "slot_1_lcd_identity_established": false
+      },
+      "input_and_emulated_cp_unchanged": true,
+      "native_routes": [
+        {
+          "actual_bk4_observed": false,
+          "camera_io": false,
+          "command": 17,
+          "complete_scheduler_replayed": false,
+          "configuration_source": "synthetic",
+          "configured_channel": 1,
+          "configured_map": [
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "external_enum": 1,
+          "external_evf": false,
+          "firmware": "2.70",
+          "hardware_upload_executed": false,
+          "internal_enum": 2,
+          "logical_slot": 0,
+          "native_instructions": 151,
+          "native_packet_preserved": true,
+          "native_pending_record_preserved": true,
+          "payload_words": [
+            1,
+            2
+          ],
+          "pending_bank_sha256": "3bb8ef09fb216e884d9c8ab6ab7f398e27d9e774c94eaef0137bdcb896241794",
+          "physical_output_isolation_verified": false,
+          "rt_os_services_simulated": true,
+          "schema": "a7cr-display-routing-replay/1",
+          "surface": "panel"
+        },
+        {
+          "actual_bk4_observed": false,
+          "camera_io": false,
+          "command": 3,
+          "complete_scheduler_replayed": false,
+          "configuration_source": "synthetic",
+          "configured_channel": 0,
+          "configured_map": [
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "external_enum": 2,
+          "external_evf": false,
+          "firmware": "2.70",
+          "hardware_upload_executed": false,
+          "internal_enum": 4,
+          "logical_slot": 2,
+          "native_instructions": 166,
+          "native_packet_preserved": true,
+          "native_pending_record_preserved": true,
+          "payload_words": [
+            1,
+            1,
+            4
+          ],
+          "pending_bank_sha256": "0ec3d0dc6bd5c0c73efb93bbee886056f62fbe3a947afbbcbd69ddeb85164b70",
+          "physical_output_isolation_verified": false,
+          "rt_os_services_simulated": true,
+          "schema": "a7cr-display-routing-replay/1",
+          "surface": "evf"
+        },
+        {
+          "actual_bk4_observed": false,
+          "camera_io": false,
+          "command": 3,
+          "complete_scheduler_replayed": false,
+          "configuration_source": "synthetic",
+          "configured_channel": 1,
+          "configured_map": [
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "external_enum": 32,
+          "external_evf": true,
+          "firmware": "2.70",
+          "hardware_upload_executed": false,
+          "internal_enum": 6,
+          "logical_slot": 4,
+          "native_instructions": 164,
+          "native_packet_preserved": true,
+          "native_pending_record_preserved": true,
+          "payload_words": [
+            1,
+            1,
+            6
+          ],
+          "pending_bank_sha256": "91c1d67d6899b64a0192ab1fa37be999a5a13522c12e43b326160ecc333b2d57",
+          "physical_output_isolation_verified": false,
+          "rt_os_services_simulated": true,
+          "schema": "a7cr-display-routing-replay/1",
+          "surface": "evf"
+        }
+      ],
+      "synthetic_alias_example": {
+        "actual_bk4_observed": false,
+        "aliases": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "camera_io": false,
+        "channels": [
+          1,
+          3,
+          0,
+          3,
+          1
+        ],
+        "configuration_source": "synthetic",
+        "configured_values": [
+          1,
+          3,
+          0,
+          3,
+          1
+        ],
+        "native_instructions": 178
+      }
+    }
+  },
+  "camera_io": false,
+  "firmware_modified": false,
+  "hardware_acceptance": "pending",
+  "physical_channel_isolation_established": false,
+  "remaining": [
+    "actual body BK4 configured channels and enabled/alias states have not been read",
+    "physical LCD/EVF/HDMI and recorded-photo/video isolation require hardware acceptance",
+    "the complete RTOS display scheduler was not replayed",
+    "a shared-channel transition must restore all native Matrix/Gamma/RGB state, not merely clear a ready flag",
+    "slot 1 has not been proved to be a rear-LCD identity"
+  ],
+  "reviewer": "format_270_audit",
+  "schema": "a7cr-display-format-routing-review/1",
+  "scope": "software logical route, bounded original-instruction replay and synthetic alias initialization",
+  "slot1_lcd_identity_established": false,
+  "software_logical_panel_slot_established": true,
+  "source_file_sha256": {
+    "tests/research/test_display_routing.py": "bdcb9460ccc68f7280b22359acd97fdcdd632bc4b32819aceb2d639be1b2150f",
+    "tools/display_calibration/routing.py": "4b2eb410ad8270caa20ff545fe68095f3381c968d3821129eb98cb1cef3467e5"
+  },
+  "tests_observed": {
+    "configs_per_image": 1024,
+    "failed": 0,
+    "module": "tests/research/test_display_routing.py",
+    "native_alias_initializations": 4096,
+    "passed": 7,
+    "skipped": 0,
+    "traversals_per_image": 2
+  }
+}

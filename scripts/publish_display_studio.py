@@ -17,8 +17,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from display_studio_release import (
-    APP_NAME, VERSION, TAG, REPOSITORY, ROOT, REQUIRED_GUI_CHECKS,
-    digest, require, save, included_source, source_test_files, source_manifest, source_identity,
+    APP_NAME, VERSION, TAG, REPOSITORY, ROOT, REQUIRED_GUI_CHECKS, REQUIRED_NATIVE_CHECKS,
+    digest, native_fixtures, require, save, included_source, source_test_files, source_manifest, source_identity,
+    checked_research_cases,
 )
 
 sys.path.insert(0, str(ROOT))
@@ -59,7 +60,8 @@ def checked_junit(raw, expected_tests):
             'JUnit nodes, counts or unique test identities differ')
     def matches(module, filename):
         stem = Path(filename).stem
-        return any(module == prefix or module.startswith(prefix + '.') for prefix in (stem, 'tests.' + stem))
+        dotted = str(Path(filename).with_suffix('')).replace('/', '.')
+        return any(module == prefix or module.startswith(prefix + '.') for prefix in (stem, 'tests.' + stem, dotted))
     modules = {classname for classname, _ in identities}
     require(all(any(matches(module, filename) for filename in expected_tests) for module in modules)
             and all(any(matches(module, filename) for module in modules) for filename in expected_tests),
@@ -113,6 +115,7 @@ def json_member(archive, name, limit=16*1024**2):
 def unpack_distribution(archive, output, label):
     prefix = f'A7CR-Display-Studio-{VERSION}-{label}'
     expected = {prefix+'-validation.zip', f'A7CR-Display-Studio-{VERSION}-source.zip',
+                f'A7CR-Display-Studio-{VERSION}-inputs-2.70.zip',
                 'DISPLAY-STUDIO-USAGE.zh-CN.txt', 'SHA256SUMS.txt'}
     expected |= {prefix+'.dmg'} if label == 'macOS-arm64' else {prefix+'-portable.zip', prefix+'-Setup.exe'}
     output.mkdir()
@@ -217,7 +220,76 @@ def verify_frozen(record, label, commit):
             'Bundled source identity differs from the reviewed build')
 
 
+def verify_native_frozen(record, label, commit):
+    require(record.get('ok') is True and record.get('frozen') is True
+            and record.get('source_commit') == commit and record.get('camera_io') is False
+            and record.get('hardware_acceptance') == 'pending'
+            and record.get('actual_camera_accuracy_verified') is False
+            and record.get('qt_platform') == ('cocoa' if label == 'macOS-arm64' else 'windows'),
+            'Native candidate workflow identity or scope differs')
+    checks = record.get('native_checks', {})
+    require(set(checks) == REQUIRED_NATIVE_CHECKS and all(value is True for value in checks.values())
+            and all(record.get(key) is True for key in ('independently_rebuilt', 'restored_cp_byte_exact',
+                'existing_output_preserved', 'empty_cwd_and_clean_environment'))
+            and record.get('existing_output_exit_code') == 2,
+            'Real candidate export and exact restoration GUI checks are incomplete')
+    identity = record.get('build_info', {})
+    require(identity.get('source_commit') == commit and identity.get('source_dirty') is False
+            and identity.get('platform') == label and identity.get('app_version') == VERSION
+            and identity.get('target_model') == 'ILCE-7CR' and identity.get('target_display') == 'rear-lcd'
+            and identity.get('camera_io') is False and identity.get('research_build') is True,
+            'Native candidate executable identity differs')
+
+
+def inspect_inputs(folder, destination):
+    prefix = 'A7CR-display-inputs-2.70/'
+    limits = {'cpapp-b.bin': 18_085_024, 'appFw.so': 99_960_744, 'fixtures.json': 1024*1024}
+    with zipfile.ZipFile(folder/f'A7CR-Display-Studio-{VERSION}-inputs-2.70.zip') as archive:
+        require(safe_members(archive) == {prefix+name for name in limits} and archive.testzip() is None,
+                'Native input bundle file set or CRC differs')
+        for name, limit in limits.items():
+            (destination/name).write_bytes(read_member(archive, prefix+name, limit,
+                                                       exact=name != 'fixtures.json'))
+    return native_fixtures(destination)
+
+
+def inspect_candidate_payload(archive, record, fixtures, *, prefix='package/native/中文 native output/'):
+    from verify_display_studio_package import NATIVE_OUTPUT_PATHS, verify_native_outputs
+    with tempfile.TemporaryDirectory(prefix='display-publication-native-') as temporary:
+        base = Path(temporary)
+        for name in (*NATIVE_OUTPUT_PATHS.values(), 'result.native.json'):
+            path = base/name; path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(read_member(archive, prefix+name, 20*1024**2))
+        checked = verify_native_outputs(base, fixtures)
+        require(all(record.get(key) == value for key, value in checked.items()),
+                'Archived candidate or restoration differs from independent reconstruction')
+        self_report = json_member(archive, prefix+'result.native.json')
+        require(self_report.get('ok') is True and self_report.get('frozen') is True
+                and self_report.get('native_checks') == record['native_checks']
+                and self_report.get('build_info') == record['build_info']
+                and self_report.get('qt_platform') == record['qt_platform']
+                and self_report.get('camera_io') is False
+                and self_report.get('hardware_acceptance') == 'pending'
+                and self_report.get('actual_camera_accuracy_verified') is False,
+                'Actual native GUI self-report differs from its verifier')
+        screenshot = read_member(archive, prefix+'gui-native.png', 32*1024**2)
+        require(screenshot[:8] == b'\x89PNG\r\n\x1a\n' and screenshot[12:16] == b'IHDR'
+                and struct.unpack('>II', screenshot[16:24]) == tuple(record['screenshot_dimensions'])
+                and record['screenshot_dimensions'][0] >= 900 and record['screenshot_dimensions'][1] >= 500,
+                'Native candidate GUI screenshot is missing or incomplete')
+    return checked
+
+
 def inspect_native(folder, label, commit, git_tree):
+    with tempfile.TemporaryDirectory(prefix='display-publication-inputs-') as temporary:
+        fixtures = Path(temporary)
+        inputs = inspect_inputs(folder, fixtures)
+        result = _inspect_native(folder, label, commit, git_tree, fixtures=fixtures)
+        result['native_fixtures'] = inputs
+        return result
+
+
+def _inspect_native(folder, label, commit, git_tree, *, fixtures):
     prefix = f'A7CR-Display-Studio-{VERSION}-{label}'
     with zipfile.ZipFile(folder/(prefix+'-validation.zip')) as z:
         safe_members(z)
@@ -236,6 +308,23 @@ def inspect_native(folder, label, commit, git_tree):
         counts = checked_junit(read_member(z, 'pytest.xml', 16*1024**2), expected_tests)
         require(all(provenance['tests'][key] == result['tests'][key] == counts[key] for key in counts),
                 'Native source test summaries disagree with their JUnit evidence')
+        consumer_audit = checked_junit(read_member(z, 'consumer-audit.xml', 16*1024**2),
+                                      ['tests/research/test_display_consumer_audit.py'])
+        require(consumer_audit['tests'] == 4
+                and all(provenance['consumer_audit'][key] == result['consumer_audit'][key] == value
+                        for key, value in consumer_audit.items())
+                and provenance.get('consumer_audit_scope') == result.get('consumer_audit_scope') == 'exact 2.70 CP/AP only',
+                'Independent fixed-input consumer audit is incomplete')
+        checked_research_cases(read_member(z, 'consumer-audit.xml', 16*1024**2), 'audit')
+        consumer_files = ['tests/research/test_display_consumer.py',
+                          'tests/research/test_display_consumer_controls.py']
+        consumer_replay = checked_junit(read_member(z, 'consumer-replay.xml', 16*1024**2), consumer_files)
+        require(consumer_replay['tests'] == 62
+                and all(provenance['consumer_replay'][key] == result['consumer_replay'][key] == value
+                        for key, value in consumer_replay.items())
+                and provenance.get('consumer_replay_files') == result.get('consumer_replay_files') == consumer_files,
+                'Native consumer replay and independent negative controls are incomplete')
+        checked_research_cases(read_member(z, 'consumer-replay.xml', 16*1024**2), 'replay')
         require(len(expected_tests) >= 5 and 'tests/test_display_color.py' in expected_tests
                 and provenance.get('test_files') == expected_tests
                 and all(provenance.get(key) is True for key in ('source_stable', 'source_test_scope_verified',
@@ -260,6 +349,12 @@ def inspect_native(folder, label, commit, git_tree):
                 and frozen['screenshot_dimensions'][0] >= 900 and frozen['screenshot_dimensions'][1] >= 500,
                 'Native GUI screenshot is absent or has incorrect dimensions')
         payload = inspect_payload(z, frozen)
+        native = json_member(z, 'package/native/result.json')
+        require(package.get('native_candidate_workflow') == native
+                and json_member(z, 'native-fixtures.json') == native_fixtures(fixtures),
+                'Packaged native candidate verification or input provenance differs')
+        verify_native_frozen(native, label, commit)
+        native_payload = inspect_candidate_payload(z, native, fixtures)
         package_files = json_member(z, 'package/package-manifest.json', 32*1024**2)
         binaries = json_member(z, 'package/host-binaries.json')
         require(len(binaries) == package.get('native_runtime_files') and len(binaries) >= 10
@@ -290,6 +385,12 @@ def inspect_native(folder, label, commit, git_tree):
             require(installed.get('installed_frozen_workflow') == installed_frozen
                     and _same_numbers(inspect_payload(z, installed_frozen, prefix='installer/installed-frozen/中文 self-test output/')['measurements'], payload['measurements']),
                     'Installed native output differs from the portable package')
+            installed_native = json_member(z, 'installer/installed-native/result.json')
+            verify_native_frozen(installed_native, label, commit)
+            require(installed.get('installed_native_candidate_workflow') == installed_native
+                    and inspect_candidate_payload(z, installed_native, fixtures,
+                        prefix='installer/installed-native/中文 native output/') == native_payload,
+                    'Installed candidate output differs from the portable application')
             with zipfile.ZipFile(folder/(prefix+'-portable.zip')) as portable:
                 require(safe_members(portable) == {APP_NAME+'/'+name for name in package_files},
                         'Portable payload file set differs')
@@ -310,7 +411,10 @@ def inspect_native(folder, label, commit, git_tree):
                         and hashlib.sha256(raw).hexdigest() == meta['sha256'],
                         'Source bytes differ from the reviewed native build: '+name)
     return {'source_tree': source_tree, 'tests': counts, 'test_files': expected_tests,
-            'payload_verification': payload, 'package': package, 'frozen': frozen}
+            'consumer_audit': consumer_audit,
+            'consumer_replay': consumer_replay,
+            'payload_verification': payload, 'package': package, 'frozen': frozen,
+            'native_payload_verification': native_payload}
 
 
 def release_identity(release):
@@ -390,12 +494,15 @@ def publish(request, output):
         for name in checksums:
             target = combined/name
             if target.exists():
-                if name.endswith('-source.zip'):
-                    continue  # OS ZIP metadata can differ; every source byte is compared below.
+                if name.endswith(('-source.zip', '-inputs-2.70.zip')):
+                    continue  # ZIP metadata may differ; each member is independently verified.
                 require(digest(target) == digest(folder/name), 'Shared document bytes differ')
             else:
                 shutil.copyfile(folder/name, target)
     require(trees[0] == trees[1], 'Two platforms did not build identical source bytes')
+    require(native['macos']['native_fixtures'] == native['windows']['native_fixtures']
+            and native['macos']['native_payload_verification'] == native['windows']['native_payload_verification'],
+            'Two platforms produced different native candidates, projects or restoration records')
     left, right = (native[key]['payload_verification'] for key in ('macos', 'windows'))
     require(left['sha256']['project.a7crdisplay'] == right['sha256']['project.a7crdisplay']
             and left['project'] == right['project'] and left['patch_colors'] == right['patch_colors']

@@ -1,0 +1,287 @@
+{
+  "firmware": "2.70",
+  "groups": {
+    "audit": {
+      "cases": [
+        {
+          "module": "test_display_consumer_audit",
+          "name": "test_candidate_only_changes_independently_allowed_ranges_and_exactly_restores[270]"
+        },
+        {
+          "module": "test_display_consumer_audit",
+          "name": "test_every_existing_270_component_mapping_caller_and_state_fragment_is_preserved"
+        },
+        {
+          "module": "test_display_consumer_audit",
+          "name": "test_original_boot_preserves_new_data_and_code_and_retains_native_page_permissions[270]"
+        },
+        {
+          "module": "test_display_consumer_audit",
+          "name": "test_original_direct_call_inventory_has_no_omitted_normal_upload_site[270]"
+        }
+      ],
+      "files": [
+        "tests/research/test_display_consumer_audit.py"
+      ],
+      "selection": "270 or every_existing"
+    },
+    "replay": {
+      "cases": [
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-a]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-b]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-c]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-0-main]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-a]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-b]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-c]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-1-main]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-a]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-b]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-c]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-2-main]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-a]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-b]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-c]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-3-main]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-a]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-b]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-c]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_all_gain_callers_preserve_original_getter_and_native_state_bookkeeping[270-4-main]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_complete_feature_reaches_all_actual_upload_call_sites_and_exact_restore[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[270-False-parameters0]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_disabled_or_identity_configuration_preserves_full_original_outputs[270-True-parameters1]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_gain_before_complete_native_baseline_is_available_passes_unchanged[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_inactive_panel_releases_complete_snapshot_and_passes_native_values[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_late_gamma_does_not_reapply_custom_curve_after_handoff[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_matrix_overflow_falls_back_to_complete_native_parameters[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_mid_sequence_restore_uses_complete_unmodified_native_snapshot[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_non_lcd_other_channel_does_not_release_current_panel_channel[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_panel_remap_restores_old_channel_before_native_noop_channel[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_repeated_fresh_inputs_do_not_accumulate_or_change_native_state[270]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-1]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-2]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-3]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-a-4]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-1]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-2]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-3]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-b-4]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-1]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-2]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-3]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-c-4]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-1]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-2]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-3]"
+        },
+        {
+          "module": "test_display_consumer",
+          "name": "test_shared_channel_gain_first_handoff_restores_every_previous_stage[270-main-4]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[270-disabled]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_disabled_and_identity_all_six_callers_equal_original_registers_and_bookkeeping[270-identity]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_overflow_after_active_panel_restores_then_uses_entire_fresh_original_baseline[270]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-gains]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-gamma_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-1-matrix_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-gains]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-gamma_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-2-matrix_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-gains]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-gamma_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-3-matrix_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-gains]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-gamma_only]"
+        },
+        {
+          "module": "test_display_consumer_controls",
+          "name": "test_shared_channel_each_first_stage_matches_whole_original_register_page[270-4-matrix_only]"
+        }
+      ],
+      "files": [
+        "tests/research/test_display_consumer.py",
+        "tests/research/test_display_consumer_controls.py"
+      ],
+      "selection": "270"
+    }
+  },
+  "schema": "a7cr-display-fixed-ci-cases/1"
+}
