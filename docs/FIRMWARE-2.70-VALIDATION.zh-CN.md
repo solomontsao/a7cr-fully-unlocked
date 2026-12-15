@@ -2,7 +2,7 @@
 
 [固件发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70) · [使用说明](FIRMWARE-2.70.zh-CN.md) · [连接相机后的计划](FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [双平台制作工具验收](validation/recipe-studio/2.0.0-rc1/README.md)
 
-2.70 的固定成品使用 v9 / native contract 4，与 Recipe Studio 2.0.0-rc1 配套。**真机安装、ISP 生效、照片/视频和硬件恢复均待连接后验证。** 此页区分软件原生执行、指令回放、真实临时文件系统与机身行为，不相互替代。
+2.70 的固定成品使用 v9 / native contract 4，与 Recipe Studio 2.0.0-rc1 配套。固件的 8 项附件与制作工具的 9 项附件均已发布并核对。[正式发布 run 49540580534](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49540580534)成功，标签指向 `421f49b93e6e9eee8bc893fa22a0829c9d3b4d38`；[发布回执](validation/sd270/publication/PUBLICATION.json)和[公开资产复核](validation/sd270/publication/release-api-verification.json)记录精确身份。**真机安装、ISP 生效、照片/视频和硬件恢复均待连接后验证。** 此页区分软件原生执行、指令回放、真实临时文件系统与机身行为，不相互替代。
 
 ## 精确输入与成品
 
@@ -40,7 +40,7 @@ worker 中间 ELF 含调试及构建环境信息，整文件摘要并不跨主�
 
 此修正不改变已测原生固件或制作工具。冻结源码仍为 `791230c`；仅发布器、发布专项测试、发布工作流三份文件单独审阅，通过 `publication_source_sha256` 同时绑定发布请求、三份独立审阅及发布回执，其余关键源码和文件集合严格匹配原生工件。发布专项的 34 项回归覆盖证据保真、缺失/错误 JUnit、摘要及集合变动、额外脚本和原生源码变化等情况。
 
-[独立 Linux 发布预检](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49538179977)已通过 34 项专项测试和三份原始工件保真检查。检查的发布修正源码为 `a12d43ec0af2219e599947e7e12f10d1d90cbc63`，维护工作流提交另列于[工件元数据](validation/sd270/publication-preflight/artifact-metadata.json)；[验收回执](validation/sd270/publication-preflight/acceptance.json)、[逐文件摘要](validation/sd270/publication-preflight/preflight.json)及原始 JUnit/输出均已归档。正式发布流程还会在其实际提交上重新运行专项测试、临时 Ext2 检查与固定 DAT 完整审计。发布回执中的 `source_commit` 指原生构建源码，`release_commit` 指带文档和发布编排的标签提交，两者通过精确摘要绑定。
+[独立 Linux 发布预检](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49538179977)已通过 34 项专项测试和三份原始工件保真检查。检查的发布修正源码为 `a12d43ec0af2219e599947e7e12f10d1d90cbc63`，维护工作流提交另列于[工件元数据](validation/sd270/publication-preflight/artifact-metadata.json)；[验收回执](validation/sd270/publication-preflight/acceptance.json)、[逐文件摘要](validation/sd270/publication-preflight/preflight.json)及原始 JUnit/输出均已归档。正式发布在其实际标签提交上再次通过 34 项专项测试、临时 Ext2 六项检查与固定 DAT 完整审计，见[正式运行身份](validation/sd270/publication/artifact-metadata.json)、[原始 JUnit](validation/sd270/publication/tests.xml)和[同次 Ext2](validation/sd270/publication/ext2.json)。发布回执中的 `source_commit` 指原生构建源码，`release_commit` 指带文档和发布编排的标签提交，两者通过精确摘要绑定。
 
 ## 固定文件的完整性检查
 
@@ -50,7 +50,7 @@ worker 中间 ELF 含调试及构建环境信息，整文件摘要并不跨主�
 
 AP worker 为 30672 字节，容量上限 32768；16 个 CP 组件按受审查布局编译并核对所有实际片段和入口。新包严格要求完整配方或 RESET，拒绝旧格式；旧事务日志的恢复仍先于新输入。测试覆盖完整持久化/回读、三处掉电模型、统一代次提交、取消/缺阶段/后期错误、整套原生重生成与帧数据寿命。
 
-[Linux 预检 run 49523634675](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49523634675)已通过，实际审查源码为 791，维护工作流提交另行记录在[工件身份](validation/sd270/linux-preflight/artifact-metadata.json)。[六项 Ext2 检查](validation/sd270/linux-preflight/ext2.json)在新建临时 loop 镜像中验证硬链接保真、同 inode 重命名、持有旧 inode 时的重命名/删除、关闭后空间释放和目录增长复用；隔离及全部清理标志通过。[固定 DAT 重建](validation/sd270/linux-preflight/preflight.json)与[完整审计](validation/sd270/linux-preflight/audit.json)也通过。此处没有执行真实 AP journal 恢复、相机控制器、SD 驱动或实际掉电验收；发布流程会在其自身源码提交上重新执行这些文件系统检查并绑定报告摘要。
+[Linux 预检 run 49523634675](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49523634675)已通过，实际审查源码为 791，维护工作流提交另行记录在[工件身份](validation/sd270/linux-preflight/artifact-metadata.json)。[六项 Ext2 检查](validation/sd270/linux-preflight/ext2.json)在新建临时 loop 镜像中验证硬链接保真、同 inode 重命名、持有旧 inode 时的重命名/删除、关闭后空间释放和目录增长复用；隔离及全部清理标志通过。[固定 DAT 重建](validation/sd270/linux-preflight/preflight.json)与[完整审计](validation/sd270/linux-preflight/audit.json)也通过。正式发布已在其自身源码提交上再次执行并绑定报告摘要。此处没有执行真实 AP journal 恢复、相机控制器、SD 驱动或实际掉电验收。
 
 ## 色彩与硬件边界
 

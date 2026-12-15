@@ -1,0 +1,104 @@
+{
+  "run_id": 49540580534,
+  "source_commit": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+  "workflow_path": ".github/workflows/publish-firmware-270.yml",
+  "status": "completed",
+  "conclusion": "success",
+  "artifact": {
+    "id": 16880845255,
+    "name": "firmware-270-publication-421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+    "size_in_bytes": 1098428,
+    "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16880845255",
+    "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16880845255/zip",
+    "expired": false,
+    "created_at": "2026-12-15T12:35:52Z",
+    "expires_at": "2027-03-15T12:31:34Z",
+    "updated_at": "2026-12-15T12:35:52Z",
+    "digest": "sha256:728a0d1844ead41e434372f2b83670b48df72cc63428dd606c5836af807aa3ce",
+    "workflow_run": {
+      "id": 49540580534,
+      "repository_id": 1424394976,
+      "head_repository_id": 1424394976,
+      "head_branch": "release-firmware-270",
+      "head_sha": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38"
+    }
+  },
+  "jobs": [
+    {
+      "id": 152528373549,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49540580534,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-sd-lut.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify publication-only evidence preservation and source boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify filesystem semantics in a new isolated temporary loop image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Reconstruct, independently audit and publish the reviewed fixed artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Preserve publication and deep audit evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ]
+}

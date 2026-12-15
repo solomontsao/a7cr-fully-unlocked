@@ -1,0 +1,267 @@
+{
+  "schema": "a7cr-270-postpublication-remote-review/1",
+  "reviewer": "studio_270_audit",
+  "ok": true,
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "release_commit": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+  "queried_via": "GitHub connector GET only",
+  "publication_run": {
+    "id": 49540580534,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+    "path": ".github/workflows/publish-firmware-270.yml",
+    "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49540580534"
+  },
+  "publication_job": [
+    {
+      "id": 152528373549,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-sd-lut.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify publication-only evidence preservation and source boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify filesystem semantics in a new isolated temporary loop image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Reconstruct, independently audit and publish the reviewed fixed artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Preserve publication and deep audit evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "tag": {
+    "ref": "refs/tags/firmware-v2.70",
+    "object": {
+      "sha": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+      "type": "commit",
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/git/commits/421f49b93e6e9eee8bc893fa22a0829c9d3b4d38"
+    }
+  },
+  "firmware_release": {
+    "id": 483200489,
+    "tag_name": "firmware-v2.70",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70",
+    "assets": [
+      {
+        "id": 885044527,
+        "name": "A7CR-2.70-SD-companion.zip",
+        "size": 55618,
+        "digest": "sha256:f197ed9c81d6cb5364bb92188f26f74c622fbfa25b8d505486ffd50e450416b8",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/A7CR-2.70-SD-companion.zip"
+      },
+      {
+        "id": 885044525,
+        "name": "A7CR-2.70-source.zip",
+        "size": 6015764,
+        "digest": "sha256:baf43fd69e946ce1ded14f93814afc9b8369fc984869c428ab789d28692a6fdd",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/A7CR-2.70-source.zip"
+      },
+      {
+        "id": 885044532,
+        "name": "A7CR6.BIN",
+        "size": 190684,
+        "digest": "sha256:abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/A7CR6.BIN"
+      },
+      {
+        "id": 885044528,
+        "name": "BODYDATA.DAT",
+        "size": 1140252120,
+        "digest": "sha256:08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/BODYDATA.DAT"
+      },
+      {
+        "id": 885044524,
+        "name": "FIRMWARE-USAGE.zh-CN.md",
+        "size": 6955,
+        "digest": "sha256:45a9e77185e99b61239bc77809df8eef3ab6f55f1c91849314bed85046c6e5c2",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/FIRMWARE-USAGE.zh-CN.md"
+      },
+      {
+        "id": 885044587,
+        "name": "PUBLICATION.json",
+        "size": 162555,
+        "digest": "sha256:f283021481349c8a48e192cab27d42237ecacd96895ac73b26186e0f877fd780",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/PUBLICATION.json"
+      },
+      {
+        "id": 885044582,
+        "name": "SHA256SUMS.txt",
+        "size": 589,
+        "digest": "sha256:aaddb4407ce6880f3a1c50c57c8d6d5e88b26739578ad79ed63183c476a9c243",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/SHA256SUMS.txt"
+      },
+      {
+        "id": 885044591,
+        "name": "VALIDATION.zip",
+        "size": 1051714,
+        "digest": "sha256:9ef55bc6cb295b9827bee6fbc3ec502d0d352ec65a9283cd65a09c0059c73176",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/VALIDATION.zip"
+      }
+    ]
+  },
+  "checks": {
+    "exact_eight_firmware_assets_uploaded": true,
+    "fixed_dat_digest_and_size_match_previously_reviewed_file": true,
+    "default_bin_digest_and_size_match_reviewed_companion": true,
+    "release_tag_points_to_publication_commit": true,
+    "all_publication_steps_successful": true,
+    "recipe_studio_all_nine_asset_identities_unchanged": true,
+    "recipe_studio_nine_asset_hashes_recomputed_against_prior_local_reviewed_files": true
+  },
+  "recipe_studio_release": {
+    "id": 483069486,
+    "tag_name": "recipe-studio-v2.0.0-rc1",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1",
+    "assets": [
+      {
+        "id": 884648763,
+        "name": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip",
+        "size": 274649,
+        "digest": "sha256:73e28483913fc031188aae076e5c0f10f21666251a34d80a642418ff70109f2a",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64-validation.zip"
+      },
+      {
+        "id": 884648772,
+        "name": "A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg",
+        "size": 65260555,
+        "digest": "sha256:c4bbc78337b44f18940b80e95e51a9d97fe6445a8e678997b0d32c92739f012b",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-macOS-arm64.dmg"
+      },
+      {
+        "id": 884648834,
+        "name": "A7CR-Recipe-Studio-2.0.0-rc1-source.zip",
+        "size": 696296,
+        "digest": "sha256:9e0866f9ac1077bbef8f2dee7ca6afa437924ae9db2ad77ab3aaccebf39fd3a7",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-source.zip"
+      },
+      {
+        "id": 884648775,
+        "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip",
+        "size": 94162382,
+        "digest": "sha256:1d27a2eaeeb10898cc191503418ee8be9beff2681781169bc651504b821cb5d0",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-portable.zip"
+      },
+      {
+        "id": 884648766,
+        "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe",
+        "size": 70821723,
+        "digest": "sha256:a408be5a8e0c5639e3a10c289da3e2894e9141cef3d3341783a10ff0fe6dc3fd",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-Setup.exe"
+      },
+      {
+        "id": 884648777,
+        "name": "A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip",
+        "size": 365104,
+        "digest": "sha256:de843a24dd26654ccf977e632c3e1ff3351bd1a6df2e7e3d82ee8da70497e1e6",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/A7CR-Recipe-Studio-2.0.0-rc1-Windows-x64-validation.zip"
+      },
+      {
+        "id": 884648846,
+        "name": "PUBLICATION.json",
+        "size": 103642,
+        "digest": "sha256:a6247a621b8eaaa730e41538601433e971404f20a9994df65968f53bfcca3ff3",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/PUBLICATION.json"
+      },
+      {
+        "id": 884648910,
+        "name": "RECIPE-STUDIO-USAGE.zh-CN.txt",
+        "size": 5132,
+        "digest": "sha256:75d037f6ec00ecb98b063340d3c7dc28c5ed05896afa79ccb697b8d910a85ee9",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/RECIPE-STUDIO-USAGE.zh-CN.txt"
+      },
+      {
+        "id": 884648911,
+        "name": "SHA256SUMS.txt",
+        "size": 877,
+        "digest": "sha256:1c9acbb90e561d7f8a199c4b3fa01f1572f7388b59a5b07abeba1c76bb5ded3a",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/recipe-studio-v2.0.0-rc1/SHA256SUMS.txt"
+      }
+    ]
+  },
+  "scope": "Remote run/tag/release/asset identity observation and existing app-file hash cross-check. This review does not claim downloading the new firmware release's full assets; a separate receipt/content download is handled by the lead reviewer.",
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "external_mutations_performed": false
+}

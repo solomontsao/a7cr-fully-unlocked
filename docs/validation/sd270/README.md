@@ -29,8 +29,8 @@
 ## 其他证据与范围
 
 - [本机最终原生验证](local-macos-verification.json)：同组 1422 项；不冒充远端 Python 3.12.10 工件。
-- Linux 固定成品预检：[运行身份](linux-preflight/artifact-metadata.json)、[重建](linux-preflight/preflight.json)、[完整明文审计](linux-preflight/audit.json)、[隔离 Ext2 原语检查](linux-preflight/ext2.json)。正式发布会在实际标签提交上重新检查，不拿预检替代正式运行。
+- Linux 固定成品预检：[运行身份](linux-preflight/artifact-metadata.json)、[重建](linux-preflight/preflight.json)、[完整明文审计](linux-preflight/audit.json)、[隔离 Ext2 原语检查](linux-preflight/ext2.json)。正式发布在实际标签提交上再次检查，见下方正式发布证据。
 - [Windows 诊断与官方源码](windows-faulthandler-official-source-review-791.md)：受控 on/off 结果保留非法访问错误，但没有逐一归因普通组全部 1990 条诊断。
 - [双平台 Recipe Studio 验收](../recipe-studio/2.0.0-rc1/README.md)：独立的 100 项源码测试和实际 GUI/安装验收，不与固件测试相加当作覆盖率。
 
-实际公开下载后的资产身份、版本标签、源码、DAT 与既有 Release 保留状态，以该 Release 的 `PUBLICATION.json`、`SHA256SUMS.txt` 和发布后复核记录为准。
+正式发布已成功：[发布回执](publication/PUBLICATION.json)、[8 项附件](publication/published-assets.json)、[SHA256SUMS](publication/SHA256SUMS.txt)、[公开 API 与原始证据复核](publication/release-api-verification.json)、[智能体独立只读复核](publication/studio-postpublication-remote-review.json)。标签指向 `421f49b93e6e9eee8bc893fa22a0829c9d3b4d38`。同次 34 项发布回归和 Ext2 六项检查通过，全部隔离清理完成；三份最终归档的 native 成员与原始 ZIP 逐字节相同。此前 18 个 Release 的标签、附件与状态均保持一致。

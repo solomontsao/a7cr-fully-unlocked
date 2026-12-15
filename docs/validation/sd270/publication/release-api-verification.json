@@ -1,0 +1,109 @@
+{
+  "schema": "a7cr-firmware-270-postpublication-review/1",
+  "ok": true,
+  "release_id": 483200489,
+  "tag": "firmware-v2.70",
+  "release_commit": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+  "source_commit": "791230c66b49ce367d17fa63d20a3cf08250e249",
+  "publication_run_id": 49540580534,
+  "publication_artifact": {
+    "id": 16880845255,
+    "name": "firmware-270-publication-421f49b93e6e9eee8bc893fa22a0829c9d3b4d38",
+    "size_in_bytes": 1098428,
+    "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16880845255",
+    "archive_download_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/artifacts/16880845255/zip",
+    "expired": false,
+    "created_at": "2026-12-15T12:35:52Z",
+    "expires_at": "2027-03-15T12:31:34Z",
+    "updated_at": "2026-12-15T12:35:52Z",
+    "digest": "sha256:728a0d1844ead41e434372f2b83670b48df72cc63428dd606c5836af807aa3ce",
+    "workflow_run": {
+      "id": 49540580534,
+      "repository_id": 1424394976,
+      "head_repository_id": 1424394976,
+      "head_branch": "release-firmware-270",
+      "head_sha": "421f49b93e6e9eee8bc893fa22a0829c9d3b4d38"
+    }
+  },
+  "source_and_tag_verified": true,
+  "published_asset_count": 8,
+  "all_asset_sizes_and_digests_match_publication_receipt": true,
+  "all_seven_manifest_entries_match_live_release": true,
+  "receipt_and_manifest_bytes_match_live_api": true,
+  "all_native_evidence_members_match_original_archives": true,
+  "publication_tests": 34,
+  "publication_tests_failed": 0,
+  "publication_tests_skipped": 0,
+  "ext2_cases": 6,
+  "ext2_cleanup_verified": true,
+  "content_audit_ok": true,
+  "previous_releases_unchanged": 18,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "assets": [
+    {
+      "id": 885044527,
+      "name": "A7CR-2.70-SD-companion.zip",
+      "size": 55618,
+      "digest": "sha256:f197ed9c81d6cb5364bb92188f26f74c622fbfa25b8d505486ffd50e450416b8",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/A7CR-2.70-SD-companion.zip"
+    },
+    {
+      "id": 885044525,
+      "name": "A7CR-2.70-source.zip",
+      "size": 6015764,
+      "digest": "sha256:baf43fd69e946ce1ded14f93814afc9b8369fc984869c428ab789d28692a6fdd",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/A7CR-2.70-source.zip"
+    },
+    {
+      "id": 885044532,
+      "name": "A7CR6.BIN",
+      "size": 190684,
+      "digest": "sha256:abc967bfd716a2f408c35e925a35efd22ebe61b3427b74ecb07ac143587f10c9",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/A7CR6.BIN"
+    },
+    {
+      "id": 885044528,
+      "name": "BODYDATA.DAT",
+      "size": 1140252120,
+      "digest": "sha256:08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/BODYDATA.DAT"
+    },
+    {
+      "id": 885044524,
+      "name": "FIRMWARE-USAGE.zh-CN.md",
+      "size": 6955,
+      "digest": "sha256:45a9e77185e99b61239bc77809df8eef3ab6f55f1c91849314bed85046c6e5c2",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/FIRMWARE-USAGE.zh-CN.md"
+    },
+    {
+      "id": 885044587,
+      "name": "PUBLICATION.json",
+      "size": 162555,
+      "digest": "sha256:f283021481349c8a48e192cab27d42237ecacd96895ac73b26186e0f877fd780",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/PUBLICATION.json"
+    },
+    {
+      "id": 885044582,
+      "name": "SHA256SUMS.txt",
+      "size": 589,
+      "digest": "sha256:aaddb4407ce6880f3a1c50c57c8d6d5e88b26739578ad79ed63183c476a9c243",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/SHA256SUMS.txt"
+    },
+    {
+      "id": 885044591,
+      "name": "VALIDATION.zip",
+      "size": 1051714,
+      "digest": "sha256:9ef55bc6cb295b9827bee6fbc3ec502d0d352ec65a9283cd65a09c0059c73176",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/firmware-v2.70/VALIDATION.zip"
+    }
+  ]
+}
