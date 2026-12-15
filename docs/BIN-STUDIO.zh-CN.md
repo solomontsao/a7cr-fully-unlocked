@@ -8,7 +8,7 @@ A7CR BIN Studio 是离线六槽滤镜编辑器。它把本地 `.cube` 或受支�
 
 ## 下载与安装
 
-从 [BIN Studio 发布列表](https://github.com/solomontsao/a7cr-fully-unlocked/releases) 选择已有完整验证附件的版本。1.1.0-rc2 的目标 tag 为 `bin-studio-v1.1.0-rc2`；尚未出现该 tag 时，请按 [源码构建说明](BIN-STUDIO-BUILD.zh-CN.md) 使用开发版，不要把旧安装包当作本版。普通用户使用安装包无需安装 Python。软件不访问相机，不需要 USB 驱动、管理员权限或固件文件。
+从 [BIN Studio 1.1.0-rc2 发布页](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2) 下载对应平台的软件。核对[附件清单](validation/bin-studio/1.1.0-rc2/published-assets.json)和 SHA-256 后安装。使用安装包无需安装 Python。软件不访问相机，无需 USB 驱动、管理员权限或固件文件。
 
 | 文件 | 用途 |
 | --- | --- |

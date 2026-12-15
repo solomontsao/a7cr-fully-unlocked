@@ -12,19 +12,19 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 ## BIN Studio：制作自己的六槽滤镜
 
-**[下载 A7CR BIN Studio 1.1.0-rc1](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc1)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [交付状态与验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
+**[下载 A7CR BIN Studio 1.1.0-rc2](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2)** · **[使用说明](docs/BIN-STUDIO.zh-CN.md)** · [v8 迁移指南](docs/NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [验收范围](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [转换范围与误差](docs/BIN-STUDIO-LIMITATIONS.zh-CN.md) · [源码复现与打包](docs/BIN-STUDIO-BUILD.zh-CN.md) · [保留的 1.0 发布](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.0.0-rc1)
 
 独立的 macOS Apple Silicon / Windows x64 桌面工具，无需 Python、相机连接或 USB 驱动。六个槽位可分别选择 CUBE 或支持的 DCP，设置名称、短码与强度，预览模型效果，保存可独立重开的项目，再导出 `A7CR6.BIN`。短码同步生成普通、选中、紧凑与竖屏四种标签；默认导出 24 图 v7，也支持旧 12 图 v6。推荐配合 2.53 研究固件，制卡、冷启动与视频待验收步骤见同版指南。
 
 现有 DCP/CUBE 转换采用固定 1215 字节色彩修正网格拟合。DCP 提取受支持的 LookTable / ToneCurve，不包含完整 Adobe RAW 处理；强烈色调、HDR 和需要矩阵或其他管线阶段的效果有明确限制。预览与误差属于软件模型，不能替代 A7CR 实拍验收。BIN Studio 是独立制作工具，不刷写固件；硬件效果验收仍待连接相机完成。
 
-1.1.0-rc1 提供 Mac arm64 DMG、Windows x64 便携 ZIP 与安装 EXE、源码和验证附件。同一源码 `c9b0e8b` 的两平台原生 CI 各通过 273 项测试与 16 项冻结 GUI 检查；三位智能体对固定附件独立复核。完整身份、平台限制和文件摘要以同版 `PUBLICATION.json`、`SHA256SUMS.txt` 及验证附件为准。
+1.1.0-rc2 提供 macOS 14+ Apple Silicon DMG、Windows x64 便携 ZIP 与安装 EXE、源码和验证附件。[同一源码](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c21612d2ae7ed441e5e0d37527bc68a89877c8b6)在两平台各通过 304 项测试与 22 项打包后 GUI 检查。三份独立复核覆盖 Mac、Windows 和 v8 数值契约。Mac 使用临时签名，未经 Apple 公证。Windows 包未签名。下载前请核对[九项附件与摘要](docs/validation/bin-studio/1.1.0-rc2/published-assets.json)。
 
 ## 原生配方 + 残差 SD BIN：开发进度
 
 [交付状态与未完成项](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [固件侧最新实现与双平台复跑](docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md) · [完整开发与恢复说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
-1.1.0-rc1 预发布新增 v8 离线制作：同一文件保存六槽 Gamma、CC1、矩阵和残差色表，项目支持整套强度复位、精确恢复、原生配方导入导出，并继续读写旧 v6/v7。AP 的原生持久化、旧格式切回和 journal 恢复已有实际指令离线回放；CP 矩阵、CC1、Gamma 组件已有回放与交叉审阅，四阶段共同生产、提交及整套回退仍未完成。**目前没有可用于 v8 的已发布 DAT；2.53 及以前固件不支持 v8。**
+1.1.0-rc2 兼容 v6、v7 和两种 v8 契约。旧 v8 默认保留 revision 1。选用绝对参数的 revision 2 需要在“文件”菜单明确迁移并另存。Gamma、CC1、矩阵和残差的整数数据保持一致，适用条件发生变化。**目前没有可用于 v8 的已发布 DAT。2.53 及以前固件不支持 v8。**
 
 固件侧新增绝对矩阵／CC1 消费者、独立 Gamma 回退表、按值携带代次的原生队列、残差与提交前检查，以及共同代码布局和只读页表验证。修复了旧 BIN 清除 native pack 后 Gamma 默认表同时丢失的组件缺陷。完整 worker 与恢复调度、不同队列的收集排他和全部视频读取入口仍待闭合；本次发布的是固件开发代码、复跑工具和交叉证据，未新增可刷机包。具体范围以[固件侧说明](docs/NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)为准。
 

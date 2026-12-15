@@ -4,7 +4,13 @@
 
 后续固件侧更新已加入绝对矩阵／CC1、实际接纳／取值调用点、独立 Gamma 默认表、代次队列、残差 descriptor 与收集前检查，并提供共同链接和双平台复跑工具。完整实现、最新证据与明确阻断见 [固件侧更新说明](NATIVE-FIRMWARE-COMPONENTS.zh-CN.md)。这些代码不属于下文固定 c9 源码的桌面包，也没有替换 2.53 DAT；下文原有 CP 测试数字保留为上一检查点的历史结果，不能当作最新总数。
 
-这里的 BIN Studio 1.1.0-rc1 是桌面制作工具版本；v8 是 BIN 文件格式。它们都不是机身固件版本，也不是用于 updater 的 Firmware Studio 1.1.0-rc4。
+## 当前桌面工具 1.1.0-rc2
+
+[下载 Mac 与 Windows 软件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2) · [使用说明](BIN-STUDIO.zh-CN.md) · [v8 契约与迁移](NATIVE-CONTRACT-MIGRATION.zh-CN.md) · [九项附件摘要](validation/bin-studio/1.1.0-rc2/published-assets.json)
+
+[固定源码 c21612d](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c21612d2ae7ed441e5e0d37527bc68a89877c8b6)在 [macOS 和 Windows 原生构建](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48968264589)中各通过 304 项测试、22 项打包后 GUI 检查，均无跳过。核对了 [Mac DMG 中的 App](validation/bin-studio/1.1.0-rc2/native-macos-review.json)、[Windows 便携及安装结果](validation/bin-studio/1.1.0-rc2/native-windows-review.json)和[六槽格式与数值](validation/bin-studio/1.1.0-rc2/native-recipe-contract-review.json)。[发布任务](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49455161162)已完成，标签指向该固定源码。Mac 要求 macOS 14+、Apple Silicon，采用临时签名，未公证。Windows x64 包未签名。
+
+RC2 支持显式迁移 revision 1 到 revision 2。请保留旧文件，迁移后另存并重新检查契约。只想继续在 2.53 使用滤镜的用户请选择 v7 或 v6。BIN Studio 是制作工具，v8 是文件格式，Firmware Studio 1.1.0-rc4 用于维护 updater。
 
 ## 可以使用的功能
 
@@ -16,7 +22,7 @@
 
 操作步骤、CLI、模型输入检查及源码构建分别见 [工具使用说明](BIN-STUDIO.zh-CN.md)、[原生配方说明](NATIVE-SD-BIN.zh-CN.md)、[构建说明](BIN-STUDIO-BUILD.zh-CN.md)。桌面工具不使用相机 USB，无需安装 Sony/WinUSB 驱动。
 
-## 精确来源与测试
+## 历史版本 1.1.0-rc1 的来源与测试
 
 桌面候选源码固定为 [`c9b0e8baebdc907a60d23b97a59d4b7501f0ce97`](https://github.com/solomontsao/a7cr-fully-unlocked/commit/c9b0e8baebdc907a60d23b97a59d4b7501f0ce97)，原生构建为 [run 48932767329](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48932767329)。该固定提交之后新增的 Gamma 探针与研究报告不属于这次桌面包的构建源码。
 

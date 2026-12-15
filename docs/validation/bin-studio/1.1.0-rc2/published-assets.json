@@ -1,0 +1,77 @@
+{
+  "tag": "bin-studio-v1.1.0-rc2",
+  "release_id": 482632896,
+  "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc2",
+  "published_at": "2026-12-15T03:28:31Z",
+  "prerelease": true,
+  "draft": false,
+  "source": "c21612d2ae7ed441e5e0d37527bc68a89877c8b6",
+  "build_run": 48968264589,
+  "publish_run": 49455161162,
+  "publication_commit": "e783f18e4561b34b03a2ad6c35b6ed2eb9740bf4",
+  "assets": [
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64-validation.zip",
+      "id": 883072505,
+      "bytes": 402852,
+      "sha256": "90d456259f9ed99eef21c8a9bb2fb45d0abbbf90f7029ba92a823e43f02cf8fe",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64-validation.zip"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64.dmg",
+      "id": 883072509,
+      "bytes": 65435579,
+      "sha256": "cfa0d7e21a6908eea42bf21b04a5dacef3294d11e4bf1104086b2f11546f9f39",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/A7CR-BIN-Studio-1.1.0-rc2-macOS-arm64.dmg"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc2-source.zip",
+      "id": 883072543,
+      "bytes": 753083,
+      "sha256": "a3ce122cdb7f4d45b73565e06b53bc1d5441a3020e66759ba69cb4da204a300a",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/A7CR-BIN-Studio-1.1.0-rc2-source.zip"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-portable.zip",
+      "id": 883072511,
+      "bytes": 94390239,
+      "sha256": "9b1bd948f6218d227a033f8a78b6bbc4ddbbf1a55451ac66d180185eb276e8d5",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-portable.zip"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-Setup.exe",
+      "id": 883072512,
+      "bytes": 71008173,
+      "sha256": "b743cc5dd6207dee26093f1e4a71e87b1feed052a8b43582a51abb50f0e13218",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-Setup.exe"
+    },
+    {
+      "name": "A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-validation.zip",
+      "id": 883072510,
+      "bytes": 552359,
+      "sha256": "de15defdfb7c74ad5c1a64a892b0591e5d75f99913b6338e677a75798e63edaa",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/A7CR-BIN-Studio-1.1.0-rc2-Windows-x64-validation.zip"
+    },
+    {
+      "name": "BIN-STUDIO-USAGE.zh-CN.txt",
+      "id": 883072547,
+      "bytes": 14425,
+      "sha256": "aee131462e3e29af0e7c0bb0b1be7bdd149ca35154c4418fb3bd5929723c252d",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/BIN-STUDIO-USAGE.zh-CN.txt"
+    },
+    {
+      "name": "PUBLICATION.json",
+      "id": 883072600,
+      "bytes": 42649,
+      "sha256": "51bb05295717dfbcbf6aab97b7c663b0b3800ee930f169dada1f3aa54811479c",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/PUBLICATION.json"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "id": 883072601,
+      "bytes": 856,
+      "sha256": "c0af353d68c7c0e58c56e14fab872919feef36be295c0fcacff53d7d5b67ec28",
+      "url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/bin-studio-v1.1.0-rc2/SHA256SUMS.txt"
+    }
+  ]
+}
