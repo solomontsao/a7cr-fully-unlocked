@@ -12,13 +12,15 @@
 
 **本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
 
-[本轮进展、验证方法和限制](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md) · [Mac / Windows 操作说明](docs/FIRMWARE-2.60.zh-CN.md) · [下载离线准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-offline-kit.zip)
+[本轮使用说明与联测报告](docs/FIRMWARE-2.60-STREAM.zh-CN.md) · [Mac / Windows 快速指南](docs/examples/sd260/R2-guide.zh-CN.md) · [下载新版电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-offline.zip)
 
 ### 本轮验证范围
 
-2.60 只接收 **v8 revision 2**。受测接收器每次重新上传残差 LUT。旧 CPU 回执不再允许跳过传输。恢复历史文件后先核对原挂载，再访问卡。新增的离线工具可检查单独提供的活动色表记录。**硬件完成信号、全部视频入口、整机冷启动及恢复仍未验收。** 已装 2.70 的机身继续按上方公告停用。
+2.60 只接收 **v8 revision 2**。请在将来升级前先制作并验证新的 BIN。使用新版电脑准备包核对计划、CPU 完成和独立活动色表记录。保留的上一版说明和 ZIP 供复查历史结果。
 
-[启动故障共性与恢复边界](docs/FIRMWARE-2.60-BOOT-RISKS.zh-CN.md) · [独立记录工具](docs/FIRMWARE-2.60-OBSERVATION.zh-CN.md) · [离线复验清单](docs/validation/sd260-runtime/manifest.json)
+386 项离线测试通过。固定长度复制候选把每次复制区间的模拟指令数从 563 降到 261，六槽压力输入仍写入 102 次，传输量仍为首轮 24 次的 4.25 倍。原 POST 任务已在模拟环境中执行列表遍历和归还。一次性快照处理了提前装载和迟到的恢复结果，仅在宿主模型中生效。**独立 ISP 硬件回执、全部视频入口、整机冷启动和异常恢复仍待验证。** 2.70 的故障共性尚未排除。
+
+[2.70 故障共性排查](docs/validation/sd260-stream/incident.zh-CN.md) · [复验步骤](docs/validation/sd260-stream/README.md) · [实测汇总](docs/validation/sd260-stream/summary.json) · [上一轮基线](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md)
 
 ## 历史项目概览
 
@@ -36,7 +38,7 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **升级 2.60 前，建议先在电脑上用 BIN Studio 1.1.0-rc3 重新制作并检查 v8 revision 2 的 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
 
-[离线准备包](docs/examples/sd260/A7CR-2.60-offline-kit.zip) · [两平台使用说明](docs/FIRMWARE-2.60.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [本轮交叉验收](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md)
+[离线准备包](docs/examples/sd260/A7CR-2.60-R2-offline.zip) · [两平台使用说明](docs/FIRMWARE-2.60-STREAM.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [本轮交叉验收](docs/validation/sd260-stream/README.md)
 
 **尚无可刷的 2.60 DAT。** 已发布的 [firmware-v2.53](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53) 仍使用 v6/v7。请保留原卡。在本分支的实验策略下，六槽在参数 0 和经过核对的参数 21 环境均可在首代提交。文件仍按 R2 写参数 0。请勿在制作器中点「启用参数 21」。完整开机、全部视频入口及 ISP 硬件回执仍未验收。
 
