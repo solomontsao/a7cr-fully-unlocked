@@ -14,6 +14,12 @@
 3. 在浏览器本地打开 `A7CR-2.60-check.html`，拖入最终导出的 BIN。应当显示 v8 revision 2。核对六槽名称、短码、原生配方、残差与四种标签图。只选 v8 不能保证修订号正确。
 4. 保存好项目和导出文件。当前不操作 SD 卡、不连接相机。R2 文件只写参数 0。2.60 的实验运行策略在核对 Gamma 域、矩阵和 CC1 系数组后，才允许参数 21 使用同一份配方。实机模式映射和 ISP 锁存尚未验收。
 
+**已装 2.70 的机身请遵循[停用公告](https://github.com/solomontsao/a7cr-fully-unlocked#readme)。** 保持机身和卡的现状。这里的复位示例没有固件恢复功能。
+
+## 可选的记录核对工具
+
+新增的 `isp_observation.py` 仅供研究人员在电脑上比对已有的归一化记录，普通制表不需要 Python。请参阅[记录格式和限制](https://github.com/solomontsao/a7cr-fully-unlocked/blob/research/sd260-r2-runtime/docs/FIRMWARE-2.60-OBSERVATION.zh-CN.md)。它不读取相机，不处理 BIN 或 DAT，也不能从 CPU 复制日志推断 ISP 已生效。
+
 ## 两个对照文件
 
 | 文件 | 预期内容 |

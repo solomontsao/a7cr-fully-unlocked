@@ -27,6 +27,7 @@ def build():
     files = {name: (SRC/name).read_bytes() for name in
              ('README.md', project, 'A7CR6.BIN','six-reset-r2.BIN')}
     files[HTML.name] = HTML.read_bytes()
+    files['isp_observation.py'] = (ROOT/'tools/native_recipe/isp_observation.py').read_bytes()
     full, blank = files['A7CR6.BIN'], files['six-reset-r2.BIN']
     p = Project.load(SRC/project)
     if sha(full) != EXAMPLE or not inspect_bin(full)['all_native'] or p.to_bin() != full:

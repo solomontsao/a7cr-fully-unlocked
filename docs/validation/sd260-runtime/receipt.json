@@ -4,26 +4,29 @@
     "format": 8,
     "revision": 2
   },
-  "controls": 16,
+  "controls": 17,
   "hardware_latch_confirmed": false,
   "installable": false,
-  "limitation": "Silent loss of destination contents across distinct same-generation frames cannot be detected by CPU receipts. Simulated explicit invalidation triggers fresh stores. No independent ISP report is modeled.",
+  "limitation": "CPU completions do not permit reuse. Each eligible receiver refreshes. A separate software model can drop writes or lose state before use. No independent physical status, latency or display/encoder confirmation.",
   "live_video_verified": false,
   "offline": true,
   "parameter21": {
     "callbacks_per_session": 10,
     "cold_sessions": 6,
-    "cpu_uploads": 24,
-    "cpu_words": 9720,
+    "cpu_uploads": 102,
+    "cpu_words": 41310,
     "direct_sites_per_session": 15,
+    "initial_cpu_words": 9720,
     "receivers_after_upload_per_session": 13,
     "records": [
       {
-        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "ap_output_sha256": "fd59d986e02caaf750e40beb92e4b9ac1bb04c9272edd5db5246e7249ecedc02",
         "camera_io": false,
         "code": "X1D",
+        "cpu_words_refreshed": 5265,
         "direct_sites": 15,
         "hardware_latch_confirmed": false,
+        "last_ticket": 17,
         "parameter": 21,
         "queue_callbacks": 10,
         "receipts": [
@@ -100,16 +103,20 @@
             "ticket": 4
           }
         ],
+        "reuse": false,
         "slot": 1,
         "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
-        "subsequent_receivers": 13
+        "subsequent_receivers": 13,
+        "subsequent_uploads": 13
       },
       {
-        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "ap_output_sha256": "fd59d986e02caaf750e40beb92e4b9ac1bb04c9272edd5db5246e7249ecedc02",
         "camera_io": false,
         "code": "5207",
+        "cpu_words_refreshed": 5265,
         "direct_sites": 15,
         "hardware_latch_confirmed": false,
+        "last_ticket": 17,
         "parameter": 21,
         "queue_callbacks": 10,
         "receipts": [
@@ -186,16 +193,20 @@
             "ticket": 4
           }
         ],
+        "reuse": false,
         "slot": 2,
         "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
-        "subsequent_receivers": 13
+        "subsequent_receivers": 13,
+        "subsequent_uploads": 13
       },
       {
-        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "ap_output_sha256": "fd59d986e02caaf750e40beb92e4b9ac1bb04c9272edd5db5246e7249ecedc02",
         "camera_io": false,
         "code": "TEL",
+        "cpu_words_refreshed": 5265,
         "direct_sites": 15,
         "hardware_latch_confirmed": false,
+        "last_ticket": 17,
         "parameter": 21,
         "queue_callbacks": 10,
         "receipts": [
@@ -272,16 +283,20 @@
             "ticket": 4
           }
         ],
+        "reuse": false,
         "slot": 3,
         "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
-        "subsequent_receivers": 13
+        "subsequent_receivers": 13,
+        "subsequent_uploads": 13
       },
       {
-        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "ap_output_sha256": "fd59d986e02caaf750e40beb92e4b9ac1bb04c9272edd5db5246e7249ecedc02",
         "camera_io": false,
         "code": "M9",
+        "cpu_words_refreshed": 5265,
         "direct_sites": 15,
         "hardware_latch_confirmed": false,
+        "last_ticket": 17,
         "parameter": 21,
         "queue_callbacks": 10,
         "receipts": [
@@ -358,16 +373,20 @@
             "ticket": 4
           }
         ],
+        "reuse": false,
         "slot": 4,
         "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
-        "subsequent_receivers": 13
+        "subsequent_receivers": 13,
+        "subsequent_uploads": 13
       },
       {
-        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "ap_output_sha256": "fd59d986e02caaf750e40beb92e4b9ac1bb04c9272edd5db5246e7249ecedc02",
         "camera_io": false,
         "code": "NC",
+        "cpu_words_refreshed": 5265,
         "direct_sites": 15,
         "hardware_latch_confirmed": false,
+        "last_ticket": 17,
         "parameter": 21,
         "queue_callbacks": 10,
         "receipts": [
@@ -444,16 +463,20 @@
             "ticket": 4
           }
         ],
+        "reuse": false,
         "slot": 5,
         "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
-        "subsequent_receivers": 13
+        "subsequent_receivers": 13,
+        "subsequent_uploads": 13
       },
       {
-        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "ap_output_sha256": "fd59d986e02caaf750e40beb92e4b9ac1bb04c9272edd5db5246e7249ecedc02",
         "camera_io": false,
         "code": "RN",
+        "cpu_words_refreshed": 5265,
         "direct_sites": 15,
         "hardware_latch_confirmed": false,
+        "last_ticket": 17,
         "parameter": 21,
         "queue_callbacks": 10,
         "receipts": [
@@ -530,9 +553,11 @@
             "ticket": 4
           }
         ],
+        "reuse": false,
         "slot": 6,
         "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
-        "subsequent_receivers": 13
+        "subsequent_receivers": 13,
+        "subsequent_uploads": 13
       }
     ],
     "segments_per_upload": 8,
@@ -545,6 +570,44 @@
     ],
     "words_per_upload": 405
   },
-  "schema": "a7cr-r2-upload-processor/1",
+  "schema": "a7cr-r2-upload-processor/2",
+  "software_sink": [
+    {
+      "active_transitions": 11,
+      "channel": 0,
+      "dropped_uploads": 9,
+      "hardware_latch_confirmed": false,
+      "issued": 20,
+      "last_loss_recovered": true,
+      "matched_bytes": 17820
+    },
+    {
+      "active_transitions": 11,
+      "channel": 1,
+      "dropped_uploads": 9,
+      "hardware_latch_confirmed": false,
+      "issued": 20,
+      "last_loss_recovered": true,
+      "matched_bytes": 17820
+    },
+    {
+      "active_transitions": 11,
+      "channel": 2,
+      "dropped_uploads": 9,
+      "hardware_latch_confirmed": false,
+      "issued": 20,
+      "last_loss_recovered": true,
+      "matched_bytes": 17820
+    },
+    {
+      "active_transitions": 11,
+      "channel": 3,
+      "dropped_uploads": 9,
+      "hardware_latch_confirmed": false,
+      "issued": 20,
+      "last_loss_recovered": true,
+      "matched_bytes": 17820
+    }
+  ],
   "target": "2.60"
 }

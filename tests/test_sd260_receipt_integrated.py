@@ -5,6 +5,7 @@ The output of the AP transaction is consumed as-is, without a camera or a DAT.
 """
 import gc
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -17,7 +18,7 @@ from tools.native_recipe.cp_publication_ack_probe import (
     TransferObserver, configure, direct_calls, queue_callbacks, _dispatch,
 )
 from tools.native_recipe.cp_sd260_activation_probe import scheduled_slot
-from tools.native_recipe.cp_upload_receipt_probe import GATE, UploadTrace, check_trace
+from tools.native_recipe.cp_upload_receipt_probe import UploadTrace, check_trace
 from tools.sd_lut.native_bin import NativeBIN
 
 
@@ -61,6 +62,7 @@ def test_parameter21_ap_to_video_receiver(session, inputs, cycle, slot, record_p
             assert not item['hardware_latch_confirmed'] and not item['emulated_window_reads']
             receipts.append(item)
         assert [r['ticket'] for r in receipts] == [1, 2, 3, 4]
+        per_upload = len(trace.writes)
         trace.clear()
         before = len(observer.consumers)
         callbacks = queue_callbacks(j, frame)
@@ -68,8 +70,15 @@ def test_parameter21_ap_to_video_receiver(session, inputs, cycle, slot, record_p
         direct_calls(j, frame)
         assert len(callbacks) == 10 and len(DIRECT)+len(PREPARE)+len(CONDITIONAL) == 15
         assert len(observer.consumers)-before == len(callbacks)+len(DIRECT)
-        assert len(observer.transfers) == 4 and not observer.pending
-        assert all(w == (TARGETS[-1]+GATE, 4, 0) for w in trace.writes)
+        refreshes = len(callbacks) + len(DIRECT)
+        assert len(observer.transfers) == 4 + refreshes and not observer.pending
+        assert len(trace.writes) == per_upload * refreshes
+        for i in range(refreshes):
+            refresh = observer.assert_success(payload, TARGETS[-1], index=i+4)
+            assert refresh['ticket'] == i+5
+            segment = SimpleNamespace(writes=trace.writes[i*per_upload:(i+1)*per_upload], reads=[])
+            check_trace(segment, target=TARGETS[-1], source=snapshot, epoch=epoch,
+                        ticket=refresh['ticket'], payload=payload)
         assert not trace.reads and all(m.read32(ACK+12*i) == epoch for i in range(4))
         j.verify_retained()
         record_property('r2_video', json.dumps(dict(
@@ -77,6 +86,8 @@ def test_parameter21_ap_to_video_receiver(session, inputs, cycle, slot, record_p
             ap_output_sha256=sha(actual), queue_callbacks=len(callbacks),
             direct_sites=len(DIRECT)+len(PREPARE)+len(CONDITIONAL),
             subsequent_receivers=len(observer.consumers)-before, receipts=receipts,
+            subsequent_uploads=refreshes, cpu_words_refreshed=refreshes*405,
+            last_ticket=observer.transfers[-1]['ticket'], reuse=False,
             camera_io=False, hardware_latch_confirmed=False), sort_keys=True))
     finally:
         trace.close()

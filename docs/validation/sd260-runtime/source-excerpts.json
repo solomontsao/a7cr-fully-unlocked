@@ -1,0 +1,266 @@
+{
+  "scope": "selected source bytes only",
+  "camera_io": false,
+  "causality_established": false,
+  "order": [
+    "facd448f0d5be6365b49b33d7c1797649f29cd89",
+    "e37fabc4899ceaa6625327f6314b256b09950587",
+    "working_tree"
+  ],
+  "files": [
+    {
+      "sync_worker.c": "ef85494a6dc3d76442ebde1b584f087809ff95034916cf68c74bf3d78ad89797",
+      "sync_factory.c": "556c21d58a695eb4667e65da51fd5e9fdbc20a492c0ead8532b75dca4b7e9ecd"
+    },
+    {
+      "sync_worker.c": "3f184dd84008800e15abd677208e08949626fe5ed40edded98a16771ee20e73b",
+      "sync_factory.c": "50d2a9fb4988296b408da8106f7a41c3999b569f1df6a0fea897aad32874ab5f"
+    },
+    {
+      "sync_worker.c": "0fc51b2715743b834f97dadc8c3b9380522976707aa80bf8a1ae720454e9eec4",
+      "sync_factory.c": "556c21d58a695eb4667e65da51fd5e9fdbc20a492c0ead8532b75dca4b7e9ecd"
+    }
+  ],
+  "excerpts": {
+    "mount_inspect": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          61,
+          88
+        ],
+        [
+          63,
+          90
+        ],
+        [
+          73,
+          103
+        ]
+      ],
+      "shared_before": "deac4f2c59212df1577d0b1bd07f5dc18fb7247827fffa09b2cf446952709721",
+      "current": "ca0853b48fabd35eb13b4ebca6c6e2dbaa82d80195e65c68ffad5107c2902e0b",
+      "changed": true
+    },
+    "set_and_acquire_mount": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          89,
+          100
+        ],
+        [
+          91,
+          102
+        ],
+        [
+          104,
+          115
+        ]
+      ],
+      "shared_before": "a6de5309ddec1e17040ce70006652220d294eb7c6c6d0d8445b1090aebdca0e5",
+      "current": "a6de5309ddec1e17040ce70006652220d294eb7c6c6d0d8445b1090aebdca0e5",
+      "changed": false
+    },
+    "sequential_io": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          137,
+          137
+        ],
+        [
+          139,
+          139
+        ],
+        [
+          152,
+          160
+        ]
+      ],
+      "shared_before": "46fabc53401766895557281d43a10cc8a262d63adaf5b5b034d66ba9b965861c",
+      "current": "a8e56def9383661b715c82d1f0aaf72dbf0f8c85928c5a2c6d68eff70146e793",
+      "changed": true
+    },
+    "positional_io": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          138,
+          138
+        ],
+        [
+          140,
+          140
+        ],
+        [
+          161,
+          169
+        ]
+      ],
+      "shared_before": "ffcb60d280f6c843906fcd35ff5d8e264d8fc19a4e62aa8f7012172edc4066f5",
+      "current": "aabab970cb4f037e2a0c75ceb275d1d1d10eb8d5bfe09e8bbedd9b2e50b170c1",
+      "changed": true
+    },
+    "cleanup": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          237,
+          241
+        ],
+        [
+          239,
+          243
+        ],
+        [
+          268,
+          272
+        ]
+      ],
+      "shared_before": "38c6a63b97d3dab48f84414b80a99da2cf8077bd97df2beaad267bb2f3e5aa79",
+      "current": "38c6a63b97d3dab48f84414b80a99da2cf8077bd97df2beaad267bb2f3e5aa79",
+      "changed": false
+    },
+    "uninstalled_prepare": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          246,
+          256
+        ],
+        [
+          248,
+          258
+        ],
+        [
+          277,
+          287
+        ]
+      ],
+      "shared_before": "952565bba6cbef65e520474f2bd788e0e10d9c8af52d4f743ecee75589bdb033",
+      "current": "952565bba6cbef65e520474f2bd788e0e10d9c8af52d4f743ecee75589bdb033",
+      "changed": false
+    },
+    "journal_recovery": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          257,
+          284
+        ],
+        [
+          259,
+          286
+        ],
+        [
+          288,
+          315
+        ]
+      ],
+      "shared_before": "4fb936795de0b816c5b77d07a7016063bdba95f4dd5293f43d8ede0f0719f3ac",
+      "current": "4fb936795de0b816c5b77d07a7016063bdba95f4dd5293f43d8ede0f0719f3ac",
+      "changed": false
+    },
+    "open_and_read_header": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          285,
+          291
+        ],
+        [
+          287,
+          293
+        ],
+        [
+          316,
+          322
+        ]
+      ],
+      "shared_before": "102f119357e4232654f56c7b029ac53d0ba1bc5bd3893db3b259deb7cdc42e66",
+      "current": "102f119357e4232654f56c7b029ac53d0ba1bc5bd3893db3b259deb7cdc42e66",
+      "changed": false
+    },
+    "recovery_to_first_card_call": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          301,
+          305
+        ],
+        [
+          307,
+          311
+        ],
+        [
+          332,
+          347
+        ]
+      ],
+      "shared_before": "2bb46573e3742ee362b923d7bd82a1ed423bb8654b7d2f5a9d0fa194523aef0a",
+      "current": "ada358cd3bceced43fae31c2586ab1b64a1fe16ff393b086c8e6942b11d07611",
+      "changed": true
+    },
+    "diagnostic_export": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          384,
+          405
+        ],
+        [
+          393,
+          414
+        ],
+        [
+          426,
+          454
+        ]
+      ],
+      "shared_before": "9e3340582f51d7912ee8a78bab68caa7e27177116bc4baa2794e11d45371d473",
+      "current": "0c1f2799d42f6f17f6d5e7cbc025fd6c18f68cc2e4dec1e851484110d60f75d6",
+      "changed": true
+    },
+    "wait_for_sd": {
+      "file": "sync_worker.c",
+      "inclusive_lines": [
+        [
+          406,
+          421
+        ],
+        [
+          415,
+          430
+        ],
+        [
+          455,
+          470
+        ]
+      ],
+      "shared_before": "6e479415a093e9369ae1f773246d2504fb8043ee9c8ea1c4169b2dcbe9b0ad9c",
+      "current": "6e479415a093e9369ae1f773246d2504fb8043ee9c8ea1c4169b2dcbe9b0ad9c",
+      "changed": false
+    },
+    "thread_entry": {
+      "file": "sync_factory.c",
+      "inclusive_lines": [
+        [
+          47,
+          69
+        ],
+        [
+          49,
+          71
+        ],
+        [
+          47,
+          69
+        ]
+      ],
+      "shared_before": "c01b49023ac23d0b5452dfa2a7d82908f91f4aeef033814f466c0d3db3ca0f74",
+      "current": "c01b49023ac23d0b5452dfa2a7d82908f91f4aeef033814f466c0d3db3ca0f74",
+      "changed": false
+    }
+  }
+}

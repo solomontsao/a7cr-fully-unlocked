@@ -69,7 +69,10 @@ def build_publication(*, collector_return=None, frame_pool=None, post_return=Non
             raise ValueError('Missing frame read eligibility check')
         options.append(f'-DNF_FRAME_EPOCH={entry}u')
         from .cp_publication_ack import build_ack
-        ack=build_ack(sd260='nf_frame_alternate' in frame_pool.entries)
+        sd260 = 'nf_frame_alternate' in frame_pool.entries
+        if sd260:
+            options.append('-DNP_BOUNDED_ADMISSION=1')
+        ack=build_ack(sd260=sd260)
         options.append(f'-DNA_REUSE={ack.entries["na_reuse"]}u')
     zig=[sys.executable,'-m','ziglang']
     if subprocess.check_output(zig+['version'],text=True).strip()!='0.13.0':

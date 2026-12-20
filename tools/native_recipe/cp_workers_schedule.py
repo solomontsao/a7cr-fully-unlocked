@@ -57,6 +57,8 @@ def build_source_adapters(lifecycle,commit,publication,runtime,recovery=None,*,f
         if (entry&1 or not frame_base==frame_pool.base<=entry<frame_base+len(frame_pool.code)<=frame_limit):
             raise ValueError('Frame admission callback allocation differs')
         definitions['NF_READY']=entry
+        if lifecycle.bounded_start:
+            definitions['NS_COLD_ADMISSION']=1
     if any(not 0x126100<=v<0x127000 for k,v in definitions.items() if k.startswith('NL_')):
         raise ValueError('Lifecycle callback allocation differs')
     from .cp_publication import CODE_VA as pub_default, FRAME_CODE_VA, CODE_LIMIT as pub_limit

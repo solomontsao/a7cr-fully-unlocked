@@ -1,0 +1,95 @@
+{
+  "ap_component_sha256": "2de1a46e98fc4584543df146c012d7e82d87a52d291bb3724553aea8d32d3e56",
+  "ap_source_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+  "camera_io": false,
+  "compiler": "zig 0.13.0",
+  "cp_source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "earlier_controls": [
+    {
+      "ap_source_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "results": {
+        "test_interrupt_storm_during_transfer[descriptor-read--88]": "failure",
+        "test_interrupt_storm_during_transfer[partial-cp-write--125]": "failure",
+        "test_interrupt_storm_during_transfer[prepare-write--103]": "failure",
+        "test_known_drive_log_after_releasing_scratch_mapping[close--133]": "failure",
+        "test_known_drive_log_after_releasing_scratch_mapping[digest--83]": "failure",
+        "test_known_drive_log_after_releasing_scratch_mapping[empty--131]": "failure",
+        "test_known_drive_log_after_releasing_scratch_mapping[removed--131]": "failure",
+        "test_known_drive_log_after_releasing_scratch_mapping[trailing--132]": "failure",
+        "test_known_drive_log_after_releasing_scratch_mapping[truncated--131]": "failure",
+        "test_mount_interrupt_storm_returns_before_bin_validation": "failure",
+        "test_unknown_volume_never_probed_or_written_for_logging[allocation--160]": "failure",
+        "test_unknown_volume_never_probed_or_written_for_logging[invalid-journal--120]": "failure",
+        "test_unknown_volume_never_probed_or_written_for_logging[mount--181]": "failure",
+        "test_unknown_volume_never_probed_or_written_for_logging[no-bin--130]": "failure",
+        "test_unknown_volume_never_probed_or_written_for_logging[no-card--130]": "failure"
+      },
+      "ui_inventory_sha256": "3c4910667b78b7e33609067e13860aab6c87f9a954ae41964cc351ae5020575d",
+      "worker_sha256": "528b6b454843e529da69721af6a7a7f167e0758a1bf7d5c0b710e0a0c8563b6f"
+    },
+    {
+      "ap_source_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "results": {
+        "test_known_drive_mount_readback_failure_suppresses_sd_log": "failure",
+        "test_recovery_mount_failure_preempts_card_even_after_successful_retry[mount]": "failure",
+        "test_recovery_mount_failure_preempts_card_even_after_successful_retry[readback]": "failure",
+        "test_recovery_mount_is_restored_before_card_and_new_commit[initial-ro]": "failure",
+        "test_recovery_mount_is_restored_before_card_and_new_commit[initial-rw]": "passed"
+      },
+      "ui_inventory_sha256": "3c4910667b78b7e33609067e13860aab6c87f9a954ae41964cc351ae5020575d",
+      "worker_sha256": "5dc71a0f1e9ac625b749ba4d272ba2797e03fc822085586776d1b237d1345a12"
+    },
+    {
+      "ap_source_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "results": {
+        "test_committed_marker_survives_interrupted_cleanup_without_bin": "passed",
+        "test_failed_launch_then_last_scan_short_io_and_reset": "passed",
+        "test_interrupt_storm_during_transfer[descriptor-read--88]": "passed",
+        "test_interrupt_storm_during_transfer[partial-cp-write--125]": "passed",
+        "test_interrupt_storm_during_transfer[prepare-write--103]": "passed",
+        "test_known_drive_log_after_releasing_scratch_mapping[close--133]": "passed",
+        "test_known_drive_log_after_releasing_scratch_mapping[digest--83]": "passed",
+        "test_known_drive_log_after_releasing_scratch_mapping[empty--131]": "passed",
+        "test_known_drive_log_after_releasing_scratch_mapping[removed--131]": "passed",
+        "test_known_drive_log_after_releasing_scratch_mapping[trailing--132]": "passed",
+        "test_known_drive_log_after_releasing_scratch_mapping[truncated--131]": "passed",
+        "test_known_drive_mount_readback_failure_suppresses_sd_log": "passed",
+        "test_mount_interrupt_storm_returns_before_bin_validation": "passed",
+        "test_recovery_failure_retains_evidence_and_never_probes_card[backup-damage--124]": "passed",
+        "test_recovery_failure_retains_evidence_and_never_probes_card[journal-interrupt--120]": "passed",
+        "test_recovery_failure_retains_evidence_and_never_probes_card[remount-denied--182]": "passed",
+        "test_recovery_mount_failure_preempts_card_even_after_successful_retry[mount]": "failure",
+        "test_recovery_mount_failure_preempts_card_even_after_successful_retry[readback]": "failure",
+        "test_recovery_mount_is_restored_before_card_and_new_commit[initial-ro]": "passed",
+        "test_recovery_mount_is_restored_before_card_and_new_commit[initial-rw]": "passed",
+        "test_repeated_cuts_during_rollback_then_invalid_card_and_cold_boot": "passed",
+        "test_second_ap_entry_returns_while_worker_waits_at_first_sd_call": "passed",
+        "test_unknown_volume_never_probed_or_written_for_logging[allocation--160]": "passed",
+        "test_unknown_volume_never_probed_or_written_for_logging[invalid-journal--120]": "passed",
+        "test_unknown_volume_never_probed_or_written_for_logging[mount--181]": "passed",
+        "test_unknown_volume_never_probed_or_written_for_logging[no-bin--130]": "passed",
+        "test_unknown_volume_never_probed_or_written_for_logging[no-card--130]": "passed"
+      },
+      "ui_inventory_sha256": "3c4910667b78b7e33609067e13860aab6c87f9a954ae41964cc351ae5020575d",
+      "worker_sha256": "442814ca1418af108d36adce3d524c8a5e51045dba3ff709505ca916ed27e5c2"
+    }
+  ],
+  "full_os_boot": false,
+  "hardware_acceptance": "pending",
+  "installable": false,
+  "limitation": "A failed test on an older implementation is a regression control. The simulated OS can leave the volume writable when both restoration calls fail. No storage durability or hardware timing claim.",
+  "offline_only": true,
+  "sources": {
+    "languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+    "link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
+    "sync_core.c": "16b540e281e6be8c56401f94cfa5d2d8fa1a08d0910f2974f25482b1ad5c188c",
+    "sync_factory.c": "556c21d58a695eb4667e65da51fd5e9fdbc20a492c0ead8532b75dca4b7e9ecd",
+    "sync_native.c": "b5a23e102815599520428f09a6368ad6644145714d451bb82cad979a58a8ec95",
+    "sync_native_pack.c": "8c115748f32a3dc894d827a813c8ff36facf0cc7a8c9de26f61983595a3891a7",
+    "sync_worker.c": "0fc51b2715743b834f97dadc8c3b9380522976707aa80bf8a1ae720454e9eec4"
+  },
+  "synthetic_cp_descriptor": true,
+  "ui_inventory_sha256": "3c4910667b78b7e33609067e13860aab6c87f9a954ae41964cc351ae5020575d",
+  "worker_bytes": 31720,
+  "worker_sha256": "d0d653ae12c39bcfdbeb2e01677a27d580021949afc334ccd7f604d7a6bb2a64"
+}

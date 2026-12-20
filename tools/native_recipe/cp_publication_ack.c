@@ -57,7 +57,7 @@ static volatile struct receipt *channel(u32 target) {
     u32 id=(target>>20)&7;
 #ifdef NR_SD260
     /* Only the four complete destinations covered by the transfer tests
-     * can earn a reusable CPU receipt. A shifted address in the same
+     * can record a CPU completion. A shifted address in the same
      * channel can overlap the LUT without being the same destination. */
     if ((target & ~(7u<<20))!=0xf3830000u) return (volatile struct receipt *)0;
 #endif
@@ -86,7 +86,9 @@ static __attribute__((noinline)) u32 current(u32 payload) {
 /* The short ACK-lookup lease is nested inside the reader that owns NX.
  * An invalid key always follows the original forced transfer route. */
 u32 na_reuse(u32 descriptor,u32 handle) {
+#ifndef NR_SD260
     if (legacy()) return LEGACY;
+#endif
     u32 target=*(vu32 *)(handle+4), payload=*(vu32 *)(descriptor+0x14);
     volatile struct receipt *r=channel(target);
 #ifdef NR_SD260
@@ -96,8 +98,13 @@ u32 na_reuse(u32 descriptor,u32 handle) {
     u32 epoch=current(payload);
     if (!epoch) return 0;
     u32 mask=2u<<((target>>20)&7);
+#ifndef NR_SD260
     if (!load(&A->pending) && load(&r->epoch)==epoch &&
         r->payload==payload && r->target==target) mask|=0x80000000u;
+#endif
+    /* R2 has no verified peripheral retention signal. A CPU completion,
+     * even from this frame, never grants the skip bit. The target mask
+     * still binds the next synchronous transfer to its exact channel. */
     return mask;
 }
 

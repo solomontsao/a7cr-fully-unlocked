@@ -51,7 +51,7 @@ def verify_kit(repo, expected_digest):
     digest = sha(archive.read_bytes())
     if expected_digest:
         assert digest == expected_digest, (digest, expected_digest)
-    names = {PAGE, SAMPLE, RESET, PROJECT, "README.md"}
+    names = {PAGE, SAMPLE, RESET, PROJECT, "README.md", "isp_observation.py"}
     with ZipFile(archive) as z:
         assert z.testzip() is None
         entries = sorted(f"{KIT}/{n}" for n in names | {"SHA256SUMS.txt"})
@@ -64,6 +64,8 @@ def verify_kit(repo, expected_digest):
             assert name in names and name not in files, name
             data = z.read(f"{KIT}/{name}")
             source = repo / "docs/tools" / name if name == PAGE else folder / name
+            if name == "isp_observation.py":
+                source = repo / "tools/native_recipe" / name
             assert data == source.read_bytes() and sha(data) == file_hash, name
             if name in EXPECTED:
                 assert file_hash == EXPECTED[name], name
@@ -272,7 +274,7 @@ def verify_cli(repo):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[3])
-    parser.add_argument("--expect-zip", default="dacea3692609d9ccc72424ce9ff657e30a31737c9ce4d4ef9ac04f274580e578",
+    parser.add_argument("--expect-zip", default="c6e111326f0e96f6cdb890b10deaf9495eede86cda28fcde45d696678e60f280",
                         help="Expected SHA-256 for the complete ZIP")
     parser.add_argument("--node", default="node")
     args = parser.parse_args()
@@ -300,7 +302,7 @@ def main():
     print(json.dumps({
         "passed": True, "scope": "desktop files, Node simulated DOM and RGBA canvas",
         "python": sys.version.split()[0], "node": node, "bin_studio": __version__,
-        "zip_sha256": digest, "kit_files_checked": 5, "page_sha256": sha(files[PAGE]),
+        "zip_sha256": digest, "kit_files_checked": len(files), "page_sha256": sha(files[PAGE]),
         "accepted_cases": len(good), "rejected_cases": list(bad), "mask_range": [0, 63],
         "icons_per_accepted_case": 24, "modes": summary, "cli_flag_checks": 4,
         "checked_fields": ["parameter21_custom", "parameter21_scope", "runtime_profile21_verified",

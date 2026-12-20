@@ -2,7 +2,7 @@
 
 **先在电脑上制作并检查新 BIN，再考虑升级 2.60。** 新构建只接收 **v8 revision 2**。目前交付的是制作示例、检查工具和通过离线测试的组件。**尚无 2.60 的可刷 DAT。请保留现有机身版本、原卡和可用的旧 BIN。**
 
-[下载离线准备包](examples/sd260/A7CR-2.60-offline-kit.zip) · [下载 Mac 和 Windows 版 BIN Studio](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) · [本轮联测与限制](FIRMWARE-2.60-RUNTIME.zh-CN.md) · [以前的 2.60 对照记录](https://github.com/solomontsao/a7cr-fully-unlocked/blob/a9695ecbe8db5c18ee32e558375bf2076a0c92dd/docs/validation/sd260/README.md)
+[下载离线准备包](examples/sd260/A7CR-2.60-offline-kit.zip) · [下载 Mac 和 Windows 版 BIN Studio](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) · [本轮联测与限制](FIRMWARE-2.60-RUNTIME.zh-CN.md) · [启动与恢复故障表](FIRMWARE-2.60-BOOT-RISKS.zh-CN.md) · [独立记录核对工具](FIRMWARE-2.60-OBSERVATION.zh-CN.md) · [以前的 2.60 对照记录](https://github.com/solomontsao/a7cr-fully-unlocked/blob/a9695ecbe8db5c18ee32e558375bf2076a0c92dd/docs/validation/sd260/README.md)
 
 **已安装 2.70 的机身请遵循[停用公告](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，保持机身和卡的现状。** 下面的桌面操作只处理电脑上已有的文件副本。不要用这个包试刷、换卡或降级。
 
@@ -22,7 +22,7 @@
 
 1. 在电脑上保留正在使用的 `A7CR6.BIN` 和 `.a7crproject`。为 2.60 单独建目录，整个准备过程无需连接相机、插卡或安装 USB 驱动。
 2. 从 [BIN Studio 1.1.0-rc3 发布页](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) 下载对应包。macOS 14 及以上的 Apple Silicon 选 DMG，Windows x64 选便携 ZIP 或安装 EXE。核对同页 `SHA256SUMS.txt`。平台限制、安装步骤见[双平台说明](BIN-STUDIO.zh-CN.md)。
-3. 解压离线准备包。该 ZIP 的 SHA-256 为 `dacea3692609d9ccc72424ce9ff657e30a31737c9ce4d4ef9ac04f274580e578`。在 BIN Studio 中点 **文件 → 打开项目**，选择 [six-slot-r2.a7crproject](examples/sd260/six-slot-r2.a7crproject)，随即选择 **文件 → 项目另存为**。不要覆盖原示例。
+3. 解压离线准备包。该 ZIP 的 SHA-256 为 `c6e111326f0e96f6cdb890b10deaf9495eede86cda28fcde45d696678e60f280`。在 BIN Studio 中点 **文件 → 打开项目**，选择 [six-slot-r2.a7crproject](examples/sd260/six-slot-r2.a7crproject)，随即选择 **文件 → 项目另存为**。不要覆盖原示例。
 4. 用示例原样导出时不必重新导入配方。更换滤镜时，点 **导入原生配方**，选择同为 revision 2 的原生槽位 JSON。**导出原生槽位** 保存配方、基础残差和强度，不包含名称、短码及原图。导入时会按当前槽号和短码重绘标签，请再次核对四种视图。只导入[裸配方 JSON](examples/recipe-v8-r2.json) 会把该槽残差置零。要保留原图请备份整个工程。
 5. 调整 **整套参数强度**。保存项目以保留强度基底。选择 **v8 · 原生配方 + 24 图（离线）**，点击 **导出六槽 BIN**，保存到电脑的新目录，文件名为 `A7CR6.BIN`。
 6. 打开准备包中的 [A7CR-2.60-check.html](tools/A7CR-2.60-check.html)，把刚导出的 **BIN 文件** 拖进去。也可下载该页的原始 HTML 再用本地浏览器打开。检查结果必须显示 **v8 revision 2**。逐槽核对原生记录、残差、名称、短码和四种标签图。用默认工程原样导出时应显示 6 / 6 槽含原生配方，24 / 24 张标签图。只有实际导出字节变化，文件摘要才会变化。
@@ -79,8 +79,8 @@ python -I -B -S scripts/check_sd_260.py docs/examples/sd260/six-reset-r2.BIN --r
 
 ## 诊断版本与实际生效范围
 
-离线回放中，2.60 的启动记录和 SD 记录均写入版本码 `0x00000260`。启动记录使用 schema 1，SD 同步记录使用 schema 3。正常、拒绝旧 BIN 以及无卡恢复均核对过版本。无卡时只能检查本地快照。中途断电可能没有最终记录。日志中的版本是写入日志的组件版本，不能证明已安装固件或滤镜生效。
+离线回放中，2.60 的启动记录和 SD 记录均写入版本码 `0x00000260`。启动记录使用 schema 1，SD 同步记录使用 schema 3。正常、拒绝旧 BIN 以及无卡恢复均核对过版本。找不到 BIN 所在盘时只保留内部快照，不会再为日志额外探卡或写入默认盘。卡上的旧记录可能保留。已打开 BIN 的盘即使文件无效，也可能收到诊断记录。挂载恢复校验失败时最终状态为 `-184`，会停止卡日志导出，已经提交的内容可能仍在。中途断电可能没有最终记录。日志中的版本是写入日志的组件版本，不能证明已安装固件或滤镜生效。
 
 原先的回放中，参数 21 会触发错误 14 并恢复原生。本分支的 2.60 实验策略保留 R2 原始数据，在运行时核对 Gamma 域、矩阵和 CC1，提交前再次确认。参数 0 和匹配的参数 21 各六槽均通过离线回放。输入不匹配时拒绝本代，仍执行整套恢复。实机参数号与视频规格的对应关系尚未确认。
 
-五个备用显影入口处理过的帧不再沿用主路径的颜色代次。CPU 侧传输回执只能证明软件复制流程。原版组件缺少新版能力声明，完整启动、备用显影到屏幕及编码器的对应关系、真实 ISP 锁存和实拍均未验收。详见[本轮验收记录](FIRMWARE-2.60-RUNTIME.zh-CN.md)。真机验收另行安排。
+五个备用显影入口处理过的帧不再沿用主路径的颜色代次。受测接收器不再因旧 CPU 回执跳过发送。核间同步和传输成功时会重写全部八段残差色表。CPU 侧回执只记录软件复制。准备包中新增的 `isp_observation.py` 供研究人员核对独立活动区记录，普通制表只需 BIN Studio 和本地检查页。原版组件缺少新版能力声明，完整启动、备用显影到屏幕及编码器的对应关系、真实 ISP 锁存和实拍均未验收。详见[本轮验收记录](FIRMWARE-2.60-RUNTIME.zh-CN.md)。真机验收另行安排。

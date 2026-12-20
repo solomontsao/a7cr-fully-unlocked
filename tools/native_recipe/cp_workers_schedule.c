@@ -69,8 +69,19 @@ void ns_irq(u32 tick) {
      */
     if (LIFE[0]!=0x314c524eu) return; /* immutable initialized boot magic */
     if (!managed_pack()) { original_irq(tick); return; }
+#ifdef NS_COLD_ADMISSION
+    /* Neither drain nor recovery can succeed without an existing source.
+     * Do not enter their retirement locks during an idle cold tick. The
+     * subsequent source try still serializes admission with the startup
+     * task. If a lease races in, the new try refuses it under the lock. */
+    if (load(LIFE+18)) {
+        try_return(0);
+        CALL0(NQ_PUMP);
+    }
+#else
     try_return(0);
     CALL0(NQ_PUMP);
+#endif
     u32 lease=CALL1(NL_SOURCE_TRY,tick);
     if (!lease) return;
     if (!CALL1(NP_SOURCE_TRY,lease)) {

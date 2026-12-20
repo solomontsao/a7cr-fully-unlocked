@@ -74,7 +74,7 @@ def test_six_slot_studio_export_retains_previous_frames_through_failure(studio):
     assert again['expected_sha256'] != restored['expected_sha256']
 
 
-def test_irq_while_gamma_active_and_upload_reuse(studio):
+def test_irq_while_gamma_active_and_upload_refresh(studio):
     linked, inputs = studio
     joint = JointFrames(*linked, **inputs, machine_factory=ComparatorMachine)
     replay_irq(*linked, joint, profile21=False)

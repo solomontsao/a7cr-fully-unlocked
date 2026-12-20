@@ -208,4 +208,10 @@ def replay_irq(cp, bundle, joint, *, profile21):
     row = observer.assert_success(expected, TARGETS[0])
     assert row['ticket'] and row['payload'] == snapshot and m.read32(ACK) == epoch
     m.kernel.call(PRIMARY, frame, 6)
-    assert len(observer.transfers) == 1 and not observer.pending
+    if 'sd_input' in bundle.report:
+        assert bundle.report['upload_policy']['cpu_receipt_reuse'] is False
+        assert len(observer.transfers) == 2
+        assert observer.assert_success(expected, TARGETS[0])['ticket'] == row['ticket'] + 1
+    else:
+        assert len(observer.transfers) == 1
+    assert not observer.pending

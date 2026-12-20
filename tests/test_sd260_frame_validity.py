@@ -89,6 +89,6 @@ def test_named_video_readers_recheck_service_at_use(studio):
     reject_old()
     before = len(observer.transfers)
     direct_calls(j, newer)
-    assert len(observer.transfers) == before+1
+    assert len(observer.transfers) == before+len(DIRECT)
     observer.assert_success(new_expected, TARGETS[0])
     j.verify_retained()

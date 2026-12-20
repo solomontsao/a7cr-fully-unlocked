@@ -58,11 +58,26 @@ static i64 rename_file(const char*a,const char*b){return sc(38,AT_FDCWD,(i64)a,A
  * CP is updated in place: its regular-file fsync/readback is separate. */
 static int app_directory_sync(void){i64 fd=open_file("/usr/share/app",0x10000,0);if(fd<0)return -101;i64 r=fsync_file(fd),c=close_file(fd);return r||c?-102:0;}
 static int str_eq(const char*a,const char*b){return slen(a)==slen(b)&&eq((const u8*)a,(const u8*)b,slen(a));}
+/* Match the four-attempt EINTR limit used by the startup wait. Count across
+ * a whole transfer, including short reads/writes. On exhaustion the callers
+ * take their normal I/O error, close and recovery paths. This bounds retries
+ * only when the syscall returns, not the latency of any single syscall. */
+static int retry_interrupt(i64 result,u32*interrupts){
+ if(result!=-4)return 0;
+#ifdef A7CR_SD260
+ return ++*interrupts<4;
+#else
+ (void)interrupts;return 1;
+#endif
+}
 static int mount_state(struct Context*c,u64*flags,char*data){
  /* /proc pseudo files report st_size=0. Read the stream until EOF instead. */
  /* /proc/mounts is itself a symlink: NOFOLLOW applies to the final component. */
  i64 fd=open_file("/proc/self/mounts",0,0);if(fd<0)return -180;u32 n=0;int status=0;
- while(n<8191){i64 r=sc(63,fd,(i64)c->scratch+n,8191-n,0,0,0);if(r==-4)continue;if(r<0||r>(i64)(8191-n)){status=-180;break;}if(!r)break;n+=r;}
+ u32 interrupts=0;
+ while(n<8191){i64 r=sc(63,fd,(i64)c->scratch+n,8191-n,0,0,0);
+  if(retry_interrupt(r,&interrupts))continue;
+  if(r<0||r>(i64)(8191-n)){status=-180;break;}if(!r)break;n+=r;}
  if(n==8191)status=-180;if(close_file(fd)&&!status)status=-180;if(status)return status;c->scratch[n]=0;
  u32 found=0;char*line=(char*)c->scratch;*flags=0;data[0]=0;
  while(*line){char*end=line;while(*end&&*end!='\n')end++;char*next=*end?end+1:end;*end=0;
@@ -134,8 +149,24 @@ static void path_for(u32 index,u32 kind,char*out){
  u32 limit=index<68?42:32,k=0;while(k<limit&&name[k])out[pos++]=name[k++];
  if(kind){const char*s=kind==1?".a7s2-stage":".a7s2-back";while(*s)out[pos++]=*s++;}out[pos]=0;
 }
-static int transfer(i64 fd,u8*data,u32 size,int write){u32 at=0;while(at<size){i64 n=sc(write?64:63,fd,(i64)(data+at),size-at,0,0,0);if(n==-4)continue;if(n<=0||n>(i64)(size-at))return -103;at+=(u32)n;}return 0;}
-static int transfer_at(i64 fd,u8*data,u32 size,u32 offset,int write){u32 at=0;while(at<size){i64 n=sc(write?68:67,fd,(i64)(data+at),size-at,offset+at,0,0);if(n==-4)continue;if(n<=0||n>(i64)(size-at))return -103;at+=(u32)n;}return 0;}
+static int transfer(i64 fd,u8*data,u32 size,int write){
+ u32 at=0,interrupts=0;
+ while(at<size){
+  i64 n=sc(write?64:63,fd,(i64)(data+at),size-at,0,0,0);
+  if(retry_interrupt(n,&interrupts))continue;
+  if(n<=0||n>(i64)(size-at))return -103;at+=(u32)n;
+ }
+ return 0;
+}
+static int transfer_at(i64 fd,u8*data,u32 size,u32 offset,int write){
+ u32 at=0,interrupts=0;
+ while(at<size){
+  i64 n=sc(write?68:67,fd,(i64)(data+at),size-at,offset+at,0,0);
+  if(retry_interrupt(n,&interrupts))continue;
+  if(n<=0||n>(i64)(size-at))return -103;at+=(u32)n;
+ }
+ return 0;
+}
 static int cp_capability(i64 fd,u64 size,u32*contract){
  *contract=0;
  u8 descriptor[4096];
@@ -302,6 +333,17 @@ static int run(struct Context*c){
  phase(c,1);int status=mount_state(c,&c->mount_flags,c->mount_data);if(status)return status;c->writable=!(c->mount_flags&1);
  w32(c->diag+20,2);w64(c->diag+112,c->mount_flags);
  phase(c,2);status=recover(c);phase_end(c,status);w32(c->diag+32,(u32)status);if(status)return status;
+#ifdef A7CR_SD260
+ /* Recovery and a new transaction are independent writable windows.
+  * Restore and verify the original mount before the very first SD call.
+  * On failure keep mount_changed for the common exit cleanup, but never
+  * enter the SDK, even if the final restoration attempt succeeds. */
+ if(c->mount_changed){
+  phase(c,16);int restored=set_mount(c,c->mount_flags);phase_end(c,restored);
+  w32(c->diag+40,(u32)restored);if(restored)return -184;
+  c->mount_changed=0;c->writable=!(c->mount_flags&1);
+ }
+#endif
  phase(c,3);status=get_bin(c);if(status)return status;
  w32(c->diag+20,r32(c->diag+20)|1);w32(c->diag+56,r32(c->bin+8));w32(c->diag+60,c->bin_size);w32(c->diag+64,sync_crc(c->bin,c->bin_size));
  if(r32(c->bin+8)==8)w32(c->diag+8,3);
@@ -386,6 +428,12 @@ static void diagnostic_export(u8*d,int drive_known){
   * wrapper returns 1 for a short write; all log errors are nonfatal. This is
   * a bounded final snapshot, never a replacement for the durable journal. */
  diagnostic_snapshot(d); /* Preserve completion even if a Sony log call blocks. */
+#ifdef A7CR_SD260
+ /* A failed startup/recovery or exhausted BIN search has no known volume.
+  * Keep both local records. Do not probe the SDK again or truncate an
+  * unrelated A: log just to report that no BIN drive was opened. */
+ if(!drive_known){diagnostic_file("/tmp/jiritsu/a7cr.sd-diagnostic",d,256);return;}
+#else
  if(!drive_known&&r32(d+140)==UNREACHED){
   /* A failure before BIN validation may still be diagnosable on its SD.
    * Probe ONLY the fixed BIN name read-only; no reads, execution, or arbitrary
@@ -393,9 +441,10 @@ static void diagnostic_export(u8*d,int drive_known){
   char bin[]="A:/A7CR6.BIN";
   for(char drive='A';drive<='Z';drive++){void*h=0;bin[0]=drive;if(!a7cr_sd_open(bin,1,&h)&&h){a7cr_sd_close(h);w32(d+68,drive);drive_known=1;break;}}
  }
+ /* Earlier workers use the published fixed A: fallback when no BIN drive
+  * is known. It is never evidence that A: contains the BIN. */
+#endif
  {
-  /* Preserve the published fixed A: fallback when no BIN drive is known.
-   * It is a default candidate, never evidence that A: contains the BIN. */
   char path[]="A:/A7CRSYN.LOG";path[0]=(char)r32(d+68);void*handle=0;
   int opened=a7cr_sd_open(path,14,&handle);if(!opened&&!handle)opened=-201;w32(d+204,(u32)opened);
   diagnostic_snapshot(d);
@@ -431,6 +480,15 @@ __attribute__((section(".entry"))) void *a7cr_sync_entry(void*unused){
   w32(out+216,r32(out+216)+1);w32(out+236,1);w32(out+240,RUNNING);
   c->changed=0;c->bin_size=0;c->phase=0;c->target=0xffffffff;c->cp_size=LEGACY_CP_BYTES;c->cp_contract=0;c->mount_changed=0;c->writable=0;c->bin_drive_known=0;
   status=run(c);phase_end(c,status);if(r32(out+28)==UNREACHED)w32(out+28,(u32)status);
+#ifdef A7CR_SD260
+  /* A failed pre-SD restore already owns the first-failure stage.
+   * Keep that error intact through cleanup, including in snapshots.
+   * Record the retry outcome separately, without clearing status -184. */
+  if(c->mount_changed && c->phase==16){
+   int retry=set_mount(c,c->mount_flags);w32(out+40,(u32)retry);
+   if(!retry)w64(out+120,c->mount_flags);
+  }else
+#endif
   if(c->mount_changed){phase(c,16);int restored=set_mount(c,c->mount_flags);phase_end(c,restored);w32(out+40,(u32)restored);if(restored)status=-184;else w64(out+120,c->mount_flags);}
   else if(r32(out+20)&2)w64(out+120,c->mount_flags);
   w32(out+240,(u32)status);w32(out+24,(u32)status);w32(out+52,c->changed);
@@ -438,5 +496,14 @@ __attribute__((section(".entry"))) void *a7cr_sync_entry(void*unused){
   status=wait_for_sd(out);if(status)break;
  }
  w32(out+196,0);w32(out+20,r32(out+20)|4);w32(out+236,3);w32(out+24,(u32)status);
- diagnostic(status,c->changed);diagnostic_export(out,c->bin_drive_known);sc(215,mem,size,0,0,0,0);return 0;
+#ifdef A7CR_SD260
+ /* Optional diagnostic I/O must not retain the transaction mapping. */
+ /* Never enter the optional SD logger after a failed restore. */
+ u32 changed=c->changed;int drive_known=c->bin_drive_known && status!=-184;
+ sc(215,mem,size,0,0,0,0);
+ diagnostic(status,changed);diagnostic_export(out,drive_known);
+#else
+ diagnostic(status,c->changed);diagnostic_export(out,c->bin_drive_known);sc(215,mem,size,0,0,0,0);
+#endif
+ return 0;
 }

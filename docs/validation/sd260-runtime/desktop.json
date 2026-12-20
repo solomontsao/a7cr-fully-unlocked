@@ -4,9 +4,9 @@
   "python": "3.12.15",
   "node": "v24.24.0",
   "bin_studio": "1.1.0-rc3",
-  "zip_sha256": "dacea3692609d9ccc72424ce9ff657e30a31737c9ce4d4ef9ac04f274580e578",
-  "kit_files_checked": 5,
-  "page_sha256": "e74e91750f8bc9f9fd8035d579c94139102d4a52bb17817194982f0d8a179ef1",
+  "zip_sha256": "c6e111326f0e96f6cdb890b10deaf9495eede86cda28fcde45d696678e60f280",
+  "kit_files_checked": 6,
+  "page_sha256": "5f0f7efd26781ff0f035797ac2c906134742ca5e2a12253d0018b81788b7e35b",
   "accepted_cases": 69,
   "rejected_cases": [
     "v6",

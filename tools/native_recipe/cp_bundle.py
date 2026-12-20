@@ -206,6 +206,10 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
                     'unresolved indirect readers, frame modes, external ISP reset and hardware acknowledgements',
                     'hardware resource ownership, progress and complete recovery'])
     if sd260:
+        report['upload_policy'] = dict(
+            refresh='each_eligible_receiver', cpu_receipt_reuse=False,
+            cpu_completion_recorded=True, hardware_ack_source=None,
+            hardware_timing_validated=False, autonomous_reset_detection=False)
         report['sd_input'] = dict(target='2.60', format=8, native_contract=2,
                                   accepts_legacy=False, parameter21=False)
     if sd260_profile21:

@@ -14,6 +14,12 @@
 
 [本轮进展、验证方法和限制](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md) · [Mac / Windows 操作说明](docs/FIRMWARE-2.60.zh-CN.md) · [下载离线准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-offline-kit.zip)
 
+### 本轮验证范围
+
+2.60 只接收 **v8 revision 2**。受测接收器每次重新上传残差 LUT。旧 CPU 回执不再允许跳过传输。恢复历史文件后先核对原挂载，再访问卡。新增的离线工具可检查单独提供的活动色表记录。**硬件完成信号、全部视频入口、整机冷启动及恢复仍未验收。** 已装 2.70 的机身继续按上方公告停用。
+
+[启动故障共性与恢复边界](docs/FIRMWARE-2.60-BOOT-RISKS.zh-CN.md) · [独立记录工具](docs/FIRMWARE-2.60-OBSERVATION.zh-CN.md) · [离线复验清单](docs/validation/sd260-runtime/manifest.json)
+
 ## 历史项目概览
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。

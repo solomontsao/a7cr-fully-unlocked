@@ -21,7 +21,7 @@
     "target": "2.60",
     "verified_camera_mode_mapping": false
   },
-  "ap_worker_sha256": "528b6b454843e529da69721af6a7a7f167e0758a1bf7d5c0b710e0a0c8563b6f",
+  "ap_worker_sha256": "d0d653ae12c39bcfdbeb2e01677a27d580021949afc334ccd7f604d7a6bb2a64",
   "arithmetic": {
     "acquire": "synthetic per-call lease",
     "camera_io": false,
@@ -58,21 +58,21 @@
   },
   "component_code_sha256": {
     "absolute": "7434bcf049f2f778278dca268f7db7046a555294c99ccb60a65f7f7f43ad5894",
-    "ack": "5c91ebe016059f96c00ca8537aef625d013d35c6c4b631cd36171a38a6c82ebf",
-    "commit": "d9bfb037e1bee6b7acd0b66e67112c13a7cd7e2a459204aa7f9a7b93c7232dad",
+    "ack": "7e4a24b91495c8862120613631007dd566334f59bb74f60bf8f58477621166c2",
+    "commit": "bbb5666e156e22863d6280378029857dc181ea3bbbe4047ffaf0be522f51568a",
     "frame_pool": "9511195a81dfaa27df5fd9f1f22bfdb8918bf538082079fc87987e21bcab8bb8",
     "gamma": "f742054ca449bb4a0fdb002e213171884efe11b613c803fcc35e9c652563cebd",
     "gamma_dirty": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be",
     "lifecycle": "4884ab52194b8d495e621960e61202f976703800812e97ae60961b6ef647db36",
     "policy": "222edec06109b6b831f301ee761566736d585e6fe85c38c24803756a20050857",
-    "publication": "15fccc87590b6ee49c3fa9364f682dd049e7310d35c6070e7ec7634c07ebd5fc",
-    "recovery": "5a668f230a945e56f9004eb95fd47c82d077463fa60bbdf6667a09a12244d2b0",
+    "publication": "4f939a019dce48dce076e31a76f9a49db0fd9f9e2cd8baced0b2364748b4b4b2",
+    "recovery": "aa13e87c6d7d69e886efae7ee45a6140ee0a770508c5d984b4257954ff221724",
     "residual": "37e5f911da8133033af75aebdbc663e85f65ea9c0882ef0e4e61e45ff2b33fd1",
     "runtime": "a3df1d0014ad195941ba225c6bd2f12dd0f9e2fd239d8da45668a61aef63f3e1",
-    "source": "b792f82fc0ba31d5eb0863dd67e9f147450c7c1ba09f9cae4ea7174f7b777a94",
+    "source": "009de32070f8d72992065a1bc756e8d407012f9231d68f1194f069d692fa2e26",
     "startup": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38",
     "timer": "9ea6607a0db8b2c8fddeba4211a901edbc196fbb53519a71f6cc04b625d0920c",
-    "workspace": "1d15a9f779dd5644133f8805ccdc4b7ff2d8483d87b10ef3fb18caa8d8cc9713"
+    "workspace": "117432c39006f6355e09bc443d0da465f03e7b874c9053a45535ba059d6691a3"
   },
   "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
   "input": {

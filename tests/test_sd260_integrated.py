@@ -24,7 +24,7 @@ from tools.sd_lut.runtime.oracle import check_resources
 from tools.sd_lut.runtime.patch_ap_native import BASE_SHA
 
 UI_SHA = '3c4910667b78b7e33609067e13860aab6c87f9a954ae41964cc351ae5020575d'
-WORKER_SHA = '528b6b454843e529da69721af6a7a7f167e0758a1bf7d5c0b710e0a0c8563b6f'
+WORKER_SHA = 'd0d653ae12c39bcfdbeb2e01677a27d580021949afc334ccd7f604d7a6bb2a64'
 RESET_SHA = '30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e'
 
 

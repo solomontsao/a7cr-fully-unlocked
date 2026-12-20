@@ -64,7 +64,7 @@ def check_trace(trace, *, target, source, epoch, ticket, payload):
     require(target in TARGETS and source in (SNAPSHOT_VA, SNAPSHOT_VA + PAYLOAD_BYTES),
             'Unexpected target or snapshot')
     require(type(ticket) is int and 0 < ticket < 0xFFFFFFFF and
-            type(epoch) is int and 0 < epoch <= 0xFFFFFFFF, 'Invalid transfer identity')
+            type(epoch) is int and 0 < epoch < 0xFFFFFFFF, 'Invalid transfer identity')
     require(len(payload) == PAYLOAD_BYTES, 'Unexpected LUT length')
     rows = list(trace.writes)
     require(all(size == 4 for _, size, _ in rows), 'Unexpected store width')

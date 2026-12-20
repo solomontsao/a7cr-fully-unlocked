@@ -13,7 +13,11 @@ struct publication {
 };
 _Static_assert(sizeof(struct publication)==80,"publication state ABI");
 static u32 load(volatile u32 *p) { return __atomic_load_n(p,__ATOMIC_ACQUIRE); }
+#ifdef NP_BOUNDED_ADMISSION
+static __attribute__((noinline)) u32 acquire_lock(u32 *saved, u32 budget) {
+#else
 static __attribute__((noinline)) u32 enter(u32 *saved) {
+#endif
     if (load(&STATE->magic)!=MAGIC) return 0;
     __asm__ volatile("mrs %0, cpsr" : "=r"(*saved) :: "memory");
     /* FIQ cannot spin behind a task interrupted on this CPU. User mode has
@@ -22,14 +26,29 @@ static __attribute__((noinline)) u32 enter(u32 *saved) {
     __asm__ volatile("cpsid i" ::: "memory");
     for (;;) {
         u32 old=0;
+#ifdef NP_BOUNDED_ADMISSION
+        if (__atomic_compare_exchange_n(&STATE->lock,&old,1,1,
+                                        __ATOMIC_ACQUIRE,__ATOMIC_RELAXED)) return 1;
+        if (old>1 || (budget && !--budget)) {
+#else
         if (__atomic_compare_exchange_n(&STATE->lock,&old,1,0,
                                         __ATOMIC_ACQUIRE,__ATOMIC_RELAXED)) return 1;
         if (old!=1) {
+#endif
             __asm__ volatile("msr cpsr_c, %0" :: "r"(*saved) : "memory");
             return 0;
         }
     }
 }
+#ifdef NP_BOUNDED_ADMISSION
+/* Only an unadmitted reader or source may give up without returning
+ * ownership. A timeout must never drop an already-counted reader, leave
+ * a partial bank switch, or falsely complete an accepted asynchronous job. */
+static __attribute__((noinline)) u32 enter(u32 *s) { return acquire_lock(s,0); }
+static u32 enter_new(u32 *s) { return acquire_lock(s,32); }
+#else
+#define enter_new enter
+#endif
 static __attribute__((noinline)) void leave(u32 saved) {
     __atomic_store_n(&STATE->lock,0,__ATOMIC_RELEASE);
     __asm__ volatile("msr cpsr_c, %0" :: "r"(saved) : "memory");
@@ -96,7 +115,7 @@ deny:
 
 u32 np_read_try(void) {
     u32 irq,result=0;
-    if (!enter(&irq)) return 0;
+    if (!enter_new(&irq)) return 0;
     if (!STATE->writer_epoch && !STATE->pending_epoch && STATE->readers!=0xffffffffu
 #ifdef NF_FRAME_EPOCH
         && !STATE->reserved
@@ -193,7 +212,7 @@ u32 np_publication_active(u32 epoch) {
  * its real stages complete. The source serial is independent of an epoch. */
 u32 np_source_try(u32 serial) {
     u32 irq,result=0;
-    if (!serial || !enter(&irq)) return 0;
+    if (!serial || !enter_new(&irq)) return 0;
     if (!STATE->source_serial && !STATE->collectors && !STATE->frame_copies && !STATE->writer_epoch
         && !STATE->pending_epoch
 #ifdef NF_FRAME_EPOCH
