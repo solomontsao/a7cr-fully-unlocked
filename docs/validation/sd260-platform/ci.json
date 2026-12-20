@@ -1,0 +1,91 @@
+{
+  "schema": "a7cr-platform-ci-1",
+  "source_commit": "7819e2ec36fb27315831062a50a3eda26c6ffcf0",
+  "workflow_run": 50639974689,
+  "url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/50639974689",
+  "conclusion": "success",
+  "scope": "native computer tools and archived evidence; no firmware simulation rerun or device access",
+  "results": [
+    {
+      "job_id": 156257737138,
+      "name": "tools (macos-15, arm64)",
+      "conclusion": "success",
+      "kit": {
+        "architecture": "arm64",
+        "camera_io": false,
+        "command_checks": 28,
+        "contents_rebuilt": true,
+        "crlf_inputs": true,
+        "dat_built": false,
+        "files": 10,
+        "hardware_acceptance": false,
+        "ok": true,
+        "package_sha256": "a363fe12f45f03988094154c099de5e70a815dc82e0690865c765c8ee91ecd0c",
+        "platform": "Darwin",
+        "python": "3.12.10",
+        "schema": "a7cr-platform-tools-1",
+        "skip_authorized": false,
+        "unicode_directory": true
+      },
+      "archive": {
+        "actual_traffic_measured": false,
+        "all_video_consumers": false,
+        "complete_cold_boot": false,
+        "current_cases": 184,
+        "dat_built": false,
+        "fresh_junit": false,
+        "hardware_acceptance": false,
+        "historical_baseline_cases": 565,
+        "historical_baseline_rerun": false,
+        "incident_risk_resolved": false,
+        "independent_isp_ack": false,
+        "installable": false,
+        "offline_consistency": true,
+        "platform_ipc": false,
+        "sdk_cancellation_verified": false,
+        "skip_authorized": false
+      }
+    },
+    {
+      "job_id": 156257737374,
+      "name": "tools (windows-2022, x64)",
+      "conclusion": "success",
+      "kit": {
+        "architecture": "AMD64",
+        "camera_io": false,
+        "command_checks": 28,
+        "contents_rebuilt": true,
+        "crlf_inputs": true,
+        "dat_built": false,
+        "files": 10,
+        "hardware_acceptance": false,
+        "ok": true,
+        "package_sha256": "a363fe12f45f03988094154c099de5e70a815dc82e0690865c765c8ee91ecd0c",
+        "platform": "Windows",
+        "python": "3.12.10",
+        "schema": "a7cr-platform-tools-1",
+        "skip_authorized": false,
+        "unicode_directory": true
+      },
+      "archive": {
+        "actual_traffic_measured": false,
+        "all_video_consumers": false,
+        "complete_cold_boot": false,
+        "current_cases": 184,
+        "dat_built": false,
+        "fresh_junit": false,
+        "hardware_acceptance": false,
+        "historical_baseline_cases": 565,
+        "historical_baseline_rerun": false,
+        "incident_risk_resolved": false,
+        "independent_isp_ack": false,
+        "installable": false,
+        "offline_consistency": true,
+        "platform_ipc": false,
+        "sdk_cancellation_verified": false,
+        "skip_authorized": false
+      }
+    }
+  ]
+}
+

@@ -19,7 +19,7 @@
 | shared_busy | 2 | 复现路由 1 忙状态传播；证明风险存在，未修复 |
 | compact | 23 | 213 路径、71 项事务、整套恢复、撤销发布、同 ELF 通信与代码预算 |
 
-另以标准库脚本检查电脑准备包的 10 个文件、9 条摘要、可重建内容以及 28 项命令。macOS ARM64 / Windows x64 的原生 CI 只重跑这些电脑工具和本目录的归档核对，**不在 CI 重跑含本地原始夹具的 184 项组件模拟测试**。对应工作流为 [sd260-platform-tools.yml](../../../.github/workflows/sd260-platform-tools.yml)。
+另以标准库脚本检查电脑准备包的 10 个文件、9 条摘要、可重建内容以及 28 项命令。macOS ARM64 / Windows x64 的原生 CI 只重跑这些电脑工具和本目录的归档核对，**不在 CI 重跑含本地原始夹具的 184 项组件模拟测试**。对应工作流为 [sd260-platform-tools.yml](../../../.github/workflows/sd260-platform-tools.yml)。[本轮原生 CI](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/50639974689)已在 macOS ARM64 和 Windows x64 全部通过；两端均使用 Python 3.12.10，各完成 28 项命令及完整归档核对，包 SHA-256 相同。测试对应源码提交 [7819e2e](https://github.com/solomontsao/a7cr-fully-unlocked/commit/7819e2ec36fb27315831062a50a3eda26c6ffcf0)，[CI 摘录](ci.json)保存任务标识、范围和结果。本次后续提交只补充这些记录。
 
 ## 核对记录
 

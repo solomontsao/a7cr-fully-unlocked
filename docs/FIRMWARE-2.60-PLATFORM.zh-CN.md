@@ -73,3 +73,5 @@ adaptive 策略在每个通道本代第一次使用时只上传。再次使用�
 
 本轮新增测试独立重跑并归档；上一阶段 565 项作为固定历史基线校验，没有计作本轮重跑。测试通过也包括正确发现预设故障和复现未修复阻塞。统计、原始 JUnit 属性、两平台电脑工具 CI 与重建步骤见[验收目录](validation/sd260-platform/README.md)。
 
+
+Mac ARM64 与 Windows x64 的[原生工具 CI](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/50639974689)均通过：各 28 项命令检查、包内 10 个文件一致，以及完整归档核对。此 CI 没有重新执行依赖原始夹具的组件模拟测试，也没有测试机内硬件。[结构化记录](validation/sd260-platform/ci.json)
