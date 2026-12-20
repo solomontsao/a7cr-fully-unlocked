@@ -12,17 +12,19 @@
 
 **本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
 
-[使用说明与联测报告](docs/FIRMWARE-2.60-HANDOFF.zh-CN.md) · [Mac / Windows 快速指南](docs/examples/sd260/R2-handoff.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-handoff.zip)
+[本轮实现与交叉验收](docs/FIRMWARE-2.60-PLATFORM.zh-CN.md) · [Mac / Windows 操作指南](docs/examples/sd260/R2-platform.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-platform.zip)
 
 ### 2.60 当前进展
 
-**只接收 v8 revision 2**。请在将来升级前先从随包六槽工程另存、制作和核验新 BIN。电脑准备包新增离线传输预算工具。原有 2.53 与旧 BIN 的发布资料仅供历史对照。
+**只接收 v8 revision 2；没有可刷的 2.60 DAT。** 升级前先从随包 R2 六槽工程另存、重新制作并核验 BIN。现阶段只在电脑上准备。制作器沿用 BIN Studio 1.1.0-rc3。
 
-565 项离线测试通过。编译后的 AP 工厂回调和 CP 预载入口在模拟器中按顺序执行。第五槽 NC、参数 21 的结果与独立色表参考相符。接收端稳定保留时，六槽模型的传输量可从 165,240 字节降至 83,064 字节。每次保留都失效时会升到 335,784 字节。机身缺少独立 ISP 回执证据，当前仍逐次刷新，未实测提速。
+本轮 184 项组件测试通过，并保留上一阶段 565 项历史证据。加入分片通信、worker 撤销与恢复组合、原任务等待唤醒及新的接收策略，修复旧票据和错误完成触碰失效参数的问题。路径压缩节省 2,276 B；包含完整 AP 通信的合编候选仍超当前窗口 668 B。
 
-**2.70 的共性风险尚未排除。** 交接仍依赖宿主提供的装载服务。平台通信、外部视频读者、启动与异常恢复均未完成整机验证。没有发布可安装固件。
+原始 POST 在软件接收端稳定保留时，10 次颜色消费由 10 次全传降至 2 次；失效会补传。六会话预算由 165,240 B 降至 63,192 B，持续失效则为 185,784 B。这些是离线载荷与协议统计，**机身独立 ISP 完成／复位回执尚未提供，实际 4.25 倍开销未消除**。
 
-[2.70 风险复核](docs/validation/sd260-handoff/incident.zh-CN.md) · [复验步骤](docs/validation/sd260-handoff/README.md) · [汇总](docs/validation/sd260-handoff/summary.json) · [上一阶段](docs/FIRMWARE-2.60-STREAM.zh-CN.md)
+**2.70 共性风险尚未排除。** 新测试复现了原生路由 1 下忙状态传播和后续 Gamma / Colour 调度被跳过。机内 IPC、全部视频消费者、阻塞 SDK 的退出与完整冷启动恢复仍缺少实现或证据。本轮交付研究源码、电脑工具及说明。
+
+[验收目录](docs/validation/sd260-platform/README.md) · [共性风险](docs/validation/sd260-platform/incident.zh-CN.md) · [汇总](docs/validation/sd260-platform/summary.json) · [上一阶段](docs/FIRMWARE-2.60-HANDOFF.zh-CN.md)
 
 ## 历史项目概览
 
