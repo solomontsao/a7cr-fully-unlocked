@@ -1,5 +1,15 @@
 # A7CR Fully Unlocked · Firmware Studio
 
+> [!CAUTION]
+> **A7CR 固件 2.70 停止安装**  
+> 已收到多起严重真机反馈，停止推荐安装；已安装用户先停手、保留证据，等待更新。
+>
+> 已有机身在安装后出现冷启动后不认卡、菜单与关机无响应、电脑无法识别或屏幕切换异常。根因仍在调查，真机验收未通过。**不要新装、重刷或为对照安装 2.70。**
+>
+> 已安装请停止使用，保持机身与 SD 卡原状。不要为取证再开机，不要换卡或插拔卡、换删 BIN、运行 `six-reset`、清理日志、格式化、反复开关机、拔电池、断电或重连 USB，也不要尝试服务模式。仅保留已有记录。
+>
+> **目前没有已验证的 2.70 回滚或救砖路径。** 不要尝试 2.53 DAT/BIN、旧 v8、原厂 2.01 或通过 USB 服务身份恢复。下方及历史文档中的安装、换表、复位与试机步骤对 2.70 全部暂停。原文件仅作历史存档。
+
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 
 ## Display Studio：全局后屏调色研究
@@ -12,9 +22,9 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [双平台软件验收与三份审阅](docs/validation/display-studio/1.0.0-rc1/README.md)记录实际安装包、完整文件恢复和跨平台数值结果，以及 Windows 构建侧模拟器的 98 条未完成 C 层归因的诊断。实际 App 不包含该模拟器。机身写入未接入，2.01 与其他未核对版本不因版本号较大而自动兼容；所缺的接口依据见[官方接口核查](docs/validation/display-studio/1.0.0-rc1/OFFICIAL-WRITE-INTERFACE.zh-CN.md)。
 
-## 2.70：完整原生配方与残差 LUT
+## 2.70 已停推 · 完整原生配方与残差 LUT（历史资料）
 
-**[2.70 固件与 SD 配套文件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [连接后的验收计划](docs/FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
+**[2.70 停推公告与历史附件，请勿安装](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [连接后的验收计划](docs/FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)
 
 2.70 使用重新设计的 **v9 / native contract 4**：每个槽位包含完整 Gamma、CC1、矩阵和残差 LUT，六槽共 24 张标签图。固件的 AP 文件事务与 CP 原生消费者使用同一契约，处理统一代次提交、错误后的整套原生重生成和历史未完成事务恢复。新工具与新固件不接收旧 v6/v7/v8 BIN；旧软件、固件和文件继续保留在对应历史发布中。
 
@@ -36,7 +46,7 @@ Mac 与两组 Windows 固件验证各通过同一组 1422 项测试；完整 CP/
 
 ## 历史 2.60 离线研究（v8 revision 2）
 
-下述 2.60 候选与离线包保留作历史对照；新任务请使用上方 2.70 与 Recipe Studio。**2.60 研究使用 BIN Studio 1.1.0-rc3 制作的 v8 revision 2 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
+下述 2.60 候选与离线包保留作历史对照；2.70 已停推，请勿安装或换表。**2.60 研究使用 BIN Studio 1.1.0-rc3 制作的 v8 revision 2 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
 
 [离线准备包](docs/examples/sd260/A7CR-2.60-offline-kit.zip) · [两平台使用说明](docs/FIRMWARE-2.60.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [交叉验收](docs/validation/sd260/README.md)
 
