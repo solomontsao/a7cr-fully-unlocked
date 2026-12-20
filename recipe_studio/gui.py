@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+from decimal import Decimal
 from pathlib import Path
 import sys
 import threading
@@ -90,14 +91,16 @@ class Window(QMainWindow):
         self.setMinimumSize(900, 720)
         root = QWidget(); outer = QVBoxLayout(root); outer.setContentsMargins(22, 18, 22, 18)
         brand = QLabel('BIN Studio 2.0  ·  A7CR 2.70'); brand.setObjectName('brand'); outer.addWidget(brand)
-        outer.addWidget(QLabel('六槽完整原生配方 + 残差 LUT  ·  新 v9 文件  ·  '+__version__))
+        outer.addWidget(QLabel('离线工程  ·  2.70 已停推，禁止安装或操作原卡  ·  v9  ·  '+__version__))
         bar = QHBoxLayout()
         self.new_button = self._button('新建', self.new_project)
         self.open_button = self._button('打开工程', self.open_dialog)
         self.save_button = self._button('工程另存为', self.save_dialog)
+        self.library_button = self._button('六槽滤镜库', self.open_library)
         self.import_bin_button = self._button('导入新版 BIN', self.import_bin_dialog)
         self.export_button = self._button('导出六槽 BIN', self.export_dialog, primary=True)
-        for button in (self.new_button, self.open_button, self.save_button, self.import_bin_button, self.export_button):
+        for button in (self.new_button, self.open_button, self.save_button, self.library_button,
+                       self.import_bin_button, self.export_button):
             bar.addWidget(button)
         outer.addLayout(bar)
         split = QSplitter(); self.slot_list = QListWidget(); self.slot_list.setMinimumWidth(180)
@@ -120,11 +123,15 @@ class Window(QMainWindow):
         strength = QHBoxLayout(); strength.addWidget(QLabel('整套参数强度'))
         self.strength_slider = QSlider(Qt.Orientation.Horizontal); self.strength_slider.setRange(0, 100)
         self.strength_spin = QDoubleSpinBox(); self.strength_spin.setRange(0, 100); self.strength_spin.setDecimals(1)
+        # A whole-slot refresh after the first digit would erase the decimal separator.
+        self.strength_spin.setKeyboardTracking(False)
         self.strength_spin.setSuffix('%')
         self.strength_slider.valueChanged.connect(lambda value: self.change_strength(float(value)))
         self.strength_spin.valueChanged.connect(self.change_strength)
         strength.addWidget(self.strength_slider, 1); strength.addWidget(self.strength_spin); content.addLayout(strength)
-        content.addWidget(QLabel('0% 同时复位 Gamma、矩阵、CC1 与残差；保存工程后可恢复原配方。'))
+        self.strength_notice = QLabel()
+        self.strength_notice.setWordWrap(True)
+        content.addWidget(self.strength_notice)
         slot_actions = QHBoxLayout()
         self.import_slot_button = self._button('导入完整槽位／配方', self.import_slot_dialog)
         self.export_slot_button = self._button('导出完整槽位', self.export_slot_dialog)
@@ -211,6 +218,12 @@ class Window(QMainWindow):
             image=QImage(pixels,width,height,width*4,QImage.Format.Format_RGBA8888).copy()
             self.icon_labels[i].setPixmap(QPixmap.fromImage(image).scaled(width*2,height*2,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.FastTransformation))
         effective,table=self.project.effective(index)
+        exact = Decimal(str(slot['strength'])) * 100
+        if exact != Decimal(str(self.strength_spin.value())):
+            self.strength_notice.setText(
+                f'工程实际强度 {exact.normalize()}%（生效中）。输入框仅显示一位小数，编辑才会改写强度。')
+        else:
+            self.strength_notice.setText('0% 同时复位 Gamma、矩阵、CC1 与残差。保存完整工程可保留已有配方基底。')
         self.recipe_label.setText(('已整套复位；工程中保留原配方基底。' if slot['base_recipe'] is not None else '此输入为复位，未包含可恢复的作者配方。') if effective is None else
             '完整配方：14 条 Gamma · 3 × 16 × 6 矩阵系数 · 3 × 8 CC1 · 1,215 字节残差')
         report=slot['fit_report']
@@ -226,7 +239,7 @@ class Window(QMainWindow):
 
     def change_strength(self,value):
         if not self.apply_names():return False
-        try:self.project.set_strength(self.current_slot,value/100)
+        try:self.project.set_strength_percent(self.current_slot,value)
         except Exception as error:self.message(error,True);self.refresh();return False
         self.refresh();self.message('整套参数强度已更新；保存工程可保留恢复基底。');return True
 
@@ -236,6 +249,16 @@ class Window(QMainWindow):
             (self.project.swap_slots if swap else self.project.copy_slot)(self.current_slot,self.destination.currentData())
         except Exception as error:self.message(error,True);return False
         self.refresh();self.message('完整配方、残差和强度已一起'+('交换。' if swap else '复制。'));return True
+
+    def open_library(self):
+        from .library_gui import Library, STYLE as library_style
+        if not hasattr(self, 'library'):
+            self.library = Library()
+            self.library.setParent(self, Qt.WindowType.Window)
+            self.library.setStyleSheet(library_style)
+        self.library.show()
+        self.library.raise_()
+        self.message('滤镜库读取磁盘副本。要使用当前编辑，请先另存工程。')
 
     def open_dialog(self):
         if not self._discard():return False
@@ -275,7 +298,7 @@ class Window(QMainWindow):
         if not self.apply_names():return False
         try:self.project.export_bin(path,overwrite=overwrite)
         except Exception as error:self.message(error,True);return False
-        self.message('已导出并回读全部六槽，目标为 2.70／v9。机身效果和完整恢复须按固件验收说明检查。');return True
+        self.message('已回读六槽 v9 离线文件。2.70 已停推，请勿将文件用于相机或原卡。');return True
 
     def import_slot_dialog(self):
         path,_=QFileDialog.getOpenFileName(self,'导入完整槽位；裸配方使用零残差','','JSON (*.json)')

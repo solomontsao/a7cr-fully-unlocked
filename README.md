@@ -10,6 +10,12 @@
 >
 > **目前没有已验证的 2.70 回滚或救砖路径。** 不要尝试 2.53 DAT/BIN、旧 v8、原厂 2.01 或通过 USB 服务身份恢复。下方及历史文档中的安装、换表、复位与试机步骤对 2.70 全部暂停。原文件仅作历史存档。
 
+## 2.80 离线滤镜库与故障调查
+
+**仅提供电脑端源码和离线测试。2.80 尚未发布固件，2.70 继续停推。** 请只使用电脑上的已有副本。六槽库支持跨工程选槽、四视图核对和配方差异比较，编辑器修正小数强度输入与舍入。机身冻结根因及恢复路径仍待验证。
+
+[下载 2.80 离线工具源码 ZIP](https://github.com/solomontsao/a7cr-fully-unlocked/raw/main/docs/examples/sd280/A7CR-2.80-Offline.zip) · [SHA-256](docs/examples/sd280/SHA256SUMS.txt) · [macOS / Windows 使用说明](docs/A7CR-2.80-OFFLINE.zh-CN.md) · [A7R V 对照与故障报告](research/sd-lut/2.80/README.md)
+
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 
 ## Display Studio：全局后屏调色研究

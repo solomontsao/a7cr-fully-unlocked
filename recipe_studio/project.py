@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import copy
+from decimal import Decimal, InvalidOperation
 import math
 from pathlib import Path
 
@@ -37,6 +38,30 @@ def _strength(value):
     if type(value) not in (float, int) or not math.isfinite(value) or not 0 <= value <= 1:
         raise ValueError('整套强度必须在 0%–100% 之间')
     return float(value)
+
+
+def strength_from_percent(percent):
+    """Keep the user's decimal percentage through the nearest-even blend.
+
+    The saved ratio is a JSON float. Both downstream blenders read its
+    shortest decimal spelling, so reject input that cannot round-trip.
+    """
+    if type(percent) not in (str, int, float) or len(str(percent)) > 64 or '_' in str(percent):
+        raise ValueError('请输入 0 到 100 之间的百分数')
+    try:
+        number = Decimal(str(percent))
+    except InvalidOperation as error:
+        raise ValueError('请输入有效的百分数') from error
+    if not number.is_finite() or not 0 <= number <= 100:
+        raise ValueError('整套强度必须在 0%–100% 之间')
+    if number.is_zero():
+        return 0.0
+    sign, digits, exponent = number.as_tuple()
+    ratio = Decimal((sign, digits, exponent - 2))
+    value = float(ratio)
+    if Decimal(str(value)) != ratio:
+        raise ValueError('工程无法精确保留该百分数，请减少小数位数')
+    return value
 
 
 def _recipe(value):
@@ -83,6 +108,8 @@ def _normalize_slot(value):
     result['strength'] = _strength(result['strength'])
     if result['base_recipe'] is None and any(result['base_residual']):
         raise ValueError('2.70 不支持仅残差槽；完整配方与残差必须一起存在或一起复位')
+    if result['base_recipe'] is None and result['strength'] != 0:
+        raise ValueError('没有配方基底的槽位强度必须为零')
     result['source'] = _metadata(result['source'])
     result['fit_report'] = _metadata(result['fit_report'])
     return result
@@ -146,6 +173,9 @@ class Project:
             recipes.append(recipe)
         raw = build(slots, recipes)
         checked = NativeBIN9.parse(raw)
+        if (checked.long_names != tuple(s['name'] for s in slots)
+                or checked.short_codes != tuple(s['code'] for s in slots)):
+            raise ValueError('导出后槽位名称或短码不一致')
         if tuple(checked.native_recipes) != tuple(recipes):
             raise ValueError('导出后完整原生配方回读不一致')
         if tuple(checked.residuals) != tuple(s['table'] for s in slots):
@@ -170,6 +200,9 @@ class Project:
             raise ValueError('此复位 BIN 没有保存原配方；请打开原工程或导入完整槽位')
         slots[index]['strength'] = strength
         self._replace(slots)
+
+    def set_strength_percent(self, index, percent):
+        self.set_strength(index, strength_from_percent(percent))
 
     def copy_slot(self, source, destination):
         source, destination = _index(source), _index(destination)
@@ -223,7 +256,8 @@ class Project:
         if type(data) is dict and data.get('schema') == SLOT_SCHEMA:
             payload = unwrap(data, SLOT_SCHEMA)
             if (type(payload) is not dict or set(payload) != {'firmware_target', 'native_contract', 'slot'}
-                    or payload['firmware_target'] != FIRMWARE_TARGET or payload['native_contract'] != 4):
+                    or payload['firmware_target'] != FIRMWARE_TARGET
+                    or type(payload['native_contract']) is not int or payload['native_contract'] != 4):
                 raise ValueError('槽位文件目标不是 A7CR 2.70 / contract 4')
             slot = _unpack_slot(payload['slot'])
             slot.update(generate_icons(slot['code'], index+1))
@@ -248,24 +282,33 @@ class Project:
     @classmethod
     def load(cls, path):
         data, unused = read_json(path, MAX_PROJECT_BYTES)
-        payload = unwrap(data, PROJECT_SCHEMA)
-        if (type(payload) is not dict or set(payload) != {'firmware_target', 'transport_version', 'native_contract', 'title', 'slots'}
-                or payload['firmware_target'] != FIRMWARE_TARGET or payload['transport_version'] != 9
-                or type(payload['native_contract']) is not int or payload['native_contract'] != 4
-                or type(payload['slots']) is not list):
-            raise ValueError('工程只接受 A7CR 2.70 / v9 / contract 4')
-        project = cls([_unpack_slot(s) for s in payload['slots']], title=payload['title'])
+        project = cls.from_document(data)
         project.path = Path(path)
         return project
 
     @classmethod
+    def from_document(cls, data):
+        payload = unwrap(data, PROJECT_SCHEMA)
+        if (type(payload) is not dict or set(payload) != {'firmware_target', 'transport_version', 'native_contract', 'title', 'slots'}
+                or payload['firmware_target'] != FIRMWARE_TARGET
+                or type(payload['transport_version']) is not int or payload['transport_version'] != 9
+                or type(payload['native_contract']) is not int or payload['native_contract'] != 4
+                or type(payload['slots']) is not list or len(payload['slots']) != 6):
+            raise ValueError('工程只接受 A7CR 2.70 / v9 / contract 4')
+        return cls([_unpack_slot(s) for s in payload['slots']], title=payload['title'])
+
+    @classmethod
     def from_bin(cls, path):
-        parsed = NativeBIN9.parse(read_bytes(path, 4*1024*1024))
+        return cls.from_bin_bytes(read_bytes(path, MAX_PROJECT_BYTES), Path(path).name)
+
+    @classmethod
+    def from_bin_bytes(cls, data, file_name):
+        parsed = NativeBIN9.parse(data)
         slots = []
         for i, raw in enumerate(parsed.to_slots()):
             value = _slot(raw['name'], raw['code'], i, recipe=parsed.native_recipes[i], table=raw['table'])
             value.update({key: raw[key] for key in _ICON_KEYS})
-            value['source'] = {'kind': 'imported-v9-bin', 'file': Path(path).name, 'sha256': sha(parsed.raw)}
+            value['source'] = {'kind': 'imported-v9-bin', 'file': file_name, 'sha256': sha(parsed.raw)}
             if value['base_recipe'] is None:
                 value['strength'] = 0.0
             slots.append(value)

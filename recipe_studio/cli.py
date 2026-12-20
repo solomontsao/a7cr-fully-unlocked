@@ -41,7 +41,7 @@ def parser():
         if name == 'import-slot':
             command.add_argument('slot_file', type=Path)
         elif name == 'strength':
-            command.add_argument('--percent', type=float, required=True)
+            command.add_argument('--percent', required=True, help='十进制百分数，范围 0–100')
         elif name in ('copy', 'swap'):
             command.add_argument('--source-slot', type=_slot, required=True)
             command.add_argument('--destination-slot', type=_slot, required=True)
@@ -86,7 +86,7 @@ def execute(args):
     if args.command == 'import-slot':
         project.import_slot(args.slot, args.slot_file)
     elif args.command == 'strength':
-        project.set_strength(args.slot, args.percent/100)
+        project.set_strength_percent(args.slot, args.percent)
     elif args.command == 'copy':
         project.copy_slot(args.source_slot, args.destination_slot)
     elif args.command == 'swap':

@@ -1,0 +1,176 @@
+{
+  "continuous": {
+    "253": {
+      "collector_pairs": 186,
+      "legacy_post": 183,
+      "mode_1_r0_0_to_0": 159,
+      "mode_1_r0_2_to_2": 27,
+      "pool_site_hits": 0,
+      "post": 183,
+      "selector_hits": 0,
+      "shared_mask_0_to_0": 136,
+      "shared_mask_0_to_2": 27,
+      "shared_mask_2_to_0": 23,
+      "traces": 29,
+      "traces_with_post": 17
+    },
+    "270": {
+      "collector_pairs": 182,
+      "end_start_histogram": {
+        "1": 1,
+        "4": 5,
+        "5": 1,
+        "6": 22
+      },
+      "mode_1_r0_0_to_0": 155,
+      "mode_1_r0_2_to_2": 27,
+      "nonzero_pub_unverified": 0,
+      "pool_site_hits": 0,
+      "post": 180,
+      "selector_hits": 0,
+      "shared_mask_0_to_0": 134,
+      "shared_mask_0_to_2": 27,
+      "shared_mask_2_to_0": 21,
+      "traces": 29,
+      "traces_with_post": 17,
+      "zero_pub": 180,
+      "zero_serial_and_epoch_at_entry": 182,
+      "zero_stage_words_at_entry": 182
+    }
+  },
+  "evidence": "offline_recordings",
+  "freeze_cause": "unconfirmed",
+  "hardware_acceptance": "pending",
+  "release_ready": false,
+  "segmented": {
+    "1": {
+      "253": {
+        "aux_shared_mask": {
+          "0->0": 60
+        },
+        "first_collect_round": 1,
+        "first_selector_round": null,
+        "frames": 60,
+        "held_at_end": 1,
+        "main_local_r0_to_returned_mask": {
+          "0->0": 60
+        },
+        "main_shared_mask": {
+          "0->0": 60
+        },
+        "post": 60,
+        "released": 59,
+        "rounds": 60,
+        "sources": 60,
+        "sources_raw_2_3_zero_at_all_four_sites": 60
+      },
+      "270": {
+        "aux_shared_mask": {
+          "0->4": 1,
+          "12->12": 59
+        },
+        "first_collect_round": 1,
+        "first_mask": 4,
+        "first_r0": 4,
+        "first_receipts": {
+          "cc1_primary": 1,
+          "cc1_secondary": 0,
+          "gamma": 1,
+          "matrix": 1,
+          "residual": 1
+        },
+        "first_selector_round": 2,
+        "frames": 0,
+        "gamma_receipt_histogram": {
+          "1": 2,
+          "6": 2
+        },
+        "getter_skip_predicate_samples": 4,
+        "held_at_end": 0,
+        "later_collects_mask_12": 59,
+        "main_local_r0_to_returned_mask": {
+          "4->12": 60
+        },
+        "main_shared_mask": {
+          "12->12": 59,
+          "4->12": 1
+        },
+        "min_free_slots": 56,
+        "post": 0,
+        "released": 0,
+        "rounds": 121,
+        "secondary_cc1_zero_samples": 4,
+        "selector_samples": 4,
+        "sources": 60,
+        "sources_raw_2_3_zero_at_all_four_sites": 60,
+        "verified_generation_posts": 0
+      }
+    },
+    "3": {
+      "253": {
+        "aux_shared_mask": {
+          "0->0": 60
+        },
+        "first_collect_round": 1,
+        "first_selector_round": null,
+        "frames": 60,
+        "held_at_end": 1,
+        "main_local_r0_to_returned_mask": {
+          "0->0": 60
+        },
+        "main_shared_mask": {
+          "0->0": 60
+        },
+        "post": 60,
+        "released": 59,
+        "rounds": 60,
+        "sources": 60,
+        "sources_raw_2_3_zero_at_all_four_sites": 60
+      },
+      "270": {
+        "aux_shared_mask": {
+          "0->4": 60
+        },
+        "first_collect_round": 1,
+        "first_mask": 4,
+        "first_r0": 0,
+        "first_receipts": {
+          "cc1_primary": 1,
+          "cc1_secondary": 0,
+          "gamma": 1,
+          "matrix": 1,
+          "residual": 1
+        },
+        "first_selector_round": 1,
+        "frames": 60,
+        "gamma_receipt_histogram": {
+          "1": 240
+        },
+        "getter_skip_predicate_samples": 0,
+        "held_at_end": 1,
+        "later_collects_mask_12": 0,
+        "main_local_r0_to_returned_mask": {
+          "0->0": 60
+        },
+        "main_shared_mask": {
+          "4->0": 60
+        },
+        "min_free_slots": 54,
+        "post": 60,
+        "released": 59,
+        "rounds": 60,
+        "secondary_cc1_zero_samples": 240,
+        "selector_samples": 240,
+        "sources": 60,
+        "sources_raw_2_3_zero_at_all_four_sites": 60,
+        "verified_generation_posts": 60
+      }
+    }
+  },
+  "unresolved": [
+    "continuous_pool_and_frame_lifetime",
+    "ap_cp_common_timeline",
+    "hardware_effect_and_recovery"
+  ],
+  "verified_inputs": 123
+}
