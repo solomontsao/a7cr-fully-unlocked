@@ -41,10 +41,13 @@ class LifecycleImage:
     source_sha256: str
     state: int = STATE_VA
     source_guard: bool = False
+    bounded_start: bool = False
 
 
-def build_lifecycle(base=CODE_VA, state=STATE_VA, *, source_guard=False):
+def build_lifecycle(base=CODE_VA, state=STATE_VA, *, source_guard=False, bounded_start=False):
     from elftools.elf.elffile import ELFFile
+    if type(bounded_start) is not bool or (bounded_start and source_guard is not True):
+        raise ValueError('Bounded startup requires the guarded source lifecycle')
     if base & 3 or state & 3 or base < CODE_VA or base >= CODE_VA+CODE_BYTES:
         raise ValueError('Lifecycle code/state alignment or dedicated code window differs')
     if state != STATE_VA:
@@ -64,6 +67,7 @@ def build_lifecycle(base=CODE_VA, state=STATE_VA, *, source_guard=False):
             '-nostdlib','-Wl,--no-undefined','-Wl,--build-id=none','-Wl,--entry=nl_dispatch',
             '-Wl,--script='+str(linker),'-DNL_STATE='+str(state),
             *(['-DNL_SOURCE_GUARD=1'] if source_guard else []),
+            *(['-DNL_BOUNDED_START=1'] if bounded_start else []),
             str(source),'-o',str(output)],check=True)
         with output.open('rb') as stream:
             elf=ELFFile(stream); section=elf.get_section_by_name('.code'); code=section.data()
@@ -75,7 +79,7 @@ def build_lifecycle(base=CODE_VA, state=STATE_VA, *, source_guard=False):
                 raise ValueError('Lifecycle has unowned runtime storage')
             if any(s['sh_type'] in ('SHT_REL','SHT_RELA') and s['sh_size'] for s in elf.iter_sections()):
                 raise ValueError('Lifecycle has unresolved relocations')
-    return LifecycleImage(base,code,entries,hashlib.sha256(source.read_bytes()).hexdigest(),state,source_guard)
+    return LifecycleImage(base,code,entries,hashlib.sha256(source.read_bytes()).hexdigest(),state,source_guard,bounded_start)
 
 
 def initial_state():

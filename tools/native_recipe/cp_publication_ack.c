@@ -34,8 +34,33 @@ static __attribute__((noinline)) u32 legacy(void) {
     return 1;
 }
 
+#ifdef NR_SD260
+/* The original four-CPU transfer interlock treats this RAM flag as an
+ * abort while waiting for peers. It is not a peripheral status word.
+ * A failure can arrive after that last poll or between two frames.
+ * Invalidate the outstanding ticket first, exactly as resource withdrawal
+ * does. Never rewind serial, so a delayed return cannot consume a retry.
+ * This is also an explicit cancellation entry for offline reset tests, not
+ * a claim that an independent ISP reset has been observed on hardware. */
+__attribute__((noinline)) void na_invalidate(void) {
+    put(&A->pending,0);
+    for (u32 i=0;i<4;i++) put(&A->channel[i].epoch,0);
+}
+static u32 aborted(void) {
+    if (load((vu32 *)0x1a9d2a4u)!=1) return 0;
+    na_invalidate();
+    return 1;
+}
+#endif
+
 static volatile struct receipt *channel(u32 target) {
     u32 id=(target>>20)&7;
+#ifdef NR_SD260
+    /* Only the four complete destinations covered by the transfer tests
+     * can earn a reusable CPU receipt. A shifted address in the same
+     * channel can overlap the LUT without being the same destination. */
+    if ((target & ~(7u<<20))!=0xf3830000u) return (volatile struct receipt *)0;
+#endif
     if (!target || id==3 || id>4) return (volatile struct receipt *)0;
     return &A->channel[id==4 ? 3 : id];
 }
@@ -64,6 +89,9 @@ u32 na_reuse(u32 descriptor,u32 handle) {
     if (legacy()) return LEGACY;
     u32 target=*(vu32 *)(handle+4), payload=*(vu32 *)(descriptor+0x14);
     volatile struct receipt *r=channel(target);
+#ifdef NR_SD260
+    if (aborted()) return 0;
+#endif
     if (!r || load(NP+2)<2) return 0;
     u32 epoch=current(payload);
     if (!epoch) return 0;
@@ -80,6 +108,12 @@ u32 na_begin(vu32 *handle,vu32 *packet,u32 mask) {
     if (legacy()) return LEGACY;
     u32 target=handle[1],payload=packet[1];
     volatile struct receipt *r=channel(target);
+#ifdef NR_SD260
+    /* Preserve the original transfer route for unknown destinations,
+     * but never retain or reissue credit for a possible alias. */
+    if (!r) { na_invalidate(); return 0; }
+    if (aborted()) return 0;
+#endif
     put(&A->pending,0);
     if (!r) return 0;
     put(&r->epoch,0);
@@ -99,11 +133,21 @@ u32 na_begin(vu32 *handle,vu32 *packet,u32 mask) {
  * across generations, changed transfer addresses and withdrawn work. */
 u32 na_finish(u32 ticket,vu32 *handle,vu32 *packet,u32 error) {
     if (!ticket || ticket!=load(&A->pending)) return 0;
+#ifdef NR_SD260
+    if (error) { na_invalidate(); return 0; }
+    if (aborted()) return 0;
+#endif
     u32 target=handle[1],payload=packet[1];
     volatile struct receipt *r=channel(target);
     if (error || !r || target!=A->request.target || payload!=A->request.payload) goto refuse;
     u32 epoch=current(payload);
     if (!epoch || epoch!=A->request.epoch) goto refuse;
+#ifdef NR_SD260
+    /* Order the CPU's final gate store before publishing the RAM receipt.
+     * The barrier does not tell us when the ISP consumes the LUT. */
+    __asm__ volatile("dsb sy" ::: "memory");
+    if (aborted()) return 0;
+#endif
     r->target=target;
     r->payload=payload;
     put(&r->epoch,epoch);

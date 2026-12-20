@@ -28,15 +28,21 @@ SIZE, DST = 0x654, 0x2E7C
 
 class JointFrames:
     def __init__(self, cp, bundle, *, machine_factory=CollectorMachine, ap_window=None, contract=2,
-                 all_authored=False, sd_bin=None):
+                 all_authored=False, sd_bin=None, preloaded=False):
         self.cp, self.images = cp, bundle.images
         self.commit = self.images['commit'].entries
         self.publication = self.images['publication'].entries
         assert bundle.report['frame_storage_linked']
         self.machine = m = machine_factory(cp, self.images['lifecycle'])
+        if preloaded and (ap_window is None or sd_bin is None or contract != 2):
+            raise ValueError('Preloaded frames require a complete R2 session')
         for offset, data in bundle.fragments.items():
-            m.u.mem_write(CP_BASE+offset, data)
-            m.u.ctl_remove_cache(CP_BASE+offset, CP_BASE+offset+len(data))
+            if preloaded:
+                if m.u.mem_read(CP_BASE+offset, len(data)) != data:
+                    raise ValueError('Cold component bytes differ at frame setup')
+            else:
+                m.u.mem_write(CP_BASE+offset, data)
+                m.u.ctl_remove_cache(CP_BASE+offset, CP_BASE+offset+len(data))
         if sd_bin is not None:
             from tools.sd_lut.native_bin import NativeBIN
             doc = NativeBIN.parse(sd_bin)
@@ -60,12 +66,16 @@ class JointFrames:
             m.u.mem_write(PROPOSED_VA, pack)
             install_legacy_grids(m, self.grids)
         else:
-            # Only the AP output window is introduced. The fixture's
-            # synthetic capability descriptor never enters the CP probe.
+            # The original probe introduces only the AP output window.
+            # An integrated session has already loaded every CP byte.
             assert len(ap_window)==0x13280 and ap_window[0x2000:]==pack
             pristine = m.u.mem_read(0x110000+7322,0x2000-7322)
             assert ap_window[7322:0x2000]==pristine, [(hex(i+0x9C9A), x, y) for i,(x,y) in enumerate(zip(ap_window[7322:0x2000],pristine,strict=True)) if x!=y][:8]
-            m.u.mem_write(0x110000,ap_window)
+            if preloaded:
+                if m.u.mem_read(0x110000, len(ap_window)) != ap_window:
+                    raise ValueError('AP transaction differs from the preloaded state')
+            else:
+                m.u.mem_write(0x110000,ap_window)
         from unicorn import UC_PROT_READ
         m.u.mem_protect(PROPOSED_VA, (len(pack)+4095) & ~4095, UC_PROT_READ)
         self.pack = pack

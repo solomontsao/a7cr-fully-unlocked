@@ -142,7 +142,15 @@ static u32 colour(u32 context) {
 #ifdef NF_STAGE
 /* The profile validator is linked at the start of the absolute image. */
 static __attribute__((noinline)) int profile21(void) {
-    return *(const u32 *)0x112008u == 3 && ((int (*)(void))(NR_PROFILE_ENTRY|1u))();
+    /* An explicit SD 2.60 build may apply R2's unchanged parameter-zero
+     * targets to a verified 21 route. No generic/R3 input is admitted by
+     * that build. Both builds bind exactly one revision here and in finish. */
+#ifdef NR_SD260_PROFILE21
+    const u32 revision = 2;
+#else
+    const u32 revision = 3;
+#endif
+    return *(const u32 *)0x112008u == revision && ((int (*)(void))(NR_PROFILE_ENTRY|1u))();
 }
 #endif
 
@@ -152,12 +160,25 @@ u32 nc_absolute_acquire(u32 context,u32 parameter,u32 stage,u32 domain) {
     if (stage<1 || stage>3 || !colour(context)) return 0;
     if (!STATE->native_only) {
 #ifdef NF_STAGE
+#ifdef NR_SD260_PROFILE21
+        /* Commit a single profile once. A second caller must agree with the
+         * first even if both observed an initially unbound generation. */
+        u32 prior=0;
+        if ((stage==3 && domain>1)
+           || (parameter && (parameter!=21 || (stage==3 && domain!=1) || !profile21()))
+           || (!__atomic_compare_exchange_n(&STATE->colour_profile,&prior,parameter+1,0,
+                                          __ATOMIC_RELAXED,__ATOMIC_RELAXED)
+               && prior!=parameter+1)) {
+            fail(14); return 0;
+        }
+#else
         u32 prior=STATE->colour_profile;
         if ((prior && prior!=parameter+1) || (stage==3 && domain>1)
            || (parameter && (parameter!=21 || (stage==3 && domain!=1) || !profile21()))) {
             fail(14); return 0;
         }
         STATE->colour_profile=parameter+1;
+#endif
 #else
         if (parameter || (stage==3 && domain>1)) { fail(14); return 0; }
 #endif

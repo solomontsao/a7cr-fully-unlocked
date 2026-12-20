@@ -30,10 +30,7 @@ class LifecycleMachine:
             self.u.ctl_set_cpu_model(a.UC_CPU_ARM_MAX)
         self.u.mem_map(0x100000,0x3000000)
         self.u.mem_map(0x30000000,0x100000)
-        self.u.mem_write(CP_BASE,cp)
-        fragments=patches if patches is not None else prototype_patches(cp,image,experimental_parent_guard=parent_guard)
-        for at,data in fragments.items():
-            self.u.mem_write(CP_BASE+at,data)
+        self._load_initial(cp, image, parent_guard, patches)
         self.u.reg_write(a.UC_ARM_REG_C1_C0_2,0xF00000)
         self.u.reg_write(a.UC_ARM_REG_FPEXC,0x40000000)
         self.write32(0x173DD9C,0x30001000)
@@ -50,6 +47,12 @@ class LifecycleMachine:
         self.receiver=False; self.delivered=False; self.paused=False
         self.parent_prefix=False; self.parent_helpers=False; self.parent_checkpoint=False
         self.u.hook_add(UC_HOOK_CODE,self._code)
+
+    def _load_initial(self, cp, image, parent_guard, patches):
+        self.u.mem_write(CP_BASE,cp)
+        fragments=patches if patches is not None else prototype_patches(cp,image,experimental_parent_guard=parent_guard)
+        for at,data in fragments.items():
+            self.u.mem_write(CP_BASE+at,data)
 
     def read32(self,at): return struct.unpack('<I',self.u.mem_read(at,4))[0]
     def write32(self,at,n): self.u.mem_write(at,struct.pack('<I',n))

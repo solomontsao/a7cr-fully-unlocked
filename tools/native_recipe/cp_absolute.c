@@ -76,10 +76,16 @@ void nr_absolute_finish(u32 stage, const u32 *args, const struct binding *b,
         else result(b->result, NATIVE_ONLY);
         return;
     }
-    /* Only a revision-3 producer may bind profile 21. The producer pins
-     * the native selectors and reference, then checks the Gamma domain
-     * once both workers return. Never reinterpret an older pack. */
-    if (parameter != 0 && (parameter != 21 || *(const u32 *)0x112008u != 3)) {
+    /* The linked producer checks reference banks and Gamma domain.
+     * Generic consumers retain R3-only profile 21. The opt-in 2.60 policy
+     * evaluates the existing R2 targets against native row sums and CC1
+     * adjustments on that same verified route. Never rewrite the pack. */
+#ifdef NR_SD260_PROFILE21
+    const u32 profile_revision = 2;
+#else
+    const u32 profile_revision = 3;
+#endif
+    if (parameter != 0 && (parameter != 21 || *(const u32 *)0x112008u != profile_revision)) {
         result(b->result, NATIVE_PARAMETER); return;
     }
     if (stage == 3 && args[2] > 1) {

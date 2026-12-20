@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="sd260-r2-offline">
+  <testsuite name="consolidated" errors="0" failures="0" skipped="0" tests="44" time="446.691">
+    <testcase classname="tests.test_sd260_integrated" name="test_identical_repeat_and_complete_zero_then_reapply" time="95.697">
+      <properties>
+        <property name="components" value="16" />
+        <property name="fragments" value="129" />
+        <property name="active_full_ram_sha256" value="a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03" />
+        <property name="active_window_sha256" value="02f7779a7f88149627a911f78c55e85afef5bef2782c3510d17f6f7542058a21" />
+        <property name="zero_full_ram_sha256" value="cab4313862e0d56f38387d3fc502edcd97fb4276bca7cc201d8d39b5219cbdb5" />
+        <property name="zero_window_sha256" value="3de8f28287d103465a6972af144746ec7c175085df270163b9493e6095e38895" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_unlinked_cp_and_other_revisions_never_admitted" time="1.033" />
+    <testcase classname="tests.test_sd260_integrated" name="test_corrupt_component_or_cold_state_rejected_before_execution" time="2.968" />
+    <testcase classname="tests.test_sd260_integrated" name="test_full_ui_transaction_restores_each_target" time="28.609" />
+    <testcase classname="tests.test_sd260_integrated" name="test_torn_reset_never_runs_and_recovers_without_sd" time="6.281" />
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[0-21-False]" time="39.187">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [1, 2], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 1, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[1-21-False]" time="22.170">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [2, 1], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 2, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[2-21-False]" time="16.092">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [1, 2], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 3, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[3-21-False]" time="16.404">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [2, 1], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 4, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[4-21-False]" time="18.486">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [1, 2], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 5, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[5-21-False]" time="17.435">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [2, 1], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 6, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[4-0-False]" time="14.944">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: true, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: 0, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918&quot;, &quot;full_reset&quot;: false, &quot;gamma_domain&quot;: 0, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [1, 2], &quot;native_matrix_parameters&quot;: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], &quot;pack_sha256&quot;: &quot;5c4789ebf25dbd417ba016bf251afaff9d77489cad28b81d9938126d6d85c00d&quot;, &quot;parameter&quot;: 0, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 5, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;stages&quot;: [1, 1, 0, 1, 1]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[4-21-True]" time="14.142">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: false, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: null, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9&quot;, &quot;full_reset&quot;: true, &quot;gamma_domain&quot;: 1, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [1, 2], &quot;native_matrix_parameters&quot;: [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], &quot;pack_sha256&quot;: &quot;53482556958ed122c6567404b167fd4991c32253dc3732481c7abe665b68fb1a&quot;, &quot;parameter&quot;: 21, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 5, &quot;source_bin_sha256&quot;: &quot;30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e&quot;, &quot;stages&quot;: [6, 6, 0, 6, 6]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_integrated" name="test_consume_ap_result_in_place[4-0-True]" time="14.506">
+      <properties>
+        <property name="consumer" value="{&quot;active&quot;: false, &quot;apply_mask&quot;: 3, &quot;authored_parameter&quot;: null, &quot;first_error&quot;: 0, &quot;frame_sha256&quot;: &quot;47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9&quot;, &quot;full_reset&quot;: true, &quot;gamma_domain&quot;: 0, &quot;hardware_acceptance&quot;: false, &quot;input_revision&quot;: 2, &quot;isolated_queues&quot;: 6, &quot;jobs&quot;: [1, 2], &quot;native_matrix_parameters&quot;: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], &quot;pack_sha256&quot;: &quot;53482556958ed122c6567404b167fd4991c32253dc3732481c7abe665b68fb1a&quot;, &quot;parameter&quot;: 0, &quot;published_epoch&quot;: 1, &quot;slot&quot;: 5, &quot;source_bin_sha256&quot;: &quot;30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e&quot;, &quot;stages&quot;: [6, 6, 0, 6, 6]}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt_integrated" name="test_parameter21_ap_to_video_receiver[4]" time="29.460">
+      <properties>
+        <property name="r2_video" value="{&quot;ap_output_sha256&quot;: &quot;a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03&quot;, &quot;camera_io&quot;: false, &quot;code&quot;: &quot;NC&quot;, &quot;direct_sites&quot;: 15, &quot;hardware_latch_confirmed&quot;: false, &quot;parameter&quot;: 21, &quot;queue_callbacks&quot;: 10, &quot;receipts&quot;: [{&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3830000&quot;, &quot;ticket&quot;: 1}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3930000&quot;, &quot;ticket&quot;: 2}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3a30000&quot;, &quot;ticket&quot;: 3}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3c30000&quot;, &quot;ticket&quot;: 4}], &quot;slot&quot;: 5, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;subsequent_receivers&quot;: 13}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt_integrated" name="test_parameter21_ap_to_video_receiver[0]" time="13.791">
+      <properties>
+        <property name="r2_video" value="{&quot;ap_output_sha256&quot;: &quot;a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03&quot;, &quot;camera_io&quot;: false, &quot;code&quot;: &quot;X1D&quot;, &quot;direct_sites&quot;: 15, &quot;hardware_latch_confirmed&quot;: false, &quot;parameter&quot;: 21, &quot;queue_callbacks&quot;: 10, &quot;receipts&quot;: [{&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3830000&quot;, &quot;ticket&quot;: 1}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3930000&quot;, &quot;ticket&quot;: 2}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3a30000&quot;, &quot;ticket&quot;: 3}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3c30000&quot;, &quot;ticket&quot;: 4}], &quot;slot&quot;: 1, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;subsequent_receivers&quot;: 13}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt_integrated" name="test_parameter21_ap_to_video_receiver[1]" time="13.795">
+      <properties>
+        <property name="r2_video" value="{&quot;ap_output_sha256&quot;: &quot;a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03&quot;, &quot;camera_io&quot;: false, &quot;code&quot;: &quot;5207&quot;, &quot;direct_sites&quot;: 15, &quot;hardware_latch_confirmed&quot;: false, &quot;parameter&quot;: 21, &quot;queue_callbacks&quot;: 10, &quot;receipts&quot;: [{&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3830000&quot;, &quot;ticket&quot;: 1}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3930000&quot;, &quot;ticket&quot;: 2}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3a30000&quot;, &quot;ticket&quot;: 3}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3c30000&quot;, &quot;ticket&quot;: 4}], &quot;slot&quot;: 2, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;subsequent_receivers&quot;: 13}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt_integrated" name="test_parameter21_ap_to_video_receiver[2]" time="13.696">
+      <properties>
+        <property name="r2_video" value="{&quot;ap_output_sha256&quot;: &quot;a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03&quot;, &quot;camera_io&quot;: false, &quot;code&quot;: &quot;TEL&quot;, &quot;direct_sites&quot;: 15, &quot;hardware_latch_confirmed&quot;: false, &quot;parameter&quot;: 21, &quot;queue_callbacks&quot;: 10, &quot;receipts&quot;: [{&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3830000&quot;, &quot;ticket&quot;: 1}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3930000&quot;, &quot;ticket&quot;: 2}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3a30000&quot;, &quot;ticket&quot;: 3}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3c30000&quot;, &quot;ticket&quot;: 4}], &quot;slot&quot;: 3, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;subsequent_receivers&quot;: 13}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt_integrated" name="test_parameter21_ap_to_video_receiver[3]" time="13.743">
+      <properties>
+        <property name="r2_video" value="{&quot;ap_output_sha256&quot;: &quot;a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03&quot;, &quot;camera_io&quot;: false, &quot;code&quot;: &quot;M9&quot;, &quot;direct_sites&quot;: 15, &quot;hardware_latch_confirmed&quot;: false, &quot;parameter&quot;: 21, &quot;queue_callbacks&quot;: 10, &quot;receipts&quot;: [{&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3830000&quot;, &quot;ticket&quot;: 1}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3930000&quot;, &quot;ticket&quot;: 2}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3a30000&quot;, &quot;ticket&quot;: 3}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3c30000&quot;, &quot;ticket&quot;: 4}], &quot;slot&quot;: 4, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;subsequent_receivers&quot;: 13}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt_integrated" name="test_parameter21_ap_to_video_receiver[5]" time="14.200">
+      <properties>
+        <property name="r2_video" value="{&quot;ap_output_sha256&quot;: &quot;a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03&quot;, &quot;camera_io&quot;: false, &quot;code&quot;: &quot;RN&quot;, &quot;direct_sites&quot;: 15, &quot;hardware_latch_confirmed&quot;: false, &quot;parameter&quot;: 21, &quot;queue_callbacks&quot;: 10, &quot;receipts&quot;: [{&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3830000&quot;, &quot;ticket&quot;: 1}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3930000&quot;, &quot;ticket&quot;: 2}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3a30000&quot;, &quot;ticket&quot;: 3}, {&quot;camera_io&quot;: false, &quot;cpu_gate_values&quot;: [0, 1, 0], &quot;cpu_lut_segments&quot;: 8, &quot;cpu_lut_words&quot;: 405, &quot;cpu_stores_match&quot;: true, &quot;emulated_window_reads&quot;: 0, &quot;epoch&quot;: 1, &quot;hardware_latch_confirmed&quot;: false, &quot;payload_sha256&quot;: &quot;504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1&quot;, &quot;snapshot&quot;: &quot;0x10f654&quot;, &quot;target&quot;: &quot;0xf3c30000&quot;, &quot;ticket&quot;: 4}], &quot;slot&quot;: 6, &quot;source_bin_sha256&quot;: &quot;c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3&quot;, &quot;subsequent_receivers&quot;: 13}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_receipt" name="test_exact_stores_for_six_r2_slots_and_four_channels" time="17.811" />
+    <testcase classname="tests.test_sd260_receipt" name="test_store_verifier_rejects_incomplete_or_mixed_transfers" time="0.335" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[0]" time="0.341" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[1]" time="0.337" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[2]" time="0.328" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[3]" time="0.336" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[4]" time="0.349" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[5]" time="0.333" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[6]" time="0.342" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_peer_abort_after_lock_withholds_credit_and_allows_retry[7]" time="0.338" />
+    <testcase classname="tests.test_sd260_receipt" name="test_peer_abort_between_frames_clears_all_channels" time="0.331" />
+    <testcase classname="tests.test_sd260_receipt" name="test_shifted_overlapping_target_cannot_reuse_exact_channel" time="0.334" />
+    <testcase classname="tests.test_sd260_receipt" name="test_no_hardware_claim_for_unobserved_reset_and_explicit_invalidation" time="0.329" />
+    <testcase classname="tests.test_sd260_receipt" name="test_late_failed_return_cannot_cancel_successor" time="0.333" />
+    <testcase classname="tests.test_sd260_receipt" name="test_close_reopen_rejects_old_frame_and_requires_new_upload" time="8.044" />
+    <testcase classname="tests.test_sd260_receipt" name="test_unannounced_target_loss_between_distinct_frames_is_not_observable" time="7.434" />
+    <testcase classname="tests.test_sd_260_check" name="test_real_export" time="0.049" />
+    <testcase classname="tests.test_sd_260_check" name="test_never_accept_project_trailing_bytes_or_broken_digest" time="0.002" />
+    <testcase classname="tests.test_sd_260_check" name="test_valid_but_incompatible_revisions" time="0.180" />
+    <testcase classname="tests.test_sd_260_check" name="test_mixed_slots_empty_records_and_full_reset" time="0.098" />
+    <testcase classname="tests.test_sd_260_check" name="test_unreleased_and_original_firmware_rejected" time="0.039" />
+    <testcase classname="tests.test_sd_260_example" name="test_release_example_keeps_six_distinct_grids_and_all_24_images" time="1.356" />
+    <testcase classname="tests.test_sd_260_example" name="test_zero_strength_resets_all_stages_and_project_restores_exactly" time="0.499" />
+    <testcase classname="tests.test_sd_260_example" name="test_clear_native_retains_all_six_residuals" time="0.174" />
+  </testsuite>
+  <testsuite name="entry-control" errors="0" failures="0" skipped="0" tests="2" time="110.515">
+    <testcase classname="tests.test_sd260_entry_sequence" name="test_retry_substeps_then_enter_nc_and_deny_repeated_start[False]" time="92.006">
+      <properties>
+        <property name="entry_control" value="{&quot;bin_sha256&quot;: &quot;6cb68d03fb2fddf559eff35f0737f8b746858c3e7f6cb13d21e313dc85e75d1e&quot;, &quot;first_epoch&quot;: 1, &quot;full_os_boot&quot;: false, &quot;hardware_ack&quot;: false, &quot;input_sha256&quot;: &quot;e767a6b3ac33e8cc15b927df7f54d8115d375280771deaf72a872df10f61b2d9&quot;, &quot;parameter&quot;: 21, &quot;retained_after_duplicate&quot;: true, &quot;scheduled_retries&quot;: 5, &quot;slot&quot;: 5, &quot;stages&quot;: [1, 1, 0, 1, 1], &quot;zero&quot;: false}" />
+      </properties>
+    </testcase>
+    <testcase classname="tests.test_sd260_entry_sequence" name="test_retry_substeps_then_enter_nc_and_deny_repeated_start[True]" time="18.509">
+      <properties>
+        <property name="entry_control" value="{&quot;bin_sha256&quot;: &quot;30d3fadefcf063246b20c22e618e0f7fbc74ddef81a87113f2c685baaca0328e&quot;, &quot;first_epoch&quot;: 1, &quot;full_os_boot&quot;: false, &quot;hardware_ack&quot;: false, &quot;input_sha256&quot;: &quot;cab4313862e0d56f38387d3fc502edcd97fb4276bca7cc201d8d39b5219cbdb5&quot;, &quot;parameter&quot;: 21, &quot;retained_after_duplicate&quot;: true, &quot;scheduled_retries&quot;: 5, &quot;slot&quot;: 5, &quot;stages&quot;: [6, 6, 0, 6, 6], &quot;zero&quot;: true}" />
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="profile21-clean" errors="0" failures="0" skipped="0" tests="37" time="935.663">
+    <testcase classname="tests.test_sd260_activation" name="test_explicit_profile_requires_strict_immutable_pair[options0]" time="0.001" />
+    <testcase classname="tests.test_sd260_activation" name="test_explicit_profile_requires_strict_immutable_pair[options1]" time="0.001" />
+    <testcase classname="tests.test_sd260_activation" name="test_explicit_profile_requires_strict_immutable_pair[options2]" time="0.000" />
+    <testcase classname="tests.test_sd260_activation" name="test_explicit_profile_requires_strict_immutable_pair[options3]" time="0.000" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_absolute_output_is_native_target_oracle[0]" time="94.790" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_absolute_output_is_native_target_oracle[1]" time="15.986" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_absolute_output_is_native_target_oracle[2]" time="10.428" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_absolute_output_is_native_target_oracle[3]" time="9.939" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_absolute_output_is_native_target_oracle[4]" time="9.702" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_absolute_output_is_native_target_oracle[5]" time="9.474" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[0-0]" time="13.125" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[0-21]" time="15.530" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[1-0]" time="15.766" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[1-21]" time="14.202" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[2-0]" time="13.132" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[2-21]" time="13.258" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[3-0]" time="15.017" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[3-21]" time="27.363" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[4-0]" time="32.310" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[4-21]" time="27.229" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[5-0]" time="37.471" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_source_parent_publishes_all_four_stages[5-21]" time="68.528" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[matrix_selector]" time="68.430" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[cc1_selector]" time="45.606" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[matrix_data]" time="46.291" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[cc1_data]" time="48.933" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[late_cc1]" time="29.710" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[mixed_parameter]" time="20.169" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[mixed_domain]" time="20.753" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[late_matrix]" time="38.188" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[late_matrix_selector]" time="48.571" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[late_cc1_selector]" time="34.705" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[other_parameter]" time="20.114" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_unverified_routes_recover_entire_native_generation[secondary_domain]" time="15.877" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_no_implicit_activation_of_unconfigured_slot" time="37.353" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_native_21_irq_interleaving" time="16.126" />
+    <testcase classname="tests.test_sd260_activation" name="test_r2_matrix_and_both_cc1_arithmetic" time="1.585" />
+  </testsuite>
+  <testsuite name="video-paths" errors="0" failures="0" skipped="0" tests="19" time="424.538">
+    <testcase classname="tests.test_sd260_frame_validity" name="test_retained_storage_is_not_a_live_service_lease" time="129.323" />
+    <testcase classname="tests.test_sd260_frame_validity" name="test_named_video_readers_recheck_service_at_use" time="37.528" />
+    <testcase classname="tests.test_sd260_start" name="test_start_requires_source_ownership" time="0.000" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_fails_without_stealing_lock_or_consuming_start[A7CR6.BIN-1]" time="4.677" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_fails_without_stealing_lock_or_consuming_start[A7CR6.BIN-2]" time="0.222" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_fails_without_stealing_lock_or_consuming_start[A7CR6.BIN-4294967295]" time="0.201" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_fails_without_stealing_lock_or_consuming_start[six-reset-r2.BIN-1]" time="0.152" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_fails_without_stealing_lock_or_consuming_start[six-reset-r2.BIN-2]" time="0.142" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_fails_without_stealing_lock_or_consuming_start[six-reset-r2.BIN-4294967295]" time="0.097" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_release_and_two_native_call_sequences[False]" time="0.195" />
+    <testcase classname="tests.test_sd260_start" name="test_contention_release_and_two_native_call_sequences[True]" time="0.139" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_require_immutable_frame_pair" time="0.000" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_six_slot_studio_export_retains_previous_frames_through_failure" time="64.028" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_irq_while_gamma_active_and_upload_reuse" time="42.443" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_r2_parameter21_still_requires_complete_native_recovery" time="50.025" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_valid_r2_reset_is_not_a_blank_pack" time="60.181" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_cp_rejects_empty_or_foreign_pack_despite_valid_old_mirror" time="9.094" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_repeated_initialization_in_both_workers_including_recovery" time="13.899" />
+    <testcase classname="tests.test_native_cp_sd260" name="test_alternate_domains_retire_only_the_touched_frame_until_final_release" time="12.192" />
+  </testsuite>
+  <testsuite name="legacy-regression" errors="0" failures="0" skipped="0" tests="123" time="485.869">
+    <testcase classname="tests.test_native_cp_hot_init" name="test_original_master_keeps_active_frame_but_resets_source_and_request" time="89.362" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_original_forced_restart_clears_both_banks_even_when_retained_frames_survive" time="15.778" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_startup_registration_and_order_do_not_prove_single_activation" time="2.591" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_restart_before_admission_with_source_lease_then_rejected_dispatch" time="30.249" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_restart_while_native_read_or_write_owns_publication" time="43.823" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_restart_during_real_workers_and_whole_recovery" time="42.913" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_master_and_colour_bodies_run_once_without_minting_receipts" time="7.585" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_entry_order_and_argument_preservation[empty-False]" time="1.523" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_entry_order_and_argument_preservation[empty-True]" time="1.862" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_entry_order_and_argument_preservation[last_byte-False]" time="0.203" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_entry_order_and_argument_preservation[last_byte-True]" time="0.174" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_entry_order_and_argument_preservation[recipe-False]" time="0.160" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_cold_entry_order_and_argument_preservation[recipe-True]" time="0.152" />
+    <testcase classname="tests.test_native_cp_hot_init" name="test_startup_linking_uses_only_the_reserved_word_and_verified_entries" time="0.056" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_frame_storage_has_no_unreserved_bytes" time="0.327" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_both_capacity_boundaries_preserve_all_native_links" time="86.295" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_real_factories_retain_reuse_close_and_reopen" time="0.000" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_boot_reservation_and_expansion_require_complete_service_response" time="0.000" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_real_worker_outputs_survive_repeated_slot_and_bank_reuse" time="0.000" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_failed_recopy_and_same_address_rebind_do_not_resurrect_old_credit" time="0.000" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_all_held_generations_pin_storage_and_delay_reuse_until_final_release" time="0.000" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_static_configured_capacity_matches_two_original_files_and_both_fat_copies" time="0.129" />
+    <testcase classname="tests.test_native_cp_frame_pool" name="test_actual_collector_retries_full_pool_without_exposing_recycled_scratch" time="27.424" />
+    <testcase classname="tests.test_native_cp_irq_schedule" name="test_irq_preempts_gamma_other_queues_finish_before_all_four_stages" time="54.957" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_active_queued_and_direct_video_readers_across_rollback" time="27.433" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_active_alternate_builder_pairs_do_not_claim_primary_receipts" time="11.263" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_native_unmanaged_ack_and_channel_cache_remain_unchanged" time="0.596" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_unadmitted_nonzero_pack_cannot_consume_legacy_pointer_ack[0-0]" time="0.505" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_unadmitted_nonzero_pack_cannot_consume_legacy_pointer_ack[0-70268]" time="0.634" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_unadmitted_nonzero_pack_cannot_consume_legacy_pointer_ack[1-0]" time="0.485" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_unadmitted_nonzero_pack_cannot_consume_legacy_pointer_ack[1-70268]" time="0.640" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_unadmitted_nonzero_pack_cannot_consume_legacy_pointer_ack[5-0]" time="0.458" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_unadmitted_nonzero_pack_cannot_consume_legacy_pointer_ack[5-70268]" time="0.583" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_sync_errors_never_grant_reuse[reject_lock--25-0]" time="0.449" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_sync_errors_never_grant_reuse[peer_failure--41-0]" time="0.496" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_sync_errors_never_grant_reuse[reject_unlock--25-8]" time="0.461" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[0]" time="0.508" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[1]" time="0.434" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[2]" time="0.458" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[3]" time="0.452" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[4]" time="0.473" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[5]" time="0.502" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[6]" time="0.458" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_pause_before_each_original_copy_is_not_a_receipt[7]" time="0.470" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_no_credit_before_unlock_and_gate_clear[7908576]" time="0.477" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_no_credit_before_unlock_and_gate_clear[7908580]" time="0.502" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_old_completion_cannot_consume_a_later_pending_ticket" time="0.501" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[target]" time="0.497" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[owner]" time="0.507" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[epoch]" time="0.481" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[quarantine]" time="0.521" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[withdraw]" time="0.497" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[task]" time="0.509" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_revalidate_identity_after_last_copy[mirror]" time="0.533" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_close_and_same_address_reopen_revoke_pending_and_cache" time="0.494" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_target_is_pinned_for_all_eight_segments_even_if_handle_changes" time="0.488" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_alternate_upload_revokes_old_destination_credit[0]" time="0.508" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_alternate_upload_revokes_old_destination_credit[1]" time="0.466" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_copy_only_dispatch_grants_no_transfer_receipt" time="0.479" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_ticket_exhaustion_keeps_original_forced_copy" time="0.483" />
+    <testcase classname="tests.test_native_cp_publication_ack" name="test_transfer_layout_is_bounded" time="0.022" />
+    <testcase classname="tests.test_sd_260" name="test_strict_worker_policy_and_elf_match" time="1.912" />
+    <testcase classname="tests.test_sd_260" name="test_startup_and_worker_diagnostic_identity[True-False-3-0]" time="0.515" />
+    <testcase classname="tests.test_sd_260" name="test_startup_and_worker_diagnostic_identity[True-True-3--90]" time="0.053" />
+    <testcase classname="tests.test_sd_260" name="test_startup_and_worker_diagnostic_identity[False-False-3-0]" time="0.595" />
+    <testcase classname="tests.test_sd_260" name="test_startup_and_worker_diagnostic_identity[False-True-2-0]" time="0.343" />
+    <testcase classname="tests.test_sd_260" name="test_260_identity_rejects_older_sd_schemas_even_with_valid_crc[record]" time="0.001" />
+    <testcase classname="tests.test_sd_260" name="test_260_identity_rejects_older_sd_schemas_even_with_valid_crc[vector]" time="0.000" />
+    <testcase classname="tests.test_sd_260" name="test_strict_worker_passes_existing_253_component_checks" time="0.432" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[6-0]" time="0.022" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[6-1]" time="0.022" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[6-2]" time="0.022" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[6-3]" time="0.024" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[7-0]" time="0.022" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[7-1]" time="0.026" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[7-2]" time="0.035" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[7-3]" time="0.026" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[1-0]" time="0.108" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[1-1]" time="0.101" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[1-2]" time="0.091" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[1-3]" time="0.100" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[2-0]" time="0.120" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[2-1]" time="0.097" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[2-2]" time="0.617" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[2-3]" time="0.100" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[3-0]" time="0.114" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[3-1]" time="0.108" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[3-2]" time="0.106" />
+    <testcase classname="tests.test_sd_260" name="test_new_transaction_matrix[3-3]" time="0.107" />
+    <testcase classname="tests.test_sd_260" name="test_active_partial_and_reset_are_explicit_and_idempotent" time="2.404" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[truncated]" time="0.073" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[trailing]" time="0.074" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[digest]" time="0.084" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[record]" time="0.166" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[mask]" time="0.092" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[nested_icon]" time="0.100" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[wrong_abi]" time="0.097" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[legacy_cp]" time="0.098" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[header]" time="0.164" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[template]" time="0.187" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[table]" time="0.187" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[route]" time="0.192" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[cap_magic]" time="0.102" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[cap_revision]" time="0.109" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[cap_layout]" time="0.099" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[cap_flags]" time="0.110" />
+    <testcase classname="tests.test_sd_260" name="test_incomplete_or_inconsistent_inputs_cannot_write[cap_abi]" time="0.106" />
+    <testcase classname="tests.test_sd_260" name="test_legacy_readers_remain_but_partial_and_integer_writers_are_disabled" time="0.420" />
+    <testcase classname="tests.test_sd_260" name="test_ap_literal_contract_cannot_replace_descriptor" time="0.067" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[False-0]" time="0.549" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[False-1]" time="0.748" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[False-2]" time="0.701" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[False-3]" time="0.838" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[True-0]" time="0.585" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[True-1]" time="1.005" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[True-2]" time="1.049" />
+    <testcase classname="tests.test_sd_260" name="test_previous_journal_recovers_before_rejecting_card[True-3]" time="1.288" />
+    <testcase classname="tests.test_sd_260" name="test_strict_worker_replays_its_own_journal_without_card[False]" time="1.176" />
+    <testcase classname="tests.test_sd_260" name="test_strict_worker_replays_its_own_journal_without_card[True]" time="1.122" />
+    <testcase classname="tests.test_sd_260" name="test_unrecoverable_history_preempts_new_work_and_preserves_evidence[journal]" time="0.923" />
+    <testcase classname="tests.test_sd_260" name="test_unrecoverable_history_preempts_new_work_and_preserves_evidence[descriptor]" time="0.940" />
+    <testcase classname="tests.test_sd_260" name="test_unrecoverable_history_preempts_new_work_and_preserves_evidence[backup]" time="1.038" />
+    <testcase classname="tests.test_sd_260" name="test_required_capacity_includes_both_cp_snapshots" time="1.871" />
+  </testsuite>
+</testsuites>

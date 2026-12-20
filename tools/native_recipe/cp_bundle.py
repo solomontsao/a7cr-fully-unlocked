@@ -35,9 +35,11 @@ class ComponentBundle:
 
 
 def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
-                 sd260=False) -> ComponentBundle:
+                 sd260=False, sd260_profile21=False) -> ComponentBundle:
     if type(sd260) is not bool or (sd260 and frames is not True):
         raise ValueError('2.60 requires --frames and the immutable controller')
+    if type(sd260_profile21) is not bool or (sd260_profile21 and sd260 is not True):
+        raise ValueError('--sd260-profile21 requires --sd260 and --frames')
     layout = audit_layout(cp)
     source = recovery = frame_pool = None
     if frames:
@@ -46,7 +48,8 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
         schedule = True
     if schedule:
         from .cp_workers_schedule import build_schedule_images, source_adapter_patches
-        linked = build_schedule_images(frame_pool=frame_pool, sd260=sd260)
+        linked = build_schedule_images(frame_pool=frame_pool, sd260=sd260,
+                                       sd260_profile21=sd260_profile21)
         runtime, policy, lifecycle = linked.runtime, linked.policy, linked.lifecycle
         commit, pub, source = linked.commit, linked.publication, linked.source
         recovery = linked.recovery
@@ -57,7 +60,10 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
         lifecycle = build_lifecycle()
         pub = build_publication() if publication else None
         commit = build_commit(lifecycle, policy, pub)
-    absolute = build_absolute(cp, commit.entries['nc_absolute_acquire'])
+    if commit.sd260_profile21 is not sd260_profile21:
+        raise ValueError('Consumer policy differs from the selected runtime')
+    absolute = build_absolute(cp, commit.entries['nc_absolute_acquire'],
+                              frame_commit=commit if frames else None)
     dirty = None
     if schedule:
         from .cp_gamma_dirty import build_gamma_dirty
@@ -202,6 +208,17 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
     if sd260:
         report['sd_input'] = dict(target='2.60', format=8, native_contract=2,
                                   accepts_legacy=False, parameter21=False)
+    if sd260_profile21:
+        # sd_input.parameter21 describes the declaration in the wire ABI.
+        # The firmware's opt-in route is separate from the authored recipe.
+        report['runtime_policy'] = dict(
+            target='2.60', selected_by='--sd260-profile21', native_contract=2,
+            authored_parameter=0, eligible_parameters=[0, 21], profile21=dict(
+                gamma_domain=1, matrix_bank=1, cc1_bank=1,
+                matrix_fnv1a32='21b5b9c0', cc1_fnv1a32='0c6a4792',
+                recheck_at_joint_barrier=True, require_active_slot=True),
+            mixed_parameter_generation=False, file_migration=False,
+            verified_camera_mode_mapping=False)
     return ComponentBundle({low:data for low, high, name, data in spans}, report, images)
 
 
@@ -217,9 +234,12 @@ def main():
                         help='link scheduler and bounded frame storage for offline instruction tests')
     parser.add_argument('--sd260', action='store_true',
                         help='constrain the frame-linked consumer to v8 revision 2')
+    parser.add_argument('--sd260-profile21', action='store_true',
+                        help='explicitly apply R2 targets on the verified native 21 route in 2.60')
     args = parser.parse_args()
     result = build_bundle(args.cp.read_bytes(), publication=args.publication,
-                          schedule=args.schedule, frames=args.frames, sd260=args.sd260).report
+                          schedule=args.schedule, frames=args.frames, sd260=args.sd260,
+                          sd260_profile21=args.sd260_profile21).report
     with args.json.open('x', encoding='utf-8') as handle:
         json.dump(result, handle, indent=2)
         handle.write('\n')

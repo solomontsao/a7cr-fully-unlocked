@@ -72,7 +72,7 @@ def authored_bank21_oracle(machine, recipe):
     machine.u.mem_write(CC1_COEFFICIENTS, struct.pack('<24H', *[v & 65535 for v in cc1]))
 
 
-def compare_profile21(cp, bundle, slot, *, colour_first=False):
+def compare_profile21(cp, bundle, slot, *, colour_first=False, sd_bin=None, ap_window=None):
     """Compare both worker outputs with native consumers of independent target data."""
     from .cp_commit_collector_probe import run_collector
     from .cp_joint_frames_probe import (
@@ -85,7 +85,20 @@ def compare_profile21(cp, bundle, slot, *, colour_first=False):
     from .cp_pack import PROPOSED_VA
     from .schema import migrate_to_profile
 
-    j = JointFrames(cp, bundle, contract=3, all_authored=True)
+    if sd_bin is None:
+        if ap_window is not None or bundle.report.get('sd_input'):
+            raise ValueError('A strict 2.60 comparison requires the supplied R2 BIN and AP window')
+        j = JointFrames(cp, bundle, contract=3, all_authored=True)
+        recipe = migrate_to_profile(authored_recipe(slot))
+    else:
+        from tools.sd_lut.native_bin import NativeBIN
+        doc = NativeBIN.parse(sd_bin)
+        if (doc.native_contract != 2 or doc.native_recipes[slot] is None or
+                not bundle.images['commit'].sd260_profile21):
+            raise ValueError('An active R2 slot and the explicit 2.60 profile are required')
+        # Neither the file nor its authored parameter-zero targets are migrated.
+        recipe = doc.native_recipes[slot]
+        j = JointFrames(cp, bundle, contract=2, sd_bin=sd_bin, ap_window=ap_window)
     m = j.machine
     install_profile21(m)
     profile_inputs(m, SNAPSHOT, MASTER)
@@ -112,7 +125,6 @@ def compare_profile21(cp, bundle, slot, *, colour_first=False):
     oracle, service = fixture(cp, bundle.images['lifecycle'], slot=slot)
     install_profile21(oracle)
     profile_inputs(oracle)
-    recipe = migrate_to_profile(authored_recipe(slot))
     rows = install_native_table_oracle(oracle, cp, recipe, j.pack, j.grids, slot)
     # The shared fixture helper initializes bank zero. Restore its original
     # contents so neither system can succeed by selecting that bank instead.
@@ -170,6 +182,10 @@ REJECTION_CASES = ('revision2', 'matrix_selector', 'cc1_selector', 'matrix_data'
                    'cc1_data', 'late_cc1', 'mixed_parameter', 'mixed_domain')
 
 
+SD260_REJECTIONS = (*REJECTION_CASES[1:], 'late_matrix', 'late_matrix_selector',
+                    'late_cc1_selector', 'other_parameter', 'secondary_domain')
+
+
 def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None):
     """Run the actual parent, jobs, requeue and both native recovery workers.
 
@@ -185,9 +201,12 @@ def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None):
     from .cp_workers_parent_probe import ParentMachine, run_parent
     from .cp_workers_recovery_probe import receive_scheduler
 
-    if fault not in REJECTION_CASES:
+    strict_profile = bundle.images['commit'].sd260_profile21
+    if fault not in (SD260_REJECTIONS if strict_profile else REJECTION_CASES):
         raise ValueError('Unknown profile 21 negative control')
-    revision = 2 if fault == 'revision2' else 3
+    if strict_profile and (sd_bin is None or ap_window is None):
+        raise ValueError('Use the R2 input and AP output for strict profile controls')
+    revision = 2 if strict_profile or fault == 'revision2' else 3
     j = JointFrames(cp, bundle, contract=revision, machine_factory=ParentMachine,
                     sd_bin=sd_bin, ap_window=ap_window)
     m = j.machine
@@ -216,24 +235,28 @@ def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None):
         # and all parameter numbers are still computed by native routines.
         assert m.read32(COMMIT+68) == 0
         profile_inputs(m, SNAPSHOT, MASTER)
-    if fault == 'mixed_parameter':
-        # Ask the *actual* acquire callback for a different parameter while
-        # the real primary CC1 has finished and native matrix calls are due.
+    if fault in ('mixed_parameter', 'other_parameter', 'secondary_domain'):
+        # Exercise the original callback between real CC1 and matrix calls.
         assert m.receive(jobs[1], pause_at=0x750584)
         assert m.read32(COMMIT+60) == 22 and m.read32(COMMIT+96) == 1
-        assert not m.call(j.commit['nc_absolute_acquire'], m.read32(COMMIT+56), 0, 1, 0xFFFFFFFF)
+        args = {'mixed_parameter': (0, 1, 0xFFFFFFFF),
+                'other_parameter': (22, 1, 0xFFFFFFFF),
+                'secondary_domain': (21, 3, 0)}[fault]
+        assert not m.call(j.commit['nc_absolute_acquire'], m.read32(COMMIT+56), *args)
         assert m.read32(COMMIT+20) == 14
         m.resume()
     else:
         assert not m.receive(jobs[1])
     assert m.parameters[-16:] == [21]*16
-    if fault == 'late_cc1':
+    late = {'late_matrix': MATRIX_COEFFICIENTS+575, 'late_cc1': CC1_COEFFICIENTS+63,
+            'late_matrix_selector': MATRIX_SELECTOR, 'late_cc1_selector': CC1_SELECTOR}
+    if fault in late:
         assert m.call(j.commit['nc_generation_ready'], 1, 0) == 1
-        invert_byte(CC1_COEFFICIENTS+63)
+        invert_byte(late[fault])
     first = list(struct.unpack('<5I', m.u.mem_read(COMMIT+92, 20)))
     failure, domain = m.read32(COMMIT+20), m.read32(COMMIT+68)
     assert domain == (0 if fault == 'mixed_domain' else 1)
-    if fault in ('late_cc1', 'mixed_domain'):
+    if fault in late or fault == 'mixed_domain':
         assert not failure and first == [1, 1, 0, 1, 1]
     else:
         assert failure == 14

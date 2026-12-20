@@ -36,7 +36,11 @@ def inspect_bin(raw: bytes) -> dict:
                 sha256=hashlib.sha256(raw).hexdigest(), active_mask=doc.active_mask, slots=slots,
                 all_native=doc.active_mask == 63,
                 full_reset=all(row['mode'] == 'reset' for row in slots),
-                parameter21_custom=False)
+                # R2 carries no independently authored parameter-21 recipe.
+                # The live route and camera state are unknowable from a file.
+                parameter21_custom=False, parameter21_scope='authored_file',
+                runtime_profile21_verified=None,
+                native_recipe_slots=[row['slot'] for row in slots if row['native']])
 
 
 def main(argv=None):

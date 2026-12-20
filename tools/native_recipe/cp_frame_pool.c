@@ -449,3 +449,14 @@ u32 nf_frame_epoch(u32 destination) {
         || (payload ? payload!=(u32)slot->data : *(volatile unsigned char *)(frame+0x33f8u))) return 0;
     return slot->epoch;
 }
+
+#ifdef NR_SD260
+/* The frame can keep its private pixels after its service closed. A new
+ * reader, however, must also belong to one of the currently staged banks.
+ * The original close clears both epochs before returning the segment. */
+u32 nf_frame_readable(u32 destination) {
+    if (!nf_admission_ready()) return 0;
+    u32 epoch = nf_frame_epoch(destination);
+    return (epoch == load(S->epoch) || epoch == load(S->epoch+1)) ? epoch : 0;
+}
+#endif

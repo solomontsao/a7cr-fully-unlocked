@@ -71,7 +71,7 @@ def build_frame_pool(*, sd260=False):
                    'nf_native_refresh','nf_custom_refresh','nf_frame_free','nf_snapshot_available',
                    'nf_worker_capture'}
             if sd260:
-                names.add('nf_frame_alternate')
+                names.update(('nf_frame_alternate', 'nf_frame_readable'))
             entries={s.name:s['st_value']&~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
                      if s.name in names}
             if (elf.header['e_machine']!='EM_ARM' or section['sh_addr']!=CODE_VA

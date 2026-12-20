@@ -43,7 +43,7 @@ class AbsoluteImage:
     source_sha256: str
 
 
-def _compile(base):
+def _compile(base, *, sd260_profile21=False):
     from elftools.elf.elffile import ELFFile
     source = Path(__file__).with_suffix('.c')
     zig = [sys.executable, '-m', 'ziglang']
@@ -56,6 +56,8 @@ def _compile(base):
                           '/DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment*) } }')
         defines = [f'-DNR_MATRIX_BASIS={BASIS_MATRIX_OFFSET}', f'-DNR_CC1_BASIS={BASIS_CC1_OFFSET}',
                    f'-DNR_CC1_DELTA={CC1_DELTA_OFFSET}']
+        if sd260_profile21:
+            defines.append('-DNR_SD260_PROFILE21=1')
         subprocess.run(zig+['cc', '-target', 'thumb-freestanding-eabi', '-mcpu=cortex_a9',
             '-mthumb', '-mfloat-abi=soft', '-mfpu=none', '-fno-vectorize', '-fno-slp-vectorize',
             '-Oz', '-g', '-fno-lto', '-fno-pic', '-fno-pie', '-ffreestanding', '-fno-builtin',
@@ -115,7 +117,8 @@ def _clone(cp, start, end, destination, capture_after, adjustment_register, over
     return asm(source, destination), source
 
 
-def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> AbsoluteImage:
+def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START,
+                   frame_commit=None) -> AbsoluteImage:
     """Build components at 125000..126000 with unchanged four-register ABIs.
 
     The initial parameter-21 reference guard is called by the complete frame
@@ -135,7 +138,18 @@ def build_absolute(cp: bytes, activation_callback: int, *, base=CODE_START) -> A
         raise ValueError('Exact A7CR 2.53 CP is required')
     if base & 3 or not CODE_START <= base < CODE_END or activation_callback <= 0 or activation_callback & 1:
         raise ValueError('Expected aligned code-window and Thumb callback addresses')
-    code, finish, source_sha = _compile(base)
+    sd260_profile21 = False
+    if frame_commit is not None:
+        # The consuming end must follow the same explicitly selected policy
+        # as its actual per-generation callback. A bare callback remains
+        # subject to the original revision-3-only profile selection.
+        from .cp_commit import CommitImage
+        if (not isinstance(frame_commit, CommitImage) or frame_commit.expanded_stage is None
+                or activation_callback != frame_commit.entries['nc_absolute_acquire']
+                or base != CODE_START):
+            raise ValueError('Absolute consumer requires the matching frame commit callback')
+        sd260_profile21 = frame_commit.sd260_profile21
+    code, finish, source_sha = _compile(base, sd260_profile21=sd260_profile21)
     chunks = bytearray(code)
     entries, sources = {'finish': finish, 'profile21': base}, {}
 

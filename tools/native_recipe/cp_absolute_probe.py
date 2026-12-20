@@ -25,7 +25,7 @@ OUTPUT, BACKUP, BINDING, RESULT, TAIL, LEASE = (0x30003000, 0x30004000, 0x300050
 STACK, STOP, GATE = 0x3001F000, 0x3001E000, 0x127F00
 
 
-def probe_absolute(cp, *, profile21=False):
+def probe_absolute(cp, *, profile21=False, sd260_bundle=None):
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_PROT_READ
     from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
         UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8,
@@ -33,11 +33,24 @@ def probe_absolute(cp, *, profile21=False):
     from tools.video_lut.clang_thumb import asm
     if hashlib.sha256(cp).hexdigest() != CP_SHA256:
         raise ValueError('Exact A7CR 2.53 CP is required')
-    image = build_absolute(cp, GATE)
+    contract = 3 if profile21 else 2
+    gate_address = GATE
+    if sd260_bundle is None:
+        image = build_absolute(cp, GATE)
+    else:
+        # Isolated arithmetic only. Execute the actual selected absolute
+        # image against a per-call test binding. No generation is present
+        # or credited. Parent replay separately exercises real admissions.
+        commit = sd260_bundle.images['commit']
+        if not profile21 or not commit.sd260_profile21:
+            raise ValueError('Choose the explicit SD 2.60 profile for this arithmetic check')
+        contract = 2
+        image = sd260_bundle.images['absolute']
+        gate_address = commit.entries['nc_absolute_acquire']
     fragments = caller_patches(cp, image)
     recipes = []
     for slot in range(6):
-        r = copy.deepcopy(neutral_recipe(contract=3 if profile21 else 2))
+        r = copy.deepcopy(neutral_recipe(contract=contract))
         for p in range(3):
             for s in range(16):
                 for j in range(6):
@@ -59,14 +72,14 @@ def probe_absolute(cp, *, profile21=False):
         'ldr r4, [r12, #12]', 'cmp r3, r4', 'bne reject',
         'ldr r0, [r12, #16]', 'pop {r4, pc}',
         'reject:', 'movs r0, #0', 'pop {r4, pc}',
-    )), GATE)
+    )), gate_address)
     u = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
     u.mem_map(0x100000, 0x3000000)
     u.mem_map(CONTEXT, 0x20000)
     u.mem_write(CP_BASE, cp)
     u.mem_write(PROPOSED_VA, pack)
     u.mem_write(image.base, image.code)
-    u.mem_write(GATE, gate)
+    u.mem_write(gate_address, gate)
     # Actual emulated writes to these admitted inputs fault. Host fixture setup
     # writes intentionally bypass page permissions between invocations.
     u.mem_protect(PROPOSED_VA, 0x12000, UC_PROT_READ)
@@ -159,7 +172,7 @@ def probe_absolute(cp, *, profile21=False):
             stats['injected'] = True
         def trace(cpu, at, size, unused):
             stats['minimum_sp'] = min(stats['minimum_sp'], cpu.reg_read(UC_ARM_REG_SP))
-            if at == GATE:
+            if at == gate_address:
                 stats['callback'] += 1
                 assert cpu.reg_read(UC_ARM_REG_SP) % 8 == 0
                 assert [cpu.reg_read(r) for r in registers] == [CONTEXT, parameter, stage,
@@ -229,7 +242,7 @@ def probe_absolute(cp, *, profile21=False):
             assert denied['output'] == original['output'] and denied['result'] == 4
             assert denied['ret'] == original['ret'] and denied['helper'] == original['helper'] == 1
             counts['fallback'] += 1
-        return dict(passed=True, contract=3, parameter=21, counts=counts,
+        return dict(passed=True, contract=contract, parameter=21, counts=counts,
                     case_count=sum(counts.values()), maximum_observed_stack_bytes=max_stack_bytes,
                     acquire='synthetic per-call lease', camera_io=False,
                     full_worker_or_joint_commit_accepted=False)

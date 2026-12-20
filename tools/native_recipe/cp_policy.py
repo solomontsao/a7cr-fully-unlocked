@@ -21,6 +21,7 @@ class PolicyImage:
     entry: int
     validator: int
     source_sha256: str
+    sd260: bool = False
 
 
 def build_policy(validator: int, *, sd260=False) -> PolicyImage:
@@ -64,4 +65,4 @@ def build_policy(validator: int, *, sd260=False) -> PolicyImage:
             if any(s['sh_type'] in ('SHT_REL', 'SHT_RELA') and s['sh_size'] for s in elf.iter_sections()):
                 raise ValueError('Policy has unresolved relocations')
     return PolicyImage(POLICY_VA, code, symbols[0], validator,
-                       hashlib.sha256(source.read_bytes()).hexdigest())
+                       hashlib.sha256(source.read_bytes()).hexdigest(), sd260)

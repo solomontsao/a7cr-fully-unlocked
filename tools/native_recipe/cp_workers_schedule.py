@@ -123,7 +123,7 @@ def source_adapter_patches(cp,image):
             0x4D9C9E-CP_BASE:asm(f'b.w {image.entries["ns_begin_hook"]}',0x4D9C9E)}
 
 
-def build_schedule_images(*,frame_pool=None,sd260=False):
+def build_schedule_images(*,frame_pool=None,sd260=False,sd260_profile21=False):
     """Resolve the publication-return cycle and verify the final bindings."""
     from types import SimpleNamespace
     from .cp_lifecycle import build_lifecycle
@@ -132,11 +132,14 @@ def build_schedule_images(*,frame_pool=None,sd260=False):
     from .cp_commit import build_commit
     from .cp_publication import build_publication
     from .cp_workers_recovery import build_recovery
-    lifecycle=build_lifecycle(source_guard=True)
+    if type(sd260_profile21) is not bool or (sd260_profile21 and (sd260 is not True or frame_pool is None)):
+        raise ValueError('Profile 21 policy requires a frame-linked 2.60 runtime')
+    lifecycle=build_lifecycle(source_guard=True, bounded_start=sd260)
     runtime=build_runtime(immutable=frame_pool is not None,sd260=sd260)
     policy=build_policy(runtime.entries['nr_validate_pack'],sd260=sd260)
     preliminary=build_publication(frame_pool=frame_pool)
-    first_commit=build_commit(lifecycle,policy,preliminary,frame_pool=frame_pool)
+    first_commit=build_commit(lifecycle,policy,preliminary,frame_pool=frame_pool,
+                              sd260_profile21=sd260_profile21)
     first_source=build_source_adapters(lifecycle,first_commit,preliminary,runtime,frame_pool=frame_pool)
     first_recovery=build_recovery(lifecycle,first_commit,policy,first_source)
     first_source=build_source_adapters(lifecycle,first_commit,preliminary,runtime,first_recovery,
@@ -147,7 +150,8 @@ def build_schedule_images(*,frame_pool=None,sd260=False):
     publication=build_publication(collector_return=first_source.entries['ns_collector_return'],
                                   post_return=first_source.entries.get('ns_post_return'),
                                   frame_pool=frame_pool)
-    commit=build_commit(lifecycle,policy,publication,frame_pool=frame_pool)
+    commit=build_commit(lifecycle,policy,publication,frame_pool=frame_pool,
+                        sd260_profile21=sd260_profile21)
     recovery=build_recovery(lifecycle,commit,policy,first_source)
     source=build_source_adapters(lifecycle,commit,publication,runtime,recovery,frame_pool=frame_pool)
     if (source!=first_source or recovery!=first_recovery

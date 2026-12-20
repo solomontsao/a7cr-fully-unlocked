@@ -1,4 +1,6 @@
-# A7CR 2.60 离线交叉验收
+# A7CR 2.60 离线交叉验收（历史基线）
+
+本目录保留 [a9695ec 的对照证据](https://github.com/solomontsao/a7cr-fully-unlocked/tree/a9695ecbe8db5c18ee32e558375bf2076a0c92dd/docs/validation/sd260)。本页以下结论和脚本仅对应那个版本，包含旧检查页和旧包摘要。请在原快照复验旧结果。当前分支请读[本轮 2.60 说明](../../FIRMWARE-2.60-RUNTIME.zh-CN.md)，使用[新的复验工具](../sd260-runtime/check_runtime.py)。
 
 [制作与检查说明](../../FIRMWARE-2.60.zh-CN.md) · [组件与桌面测试提交 1719a5e](https://github.com/solomontsao/a7cr-fully-unlocked/commit/1719a5ea49decbd4289b4f9ecde51606d0eba1a5) · [双平台正式包运行记录](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49483899836)
 

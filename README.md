@@ -1,4 +1,20 @@
-# A7CR Fully Unlocked · Firmware Studio
+# A7CR 2.60 · SD BIN v8 revision 2 离线验证
+
+> [!CAUTION]
+> **A7CR 固件 2.70 停止安装**  
+> 已收到多起严重真机反馈，停止推荐安装；已安装用户先停手、保留证据，等待更新。
+>
+> 已有机身在安装后出现冷启动后不认卡、菜单与关机无响应、电脑无法识别或屏幕切换异常。根因仍在调查，真机验收未通过。**不要新装、重刷或为对照安装 2.70。**
+>
+> 已安装请停止使用，保持机身与 SD 卡原状。不要为取证再开机，不要换卡或插拔卡、换删 BIN、运行 `six-reset`、清理日志、格式化、反复开关机、拔电池、断电或重连 USB，也不要尝试服务模式。仅保留已有记录。
+>
+> **目前没有已验证的 2.70 回滚或救砖路径。** 不要尝试 2.53 DAT/BIN、旧 v8、原厂 2.01 或通过 USB 服务身份恢复。下方及历史文档中的安装、换表、复位与试机步骤对 2.70 全部暂停。原文件仅作历史存档。
+
+**本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
+
+[本轮进展、验证方法和限制](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md) · [Mac / Windows 操作说明](docs/FIRMWARE-2.60.zh-CN.md) · [下载离线准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-offline-kit.zip)
+
+## 历史项目概览
 
 Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Windows 桌面维修测试应用。
 
@@ -14,9 +30,9 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **升级 2.60 前，建议先在电脑上用 BIN Studio 1.1.0-rc3 重新制作并检查 v8 revision 2 的 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
 
-[离线准备包](docs/examples/sd260/A7CR-2.60-offline-kit.zip) · [两平台使用说明](docs/FIRMWARE-2.60.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [交叉验收](docs/validation/sd260/README.md)
+[离线准备包](docs/examples/sd260/A7CR-2.60-offline-kit.zip) · [两平台使用说明](docs/FIRMWARE-2.60.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [本轮交叉验收](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md)
 
-**尚无可刷的 2.60 DAT。** 已发布的 [firmware-v2.53](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53) 仍使用 v6/v7。请保留原卡。六槽在颜色参数 0 下通过离线联测，参数 21 下均会恢复为整套原生。备用显影后的帧已限制复用，真实视频路径和 ISP 生效仍待核对。
+**尚无可刷的 2.60 DAT。** 已发布的 [firmware-v2.53](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53) 仍使用 v6/v7。请保留原卡。在本分支的实验策略下，六槽在参数 0 和经过核对的参数 21 环境均可在首代提交。文件仍按 R2 写参数 0。请勿在制作器中点「启用参数 21」。完整开机、全部视频入口及 ISP 硬件回执仍未验收。
 
 ## BIN Studio：制作自己的六槽滤镜
 

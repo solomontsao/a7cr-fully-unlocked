@@ -25,6 +25,9 @@ def test_real_export(capsys):
     report = result(capsys, EXAMPLE, '--require-all-native')
     assert report['checks_passed'] and not report['full_reset']
     assert report['active_mask'] == 63 and not report['parameter21_custom']
+    assert report['parameter21_scope'] == 'authored_file'
+    assert report['runtime_profile21_verified'] is None
+    assert report['native_recipe_slots'] == [1, 2, 3, 4, 5, 6]
     assert all(row['mode'] == 'native+residual' for row in report['slots'])
     assert report['sha256'] == hashlib.sha256(EXAMPLE.read_bytes()).hexdigest()
     assert not result(capsys, EXAMPLE, '--require-full-reset')['checks_passed']
@@ -58,6 +61,7 @@ def test_mixed_slots_empty_records_and_full_reset(tmp_path, capsys):
                            native_contract=2))
     report = result(capsys, path, '--require-all-native')
     assert report['bin_compatible'] and not report['checks_passed']
+    assert report['native_recipe_slots'] == [2] and report['runtime_profile21_verified'] is None
     assert [x['mode'] for x in report['slots']] == ['reset','native-only']+['residual-only']*4
     path.write_bytes(build(doc.legacy.raw, [None]*6, native_contract=2))
     assert not result(capsys, path, '--require-full-reset')['checks_passed']

@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "scope": "desktop files, Node simulated DOM and RGBA canvas",
+  "python": "3.12.15",
+  "node": "v24.24.0",
+  "bin_studio": "1.1.0-rc3",
+  "zip_sha256": "dacea3692609d9ccc72424ce9ff657e30a31737c9ce4d4ef9ac04f274580e578",
+  "kit_files_checked": 5,
+  "page_sha256": "e74e91750f8bc9f9fd8035d579c94139102d4a52bb17817194982f0d8a179ef1",
+  "accepted_cases": 69,
+  "rejected_cases": [
+    "v6",
+    "v7",
+    "v8r1",
+    "empty",
+    "truncated",
+    "oversized",
+    "project",
+    "v8r3",
+    "v8r3zero",
+    "re-authored-r3"
+  ],
+  "mask_range": [
+    0,
+    63
+  ],
+  "icons_per_accepted_case": 24,
+  "modes": {
+    "original": [
+      "native+residual",
+      "native+residual",
+      "native+residual",
+      "native+residual",
+      "native+residual",
+      "native+residual"
+    ],
+    "reset": [
+      "reset",
+      "reset",
+      "reset",
+      "reset",
+      "reset",
+      "reset"
+    ],
+    "migrated": [
+      "residual-only",
+      "residual-only",
+      "residual-only",
+      "residual-only",
+      "residual-only",
+      "residual-only"
+    ],
+    "mixed": [
+      "reset",
+      "residual-only",
+      "native-only",
+      "native+residual",
+      "native+residual",
+      "native+residual"
+    ],
+    "cleared": [
+      "reset",
+      "residual-only",
+      "reset",
+      "residual-only",
+      "residual-only",
+      "residual-only"
+    ]
+  },
+  "cli_flag_checks": 4,
+  "checked_fields": [
+    "parameter21_custom",
+    "parameter21_scope",
+    "runtime_profile21_verified",
+    "native_recipe_slots",
+    "full_reset",
+    "active_mask",
+    "all_native"
+  ],
+  "async_selection_multiple_and_clear": true,
+  "zero_restore_in_memory": true
+}

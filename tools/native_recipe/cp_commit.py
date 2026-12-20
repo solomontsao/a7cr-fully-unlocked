@@ -42,12 +42,17 @@ class CommitImage:
     publication_entries: dict[str, int] | None = None
     allocation_limit: int = CODE_LIMIT
     expanded_stage: int | None = None
+    sd260_profile21: bool = False
 
 
-def build_commit(lifecycle, policy, publication=None, *, frame_pool=None) -> CommitImage:
+def build_commit(lifecycle, policy, publication=None, *, frame_pool=None,
+                 sd260_profile21=False) -> CommitImage:
     from elftools.elf.elffile import ELFFile
     from tools.video_lut.clang_thumb import asm
 
+    if type(sd260_profile21) is not bool or (sd260_profile21 and (
+            frame_pool is None or getattr(policy, 'sd260', False) is not True)):
+        raise ValueError('Profile 21 policy requires a strict 2.60 classifier and frame storage')
     names = ('nl_pair_returned', 'nl_publish_banks')
     stage = None
     if frame_pool is not None:
@@ -92,6 +97,8 @@ def build_commit(lifecycle, policy, publication=None, *, frame_pool=None) -> Com
         if stage is not None:
             from .cp_absolute import CODE_START
             defines['NR_PROFILE_ENTRY'] = CODE_START
+            if sd260_profile21:
+                defines['NR_SD260_PROFILE21'] = 1
             defines['NF_STAGE'] = stage
             defines['NF_AVAILABLE'] = available
             defines['NL_SEAL'] = lifecycle.entries['nl_publication_seal']
@@ -175,7 +182,7 @@ def build_commit(lifecycle, policy, publication=None, *, frame_pool=None) -> Com
         raise ValueError(f'Commit adapters exceed assigned budget: {len(code)} bytes')
     return CommitImage(CODE_VA, bytes(code), entries, hashlib.sha256(source.read_bytes()).hexdigest(),
                        sources, {n:lifecycle.entries[n] for n in names}, policy.entry,
-                       None if publication is None else dict(publication.entries),limit,stage)
+                       None if publication is None else dict(publication.entries),limit,stage,sd260_profile21)
 
 
 def commit_patches(cp: bytes, image: CommitImage) -> dict[int, bytes]:

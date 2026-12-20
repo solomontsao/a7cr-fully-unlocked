@@ -29,7 +29,13 @@ class AcknowledgementImage:
     source_sha256:str
 
 
-def build_ack():
+def build_ack(*,sd260=False):
+    if type(sd260) is not bool:
+        raise TypeError('sd260 must be a boolean')
+    names={'na_begin','na_finish','na_reuse'}
+    if sd260:
+        names.add('na_invalidate')
+    defines=['-DNR_SD260=1'] if sd260 else []
     from elftools.elf.elffile import ELFFile
     from tools.video_lut.clang_thumb import asm
     source=Path(__file__).with_suffix('.c')
@@ -45,14 +51,14 @@ def build_ack():
             '-Oz','-g','-fno-lto','-fno-pic','-fno-pie','-ffreestanding','-fno-builtin',
             '-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables',
             '-nostdlib','-Wl,--no-undefined','-Wl,--build-id=none','-Wl,--entry=na_begin',
-            '-Wl,--script='+str(linker),str(source),'-o',str(out)],check=True)
+            '-Wl,--script='+str(linker),*defines,str(source),'-o',str(out)],check=True)
         with out.open('rb') as stream:
             elf=ELFFile(stream);section=elf.get_section_by_name('.code')
             code=bytearray(section.data())
             entries={s.name:s['st_value']&~1 for s in elf.get_section_by_name('.symtab').iter_symbols()
                      if s.name.startswith('na_') and s['st_info']['type']=='STT_FUNC'}
             if (elf.header['e_machine']!='EM_ARM' or section['sh_addr']!=BASE
-                    or set(entries)!={'na_begin','na_finish','na_reuse'}
+                    or set(entries)!=names
                     or any(not BASE<=v<BASE+len(code) for v in entries.values())):
                 raise ValueError('Invalid transfer receipt entry layout')
             if any(s['sh_flags']&2 and s['sh_size'] and s.name!='.code' for s in elf.iter_sections()):

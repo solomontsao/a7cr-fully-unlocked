@@ -1,0 +1,550 @@
+{
+  "camera_io": false,
+  "contract": {
+    "format": 8,
+    "revision": 2
+  },
+  "controls": 16,
+  "hardware_latch_confirmed": false,
+  "installable": false,
+  "limitation": "Silent loss of destination contents across distinct same-generation frames cannot be detected by CPU receipts. Simulated explicit invalidation triggers fresh stores. No independent ISP report is modeled.",
+  "live_video_verified": false,
+  "offline": true,
+  "parameter21": {
+    "callbacks_per_session": 10,
+    "cold_sessions": 6,
+    "cpu_uploads": 24,
+    "cpu_words": 9720,
+    "direct_sites_per_session": 15,
+    "receivers_after_upload_per_session": 13,
+    "records": [
+      {
+        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "camera_io": false,
+        "code": "X1D",
+        "direct_sites": 15,
+        "hardware_latch_confirmed": false,
+        "parameter": 21,
+        "queue_callbacks": 10,
+        "receipts": [
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd",
+            "snapshot": "0x10f654",
+            "target": "0xf3830000",
+            "ticket": 1
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd",
+            "snapshot": "0x10f654",
+            "target": "0xf3930000",
+            "ticket": 2
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd",
+            "snapshot": "0x10f654",
+            "target": "0xf3a30000",
+            "ticket": 3
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd",
+            "snapshot": "0x10f654",
+            "target": "0xf3c30000",
+            "ticket": 4
+          }
+        ],
+        "slot": 1,
+        "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+        "subsequent_receivers": 13
+      },
+      {
+        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "camera_io": false,
+        "code": "5207",
+        "direct_sites": 15,
+        "hardware_latch_confirmed": false,
+        "parameter": 21,
+        "queue_callbacks": 10,
+        "receipts": [
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+            "snapshot": "0x10f654",
+            "target": "0xf3830000",
+            "ticket": 1
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+            "snapshot": "0x10f654",
+            "target": "0xf3930000",
+            "ticket": 2
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+            "snapshot": "0x10f654",
+            "target": "0xf3a30000",
+            "ticket": 3
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+            "snapshot": "0x10f654",
+            "target": "0xf3c30000",
+            "ticket": 4
+          }
+        ],
+        "slot": 2,
+        "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+        "subsequent_receivers": 13
+      },
+      {
+        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "camera_io": false,
+        "code": "TEL",
+        "direct_sites": 15,
+        "hardware_latch_confirmed": false,
+        "parameter": 21,
+        "queue_callbacks": 10,
+        "receipts": [
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0",
+            "snapshot": "0x10f654",
+            "target": "0xf3830000",
+            "ticket": 1
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0",
+            "snapshot": "0x10f654",
+            "target": "0xf3930000",
+            "ticket": 2
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0",
+            "snapshot": "0x10f654",
+            "target": "0xf3a30000",
+            "ticket": 3
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0",
+            "snapshot": "0x10f654",
+            "target": "0xf3c30000",
+            "ticket": 4
+          }
+        ],
+        "slot": 3,
+        "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+        "subsequent_receivers": 13
+      },
+      {
+        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "camera_io": false,
+        "code": "M9",
+        "direct_sites": 15,
+        "hardware_latch_confirmed": false,
+        "parameter": 21,
+        "queue_callbacks": 10,
+        "receipts": [
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494",
+            "snapshot": "0x10f654",
+            "target": "0xf3830000",
+            "ticket": 1
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494",
+            "snapshot": "0x10f654",
+            "target": "0xf3930000",
+            "ticket": 2
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494",
+            "snapshot": "0x10f654",
+            "target": "0xf3a30000",
+            "ticket": 3
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494",
+            "snapshot": "0x10f654",
+            "target": "0xf3c30000",
+            "ticket": 4
+          }
+        ],
+        "slot": 4,
+        "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+        "subsequent_receivers": 13
+      },
+      {
+        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "camera_io": false,
+        "code": "NC",
+        "direct_sites": 15,
+        "hardware_latch_confirmed": false,
+        "parameter": 21,
+        "queue_callbacks": 10,
+        "receipts": [
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+            "snapshot": "0x10f654",
+            "target": "0xf3830000",
+            "ticket": 1
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+            "snapshot": "0x10f654",
+            "target": "0xf3930000",
+            "ticket": 2
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+            "snapshot": "0x10f654",
+            "target": "0xf3a30000",
+            "ticket": 3
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+            "snapshot": "0x10f654",
+            "target": "0xf3c30000",
+            "ticket": 4
+          }
+        ],
+        "slot": 5,
+        "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+        "subsequent_receivers": 13
+      },
+      {
+        "ap_output_sha256": "a31d8f07975f9fb593f02d373df8bcc5f44d8d1019296b5393a44dbf36d10e03",
+        "camera_io": false,
+        "code": "RN",
+        "direct_sites": 15,
+        "hardware_latch_confirmed": false,
+        "parameter": 21,
+        "queue_callbacks": 10,
+        "receipts": [
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1",
+            "snapshot": "0x10f654",
+            "target": "0xf3830000",
+            "ticket": 1
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1",
+            "snapshot": "0x10f654",
+            "target": "0xf3930000",
+            "ticket": 2
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1",
+            "snapshot": "0x10f654",
+            "target": "0xf3a30000",
+            "ticket": 3
+          },
+          {
+            "camera_io": false,
+            "cpu_gate_values": [
+              0,
+              1,
+              0
+            ],
+            "cpu_lut_segments": 8,
+            "cpu_lut_words": 405,
+            "cpu_stores_match": true,
+            "emulated_window_reads": 0,
+            "epoch": 1,
+            "hardware_latch_confirmed": false,
+            "payload_sha256": "504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1",
+            "snapshot": "0x10f654",
+            "target": "0xf3c30000",
+            "ticket": 4
+          }
+        ],
+        "slot": 6,
+        "source_bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+        "subsequent_receivers": 13
+      }
+    ],
+    "segments_per_upload": 8,
+    "supplied": [
+      "offline fixture descriptor",
+      "equipment responses and queue stimuli",
+      "peer CPU status",
+      "memory-backed target windows",
+      "explicit video task arguments"
+    ],
+    "words_per_upload": 405
+  },
+  "schema": "a7cr-r2-upload-processor/1",
+  "target": "2.60"
+}

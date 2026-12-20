@@ -42,18 +42,30 @@ static NL_SHARED u32 load(volatile u32 *p) { return __atomic_load_n(p, __ATOMIC_
  * holding it. Mask local IRQ to avoid same-core task preemption; other cores
  * contend only over these bounded field updates, not over asynchronous jobs.
  * FIQ handlers are not allowed to call this task-context ABI. */
+#ifdef NL_BOUNDED_START
+static NL_SHARED u32 enter_limit(u32 *saved, u32 budget) {
+#else
 static NL_SHARED u32 enter(u32 *saved) {
+#endif
     if (load(&S->magic) != MAGIC) return 0;
     __asm__ volatile("mrs %0, cpsr\ncpsid i" : "=r"(*saved) :: "memory");
     for (;;) {
         u32 old=0;
+#ifdef NL_BOUNDED_START
+        if (__atomic_compare_exchange_n(&S->lock,&old,1,1,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)) return 1;
+        if (old > 1 || (budget && !--budget)) {
+#else
         if (__atomic_compare_exchange_n(&S->lock,&old,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)) return 1;
         if (old != 1) {
+#endif
             __asm__ volatile("msr cpsr_c, %0" :: "r"(*saved) : "memory");
             return 0;
         }
     }
 }
+#ifdef NL_BOUNDED_START
+static NL_SHARED u32 enter(u32 *saved) { return enter_limit(saved,0); }
+#endif
 static NL_SHARED void leave(u32 saved) {
     __atomic_store_n(&S->lock,0,__ATOMIC_RELEASE);
     __asm__ volatile("msr cpsr_c, %0" :: "r"(saved) : "memory");
@@ -88,15 +100,31 @@ u32 nl_start_claim(u32 step, u32 caller) {
     }
     /* Both variants of the original task have the same cold order.
      * Validate the actual link register, not only the ordinal. */
+#ifdef NL_BOUNDED_START
+    /* Keep the full-width comparison. Subtract the common high part in
+     * 32 bits, so a different caller with the same low word is rejected. */
+    caller -= 0x4b0000u;
+    static const unsigned short sites[][2] = {
+        {0x72abu,0x72abu}, {0x7303u,0x7323u}, {0x73a9u,0x7409u},
+        {0x743bu,0x7469u}, {0x74a7u,0x74a7u}
+    };
+#else
     static const u32 sites[][2] = {
         {0x4b72abu,0x4b72abu}, {0x4b7303u,0x4b7323u},
         {0x4b73a9u,0x4b7409u}, {0x4b743bu,0x4b7469u},
         {0x4b74a7u,0x4b74a7u}
     };
+#endif
     if (!step || step > START_ARM || (step>1 && caller!=sites[step-2][0]
             && caller!=sites[step-2][1])) return 0;
     u32 irq;
+#ifdef NL_BOUNDED_START
+    /* A START contender owns no worker or ticket. Never wait without a
+     * limit on this path. Keep the latch intact for a later activation. */
+    if (!enter_limit(&irq,32)) return 0;
+#else
     if (!enter(&irq)) return 0;
+#endif
     u32 ok = !S->serial && !S->source_serial && START == step-1;
     if (ok) START=step;
     leave(irq);

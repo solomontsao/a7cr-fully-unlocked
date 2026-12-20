@@ -63,9 +63,13 @@ def build_publication(*, collector_return=None, frame_pool=None, post_return=Non
                        or frame_pool.entries[name]&1
                        for name in ('nf_frame_copy','nf_frame_epoch','nf_worker_capture'))):
             raise ValueError('Invalid frame ownership callback allocation')
-        options.append(f'-DNF_FRAME_EPOCH={frame_pool.entries["nf_frame_epoch"]}u')
+        reader = 'nf_frame_readable' if 'nf_frame_alternate' in frame_pool.entries else 'nf_frame_epoch'
+        entry = frame_pool.entries.get(reader, 0)
+        if entry & 1 or not frame_base <= entry < frame_base+len(frame_pool.code):
+            raise ValueError('Missing frame read eligibility check')
+        options.append(f'-DNF_FRAME_EPOCH={entry}u')
         from .cp_publication_ack import build_ack
-        ack=build_ack()
+        ack=build_ack(sd260='nf_frame_alternate' in frame_pool.entries)
         options.append(f'-DNA_REUSE={ack.entries["na_reuse"]}u')
     zig=[sys.executable,'-m','ziglang']
     if subprocess.check_output(zig+['version'],text=True).strip()!='0.13.0':
