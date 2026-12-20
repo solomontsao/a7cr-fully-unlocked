@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "release_id": 489567663,
+  "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/display-studio-v1.0.0-rc1",
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+  "build_run_id": 49585116285,
+  "previous_releases_unchanged": true,
+  "assets": [
+    {
+      "id": 908293662,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-inputs-2.70.zip",
+      "size": 27019631,
+      "digest": "sha256:0482a69985832a8a38981ff1d7900c5f00593a6cdacfa6c9ec4c814b6a84f5a6",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-inputs-2.70.zip"
+    },
+    {
+      "id": 908293664,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-macOS-arm64-validation.zip",
+      "size": 17664872,
+      "digest": "sha256:0acdc560d3c48e6f7421405282295fcca8e182b15e844306ad24fd6be3cf593d",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-macOS-arm64-validation.zip"
+    },
+    {
+      "id": 908293795,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-macOS-arm64.dmg",
+      "size": 43367371,
+      "digest": "sha256:ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-macOS-arm64.dmg"
+    },
+    {
+      "id": 908293811,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-source.zip",
+      "size": 622157,
+      "digest": "sha256:91c05aa96dbb862f51393295d118cc81c40235bbae66bd279f2c8fbf9bb0b380",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-source.zip"
+    },
+    {
+      "id": 908293663,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-Windows-x64-portable.zip",
+      "size": 59711598,
+      "digest": "sha256:6499eb6c56ecb3e645f903a55d4fc4bcfd31af4e89da4d57fef4b1f96a4364af",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-Windows-x64-portable.zip"
+    },
+    {
+      "id": 908293660,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-Windows-x64-Setup.exe",
+      "size": 43507112,
+      "digest": "sha256:925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-Windows-x64-Setup.exe"
+    },
+    {
+      "id": 908293661,
+      "name": "A7CR-Display-Studio-1.0.0-rc1-Windows-x64-validation.zip",
+      "size": 34954936,
+      "digest": "sha256:e14f3331869377ed1139099ef8425a3dba0bfbe9582eff6ffa96ec9a10955293",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/A7CR-Display-Studio-1.0.0-rc1-Windows-x64-validation.zip"
+    },
+    {
+      "id": 908293813,
+      "name": "DISPLAY-STUDIO-USAGE.zh-CN.txt",
+      "size": 11592,
+      "digest": "sha256:daf98bab8e8e8fd33a104ab77a3cda40bf289d1846e6dc8ea780e5a05813a6a4",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/DISPLAY-STUDIO-USAGE.zh-CN.txt"
+    },
+    {
+      "id": 908293859,
+      "name": "PUBLICATION.json",
+      "size": 352050,
+      "digest": "sha256:bac49c7d483aa9e92895d9ded9218166136cf6ba23e23eae5973cce463280502",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/PUBLICATION.json"
+    },
+    {
+      "id": 908293864,
+      "name": "SHA256SUMS.txt",
+      "size": 996,
+      "digest": "sha256:b008bf250614fa39e968cbdc0a02853f8891d74bbbff895373547a87e519dba6",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/solomontsao/a7cr-fully-unlocked/releases/download/display-studio-v1.0.0-rc1/SHA256SUMS.txt"
+    }
+  ]
+}

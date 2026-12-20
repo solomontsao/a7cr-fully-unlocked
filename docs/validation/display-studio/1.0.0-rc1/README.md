@@ -4,6 +4,8 @@
 
 应用源提交为 `d13b4b43f1bb387e463741797fa1efdc4f8f9fb4`，对应 [原生构建 49585116285](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49585116285)。构建于 2026-12-15 UTC，最终审阅继续于 2026-12-20 UTC。发布使用该次构建中已审阅的原始包，不重新编译应用。
 
+[发布流程 50557889154](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/50557889154)已完成。公开研究预发布包含 10 个附件，逐项大小和 SHA-256 与审阅包一致，标签指向上述源提交；[发布回执](published-assets.json)保存实际附件身份。发布器也核对了既有发布、标签和附件没有被本次操作改变。完整发布审查收据随发布页的 `PUBLICATION.json` 提供。
+
 ## 实际运行与检查
 
 | 项目 | macOS 原生构建 | Windows 原生构建 |
