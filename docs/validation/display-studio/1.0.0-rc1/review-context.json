@@ -1,0 +1,19 @@
+{
+  "schema": "a7cr-display-studio-review-context-v1",
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+  "build_run_id": 49585116285,
+  "artifacts": {
+    "macos": {
+      "id": 16902269302,
+      "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946"
+    },
+    "windows": {
+      "id": 16900314844,
+      "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff"
+    }
+  },
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

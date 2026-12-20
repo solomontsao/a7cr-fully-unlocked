@@ -1,0 +1,677 @@
+{
+  "cross_platform": {
+    "measurement_recomputation_within_fixed_tolerance": true,
+    "measurements_byte_identical": false,
+    "native_candidate_and_restoration_identical": true,
+    "native_inputs_identical": true,
+    "patch_colors_identical": true,
+    "project_identical": true,
+    "source_identical": true
+  },
+  "macos": {
+    "gui_checks": {
+      "existing_output_preserved": true,
+      "firmware_identity_panel_readonly": true,
+      "invalid_input_rejected": true,
+      "measurements_compared": true,
+      "neutral_preview_identity": true,
+      "offline_scope_visible": true,
+      "parameters_edited": true,
+      "patches_generated": true,
+      "project_saved_and_reopened": true,
+      "rear_lcd_target_visible": true,
+      "report_exported": true,
+      "screenshot_saved": true,
+      "window_created": true
+    },
+    "independent_publication_inspection_passed": true,
+    "native_checks": {
+      "candidate_exported_via_gui": true,
+      "candidate_inputs_preserved": true,
+      "candidate_report_bound": true,
+      "corrupt_candidate_rejected": true,
+      "existing_outputs_preserved": true,
+      "firmware_pair_verified": true,
+      "project_parameters_preserved": true,
+      "research_scope_visible": true,
+      "restored_cp_byte_exact": true,
+      "restored_via_gui": true,
+      "screenshot_saved": true,
+      "window_created": true
+    },
+    "native_runtime_files": 121,
+    "outer_members_match_extracted_bytes": true,
+    "package_or_installer": {
+      "bytes": 43367371,
+      "sha256": "ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02"
+    },
+    "python": "3.12.10",
+    "qt_distribution_version": "6.10.2",
+    "raw_zip": {
+      "bytes": 88687208,
+      "sha256": "190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946"
+    },
+    "source_files": 110,
+    "validation_members_match_extracted_bytes": 140
+  },
+  "windows": {
+    "gui_checks": {
+      "existing_output_preserved": true,
+      "firmware_identity_panel_readonly": true,
+      "invalid_input_rejected": true,
+      "measurements_compared": true,
+      "neutral_preview_identity": true,
+      "offline_scope_visible": true,
+      "parameters_edited": true,
+      "patches_generated": true,
+      "project_saved_and_reopened": true,
+      "rear_lcd_target_visible": true,
+      "report_exported": true,
+      "screenshot_saved": true,
+      "window_created": true
+    },
+    "independent_publication_inspection_passed": true,
+    "installer": {
+      "actual_uninstaller_process_waited": true,
+      "camera_io": false,
+      "existing_destination_rejected": true,
+      "existing_installation_records_preserved": true,
+      "hardware_acceptance": "pending",
+      "installed_file_count": 311,
+      "installed_frozen_workflow": {
+        "after_sha256": "f5fb6a482149bc60b32d71b0fd2839b84a964016f7476dd705856b0efbce0028",
+        "before_sha256": "524b45953d3eba58085f46b1da0081a9f33511a12277ce139339f622461822a1",
+        "build_info": {
+          "app_version": "1.0.0-rc1",
+          "camera_io": false,
+          "platform": "Windows-x64",
+          "python": "3.12.10",
+          "research_build": true,
+          "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+          "source_dirty": false,
+          "target_display": "rear-lcd",
+          "target_model": "ILCE-7CR"
+        },
+        "camera_accuracy_verified": false,
+        "camera_io": false,
+        "comparison_sha256": "3656a9f471ca116dded2c99033cc5cb3bf2df381de72cf5f261348accf4f4c29",
+        "empty_cwd_and_clean_environment": true,
+        "existing_output_exit_code": 2,
+        "existing_output_preserved": true,
+        "frozen": true,
+        "gui_checks": {
+          "existing_output_preserved": true,
+          "firmware_identity_panel_readonly": true,
+          "invalid_input_rejected": true,
+          "measurements_compared": true,
+          "neutral_preview_identity": true,
+          "offline_scope_visible": true,
+          "parameters_edited": true,
+          "patches_generated": true,
+          "project_saved_and_reopened": true,
+          "rear_lcd_target_visible": true,
+          "report_exported": true,
+          "screenshot_saved": true,
+          "window_created": true
+        },
+        "hardware_acceptance": "pending",
+        "measurements_independently_recomputed": true,
+        "ok": true,
+        "patch_count": 30,
+        "patch_manifest_sha256": "13fc0392c44ae4dd7a2bbc3094e4ffa0ad290a7632fd2976465ce68e3daef76f",
+        "project_roundtrip_verified": true,
+        "project_sha256": "27ec9044e5b40f4f8f58e39b667e7891ac794fc2f0dc5d9d85a9b450a4eafa5e",
+        "qt_platform": "windows",
+        "screenshot_dimensions": [
+          1028,
+          749
+        ],
+        "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+      },
+      "installed_native_candidate_workflow": {
+        "actual_camera_accuracy_verified": false,
+        "build_info": {
+          "app_version": "1.0.0-rc1",
+          "camera_io": false,
+          "platform": "Windows-x64",
+          "python": "3.12.10",
+          "research_build": true,
+          "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+          "source_dirty": false,
+          "target_display": "rear-lcd",
+          "target_model": "ILCE-7CR"
+        },
+        "camera_io": false,
+        "candidate_report": {
+          "camera_io": false,
+          "candidate_cp_sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1",
+          "config_sha256": "539367bdb10328d01688598250d565cd9dc5206d9b248e2c1b42e5475da3dde6",
+          "consumer": {
+            "abi_sha256": "c420cb0490588006f14e756325e0f517d5adcb4da62989042638f26ba92305d2",
+            "entries": {
+              "dc_gamma": 12776416,
+              "dc_gamma_entry": 1103020,
+              "dc_matrix": 12778732,
+              "dc_matrix_entry": 1103008,
+              "dc_restore": 1203766,
+              "dc_rgb": 1203456,
+              "dc_rgb_entry": 1103028
+            },
+            "resource_sha256": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266",
+            "source_sha256": {
+              "consumer.c": "8df58a2ac58621f5675aa78ac475c1a8f9db6a0d5879ab113329b2baaba5994d",
+              "consumer_entries.S": "d39e9b220f9c9fd56c8ca61efae1f85fde7aa4898141f7a3401c9c6bba469632"
+            },
+            "variant": "2.70"
+          },
+          "cp_bytes": 18085024,
+          "dat_created": false,
+          "effectful": true,
+          "exact_source_restore_verified": true,
+          "existing_270_runtime_preservation": {
+            "all_bytes_preserved": true,
+            "allocation": "fixed unused tails; older broad capacity reservations are not disjoint",
+            "code_components": 16,
+            "fragments": 129,
+            "manifest_sha256": "6ebda04cd4988de31ad160436a8935d01a9969b3d9c5cd96bb10e32b8c406cec"
+          },
+          "firmware_installed": false,
+          "hardware_acceptance": "pending",
+          "logical_panel_slot": 0,
+          "logical_routing": {
+            "alias_source": "native initializer marks equal non-disabled channel values",
+            "bk4_values_observed": false,
+            "camera_io": false,
+            "channel_source": "native per-slot BK4 configuration, not a fixed LCD channel",
+            "complete_scheduler_replayed": false,
+            "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+            "evf": {
+              "command": 3,
+              "external_enums": [
+                2,
+                32
+              ],
+              "internal_enums": [
+                4,
+                6
+              ],
+              "logical_slots": [
+                2,
+                4
+              ],
+              "subsystem_id": "0x9059081a"
+            },
+            "existing_regions": {
+              "backup_init_cpapp": {
+                "bytes": 168,
+                "sha256": "0809c6fd5029bf8a8cb07ab796fe951d447d05d70abb9d64645dc539b7f0d158",
+                "va_start": "0x55debc"
+              },
+              "bk4_group_item_lookup": {
+                "bytes": 150,
+                "sha256": "9d68732e22f1de95ab4615f1bf0829c557d7cd6485527e0d2731435ce3816ad3",
+                "va_start": "0xbe9720"
+              },
+              "bk4_root_initializer": {
+                "bytes": 114,
+                "sha256": "54aae20c0fdeeca42e0aa7a5e5d52a4dfbe20251026d8ba95efb1f4c8f956ac0",
+                "va_start": "0x55e1b4"
+              },
+              "channel_alias_initializer": {
+                "bytes": 106,
+                "sha256": "d01bba25bcc5443b95fadbd7329bbafbdd6fb11420a6f57954c89cc3bc45f9a3",
+                "va_start": "0xbe0cb2"
+              },
+              "configured_channel_getter": {
+                "bytes": 24,
+                "sha256": "150e1b6bfd0c9b16bc6bb59aeb0b3854c0fd20730684f5f2fe6809c6dad55b29",
+                "va_start": "0xbd608a"
+              },
+              "evf_dynamic_channel_read": {
+                "bytes": 34,
+                "sha256": "e0c6247a376fbff69433c0c5c7acbe0b0e47383d5c4ade87ab20185d717a9c74",
+                "va_start": "0xbe22fe"
+              },
+              "evf_enqueue": {
+                "bytes": 102,
+                "sha256": "c1420b0318d739b5ecf7e0685e93b7d900cf9ef09c76196626e6153c3a7f51d6",
+                "va_start": "0xbc1a76"
+              },
+              "evf_enum_to_slot": {
+                "bytes": 68,
+                "sha256": "045e567de8faedca11acd67c42f5010487d2ab5c6a82fbbfb0b6debcad54fff5",
+                "va_start": "0xbe2490"
+              },
+              "evf_external_to_command": {
+                "bytes": 82,
+                "sha256": "bee0374940be46275a4f07957fb18f387d54580d667ff9d9319238d7001bc5db",
+                "va_start": "0x1fa5f0"
+              },
+              "evf_pending_loop": {
+                "bytes": 276,
+                "sha256": "884f765ce8ea09ccdda19c679d53d40537695399da993b4963c67ff1dd6c3ff3",
+                "va_start": "0xbc20c8"
+              },
+              "evf_subsystem_constructor": {
+                "bytes": 64,
+                "sha256": "f730e47f229e808d9873749fd873132d1a63a047911392e08bf1bfa71ec98136",
+                "va_start": "0x6d9804"
+              },
+              "panel_dynamic_channel_read": {
+                "bytes": 64,
+                "sha256": "c7d220be848fdb13f1315a17e2c82b12c561d5b6449a435e542ab92f3f42b097",
+                "va_start": "0x559728"
+              },
+              "panel_enqueue": {
+                "bytes": 84,
+                "sha256": "5780eab3f34bfe2edc7c6a20d41a1690da88fa62e3599751e36539a5961f5416",
+                "va_start": "0xbc1720"
+              },
+              "panel_enum_to_slot": {
+                "bytes": 46,
+                "sha256": "1099676673d62e8e03d14ca428e07617b2a484fd6d5d5f90c1d2d0e823392cfd",
+                "va_start": "0xbe19d4"
+              },
+              "panel_external_to_command": {
+                "bytes": 74,
+                "sha256": "c8bf22daed39c155b7a664f5b9e19318337b46871e2f8138a877a016b729103d",
+                "va_start": "0x1fa684"
+              },
+              "panel_pending_loop": {
+                "bytes": 394,
+                "sha256": "555680c25dc6e63f6c7118cbd3806b8ef7db0070b806dd8d788c509eee401b47",
+                "va_start": "0xbc2efc"
+              },
+              "panel_subsystem_constructor": {
+                "bytes": 64,
+                "sha256": "8fce9cb739a87f7855c078b0c435a828e385c7f3010847f48d83eb5a0fe8ef09",
+                "va_start": "0x6db604"
+              },
+              "queue_packet_builder": {
+                "bytes": 74,
+                "sha256": "6ba1ba670528c9742f3d3e5e403f2685ba91fa1b913469061fe9d544d8104d1c",
+                "va_start": "0xbc6e5e"
+              },
+              "queue_receiver": {
+                "bytes": 1246,
+                "sha256": "8799dfda33f932c9a121a879f244ff732a2e1da9db61171045a84b4c4366cac9",
+                "va_start": "0x54f330"
+              },
+              "shared_subsystem_constructor": {
+                "bytes": 78,
+                "sha256": "896a18b41b556094389509d1328e99a5102213ba69dec027965ecec2c796ef8f",
+                "va_start": "0x6c54d0"
+              },
+              "subsystem_to_external_enum": {
+                "bytes": 78,
+                "sha256": "e5b86e5cfe5bdea61fb0dccd7e4c8a2bc15739aa62ebe5626d53d0aada73f830",
+                "va_start": "0x1f8e5c"
+              }
+            },
+            "firmware": "2.70",
+            "firmware_modified": false,
+            "hardware_acceptance": "pending",
+            "logical_panel_routing_established": true,
+            "panel": {
+              "command": 17,
+              "external_enum": 1,
+              "internal_enum": 2,
+              "logical_slot": 0,
+              "subsystem_id": "0x90590819"
+            },
+            "physical_output_isolation_verified": false,
+            "schema": "a7cr-display-logical-routing/1",
+            "slot_1_lcd_identity_established": false
+          },
+          "memory_permissions_modified": false,
+          "modifications": [
+            {
+              "after_sha256": "539367bdb10328d01688598250d565cd9dc5206d9b248e2c1b42e5475da3dde6",
+              "before_sha256": "e71721e2c1418bf00a46998846ddaefed9c954ac4f1c4d0f12b26be8c8ea3a68",
+              "bytes": 4176,
+              "component": "immutable_config",
+              "file_offset": 12288
+            },
+            {
+              "after_sha256": "3beb5f13509391ec8eb379ea7ca3a5d1ee5bf2a3042b2b7c4bed3712a5e78a1f",
+              "before_sha256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "bytes": 28,
+              "component": "consumer_entries",
+              "file_offset": 21664
+            },
+            {
+              "after_sha256": "ffb5c6361c72cdc32c1b6c2cd85a78f95a210ca7a614be9492c9aa404ddb7667",
+              "before_sha256": "8fdfd77a487ef5f16d1536a2d4b96ac87ba01d3550cf7ca287e7aec78377291f",
+              "bytes": 418,
+              "component": "consumer_misc",
+              "file_offset": 122112
+            },
+            {
+              "after_sha256": "91ac8244ab704cd1d80e5d1106166d4587dcd5e64539cd6a2ad99ebd91ec85a5",
+              "before_sha256": "081f3b27e30503c37473c293e8356c67d787314d8c51ea6a88c0b068e91a7b80",
+              "bytes": 4,
+              "component": "call_matrix",
+              "file_offset": 4527528
+            },
+            {
+              "after_sha256": "86dd985f95ac1fc8e3eb56ac2319f115dfa522cbcec1050bf584957379d394f7",
+              "before_sha256": "f9d9b1a09f1ba0bbe7d40bd5e64ae0a01f88c6cff9e9270ac420a0615eac108b",
+              "bytes": 4,
+              "component": "call_gamma",
+              "file_offset": 4527536
+            },
+            {
+              "after_sha256": "9ad9fe0347108bdd9877c7a02504e5017332e5148d70215327a9040c8de90af6",
+              "before_sha256": "f6481efbebcaa6406ec407a2b3165eaf6f8bde761ed59e611fd2d2ffca624978",
+              "bytes": 4,
+              "component": "call_gain_refresh_main",
+              "file_offset": 4527860
+            },
+            {
+              "after_sha256": "7487a114471f5419d40e753c23bb8f38b43d07b3bf0248cdaf265a602006b823",
+              "before_sha256": "604557768a235dd0103c20206578ed2977fae86a6edd03b21a8cfaf39ad96fad",
+              "bytes": 4,
+              "component": "call_gain_refresh_a",
+              "file_offset": 11376492
+            },
+            {
+              "after_sha256": "34339c84ef4ddbea0b1d0d35bfb1e72ea6a7885ee86986c419a9ac7d230e4f16",
+              "before_sha256": "5eb6590cd6a18cfc506f63fc75588fb5d3488fd96e8c1b94d943e43c3c18db5b",
+              "bytes": 4,
+              "component": "call_gain_refresh_b",
+              "file_offset": 11376666
+            },
+            {
+              "after_sha256": "51606b4f89aa9025674f1ee52c945ef2d655396bb0fa147aef590e86c4efa978",
+              "before_sha256": "03e0700f9eacffc63b62ee79ff1d0312818439f263b4f6055232657ef3973e5f",
+              "bytes": 4,
+              "component": "call_gain_refresh_c",
+              "file_offset": 11378290
+            },
+            {
+              "after_sha256": "46821e9a176608747841fc664cd56dd172cc9e3ae98ce29ecf0fcadc34584cee",
+              "before_sha256": "58f218aeb259309eeb545345a8f5c715987967b0ec724806d448394da578d0b0",
+              "bytes": 172,
+              "component": "consumer_gamma",
+              "file_offset": 11695072
+            },
+            {
+              "after_sha256": "e86bb18a6883e53157826a6e386298cfc2f2c78096a5b69f664c78680f5a7ac6",
+              "before_sha256": "ed758b8430549c34d1fc559d3c308f57dddfd26445871422dcd42b998034db9e",
+              "bytes": 482,
+              "component": "consumer_matrix",
+              "file_offset": 11697388
+            }
+          ],
+          "original_dynamic_channel_mapping_preserved": true,
+          "parameters": {
+            "contrast": 0.02,
+            "gamma_relative": 1.05,
+            "hue_degrees": 1.25,
+            "rgb_gain": [
+              0.987654,
+              0.976543,
+              0.965432
+            ],
+            "saturation": 0.987654,
+            "temperature_mired": 5.125,
+            "tint_duv": 0.0012345
+          },
+          "parameters_sha256": "fe2642e8c590e46674eb22a294c1d571ffe76b376230422e18a9c67a355ec787",
+          "physical_output_isolation_verified": false,
+          "preview_equivalence_verified": false,
+          "requested_enabled": true,
+          "restoration_sha256": "61f6313b7b07d4c483c0e15ad6a5f3577a38d2d3006e503c9349a7b979a1c4ba",
+          "schema": "a7cr-display-cp-candidate/1",
+          "source_ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+          "source_cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "source_firmware": "2.70",
+          "state": {
+            "bytes": 336,
+            "file_offset": 18432,
+            "initial": "zero",
+            "meaning": "recoverable native baseline; not proof of simultaneous physical latch"
+          }
+        },
+        "empty_cwd_and_clean_environment": true,
+        "existing_output_exit_code": 2,
+        "existing_output_preserved": true,
+        "frozen": true,
+        "hardware_acceptance": "pending",
+        "independently_rebuilt": true,
+        "inputs": {
+          "ap": {
+            "bytes": 99960744,
+            "sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8"
+          },
+          "cp": {
+            "bytes": 18085024,
+            "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+          },
+          "firmware": "2.70"
+        },
+        "native_checks": {
+          "candidate_exported_via_gui": true,
+          "candidate_inputs_preserved": true,
+          "candidate_report_bound": true,
+          "corrupt_candidate_rejected": true,
+          "existing_outputs_preserved": true,
+          "firmware_pair_verified": true,
+          "project_parameters_preserved": true,
+          "research_scope_visible": true,
+          "restored_cp_byte_exact": true,
+          "restored_via_gui": true,
+          "screenshot_saved": true,
+          "window_created": true
+        },
+        "ok": true,
+        "outputs": {
+          "candidate": {
+            "bytes": 18085024,
+            "path": "candidate/cpapp-display-research.bin",
+            "sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1"
+          },
+          "project": {
+            "bytes": 758,
+            "path": "project.a7crdisplay",
+            "sha256": "b3484cdff1519ddf57f90e808fc409e79b728afa7dda474e3a844cf8850c28c4"
+          },
+          "report": {
+            "bytes": 10449,
+            "path": "candidate/REPORT.json",
+            "sha256": "7bc37d41b7a8b2549acec6a14ba35f70442850b05a390152e91ca50fd415c774"
+          },
+          "restoration": {
+            "bytes": 10141,
+            "path": "candidate/RESTORE.json",
+            "sha256": "020a3c973b878ff2c5ffa7eaa3058f2e328841ece309a879320782832acaae1f"
+          },
+          "restored": {
+            "bytes": 18085024,
+            "path": "cpapp-restored.bin",
+            "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+          }
+        },
+        "project": {
+          "payload": {
+            "notes": "",
+            "parameters": {
+              "contrast": 0.02,
+              "gamma_relative": 1.05,
+              "hue_degrees": 1.25,
+              "rgb_gain": [
+                0.987654,
+                0.976543,
+                0.965432
+              ],
+              "saturation": 0.987654,
+              "temperature_mired": 5.125,
+              "tint_duv": 0.0012345
+            },
+            "target": {
+              "model": "ILCE-7CR",
+              "surface": "rear-lcd"
+            },
+            "title": "A7CR Display Studio native offline acceptance",
+            "verification": {
+              "camera_io": false,
+              "display_calibration_verified": false,
+              "hardware_verified": false,
+              "scope": "offline-mathematics"
+            }
+          },
+          "payload_sha256": "7c59412ce8ecefea5c28f1c7473b1415379f35fe997256dcfc8d82ecc57ec1b4",
+          "schema": "a7cr-display-project/1"
+        },
+        "qt_platform": "windows",
+        "restoration_record": {
+          "candidate_cp_sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1",
+          "config_sha256": "539367bdb10328d01688598250d565cd9dc5206d9b248e2c1b42e5475da3dde6",
+          "consumer_resource_sha256": "29a8baf5fd169572103b75ecc25e1809e132f36f2ce75c169368cc909dbe3266",
+          "cp_bytes": 18085024,
+          "patches": [
+            {
+              "after_sha256": "539367bdb10328d01688598250d565cd9dc5206d9b248e2c1b42e5475da3dde6",
+              "before_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "bytes": 4176,
+              "component": "immutable_config",
+              "file_offset": 12288
+            },
+            {
+              "after_sha256": "3beb5f13509391ec8eb379ea7ca3a5d1ee5bf2a3042b2b7c4bed3712a5e78a1f",
+              "before_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "bytes": 28,
+              "component": "consumer_entries",
+              "file_offset": 21664
+            },
+            {
+              "after_sha256": "ffb5c6361c72cdc32c1b6c2cd85a78f95a210ca7a614be9492c9aa404ddb7667",
+              "before_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "bytes": 418,
+              "component": "consumer_misc",
+              "file_offset": 122112
+            },
+            {
+              "after_sha256": "91ac8244ab704cd1d80e5d1106166d4587dcd5e64539cd6a2ad99ebd91ec85a5",
+              "before_base64": "jfKC8w==",
+              "bytes": 4,
+              "component": "call_matrix",
+              "file_offset": 4527528
+            },
+            {
+              "after_sha256": "86dd985f95ac1fc8e3eb56ac2319f115dfa522cbcec1050bf584957379d394f7",
+              "before_base64": "jfLY9w==",
+              "bytes": 4,
+              "component": "call_gamma",
+              "file_offset": 4527536
+            },
+            {
+              "after_sha256": "9ad9fe0347108bdd9877c7a02504e5017332e5148d70215327a9040c8de90af6",
+              "before_base64": "jfKN9g==",
+              "bytes": 4,
+              "component": "call_gain_refresh_main",
+              "file_offset": 4527860
+            },
+            {
+              "after_sha256": "7487a114471f5419d40e753c23bb8f38b43d07b3bf0248cdaf265a602006b823",
+              "before_base64": "BfBR/g==",
+              "bytes": 4,
+              "component": "call_gain_refresh_a",
+              "file_offset": 11376492
+            },
+            {
+              "after_sha256": "34339c84ef4ddbea0b1d0d35bfb1e72ea6a7885ee86986c419a9ac7d230e4f16",
+              "before_base64": "BfD6/Q==",
+              "bytes": 4,
+              "component": "call_gain_refresh_b",
+              "file_offset": 11376666
+            },
+            {
+              "after_sha256": "51606b4f89aa9025674f1ee52c945ef2d655396bb0fa147aef590e86c4efa978",
+              "before_base64": "BfDO+g==",
+              "bytes": 4,
+              "component": "call_gain_refresh_c",
+              "file_offset": 11378290
+            },
+            {
+              "after_sha256": "46821e9a176608747841fc664cd56dd172cc9e3ae98ce29ecf0fcadc34584cee",
+              "before_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "bytes": 172,
+              "component": "consumer_gamma",
+              "file_offset": 11695072
+            },
+            {
+              "after_sha256": "e86bb18a6883e53157826a6e386298cfc2f2c78096a5b69f664c78680f5a7ac6",
+              "before_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "bytes": 482,
+              "component": "consumer_matrix",
+              "file_offset": 11697388
+            }
+          ],
+          "record_sha256": "61f6313b7b07d4c483c0e15ad6a5f3577a38d2d3006e503c9349a7b979a1c4ba",
+          "schema": "a7cr-display-cp-restoration/1",
+          "source_ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+          "source_cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "source_firmware": "2.70"
+        },
+        "restored_cp_byte_exact": true,
+        "screenshot_dimensions": [
+          1028,
+          749
+        ],
+        "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+      },
+      "installed_payload_byte_exact": true,
+      "ok": true,
+      "registered_installation_elsewhere_rejected": true,
+      "registry_and_shortcuts_removed": true,
+      "setup_identity": {
+        "authenticode_status": "NotSigned",
+        "effective_execution_policy": "Bypass",
+        "file_version": "1.0.0-rc1",
+        "module_path": "C:\\Users\\runneradmin\\Documents\\WindowsPowerShell\\Modules;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\",
+        "powershell_home": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+        "powershell_version": "5.1.20348.5773",
+        "process_execution_policy": "Bypass",
+        "product_name": "A7CR Display Studio",
+        "security_manifest": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+        "security_module_name": "Microsoft.PowerShell.Security",
+        "security_module_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+        "signer_present": false
+      },
+      "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "tested_installer": {
+        "bytes": 43507112,
+        "sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+      },
+      "uninstaller_sha256": "8d0ae0811f2f905908d90f3fe82e063898432164c5ba2e75167119857ace34b6",
+      "user_file_preserved": true,
+      "version": "1.0.0-rc1"
+    },
+    "native_checks": {
+      "candidate_exported_via_gui": true,
+      "candidate_inputs_preserved": true,
+      "candidate_report_bound": true,
+      "corrupt_candidate_rejected": true,
+      "existing_outputs_preserved": true,
+      "firmware_pair_verified": true,
+      "project_parameters_preserved": true,
+      "research_scope_visible": true,
+      "restored_cp_byte_exact": true,
+      "restored_via_gui": true,
+      "screenshot_saved": true,
+      "window_created": true
+    },
+    "native_runtime_files": 131,
+    "outer_members_match_extracted_bytes": true,
+    "package_or_installer": null,
+    "python": "3.12.10",
+    "qt_distribution_version": "6.10.2",
+    "raw_zip": {
+      "bytes": 165828959,
+      "sha256": "2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff"
+    },
+    "source_files": 110,
+    "validation_members_match_extracted_bytes": 223
+  }
+}

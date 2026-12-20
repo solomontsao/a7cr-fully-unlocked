@@ -1,0 +1,458 @@
+{
+  "actual_camera_accuracy_verified": false,
+  "artifacts": {
+    "macos": {
+      "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946",
+      "id": 16902269302,
+      "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+    },
+    "windows": {
+      "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff",
+      "id": 16900314844,
+      "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+    }
+  },
+  "build_run_id": 49585116285,
+  "camera_body_write_implemented": false,
+  "camera_io": false,
+  "checks": {
+    "actual_qt_6102_runtime_and_python_31210_evidence_consistent": true,
+    "all_110_source_members_match_fixed_remote_git_blobs": true,
+    "all_220_source_tests_unique_and_passed_on_both_hosts": true,
+    "all_60_patch_images_decoded_and_full_rgb_pixels_equal_across_platforms": true,
+    "all_98_diagnostic_block_ranges_and_hashes_cross_checked_against_raw_stderr": true,
+    "all_98_observed_python_top_frames_are_initial_unicorn_mem_map": true,
+    "all_referenced_third_party_license_texts_present": true,
+    "all_restore_records_independently_applied_and_full_original_cp_recovered": true,
+    "all_three_junit_identity_sets_equal_across_platforms": true,
+    "earlier_pending_diagnostic_review_resolved_for_offline_app_scope": true,
+    "fixed_4_audit_and_62_replay_identity_sets_complete_on_both_hosts": true,
+    "github_run_jobs_artifact_identity_independently_read": true,
+    "installed_windows_native_outputs_byte_exact_to_portable": true,
+    "macos_actual_mount_and_all_10_notice_bytes_cross_reviewed": true,
+    "normal_13_and_native_12_frozen_gui_checks_bound_to_real_platforms": true,
+    "original_artifacts_unchanged_after_final_review": true,
+    "project_and_native_candidate_and_restore_outputs_byte_identical_across_hosts": true,
+    "raw_zip_sha256_and_api_size_exact": true,
+    "source_license_collection_all_196_payloads_and_80_attributions_verified": true,
+    "tested_dmg_and_setup_digests_match_exact_distribution_bytes": true,
+    "windows_gui_install_uninstall_stderr_empty": true,
+    "windows_portable_all_files_byte_exact_to_tested_manifest": true
+  },
+  "cross_platform": {
+    "all_complete_decoded_pixel_arrays_identical": true,
+    "encoded_image_and_manifest_bytes_identical": false,
+    "fixture_json_serialization": "CRLF versus LF only; CP/AP component bytes are identical.",
+    "fixture_json_values_identical": true,
+    "icc_difference": "588-byte ICC profiles differ only in the primary-platform header (APPL versus MSFT) and its corresponding profile ID; all other profile bytes match.",
+    "measurement_absolute_tolerance": 1e-10,
+    "measurement_relative_tolerance": 1e-12,
+    "measurement_reports_byte_identical": false,
+    "measurement_reports_equal_within_fixed_tolerance": true,
+    "patches_decoded_rgb_images": 60,
+    "source_and_projects_and_native_outputs_byte_identical": true,
+    "source_files": 110
+  },
+  "cross_review": {
+    "actual_macho_files_reinspected": 121,
+    "actual_macos_notice_files": 10,
+    "actual_mounted_app_entries": 402,
+    "macos_actual_package_reviewer": "studio_270_audit",
+    "runtime_judgment": "accepted_for_current_offline_research_app_distribution",
+    "runtime_reviewer": "runtime_270_audit"
+  },
+  "evidence": {
+    "actual_macos_package_cross_review": {
+      "bytes": 1716,
+      "path": "reviews/studio-ci-macos-checks.json",
+      "sha256": "50e0e4e3b1970596872bbe83eb1a4eb663a8dc4abdc00a5d83e7adb59bce6134"
+    },
+    "github_jobs": {
+      "bytes": 9287,
+      "path": "reviews/format-remote-jobs.json",
+      "sha256": "4d3ec475920c5cceaf1d87a7250378962454ec0127f102696321e7fe3e5efa76"
+    },
+    "github_metadata": {
+      "bytes": 114154,
+      "path": "reviews/format-remote-metadata.json",
+      "sha256": "5c34faf4d083a3e3754c6f41ac993633f7d48e8fafbe7df02e4fa3767eff43e0"
+    },
+    "independent_check_script": {
+      "bytes": 22371,
+      "path": "reviews/format_artifact_audit.py",
+      "sha256": "3b5b3eaf53bbd389b9f5c9b58c25f6c21d1305ec612dfd50cdf05ff73d4c78d1"
+    },
+    "independent_format_checks": {
+      "bytes": 12827,
+      "path": "reviews/format-artifact-checks.json",
+      "sha256": "f7ea975ddd7a2d429aa40edc444f5908bc5bd6a367acb679377fefe7356574d8"
+    },
+    "review_context": {
+      "bytes": 665,
+      "path": "review-context.json",
+      "sha256": "dea173a6f51dfae13ef4db3236a00a21ed95a6825d5bceebcb54b18403869ee2"
+    },
+    "runtime_final_review": {
+      "bytes": 11057,
+      "path": "reviews/runtime-review.json",
+      "sha256": "823910ffa39242f18ca839cdf5ed78fadb27abbc330c5e95f5d3278d4c7ac9e5"
+    },
+    "windows_diagnostic_classification": {
+      "bytes": 258499,
+      "path": "reviews/runtime-windows-diagnostics.json",
+      "sha256": "dae44fc37fbb1aed13f8abb756f5f3af52ed281ac45fb05b60b3df2ca5ba9d1b"
+    },
+    "windows_package_cross_review": {
+      "bytes": 4335,
+      "path": "reviews/studio-ci-windows-checks.json",
+      "sha256": "10751059d36bca52bf33c7d40b849cc9cd9ec8366cffd7e3cfc04a1b24f43638"
+    }
+  },
+  "hardware_acceptance": "pending",
+  "judgment": "accepted_for_these_exact_offline_research_app_artifacts_with_recorded_limits",
+  "limitations": [
+    "Approval is limited to the exact archived offline research application. No camera was connected or written, and no installable DAT is produced by this App.",
+    "Hardware LCD/EVF/HDMI isolation, physical frame-latch behavior, actual BK4 configuration and measured display accuracy remain unverified.",
+    "The native CI consumer fixture is the exact 2.70 pair; these results do not establish support for every firmware version greater than or equal to 2.01, or native CI coverage of 2.53.",
+    "The 98 Windows research-harness diagnostic texts are retained. Their observed Python/API stage is classified, but the native C root cause and exception address are not proven; generic SEH behavior is not used as proof for these occurrences.",
+    "Actual application payloads omit Unicorn and Capstone. A research-only class retains deferred imports in source; this is not a claim that every source file lacks simulator import statements.",
+    "Encoded color-patch bytes vary because of ICC platform metadata; decoded RGB pixels match. Measurement reports are compared numerically using the stated tolerance, not required to be byte-identical.",
+    "This reviewer inspected Windows executable/installer execution through exact source-bound CI evidence and did not run them locally. The actual macOS read-only mount and Mach-O inspection were independently performed by studio_270_audit and are identified below.",
+    "macOS release requires Apple Silicon and macOS 15 or later. Windows application payload is x64; the NSIS installer bootstrap is PE32. Developer ID notarization and Authenticode signing are absent.",
+    "This is evidence of software behavior and packaging, not an assertion that synthetic measurements calibrated a physical camera."
+  ],
+  "method": "Independent direct parsing of the original API-digest-bound ZIPs, JSON/XML, Git blobs, license payloads, images and restoration records; no publisher helper used for these checks and no test suite rerun.",
+  "no_test_suite_rerun": true,
+  "ok": true,
+  "platforms": {
+    "macos": {
+      "artifact": {
+        "bytes": 88687208,
+        "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946",
+        "id": 16902269302,
+        "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+      },
+      "consumer_audit": {
+        "case_identity_sha256": "730094e4c066906630b87adc553a802dd5fe32ee479b36c57fae1b10b108caa2",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer_audit": 4
+        },
+        "skipped": 0,
+        "tests": 4,
+        "unique": true,
+        "xml_sha256": "5667fbc1f9013b8478b6d440971e837976c808e237247f84c3acf74518808ed0"
+      },
+      "consumer_replay": {
+        "case_identity_sha256": "7883c75b9f280c260fa7eb1494c762ef6e95760f3ac6d7d1a101772117e351c1",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer": 47,
+          "test_display_consumer_controls": 15
+        },
+        "skipped": 0,
+        "tests": 62,
+        "unique": true,
+        "xml_sha256": "ad513a3ccb29231d64b89f3e74ae98ce8a43f8b4248506b76398ccb23e5fad4c"
+      },
+      "dependencies": {
+        "Pillow": "13.0.0",
+        "PySide6-Essentials": "6.10.2",
+        "numpy": "2.5.5",
+        "pyinstaller": "6.22.3",
+        "scipy": "1.18.1",
+        "shiboken6": "6.10.2"
+      },
+      "gui": {
+        "frozen": true,
+        "native_checks": 12,
+        "normal_checks": 13,
+        "platform": "cocoa",
+        "qt_version": "6.10.2"
+      },
+      "licenses": {
+        "all_referenced_license_texts_present": true,
+        "attribution_files_verified": 80,
+        "bundled_notice_bytes_match_source": true,
+        "notice_sha256": "37a8b13cd7505b16e1cb6899ad60c5a4c8d3d626fe0186128192ee99f51f8af7",
+        "qt_sources_sha256": "3b200521ccf373ecc226152755b4228db105646fc82f56fe6cd8feec1196eba7",
+        "source_files_verified": 196,
+        "source_notices": 10,
+        "wheel_provenance_sha256": "9a617a2e8a7a3e92fb11d86e7b1c2d53f0006ca76ef0e79c028134cec898aa92"
+      },
+      "native_binaries": {
+        "architecture": "arm64",
+        "count": 121,
+        "manifest_hashes_verified": true
+      },
+      "native_outputs": {
+        "candidate": {
+          "bytes": 18085024,
+          "sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1"
+        },
+        "project": {
+          "bytes": 758,
+          "sha256": "b3484cdff1519ddf57f90e808fc409e79b728afa7dda474e3a844cf8850c28c4"
+        },
+        "report": {
+          "bytes": 10449,
+          "sha256": "7bc37d41b7a8b2549acec6a14ba35f70442850b05a390152e91ca50fd415c774"
+        },
+        "restoration": {
+          "bytes": 10141,
+          "sha256": "020a3c973b878ff2c5ffa7eaa3058f2e328841ece309a879320782832acaae1f"
+        },
+        "restored": {
+          "bytes": 18085024,
+          "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+        }
+      },
+      "package_binding": {
+        "independently_mounted_by_this_reviewer": false,
+        "native_host_dmg_byte_exact": true,
+        "tested_dmg_sha256": "ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02"
+      },
+      "patches": {
+        "decoded_color_and_uniformity_verified": true,
+        "decoded_pixels_identity_sha256": "df1861f3495668ae84d7fceb7b0225c784dc38f28d3d2099a925b9156eee01e5",
+        "icc_platform": "APPL",
+        "icc_profile_sha256": "b14c978c7b45a2afbe2aad9b9e65676d3c51a88e167ced9083a054546f0ee8d3",
+        "icc_without_platform_and_id_sha256": "e4f2ac69cfd379a94907bcfa25f6bab3b74475568a575febfe5d82d3f2d3d947",
+        "images": 60,
+        "manifest_sha256": "ffcc05e70bd6f0fc92b6989c2df598fcbf13e079102b2a852a2a2fa0c29a69fd",
+        "profile_verified": true
+      },
+      "project_sha256": "27ec9044e5b40f4f8f58e39b667e7891ac794fc2f0dc5d9d85a9b450a4eafa5e",
+      "restoration": {
+        "independent_record_application_byte_exact": true,
+        "patch_records": 11,
+        "restored_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+        "source_ap_preserved": true
+      },
+      "source": {
+        "all_remote_git_blobs_match": true,
+        "files": 110,
+        "tree_identity_sha256": "1746e77be295c68cd3702cfcb2cc9e471d212580961873e174aa3524c618b9c7"
+      },
+      "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "stderr": {
+        "consumer-audit.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "consumer-replay.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tests.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests": {
+        "case_identity_sha256": "f40f4cc1fdbaccd6a6809cfd08182ae70dc0503569e4fe359543da456d6a8a71",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_color": 47,
+          "test_display_gui": 30,
+          "test_display_measurements": 14,
+          "test_display_patches": 16,
+          "test_display_project": 11,
+          "test_display_publication": 37,
+          "test_display_runtime": 34,
+          "test_display_runtime_candidate": 27,
+          "test_display_runtime_identity": 4
+        },
+        "skipped": 0,
+        "tests": 220,
+        "unique": true,
+        "xml_sha256": "9ab1a819ff0d342b0eaf972d6c08bf63c1e11346270b545f978905298339b95b"
+      }
+    },
+    "windows": {
+      "artifact": {
+        "bytes": 165828959,
+        "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff",
+        "id": 16900314844,
+        "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+      },
+      "consumer_audit": {
+        "case_identity_sha256": "730094e4c066906630b87adc553a802dd5fe32ee479b36c57fae1b10b108caa2",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer_audit": 4
+        },
+        "skipped": 0,
+        "tests": 4,
+        "unique": true,
+        "xml_sha256": "8b897b5b79b705fd5e709805d9725f5309974037ed0dcefb0bcffa128a2f7e76"
+      },
+      "consumer_replay": {
+        "case_identity_sha256": "7883c75b9f280c260fa7eb1494c762ef6e95760f3ac6d7d1a101772117e351c1",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer": 47,
+          "test_display_consumer_controls": 15
+        },
+        "skipped": 0,
+        "tests": 62,
+        "unique": true,
+        "xml_sha256": "283de84f7ce0b4b9ad556e24b35c896482382b9e61fd742cc5c7dbd3a7813387"
+      },
+      "dependencies": {
+        "Pillow": "13.0.0",
+        "PySide6-Essentials": "6.10.2",
+        "numpy": "2.5.5",
+        "pyinstaller": "6.22.3",
+        "scipy": "1.18.1",
+        "shiboken6": "6.10.2"
+      },
+      "gui": {
+        "frozen": true,
+        "native_checks": 12,
+        "normal_checks": 13,
+        "platform": "windows",
+        "qt_version": "6.10.2"
+      },
+      "licenses": {
+        "all_referenced_license_texts_present": true,
+        "attribution_files_verified": 80,
+        "bundled_notice_bytes_match_source": true,
+        "notice_sha256": "37a8b13cd7505b16e1cb6899ad60c5a4c8d3d626fe0186128192ee99f51f8af7",
+        "qt_sources_sha256": "3b200521ccf373ecc226152755b4228db105646fc82f56fe6cd8feec1196eba7",
+        "source_files_verified": 196,
+        "source_notices": 10,
+        "wheel_provenance_sha256": "9a617a2e8a7a3e92fb11d86e7b1c2d53f0006ca76ef0e79c028134cec898aa92"
+      },
+      "native_binaries": {
+        "architecture": "AMD64",
+        "count": 131,
+        "manifest_hashes_verified": true
+      },
+      "native_outputs": {
+        "candidate": {
+          "bytes": 18085024,
+          "sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1"
+        },
+        "project": {
+          "bytes": 758,
+          "sha256": "b3484cdff1519ddf57f90e808fc409e79b728afa7dda474e3a844cf8850c28c4"
+        },
+        "report": {
+          "bytes": 10449,
+          "sha256": "7bc37d41b7a8b2549acec6a14ba35f70442850b05a390152e91ca50fd415c774"
+        },
+        "restoration": {
+          "bytes": 10141,
+          "sha256": "020a3c973b878ff2c5ffa7eaa3058f2e328841ece309a879320782832acaae1f"
+        },
+        "restored": {
+          "bytes": 18085024,
+          "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+        }
+      },
+      "package_binding": {
+        "installed_native_outputs_byte_exact": true,
+        "installed_payload_byte_exact": true,
+        "portable_all_bytes_match_manifest": true,
+        "portable_file_count": 311,
+        "tested_setup_sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+      },
+      "patches": {
+        "decoded_color_and_uniformity_verified": true,
+        "decoded_pixels_identity_sha256": "df1861f3495668ae84d7fceb7b0225c784dc38f28d3d2099a925b9156eee01e5",
+        "icc_platform": "MSFT",
+        "icc_profile_sha256": "484e0da73aae8a182665d7c4166010432875d0faff4501f27a84dc897de287a2",
+        "icc_without_platform_and_id_sha256": "e4f2ac69cfd379a94907bcfa25f6bab3b74475568a575febfe5d82d3f2d3d947",
+        "images": 60,
+        "manifest_sha256": "13fc0392c44ae4dd7a2bbc3094e4ffa0ad290a7632fd2976465ce68e3daef76f",
+        "profile_verified": true
+      },
+      "project_sha256": "27ec9044e5b40f4f8f58e39b667e7891ac794fc2f0dc5d9d85a9b450a4eafa5e",
+      "restoration": {
+        "independent_record_application_byte_exact": true,
+        "patch_records": 11,
+        "restored_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+        "source_ap_preserved": true
+      },
+      "source": {
+        "all_remote_git_blobs_match": true,
+        "files": 110,
+        "tree_identity_sha256": "1746e77be295c68cd3702cfcb2cc9e471d212580961873e174aa3524c618b9c7"
+      },
+      "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "stderr": {
+        "consumer-audit.stderr.txt": {
+          "access_violation_diagnostics": 1,
+          "bytes": 4160,
+          "sha256": "9fdeb0e2c07d2c84d665a8e7811b70c1b06deb87c3546eeb4805219c63868253"
+        },
+        "consumer-replay.stderr.txt": {
+          "access_violation_diagnostics": 97,
+          "bytes": 407218,
+          "sha256": "568297741d11678e23ec6ba13504488bb1b4399c84b85d765a9c5ce8d50de310"
+        },
+        "tests.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests": {
+        "case_identity_sha256": "f40f4cc1fdbaccd6a6809cfd08182ae70dc0503569e4fe359543da456d6a8a71",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_color": 47,
+          "test_display_gui": 30,
+          "test_display_measurements": 14,
+          "test_display_patches": 16,
+          "test_display_project": 11,
+          "test_display_publication": 37,
+          "test_display_runtime": 34,
+          "test_display_runtime_candidate": 27,
+          "test_display_runtime_identity": 4
+        },
+        "skipped": 0,
+        "tests": 220,
+        "unique": true,
+        "xml_sha256": "a66605b22f1b8cdfa572b80d0c5accf8305685ca6aad0957945941ac54bf8bcc"
+      }
+    }
+  },
+  "publication_scope": "offline_research_app_distribution_only",
+  "repository_source_modified": false,
+  "review_environment": {
+    "Pillow": "11.3.0",
+    "python": "3.12.15"
+  },
+  "reviewer": "format_270_audit",
+  "schema": "a7cr-display-format-final-review/1",
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+  "windows_research_diagnostics": {
+    "all_observed_top_frames": "unicorn/unicorn_py3/unicorn.py:831 mem_map",
+    "audit": 1,
+    "basis": "All selected assertions completed with exit code 0; fixed-input macOS replay passes without these diagnostics; actual GUI packages omit simulator libraries; normal/native/installed GUI and installation checks passed with empty execution stderr; candidate and whole-file restoration agree across platforms.",
+    "blocks_this_offline_app_distribution": false,
+    "count": 98,
+    "each_parameter_instance_identified_by_trace": false,
+    "first_project_frame_counts": {
+      "tests/research/test_display_consumer_audit.py:168 _boot_and_main_mmu": 1,
+      "tools/display_calibration/consumer_replay.py:34 __init__": 97
+    },
+    "native_c_exception_address_and_stack_available": false,
+    "native_c_root_cause_proven": false,
+    "observed_stage": "Host RAM mapping before writing the CP image and before emulated instruction execution.",
+    "raw_stderr_preserved": true,
+    "replay": 97,
+    "zero_diagnostic_run": false
+  }
+}

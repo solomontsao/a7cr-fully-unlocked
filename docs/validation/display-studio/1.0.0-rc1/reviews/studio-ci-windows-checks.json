@@ -1,0 +1,113 @@
+{
+  "gui_stderr": {
+    "installer/installed-frozen/frozen-self-test.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "installer/installed-native/frozen-native-self-test.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package/frozen/frozen-self-test.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package/native/frozen-native-self-test.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "local_windows_execution": false,
+  "native_installation_executed_by": "GitHub Actions windows-2022 job 152686841636",
+  "no_unicorn_capstone_payload_files": true,
+  "portable": {
+    "bytes": 59711598,
+    "sha256": "6499eb6c56ecb3e645f903a55d4fc4bcfd31af4e89da4d57fef4b1f96a4364af"
+  },
+  "portable_pe_files_independently_parsed": 131,
+  "portable_pe_machine": "AMD64 (0x8664)",
+  "screenshots": {
+    "macos-validation/package/frozen/中文 self-test output/gui.png": {
+      "dimensions": [
+        1024,
+        740
+      ],
+      "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+      "sha256": "a1292a29903f6f3639e921ac51ca963bbb6f59be29a97b39c2371bf35fed3b1f",
+      "visually_reviewed": true
+    },
+    "macos-validation/package/native/中文 native output/gui-native.png": {
+      "dimensions": [
+        1024,
+        740
+      ],
+      "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+      "sha256": "df87868cdeacaefd496b99736e0c69c474bbdffee602e6f9bb9e3d261ef61783",
+      "visually_reviewed": true
+    },
+    "windows-validation/installer/installed-frozen/中文 self-test output/gui.png": {
+      "dimensions": [
+        1028,
+        749
+      ],
+      "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+      "sha256": "5de0ace6bd982c8548e00e69b7749db2fe1c010f578b97a705f8b4634b6de8dc",
+      "visually_reviewed": true
+    },
+    "windows-validation/installer/installed-native/中文 native output/gui-native.png": {
+      "dimensions": [
+        1028,
+        749
+      ],
+      "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+      "sha256": "4dce77406fb330f487d3262c0b1c4fc47c9015b45da85709fe4ed8dea2b39466",
+      "visually_reviewed": true
+    },
+    "windows-validation/package/frozen/中文 self-test output/gui.png": {
+      "dimensions": [
+        1028,
+        749
+      ],
+      "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+      "sha256": "5de0ace6bd982c8548e00e69b7749db2fe1c010f578b97a705f8b4634b6de8dc",
+      "visually_reviewed": true
+    },
+    "windows-validation/package/native/中文 native output/gui-native.png": {
+      "dimensions": [
+        1028,
+        749
+      ],
+      "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+      "sha256": "fb4e7400d6ce2253c95934237b24c5a641e769b66d574386f3e1df2461e84c5b",
+      "visually_reviewed": true
+    }
+  },
+  "setup": {
+    "bytes": 43507112,
+    "pe_machine": "0x14c",
+    "sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+  },
+  "source_and_research_junit": {
+    "consumer-audit.xml": {
+      "case_count": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unique_identities_equal_across_os": true
+    },
+    "consumer-replay.xml": {
+      "case_count": 62,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unique_identities_equal_across_os": true
+    },
+    "pytest.xml": {
+      "case_count": 220,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unique_identities_equal_across_os": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "app_manifest_byte_exact": true,
+  "app_manifest_entries": 402,
+  "architectures": [
+    "arm64"
+  ],
+  "camera_io": false,
+  "dmg": {
+    "bytes": 43367371,
+    "sha256": "ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02"
+  },
+  "dmg_readonly_mount_verified": true,
+  "forbidden_research_modules": [],
+  "hardware_acceptance": "pending",
+  "macho_files_reinspected": 121,
+  "minimum_macos": "15.0",
+  "minimum_macos_counts": {
+    "11.0": 73,
+    "13.0": 27,
+    "14.0": 13,
+    "15.0": 8
+  },
+  "notice_sha256": {
+    "NOTICE.md": "37a8b13cd7505b16e1cb6899ad60c5a4c8d3d626fe0186128192ee99f51f8af7",
+    "PySide6-LICENSES.txt": "b73e7b2a2d6e864c0340a0e6509e0bfd59d43f0c29cf26084f4d81d70c550911",
+    "PySide6-THIRD-PARTY-ATTRIBUTIONS.json": "a9e651767821520e7c78dcf6dc724ddb474b6f38ba0b5bcf30a3777e130903d5",
+    "PySide6-THIRD-PARTY-LICENSES.txt": "2f48f172089cab9fd92a1681c012fdf1244eb6a65c6ee748ed7a235d3faa66b6",
+    "Python-3.12-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+    "Qt6-LICENSES.txt": "3a8d1d82935b4bd55605c0570060dcb8a6bedc5b918bab1e9378a7ef2884f1ae",
+    "Qt6-SOURCES.json": "3b200521ccf373ecc226152755b4228db105646fc82f56fe6cd8feec1196eba7",
+    "Qt6-THIRD-PARTY-ATTRIBUTIONS.json": "b9d1465fb13111e8be8c064e3cd75ddae386b2cc4c373a6ccaeb5c6dd6764d9d",
+    "Qt6-THIRD-PARTY-LICENSES.txt": "6ad5e532f9ad0ca4414de1be8a724b3643bf82c4b0fc1f834abb81e86de923ec",
+    "WHEEL-PROVENANCE.json": "9a617a2e8a7a3e92fb11d86e7b1c2d53f0006ca76ef0e79c028134cec898aa92"
+  },
+  "notices_equal_source_archive": true,
+  "pyside_version": "6.10.2",
+  "pyz_modules": 473,
+  "qt_version": "6.10.2",
+  "shiboken_version": "6.10.2",
+  "signature_verified": true
+}

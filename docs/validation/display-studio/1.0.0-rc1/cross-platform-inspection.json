@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+  "build_run_id": 49585116285,
+  "source_files": 110,
+  "source_identical": true,
+  "native_inputs_identical": true,
+  "native_candidate_and_restore_identical": true,
+  "project_identical": true,
+  "patch_colors_identical": true,
+  "measurements_equivalent": true,
+  "camera_io": false,
+  "hardware_acceptance": "pending"
+}

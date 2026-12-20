@@ -1,0 +1,313 @@
+{
+  "acceptance_scope": "Exact macOS and Windows offline desktop research prerelease artifacts, including local CP candidate export and byte-exact local file restoration. This review does not approve camera deployment or physical calibration.",
+  "actual_camera_accuracy_verified": false,
+  "artifact_byte_checks": {
+    "macos": {
+      "independent_publication_inspection_passed": true,
+      "outer_members_match_extracted_bytes": true,
+      "python": "3.12.10",
+      "qt_distribution_version": "6.10.2",
+      "raw_zip": {
+        "bytes": 88687208,
+        "sha256": "190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946"
+      },
+      "source_files": 110,
+      "validation_members_match_extracted_bytes": 140
+    },
+    "windows": {
+      "independent_publication_inspection_passed": true,
+      "outer_members_match_extracted_bytes": true,
+      "python": "3.12.10",
+      "qt_distribution_version": "6.10.2",
+      "raw_zip": {
+        "bytes": 165828959,
+        "sha256": "2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff"
+      },
+      "source_files": 110,
+      "validation_members_match_extracted_bytes": 223
+    }
+  },
+  "artifacts": {
+    "macos": {
+      "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946",
+      "id": 16902269302,
+      "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+    },
+    "windows": {
+      "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff",
+      "id": 16900314844,
+      "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+    }
+  },
+  "build_run_id": 49585116285,
+  "camera_body_write_implemented": false,
+  "camera_io": false,
+  "cross_platform": {
+    "measurement_recomputation_within_fixed_tolerance": true,
+    "measurements_byte_identical": false,
+    "native_candidate_and_restoration_identical": true,
+    "native_inputs_identical": true,
+    "patch_colors_identical": true,
+    "project_identical": true,
+    "source_identical": true
+  },
+  "evidence_sha256": {
+    "review-context.json": "dea173a6f51dfae13ef4db3236a00a21ed95a6825d5bceebcb54b18403869ee2",
+    "reviews/studio-artifact-checks.json": "62016f910442863ff339f742d87f1427e8947cd07fab0f93796354658b3a0b2e",
+    "reviews/studio-ci-macos-checks.json": "50e0e4e3b1970596872bbe83eb1a4eb663a8dc4abdc00a5d83e7adb59bce6134",
+    "reviews/studio-ci-windows-checks.json": "10751059d36bca52bf33c7d40b849cc9cd9ec8366cffd7e3cfc04a1b24f43638",
+    "runtime-review-work/windows-actual-pyz.json": "0eb49cc1e29367910468fefc01e3868415a6948f52e2ded3a3a1209d9b2523be"
+  },
+  "frozen_gui": {
+    "macos": {
+      "frozen": true,
+      "native_checks": 12,
+      "ordinary_checks": 13,
+      "qt_platform": "cocoa",
+      "qt_version": "6.10.2"
+    },
+    "screenshots": {
+      "macos-validation/package/frozen/中文 self-test output/gui.png": {
+        "dimensions": [
+          1024,
+          740
+        ],
+        "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+        "sha256": "a1292a29903f6f3639e921ac51ca963bbb6f59be29a97b39c2371bf35fed3b1f",
+        "visually_reviewed": true
+      },
+      "macos-validation/package/native/中文 native output/gui-native.png": {
+        "dimensions": [
+          1024,
+          740
+        ],
+        "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+        "sha256": "df87868cdeacaefd496b99736e0c69c474bbdffee602e6f9bb9e3d261ef61783",
+        "visually_reviewed": true
+      },
+      "windows-validation/installer/installed-frozen/中文 self-test output/gui.png": {
+        "dimensions": [
+          1028,
+          749
+        ],
+        "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+        "sha256": "5de0ace6bd982c8548e00e69b7749db2fe1c010f578b97a705f8b4634b6de8dc",
+        "visually_reviewed": true
+      },
+      "windows-validation/installer/installed-native/中文 native output/gui-native.png": {
+        "dimensions": [
+          1028,
+          749
+        ],
+        "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+        "sha256": "4dce77406fb330f487d3262c0b1c4fc47c9015b45da85709fe4ed8dea2b39466",
+        "visually_reviewed": true
+      },
+      "windows-validation/package/frozen/中文 self-test output/gui.png": {
+        "dimensions": [
+          1028,
+          749
+        ],
+        "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+        "sha256": "5de0ace6bd982c8548e00e69b7749db2fe1c010f578b97a705f8b4634b6de8dc",
+        "visually_reviewed": true
+      },
+      "windows-validation/package/native/中文 native output/gui-native.png": {
+        "dimensions": [
+          1028,
+          749
+        ],
+        "observation": "Offline and pending-hardware scope is visible; content fits the horizontal viewport; remaining vertical content uses the visible scrollbar.",
+        "sha256": "fb4e7400d6ce2253c95934237b24c5a641e769b66d574386f3e1df2461e84c5b",
+        "visually_reviewed": true
+      }
+    },
+    "windows_installed": {
+      "frozen": true,
+      "native_checks": 12,
+      "ordinary_checks": 13,
+      "qt_platform": "windows",
+      "qt_version": "6.10.2"
+    },
+    "windows_portable": {
+      "frozen": true,
+      "native_checks": 12,
+      "ordinary_checks": 13,
+      "qt_platform": "windows",
+      "qt_version": "6.10.2"
+    }
+  },
+  "hardware_acceptance": "pending",
+  "limitations": [
+    "Hardware acceptance remains pending. No camera was connected or written during this review; no physical rear-LCD accuracy, EVF/HDMI isolation or all-mode behavior is established.",
+    "The accepted application creates a local research CP module and restoration record. It does not create an installable DAT or provide an in-app camera write path.",
+    "Windows consumer research stderr retains 98 access-violation diagnostic blocks (audit 1, replay 97), while both processes returned 0 and their complete JUnit groups have no failures. This is not a zero-diagnostic claim and this review does not claim the host emulator issue is resolved.",
+    "Unicorn and Capstone runtime modules/libraries are absent from the frozen application. Source distribution includes research code; routing retains a delayed research-only Unicorn import, which is not used by the application candidate/export/restore workflow.",
+    "Windows installation and uninstallation were executed on the recorded native CI runner. This reviewer inspected artifact-bound evidence and actual bytes on macOS, without a separate local Windows run.",
+    "Cross-platform measurement JSON bytes differ. Their exact project context and independently recomputed numerical values pass the fixed tolerance; native candidate, restoration, source, inputs and project identities match across platforms.",
+    "macOS App has an ad-hoc signature and no Apple notarization. Windows application and installer are not Authenticode signed.",
+    "Previously checked local Python 3.12.15 builds are supplementary only. This approval is bound exclusively to the two CI artifacts using Python 3.12.10."
+  ],
+  "macos_actual_ci_dmg_inspection": {
+    "app_manifest_byte_exact": true,
+    "app_manifest_entries": 402,
+    "architectures": [
+      "arm64"
+    ],
+    "camera_io": false,
+    "dmg": {
+      "bytes": 43367371,
+      "sha256": "ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02"
+    },
+    "dmg_readonly_mount_verified": true,
+    "forbidden_research_modules": [],
+    "hardware_acceptance": "pending",
+    "macho_files_reinspected": 121,
+    "minimum_macos": "15.0",
+    "minimum_macos_counts": {
+      "11.0": 73,
+      "13.0": 27,
+      "14.0": 13,
+      "15.0": 8
+    },
+    "notice_sha256": {
+      "NOTICE.md": "37a8b13cd7505b16e1cb6899ad60c5a4c8d3d626fe0186128192ee99f51f8af7",
+      "PySide6-LICENSES.txt": "b73e7b2a2d6e864c0340a0e6509e0bfd59d43f0c29cf26084f4d81d70c550911",
+      "PySide6-THIRD-PARTY-ATTRIBUTIONS.json": "a9e651767821520e7c78dcf6dc724ddb474b6f38ba0b5bcf30a3777e130903d5",
+      "PySide6-THIRD-PARTY-LICENSES.txt": "2f48f172089cab9fd92a1681c012fdf1244eb6a65c6ee748ed7a235d3faa66b6",
+      "Python-3.12-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "Qt6-LICENSES.txt": "3a8d1d82935b4bd55605c0570060dcb8a6bedc5b918bab1e9378a7ef2884f1ae",
+      "Qt6-SOURCES.json": "3b200521ccf373ecc226152755b4228db105646fc82f56fe6cd8feec1196eba7",
+      "Qt6-THIRD-PARTY-ATTRIBUTIONS.json": "b9d1465fb13111e8be8c064e3cd75ddae386b2cc4c373a6ccaeb5c6dd6764d9d",
+      "Qt6-THIRD-PARTY-LICENSES.txt": "6ad5e532f9ad0ca4414de1be8a724b3643bf82c4b0fc1f834abb81e86de923ec",
+      "WHEEL-PROVENANCE.json": "9a617a2e8a7a3e92fb11d86e7b1c2d53f0006ca76ef0e79c028134cec898aa92"
+    },
+    "notices_equal_source_archive": true,
+    "pyside_version": "6.10.2",
+    "pyz_modules": 473,
+    "qt_version": "6.10.2",
+    "shiboken_version": "6.10.2",
+    "signature_verified": true
+  },
+  "ok": true,
+  "remote_identity": {
+    "checked_with": "GitHub connector workflow-runs, jobs and artifacts tools",
+    "commit_run_and_both_artifact_digests_verified": true,
+    "jobs": {
+      "macos": {
+        "conclusion": "success",
+        "id": 152686841003,
+        "runner": "macos-15"
+      },
+      "windows": {
+        "conclusion": "success",
+        "id": 152686841636,
+        "runner": "windows-2022"
+      }
+    },
+    "run_conclusion": "success",
+    "workflow": ".github/workflows/display-studio.yml"
+  },
+  "research_host_diagnostics": {
+    "consumer-audit": {
+      "access_violation_diagnostic_count": 1,
+      "process_exit_code": 0,
+      "scope": "Windows host Unicorn research replay, outside packaged application workflows",
+      "stderr_bytes": 4160,
+      "stderr_sha256": "9fdeb0e2c07d2c84d665a8e7811b70c1b06deb87c3546eeb4805219c63868253"
+    },
+    "consumer-replay": {
+      "access_violation_diagnostic_count": 97,
+      "process_exit_code": 0,
+      "scope": "Windows host Unicorn research replay, outside packaged application workflows",
+      "stderr_bytes": 407218,
+      "stderr_sha256": "568297741d11678e23ec6ba13504488bb1b4399c84b85d765a9c5ce8d50de310"
+    }
+  },
+  "reviewer": "studio_270_audit",
+  "schema": "a7cr-display-studio-independent-review-v1",
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+  "test_evidence": {
+    "consumer-audit.xml": {
+      "case_count": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unique_identities_equal_across_os": true
+    },
+    "consumer-replay.xml": {
+      "case_count": 62,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unique_identities_equal_across_os": true
+    },
+    "pytest.xml": {
+      "case_count": 220,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "unique_identities_equal_across_os": true
+    }
+  },
+  "windows_actual_payload_inspection": {
+    "gui_stderr": {
+      "installer/installed-frozen/frozen-self-test.stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "installer/installed-native/frozen-native-self-test.stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "package/frozen/frozen-self-test.stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "package/native/frozen-native-self-test.stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "local_windows_execution": false,
+    "native_installation_executed_by": "GitHub Actions windows-2022 job 152686841636",
+    "no_unicorn_capstone_payload_files": true,
+    "portable": {
+      "bytes": 59711598,
+      "sha256": "6499eb6c56ecb3e645f903a55d4fc4bcfd31af4e89da4d57fef4b1f96a4364af"
+    },
+    "portable_pe_files_independently_parsed": 131,
+    "portable_pe_machine": "AMD64 (0x8664)",
+    "setup": {
+      "bytes": 43507112,
+      "pe_machine": "0x14c",
+      "sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+    }
+  },
+  "windows_installer_evidence": {
+    "actual_uninstaller_process_waited": true,
+    "existing_destination_rejected": true,
+    "existing_installation_records_preserved": true,
+    "installed_file_count": 311,
+    "installed_payload_byte_exact": true,
+    "registered_installation_elsewhere_rejected": true,
+    "registry_and_shortcuts_removed": true,
+    "review_method": "Inspected native Windows CI evidence and its exact Setup and portable bytes; did not execute Windows installation locally.",
+    "tested_installer": {
+      "bytes": 43507112,
+      "sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+    },
+    "uninstaller_sha256": "8d0ae0811f2f905908d90f3fe82e063898432164c5ba2e75167119857ace34b6",
+    "user_file_preserved": true
+  },
+  "windows_pyz_cross_review": {
+    "actual_executable_bytes": 5120270,
+    "actual_executable_sha256": "f620a4e3303c48e5f64ab8a9a6c252996e46c81ab768ff6b4fd4e3a72831ea63",
+    "evidence": "runtime-review-work/windows-actual-pyz.json",
+    "evidence_sha256": "0eb49cc1e29367910468fefc01e3868415a6948f52e2ded3a3a1209d9b2523be",
+    "executable_bytes_rebound_by_this_reviewer": true,
+    "forbidden_research_modules": [],
+    "pyz_module_count": 470,
+    "reviewed_by": "runtime_270_audit"
+  }
+}

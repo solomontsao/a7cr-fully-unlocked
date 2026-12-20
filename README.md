@@ -10,6 +10,8 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **这是研究预发布，机身安装、全模式效果及恢复验收待连接相机完成。** 原始 A7CR 指令证据区分逻辑后屏与 EVF，消费者保留原生动态通道映射及原始显示基线。App 输出的是 CP 研究文件，不是可直接升级的 DAT；参数固定在每次候选中，没有机内实时菜单、签名或相机刷写功能。软件回放、实际打包 App 和[原始证据](research/display-calibration/README.md)分别记录范围；电脑 sRGB 预览不等于实测 A7CR 面板模型。
 
+[双平台软件验收与三份审阅](docs/validation/display-studio/1.0.0-rc1/README.md)记录实际安装包、完整文件恢复和跨平台数值结果，以及 Windows 构建侧模拟器的 98 条未完成 C 层归因的诊断。实际 App 不包含该模拟器。机身写入未接入，2.01 与其他未核对版本不因版本号较大而自动兼容；所缺的接口依据见[官方接口核查](docs/validation/display-studio/1.0.0-rc1/OFFICIAL-WRITE-INTERFACE.zh-CN.md)。
+
 ## 2.70：完整原生配方与残差 LUT
 
 **[2.70 固件与 SD 配套文件](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [连接后的验收计划](docs/FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)

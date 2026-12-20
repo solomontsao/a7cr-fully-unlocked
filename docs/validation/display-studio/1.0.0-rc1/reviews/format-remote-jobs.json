@@ -1,0 +1,261 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 152686841003,
+      "run_id": 49585116285,
+      "workflow_name": "Display Studio native build",
+      "head_branch": "feat/a7cr-display-studio",
+      "run_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/runs/49585116285",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVOaK4M8AAAAjjNhMqw",
+      "head_sha": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/jobs/152686841003",
+      "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49585116285/job/152686841003",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T16:07:59Z",
+      "started_at": "2026-12-15T16:13:02Z",
+      "completed_at": "2026-12-15T16:16:00Z",
+      "name": "macos",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T16:13:02Z",
+          "completed_at": "2026-12-15T16:13:03Z"
+        },
+        {
+          "name": "Preserve exact source bytes on checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T16:13:03Z",
+          "completed_at": "2026-12-15T16:13:03Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T16:13:03Z",
+          "completed_at": "2026-12-15T16:13:07Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T16:13:07Z",
+          "completed_at": "2026-12-15T16:13:07Z"
+        },
+        {
+          "name": "Install locked native build dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T16:13:07Z",
+          "completed_at": "2026-12-15T16:13:30Z"
+        },
+        {
+          "name": "Verify public firmware and prepare read-only native test inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T16:13:30Z",
+          "completed_at": "2026-12-15T16:14:15Z"
+        },
+        {
+          "name": "Build and verify actual App and DMG",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T16:14:15Z",
+          "completed_at": "2026-12-15T16:15:52Z"
+        },
+        {
+          "name": "Preserve diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T16:15:52Z",
+          "completed_at": "2026-12-15T16:15:55Z"
+        },
+        {
+          "name": "Retain reviewed distribution candidates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T16:15:55Z",
+          "completed_at": "2026-12-15T16:15:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T16:15:57Z",
+          "completed_at": "2026-12-15T16:15:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T16:15:57Z",
+          "completed_at": "2026-12-15T16:15:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T16:15:58Z",
+          "completed_at": "2026-12-15T16:15:59Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/check-runs/152686841003",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1000000156,
+      "runner_name": "GitHub Actions 1000000156",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 152686841636,
+      "run_id": 49585116285,
+      "workflow_name": "Display Studio native build",
+      "head_branch": "feat/a7cr-display-studio",
+      "run_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/runs/49585116285",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVOaK4M8AAAAjjNhPJA",
+      "head_sha": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/actions/jobs/152686841636",
+      "html_url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/49585116285/job/152686841636",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T16:07:59Z",
+      "started_at": "2026-12-15T16:08:01Z",
+      "completed_at": "2026-12-15T16:14:50Z",
+      "name": "windows",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T16:08:02Z",
+          "completed_at": "2026-12-15T16:08:04Z"
+        },
+        {
+          "name": "Preserve exact source bytes on checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T16:08:04Z",
+          "completed_at": "2026-12-15T16:08:06Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T16:08:06Z",
+          "completed_at": "2026-12-15T16:08:16Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T16:08:16Z",
+          "completed_at": "2026-12-15T16:08:17Z"
+        },
+        {
+          "name": "Install locked native build dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T16:08:17Z",
+          "completed_at": "2026-12-15T16:09:19Z"
+        },
+        {
+          "name": "Verify public firmware and prepare read-only native test inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T16:09:19Z",
+          "completed_at": "2026-12-15T16:09:50Z"
+        },
+        {
+          "name": "Fetch hash-pinned NSIS compiler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T16:09:50Z",
+          "completed_at": "2026-12-15T16:09:52Z"
+        },
+        {
+          "name": "Build and verify actual EXE, portable ZIP, installer and uninstaller",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T16:09:52Z",
+          "completed_at": "2026-12-15T16:14:40Z"
+        },
+        {
+          "name": "Preserve diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T16:14:40Z",
+          "completed_at": "2026-12-15T16:14:44Z"
+        },
+        {
+          "name": "Retain reviewed distribution candidates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T16:14:44Z",
+          "completed_at": "2026-12-15T16:14:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T16:14:46Z",
+          "completed_at": "2026-12-15T16:14:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-15T16:14:46Z",
+          "completed_at": "2026-12-15T16:14:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-15T16:14:48Z",
+          "completed_at": "2026-12-15T16:14:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/solomontsao/a7cr-fully-unlocked/check-runs/152686841636",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000000154,
+      "runner_name": "GitHub Actions 1000000154",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

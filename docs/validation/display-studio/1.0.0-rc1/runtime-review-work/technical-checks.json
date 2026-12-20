@@ -1,0 +1,186 @@
+{
+  "schema": "a7cr-display-runtime-final-review/1",
+  "reviewer": "runtime_270_audit",
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+  "build_run_id": 49585116285,
+  "artifacts": {
+    "macos": {
+      "id": 16902269302,
+      "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946"
+    },
+    "windows": {
+      "id": 16900314844,
+      "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff"
+    }
+  },
+  "ok": false,
+  "camera_io": false,
+  "hardware_acceptance": "pending",
+  "camera_body_write_implemented": false,
+  "platforms": {
+    "macos": {
+      "artifact_sha256": "190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946",
+      "artifact_bytes": 88687208,
+      "distribution_members": 6,
+      "validation_members": 140,
+      "source_members": 110,
+      "source_git_blobs_exact": true,
+      "ci_tests": {
+        "source": {
+          "tests": 220,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "9ab1a819ff0d342b0eaf972d6c08bf63c1e11346270b545f978905298339b95b",
+          "cases_sha256": "423a5551e730a2ebfb98debdc2e7d084ac208930455ad56692379e27caf7569a"
+        },
+        "audit": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "5667fbc1f9013b8478b6d440971e837976c808e237247f84c3acf74518808ed0",
+          "cases_sha256": "f3f542543440dd4dfb45952b7c57d7cdedb26b685e8d15b886150601390d3f80"
+        },
+        "replay": {
+          "tests": 62,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "ad513a3ccb29231d64b89f3e74ae98ce8a43f8b4248506b76398ccb23e5fad4c",
+          "cases_sha256": "1a482b28c85933590e1735f8f9826d09bc3744828376fc2f471184776c166c2a"
+        }
+      },
+      "native_gui_evidence": [
+        {
+          "prefix": "package/native/中文 native output/",
+          "real_qt_platform": "cocoa",
+          "checks": 12,
+          "high_precision_parameters_preserved": true,
+          "candidate_sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1",
+          "full_restore_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "independent_patch_reconstruction_byte_exact": true
+        }
+      ],
+      "tested_package": {
+        "name": "A7CR-Display-Studio-1.0.0-rc1-macOS-arm64.dmg",
+        "bytes": 43367371,
+        "sha256": "ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02"
+      },
+      "host_binary_count": 121,
+      "input_cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "input_ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "archive_and_extracted_evidence_bytes_equal": true
+    },
+    "windows": {
+      "artifact_sha256": "2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff",
+      "artifact_bytes": 165828959,
+      "distribution_members": 7,
+      "validation_members": 223,
+      "source_members": 110,
+      "source_git_blobs_exact": true,
+      "ci_tests": {
+        "source": {
+          "tests": 220,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "a66605b22f1b8cdfa572b80d0c5accf8305685ca6aad0957945941ac54bf8bcc",
+          "cases_sha256": "423a5551e730a2ebfb98debdc2e7d084ac208930455ad56692379e27caf7569a"
+        },
+        "audit": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "8b897b5b79b705fd5e709805d9725f5309974037ed0dcefb0bcffa128a2f7e76",
+          "cases_sha256": "f3f542543440dd4dfb45952b7c57d7cdedb26b685e8d15b886150601390d3f80"
+        },
+        "replay": {
+          "tests": 62,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "283de84f7ce0b4b9ad556e24b35c896482382b9e61fd742cc5c7dbd3a7813387",
+          "cases_sha256": "1a482b28c85933590e1735f8f9826d09bc3744828376fc2f471184776c166c2a"
+        }
+      },
+      "native_gui_evidence": [
+        {
+          "prefix": "package/native/中文 native output/",
+          "real_qt_platform": "windows",
+          "checks": 12,
+          "high_precision_parameters_preserved": true,
+          "candidate_sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1",
+          "full_restore_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "independent_patch_reconstruction_byte_exact": true
+        },
+        {
+          "prefix": "installer/installed-native/中文 native output/",
+          "real_qt_platform": "windows",
+          "checks": 12,
+          "high_precision_parameters_preserved": true,
+          "candidate_sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1",
+          "full_restore_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "independent_patch_reconstruction_byte_exact": true
+        }
+      ],
+      "tested_package": {
+        "name": "A7CR-Display-Studio-1.0.0-rc1-Windows-x64-Setup.exe",
+        "bytes": 43507112,
+        "sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+      },
+      "host_binary_count": 131,
+      "input_cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "input_ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "archive_and_extracted_evidence_bytes_equal": true
+    }
+  },
+  "checks": {
+    "cached_github_run_job_and_artifact_metadata_bound": true,
+    "two_platform_sources_and_fixed_firmware_components_byte_exact": true,
+    "fixture_metadata_semantically_equal_with_only_crlf_lf_serialization_difference": true,
+    "all_five_gui_outputs_equal_across_macos_windows_and_installed_windows": true,
+    "candidate_report_and_restore_record_equal_to_independent_archived_source_rebuild": true,
+    "full_cp_restore_independently_reconstructed_and_byte_exact": true,
+    "corrupt_candidate_and_restoration_record_rejected": true,
+    "ci_case_identity_sets_equal_and_pinned_4_audit_62_replay_complete": true,
+    "exact_git_source_file_set_and_all_110_blobs_verified": true,
+    "original_artifacts_unchanged_after_review": true
+  },
+  "limitations": [
+    "Review covers exact archived offline software and CI execution evidence; no camera was connected.",
+    "This application exports a local CP research candidate and local exact restoration; it neither creates an installable DAT nor writes the camera.",
+    "Consumer replay executes original and candidate instructions against simulated registers and modeled hardware boundaries; physical LCD/EVF isolation, frame latch, actual BK4 values and measured panel accuracy remain unverified.",
+    "The archived 2.70 pair is verified here; this is not a compatibility promise for every firmware version >= 2.01.",
+    "Windows executable and installer execution were observed through source-bound CI evidence, not run on this reviewer host.",
+    "This reviewer did not remount the macOS DMG; its executed native package is tied to the final DMG by the CI tested-asset digest and package-copy comparison."
+  ],
+  "candidate_sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1",
+  "restored_cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+  "input_ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+  "fixed_fixture_dat_sha256": "08856b3be93531817a5717fba92518b5d56c7c339c9b6e762a6b608580aa9d0f",
+  "preserved_parameters": {
+    "temperature_mired": 5.125,
+    "tint_duv": 0.0012345,
+    "saturation": 0.987654,
+    "hue_degrees": 1.25,
+    "gamma_relative": 1.05,
+    "contrast": 0.02,
+    "rgb_gain": [
+      0.987654,
+      0.976543,
+      0.965432
+    ]
+  },
+  "review_environment": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "unicorn": "2.1.4",
+    "capstone": "5.0.6",
+    "pytest": "9.2.0"
+  }
+}

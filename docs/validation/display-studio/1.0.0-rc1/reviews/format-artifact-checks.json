@@ -1,0 +1,328 @@
+{
+  "approval_pending_windows_diagnostic_review": true,
+  "artifacts": {
+    "macos": {
+      "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946",
+      "id": 16902269302,
+      "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+    },
+    "windows": {
+      "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff",
+      "id": 16900314844,
+      "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+    }
+  },
+  "build_run_id": 49585116285,
+  "camera_io": false,
+  "checks_complete": true,
+  "cross_platform_source_outputs_and_test_identities_equal": true,
+  "hardware_acceptance": "pending",
+  "method": "Original API-digest-bound ZIPs parsed without executing programs or tests; direct JSON/XML/source/license/image/restoration checks independent of publisher helper",
+  "patch_encoding_difference": "ICC primary-platform header is APPL on macOS and MSFT on Windows, with corresponding profile ID; all other ICC bytes and all 60 complete decoded RGB pixel arrays match; encoded file/manifest SHA need not match",
+  "platforms": {
+    "macos": {
+      "artifact": {
+        "bytes": 88687208,
+        "digest": "sha256:190a7e90a115d9c75cfd86e0b05ca01c415dc90c36e2f4a38f72cbe1e1d69946",
+        "id": 16902269302,
+        "name": "display-studio-macos-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+      },
+      "consumer_audit": {
+        "case_identity_sha256": "730094e4c066906630b87adc553a802dd5fe32ee479b36c57fae1b10b108caa2",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer_audit": 4
+        },
+        "skipped": 0,
+        "tests": 4,
+        "unique": true,
+        "xml_sha256": "5667fbc1f9013b8478b6d440971e837976c808e237247f84c3acf74518808ed0"
+      },
+      "consumer_replay": {
+        "case_identity_sha256": "7883c75b9f280c260fa7eb1494c762ef6e95760f3ac6d7d1a101772117e351c1",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer": 47,
+          "test_display_consumer_controls": 15
+        },
+        "skipped": 0,
+        "tests": 62,
+        "unique": true,
+        "xml_sha256": "ad513a3ccb29231d64b89f3e74ae98ce8a43f8b4248506b76398ccb23e5fad4c"
+      },
+      "dependencies": {
+        "Pillow": "13.0.0",
+        "PySide6-Essentials": "6.10.2",
+        "numpy": "2.5.5",
+        "pyinstaller": "6.22.3",
+        "scipy": "1.18.1",
+        "shiboken6": "6.10.2"
+      },
+      "gui": {
+        "frozen": true,
+        "native_checks": 12,
+        "normal_checks": 13,
+        "platform": "cocoa",
+        "qt_version": "6.10.2"
+      },
+      "licenses": {
+        "all_referenced_license_texts_present": true,
+        "attribution_files_verified": 80,
+        "bundled_notice_bytes_match_source": true,
+        "notice_sha256": "37a8b13cd7505b16e1cb6899ad60c5a4c8d3d626fe0186128192ee99f51f8af7",
+        "qt_sources_sha256": "3b200521ccf373ecc226152755b4228db105646fc82f56fe6cd8feec1196eba7",
+        "source_files_verified": 196,
+        "source_notices": 10,
+        "wheel_provenance_sha256": "9a617a2e8a7a3e92fb11d86e7b1c2d53f0006ca76ef0e79c028134cec898aa92"
+      },
+      "native_binaries": {
+        "architecture": "arm64",
+        "count": 121,
+        "manifest_hashes_verified": true
+      },
+      "native_outputs": {
+        "candidate": {
+          "bytes": 18085024,
+          "sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1"
+        },
+        "project": {
+          "bytes": 758,
+          "sha256": "b3484cdff1519ddf57f90e808fc409e79b728afa7dda474e3a844cf8850c28c4"
+        },
+        "report": {
+          "bytes": 10449,
+          "sha256": "7bc37d41b7a8b2549acec6a14ba35f70442850b05a390152e91ca50fd415c774"
+        },
+        "restoration": {
+          "bytes": 10141,
+          "sha256": "020a3c973b878ff2c5ffa7eaa3058f2e328841ece309a879320782832acaae1f"
+        },
+        "restored": {
+          "bytes": 18085024,
+          "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+        }
+      },
+      "package_binding": {
+        "independently_mounted_by_this_reviewer": false,
+        "native_host_dmg_byte_exact": true,
+        "tested_dmg_sha256": "ddad979fb3a6cbeec0eebc838d2e872f0f9f535285f8dc6cdd30264dcfc8cb02"
+      },
+      "patches": {
+        "decoded_color_and_uniformity_verified": true,
+        "decoded_pixels_identity_sha256": "df1861f3495668ae84d7fceb7b0225c784dc38f28d3d2099a925b9156eee01e5",
+        "icc_platform": "APPL",
+        "icc_profile_sha256": "b14c978c7b45a2afbe2aad9b9e65676d3c51a88e167ced9083a054546f0ee8d3",
+        "icc_without_platform_and_id_sha256": "e4f2ac69cfd379a94907bcfa25f6bab3b74475568a575febfe5d82d3f2d3d947",
+        "images": 60,
+        "manifest_sha256": "ffcc05e70bd6f0fc92b6989c2df598fcbf13e079102b2a852a2a2fa0c29a69fd",
+        "profile_verified": true
+      },
+      "project_sha256": "27ec9044e5b40f4f8f58e39b667e7891ac794fc2f0dc5d9d85a9b450a4eafa5e",
+      "restoration": {
+        "independent_record_application_byte_exact": true,
+        "patch_records": 11,
+        "restored_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+        "source_ap_preserved": true
+      },
+      "source": {
+        "all_remote_git_blobs_match": true,
+        "files": 110,
+        "tree_identity_sha256": "1746e77be295c68cd3702cfcb2cc9e471d212580961873e174aa3524c618b9c7"
+      },
+      "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "stderr": {
+        "consumer-audit.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "consumer-replay.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tests.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests": {
+        "case_identity_sha256": "f40f4cc1fdbaccd6a6809cfd08182ae70dc0503569e4fe359543da456d6a8a71",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_color": 47,
+          "test_display_gui": 30,
+          "test_display_measurements": 14,
+          "test_display_patches": 16,
+          "test_display_project": 11,
+          "test_display_publication": 37,
+          "test_display_runtime": 34,
+          "test_display_runtime_candidate": 27,
+          "test_display_runtime_identity": 4
+        },
+        "skipped": 0,
+        "tests": 220,
+        "unique": true,
+        "xml_sha256": "9ab1a819ff0d342b0eaf972d6c08bf63c1e11346270b545f978905298339b95b"
+      }
+    },
+    "windows": {
+      "artifact": {
+        "bytes": 165828959,
+        "digest": "sha256:2caa47690f11b178dfd914aa0950eb13dcf7e464831b61cfb490995bec92ddff",
+        "id": 16900314844,
+        "name": "display-studio-windows-d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+      },
+      "consumer_audit": {
+        "case_identity_sha256": "730094e4c066906630b87adc553a802dd5fe32ee479b36c57fae1b10b108caa2",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer_audit": 4
+        },
+        "skipped": 0,
+        "tests": 4,
+        "unique": true,
+        "xml_sha256": "8b897b5b79b705fd5e709805d9725f5309974037ed0dcefb0bcffa128a2f7e76"
+      },
+      "consumer_replay": {
+        "case_identity_sha256": "7883c75b9f280c260fa7eb1494c762ef6e95760f3ac6d7d1a101772117e351c1",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_consumer": 47,
+          "test_display_consumer_controls": 15
+        },
+        "skipped": 0,
+        "tests": 62,
+        "unique": true,
+        "xml_sha256": "283de84f7ce0b4b9ad556e24b35c896482382b9e61fd742cc5c7dbd3a7813387"
+      },
+      "dependencies": {
+        "Pillow": "13.0.0",
+        "PySide6-Essentials": "6.10.2",
+        "numpy": "2.5.5",
+        "pyinstaller": "6.22.3",
+        "scipy": "1.18.1",
+        "shiboken6": "6.10.2"
+      },
+      "gui": {
+        "frozen": true,
+        "native_checks": 12,
+        "normal_checks": 13,
+        "platform": "windows",
+        "qt_version": "6.10.2"
+      },
+      "licenses": {
+        "all_referenced_license_texts_present": true,
+        "attribution_files_verified": 80,
+        "bundled_notice_bytes_match_source": true,
+        "notice_sha256": "37a8b13cd7505b16e1cb6899ad60c5a4c8d3d626fe0186128192ee99f51f8af7",
+        "qt_sources_sha256": "3b200521ccf373ecc226152755b4228db105646fc82f56fe6cd8feec1196eba7",
+        "source_files_verified": 196,
+        "source_notices": 10,
+        "wheel_provenance_sha256": "9a617a2e8a7a3e92fb11d86e7b1c2d53f0006ca76ef0e79c028134cec898aa92"
+      },
+      "native_binaries": {
+        "architecture": "AMD64",
+        "count": 131,
+        "manifest_hashes_verified": true
+      },
+      "native_outputs": {
+        "candidate": {
+          "bytes": 18085024,
+          "sha256": "8d14c91c1178e28fe5dfa782a72de17e94c53518cd3d79ef1d9e07fc761dd9a1"
+        },
+        "project": {
+          "bytes": 758,
+          "sha256": "b3484cdff1519ddf57f90e808fc409e79b728afa7dda474e3a844cf8850c28c4"
+        },
+        "report": {
+          "bytes": 10449,
+          "sha256": "7bc37d41b7a8b2549acec6a14ba35f70442850b05a390152e91ca50fd415c774"
+        },
+        "restoration": {
+          "bytes": 10141,
+          "sha256": "020a3c973b878ff2c5ffa7eaa3058f2e328841ece309a879320782832acaae1f"
+        },
+        "restored": {
+          "bytes": 18085024,
+          "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+        }
+      },
+      "package_binding": {
+        "installed_native_outputs_byte_exact": true,
+        "installed_payload_byte_exact": true,
+        "portable_all_bytes_match_manifest": true,
+        "portable_file_count": 311,
+        "tested_setup_sha256": "925683fe7f509dee5b6c7fe3867ac1948f509be629bb594885bddaa2aab55f97"
+      },
+      "patches": {
+        "decoded_color_and_uniformity_verified": true,
+        "decoded_pixels_identity_sha256": "df1861f3495668ae84d7fceb7b0225c784dc38f28d3d2099a925b9156eee01e5",
+        "icc_platform": "MSFT",
+        "icc_profile_sha256": "484e0da73aae8a182665d7c4166010432875d0faff4501f27a84dc897de287a2",
+        "icc_without_platform_and_id_sha256": "e4f2ac69cfd379a94907bcfa25f6bab3b74475568a575febfe5d82d3f2d3d947",
+        "images": 60,
+        "manifest_sha256": "13fc0392c44ae4dd7a2bbc3094e4ffa0ad290a7632fd2976465ce68e3daef76f",
+        "profile_verified": true
+      },
+      "project_sha256": "27ec9044e5b40f4f8f58e39b667e7891ac794fc2f0dc5d9d85a9b450a4eafa5e",
+      "restoration": {
+        "independent_record_application_byte_exact": true,
+        "patch_records": 11,
+        "restored_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+        "source_ap_preserved": true
+      },
+      "source": {
+        "all_remote_git_blobs_match": true,
+        "files": 110,
+        "tree_identity_sha256": "1746e77be295c68cd3702cfcb2cc9e471d212580961873e174aa3524c618b9c7"
+      },
+      "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4",
+      "stderr": {
+        "consumer-audit.stderr.txt": {
+          "access_violation_diagnostics": 1,
+          "bytes": 4160,
+          "sha256": "9fdeb0e2c07d2c84d665a8e7811b70c1b06deb87c3546eeb4805219c63868253"
+        },
+        "consumer-replay.stderr.txt": {
+          "access_violation_diagnostics": 97,
+          "bytes": 407218,
+          "sha256": "568297741d11678e23ec6ba13504488bb1b4399c84b85d765a9c5ce8d50de310"
+        },
+        "tests.stderr.txt": {
+          "access_violation_diagnostics": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests": {
+        "case_identity_sha256": "f40f4cc1fdbaccd6a6809cfd08182ae70dc0503569e4fe359543da456d6a8a71",
+        "errors": 0,
+        "failures": 0,
+        "modules": {
+          "test_display_color": 47,
+          "test_display_gui": 30,
+          "test_display_measurements": 14,
+          "test_display_patches": 16,
+          "test_display_project": 11,
+          "test_display_publication": 37,
+          "test_display_runtime": 34,
+          "test_display_runtime_candidate": 27,
+          "test_display_runtime_identity": 4
+        },
+        "skipped": 0,
+        "tests": 220,
+        "unique": true,
+        "xml_sha256": "a66605b22f1b8cdfa572b80d0c5accf8305685ca6aad0957945941ac54bf8bcc"
+      }
+    }
+  },
+  "schema": "a7cr-display-independent-format-audit/1",
+  "source_commit": "d13b4b43f1bb387e463741797fa1efdc4f8f9fb4"
+}
