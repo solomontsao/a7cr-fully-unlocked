@@ -1,0 +1,56 @@
+{
+  "application": {
+    "code_bytes": 32344,
+    "entries": 15,
+    "observed_worker_stack_bytes": 17480,
+    "paths": 213,
+    "platform_stack_bound": null,
+    "protocol_cases": {
+      "bad-envelope": 14,
+      "bad-frame": 24,
+      "cancel": 4,
+      "complete-offer-refused": 3,
+      "complete-transport": 1,
+      "deadline": 4,
+      "identity-order": 10,
+      "lost-final-ack": 1,
+      "new-generation": 4,
+      "sent-before-consumer-timeout": 1,
+      "unaligned": 5
+    },
+    "saved_same_configuration_bytes": 1160,
+    "sha256": "b200b3677ce524e787912432439ce8ab62088848fee6be51aac20b9640321d34",
+    "spare_bytes": 424,
+    "worker_mapping_bytes": 33812912
+  },
+  "base": "630bee855a68bacd366a7ac44b27c531cbfbd592",
+  "counts": {
+    "sd260_size": 90
+  },
+  "current_cases": 90,
+  "flags": {
+    "actual_traffic_measured": false,
+    "all_video_consumers": false,
+    "complete_cold_boot": false,
+    "dat_built": false,
+    "hardware_acceptance": false,
+    "incident_risk_resolved": false,
+    "independent_isp_ack": false,
+    "installable": false,
+    "platform_ipc": false,
+    "sdk_cancellation_verified": false,
+    "skip_authorized": false
+  },
+  "historical_cases": {
+    "handoff": 565,
+    "platform": 184
+  },
+  "historical_suites_rerun": false,
+  "independent_review": {
+    "acknowledgements": 1536,
+    "counted_as_pytest_cases": false,
+    "frames": 1536,
+    "placements": 128
+  },
+  "schema": "a7cr-routing-offline-1"
+}

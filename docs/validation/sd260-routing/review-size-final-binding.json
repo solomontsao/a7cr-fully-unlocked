@@ -1,0 +1,54 @@
+{
+  "acceptance_file": "../size-final/acceptance.json",
+  "acceptance_sha256": "e48392e30f1627a00e52b4f676e1f328ded21dd1c79f9680ff6ffd3138626c88",
+  "all_four_independent_builds_match_final": true,
+  "implementation_pytest": {
+    "errors": 0,
+    "failures": 0,
+    "independent_xml_validation": true,
+    "rerun_by_reviewer": false,
+    "skipped": 0,
+    "tests": 90
+  },
+  "independent_datagram_replay": {
+    "acknowledgements": 1536,
+    "added_to_pytest_count": false,
+    "frames": 1536,
+    "placements": 128
+  },
+  "installable": false,
+  "junit_file": "../size.xml",
+  "junit_sha256": "180dde9dac2a1913bb0782a96761bcc5300c3ed4f255090f9698fba9359a6d7f",
+  "observed_worker_stack_written_bytes": 17480,
+  "platform_service_stack_bound": null,
+  "schema": 1,
+  "source_freeze_file": "../size-final/source-freeze.json",
+  "source_freeze_sha256": "5135485b2d8dd0fad0043825637050d4fee37e22133721e568cdf91fbd5d9dd3",
+  "verified_current_source_sha256": {
+    "created_files": {
+      "tests/sd260_size_support.py": "fb8de6f1ed3084017745f871b433c2caafb867e261c7a546d5cefdfcd1753441",
+      "tests/test_sd260_size.py": "209cb603dad842d7ac0354df1bd6c570a28a9787f3d8fcde4ad7f2c31943e8a2",
+      "tools/native_recipe/colour_transport_compact.py": "21a92ab7652fced43e773fb5f1693d3046057f01c86635bb48eb2ecb94b616e8",
+      "tools/sd_lut/runtime/sd260_size.py": "a35744dcbcfb7f66d793f332e459254e892821232504759f57e6d2904392a3ee"
+    },
+    "original_sources_unchanged": {
+      "tools/native_recipe/colour_handoff.c": "3a729dbe4c9996b66b2f6a6cf2df78519d108269b3f28721bb03506299cdf603",
+      "tools/native_recipe/colour_handoff.h": "350d4b77b5ecb5d1e5d432ba05484a61d8098c068d69724c0d929b109f28fec9",
+      "tools/native_recipe/colour_transport.c": "d151c441dfad6cc098faef6e3f213ae0b65cb6ba9f2f6785395d52f871a26a0c",
+      "tools/native_recipe/colour_transport.h": "88176eab2fc513995074ffea68ba413471aa86c1f02509e92f9ccaf2088e1e55",
+      "tools/sd_lut/runtime/languages.c": "92462ff51c41db4fb654dcbfc83b5f08e041a88af9e46c50c996b9fb53a560bc",
+      "tools/sd_lut/runtime/link.ld": "4aa16616f8d69feaf0e295207bbbfdb13d66e63c3040f81e5eed1cba9b6304bb",
+      "tools/sd_lut/runtime/sd260_compact.c": "492cd814925f432601d7da0ecea937cde1356924625f13ad69107eb09927dc15",
+      "tools/sd_lut/runtime/sd260_compact.py": "f2cbb0febc9485e4138653d1df3a6fc3c08dbd8a0516ecc4e2e100ed4f0da8fe",
+      "tools/sd_lut/runtime/sd260_guard.c": "30093ab4a9c7ff41d6f811b2b34eebd8b5ec1e7531603f32c13d661a969a45c1",
+      "tools/sd_lut/runtime/sd260_guard.h": "58843b70d34f57e2e1e7118398b7f70c83bc69b625b0934e73b41b3ff8f8b4c5",
+      "tools/sd_lut/runtime/sd260_guard.py": "7d19abaa1c85ff6328710a44b6791f6f04c9ac3da1057e7faae92ba44d5bc245",
+      "tools/sd_lut/runtime/sync_core.c": "16b540e281e6be8c56401f94cfa5d2d8fa1a08d0910f2974f25482b1ad5c188c",
+      "tools/sd_lut/runtime/sync_factory.c": "556c21d58a695eb4667e65da51fd5e9fdbc20a492c0ead8532b75dca4b7e9ecd",
+      "tools/sd_lut/runtime/sync_native.c": "b5a23e102815599520428f09a6368ad6644145714d451bb82cad979a58a8ec95",
+      "tools/sd_lut/runtime/sync_native_pack.c": "8c115748f32a3dc894d827a813c8ff36facf0cc7a8c9de26f61983595a3891a7",
+      "tools/sd_lut/runtime/sync_worker.c": "0fc51b2715743b834f97dadc8c3b9380522976707aa80bf8a1ae720454e9eec4"
+    }
+  },
+  "worker_mmap_requested_bytes": 33812912
+}

@@ -1,0 +1,80 @@
+{
+  "builds": [
+    {
+      "accepted_application_artifact": false,
+      "all_15_entries_retained": true,
+      "code_bytes": 37696,
+      "code_sha256": "a9ef6d7b9ef7556ce391090c4f620720af84be838f4dea0bbc4c1eb9638bf01a",
+      "direct_datagram_byte_accesses": {
+        "ct_in": 33,
+        "ct_out": 33
+      },
+      "functional_tests_run": false,
+      "independent_elf_validation": true,
+      "margin": -4928,
+      "only_code_allocated": true,
+      "strict_align": "whole-component",
+      "variant": "strict-whole-component-plain"
+    },
+    {
+      "accepted_application_artifact": false,
+      "all_15_entries_retained": true,
+      "code_bytes": 32696,
+      "code_sha256": "60e9b6d329c493c2e092aa64d9f007bc101d67e90612dd5d435a9e26efdf84ec",
+      "direct_datagram_byte_accesses": {
+        "ct_in": 33,
+        "ct_out": 33
+      },
+      "functional_tests_run": false,
+      "independent_elf_validation": true,
+      "margin": 72,
+      "only_code_allocated": true,
+      "strict_align": "transport-only",
+      "variant": "strict-transport-only-plain"
+    },
+    {
+      "accepted_application_artifact": false,
+      "all_15_entries_retained": true,
+      "code_bytes": 40140,
+      "code_sha256": "1fbe5546709ae52751a2c35b318664f6fea56fc9c6c19e744c6cfa297587636f",
+      "direct_datagram_byte_accesses": {
+        "ct_in": 33,
+        "ct_out": 33
+      },
+      "functional_tests_run": false,
+      "independent_elf_validation": true,
+      "margin": -7372,
+      "only_code_allocated": true,
+      "strict_align": "whole-component",
+      "variant": "strict-whole-component-lto"
+    },
+    {
+      "accepted_application_artifact": false,
+      "all_15_entries_retained": true,
+      "code_bytes": 32956,
+      "code_sha256": "6c8d1b71b2eebdf225a6370b84a0cabd8f786390e155ac60ddedf6f1b1a94461",
+      "direct_datagram_byte_accesses": {
+        "ct_in": 33,
+        "ct_out": 33
+      },
+      "functional_tests_run": false,
+      "independent_elf_validation": true,
+      "margin": -188,
+      "only_code_allocated": true,
+      "strict_align": "transport-only",
+      "variant": "strict-transport-only-lto"
+    }
+  ],
+  "existing_frozen_acceptance_changed": false,
+  "hardware_alignment_configuration_verified": false,
+  "installable": false,
+  "schema": 1,
+  "source_hashes": {
+    "tests/sd260_size_support.py": "fb8de6f1ed3084017745f871b433c2caafb867e261c7a546d5cefdfcd1753441",
+    "tests/test_sd260_size.py": "209cb603dad842d7ac0354df1bd6c570a28a9787f3d8fcde4ad7f2c31943e8a2",
+    "tools/native_recipe/colour_transport_compact.py": "21a92ab7652fced43e773fb5f1693d3046057f01c86635bb48eb2ecb94b616e8",
+    "tools/sd_lut/runtime/sd260_size.py": "a35744dcbcfb7f66d793f332e459254e892821232504759f57e6d2904392a3ee"
+  },
+  "source_report": "../size-alignment/strict-align-review.json",
+  "source_report_sha256": "09f220fb9a96360136c2b0e3ad4648ec3b6aac6f54a48fae533d07a1402e895f"
+}

@@ -12,19 +12,19 @@
 
 **本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
 
-[本轮实现与交叉验收](docs/FIRMWARE-2.60-PLATFORM.zh-CN.md) · [Mac / Windows 操作指南](docs/examples/sd260/R2-platform.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-platform.zip)
+[本轮实现与交叉验收](docs/FIRMWARE-2.60-ROUTING.zh-CN.md) · [Mac / Windows 操作指南](docs/examples/sd260/R2-routing.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-routing.zip)
 
 ### 2.60 当前进展
 
 **只接收 v8 revision 2；没有可刷的 2.60 DAT。** 升级前先从随包 R2 六槽工程另存、重新制作并核验 BIN。现阶段只在电脑上准备。制作器沿用 BIN Studio 1.1.0-rc3。
 
-本轮 184 项组件测试通过，并保留上一阶段 565 项历史证据。加入分片通信、worker 撤销与恢复组合、原任务等待唤醒及新的接收策略，修复旧票据和错误完成触碰失效参数的问题。路径压缩节省 2,276 B；包含完整 AP 通信的合编候选仍超当前窗口 668 B。
+本轮完整 AP 应用的 **90 项组件测试通过**。包含 worker、恢复、快照发布和全部通信入口的代码从 33,504 B 降至 **32,344 B，剩余 424 B**，解决此前最小合编超出 668 B 的代码窗口问题。正常协议回放与 worker 使用同一 AP CPU、同一 ELF；独立审阅另验证 128 次缓冲摆放和 1,536 帧 / 回执。上一阶段 184 项与此前 565 项只核对归档，不计为本轮重跑。
 
-原始 POST 在软件接收端稳定保留时，10 次颜色消费由 10 次全传降至 2 次；失效会补传。六会话预算由 165,240 B 降至 63,192 B，持续失效则为 185,784 B。这些是离线载荷与协议统计，**机身独立 ISP 完成／复位回执尚未提供，实际 4.25 倍开销未消除**。
+路由 1 的忙状态传播及 Gamma / Colour 调度仍在单独核验；不能用清 busy 或重复执行备用收集器代替完整阶段回执。首次完整父任务的回放还需要已有原生颜色参数初始化，不能把离线缺失初始化等同于 2.70 真机故障。
 
-**2.70 共性风险尚未排除。** 新测试复现了原生路由 1 下忙状态传播和后续 Gamma / Colour 调度被跳过。机内 IPC、全部视频消费者、阻塞 SDK 的退出与完整冷启动恢复仍缺少实现或证据。本轮交付研究源码、电脑工具及说明。
+**2.70 共性风险尚未排除。** 机内 IPC、ISP 独立完成与复位回执、全部视频消费者、阻塞 SDK 的退出、完整冷启动恢复仍缺少实现或证据。机身实际 4.25 倍传输开销尚未测量或消除。本轮交付研究源码、电脑工具及说明，未发布新 DAT 或新桌面安装器。
 
-[验收目录](docs/validation/sd260-platform/README.md) · [共性风险](docs/validation/sd260-platform/incident.zh-CN.md) · [汇总](docs/validation/sd260-platform/summary.json) · [上一阶段](docs/FIRMWARE-2.60-HANDOFF.zh-CN.md)
+[验收目录](docs/validation/sd260-routing/README.md) · [平台接口证据](docs/validation/sd260-routing/interfaces.zh-CN.md) · [汇总](docs/validation/sd260-routing/summary.json) · [上一阶段](docs/FIRMWARE-2.60-PLATFORM.zh-CN.md)
 
 ## 历史项目概览
 

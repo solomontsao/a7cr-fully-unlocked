@@ -1,0 +1,395 @@
+{
+  "big_endian_target_rejected": true,
+  "builds": [
+    {
+      "acknowledgements": 384,
+      "allocated_sections": [
+        {
+          "address": 65626112,
+          "bytes": 33504,
+          "name": ".code"
+        }
+      ],
+      "canaries_bytes_each_side": 16,
+      "code_address": 65626112,
+      "code_bytes": 33504,
+      "code_sha256": "6e2cab2ca118689d66fa3eb7b23f05a6335ace0c44a92abcf6d320b0e1baa378",
+      "crossing_4k_boundary": true,
+      "datagram_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "baseline-plain.elf",
+      "frames": 384,
+      "margin": -736,
+      "max_single_static_stack_frame": 9872,
+      "placements": 32,
+      "program_headers": [
+        {
+          "address": 65601600,
+          "file_bytes": 224,
+          "flags": 4,
+          "kind": "PT_PHDR",
+          "memory_bytes": 224
+        },
+        {
+          "address": 65601536,
+          "file_bytes": 288,
+          "flags": 4,
+          "kind": "PT_LOAD",
+          "memory_bytes": 288
+        },
+        {
+          "address": 65626112,
+          "file_bytes": 33504,
+          "flags": 5,
+          "kind": "PT_LOAD",
+          "memory_bytes": 33504
+        },
+        {
+          "address": 0,
+          "file_bytes": 0,
+          "flags": 6,
+          "kind": "PT_GNU_STACK",
+          "memory_bytes": 16777216
+        }
+      ],
+      "retained_entries": [
+        "a7cr_sync_entry",
+        "a7cr_sync_start",
+        "guard_worker",
+        "guarded_callback",
+        "sd260_guard_cancel",
+        "sd260_guard_claim",
+        "ho_run",
+        "ho_publish",
+        "sd260_compact_path",
+        "ct_init",
+        "ct_tick",
+        "ct_stop",
+        "ct_bind",
+        "ct_out",
+        "ct_in"
+      ],
+      "static_stack_records": 62,
+      "structure_bytes": {
+        "CompactContext": 8448,
+        "Context": 258480
+      },
+      "sum_static_frames_not_call_chain": 25568,
+      "typed_state_and_offer_aligned": true
+    },
+    {
+      "acknowledgements": 384,
+      "allocated_sections": [
+        {
+          "address": 65626112,
+          "bytes": 32344,
+          "name": ".code"
+        }
+      ],
+      "canaries_bytes_each_side": 16,
+      "code_address": 65626112,
+      "code_bytes": 32344,
+      "code_sha256": "b200b3677ce524e787912432439ce8ab62088848fee6be51aac20b9640321d34",
+      "crossing_4k_boundary": true,
+      "datagram_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "size-plain.elf",
+      "frames": 384,
+      "margin": 424,
+      "max_single_static_stack_frame": 9872,
+      "placements": 32,
+      "program_headers": [
+        {
+          "address": 65601600,
+          "file_bytes": 224,
+          "flags": 4,
+          "kind": "PT_PHDR",
+          "memory_bytes": 224
+        },
+        {
+          "address": 65601536,
+          "file_bytes": 288,
+          "flags": 4,
+          "kind": "PT_LOAD",
+          "memory_bytes": 288
+        },
+        {
+          "address": 65626112,
+          "file_bytes": 32344,
+          "flags": 5,
+          "kind": "PT_LOAD",
+          "memory_bytes": 32344
+        },
+        {
+          "address": 0,
+          "file_bytes": 0,
+          "flags": 6,
+          "kind": "PT_GNU_STACK",
+          "memory_bytes": 16777216
+        }
+      ],
+      "retained_entries": [
+        "a7cr_sync_entry",
+        "a7cr_sync_start",
+        "guard_worker",
+        "guarded_callback",
+        "sd260_guard_cancel",
+        "sd260_guard_claim",
+        "ho_run",
+        "ho_publish",
+        "sd260_compact_path",
+        "ct_init",
+        "ct_tick",
+        "ct_stop",
+        "ct_bind",
+        "ct_out",
+        "ct_in"
+      ],
+      "static_stack_records": 64,
+      "structure_bytes": {
+        "CompactContext": 8448,
+        "Context": 258480
+      },
+      "sum_static_frames_not_call_chain": 25616,
+      "typed_state_and_offer_aligned": true
+    },
+    {
+      "acknowledgements": 384,
+      "allocated_sections": [
+        {
+          "address": 65626112,
+          "bytes": 33436,
+          "name": ".code"
+        }
+      ],
+      "canaries_bytes_each_side": 16,
+      "code_address": 65626112,
+      "code_bytes": 33436,
+      "code_sha256": "edf20949ae15fee613173dbd6f3032db4e0b9b6995c99adc7561518562e6b100",
+      "crossing_4k_boundary": true,
+      "datagram_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "baseline-lto.elf",
+      "frames": 384,
+      "margin": -668,
+      "max_single_static_stack_frame": null,
+      "placements": 32,
+      "program_headers": [
+        {
+          "address": 65601600,
+          "file_bytes": 224,
+          "flags": 4,
+          "kind": "PT_PHDR",
+          "memory_bytes": 224
+        },
+        {
+          "address": 65601536,
+          "file_bytes": 288,
+          "flags": 4,
+          "kind": "PT_LOAD",
+          "memory_bytes": 288
+        },
+        {
+          "address": 65626112,
+          "file_bytes": 33436,
+          "flags": 5,
+          "kind": "PT_LOAD",
+          "memory_bytes": 33436
+        },
+        {
+          "address": 0,
+          "file_bytes": 0,
+          "flags": 6,
+          "kind": "PT_GNU_STACK",
+          "memory_bytes": 16777216
+        }
+      ],
+      "retained_entries": [
+        "a7cr_sync_entry",
+        "a7cr_sync_start",
+        "guard_worker",
+        "guarded_callback",
+        "sd260_guard_cancel",
+        "sd260_guard_claim",
+        "ho_run",
+        "ho_publish",
+        "sd260_compact_path",
+        "ct_init",
+        "ct_tick",
+        "ct_stop",
+        "ct_bind",
+        "ct_out",
+        "ct_in"
+      ],
+      "static_stack_records": 0,
+      "structure_bytes": {
+        "CompactContext": 8448,
+        "Context": 258480
+      },
+      "sum_static_frames_not_call_chain": null,
+      "typed_state_and_offer_aligned": true
+    },
+    {
+      "acknowledgements": 384,
+      "allocated_sections": [
+        {
+          "address": 65626112,
+          "bytes": 32636,
+          "name": ".code"
+        }
+      ],
+      "canaries_bytes_each_side": 16,
+      "code_address": 65626112,
+      "code_bytes": 32636,
+      "code_sha256": "7035cb581417b04e7eb1293d86cecdc9935dcb1500b461bac38ecc100e8e212c",
+      "crossing_4k_boundary": true,
+      "datagram_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "size-lto.elf",
+      "frames": 384,
+      "margin": 132,
+      "max_single_static_stack_frame": null,
+      "placements": 32,
+      "program_headers": [
+        {
+          "address": 65601600,
+          "file_bytes": 224,
+          "flags": 4,
+          "kind": "PT_PHDR",
+          "memory_bytes": 224
+        },
+        {
+          "address": 65601536,
+          "file_bytes": 288,
+          "flags": 4,
+          "kind": "PT_LOAD",
+          "memory_bytes": 288
+        },
+        {
+          "address": 65626112,
+          "file_bytes": 32636,
+          "flags": 5,
+          "kind": "PT_LOAD",
+          "memory_bytes": 32636
+        },
+        {
+          "address": 0,
+          "file_bytes": 0,
+          "flags": 6,
+          "kind": "PT_GNU_STACK",
+          "memory_bytes": 16777216
+        }
+      ],
+      "retained_entries": [
+        "a7cr_sync_entry",
+        "a7cr_sync_start",
+        "guard_worker",
+        "guarded_callback",
+        "sd260_guard_cancel",
+        "sd260_guard_claim",
+        "ho_run",
+        "ho_publish",
+        "sd260_compact_path",
+        "ct_init",
+        "ct_tick",
+        "ct_stop",
+        "ct_bind",
+        "ct_out",
+        "ct_in"
+      ],
+      "static_stack_records": 0,
+      "structure_bytes": {
+        "CompactContext": 8448,
+        "Context": 258480
+      },
+      "sum_static_frames_not_call_chain": null,
+      "typed_state_and_offer_aligned": true
+    }
+  ],
+  "camera_io": false,
+  "configured_worker_stack_bytes": 262144,
+  "datagram_vector_sha256": "d5dfa171119b310101335c1ffd1c10ed8f15c8e314fa30786cd41a9b7954edef",
+  "hardware_ack": false,
+  "hardware_alignment_configuration_verified": false,
+  "installable": false,
+  "platform_ipc": false,
+  "platform_service_stack_bound": null,
+  "source_review": {
+    "generated_transport_sha256": "7f51bba07ab3b0451ee36dcec1e4ab943c6662b87fba93b9f824da0336bf7ca9",
+    "generated_worker_sha256": "ee670c3a5345b326c60bcff9a0fbc86020c6e7c7bb61a7e6c44614031f3280be",
+    "transport_only_four_equivalent_byte_assignments": true,
+    "worker_only_two_noinline_attributes": true
+  },
+  "synthetic_format_vector": true,
+  "total_acknowledgements": 1536,
+  "total_frames": 1536,
+  "total_placements": 128,
+  "worker_dynamic_context_bytes": 258480,
+  "worker_file_buffer_bytes": 33554432,
+  "worker_mapping_4k_rounded_bytes": 33816576,
+  "worker_mmap_requested_bytes": 33812912
+}
