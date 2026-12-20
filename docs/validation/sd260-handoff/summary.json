@@ -1,0 +1,209 @@
+{
+  "accepts_legacy": false,
+  "actual_traffic_measured": false,
+  "adapters": {
+    "ap_handoff": {
+      "bytes": 1291,
+      "code_sha256": "7c0a2521d1496935fe0bd15c1e8555816be17dd9e1466d9cfca2b72b7a6eec08",
+      "compiler": "zig 0.13.0",
+      "deployable": false,
+      "emulated_placement": true,
+      "functions": [
+        "ho_publish",
+        "ho_run"
+      ],
+      "target": "aarch64-linux-gnu"
+    },
+    "cp_handoff": {
+      "bytes": 636,
+      "code_sha256": "2197cf8df9275c0e34007fbc759a9c55c688f649ccd370d05ad2196596932ec8",
+      "compiler": "zig 0.13.0",
+      "deployable": false,
+      "emulated_placement": true,
+      "functions": [
+        "ho_choose",
+        "ho_enter"
+      ],
+      "target": "thumb-freestanding-eabi"
+    }
+  },
+  "added": 179,
+  "camera_io": false,
+  "cases": 565,
+  "cpu_receipt_reuse": false,
+  "dat_built": false,
+  "device_loader_verified": false,
+  "dispatch": {
+    "admissions": 4,
+    "nc_frame_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+    "post_payload_by_mode": {
+      "disconnected": 16200,
+      "lost": 7000,
+      "reset": 7000,
+      "stable": 3760
+    },
+    "preload": {
+      "bytes": 716,
+      "code_sha256": "c9e0abd98b3281decb4d41f788fd0f2be0d67f0f960f6ab354618704fd92838c",
+      "compiler": "zig 0.13.0",
+      "deployable": false,
+      "emulated_placement": true,
+      "functions": [
+        "ho_choose",
+        "ho_enter",
+        "ho_preload"
+      ],
+      "target": "thumb-freestanding-eabi"
+    },
+    "read_controls": 16,
+    "refusals": 8,
+    "retained_notification_reads": 0,
+    "ring_messages": 76,
+    "ring_tasks": 12,
+    "task_return_verified": false
+  },
+  "exhaustive_video_coverage": false,
+  "format": 8,
+  "full_os_boot": false,
+  "hardware_acceptance": false,
+  "hardware_latch_confirmed": false,
+  "hardware_timing_validated": false,
+  "incident_cause_known": false,
+  "independent_isp_ack": false,
+  "installable": false,
+  "isolation": {
+    "close_while_waiting": {
+      "card_bytes": 256,
+      "cp_sha256": "c5e293791cae93e46cb229c4938955ef969c40442a2cae335e5e324549033602",
+      "live_sd_handles": 0,
+      "mapping_live": false,
+      "offset": null,
+      "path": "A:/A7CRSYN.LOG",
+      "scan": 1,
+      "sdk": "sd_close",
+      "tmp_close_recorded": false,
+      "tmp_finished": true,
+      "tmp_transaction_ok": true
+    },
+    "host_readers": 40,
+    "observed_cpu_words": 4860,
+    "per_channel_transitions": [
+      3,
+      2
+    ]
+  },
+  "kit": {
+    "members": 9,
+    "windows_software_run": false,
+    "zip_sha256": "8f699fe4c8d18f8d36b76f8365e503e7c839da06af55026400f15ae4ad1d1ddb"
+  },
+  "native_contract": 2,
+  "offline_only": true,
+  "physical_recovery_verified": false,
+  "platform_ipc": false,
+  "repeated": 386,
+  "sdk_cancellation_verified": false,
+  "skip_authorized": false,
+  "startup": {
+    "control": {
+      "bytes": 33128,
+      "compiler": "zig 0.13.0",
+      "extra_flags": [],
+      "lab_only": true,
+      "margin": -360,
+      "sha256": "322b36072af50d840949f6b2a0de4c4c24a17bfb621e5a23580129c2a4a22f5a"
+    },
+    "frame_sha256": {
+      "after": "e3f6466cccadca43ac866fca9a868e8a256c88ec16352c006d8f16eb71b143d1",
+      "before": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+      "change": "e3f6466cccadca43ac866fca9a868e8a256c88ec16352c006d8f16eb71b143d1",
+      "clear": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+      "steady": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918"
+    },
+    "host_context_bytes": 8448,
+    "identity_mutations": 216,
+    "joined": {
+      "bytes": 32564,
+      "compiler": "zig 0.13.0",
+      "extra_flags": [
+        "-fno-vectorize",
+        "-fno-slp-vectorize"
+      ],
+      "lab_only": true,
+      "margin": 204,
+      "sha256": "e5d6d0a8c7987c8eeda88a859272a9ae270d86cd31c890d2b6763b003fca8e02"
+    },
+    "manifest_bytes": 2676,
+    "offer_bytes": 2688,
+    "record_controls": 47
+  },
+  "target": "2.60",
+  "transfer": {
+    "basis": "software model, payload bytes only, no bus timing",
+    "first_uploads": 24,
+    "maximum_losses": 25,
+    "minimum_holds": 53,
+    "pressure": {
+      "disconnected": {
+        "holds": 0,
+        "modeled_bytes": 165240,
+        "protocol": 0,
+        "readback": 0,
+        "saved_vs_refresh": 0,
+        "uploads": 102,
+        "uses": 102,
+        "written": 165240
+      },
+      "every_loss": {
+        "holds": 0,
+        "modeled_bytes": 335784,
+        "protocol": 5304,
+        "readback": 165240,
+        "saved_vs_refresh": -170544,
+        "uploads": 102,
+        "uses": 102,
+        "written": 165240
+      },
+      "once": {
+        "holds": 72,
+        "modeled_bytes": 102504,
+        "protocol": 5304,
+        "readback": 48600,
+        "saved_vs_refresh": 62736,
+        "uploads": 30,
+        "uses": 102,
+        "written": 48600
+      },
+      "retained": {
+        "holds": 78,
+        "modeled_bytes": 83064,
+        "protocol": 5304,
+        "readback": 38880,
+        "saved_vs_refresh": 82176,
+        "uploads": 24,
+        "uses": 102,
+        "written": 38880
+      }
+    },
+    "receiver": {
+      "camera_io": false,
+      "client_bytes": 410,
+      "code_sha256": "36b35c36d5344270cc5c6e5e995ce716624de1a77eeb329711e02c5c70ea2be3",
+      "full": 9,
+      "hardware": false,
+      "held": 5,
+      "isolated_loss": 1,
+      "reset_count": 1,
+      "uses": 14
+    },
+    "refresh_multiple": 4.25,
+    "slot_codes": [
+      "X1D",
+      "5207",
+      "TEL",
+      "M9",
+      "NC",
+      "RN"
+    ]
+  }
+}

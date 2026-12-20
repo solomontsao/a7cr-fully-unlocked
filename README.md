@@ -12,15 +12,17 @@
 
 **本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
 
-[本轮使用说明与联测报告](docs/FIRMWARE-2.60-STREAM.zh-CN.md) · [Mac / Windows 快速指南](docs/examples/sd260/R2-guide.zh-CN.md) · [下载新版电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-offline.zip)
+[使用说明与联测报告](docs/FIRMWARE-2.60-HANDOFF.zh-CN.md) · [Mac / Windows 快速指南](docs/examples/sd260/R2-handoff.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-handoff.zip)
 
-### 本轮验证范围
+### 2.60 当前进展
 
-2.60 只接收 **v8 revision 2**。请在将来升级前先制作并验证新的 BIN。使用新版电脑准备包核对计划、CPU 完成和独立活动色表记录。保留的上一版说明和 ZIP 供复查历史结果。
+**只接收 v8 revision 2**。请在将来升级前先从随包六槽工程另存、制作和核验新 BIN。电脑准备包新增离线传输预算工具。原有 2.53 与旧 BIN 的发布资料仅供历史对照。
 
-386 项离线测试通过。固定长度复制候选把每次复制区间的模拟指令数从 563 降到 261，六槽压力输入仍写入 102 次，传输量仍为首轮 24 次的 4.25 倍。原 POST 任务已在模拟环境中执行列表遍历和归还。一次性快照处理了提前装载和迟到的恢复结果，仅在宿主模型中生效。**独立 ISP 硬件回执、全部视频入口、整机冷启动和异常恢复仍待验证。** 2.70 的故障共性尚未排除。
+565 项离线测试通过。编译后的 AP 工厂回调和 CP 预载入口在模拟器中按顺序执行。第五槽 NC、参数 21 的结果与独立色表参考相符。接收端稳定保留时，六槽模型的传输量可从 165,240 字节降至 83,064 字节。每次保留都失效时会升到 335,784 字节。机身缺少独立 ISP 回执证据，当前仍逐次刷新，未实测提速。
 
-[2.70 故障共性排查](docs/validation/sd260-stream/incident.zh-CN.md) · [复验步骤](docs/validation/sd260-stream/README.md) · [实测汇总](docs/validation/sd260-stream/summary.json) · [上一轮基线](docs/FIRMWARE-2.60-RUNTIME.zh-CN.md)
+**2.70 的共性风险尚未排除。** 交接仍依赖宿主提供的装载服务。平台通信、外部视频读者、启动与异常恢复均未完成整机验证。没有发布可安装固件。
+
+[2.70 风险复核](docs/validation/sd260-handoff/incident.zh-CN.md) · [复验步骤](docs/validation/sd260-handoff/README.md) · [汇总](docs/validation/sd260-handoff/summary.json) · [上一阶段](docs/FIRMWARE-2.60-STREAM.zh-CN.md)
 
 ## 历史项目概览
 
