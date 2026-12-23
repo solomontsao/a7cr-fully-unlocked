@@ -1,0 +1,1145 @@
+{
+  "schema": "a7cr-screencolor-round7-live-facts/1",
+  "generated_by": "round7/v2b/live/evidence/build_evidence.py (V2-B rebuild)",
+  "module_sha256": {
+    "a7cr_sc_common.py": "0921e9b0ec3cf04c4dd7fe87f6b3c2f5076b210c10431340fc32a3e5eebf44dd",
+    "a7cr_live_cp.py": "f55973d7ea4936591cc214a2089756648f7105e588bd91ab064ca11402c64032",
+    "build_candidate.py": "2dca4425a95d30b73744cec946b4e2eff7fdc05bf72fb6527f90aca7718d3d83",
+    "verify_candidate.py": "8c512b290aab16e6fef70404d2fc190c877e8aa8913240dae19aea0ec450714e"
+  },
+  "counts": {
+    "configs": 336,
+    "through1": 336,
+    "no_mat2_flag": 336,
+    "mat2_en_false": 336,
+    "identity_matrix": 336,
+    "gains_in_range": 336
+  },
+  "boot_profile_raw": 7,
+  "boot_temp_raw": 4,
+  "state_zero": {
+    "temp_idx": 4,
+    "color_idx": 7,
+    "display": 8,
+    "dirty": 0,
+    "profile_label_en": "Stock Neutral",
+    "profile_label_zh": "原厂直通"
+  },
+  "boot_default_equal": {
+    "neutral": true,
+    "demo": true,
+    "verified": true
+  },
+  "default_state_stock": {
+    "neutral": {
+      "display_8_equals_neutral_boot_cfg": true,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ]
+    },
+    "demo": {
+      "display_8_equals_neutral_boot_cfg": true,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ]
+    },
+    "verified": {
+      "display_8_equals_neutral_boot_cfg": true,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "temp_direction": {
+    "neutral": {
+      "temp0": [
+        128,
+        118,
+        104
+      ],
+      "temp4": [
+        128,
+        128,
+        128
+      ],
+      "temp6": [
+        116,
+        121,
+        128
+      ],
+      "temp0_warm_B_down": true,
+      "temp6_cool_R_down": true
+    },
+    "demo": {
+      "temp0": [
+        128,
+        117,
+        101
+      ],
+      "temp4": [
+        128,
+        128,
+        128
+      ],
+      "temp6": [
+        114,
+        119,
+        128
+      ],
+      "temp0_warm_B_down": true,
+      "temp6_cool_R_down": true
+    },
+    "verified": {
+      "temp0": [
+        128,
+        117,
+        101
+      ],
+      "temp4": [
+        128,
+        128,
+        128
+      ],
+      "temp6": [
+        114,
+        119,
+        128
+      ],
+      "temp0_warm_B_down": true,
+      "temp6_cool_R_down": true
+    }
+  },
+  "tint_ladder": {
+    "neutral": [
+      {
+        "display": 0,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "green_share": 0.333333,
+        "vs_boot_green_share": "equal"
+      },
+      {
+        "display": 1,
+        "gain_rgb_q7": [
+          122,
+          128,
+          123
+        ],
+        "green_share": 0.343164,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 2,
+        "gain_rgb_q7": [
+          123,
+          128,
+          123
+        ],
+        "green_share": 0.342246,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 3,
+        "gain_rgb_q7": [
+          123,
+          128,
+          124
+        ],
+        "green_share": 0.341333,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 4,
+        "gain_rgb_q7": [
+          124,
+          128,
+          125
+        ],
+        "green_share": 0.339523,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 5,
+        "gain_rgb_q7": [
+          125,
+          128,
+          126
+        ],
+        "green_share": 0.337731,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 6,
+        "gain_rgb_q7": [
+          126,
+          128,
+          126
+        ],
+        "green_share": 0.336842,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 7,
+        "gain_rgb_q7": [
+          127,
+          128,
+          127
+        ],
+        "green_share": 0.335079,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 8,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "green_share": 0.333333,
+        "vs_boot_green_share": "equal"
+      },
+      {
+        "display": 9,
+        "gain_rgb_q7": [
+          128,
+          127,
+          128
+        ],
+        "green_share": 0.331593,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 10,
+        "gain_rgb_q7": [
+          128,
+          126,
+          128
+        ],
+        "green_share": 0.329843,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 11,
+        "gain_rgb_q7": [
+          128,
+          125,
+          128
+        ],
+        "green_share": 0.328084,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 12,
+        "gain_rgb_q7": [
+          128,
+          124,
+          128
+        ],
+        "green_share": 0.326316,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 13,
+        "gain_rgb_q7": [
+          128,
+          124,
+          127
+        ],
+        "green_share": 0.327177,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 14,
+        "gain_rgb_q7": [
+          128,
+          123,
+          127
+        ],
+        "green_share": 0.325397,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 15,
+        "gain_rgb_q7": [
+          128,
+          122,
+          127
+        ],
+        "green_share": 0.323607,
+        "vs_boot_green_share": "lower"
+      }
+    ],
+    "demo": [
+      {
+        "display": 0,
+        "gain_rgb_q7": [
+          125,
+          128,
+          125
+        ],
+        "green_share": 0.338624,
+        "vs_boot_green_share": "equal"
+      },
+      {
+        "display": 1,
+        "gain_rgb_q7": [
+          118,
+          128,
+          119
+        ],
+        "green_share": 0.350685,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 2,
+        "gain_rgb_q7": [
+          119,
+          128,
+          120
+        ],
+        "green_share": 0.348774,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 3,
+        "gain_rgb_q7": [
+          120,
+          128,
+          121
+        ],
+        "green_share": 0.346883,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 4,
+        "gain_rgb_q7": [
+          121,
+          128,
+          121
+        ],
+        "green_share": 0.345946,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 5,
+        "gain_rgb_q7": [
+          122,
+          128,
+          122
+        ],
+        "green_share": 0.344086,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 6,
+        "gain_rgb_q7": [
+          123,
+          128,
+          123
+        ],
+        "green_share": 0.342246,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 7,
+        "gain_rgb_q7": [
+          124,
+          128,
+          124
+        ],
+        "green_share": 0.340426,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 8,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "green_share": 0.333333,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 9,
+        "gain_rgb_q7": [
+          126,
+          128,
+          126
+        ],
+        "green_share": 0.336842,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 10,
+        "gain_rgb_q7": [
+          127,
+          128,
+          127
+        ],
+        "green_share": 0.335079,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 11,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "green_share": 0.333333,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 12,
+        "gain_rgb_q7": [
+          128,
+          127,
+          127
+        ],
+        "green_share": 0.332461,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 13,
+        "gain_rgb_q7": [
+          128,
+          126,
+          127
+        ],
+        "green_share": 0.330709,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 14,
+        "gain_rgb_q7": [
+          128,
+          125,
+          127
+        ],
+        "green_share": 0.328947,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 15,
+        "gain_rgb_q7": [
+          128,
+          124,
+          127
+        ],
+        "green_share": 0.327177,
+        "vs_boot_green_share": "lower"
+      }
+    ],
+    "verified": [
+      {
+        "display": 0,
+        "gain_rgb_q7": [
+          127,
+          128,
+          119
+        ],
+        "green_share": 0.342246,
+        "vs_boot_green_share": "equal"
+      },
+      {
+        "display": 1,
+        "gain_rgb_q7": [
+          120,
+          128,
+          113
+        ],
+        "green_share": 0.354571,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 2,
+        "gain_rgb_q7": [
+          121,
+          128,
+          114
+        ],
+        "green_share": 0.352617,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 3,
+        "gain_rgb_q7": [
+          122,
+          128,
+          115
+        ],
+        "green_share": 0.350685,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 4,
+        "gain_rgb_q7": [
+          123,
+          128,
+          116
+        ],
+        "green_share": 0.348774,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 5,
+        "gain_rgb_q7": [
+          124,
+          128,
+          116
+        ],
+        "green_share": 0.347826,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 6,
+        "gain_rgb_q7": [
+          125,
+          128,
+          117
+        ],
+        "green_share": 0.345946,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 7,
+        "gain_rgb_q7": [
+          126,
+          128,
+          118
+        ],
+        "green_share": 0.344086,
+        "vs_boot_green_share": "higher"
+      },
+      {
+        "display": 8,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "green_share": 0.333333,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 9,
+        "gain_rgb_q7": [
+          128,
+          128,
+          120
+        ],
+        "green_share": 0.340426,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 10,
+        "gain_rgb_q7": [
+          128,
+          127,
+          120
+        ],
+        "green_share": 0.338667,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 11,
+        "gain_rgb_q7": [
+          128,
+          126,
+          120
+        ],
+        "green_share": 0.336898,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 12,
+        "gain_rgb_q7": [
+          128,
+          125,
+          119
+        ],
+        "green_share": 0.336022,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 13,
+        "gain_rgb_q7": [
+          128,
+          124,
+          119
+        ],
+        "green_share": 0.334232,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 14,
+        "gain_rgb_q7": [
+          128,
+          123,
+          119
+        ],
+        "green_share": 0.332432,
+        "vs_boot_green_share": "lower"
+      },
+      {
+        "display": 15,
+        "gain_rgb_q7": [
+          128,
+          122,
+          119
+        ],
+        "green_share": 0.330623,
+        "vs_boot_green_share": "lower"
+      }
+    ]
+  },
+  "profile_rows_temp4_neutral": [
+    {
+      "display": 0,
+      "raw": 15,
+      "name_zh": "固件预设",
+      "name_en": "Firmware Preset",
+      "cfg_def": "BOOT_DEFAULT",
+      "live_flags": "0xb1",
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": false,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 1,
+      "raw": 14,
+      "name_zh": "偏绿 G+3.5",
+      "name_en": "Tint Green G+3.5",
+      "cfg_def": {
+        "tint_gm": -3.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        122,
+        128,
+        123
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 2,
+      "raw": 13,
+      "name_zh": "偏绿 G+3",
+      "name_en": "Tint Green G+3",
+      "cfg_def": {
+        "tint_gm": -3.0
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        123,
+        128,
+        123
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 3,
+      "raw": 12,
+      "name_zh": "偏绿 G+2.5",
+      "name_en": "Tint Green G+2.5",
+      "cfg_def": {
+        "tint_gm": -2.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        123,
+        128,
+        124
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 4,
+      "raw": 11,
+      "name_zh": "偏绿 G+2",
+      "name_en": "Tint Green G+2",
+      "cfg_def": {
+        "tint_gm": -2.0
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        124,
+        128,
+        125
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 5,
+      "raw": 10,
+      "name_zh": "偏绿 G+1.5",
+      "name_en": "Tint Green G+1.5",
+      "cfg_def": {
+        "tint_gm": -1.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        125,
+        128,
+        126
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 6,
+      "raw": 9,
+      "name_zh": "偏绿 G+1",
+      "name_en": "Tint Green G+1",
+      "cfg_def": {
+        "tint_gm": -1.0
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        126,
+        128,
+        126
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 7,
+      "raw": 8,
+      "name_zh": "偏绿 G+0.5",
+      "name_en": "Tint Green G+0.5",
+      "cfg_def": {
+        "tint_gm": -0.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        127,
+        128,
+        127
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 8,
+      "raw": 7,
+      "name_zh": "原厂直通",
+      "name_en": "Stock Neutral",
+      "cfg_def": {},
+      "live_flags": "0xb1",
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": false,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 9,
+      "raw": 6,
+      "name_zh": "偏品 M+0.5",
+      "name_en": "Tint Magenta M+0.5",
+      "cfg_def": {
+        "tint_gm": 0.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        127,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 10,
+      "raw": 5,
+      "name_zh": "偏品 M+1",
+      "name_en": "Tint Magenta M+1",
+      "cfg_def": {
+        "tint_gm": 1.0
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        126,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 11,
+      "raw": 4,
+      "name_zh": "偏品 M+1.5",
+      "name_en": "Tint Magenta M+1.5",
+      "cfg_def": {
+        "tint_gm": 1.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        125,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 12,
+      "raw": 3,
+      "name_zh": "偏品 M+2",
+      "name_en": "Tint Magenta M+2",
+      "cfg_def": {
+        "tint_gm": 2.0
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        124,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 13,
+      "raw": 2,
+      "name_zh": "偏品 M+2.5",
+      "name_en": "Tint Magenta M+2.5",
+      "cfg_def": {
+        "tint_gm": 2.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        124,
+        127
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 14,
+      "raw": 1,
+      "name_zh": "偏品 M+3",
+      "name_en": "Tint Magenta M+3",
+      "cfg_def": {
+        "tint_gm": 3.0
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        123,
+        127
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    },
+    {
+      "display": 15,
+      "raw": 0,
+      "name_zh": "偏品 M+3.5",
+      "name_en": "Tint Magenta M+3.5",
+      "cfg_def": {
+        "tint_gm": 3.5
+      },
+      "live_flags": "0xb9",
+      "gain_rgb_q7": [
+        128,
+        122,
+        127
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true
+    }
+  ],
+  "artifacts": {
+    "studio211": {
+      "cpapp_menu_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "cpapp_menu_size": 18085024,
+      "previous_v2a_sha256": "319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe",
+      "previous_round2_sha256": "468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e",
+      "old_base_sha256": "7646342490a9a33b119452196cbc1fd33eef61d7da6a8b1119d79b693143f174",
+      "old_head_sha256": "03ca086cbf5b59a8be20faaa8a3fcd6da4c5dc7a4d212b6dc504537f810c67d5",
+      "changed_bytes_total": 792,
+      "changed_ranges_count": 157,
+      "live_code_sha256": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf",
+      "live_code_size": 1044,
+      "boot_config_raw": "808080b1000000000000000100000000000000010000000000000001",
+      "default_state_display": 8,
+      "uxc": {
+        "string_english_func_j.uxc": {
+          "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+          "size": 158964,
+          "before_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+          "previous_v2a_sha256": "42e73a39ed3fb1e2ea3d4f05fb1f3be285fe55c713ba63c0067ffc817184c50c"
+        },
+        "string_simplifiedchinese_func_j.uxc": {
+          "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+          "size": 139180,
+          "before_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+          "previous_v2a_sha256": "62942a0f4e6b1424015faaff7e3bd07b9fc8bfa407baab60b4121c642a4dd406"
+        }
+      },
+      "appfw_candidate_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+      "manifest_checks": 28,
+      "manifest_checks_all_true": true
+    },
+    "golden201": {
+      "cpapp_menu_sha256": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
+      "cpapp_menu_size": 18085024,
+      "previous_v2a_sha256": "f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf",
+      "previous_round2_sha256": "222c78c9414eea842741af44b7809aa55c68e0ef6c4794f9d6be54fb322e462f",
+      "old_base_sha256": "7b8394beabb776b28f31784012499d26a6db18648087fc64cfba1ffdd18c11a1",
+      "old_head_sha256": "0821a6439918246cca7c8244549099344d3e3cf5d655155da386cc2de0d44e94",
+      "changed_bytes_total": 792,
+      "changed_ranges_count": 157,
+      "live_code_sha256": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf",
+      "live_code_size": 1044,
+      "boot_config_raw": "808080b1000000000000000100000000000000010000000000000001",
+      "default_state_display": 8,
+      "uxc": {
+        "string_english_func_j.uxc": {
+          "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+          "size": 158964,
+          "before_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+          "previous_v2a_sha256": "42e73a39ed3fb1e2ea3d4f05fb1f3be285fe55c713ba63c0067ffc817184c50c"
+        },
+        "string_simplifiedchinese_func_j.uxc": {
+          "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+          "size": 139180,
+          "before_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+          "previous_v2a_sha256": "62942a0f4e6b1424015faaff7e3bd07b9fc8bfa407baab60b4121c642a4dd406"
+        }
+      },
+      "appfw_candidate_sha256": "205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288",
+      "manifest_checks": 28,
+      "manifest_checks_all_true": true
+    }
+  },
+  "vs_v2a": {
+    "studio211": {
+      "previous_v2a_sha256": "319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe",
+      "new_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "diff_bytes": 76,
+      "live_code_diff_bytes": 76,
+      "live_code_first_diff": "0x14",
+      "live_code_last_diff": "0x3fa",
+      "machine_code_diff_before_temp_table": 2,
+      "lookup_table_diff_bytes": 74,
+      "only_live_code_changed": true,
+      "note": "V2-B vs V2-A: same cave/hooks/state; 2 machine-code bytes are the BOOT_PROFILE_RAW 8->7 XOR immediates, the rest are the new tint lookup tables"
+    },
+    "golden201": {
+      "previous_v2a_sha256": "f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf",
+      "new_sha256": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
+      "diff_bytes": 76,
+      "live_code_diff_bytes": 76,
+      "live_code_first_diff": "0x14",
+      "live_code_last_diff": "0x3fa",
+      "machine_code_diff_before_temp_table": 2,
+      "lookup_table_diff_bytes": 74,
+      "only_live_code_changed": true,
+      "note": "V2-B vs V2-A: same cave/hooks/state; 2 machine-code bytes are the BOOT_PROFILE_RAW 8->7 XOR immediates, the rest are the new tint lookup tables"
+    }
+  },
+  "vs_round2": {
+    "studio211": {
+      "previous_candidate_sha256": "468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e",
+      "new_candidate_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "live_code_diff_bytes": 136,
+      "machine_code_diff_before_temp_table": 2,
+      "lookup_table_diff_bytes": 134,
+      "first_diff_offsets": [
+        "0x14",
+        "0x9a",
+        "0x238",
+        "0x23a"
+      ],
+      "note": "round2 state-reloc: 2 machine-code bytes are the BOOT_PROFILE_RAW 8->7 XOR immediates (0x14 compute_active, 0x9a IPC handler); everything before 0x238 else is byte-identical; the rest are lookup-table bytes"
+    },
+    "golden201": {
+      "previous_candidate_sha256": "222c78c9414eea842741af44b7809aa55c68e0ef6c4794f9d6be54fb322e462f",
+      "new_candidate_sha256": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
+      "live_code_diff_bytes": 136,
+      "machine_code_diff_before_temp_table": 2,
+      "lookup_table_diff_bytes": 134,
+      "first_diff_offsets": [
+        "0x14",
+        "0x9a",
+        "0x238",
+        "0x23a"
+      ],
+      "note": "round2 state-reloc: 2 machine-code bytes are the BOOT_PROFILE_RAW 8->7 XOR immediates (0x14 compute_active, 0x9a IPC handler); everything before 0x238 else is byte-identical; the rest are lookup-table bytes"
+    }
+  },
+  "live_code_sha256": {
+    "neutral": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf",
+    "demo": "788f833dce6c89b838c1b2c6c4a1eed96cba3d8e5ad04f388ad8a9966f7de600"
+  },
+  "profile_cfg_keys_with_saturation_or_hue": 0,
+  "num_profiles": 16
+}

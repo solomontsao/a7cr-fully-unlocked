@@ -1,0 +1,115 @@
+{
+  "generated_utc": "2026-12-23T14:29:58Z",
+  "stock_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+  "candidate_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+  "revert_method": "a7cr_live_cp.patch_cp_live(candidate, enabled=False) -> hooks restored to stock BL words; cave/live_code/state zeroed; result compared to stock byte-for-byte",
+  "revert_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+  "revert_equals_stock": true,
+  "state_file_zero": true,
+  "state_file": "0x4800..0x4840 (64 B) == stock-zero in the candidate file",
+  "inspect_cp_live": {
+    "gain_rgb_q7": [
+      128,
+      128,
+      128
+    ],
+    "gamma_poly_q10": [
+      0,
+      0,
+      0
+    ],
+    "flags": 161,
+    "through_en": true,
+    "mat2_en": false,
+    "gain_en": false,
+    "gamma_en": false,
+    "matrix2_q8": [
+      256,
+      0,
+      0,
+      0,
+      256,
+      0,
+      0,
+      0,
+      256
+    ],
+    "hooks": [
+      "0x5596e2",
+      "0xbe175a",
+      "0xbe1808",
+      "0xbe1e60",
+      "0x5595a8",
+      "0x1c45ea",
+      "0xbe26fa"
+    ],
+    "state": {
+      "temp_byte": 0,
+      "temp_idx_raw": 4,
+      "temp_idx": 4,
+      "temp_ab": 0.0,
+      "temp_label_en": "Standard (0)",
+      "temp_label_zh": "标准 (0)",
+      "color_byte": 0,
+      "color_idx": 7,
+      "display": 8,
+      "profile_label_en": "Stock Neutral",
+      "profile_label_zh": "原厂直通",
+      "dirty": 0,
+      "dirty_name": "clean"
+    }
+  },
+  "manifest_problems": [],
+  "manifest_checks_true": 28,
+  "manifest_checks_total": 28,
+  "allowed_change_regions": [
+    [
+      "hook_ipc_0xbc5ea",
+      771562,
+      4
+    ],
+    [
+      "hook_mat2_0x4515a8",
+      4527528,
+      4
+    ],
+    [
+      "hook_gain1_0x4516e2",
+      4527842,
+      4
+    ],
+    [
+      "hook_gain2_0xad975a",
+      11376474,
+      4
+    ],
+    [
+      "hook_gain3_0xad9808",
+      11376648,
+      4
+    ],
+    [
+      "hook_gain4_0xad9e60",
+      11378272,
+      4
+    ],
+    [
+      "hook_tick_0xada6fa",
+      11380474,
+      4
+    ],
+    [
+      "cave",
+      11695072,
+      176
+    ],
+    [
+      "live_code",
+      11695328,
+      1044
+    ]
+  ],
+  "policy_problems": [],
+  "candidate_policy_ok": true,
+  "note": "revert == stock proves the 792 B candidate diff is exactly reversible; the driver's rollback sends the same 10 windows with before/after swapped."
+}

@@ -1,0 +1,122 @@
+== stage2_driver mock-camera end-to-end tests ==
+PASS  nflasha15 dump present  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/live/out/parts/nflasha15.bin
+PASS  appFw stock copy present  :: /tmp/appFw.211.so
+PASS  mock camera module importable
+
+--- S1: G1-AP zero-change drill ---
+PASS  S1 write zero-change exit 0  :: [s2] NEXT: cold boot (power off, battery out >=60 s, boot) then: stage2_driver.py verify --expect stock --out <this dir>
+PASS  S1 root shas unchanged (stock)  :: {'appfw': '10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a', 'uxc_en': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec', 'uxc_zh': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'}
+PASS  S1 write step PASS, plan=zero-change  :: PASS
+PASS  S1 all 3 worker results status 0 / zero_change=1  :: {'appfw': 0, 'uxc_en': 0, 'uxc_zh': 0}
+PASS  S1 worker result after_sha == stock for all 3
+PASS  S1 readback candidate? -> stock expected, all_ok
+PASS  S1 wbi drop PASS
+PASS  S1 remount report OK for all 3 targets (rw+ro verified, errno 0)  :: {'appfw': (0, 0, 0), 'uxc_en': (0, 0, 0), 'uxc_zh': (0, 0, 0)}
+PASS  S1 remount: initial ro; s2-remount-<target>.bin saved for all 3  :: ['appfw', 'uxc_en', 'uxc_zh']
+PASS  S1 /proc/mounts back to ro after the 3-target zero-change write  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+PASS  S1 verify exit 0  :: [s2]   remount[write/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+PASS  S1 verdict PASS / final_state stock_after_zero_change  :: ('PASS', 'stock_after_zero_change')
+PASS  S1 verify readback expected_state=stock, all_ok
+PASS  S1 status exit 0
+
+--- S2: install -> verify -> rollback -> rollback-verify ---
+PASS  S2 write install exit 0  :: [s2] NEXT: cold boot (power off, battery out >=60 s, boot) then: stage2_driver.py verify --expect candidate --out <this dir>
+PASS  S2 root shas == candidates after write  :: {'appfw': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c', 'uxc_en': 'c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd', 'uxc_zh': '611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925'}
+PASS  S2 UXC sizes grew: 158,100->158,964 / 138,300->139,180 (V2-B)  :: (158964, 139180)
+PASS  S2 write PASS + readback candidate all_ok
+PASS  S2 uxc_en install: writes=3 readback_bytes=910 (46 edit + 864 append)  :: (3, 910)
+PASS  S2 appfw install: 14 windows / 255 B
+PASS  S2 uxc_en readback i_blocks 314 (312+2 = 1 new block allocated)  :: 314
+PASS  S2 uxc_zh readback i_blocks 274 (no allocation)  :: 274
+PASS  S2 install remount reports OK for all 3 (grow windows written while rw)  :: {'appfw': (0, 0, 0), 'uxc_en': (0, 0, 0), 'uxc_zh': (0, 0, 0)}
+PASS  S2 /proc/mounts back to ro after install  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+PASS  S2 verify (expect candidate) exit 0  :: [s2]   remount[write/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+PASS  S2 verdict PASS / final_state candidate  :: ('PASS', 'candidate')
+PASS  S2 rollback exit 0  :: [s2] NEXT: cold boot then: stage2_driver.py rollback-verify --out <this dir>
+PASS  S2 root shas == stock after rollback  :: {'appfw': '10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a', 'uxc_en': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec', 'uxc_zh': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'}
+PASS  S2 UXC sizes back to 158,100 / 138,300
+PASS  S2 rollback PASS + readback stock all_ok
+PASS  S2 rollback uxc_en writes=2 (truncate window not pwritten)  :: 2
+PASS  S2 rollback readback i_blocks uxc_en back to 312  :: 312
+PASS  S2 rollback-verify exit 0  :: [s2]   remount[rollback/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+PASS  S2 verdict ROLLED_BACK / final_state stock  :: ('ROLLED_BACK', 'stock')
+PASS  S2 step_status all PASS  :: {'write': 'PASS', 'wbi_drop': 'PASS', 'verify': 'PASS', 'rollback': 'PASS', 'rollback_wbi_drop': 'PASS', 'rollback_verify': 'PASS'}
+
+--- S3: before mismatch refuses write ---
+PASS  S3 write exits 4 (verification)  :: 4
+PASS  S3 write FAIL stop_reason worker_result_not_ok  :: ('FAIL', 'worker_result_not_ok')
+PASS  S3 worker status 9 BEFORE_SHA, writes=0, rollback_status=0  :: ('BEFORE_SHA', 0, 0)
+PASS  S3 file untouched (still corrupted sha, no pwrite)
+PASS  S3 other targets not attempted after appfw failed  :: ['appfw']
+
+--- S4: worker pwrite failure -> auto rollback ---
+PASS  S4 write exits 4  :: 4
+PASS  S4 worker status 12 PWRITE, rollback_status 0, after_sha == stock  :: ('PWRITE', 0, '10eee311fd25')
+PASS  S4 root appFw restored to stock after worker auto-rollback
+PASS  S4 driver recorded auto_rollback_ok check
+PASS  S4 write FAIL, verdict FAIL
+
+--- S5: readback mismatch gate ---
+PASS  S5 write exits 4  :: 4
+PASS  S5 stop_reason readback_mismatch  :: readback_mismatch
+PASS  S5 worker results were OK (status 0) but readback gate failed
+PASS  S5 root files are candidate (worker wrote) though readback image stale
+
+--- S6: leftover refusal + cleanup ---
+PASS  S6 stale leftover -> exit 2 preflight  :: 2
+PASS  S6 stop_reason leftover_tmp_jiritsu  :: leftover_tmp_jiritsu
+PASS  S6 --cleanup-leftovers allows zero-change write (exit 0)  :: [s2] write step: PASS stop_reason=OK exit=0 out=<tmp>
+PASS  S6 leftover file removed
+PASS  S6 root shas unchanged after zero-change
+
+--- S7: verify catches a post-write modification ---
+PASS  S7 install write exit 0  :: 0
+PASS  S7 verify exits 4 on modified appFw  :: 4
+PASS  S7 verify FAIL readback_mismatch  :: ('FAIL', 'readback_mismatch')
+
+--- S8: partial write failure -> partial rollback recovery ---
+PASS  S8 write exits 4 (uxc_en pwrite failure after appfw success)  :: 4
+PASS  S8 partial state: appfw==candidate, uxc_en/uxc_zh==stock  :: {'appfw': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c', 'uxc_en': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec', 'uxc_zh': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'}
+PASS  S8 write results: appfw 0, uxc_en 12 with rollback 0, no uxc_zh result
+PASS  S8 partial rollback (auto targets) exit 0  :: [s2] NEXT: cold boot then: stage2_driver.py rollback-verify --out <this dir>
+PASS  S8 partial rollback auto-selected only appfw  :: ['appfw']
+PASS  S8 partial rollback readback stock all_ok
+PASS  S8 all root shas == stock after recovery
+PASS  S8 rollback-verify step PASS on all 3 stock shas
+PASS  S8 verdict stays FAIL (write failed) but recovery.recovered_to_stock=true  :: FAIL
+
+--- S9: remount-probe subcommand ---
+PASS  S9 remount-probe exit 0  :: [s2] NEXT: G1-AP retry: stage2_driver.py write --plan zero-change --wbi-drop --out <...>/out/s2-g1ap-zerochange-2
+PASS  S9 probe status/verdict PASS; report kind=probe status=OK  :: ('PASS', 'OK')
+PASS  S9 probe report: rw verified, O_RDWR open ok, ro verified, open EROFS  :: (0, 30, '/dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0')
+PASS  S9 probe wrote no target byte (all 3 still stock)
+PASS  S9 s2-remount-probe.bin saved + report sha recorded  :: 80af097ea65bdda51fcd4ffad59d53363d14f00b9b48d9897be94e21c0702e81
+PASS  S9 probe out dir has a probe worker sha record  :: 92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d
+PASS  S9 zero-change write after probe succeeds (exit 0)  :: [s2] write step: PASS stop_reason=OK exit=0 out=<tmp>
+PASS  S9 result aggregate carries remount reports
+
+--- S10: remount rw failure -> remount_rw_failed ---
+PASS  S10 write exits 4  :: 4
+PASS  S10 stop_reason remount_rw_failed  :: ('FAIL', 'remount_rw_failed')
+PASS  S10 appfw status 22 REMOUNT_RW, errno 1 (EPERM), writes 0  :: ('REMOUNT_RW', 1, 0)
+PASS  S10 report saved: RW_FAILED rw_errno=1; file untouched; mounts ro  :: RW_FAILED
+PASS  S10 readback not reached (write failed before open)
+
+--- S11: ro restore failure -> remount_ro_failed ---
+PASS  S11 write exits 4  :: 4
+PASS  S11 stop_reason remount_ro_failed  :: ('FAIL', 'remount_ro_failed')
+PASS  S11 appfw status 23 REMOUNT_RO, errno 1, writes=14 (data written)  :: ('REMOUNT_RO', 1, 14)
+PASS  S11 report RO_FAILED ro_errno=1 ro_verified=0  :: RO_FAILED
+PASS  S11 appFw == candidate (write finished), mock /proc/mounts left rw
+PASS  S11 no partial-rollback step was started by the driver (results only appfw)
+
+--- S12: remount-probe failure (EPERM) ---
+PASS  S12 remount-probe exits 4 on EPERM  :: 4
+PASS  S12 probe status FAIL, stop_reason remount_probe_failed  :: ('FAIL', 'remount_probe_failed')
+PASS  S12 report RW_FAILED rw_errno=1, mounts still ro, target untouched
+PASS  S12 probe cleanup removed camera-side report/worker leftovers
+
+test_driver_mock: 92/92 PASS; 33.4s
+RESULT: PASS
+
+[exit=0]

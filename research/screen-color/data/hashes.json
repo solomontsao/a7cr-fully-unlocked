@@ -1,0 +1,198 @@
+{
+  "schema": "a7cr-screen-color/hashes/1",
+  "groups": {
+    "stock_studio211": {
+      "cpapp_b": {
+        "sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+        "size": 18085024
+      },
+      "appFw": {
+        "sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+        "size": 99960744,
+        "note": "from the Studio 2.11 dump; not redistributed in the repo"
+      },
+      "uxc_en": {
+        "sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+        "size": 158100,
+        "note": "from the Studio 2.11 dump"
+      },
+      "uxc_zh": {
+        "sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+        "size": 138300,
+        "note": "from the Studio 2.11 dump"
+      }
+    },
+    "v2b": {
+      "cpapp_studio211": {
+        "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+        "size": 18085024
+      },
+      "cpapp_golden201": {
+        "sha256": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
+        "size": 18085024
+      },
+      "uxc_en": {
+        "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+        "size": 158964
+      },
+      "uxc_zh": {
+        "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+        "size": 139180
+      },
+      "candidate_manifest_studio211": {
+        "sha256": "7ab99ab0b27186aeca0075db28687c87295bb6d505b4d0cdb33e4266fb2f6c3c",
+        "size": 49541
+      },
+      "candidate_manifest_golden201": {
+        "sha256": "5c5a3a408a8e46d11bfc14b818130fd16c107b390ffc7a27b7b22ba54abd1583",
+        "size": 49532
+      },
+      "appFw_studio211": {
+        "sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+        "size": 99960744,
+        "note": "candidate appFw (unchanged from the earlier live-AP candidate); whole file is NOT in the repo"
+      },
+      "appFw_golden201": {
+        "sha256": "205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288",
+        "size": 99960744,
+        "note": "not redistributed"
+      }
+    },
+    "drivers": {
+      "cp_only_driver.py": {
+        "sha256": "fec1ff2078f5d0f801aec61d4049d6cee8b45528180bbe76349fef97b39fbaa1",
+        "size": 167104
+      },
+      "stage2_driver.py": {
+        "sha256": "9b058bc1ee9f2bcca70953c27580b02047cfbea57c66a0db730281a1b3881f8b",
+        "size": 125467
+      },
+      "stage2_abi.py": {
+        "sha256": "90aefad32fbe85cda17b02731b2ecc6e0a503717f96a25d8b707191bafd30b99",
+        "size": 35358
+      },
+      "stage2_manifest.json": {
+        "sha256": "f70da1a99ce1ad3e8d86ce018d8cb74fca63b229705a4100226323763d0da6f4",
+        "size": 9714
+      },
+      "a7apwrite.so": {
+        "sha256": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415",
+        "size": 17056
+      },
+      "a7remountprobe.so": {
+        "sha256": "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d",
+        "size": 9560
+      },
+      "g1write.so": {
+        "sha256": "f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d",
+        "size": 9336,
+        "note": "work-tree dependency, not in the GitHub snapshot"
+      },
+      "wbi.so": {
+        "sha256": "e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4",
+        "size": 4664,
+        "note": "work-tree dependency, not in the GitHub snapshot"
+      },
+      "a7cr-partdump.so": {
+        "sha256": "593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f",
+        "size": 8576,
+        "note": "work-tree dependency, not in the GitHub snapshot"
+      }
+    },
+    "engine": {
+      "a7cr_live_cp.py": {
+        "sha256": "f55973d7ea4936591cc214a2089756648f7105e588bd91ab064ca11402c64032",
+        "size": 59938
+      },
+      "a7cr_sc_common.py": {
+        "sha256": "0921e9b0ec3cf04c4dd7fe87f6b3c2f5076b210c10431340fc32a3e5eebf44dd",
+        "size": 36812
+      },
+      "build_candidate.py": {
+        "sha256": "2dca4425a95d30b73744cec946b4e2eff7fdc05bf72fb6527f90aca7718d3d83",
+        "size": 24557
+      },
+      "verify_candidate.py": {
+        "sha256": "8c512b290aab16e6fef70404d2fc190c877e8aa8913240dae19aea0ec450714e",
+        "size": 11304
+      },
+      "anchors.json": {
+        "sha256": "42a7b73e033bd5d7945a5fc524cc8ff2fcae1fdb335e31c2b4d9e2ed4be5074a",
+        "size": 29435
+      },
+      "live_code_neutral": {
+        "sha256": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf",
+        "size": 1044
+      },
+      "live_code_demo": {
+        "sha256": "788f833dce6c89b838c1b2c6c4a1eed96cba3d8e5ad04f388ad8a9966f7de600",
+        "size": 1044
+      }
+    },
+    "evidence": {
+      "v2b_VERIFY-REPORT.md": {
+        "sha256": "2e81651573f6a1ae6b2760c3f27085f8745a0c6944f4dd0b3cffaa648c6cb1d6",
+        "size": 37534
+      },
+      "v2b_verdict.json": {
+        "sha256": "bde04b3ff3ec592096908853b74b07c55a66674ed4302cf245d12d62966992a2",
+        "size": 36567
+      },
+      "menu_test_README.md": {
+        "sha256": "9445d8668a6ac78bdd86af4cee2af74cddfae23c037700c9080c19646936abdc",
+        "size": 1763
+      },
+      "menu_test_slider-measurements.json": {
+        "sha256": "c682fb68a633b0a70fd24c82c9b427fc882a9856fc21aaa7501f4df9f5cb1e88",
+        "size": 529
+      },
+      "v2b_SHA256SUMS": {
+        "sha256": "0a3389bf7e97406146918daeac7a9449600b6b3ecfb5d7d0439a76eb5bf9b0e5",
+        "size": 16254
+      }
+    },
+    "superseded": {
+      "v2a_cpapp_studio211": {
+        "sha256": "319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe",
+        "note": "V2-A (contrast/gamma table); built, never flashed; superseded by V2-B"
+      },
+      "v2a_cpapp_golden201": {
+        "sha256": "f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf"
+      },
+      "v2a_uxc_en": {
+        "sha256": "42e73a39ed3fb1e2ea3d4f05fb1f3be285fe55c713ba63c0067ffc817184c50c"
+      },
+      "v2a_uxc_zh": {
+        "sha256": "62942a0f4e6b1424015faaff7e3bd07b9fc8bfa407baab60b4121c642a4dd406"
+      },
+      "p3a_live_cpapp_studio211": {
+        "sha256": "66f3cf78769c85f114aaaac2475a84796afb621856b3fd0c293ee20ff1c4d117",
+        "note": "round7 P3a table (G4-redo, G3/CP-only runs)"
+      },
+      "p3a_live_cpapp_golden201": {
+        "sha256": "dd11eb30ec847bded1cf0909aa297bfabd6adf04983c8f4e20ac57b628f5d97d"
+      },
+      "round2_state_reloc_studio211": {
+        "sha256": "468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e"
+      },
+      "initial_round7_studio211": {
+        "sha256": "ecc968bf839ef8160fc1ccfc9224a7dd1aee87841640727d26ea5e119a9263f7"
+      },
+      "old_base_studio211": {
+        "sha256": "7646342490a9a33b119452196cbc1fd33eef61d7da6a8b1119d79b693143f174"
+      },
+      "stage1_static_verified": {
+        "sha256": "f2f9b0be9b5437a8ea1beb5fb366cf11d6dd4da3e818abccfbf2e608bc3d9720",
+        "note": "static engine Stage1, D2=A final; verified on the real camera in round4"
+      },
+      "g3_state_probe": {
+        "sha256": "6e5c6e96704ac9f3a2190da5c068485cb52c2975234adc9f6342e10f5c080b98",
+        "note": "G3 state-write probe; cyan -> PASS; rolled back"
+      }
+    },
+    "notes": [
+      "SHA-256 values are computed from the actual files in the round7 V2-B tree where the file exists here; the four stock Studio 2.11 hashes and the appFw candidate hashes are transcribed from the round7 records (those whole files are not in the GitHub snapshot).",
+      "A prefix followed by an ellipsis is shown where only a prefix is published; all V2-B values are full 64-hex."
+    ]
+  }
+}

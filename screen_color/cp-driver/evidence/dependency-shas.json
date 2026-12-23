@@ -1,0 +1,175 @@
+{
+  "generated_utc": "2026-12-23T14:29:58Z",
+  "host": {
+    "python": "3.15.0",
+    "platform": "macOS-15.4.1-arm64-arm-64bit-Mach-O"
+  },
+  "inputs": {
+    "stock_cpapp": {
+      "path": "work/screencolor-port/cp/cpapp-b.bin",
+      "present": true,
+      "size": 18085024,
+      "sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
+    },
+    "candidate_cpapp": {
+      "path": "work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin",
+      "present": true,
+      "size": 18085024,
+      "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
+    },
+    "candidate_manifest": {
+      "path": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
+      "present": true,
+      "size": 49541,
+      "sha256": "7ab99ab0b27186aeca0075db28687c87295bb6d505b4d0cdb33e4266fb2f6c3c"
+    },
+    "candidate_windows": {
+      "path": "work/screencolor-port/round7/v2b/cp-driver/candidates/live_cp_v2b/windows.json",
+      "present": true,
+      "size": 80670,
+      "sha256": "4f8f99338de685b794a876e7aed19c780cc9d3b303d4feb1f2b8b955f48870ed"
+    },
+    "candidate_index": {
+      "path": "work/screencolor-port/round7/v2b/cp-driver/candidate_index.json",
+      "present": true,
+      "size": 24904,
+      "sha256": "29c63945cec8140ecda7c33804e9a8f7fc3030009186fc33149f0c14a8134306"
+    }
+  },
+  "code": {
+    "driver": {
+      "path": "work/screencolor-port/round7/v2b/cp-driver/cp_only_driver.py",
+      "present": true,
+      "size": 167104,
+      "sha256": "fec1ff2078f5d0f801aec61d4049d6cee8b45528180bbe76349fef97b39fbaa1"
+    },
+    "builder": {
+      "path": "work/screencolor-port/round7/v2b/cp-driver/build_cp_only.py",
+      "present": true,
+      "size": 15139,
+      "sha256": "5e70a19e20486bcebd776151efdc794227e29d99bb65b8b6130df3b5e0b9b48e"
+    },
+    "live_engine": {
+      "path": "work/screencolor-port/round7/v2b/live/a7cr_live_cp.py",
+      "present": true,
+      "size": 59938,
+      "sha256": "f55973d7ea4936591cc214a2089756648f7105e588bd91ab064ca11402c64032"
+    },
+    "live_common": {
+      "path": "work/screencolor-port/round7/v2b/live/a7cr_sc_common.py",
+      "present": true,
+      "size": 36812,
+      "sha256": "0921e9b0ec3cf04c4dd7fe87f6b3c2f5076b210c10431340fc32a3e5eebf44dd"
+    },
+    "g1_driver": {
+      "path": "work/screencolor-port/round3/g1/g1_driver.py",
+      "present": true,
+      "size": 83501,
+      "sha256": "ee7c0fca5e3f569ad7ca81a8d51db46b48d6b036fdb4222d782010cf72c9fc1d"
+    },
+    "g1write_so": {
+      "path": "work/screencolor-port/round3/g1/g1write.so",
+      "present": true,
+      "size": 9336,
+      "sha256": "f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d"
+    },
+    "g1write_c": {
+      "path": "work/screencolor-port/round3/g1/g1write.c",
+      "present": true,
+      "size": 18022,
+      "sha256": "2ba14896ef393ef9a705658e715f52c1d8fb45ff9bc7cead844b5fd56b27bc6b"
+    },
+    "g1write_logic_h": {
+      "path": "work/screencolor-port/round3/g1/g1write_logic.h",
+      "present": true,
+      "size": 17275,
+      "sha256": "3bc238c4b779b1c0d1cc2df02e26094fa211db0ae7457adddcafa2b933822716"
+    },
+    "wbi_so": {
+      "path": "work/screencolor-port/round3/g1/wbi.so",
+      "present": true,
+      "size": 4664,
+      "sha256": "e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4"
+    },
+    "dump_worker": {
+      "path": "work/live/worker/a7cr-partdump.so",
+      "present": true,
+      "size": 8576,
+      "sha256": "593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f"
+    },
+    "host_runner": {
+      "path": "work/screencolor-port/round3/g1/build/host_runner",
+      "present": true,
+      "size": 36408,
+      "sha256": "a75f63fb7f646f2cf1912d2b55308740d9260cb8202722d15ad9c9263eba3c19"
+    },
+    "g1_host_shim_c": {
+      "path": "work/screencolor-port/round3/g1/tests/g1_host_shim.c",
+      "present": true,
+      "size": 5964,
+      "sha256": "54b1332f9cfe343ef1a007eb31637e341313635c45ab3cbf630b42c5668df334"
+    },
+    "host_runner_c": {
+      "path": "work/screencolor-port/round3/g1/tests/host_runner.c",
+      "present": true,
+      "size": 763,
+      "sha256": "135047b674321fffe79f72834ad8f4a6dd1eae38b8f4c76f2b7e38a366546555"
+    }
+  },
+  "references": {
+    "g3_result": {
+      "path": "work/screencolor-port/round7/g3/RESULT.md",
+      "present": true,
+      "size": 1959,
+      "sha256": "41044f7447af31030f045914bb3bb09553ef13c76d85d7295b2bc0756648f2e8"
+    },
+    "g3_report": {
+      "path": "work/screencolor-port/round7/g3/REPORT.md",
+      "present": true,
+      "size": 27018,
+      "sha256": "9d0bc5c084c35c095cd9ad32982ebe0aa8175210f7052b4588708f6bc26c6ef3"
+    },
+    "live_report": {
+      "path": "work/screencolor-port/round7/v2b/live/REPORT.md",
+      "present": true,
+      "size": 12821,
+      "sha256": "ae232d649b50dc9994c09bde4ff77a58af3661c12b16b7a524a9c1be7ad78c9c"
+    },
+    "live_manifest": {
+      "path": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
+      "present": true,
+      "size": 49541,
+      "sha256": "7ab99ab0b27186aeca0075db28687c87295bb6d505b4d0cdb33e4266fb2f6c3c"
+    },
+    "state_reloc_report": {
+      "path": "work/screencolor-port/round2/state-reloc/REPORT.md",
+      "present": true,
+      "size": 17988,
+      "sha256": "03feeb0c4af639f2375958f52acb815f9694f75733de0aded782681c60170e1e"
+    },
+    "round4_fix_driver": {
+      "path": "work/screencolor-port/round4/fix/fix_driver.py",
+      "present": true,
+      "size": 153374,
+      "sha256": "629a942c10c3dc6461c59dae841d67c9bc7d31283849199bc68e39514109b95c"
+    },
+    "round5_engine_report": {
+      "path": "work/screencolor-port/round5/engine/REPORT.md",
+      "present": true,
+      "size": 20915,
+      "sha256": "4cd4dd4230104e0b21c35f2dabaef3c23652d10b4dd6ae75bfe0958f22a3c854"
+    },
+    "round7_decisions": {
+      "path": "work/screencolor-port/round7/DECISIONS.md",
+      "present": true,
+      "size": 1610,
+      "sha256": "77f30271d05fc73f215503fdf04b4e32178a76bd1afc85440347e144cb250b96"
+    },
+    "round7_readme": {
+      "path": "work/screencolor-port/round7/README.md",
+      "present": true,
+      "size": 2938,
+      "sha256": "b9c92aa93e2c598655d24c29de98bab449692333fd864283c63b10c9b49ada9f"
+    }
+  }
+}

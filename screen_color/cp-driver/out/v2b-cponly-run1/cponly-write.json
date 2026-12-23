@@ -1,0 +1,751 @@
+{
+  "schema": "a7cr-cponly-step/v1",
+  "step": "write",
+  "tool": "work/screencolor-port/round7/v2b/cp-driver/cp_only_driver.py",
+  "driver_sha256": "fec1ff2078f5d0f801aec61d4049d6cee8b45528180bbe76349fef97b39fbaa1",
+  "g1_driver_dependency_sha256": "ee7c0fca5e3f569ad7ca81a8d51db46b48d6b036fdb4222d782010cf72c9fc1d",
+  "started_utc": "2026-12-23T15:27:28Z",
+  "finished_utc": "2026-12-23T15:28:10Z",
+  "duration_seconds": 42.1,
+  "camera_io": true,
+  "status": "PASS",
+  "stop_reason": "OK",
+  "reason": "",
+  "exit_code": 0,
+  "host": {
+    "euid": 0,
+    "python": "3.15.0",
+    "platform": "macOS-15.4.1-arm64-arm-64bit-Mach-O"
+  },
+  "checks": [
+    {
+      "id": "euid_root",
+      "ok": true,
+      "hard": true,
+      "detail": "euid=0"
+    },
+    {
+      "id": "windows_match_stock_file",
+      "ok": true,
+      "hard": false,
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin"
+    },
+    {
+      "id": "windows_match_candidate_file",
+      "ok": true,
+      "hard": false,
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin"
+    },
+    {
+      "id": "windows_cover_exact_diff_runs",
+      "ok": true,
+      "hard": false,
+      "detail": "derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B"
+    },
+    {
+      "id": "windows_match_recomputed_coalescing",
+      "ok": true,
+      "hard": false,
+      "detail": "recomputed 10 windows / 1241 B"
+    },
+    {
+      "id": "candidate_indexed",
+      "ok": true,
+      "hard": true,
+      "detail": "candidate sha256=5822a911677a986d… index entry=live_cp_v2b"
+    },
+    {
+      "id": "candidate_policy_recorded",
+      "ok": true,
+      "hard": true,
+      "detail": "recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True"
+    },
+    {
+      "id": "candidate_policy_recomputed",
+      "ok": true,
+      "hard": true,
+      "detail": "live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok"
+    },
+    {
+      "id": "windows_json_valid",
+      "ok": true,
+      "hard": true,
+      "detail": "source=candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False"
+    },
+    {
+      "id": "windows_cover_allowed_regions",
+      "ok": true,
+      "hard": true,
+      "detail": "10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed"
+    },
+    {
+      "id": "g1write_worker_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d"
+    },
+    {
+      "id": "g1write_worker_elf",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'\\x7fELF' e_machine=183"
+    },
+    {
+      "id": "dump_worker_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f"
+    },
+    {
+      "id": "dump_worker_elf",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'\\x7fELF' e_machine=183"
+    },
+    {
+      "id": "wbi_worker_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "wbi.so 4664 B sha256=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4 expected=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4"
+    },
+    {
+      "id": "wbi_worker_elf",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'\\x7fELF' e_machine=183"
+    },
+    {
+      "id": "request_magic_version",
+      "ok": true,
+      "hard": true,
+      "detail": "version=1"
+    },
+    {
+      "id": "request_mode_write",
+      "ok": true,
+      "hard": true,
+      "detail": "mode=1 (want 1)"
+    },
+    {
+      "id": "request_flags_zero",
+      "ok": true,
+      "hard": true,
+      "detail": "flags=0 (want 0; G1_FLAG_ZERO_CHANGE must be clear)"
+    },
+    {
+      "id": "request_file_size",
+      "ok": true,
+      "hard": true,
+      "detail": "file_size=18085024"
+    },
+    {
+      "id": "request_window_count",
+      "ok": true,
+      "hard": true,
+      "detail": "window_count=10 (windows JSON 10)"
+    },
+    {
+      "id": "request_total_bytes",
+      "ok": true,
+      "hard": true,
+      "detail": "total=1241 (windows JSON 1241)"
+    },
+    {
+      "id": "request_expected_before_sha",
+      "ok": true,
+      "hard": true,
+      "detail": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
+    },
+    {
+      "id": "request_expected_after_sha",
+      "ok": true,
+      "hard": true,
+      "detail": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
+    },
+    {
+      "id": "request_expected_shas_differ",
+      "ok": true,
+      "hard": true,
+      "detail": "before=7ae3e7105cd6c641… after=5822a911677a986d…"
+    },
+    {
+      "id": "request_windows_exact",
+      "ok": true,
+      "hard": true,
+      "detail": "10 windows: before=stock after=candidate"
+    },
+    {
+      "id": "request_built",
+      "ok": true,
+      "hard": true,
+      "detail": "cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241"
+    },
+    {
+      "id": "request_before_after_differ",
+      "ok": true,
+      "hard": true,
+      "detail": "expected_before != expected_after and window before != after (non-zero-change)"
+    },
+    {
+      "id": "host_free_space",
+      "ok": true,
+      "hard": false,
+      "detail": "free=810729 MiB at /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1"
+    },
+    {
+      "id": "usb_mode_0e86_before",
+      "ok": true,
+      "hard": true,
+      "detail": "PIDs=['0e86'] (expect 0e86)"
+    },
+    {
+      "id": "no_0336_or_brick_state",
+      "ok": true,
+      "hard": true,
+      "detail": "no 0336/0D68/096F before auth"
+    },
+    {
+      "id": "camera_identity",
+      "ok": true,
+      "hard": true,
+      "detail": "exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=0 ports=[1]"
+    },
+    {
+      "id": "service_mode_entered",
+      "ok": true,
+      "hard": true,
+      "detail": "normal MSC auth -> 0336 -> second auth (LiveSession)"
+    },
+    {
+      "id": "mount",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd2 mount returned"
+    },
+    {
+      "id": "no_leftover_tmp_jiritsu",
+      "ok": true,
+      "hard": true,
+      "detail": "leftover /tmp/jiritsu paths: none"
+    },
+    {
+      "id": "request_staged_readback",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778"
+    },
+    {
+      "id": "result_magic",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'A7G1R001' version=1"
+    },
+    {
+      "id": "result_status_ok",
+      "ok": true,
+      "hard": true,
+      "detail": "status=0 (OK) errno=0"
+    },
+    {
+      "id": "result_phase_done",
+      "ok": true,
+      "hard": true,
+      "detail": "phase=10"
+    },
+    {
+      "id": "result_mode_write_flags0",
+      "ok": true,
+      "hard": true,
+      "detail": "mode=1 flags=0"
+    },
+    {
+      "id": "result_window_count",
+      "ok": true,
+      "hard": true,
+      "detail": "window_count=10 window_bytes=1241"
+    },
+    {
+      "id": "result_writes",
+      "ok": true,
+      "hard": true,
+      "detail": "writes=10"
+    },
+    {
+      "id": "result_readback_windows",
+      "ok": true,
+      "hard": true,
+      "detail": "readback_windows_ok=10 readback_bytes=1241"
+    },
+    {
+      "id": "result_rollback",
+      "ok": true,
+      "hard": true,
+      "detail": "rollback_status=0 rollback_windows_ok=0"
+    },
+    {
+      "id": "result_errno_zero",
+      "ok": true,
+      "hard": true,
+      "detail": "errno_value=0"
+    },
+    {
+      "id": "result_request_bytes",
+      "ok": true,
+      "hard": true,
+      "detail": "request_bytes=2770 expected=2770"
+    },
+    {
+      "id": "result_file_size",
+      "ok": true,
+      "hard": true,
+      "detail": "file_size=18085024 file_size_after=18085024"
+    },
+    {
+      "id": "result_inode_nonzero",
+      "ok": true,
+      "hard": true,
+      "detail": "inode=222"
+    },
+    {
+      "id": "result_euid_pid",
+      "ok": true,
+      "hard": true,
+      "detail": "euid=0 pid=519"
+    },
+    {
+      "id": "result_before_sha",
+      "ok": true,
+      "hard": true,
+      "detail": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
+    },
+    {
+      "id": "result_after_sha",
+      "ok": true,
+      "hard": true,
+      "detail": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
+    },
+    {
+      "id": "result_expected_shas",
+      "ok": true,
+      "hard": true,
+      "detail": "exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…"
+    },
+    {
+      "id": "result_zero_change_zero",
+      "ok": true,
+      "hard": true,
+      "detail": "zero_change=0 (CP-only apply is non-zero-change)"
+    },
+    {
+      "id": "result_reserved_zero",
+      "ok": true,
+      "hard": true,
+      "detail": "reserved=00000000000000000000000000000000"
+    },
+    {
+      "id": "result_worker_cleanup",
+      "ok": true,
+      "hard": true,
+      "detail": "worker self-unlink ok"
+    },
+    {
+      "id": "readback_cnflasha8_enumerated",
+      "ok": true,
+      "hard": true,
+      "detail": "/dev/cnflasha8 size=67108864 enum_seconds=0.04"
+    },
+    {
+      "id": "readback_cpapp_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
+    },
+    {
+      "id": "readback_windows_equal_expected",
+      "ok": true,
+      "hard": true,
+      "detail": "10 windows / 1241 B; mismatches=0"
+    },
+    {
+      "id": "cleanup_camera_temp",
+      "ok": true,
+      "hard": false,
+      "detail": "cmd18 cleanup: 8/8 ok"
+    },
+    {
+      "id": "umount",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd2 umount returned"
+    },
+    {
+      "id": "camera_returned_0e86_after",
+      "ok": true,
+      "hard": false,
+      "detail": "after session PIDs=['0e86']"
+    }
+  ],
+  "warnings": [],
+  "out_dir": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1",
+  "expected_state_after_write": "candidate",
+  "phase": "done",
+  "candidate_decoded": {
+    "name": "live_cp_v2b",
+    "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "size": 18085024,
+    "diff_run_count": 157,
+    "changed_bytes_total": 792,
+    "state_file_zero": true,
+    "revert_equals_stock": true,
+    "inspect": {
+      "in_camera_menu": true,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "flags": 161,
+      "gain_en": false,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through_en": true,
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "matrix2_q8": [
+        256,
+        0,
+        0,
+        0,
+        256,
+        0,
+        0,
+        0,
+        256
+      ],
+      "live_code_va": 12776672,
+      "live_code_file": 11695328,
+      "live_state_va": 1099776,
+      "live_state_file": 18432,
+      "live_code_present": true,
+      "cave_va": 12776416,
+      "hooks": [
+        "0x5596e2",
+        "0xbe175a",
+        "0xbe1808",
+        "0xbe1e60",
+        "0x5595a8",
+        "0x1c45ea",
+        "0xbe26fa"
+      ],
+      "state": {
+        "temp_byte": 0,
+        "temp_idx_raw": 4,
+        "temp_idx": 4,
+        "temp_ab": 0.0,
+        "temp_label_en": "Standard (0)",
+        "temp_label_zh": "标准 (0)",
+        "color_byte": 0,
+        "color_idx": 7,
+        "display": 8,
+        "profile_label_en": "Stock Neutral",
+        "profile_label_zh": "原厂直通",
+        "dirty": 0,
+        "dirty_name": "clean"
+      }
+    },
+    "manifest": {
+      "path": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
+      "problems": [],
+      "manifest_agrees": true
+    },
+    "policy_ok": true
+  },
+  "candidate_facts_recomputed": {
+    "name": "live_cp_v2b",
+    "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "size": 18085024,
+    "diff_run_count": 157,
+    "changed_bytes_total": 792,
+    "state_file_zero": true,
+    "revert_equals_stock": true,
+    "inspect": {
+      "in_camera_menu": true,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "flags": 161,
+      "gain_en": false,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through_en": true,
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "matrix2_q8": [
+        256,
+        0,
+        0,
+        0,
+        256,
+        0,
+        0,
+        0,
+        256
+      ],
+      "live_code_va": 12776672,
+      "live_code_file": 11695328,
+      "live_state_va": 1099776,
+      "live_state_file": 18432,
+      "live_code_present": true,
+      "cave_va": 12776416,
+      "hooks": [
+        "0x5596e2",
+        "0xbe175a",
+        "0xbe1808",
+        "0xbe1e60",
+        "0x5595a8",
+        "0x1c45ea",
+        "0xbe26fa"
+      ],
+      "state": {
+        "temp_byte": 0,
+        "temp_idx_raw": 4,
+        "temp_idx": 4,
+        "temp_ab": 0.0,
+        "temp_label_en": "Standard (0)",
+        "temp_label_zh": "标准 (0)",
+        "color_byte": 0,
+        "color_idx": 7,
+        "display": 8,
+        "profile_label_en": "Stock Neutral",
+        "profile_label_zh": "原厂直通",
+        "dirty": 0,
+        "dirty_name": "clean"
+      }
+    },
+    "manifest": {
+      "path": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
+      "problems": [],
+      "manifest_agrees": true
+    },
+    "policy_ok": true
+  },
+  "candidate": {
+    "name": "live_cp_v2b",
+    "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "size": 18085024,
+    "path": "work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin",
+    "config": null,
+    "normalized": null,
+    "indexed": true,
+    "decoded": {
+      "name": "live_cp_v2b",
+      "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "size": 18085024,
+      "diff_run_count": 157,
+      "changed_bytes_total": 792,
+      "state_file_zero": true,
+      "revert_equals_stock": true,
+      "inspect": {
+        "in_camera_menu": true,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "flags": 161,
+        "gain_en": false,
+        "gamma_en": false,
+        "mat2_en": false,
+        "through_en": true,
+        "gamma_poly_q10": [
+          0,
+          0,
+          0
+        ],
+        "matrix2_q8": [
+          256,
+          0,
+          0,
+          0,
+          256,
+          0,
+          0,
+          0,
+          256
+        ],
+        "live_code_va": 12776672,
+        "live_code_file": 11695328,
+        "live_state_va": 1099776,
+        "live_state_file": 18432,
+        "live_code_present": true,
+        "cave_va": 12776416,
+        "hooks": [
+          "0x5596e2",
+          "0xbe175a",
+          "0xbe1808",
+          "0xbe1e60",
+          "0x5595a8",
+          "0x1c45ea",
+          "0xbe26fa"
+        ],
+        "state": {
+          "temp_byte": 0,
+          "temp_idx_raw": 4,
+          "temp_idx": 4,
+          "temp_ab": 0.0,
+          "temp_label_en": "Standard (0)",
+          "temp_label_zh": "标准 (0)",
+          "color_byte": 0,
+          "color_idx": 7,
+          "display": 8,
+          "profile_label_en": "Stock Neutral",
+          "profile_label_zh": "原厂直通",
+          "dirty": 0,
+          "dirty_name": "clean"
+        }
+      },
+      "manifest": {
+        "path": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
+        "problems": [],
+        "manifest_agrees": true
+      },
+      "policy_ok": true
+    }
+  },
+  "windows": {
+    "path": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1/cponly-windows.json",
+    "sha256": "c73ab81a239547c33267e0917740046fb3b24ad52ff8de812ec526c97ed203b5",
+    "source": "candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin",
+    "window_count": 10,
+    "window_bytes": 1241,
+    "diff_run_count": 157,
+    "diff_bytes": 792,
+    "all_zero_change": false,
+    "stock_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+    "candidate_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "candidate_name": "live_cp_v2b",
+    "config": null
+  },
+  "request": {
+    "file": "cponly-request.bin",
+    "bytes": 2770,
+    "sha256": "91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778",
+    "direction": "apply",
+    "mode": 1,
+    "flags": 0,
+    "window_count": 10,
+    "window_bytes": 1241,
+    "expected_before_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+    "expected_after_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "zero_change_requested": false
+  },
+  "device": {
+    "usb_devices_before": [
+      {
+        "pid": "0e86",
+        "product": "ILCE-7CR",
+        "interfaces": [
+          8
+        ]
+      }
+    ],
+    "model": "ILCE-7CR",
+    "normal_usb": "054c:0e86",
+    "usb_serial": "D1327034D646",
+    "usb_serial_sha256": "e6eafb81fcdfb6344eaa2d8a0446f272cafff2f9353e087041c52eba25795391",
+    "bus": 0,
+    "ports": [
+      1
+    ],
+    "service_entered": true,
+    "leftovers_before": [],
+    "usb_devices_after": [
+      {
+        "pid": "0e86",
+        "product": "ILCE-7CR",
+        "interfaces": [
+          8
+        ]
+      }
+    ]
+  },
+  "result_file": {
+    "file": "cponly-worker-result.bin",
+    "bytes": 256,
+    "sha256": "ab7072af75a7ad4ecb9d9bd51f779b638eb8cf9a454e2540d413aaadf918dceb"
+  },
+  "result": {
+    "magic": "A7G1R001",
+    "version": 1,
+    "phase": 10,
+    "status": 0,
+    "mode": 1,
+    "flags": 0,
+    "window_count": 10,
+    "window_bytes": 1241,
+    "writes": 10,
+    "readback_windows_ok": 10,
+    "readback_bytes": 1241,
+    "rollback_status": 0,
+    "rollback_windows_ok": 0,
+    "errno_value": 0,
+    "request_bytes": 2770,
+    "file_size": 18085024,
+    "inode": 222,
+    "euid": 0,
+    "pid": 519,
+    "file_size_after": 18085024,
+    "before_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+    "after_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "expected_before_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+    "expected_after_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "zero_change": 0,
+    "cleanup_status": 0,
+    "reserved": "00000000000000000000000000000000",
+    "status_name": "OK"
+  },
+  "readback": {
+    "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "size": 18085024,
+    "expected_state": "candidate",
+    "expected_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "expected_size": 18085024,
+    "equal_expected": true,
+    "equal_stock": false,
+    "equals_candidate": true,
+    "window_count": 10,
+    "window_bytes": 1241,
+    "window_expect_field": "after_hex",
+    "window_mismatches": [],
+    "windows_all_equal_expected": true,
+    "windows_fetched": 3,
+    "bytes_fetched": 25165824,
+    "source_calls": 3,
+    "source_bytes": 25165824,
+    "seconds": 5.27,
+    "fat_meta": {
+      "fs": "vfat/fat",
+      "fs_path": "/cpapp-b.bin",
+      "size": 18085024,
+      "mtime": 315504000
+    }
+  },
+  "cleanup": {
+    "/tmp/jiritsu/a7cr.g1.request": true,
+    "/tmp/jiritsu/a7cr.g1.result": true,
+    "/tmp/jiritsu/a7cr.wbi.request": true,
+    "/tmp/jiritsu/a7cr.wbi.result": true,
+    "/tmp/jiritsu/a7cr.updater.request": true,
+    "/tmp/jiritsu/a7cr.updater.result": true,
+    "/tmp/jiritsu/a7cr.updater.chunk": true,
+    "/tmp/jiritsu/libJit.so": true
+  }
+}

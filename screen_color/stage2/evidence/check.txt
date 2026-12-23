@@ -1,0 +1,52 @@
+PASS  manifest readable + schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json
+PASS  worker file sha == manifest worker.sha256  :: 8ee1254f59cd547d… vs 8ee1254f59cd547d…
+PASS  worker file == audited WORKER_SHA  :: 8ee1254f59cd547d…
+PASS  worker size < cmd16 payload cap  :: 17056
+PASS  probe worker file sha == PROBE_WORKER_SHA  :: 92b5a6c4089bbe74…
+PASS  probe worker size < cmd16 payload cap  :: 9560
+PASS  plan install valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 3142 B
+PASS  install/appfw request 862 B <= cmd16 data cap  :: 862 B
+PASS  install/appfw flags == 0
+PASS  install/appfw after > before only for UXC  :: 99960744->99960744
+PASS  install/uxc_en request 1132 B <= cmd16 data cap  :: 1132 B
+PASS  install/uxc_en flags == 0
+PASS  install/uxc_en after > before only for UXC  :: 158100->158964
+PASS  install/uxc_zh request 1148 B <= cmd16 data cap  :: 1148 B
+PASS  install/uxc_zh flags == 0
+PASS  install/uxc_zh after > before only for UXC  :: 138300->139180
+PASS  plan rollback valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 3142 B
+PASS  rollback/appfw request 862 B <= cmd16 data cap  :: 862 B
+PASS  rollback/appfw size shrink mirrors install  :: 99960744
+PASS  rollback/uxc_en request 1132 B <= cmd16 data cap  :: 1132 B
+PASS  rollback/uxc_en size shrink mirrors install  :: 158100
+PASS  rollback/uxc_zh request 1148 B <= cmd16 data cap  :: 1148 B
+PASS  rollback/uxc_zh size shrink mirrors install  :: 138300
+PASS  rollback/appfw before == install after
+PASS  rollback/appfw after == install before
+PASS  rollback/uxc_en before == install after
+PASS  rollback/uxc_en after == install before
+PASS  rollback/uxc_zh before == install after
+PASS  rollback/uxc_zh after == install before
+PASS  plan zero-change valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 1366 B
+PASS  zero-change/appfw request 862 B <= cmd16 data cap  :: 862 B
+PASS  zero-change/appfw flags == ZERO_CHANGE  :: 1
+PASS  zero-change/appfw sha before == after  :: 10eee311fd25
+PASS  zero-change/uxc_en request 252 B <= cmd16 data cap  :: 252 B
+PASS  zero-change/uxc_en flags == ZERO_CHANGE  :: 1
+PASS  zero-change/uxc_en sha before == after  :: 9609ba795f4c
+PASS  zero-change/uxc_zh request 252 B <= cmd16 data cap  :: 252 B
+PASS  zero-change/uxc_zh flags == ZERO_CHANGE  :: 1
+PASS  zero-change/uxc_zh sha before == after  :: 35f7f7eda7f2
+PASS  zero-change/appfw sha == stock
+PASS  zero-change/uxc_en sha == stock
+PASS  zero-change/uxc_zh sha == stock
+PASS  S2 writable set is exactly 4 /tmp/jiritsu paths  :: ['/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.updater.request', '/tmp/jiritsu/a7cr.wbi.request', '/tmp/jiritsu/libJit.so']
+PASS  no /usr or /cp path in JIRITSU whitelist
+PASS  S2_ALLOWED_PATHS has 11 exact paths (10 stage2 + a7cr.s2.remount)  :: 11
+PASS  S2_REMOUNT allow-listed read-only (never a host cmd16 target)  :: /tmp/jiritsu/a7cr.s2.remount
+PASS  remount report ABI magic/size  :: (b'A7S2M001', 896)
+PASS  probe request ABI  :: 16
+
+[s2] check: 48/48 PASS
+
+[exit=0]

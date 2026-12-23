@@ -1,0 +1,247 @@
+{
+  "checks": [
+    {
+      "id": "manifest readable + schema",
+      "ok": true,
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json"
+    },
+    {
+      "id": "worker file sha == manifest worker.sha256",
+      "ok": true,
+      "detail": "8ee1254f59cd547d… vs 8ee1254f59cd547d…"
+    },
+    {
+      "id": "worker file == audited WORKER_SHA",
+      "ok": true,
+      "detail": "8ee1254f59cd547d…"
+    },
+    {
+      "id": "worker size < cmd16 payload cap",
+      "ok": true,
+      "detail": "17056"
+    },
+    {
+      "id": "probe worker file sha == PROBE_WORKER_SHA",
+      "ok": true,
+      "detail": "92b5a6c4089bbe74…"
+    },
+    {
+      "id": "probe worker size < cmd16 payload cap",
+      "ok": true,
+      "detail": "9560"
+    },
+    {
+      "id": "plan install valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
+      "ok": true,
+      "detail": "requests total 3142 B"
+    },
+    {
+      "id": "install/appfw request 862 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "862 B"
+    },
+    {
+      "id": "install/appfw flags == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "install/appfw after > before only for UXC",
+      "ok": true,
+      "detail": "99960744->99960744"
+    },
+    {
+      "id": "install/uxc_en request 1132 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1132 B"
+    },
+    {
+      "id": "install/uxc_en flags == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "install/uxc_en after > before only for UXC",
+      "ok": true,
+      "detail": "158100->158964"
+    },
+    {
+      "id": "install/uxc_zh request 1148 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1148 B"
+    },
+    {
+      "id": "install/uxc_zh flags == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "install/uxc_zh after > before only for UXC",
+      "ok": true,
+      "detail": "138300->139180"
+    },
+    {
+      "id": "plan rollback valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
+      "ok": true,
+      "detail": "requests total 3142 B"
+    },
+    {
+      "id": "rollback/appfw request 862 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "862 B"
+    },
+    {
+      "id": "rollback/appfw size shrink mirrors install",
+      "ok": true,
+      "detail": "99960744"
+    },
+    {
+      "id": "rollback/uxc_en request 1132 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1132 B"
+    },
+    {
+      "id": "rollback/uxc_en size shrink mirrors install",
+      "ok": true,
+      "detail": "158100"
+    },
+    {
+      "id": "rollback/uxc_zh request 1148 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1148 B"
+    },
+    {
+      "id": "rollback/uxc_zh size shrink mirrors install",
+      "ok": true,
+      "detail": "138300"
+    },
+    {
+      "id": "rollback/appfw before == install after",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback/appfw after == install before",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback/uxc_en before == install after",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback/uxc_en after == install before",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback/uxc_zh before == install after",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback/uxc_zh after == install before",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "plan zero-change valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
+      "ok": true,
+      "detail": "requests total 1366 B"
+    },
+    {
+      "id": "zero-change/appfw request 862 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "862 B"
+    },
+    {
+      "id": "zero-change/appfw flags == ZERO_CHANGE",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "zero-change/appfw sha before == after",
+      "ok": true,
+      "detail": "10eee311fd25"
+    },
+    {
+      "id": "zero-change/uxc_en request 252 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "252 B"
+    },
+    {
+      "id": "zero-change/uxc_en flags == ZERO_CHANGE",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "zero-change/uxc_en sha before == after",
+      "ok": true,
+      "detail": "9609ba795f4c"
+    },
+    {
+      "id": "zero-change/uxc_zh request 252 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "252 B"
+    },
+    {
+      "id": "zero-change/uxc_zh flags == ZERO_CHANGE",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "zero-change/uxc_zh sha before == after",
+      "ok": true,
+      "detail": "35f7f7eda7f2"
+    },
+    {
+      "id": "zero-change/appfw sha == stock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "zero-change/uxc_en sha == stock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "zero-change/uxc_zh sha == stock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S2 writable set is exactly 4 /tmp/jiritsu paths",
+      "ok": true,
+      "detail": "['/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.updater.request', '/tmp/jiritsu/a7cr.wbi.request', '/tmp/jiritsu/libJit.so']"
+    },
+    {
+      "id": "no /usr or /cp path in JIRITSU whitelist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S2_ALLOWED_PATHS has 11 exact paths (10 stage2 + a7cr.s2.remount)",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "id": "S2_REMOUNT allow-listed read-only (never a host cmd16 target)",
+      "ok": true,
+      "detail": "/tmp/jiritsu/a7cr.s2.remount"
+    },
+    {
+      "id": "remount report ABI magic/size",
+      "ok": true,
+      "detail": "(b'A7S2M001', 896)"
+    },
+    {
+      "id": "probe request ABI",
+      "ok": true,
+      "detail": "16"
+    }
+  ],
+  "passed": 48,
+  "total": 48,
+  "result": "PASS"
+}

@@ -1,0 +1,101 @@
+PASS  req magic A7S2W001
+PASS  res magic A7S2R001
+PASS  header 128 / entry 16 / result 256 / max windows 64
+PASS  result struct is 256 B
+PASS  cmd16 cap 65517
+PASS  3 target ids 0/1/2
+PASS  manifest schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json
+PASS  manifest worker sha == WORKER_SHA  :: 8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415
+PASS  manifest plan studio211/install builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
+PASS  manifest plan studio211/rollback builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
+PASS  manifest plan studio211/zero-change builds  :: {'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}
+PASS  manifest plan golden201/install builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
+PASS  manifest plan golden201/rollback builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
+PASS  manifest plan golden201/zero-change builds  :: {'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}
+PASS  studio211/appfw install windows valid
+PASS  studio211/appfw rollback windows valid
+PASS  studio211/appfw zero-change windows valid
+PASS  studio211/appfw rollback == reverse(install)
+PASS  studio211/appfw zero-change after == before (stock bytes)
+PASS  studio211/appfw install 14 windows / 255 B  :: (14, 255)
+PASS  studio211/uxc_en install windows valid
+PASS  studio211/uxc_en rollback windows valid
+PASS  studio211/uxc_en zero-change windows valid
+PASS  studio211/uxc_en rollback == reverse(install)
+PASS  studio211/uxc_en zero-change after == before (stock bytes)
+PASS  studio211/uxc_en append window present
+PASS  studio211/uxc_zh install windows valid
+PASS  studio211/uxc_zh rollback windows valid
+PASS  studio211/uxc_zh zero-change windows valid
+PASS  studio211/uxc_zh rollback == reverse(install)
+PASS  studio211/uxc_zh zero-change after == before (stock bytes)
+PASS  studio211/uxc_zh append window present
+PASS  golden201/appfw install windows valid
+PASS  golden201/appfw rollback windows valid
+PASS  golden201/appfw zero-change windows valid
+PASS  golden201/appfw rollback == reverse(install)
+PASS  golden201/appfw zero-change after == before (stock bytes)
+PASS  golden201/appfw install 14 windows / 255 B  :: (14, 255)
+PASS  golden201/uxc_en install windows valid
+PASS  golden201/uxc_en rollback windows valid
+PASS  golden201/uxc_en zero-change windows valid
+PASS  golden201/uxc_en rollback == reverse(install)
+PASS  golden201/uxc_en zero-change after == before (stock bytes)
+PASS  golden201/uxc_en append window present
+PASS  golden201/uxc_zh install windows valid
+PASS  golden201/uxc_zh rollback windows valid
+PASS  golden201/uxc_zh zero-change windows valid
+PASS  golden201/uxc_zh rollback == reverse(install)
+PASS  golden201/uxc_zh zero-change after == before (stock bytes)
+PASS  golden201/uxc_zh append window present
+PASS  build_request -> parse_request round-trip  :: (3, 46, 910)
+PASS  parse_request rejects bad magic
+PASS  parse_request rejects bad target
+PASS  parse_request rejects bad mode
+PASS  parse_request rejects bad flags
+PASS  parse_request rejects bad fnv
+PASS  parse_request rejects truncated request
+PASS  derive_windows equal-length edit
+PASS  derive_windows grow: append window
+PASS  derive_windows shrink: truncate window
+PASS  reverse_windows install->rollback exact
+PASS  A7S2M001 report parses (896 B)
+PASS  A7S2M001 report contract checks pass
+PASS  mount_line_is_ro()
+PASS  A7S2M001 RW_FAILED caught
+PASS  A7S2M001 bad magic / truncated rejected
+PASS  A7S2M001 probe report (O_RDWR rw ok / ro EROFS) checks pass
+PASS  probe request ABI
+PASS  S2_ALLOWED_PATHS has 11 exact paths  :: 11
+PASS  S2_WRITABLE_PATHS is request/worker only + wbi
+PASS  no target data path is JIRITSU-writable
+PASS  path not allowed: '/usr/lib/appFw.so'
+PASS  path not allowed: '/cp/cpapp-b.bin'
+PASS  path not allowed: '/tmp/jiritsu/../cp/cpapp-b.bin'
+PASS  path not allowed: '/tmp/jiritsu/a7cr.s2.request/../x'
+PASS  path not allowed: ''
+PASS  read-only path not writable: /tmp/jiritsu/a7cr.s2.result
+PASS  read-only path not writable: /tmp/jiritsu/a7cr.s2.remount
+PASS  read-only path not writable: /tmp/jiritsu/a7cr.updater.result
+PASS  read-only path not writable: /tmp/jiritsu/a7cr.updater.chunk
+PASS  wbi result parses
+PASS  wbi checks all pass
+PASS  wbi bad magic caught by check_wbi_result
+PASS  aggregate: write+wbi without verify -> INCOMPLETE  :: INCOMPLETE
+PASS  aggregate: install+verify -> PASS (candidate)  :: PASS
+PASS  aggregate: rollback w/o wbi -> INCOMPLETE
+PASS  aggregate: all rollback steps -> ROLLED_BACK (stock)  :: ROLLED_BACK
+PASS  aggregate: any FAIL -> FAIL  :: FAIL
+PASS  aggregate: empty -> INCOMPLETE write_not_run
+PASS  aggregate: zero-change + verify -> PASS (stock_after_zero_change)  :: stock_after_zero_change
+PASS  step files list complete
+PASS  out root under stage2
+PASS  default worker path
+PASS  default probe worker path
+PASS  wbi worker path exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round3/g1/wbi.so
+PASS  dump worker path exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/live/worker/a7cr-partdump.so
+
+selftest: 96/96 PASS
+RESULT: PASS
+
+[exit=0]

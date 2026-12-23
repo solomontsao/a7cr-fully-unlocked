@@ -1,0 +1,922 @@
+{
+  "schema": "a7cr-s2-remount-elf-audit/v1",
+  "results": [
+    {
+      "kind": "write",
+      "so": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/a7apwrite.so",
+      "sha256": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415",
+      "size": 17056,
+      "checks": [
+        {
+          "id": "write.E1.1 ELF64 LSB aarch64 ET_DYN",
+          "ok": true,
+          "detail": "type=ET_DYN machine=EM_AARCH64 entry=0"
+        },
+        {
+          "id": "write.E1.2 e_phnum=9 e_shnum=14",
+          "ok": true,
+          "detail": "phnum=9 shnum=14"
+        },
+        {
+          "id": "write.E1.3 size <= 65520 (cmd16 limit)",
+          "ok": true,
+          "detail": "17056 B"
+        },
+        {
+          "id": "write.E2.1 4 PT_LOAD flags == [R, R-X, RW, RW]",
+          "ok": true,
+          "detail": "[4, 5, 6, 6]"
+        },
+        {
+          "id": "write.E2.2 no W+X segment",
+          "ok": true,
+          "detail": "[4, 5, 6, 6]"
+        },
+        {
+          "id": "write.E3.1 dynsym == [null, _init]",
+          "ok": true,
+          "detail": "['', '_init']"
+        },
+        {
+          "id": "write.E3.2 _init GLOBAL FUNC defined in .text, size>0",
+          "ok": true,
+          "detail": "bind=STB_GLOBAL type=STT_FUNC size=7732"
+        },
+        {
+          "id": "write.E3.3 no undefined dynsym entries",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "write.E3.4 no DT_NEEDED",
+          "ok": true,
+          "detail": "tags=['DT_FLAGS', 'DT_FLAGS_1', 'DT_GNU_HASH', 'DT_HASH', 'DT_INIT', 'DT_NULL', 'DT_STRSZ', 'DT_STRTAB', 'DT_SYMENT', 'DT_SYMTAB']"
+        },
+        {
+          "id": "write.E3.5 no DT_RELA/DT_JMPREL/DT_REL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "id": "write.E3.6 DT_INIT == _init st_value == .text.sh_addr",
+          "ok": true,
+          "detail": "DT_INIT=0x106c8 st_value=0x106c8 .text=0x106c8"
+        },
+        {
+          "id": "write.E3.7 .text is SHF_EXECINSTR|SHF_ALLOC and inside R-X PT_LOAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "id": "write.E4.1 no writable initialized data section",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "id": "write.E4.2 .bss present and < 1 MiB",
+          "ok": true,
+          "detail": "207088"
+        },
+        {
+          "id": "write.E5.1 all svc numbers inferred",
+          "ok": true,
+          "detail": "46 svc sites"
+        },
+        {
+          "id": "write.E5.2 syscall numbers subset of documented set for this worker",
+          "ok": true,
+          "detail": "['close', 'fstat', 'fsync', 'ftruncate', 'geteuid', 'getpid', 'mount', 'openat', 'pread64', 'pwrite64', 'read', 'unlinkat', 'write']"
+        },
+        {
+          "id": "write.E5.3 required syscalls present (mount=40 etc)",
+          "ok": true,
+          "detail": "missing=[]; has ftruncate46=ftruncate mount40=yes"
+        },
+        {
+          "id": "write.E5.4 no execve/reboot/socket/ioctl/... syscall",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "write.E5.5 mount(40) sites count",
+          "ok": true,
+          "detail": "['0x11298', '0x11718']"
+        },
+        {
+          "id": "write.E5.6 every mount(40) targets /usr with MS_REMOUNT (0x20) in flags",
+          "ok": true,
+          "detail": "[{'svc_addr': '0x11298', 'path': '/usr', 'flags_insn': 'orr x3, x8, #0x20', 'ms_remount': True}, {'svc_addr': '0x11718', 'path': '/usr', 'flags_insn': 'orr x3, x8, #0x20', 'ms_remount': True}]"
+        },
+        {
+          "id": "write.E6.1 openat site count",
+          "ok": true,
+          "detail": "['0x1099c', '0x110a0', '0x12a64', '0x12c00', '0x13244']"
+        },
+        {
+          "id": "write.E6.2 dynamic-path openat count",
+          "ok": true,
+          "detail": "['0x110a0']"
+        },
+        {
+          "id": "write.E6.3 literal openat (path, flags) multiset == expected whitelist",
+          "ok": true,
+          "detail": "{'/tmp/jiritsu/a7cr.s2.request': {0: 1}, '/tmp/jiritsu/a7cr.s2.remount': {577: 1}, '/tmp/jiritsu/a7cr.s2.result': {577: 1}, '/proc/mounts': {0: 1}}"
+        },
+        {
+          "id": "write.E6.4 no unresolved openat path/flags",
+          "ok": true,
+          "detail": "[{'svc_addr': '0x1099c', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.request', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x110a0', 'path_kind': 'dynamic_table', 'path': None, 'flags_kind': 'dynamic', 'flags_value': None, 'flags_values': [0, 2], 'flags_evidence': ['0x11084: mov x2, xzr', '0x11e7c: b #0x11088 <- 0x11e74: mov w2, #2'], 'dynamic_base': 'x24'}, {'svc_addr': '0x12a64', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.remount', 'flags_kind': 'literal', 'flags_value': 577, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x12c00', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.result', 'flags_kind': 'literal', 'flags_value': 577, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x13244', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}]"
+        },
+        {
+          "id": "write.E6.5 dynamic target openat flags are only {0,2} (verify-only / write)",
+          "ok": true,
+          "detail": "flags=[0, 2] base_reg=x24"
+        },
+        {
+          "id": "write.E6.6 dynamic path base resolves to the 3-entry target-path table",
+          "ok": true,
+          "detail": "base_reg=x24 table_va=0x4e8 hits=[{'table_va': '0x4e8', 'entries': ['/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']}]"
+        },
+        {
+          "id": "write.E6.7 target table entries == exactly the 3 whitelisted paths",
+          "ok": true,
+          "detail": "[{'table_va': '0x4e8', 'entries': ['/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']}]"
+        },
+        {
+          "id": "write.E6.8 unlinkat only targets /tmp/jiritsu/libJit.so",
+          "ok": true,
+          "detail": "['/tmp/jiritsu/libJit.so']"
+        },
+        {
+          "id": "write.E7.1 .rodata path strings == exactly the expected set",
+          "ok": true,
+          "detail": "['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.s2.result', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']"
+        },
+        {
+          "id": "write.E7.2 no /dev /cp /setting /etc /os /updater strings",
+          "ok": true,
+          "detail": "['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.s2.result', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']"
+        }
+      ],
+      "svc_sites": [
+        {
+          "addr": "0x108c4",
+          "nr": 175,
+          "name": "geteuid"
+        },
+        {
+          "addr": "0x108e8",
+          "nr": 172,
+          "name": "getpid"
+        },
+        {
+          "addr": "0x10960",
+          "nr": 35,
+          "name": "unlinkat"
+        },
+        {
+          "addr": "0x1099c",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x109f4",
+          "nr": 63,
+          "name": "read"
+        },
+        {
+          "addr": "0x10a28",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10a6c",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10b04",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x110a0",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x110c8",
+          "nr": 80,
+          "name": "fstat"
+        },
+        {
+          "addr": "0x11164",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x11208",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x11238",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x11298",
+          "nr": 40,
+          "name": "mount"
+        },
+        {
+          "addr": "0x114cc",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x11718",
+          "nr": 40,
+          "name": "mount"
+        },
+        {
+          "addr": "0x117dc",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x11dc4",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x12160",
+          "nr": 80,
+          "name": "fstat"
+        },
+        {
+          "addr": "0x121ac",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x12230",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x1225c",
+          "nr": 80,
+          "name": "fstat"
+        },
+        {
+          "addr": "0x124e0",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x12a64",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x12aa8",
+          "nr": 64,
+          "name": "write"
+        },
+        {
+          "addr": "0x12ae8",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x12c00",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x12c44",
+          "nr": 64,
+          "name": "write"
+        },
+        {
+          "addr": "0x12c84",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x12cb4",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x12ce0",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x12d0c",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x12d38",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x12d64",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x12e20",
+          "nr": 67,
+          "name": "pread64"
+        },
+        {
+          "addr": "0x12fbc",
+          "nr": 67,
+          "name": "pread64"
+        },
+        {
+          "addr": "0x13028",
+          "nr": 46,
+          "name": "ftruncate"
+        },
+        {
+          "addr": "0x13050",
+          "nr": 46,
+          "name": "ftruncate"
+        },
+        {
+          "addr": "0x13078",
+          "nr": 46,
+          "name": "ftruncate"
+        },
+        {
+          "addr": "0x130a0",
+          "nr": 46,
+          "name": "ftruncate"
+        },
+        {
+          "addr": "0x130c8",
+          "nr": 46,
+          "name": "ftruncate"
+        },
+        {
+          "addr": "0x1312c",
+          "nr": 68,
+          "name": "pwrite64"
+        },
+        {
+          "addr": "0x13244",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x13294",
+          "nr": 63,
+          "name": "read"
+        },
+        {
+          "addr": "0x132ec",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x13324",
+          "nr": 57,
+          "name": "close"
+        }
+      ],
+      "syscall_histogram": {
+        "unlinkat": 1,
+        "mount": 2,
+        "ftruncate": 5,
+        "openat": 5,
+        "close": 16,
+        "read": 2,
+        "write": 2,
+        "pread64": 2,
+        "pwrite64": 1,
+        "fstat": 3,
+        "fsync": 5,
+        "getpid": 1,
+        "geteuid": 1
+      },
+      "mount_sites": [
+        {
+          "svc_addr": "0x11298",
+          "path": "/usr",
+          "flags_insn": "orr x3, x8, #0x20",
+          "ms_remount": true
+        },
+        {
+          "svc_addr": "0x11718",
+          "path": "/usr",
+          "flags_insn": "orr x3, x8, #0x20",
+          "ms_remount": true
+        }
+      ],
+      "openat_sites": [
+        {
+          "svc_addr": "0x1099c",
+          "path_kind": "literal",
+          "path": "/tmp/jiritsu/a7cr.s2.request",
+          "flags_kind": "literal",
+          "flags_value": 0,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x110a0",
+          "path_kind": "dynamic_table",
+          "path": null,
+          "flags_kind": "dynamic",
+          "flags_value": null,
+          "flags_values": [
+            0,
+            2
+          ],
+          "flags_evidence": [
+            "0x11084: mov x2, xzr",
+            "0x11e7c: b #0x11088 <- 0x11e74: mov w2, #2"
+          ],
+          "dynamic_base": "x24"
+        },
+        {
+          "svc_addr": "0x12a64",
+          "path_kind": "literal",
+          "path": "/tmp/jiritsu/a7cr.s2.remount",
+          "flags_kind": "literal",
+          "flags_value": 577,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x12c00",
+          "path_kind": "literal",
+          "path": "/tmp/jiritsu/a7cr.s2.result",
+          "flags_kind": "literal",
+          "flags_value": 577,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x13244",
+          "path_kind": "literal",
+          "path": "/proc/mounts",
+          "flags_kind": "literal",
+          "flags_value": 0,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        }
+      ],
+      "target_table_hits": [
+        {
+          "table_va": "0x4e8",
+          "entries": [
+            "/usr/lib/appFw.so",
+            "/usr/share/app/string_english_func_j.uxc",
+            "/usr/share/app/string_simplifiedchinese_func_j.uxc"
+          ]
+        }
+      ],
+      "rodata_path_strings": [
+        "/proc/mounts",
+        "/tmp/jiritsu/a7cr.s2.remount",
+        "/tmp/jiritsu/a7cr.s2.request",
+        "/tmp/jiritsu/a7cr.s2.result",
+        "/tmp/jiritsu/libJit.so",
+        "/usr",
+        "/usr/lib/appFw.so",
+        "/usr/share/app/string_english_func_j.uxc",
+        "/usr/share/app/string_simplifiedchinese_func_j.uxc"
+      ],
+      "result": "PASS"
+    },
+    {
+      "kind": "probe",
+      "so": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/a7remountprobe.so",
+      "sha256": "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d",
+      "size": 9560,
+      "checks": [
+        {
+          "id": "probe.E1.1 ELF64 LSB aarch64 ET_DYN",
+          "ok": true,
+          "detail": "type=ET_DYN machine=EM_AARCH64 entry=0"
+        },
+        {
+          "id": "probe.E1.2 e_phnum=9 e_shnum=14",
+          "ok": true,
+          "detail": "phnum=9 shnum=14"
+        },
+        {
+          "id": "probe.E1.3 size <= 65520 (cmd16 limit)",
+          "ok": true,
+          "detail": "9560 B"
+        },
+        {
+          "id": "probe.E2.1 4 PT_LOAD flags == [R, R-X, RW, RW]",
+          "ok": true,
+          "detail": "[4, 5, 6, 6]"
+        },
+        {
+          "id": "probe.E2.2 no W+X segment",
+          "ok": true,
+          "detail": "[4, 5, 6, 6]"
+        },
+        {
+          "id": "probe.E3.1 dynsym == [null, _init]",
+          "ok": true,
+          "detail": "['', '_init']"
+        },
+        {
+          "id": "probe.E3.2 _init GLOBAL FUNC defined in .text, size>0",
+          "ok": true,
+          "detail": "bind=STB_GLOBAL type=STT_FUNC size=3664"
+        },
+        {
+          "id": "probe.E3.3 no undefined dynsym entries",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "probe.E3.4 no DT_NEEDED",
+          "ok": true,
+          "detail": "tags=['DT_FLAGS', 'DT_FLAGS_1', 'DT_GNU_HASH', 'DT_HASH', 'DT_INIT', 'DT_NULL', 'DT_STRSZ', 'DT_STRTAB', 'DT_SYMENT', 'DT_SYMTAB']"
+        },
+        {
+          "id": "probe.E3.5 no DT_RELA/DT_JMPREL/DT_REL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "id": "probe.E3.6 DT_INIT == _init st_value == .text.sh_addr",
+          "ok": true,
+          "detail": "DT_INIT=0x103c8 st_value=0x103c8 .text=0x103c8"
+        },
+        {
+          "id": "probe.E3.7 .text is SHF_EXECINSTR|SHF_ALLOC and inside R-X PT_LOAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "id": "probe.E4.1 no writable initialized data section",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "id": "probe.E4.2 .bss present and < 1 MiB",
+          "ok": true,
+          "detail": "9992"
+        },
+        {
+          "id": "probe.E5.1 all svc numbers inferred",
+          "ok": true,
+          "detail": "33 svc sites"
+        },
+        {
+          "id": "probe.E5.2 syscall numbers subset of documented set for this worker",
+          "ok": true,
+          "detail": "['close', 'fsync', 'geteuid', 'getpid', 'mount', 'openat', 'read', 'unlinkat', 'write']"
+        },
+        {
+          "id": "probe.E5.3 required syscalls present (mount=40 etc)",
+          "ok": true,
+          "detail": "missing=[]; has ftruncate46=- mount40=yes"
+        },
+        {
+          "id": "probe.E5.4 no execve/reboot/socket/ioctl/... syscall",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "probe.E5.5 mount(40) sites count",
+          "ok": true,
+          "detail": "['0x10a94', '0x10de0']"
+        },
+        {
+          "id": "probe.E5.6 every mount(40) targets /usr with MS_REMOUNT (0x20) in flags",
+          "ok": true,
+          "detail": "[{'svc_addr': '0x10a94', 'path': '/usr', 'flags_insn': 'orr x3, x8, #0x20', 'ms_remount': True}, {'svc_addr': '0x10de0', 'path': '/usr', 'flags_insn': 'orr x3, x10, #0x20', 'ms_remount': True}]"
+        },
+        {
+          "id": "probe.E6.1 openat site count",
+          "ok": true,
+          "detail": "['0x10600', '0x10714', '0x10ac8', '0x10e14', '0x10ec0', '0x111c4', '0x11770']"
+        },
+        {
+          "id": "probe.E6.2 dynamic-path openat count",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "probe.E6.3 literal openat (path, flags) multiset == expected whitelist",
+          "ok": true,
+          "detail": "{'/tmp/jiritsu/a7cr.s2.request': {0: 1}, '/proc/mounts': {0: 3}, '/usr/lib/appFw.so': {2: 2}, '/tmp/jiritsu/a7cr.s2.remount': {577: 1}}"
+        },
+        {
+          "id": "probe.E6.4 no unresolved openat path/flags",
+          "ok": true,
+          "detail": "[{'svc_addr': '0x10600', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.request', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10714', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10ac8', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10e14', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10ec0', 'path_kind': 'literal', 'path': '/usr/lib/appFw.so', 'flags_kind': 'literal', 'flags_value': 2, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x111c4', 'path_kind': 'literal', 'path': '/usr/lib/appFw.so', 'flags_kind': 'literal', 'flags_value': 2, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x11770', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.remount', 'flags_kind': 'literal', 'flags_value': 577, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}]"
+        },
+        {
+          "id": "probe.E6.8 unlinkat only targets /tmp/jiritsu/libJit.so",
+          "ok": true,
+          "detail": "['/tmp/jiritsu/libJit.so']"
+        },
+        {
+          "id": "probe.E7.1 .rodata path strings == exactly the expected set",
+          "ok": true,
+          "detail": "['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so']"
+        },
+        {
+          "id": "probe.E7.2 no /dev /cp /setting /etc /os /updater strings",
+          "ok": true,
+          "detail": "['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so']"
+        }
+      ],
+      "svc_sites": [
+        {
+          "addr": "0x10578",
+          "nr": 175,
+          "name": "geteuid"
+        },
+        {
+          "addr": "0x1059c",
+          "nr": 172,
+          "name": "getpid"
+        },
+        {
+          "addr": "0x105dc",
+          "nr": 35,
+          "name": "unlinkat"
+        },
+        {
+          "addr": "0x10600",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x10650",
+          "nr": 63,
+          "name": "read"
+        },
+        {
+          "addr": "0x106a0",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10714",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x10774",
+          "nr": 63,
+          "name": "read"
+        },
+        {
+          "addr": "0x107a4",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x107d0",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x1084c",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10a94",
+          "nr": 40,
+          "name": "mount"
+        },
+        {
+          "addr": "0x10ac8",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x10b18",
+          "nr": 63,
+          "name": "read"
+        },
+        {
+          "addr": "0x10b54",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10bbc",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10de0",
+          "nr": 40,
+          "name": "mount"
+        },
+        {
+          "addr": "0x10e14",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x10e64",
+          "nr": 63,
+          "name": "read"
+        },
+        {
+          "addr": "0x10ec0",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x10ee0",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10f08",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x10f7c",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x111c4",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x111e4",
+          "nr": 57,
+          "name": "close"
+        },
+        {
+          "addr": "0x11770",
+          "nr": 56,
+          "name": "openat"
+        },
+        {
+          "addr": "0x117b4",
+          "nr": 64,
+          "name": "write"
+        },
+        {
+          "addr": "0x117e8",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x11810",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x11838",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x11860",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x11888",
+          "nr": 82,
+          "name": "fsync"
+        },
+        {
+          "addr": "0x118a8",
+          "nr": 57,
+          "name": "close"
+        }
+      ],
+      "syscall_histogram": {
+        "unlinkat": 1,
+        "mount": 2,
+        "openat": 7,
+        "close": 11,
+        "read": 4,
+        "write": 1,
+        "fsync": 5,
+        "getpid": 1,
+        "geteuid": 1
+      },
+      "mount_sites": [
+        {
+          "svc_addr": "0x10a94",
+          "path": "/usr",
+          "flags_insn": "orr x3, x8, #0x20",
+          "ms_remount": true
+        },
+        {
+          "svc_addr": "0x10de0",
+          "path": "/usr",
+          "flags_insn": "orr x3, x10, #0x20",
+          "ms_remount": true
+        }
+      ],
+      "openat_sites": [
+        {
+          "svc_addr": "0x10600",
+          "path_kind": "literal",
+          "path": "/tmp/jiritsu/a7cr.s2.request",
+          "flags_kind": "literal",
+          "flags_value": 0,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x10714",
+          "path_kind": "literal",
+          "path": "/proc/mounts",
+          "flags_kind": "literal",
+          "flags_value": 0,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x10ac8",
+          "path_kind": "literal",
+          "path": "/proc/mounts",
+          "flags_kind": "literal",
+          "flags_value": 0,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x10e14",
+          "path_kind": "literal",
+          "path": "/proc/mounts",
+          "flags_kind": "literal",
+          "flags_value": 0,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x10ec0",
+          "path_kind": "literal",
+          "path": "/usr/lib/appFw.so",
+          "flags_kind": "literal",
+          "flags_value": 2,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x111c4",
+          "path_kind": "literal",
+          "path": "/usr/lib/appFw.so",
+          "flags_kind": "literal",
+          "flags_value": 2,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        },
+        {
+          "svc_addr": "0x11770",
+          "path_kind": "literal",
+          "path": "/tmp/jiritsu/a7cr.s2.remount",
+          "flags_kind": "literal",
+          "flags_value": 577,
+          "flags_values": null,
+          "flags_evidence": [],
+          "dynamic_base": null
+        }
+      ],
+      "target_table_hits": [],
+      "rodata_path_strings": [
+        "/proc/mounts",
+        "/tmp/jiritsu/a7cr.s2.remount",
+        "/tmp/jiritsu/a7cr.s2.request",
+        "/tmp/jiritsu/libJit.so",
+        "/usr",
+        "/usr/lib/appFw.so"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

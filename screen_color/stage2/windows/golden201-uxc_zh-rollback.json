@@ -1,0 +1,62 @@
+{
+  "schema": "a7cr-s2-windows/v1",
+  "target": "uxc_zh",
+  "target_id": 2,
+  "runtime_path": "/usr/share/app/string_simplifiedchinese_func_j.uxc",
+  "partition_path": "/share/app/string_simplifiedchinese_func_j.uxc",
+  "variant": "golden201",
+  "direction": "rollback",
+  "flags": 0,
+  "before_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+  "after_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+  "before_size": 139180,
+  "after_size": 138300,
+  "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+  "candidate_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+  "window_count": 3,
+  "before_bytes": 926,
+  "after_bytes": 46,
+  "changed_bytes": 926,
+  "appended_bytes": 0,
+  "truncated_bytes": 880,
+  "sources": {
+    "stock": "work/live/out/parts/nflasha15.bin (ext2 /share/app/string_simplifiedchinese_func_j.uxc)",
+    "candidate": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/uxc/string_simplifiedchinese_func_j.uxc",
+    "derivation": "exact maximal diff runs (gap=0) + append window"
+  },
+  "windows": [
+    {
+      "index": 0,
+      "offset": 3836,
+      "offset_hex": "0xefc",
+      "before_len": 42,
+      "after_len": 42,
+      "before_hex": "5d7f637f747f917f977f9d7fa37fa97faf7fc07fcb7fd17fd77fdb7fdf7fe37fe77feb7fef7ff37ff87f",
+      "after_hex": "103d153d203d2e3d3a3d473d533d603d6d3d753d833d8f3d9c3d9f3da23da53da83dab3dae3db13db43d",
+      "before_sha256": "2d8297abab5871c4434dd3d068484ce1a53e091af6de00c8e1f1f8dae81a6bb2",
+      "after_sha256": "4330e8badc61b2d8cbd32d610fe4ca80b8864c1fc765d1cd8d8862e654cd71f3"
+    },
+    {
+      "index": 1,
+      "offset": 3886,
+      "offset_hex": "0xf2e",
+      "before_len": 4,
+      "after_len": 4,
+      "before_hex": "0b801180",
+      "after_hex": "003e033e",
+      "before_sha256": "579f992fc67bbe05e28933b657711778e85435ecf0e0c45e8f9bd7b734152abe",
+      "after_sha256": "1b038d4fb1c9d2522c4ef8495719853e8a0c6e0520f1ca92e033382f4a16a103"
+    },
+    {
+      "index": 2,
+      "offset": 138300,
+      "offset_hex": "0x21c3c",
+      "before_len": 880,
+      "after_len": 0,
+      "before_hex": "7687001ee5b18fe5b995e889b2e5bda9e8b083e88a8200007787001ee5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e79a84e889b2e6b8a9e4b88ee889b2e8b083efbc88e59bbae4bbb6e58685e7bdaeefbc89e38082000000007887001ee5b18fe5b995e69c97e8afbbe4bf9de68c81e585b3e997ade38082e794a8e2809ce889b2e6b8a9e2809de5928ce2809ce889b2e5bda9e6a8a1e5bc8fe2809de8b083e88a824c4344efbc9be6a087e58786e889b2e6b8a9e58aa0e6a8a1e5bc8f38e4b8bae58e9fe58e82e380820000007987001ee69a96e889b2e6b8a9202b3120284131290000007a87001ee69a96e889b2e6b8a9202b3220284132290000007b87001ee69a96e889b2e6b8a9202b3320284133290000007c87001ee69a96e889b2e6b8a9202b3420284134290000007d87001ee6a087e58786e889b2e6b8a920283029000000007e87001ee5b18fe5b995e69c97e8afbbe4bf9de68c81e585b3e997adefbc9b4c4344e889b2e5bda9e794b1e4b88be696b9e4b8a4e9a1b9e68ea7e588b6e38082000000007f87001ee5b7b2e99481e5ae9aefbc9ae5b18fe5b995e69c97e8afbbe4b88de58fafe5bc80e590afe38082008087001ee586b7e889b2e6b8a9202d3120284231290000008187001ee586b7e889b2e6b8a9202d3220284232290000008287001ee69a96202b312028413129008387001ee69a96202b322028413229008487001ee69a96202b332028413329008587001ee69a96202b342028413429008687001ee6a087e587862028302900008787001ee586b7202d312028423129008887001ee586b7202d322028423229008987001ee889b2e6b8a92028412d4229000000008a87001ee5ae9ee697b6e8b083e695b44c4344e5b18fe5b995e889b2e6b8a9efbc9ae69a96202841342e2e413129202f20e6a087e58786202f20e586b7202842312e2e423229e380820000008f87001ee889b2e5bda9e6a8a1e5bc8f2028302d313529009087001e30e59bbae4bbb6e9a284e8aebe202f2038e58e9fe58e82e79bb4e9809a202f20312d37e5818fe7bbbfefbc9a472b332e35e38081472b33e38081472b322e35e38081472b32e38081472b312e35e38081472b31e38081472b302e35202f20392d3135e5818fe59381efbc9a4d2b302e35e380814d2b31e380814d2b312e35e380814d2b32e380814d2b322e35e380814d2b33e380814d2b332e350000",
+      "after_hex": "",
+      "before_sha256": "d7d75ff775c6381488c7a401b79b9c2a1f224477d573e27411b96346b101564c",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

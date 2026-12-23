@@ -1,0 +1,1492 @@
+{
+  "schema": "a7cr-screencolor-round7-verify-v2b/1",
+  "round": 7,
+  "task": "task-75 (R7-Y)",
+  "verifier": "v2b-verifier",
+  "generated_at": "2026-12-23",
+  "verdict": "PASS_WITH_REQUIRED_FIXES",
+  "release_gate": "HOLD_UNTIL_REQUIRED_FIXES",
+  "headline": "V2-B offline technical acceptance PASS: 95/95 recompute + 111/111 stage2 + 64 live + 44x4 verify_candidate + 113 selftest + 42/41 driver + 48/96/70 stage2 + 18/18 own replay + 6/6 negative probes. Release gate HOLD: v2b/RUNBOOK.md is not merged with stage2 (16 task-74 placeholders, no AP commands, no RUNBOOK-STAGE2 link), AP out dir and rollback-order conflict between the two runbooks, and top-level v2b/SHA256SUMS omits stage2 (77 files). No candidate bytes need to change.",
+  "review": {
+    "1_table": {
+      "status": "PASS",
+      "note": "cfg strict 0.5 tint ladder; d8 neutral 0xA1; R/G axis non-decreasing; exact 8-bit B/G + G-share blip at d12->d13 (OBS-1)"
+    },
+    "2_defaults": {
+      "status": "PASS",
+      "note": "BOOT_PROFILE_RAW=7; zero state -> display 8 Stock Neutral; (4,7)==boot; (4,8)=G+0.5 (127,128,127) != boot; old (4,8)==boot invariant gone"
+    },
+    "3_candidates": {
+      "status": "PASS",
+      "note": "studio 5822a911..., golden 2ffa7bd2...; 157 runs/792 B in 7 hooks+cave+live_code; state 64x0 untouched; revert==stock; 2 eor immediates 7<->8 only"
+    },
+    "4_uxc": {
+      "status": "PASS",
+      "note": "EN c810ec67... 158,964 B; ZH 611a4b73... 139,180 B; independent UXC-v7 decode; new tier ladder + mode 8 stock; no stale wording; inverse==stock"
+    },
+    "5_cp_driver": {
+      "status": "PASS",
+      "note": "fec1ff20...; 10 windows/1241 B; request 2770; selftest 113/113; 42/42+41/41; 6/6 negative probes reject out-of-bounds/state-baked/window tamper"
+    },
+    "6_stage2": {
+      "status": "PASS",
+      "note": "driver 9b058bc1...; appFw 14/255 identical to stage2-remount; EN 3 win 46+864 @158100 -> 158964; ZH 3 win 46+880 @138300 -> 139180; requests 862/1132/1148; own replay 18/18; roundtrip 70/70; check 48/48; selftest 96/96"
+    },
+    "7_runbook": {
+      "status": "FAIL",
+      "note": "not merged: 16 task-74 lines in v2b/RUNBOOK.md, no AP commands, no RUNBOOK-STAGE2 reference, out dir mismatch, rollback-order contradiction; see MF-1..3"
+    },
+    "8_cross_consistency": {
+      "status": "PARTIAL",
+      "note": "all content pins agree; top-level v2b/SHA256SUMS is stale (59 entries, 0 stage2, 77 files missing); see MF-4"
+    },
+    "9_risks": {
+      "status": "PASS_WITH_NOTES",
+      "note": "tint amplitude max ~5% (R/G x1.049 d15, x0.953 d1); d7/d9 +-0.8% near noise; d0==d8 assumption; d8 neutral only at temp standard; stored setting; --force guards; ext2 no journal + 1 block; no real-device V2-B evidence"
+    }
+  },
+  "check_counts": {
+    "recompute": {
+      "passed": 95,
+      "total": 95,
+      "failed": []
+    },
+    "stage2_recompute": {
+      "passed": 111,
+      "total": 111,
+      "failed": []
+    },
+    "doc_checks": {
+      "passed": 44,
+      "total": 50,
+      "failed": [
+        "v2b/RUNBOOK.md has NO \"task-74\" placeholder left (AP merged)",
+        "v2b/RUNBOOK.md links to stage2/RUNBOOK-STAGE2.md",
+        "stage2/RUNBOOK-STAGE2.md flow table + §8 note are mutually consistent on shared cold boot #3",
+        "AP out dir is the SAME in both runbooks",
+        "v2b/REPORT.md has NO \"task-74\" placeholder left (report merged / stage2 mentioned)",
+        "top-level v2b/SHA256SUMS covers the stage2 directory"
+      ]
+    },
+    "live_run_tests": {
+      "passed": 64,
+      "total": 64
+    },
+    "verify_candidate_rebuild": {
+      "runs": 4,
+      "checks_each": 44,
+      "failed": 0
+    },
+    "cp_driver_selftest": {
+      "passed": 113,
+      "total": 113
+    },
+    "cp_driver_run_tests": {
+      "unittest": 42,
+      "mock_session": 41,
+      "failed": 0
+    },
+    "stage2_check": {
+      "passed": 48,
+      "total": 48
+    },
+    "stage2_selftest": {
+      "passed": 96,
+      "total": 96
+    },
+    "stage2_roundtrip": {
+      "passed": 70,
+      "total": 70
+    },
+    "stage2_own_replay": {
+      "passed": 18,
+      "total": 18
+    },
+    "negative_probes": {
+      "passed": 6,
+      "total": 6
+    },
+    "stage2_run_tests_original": {
+      "passed": 10,
+      "total": 10
+    },
+    "stage2_run_tests_shadow_rerun": {
+      "passed": 9,
+      "total": 10,
+      "note": "only SHA256SUMS -c fails because shadow absolute path got embedded in regenerated evidence; 65/66 normalized files == original sums; original 10/10 + sums OK is consistent"
+    }
+  },
+  "required_fixes": [
+    {
+      "id": "MF-1",
+      "severity": "blocking",
+      "title": "v2b/RUNBOOK.md not merged with stage2 (16 task-74 placeholders; no AP commands; no RUNBOOK-STAGE2 reference); v2b/REPORT.md also stale (11 task-74 lines, index omits stage2)",
+      "evidence": [
+        "RUNBOOK.md L8,13,18,19,23,35,96,147,149,160,162,168,210,212,247,324",
+        "REPORT.md L6,25,131,133,191,238,249,250,251,290,309",
+        "grep RUNBOOK-STAGE2 in RUNBOOK.md/REPORT.md = 0 hits",
+        "doc_checks.py: runbook merge checks FAIL"
+      ],
+      "fix": "Replace §3.4/3.6/3.9/3.12 placeholders with the absolute-path stage2_driver.py commands from stage2/RUNBOOK-STAGE2.md; update §0 flow, §2 preflight (add stage2 check/selftest/run_tests/shasum), §7 checklist; add pointer to stage2/RUNBOOK-STAGE2.md; update REPORT with stage2 delivery + numbers and remove task-74 text."
+    },
+    {
+      "id": "MF-2",
+      "severity": "blocking",
+      "title": "AP out dir mismatch: v2b/RUNBOOK.md uses .../round7/v2b/out/v2b-ap-install-1; stage2/RUNBOOK-STAGE2.md commands use .../round7/v2b/stage2/out/v2b-ap-install-1",
+      "evidence": [
+        "v2b/RUNBOOK.md L150,162,212,247,353",
+        "stage2/RUNBOOK-STAGE2.md L25,36,100,140,174,206,289,299"
+      ],
+      "fix": "Unify to .../round7/v2b/stage2/out/v2b-ap-install-1 (all four stage2 commands already use it); update v2b RUNBOOK flow/checklist/handoff accordingly."
+    },
+    {
+      "id": "MF-3",
+      "severity": "blocking",
+      "title": "Rollback order contradiction in stage2/RUNBOOK-STAGE2.md: §0 rows 7-9 (cold boot #3 -> AP rbv -> CP rollback -> cold boot -> CP rbv) contradicts its own §8 note and v2b/RUNBOOK.md (AP rollback -> CP rollback -> ONE shared cold boot #3 -> both rbv)",
+      "evidence": [
+        "stage2/RUNBOOK-STAGE2.md L41-43 vs L218-221",
+        "v2b/RUNBOOK.md L40-42, L210-252"
+      ],
+      "fix": "Adopt the shared cold boot: AP rollback -> CP rollback -> cold boot #3 -> AP rbv + CP rbv. Rewrite stage2 §0 rows 7-9 and the '接着...' at L218; keep numbering consistent with v2b RUNBOOK."
+    },
+    {
+      "id": "MF-4",
+      "severity": "blocking",
+      "title": "top-level v2b/SHA256SUMS is stale: 59 entries, 0 stage2 entries; 77 stage2 files (+ itself) not covered",
+      "evidence": [
+        "v2b/SHA256SUMS has 59 lines, grep stage2/ = 0",
+        "doc_checks: missing 78 = stage2 77 + SHA256SUMS",
+        "stage2/REPORT.md §7.5 already notes top sums need lead rebuild"
+      ],
+      "fix": "After MF-1..3 edits, regenerate stage2/SHA256SUMS if stage2 docs change, then rebuild top-level v2b/SHA256SUMS covering the whole tree (stage2 mandatory; include verify/ recommended) and verify `shasum -a 256 -c SHA256SUMS` is all OK."
+    }
+  ],
+  "non_blocking_notes": [
+    {
+      "id": "OBS-1",
+      "topic": "gain monotonicity wording",
+      "detail": "Exact 8-bit gains are NOT strictly monotonic: d12=(128,124,128)->d13=(128,124,127) makes B/G 1.0323->1.0242 (d14 1.0325) and G-share 0.32632->0.32718; G abs ties d12=d13. tint_gm cfg is a strict 0.5 ladder and R/G is non-decreasing (ties d2=d3,d12=d13); sampled d1/4/7/8/9/12/15 are monotonic in both R/G and B/G. Amend REPORT/RUNBOOK wording to 'R/G primary axis'."
+    },
+    {
+      "id": "OBS-2",
+      "topic": "small amplitude at d7/d9",
+      "detail": "d7 R/G 0.9922 and d9 1.0079 are only +-0.8% from d8 (near photo noise); d1 0.9531 (-4.7%), d15 1.0492 (+4.9%), Y d15 0.966, d1-d15 R/G span 10.1%. Judge with d1/d4 vs d12/d15; RUNBOOK's d1<=0.97 / d15>=1.03 gates are reasonable."
+    },
+    {
+      "id": "OBS-3",
+      "topic": "d8 neutral only at temp standard",
+      "detail": "compute_active_config multiplies every profile row (incl d8 {}) by the temp axis; d8 at temp 0..6: (128,118,104), (128,121,110), (128,123,116), (128,126,122), (128,128,128), (122,124,128), (116,121,128). RUNBOOK already requires 色温 标准(0)."
+    },
+    {
+      "id": "OBS-4",
+      "topic": "display 0 assumption",
+      "detail": "display 0 = BOOT_DEFAULT per task table (unspecified kept old meaning); under neutral boot d0 == d8 (both 0xA1 128/128/128/gamma0); non-neutral boot d0==boot!=d8. Needs owner sign-off."
+    },
+    {
+      "id": "OBS-5",
+      "topic": "--force / --no-readback",
+      "detail": "Both drivers still accept --force (bypasses fresh-out / prior-rollback guards) and --no-readback (stage2 skips in-session readback; cp-only has the arg). RUNBOOK forbids them and no bash block contains them (doc_checks PASS). Remind operator."
+    },
+    {
+      "id": "OBS-6",
+      "topic": "stage2 evidence embeds absolute paths",
+      "detail": "run_tests.py rewrites evidence then runs SHA256SUMS -c. Rerunning in a shadow/renamed dir makes evidence differ by path -> sums fail. In the real dir it is deterministic. Never compare shadow evidence to original sums; after any in-place rerun regenerate sums."
+    },
+    {
+      "id": "OBS-7",
+      "topic": "no V2-B real-device evidence",
+      "detail": "All V2-B checks are offline. Prior G4-redo was an earlier P3a candidate (66f3cf78...): menu/temp/gain-15 worked, tint direction consistent but weak, gamma rows not visible. V2-B is all tint via the validated gain path but smaller (+-0.5..3.5). Needs photo quantisation."
+    }
+  ],
+  "artifacts": {
+    "studio_candidate": {
+      "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "size": 18085024,
+      "changed_bytes": 792,
+      "diff_runs": 157,
+      "windows": 10,
+      "window_bytes": 1241
+    },
+    "golden_candidate": {
+      "sha256": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
+      "size": 18085024,
+      "changed_bytes": 792,
+      "diff_runs": 157
+    },
+    "uxc_en": {
+      "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+      "size": 158964,
+      "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+      "stock_size": 158100
+    },
+    "uxc_zh": {
+      "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+      "size": 139180,
+      "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+      "stock_size": 138300
+    },
+    "cp_only_driver": {
+      "sha256": "fec1ff2078f5d0f801aec61d4049d6cee8b45528180bbe76349fef97b39fbaa1"
+    },
+    "stage2_driver": {
+      "sha256": "9b058bc1ee9f2bcca70953c27580b02047cfbea57c66a0db730281a1b3881f8b"
+    },
+    "stage2_abi": {
+      "sha256": "90aefad32fbe85cda17b02731b2ecc6e0a503717f96a25d8b707191bafd30b99"
+    },
+    "stage2_manifest": {
+      "sha256": "f70da1a99ce1ad3e8d86ce018d8cb74fca63b229705a4100226323763d0da6f4"
+    }
+  },
+  "table": {
+    "display_to_gain_neutral_boot": {
+      "0": [
+        128,
+        128,
+        128
+      ],
+      "1": [
+        122,
+        128,
+        123
+      ],
+      "2": [
+        123,
+        128,
+        123
+      ],
+      "3": [
+        123,
+        128,
+        124
+      ],
+      "4": [
+        124,
+        128,
+        125
+      ],
+      "5": [
+        125,
+        128,
+        126
+      ],
+      "6": [
+        126,
+        128,
+        126
+      ],
+      "7": [
+        127,
+        128,
+        127
+      ],
+      "8": [
+        128,
+        128,
+        128
+      ],
+      "9": [
+        128,
+        127,
+        128
+      ],
+      "10": [
+        128,
+        126,
+        128
+      ],
+      "11": [
+        128,
+        125,
+        128
+      ],
+      "12": [
+        128,
+        124,
+        128
+      ],
+      "13": [
+        128,
+        124,
+        127
+      ],
+      "14": [
+        128,
+        123,
+        127
+      ],
+      "15": [
+        128,
+        122,
+        127
+      ]
+    },
+    "display_to_flags_hex": {
+      "0": "0xa1",
+      "1": "0xa9",
+      "2": "0xa9",
+      "3": "0xa9",
+      "4": "0xa9",
+      "5": "0xa9",
+      "6": "0xa9",
+      "7": "0xa9",
+      "8": "0xa1",
+      "9": "0xa9",
+      "10": "0xa9",
+      "11": "0xa9",
+      "12": "0xa9",
+      "13": "0xa9",
+      "14": "0xa9",
+      "15": "0xa9"
+    },
+    "R_over_G": [
+      1.0,
+      0.953125,
+      0.960938,
+      0.960938,
+      0.96875,
+      0.976562,
+      0.984375,
+      0.992188,
+      1.0,
+      1.007874,
+      1.015873,
+      1.024,
+      1.032258,
+      1.032258,
+      1.04065,
+      1.04918
+    ],
+    "B_over_G": [
+      1.0,
+      0.960938,
+      0.960938,
+      0.96875,
+      0.976562,
+      0.984375,
+      0.984375,
+      0.992188,
+      1.0,
+      1.007874,
+      1.015873,
+      1.024,
+      1.032258,
+      1.024194,
+      1.03252,
+      1.040984
+    ],
+    "G_share": [
+      0.333333,
+      0.343164,
+      0.342246,
+      0.341333,
+      0.339523,
+      0.337731,
+      0.336842,
+      0.335079,
+      0.333333,
+      0.331593,
+      0.329843,
+      0.328084,
+      0.326316,
+      0.327177,
+      0.325397,
+      0.323607
+    ],
+    "G_abs": [
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      127,
+      126,
+      125,
+      124,
+      124,
+      123,
+      122
+    ],
+    "monotonic": {
+      "tint_cfg_strict": true,
+      "R/G_non_decreasing_d1_d15": true,
+      "G_share_non_increasing_d1_d15": false,
+      "G_share_violations": [
+        [
+          12,
+          13,
+          0.326316,
+          0.327177
+        ]
+      ],
+      "B/G_non_decreasing_d1_d15": false,
+      "B/G_violations": [
+        [
+          12,
+          13,
+          1.032258,
+          1.024194
+        ]
+      ],
+      "G_abs_non_increasing_d8_d15": true
+    },
+    "predicted_ratio_vs_d8": {
+      "1": {
+        "R/G": 0.9531,
+        "B/G": 0.9609
+      },
+      "4": {
+        "R/G": 0.9688,
+        "B/G": 0.9766
+      },
+      "7": {
+        "R/G": 0.9922,
+        "B/G": 0.9922
+      },
+      "9": {
+        "R/G": 1.0079,
+        "B/G": 1.0079
+      },
+      "12": {
+        "R/G": 1.0323,
+        "B/G": 1.0323
+      },
+      "15": {
+        "R/G": 1.0492,
+        "B/G": 1.041
+      }
+    },
+    "sweep_4boots_x_7temps_green_magenta_vs_d0": "56/56 PASS",
+    "d0_assumption": "display 0 == BOOT_DEFAULT; neutral boot d0 == d8 == 0xA1 128/128/128/gamma0"
+  },
+  "defaults": {
+    "BOOT_PROFILE_RAW": 7,
+    "BOOT_TEMP_RAW": 4,
+    "bk4_wanted_hex": {
+      "0x2cf0476": "04",
+      "0x2cf0477": "07"
+    },
+    "zero_state_decoded": {
+      "temp_byte": 0,
+      "color_byte": 0,
+      "color_idx": 7,
+      "display": 8,
+      "temp_idx": 4,
+      "temp_ab": 0.0,
+      "profile_label_en": "Stock Neutral",
+      "profile_label_zh": "原厂直通",
+      "dirty": 0,
+      "dirty_name": "clean"
+    },
+    "compute_4_7_hex": "808080b1000000000000000100000000000000010000000000000001",
+    "compute_4_8_hex": "7f807fb9000000000000000100000000000000010000000000000001",
+    "compute_4_8_gain": [
+      127,
+      128,
+      127
+    ],
+    "old_invariant_holds_on_demo_boot": false
+  },
+  "candidate_geometry": {
+    "hooks_changed": 25,
+    "cave_changed": 89,
+    "live_code_changed": 678,
+    "live_state_changed": 0,
+    "allowed_bytes": 1248,
+    "window_bytes": 1241,
+    "v2a_to_v2b": {
+      "diff_bytes": 76,
+      "code_bytes": 2,
+      "table_bytes": 74,
+      "code_imm_offsets": [
+        "0x14",
+        "0x9a"
+      ],
+      "insns": [
+        "eor r1, r1, #7 -> eor r1, r1, #8",
+        "eor r3, r3, #8 -> eor r3, r3, #7"
+      ]
+    }
+  },
+  "uxc": {
+    "label_count": 23,
+    "relabelled": 23,
+    "decode_count": 3932,
+    "en": {
+      "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+      "size": 158964,
+      "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+      "stock_size": 158100,
+      "text_0x02008790": "0 Preset / 8 Stock / 1-7 Green: G+3.5, G+3, G+2.5, G+2, G+1.5, G+1, G+0.5 / 9-15 Magenta: M+0.5, M+1, M+1.5, M+2, M+2.5, M+3, M+3.5",
+      "text_0x02008778": "Screen Reader stays Off. Standard color temp with profile 8 is stock.",
+      "changes": 23,
+      "count": 3932
+    },
+    "zh": {
+      "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+      "size": 139180,
+      "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+      "stock_size": 138300,
+      "text_0x02008790": "0固件预设 / 8原厂直通 / 1-7偏绿：G+3.5、G+3、G+2.5、G+2、G+1.5、G+1、G+0.5 / 9-15偏品：M+0.5、M+1、M+1.5、M+2、M+2.5、M+3、M+3.5",
+      "text_0x02008778": "屏幕朗读保持关闭。用“色温”和“色彩模式”调节LCD；标准色温加模式8为原厂。",
+      "changes": 23,
+      "count": 3932
+    }
+  },
+  "stage2": {
+    "windows": {
+      "studio211/appfw/install": {
+        "count": 14,
+        "before_bytes": 255,
+        "after_bytes": 255,
+        "changed_bytes": 255,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 99960744,
+        "after_size": 99960744,
+        "flags": 0,
+        "windows": [
+          [
+            24840140,
+            2,
+            2
+          ],
+          [
+            24840144,
+            4,
+            4
+          ],
+          [
+            24840188,
+            18,
+            18
+          ],
+          [
+            24840207,
+            143,
+            143
+          ],
+          [
+            24840351,
+            10,
+            10
+          ],
+          [
+            24840364,
+            2,
+            2
+          ],
+          [
+            24840367,
+            28,
+            28
+          ],
+          [
+            24840396,
+            16,
+            16
+          ],
+          [
+            29433600,
+            4,
+            4
+          ],
+          [
+            29433812,
+            8,
+            8
+          ],
+          [
+            29434056,
+            8,
+            8
+          ],
+          [
+            39290984,
+            4,
+            4
+          ],
+          [
+            45270512,
+            4,
+            4
+          ],
+          [
+            55338536,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 862
+      },
+      "studio211/appfw/rollback": {
+        "count": 14,
+        "before_bytes": 255,
+        "after_bytes": 255,
+        "changed_bytes": 255,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 99960744,
+        "after_size": 99960744,
+        "flags": 0,
+        "windows": [
+          [
+            24840140,
+            2,
+            2
+          ],
+          [
+            24840144,
+            4,
+            4
+          ],
+          [
+            24840188,
+            18,
+            18
+          ],
+          [
+            24840207,
+            143,
+            143
+          ],
+          [
+            24840351,
+            10,
+            10
+          ],
+          [
+            24840364,
+            2,
+            2
+          ],
+          [
+            24840367,
+            28,
+            28
+          ],
+          [
+            24840396,
+            16,
+            16
+          ],
+          [
+            29433600,
+            4,
+            4
+          ],
+          [
+            29433812,
+            8,
+            8
+          ],
+          [
+            29434056,
+            8,
+            8
+          ],
+          [
+            39290984,
+            4,
+            4
+          ],
+          [
+            45270512,
+            4,
+            4
+          ],
+          [
+            55338536,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 862
+      },
+      "studio211/appfw/zero-change": {
+        "count": 14,
+        "before_bytes": 255,
+        "after_bytes": 255,
+        "changed_bytes": 0,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 99960744,
+        "after_size": 99960744,
+        "flags": 1,
+        "windows": [
+          [
+            24840140,
+            2,
+            2
+          ],
+          [
+            24840144,
+            4,
+            4
+          ],
+          [
+            24840188,
+            18,
+            18
+          ],
+          [
+            24840207,
+            143,
+            143
+          ],
+          [
+            24840351,
+            10,
+            10
+          ],
+          [
+            24840364,
+            2,
+            2
+          ],
+          [
+            24840367,
+            28,
+            28
+          ],
+          [
+            24840396,
+            16,
+            16
+          ],
+          [
+            29433600,
+            4,
+            4
+          ],
+          [
+            29433812,
+            8,
+            8
+          ],
+          [
+            29434056,
+            8,
+            8
+          ],
+          [
+            39290984,
+            4,
+            4
+          ],
+          [
+            45270512,
+            4,
+            4
+          ],
+          [
+            55338536,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 862
+      },
+      "studio211/uxc_en/install": {
+        "count": 3,
+        "before_bytes": 46,
+        "after_bytes": 910,
+        "changed_bytes": 46,
+        "appended_bytes": 864,
+        "truncated_bytes": 0,
+        "before_size": 158100,
+        "after_size": 158964,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            158100,
+            0,
+            864
+          ]
+        ],
+        "request_bytes": 1132
+      },
+      "studio211/uxc_en/rollback": {
+        "count": 3,
+        "before_bytes": 910,
+        "after_bytes": 46,
+        "changed_bytes": 910,
+        "appended_bytes": 0,
+        "truncated_bytes": 864,
+        "before_size": 158964,
+        "after_size": 158100,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            158100,
+            864,
+            0
+          ]
+        ],
+        "request_bytes": 1132
+      },
+      "studio211/uxc_en/zero-change": {
+        "count": 2,
+        "before_bytes": 46,
+        "after_bytes": 46,
+        "changed_bytes": 0,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 158100,
+        "after_size": 158100,
+        "flags": 1,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 252
+      },
+      "studio211/uxc_zh/install": {
+        "count": 3,
+        "before_bytes": 46,
+        "after_bytes": 926,
+        "changed_bytes": 46,
+        "appended_bytes": 880,
+        "truncated_bytes": 0,
+        "before_size": 138300,
+        "after_size": 139180,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            138300,
+            0,
+            880
+          ]
+        ],
+        "request_bytes": 1148
+      },
+      "studio211/uxc_zh/rollback": {
+        "count": 3,
+        "before_bytes": 926,
+        "after_bytes": 46,
+        "changed_bytes": 926,
+        "appended_bytes": 0,
+        "truncated_bytes": 880,
+        "before_size": 139180,
+        "after_size": 138300,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            138300,
+            880,
+            0
+          ]
+        ],
+        "request_bytes": 1148
+      },
+      "studio211/uxc_zh/zero-change": {
+        "count": 2,
+        "before_bytes": 46,
+        "after_bytes": 46,
+        "changed_bytes": 0,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 138300,
+        "after_size": 138300,
+        "flags": 1,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 252
+      },
+      "golden201/appfw/install": {
+        "count": 14,
+        "before_bytes": 255,
+        "after_bytes": 255,
+        "changed_bytes": 255,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 99960744,
+        "after_size": 99960744,
+        "flags": 0,
+        "windows": [
+          [
+            24840140,
+            2,
+            2
+          ],
+          [
+            24840144,
+            4,
+            4
+          ],
+          [
+            24840188,
+            18,
+            18
+          ],
+          [
+            24840207,
+            143,
+            143
+          ],
+          [
+            24840351,
+            10,
+            10
+          ],
+          [
+            24840364,
+            2,
+            2
+          ],
+          [
+            24840367,
+            28,
+            28
+          ],
+          [
+            24840396,
+            16,
+            16
+          ],
+          [
+            29433600,
+            4,
+            4
+          ],
+          [
+            29433812,
+            8,
+            8
+          ],
+          [
+            29434056,
+            8,
+            8
+          ],
+          [
+            39290984,
+            4,
+            4
+          ],
+          [
+            45270512,
+            4,
+            4
+          ],
+          [
+            55338536,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 862
+      },
+      "golden201/appfw/rollback": {
+        "count": 14,
+        "before_bytes": 255,
+        "after_bytes": 255,
+        "changed_bytes": 255,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 99960744,
+        "after_size": 99960744,
+        "flags": 0,
+        "windows": [
+          [
+            24840140,
+            2,
+            2
+          ],
+          [
+            24840144,
+            4,
+            4
+          ],
+          [
+            24840188,
+            18,
+            18
+          ],
+          [
+            24840207,
+            143,
+            143
+          ],
+          [
+            24840351,
+            10,
+            10
+          ],
+          [
+            24840364,
+            2,
+            2
+          ],
+          [
+            24840367,
+            28,
+            28
+          ],
+          [
+            24840396,
+            16,
+            16
+          ],
+          [
+            29433600,
+            4,
+            4
+          ],
+          [
+            29433812,
+            8,
+            8
+          ],
+          [
+            29434056,
+            8,
+            8
+          ],
+          [
+            39290984,
+            4,
+            4
+          ],
+          [
+            45270512,
+            4,
+            4
+          ],
+          [
+            55338536,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 862
+      },
+      "golden201/appfw/zero-change": {
+        "count": 14,
+        "before_bytes": 255,
+        "after_bytes": 255,
+        "changed_bytes": 0,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 99960744,
+        "after_size": 99960744,
+        "flags": 1,
+        "windows": [
+          [
+            24840140,
+            2,
+            2
+          ],
+          [
+            24840144,
+            4,
+            4
+          ],
+          [
+            24840188,
+            18,
+            18
+          ],
+          [
+            24840207,
+            143,
+            143
+          ],
+          [
+            24840351,
+            10,
+            10
+          ],
+          [
+            24840364,
+            2,
+            2
+          ],
+          [
+            24840367,
+            28,
+            28
+          ],
+          [
+            24840396,
+            16,
+            16
+          ],
+          [
+            29433600,
+            4,
+            4
+          ],
+          [
+            29433812,
+            8,
+            8
+          ],
+          [
+            29434056,
+            8,
+            8
+          ],
+          [
+            39290984,
+            4,
+            4
+          ],
+          [
+            45270512,
+            4,
+            4
+          ],
+          [
+            55338536,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 862
+      },
+      "golden201/uxc_en/install": {
+        "count": 3,
+        "before_bytes": 46,
+        "after_bytes": 910,
+        "changed_bytes": 46,
+        "appended_bytes": 864,
+        "truncated_bytes": 0,
+        "before_size": 158100,
+        "after_size": 158964,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            158100,
+            0,
+            864
+          ]
+        ],
+        "request_bytes": 1132
+      },
+      "golden201/uxc_en/rollback": {
+        "count": 3,
+        "before_bytes": 910,
+        "after_bytes": 46,
+        "changed_bytes": 910,
+        "appended_bytes": 0,
+        "truncated_bytes": 864,
+        "before_size": 158964,
+        "after_size": 158100,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            158100,
+            864,
+            0
+          ]
+        ],
+        "request_bytes": 1132
+      },
+      "golden201/uxc_en/zero-change": {
+        "count": 2,
+        "before_bytes": 46,
+        "after_bytes": 46,
+        "changed_bytes": 0,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 158100,
+        "after_size": 158100,
+        "flags": 1,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 252
+      },
+      "golden201/uxc_zh/install": {
+        "count": 3,
+        "before_bytes": 46,
+        "after_bytes": 926,
+        "changed_bytes": 46,
+        "appended_bytes": 880,
+        "truncated_bytes": 0,
+        "before_size": 138300,
+        "after_size": 139180,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            138300,
+            0,
+            880
+          ]
+        ],
+        "request_bytes": 1148
+      },
+      "golden201/uxc_zh/rollback": {
+        "count": 3,
+        "before_bytes": 926,
+        "after_bytes": 46,
+        "changed_bytes": 926,
+        "appended_bytes": 0,
+        "truncated_bytes": 880,
+        "before_size": 139180,
+        "after_size": 138300,
+        "flags": 0,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ],
+          [
+            138300,
+            880,
+            0
+          ]
+        ],
+        "request_bytes": 1148
+      },
+      "golden201/uxc_zh/zero-change": {
+        "count": 2,
+        "before_bytes": 46,
+        "after_bytes": 46,
+        "changed_bytes": 0,
+        "appended_bytes": 0,
+        "truncated_bytes": 0,
+        "before_size": 138300,
+        "after_size": 138300,
+        "flags": 1,
+        "windows": [
+          [
+            3836,
+            42,
+            42
+          ],
+          [
+            3886,
+            4,
+            4
+          ]
+        ],
+        "request_bytes": 252
+      }
+    },
+    "request_sizes": {
+      "studio211/appfw/install": 862,
+      "studio211/appfw/rollback": 862,
+      "studio211/appfw/zero-change": 862,
+      "studio211/uxc_en/install": 1132,
+      "studio211/uxc_en/rollback": 1132,
+      "studio211/uxc_en/zero-change": 252,
+      "studio211/uxc_zh/install": 1148,
+      "studio211/uxc_zh/rollback": 1148,
+      "studio211/uxc_zh/zero-change": 252,
+      "golden201/appfw/install": 862,
+      "golden201/appfw/rollback": 862,
+      "golden201/appfw/zero-change": 862,
+      "golden201/uxc_en/install": 1132,
+      "golden201/uxc_en/rollback": 1132,
+      "golden201/uxc_en/zero-change": 252,
+      "golden201/uxc_zh/install": 1148,
+      "golden201/uxc_zh/rollback": 1148,
+      "golden201/uxc_zh/zero-change": 252
+    },
+    "replay": {
+      "passed": 18,
+      "total": 18
+    }
+  },
+  "runbook": {
+    "v2b_runbook_task74_lines": [
+      8,
+      13,
+      18,
+      19,
+      23,
+      35,
+      96,
+      147,
+      149,
+      160,
+      162,
+      168,
+      210,
+      212,
+      247,
+      324
+    ],
+    "v2b_report_task74_lines": [
+      6,
+      25,
+      131,
+      133,
+      191,
+      238,
+      249,
+      250,
+      251,
+      290,
+      309
+    ],
+    "ap_out_v2b": [
+      ".../round7/v2b/out/v2b-ap-install-1",
+      "v2b/out/v2b-ap-install-1"
+    ],
+    "ap_out_stage2": [
+      "v2b/stage2/out/v2b-ap-install-1"
+    ],
+    "stage2_flow_rows_conflict": [
+      "| 7 | **冷启动 #3**（手工）| 回 MSC `054c:0e86` | §7 |",
+      "| 8 | **AP rollback-verify**（同一 out）| `s2-result.json` = **ROLLED_BACK / stock** | §8 |",
+      "| 9 | 接 `v2b/RUNBOOK.md` §3.10–3.12：回滚 CP → 冷启 → CP rollback-verify | 两边 `ROLLED_BACK / stock` | v2b RUNBOOK |"
+    ]
+  },
+  "top_level_sha": {
+    "entries": 59,
+    "stage2_entries": 0,
+    "missing_stage2_files": 77,
+    "missing_total": 78,
+    "note": "top-level SHA256SUMS was generated before stage2 existed; case is coverage gap, all 59 existing entries verify OK"
+  },
+  "evidence": {
+    "recompute": "recompute.json",
+    "stage2_recompute": "stage2_recompute.json",
+    "doc_checks": "doc_checks.json",
+    "stdout": [
+      "evidence/recompute-stdout.txt",
+      "evidence/stage2-recompute-stdout.txt",
+      "evidence/doc-checks-stdout.txt"
+    ],
+    "negative_probes": "evidence/cp-negative-probes.txt",
+    "reruns": [
+      "evidence/live-run-tests-rerun.txt",
+      "evidence/live-verify-studio211-rerun1.txt",
+      "evidence/live-verify-studio211-rerun2.txt",
+      "evidence/live-verify-golden201-rerun1.txt",
+      "evidence/live-verify-golden201-rerun2.txt",
+      "evidence/cp-selftest-rerun.txt",
+      "evidence/cp-run-tests-rerun.txt",
+      "evidence/stage2-check-rerun.txt",
+      "evidence/stage2-selftest-rerun.txt",
+      "evidence/stage2-roundtrip-rerun.txt",
+      "evidence/stage2-run-tests-rerun.txt"
+    ]
+  },
+  "evidence_sha256": {
+    "VERIFY-REPORT.md": "2e81651573f6a1ae6b2760c3f27085f8745a0c6944f4dd0b3cffaa648c6cb1d6",
+    "recompute.py": "15c30f270a72755437a99a8908b28749f121a12c00baf6e2a4ca7a5a3088b389",
+    "recompute.json": "ad289612b39bbd1ed0b2822bea4bcb060cf81fd2e6e82ea0214f17a97155c3e5",
+    "stage2_recompute.py": "89cd4b12729df13cad0f41ed954ad77398a1115f994801dff1fab9ea0ee8ee97",
+    "stage2_recompute.json": "616032c761b33ae626a77379720a6b2a773df84446aeee929c55f5dc0d60e835",
+    "doc_checks.py": "3335eed6fdf300464d0ba38a3d1e6be671de5c106972adf355ab0199ea6fe69b",
+    "doc_checks.json": "303ac3ca578789ff6dce6130e3684f0d2caba9f986b72d61be1512d6a06b12ef",
+    "negative_probes.py": "6048ccbc4eef3a57317a963e2f953d9b51c7e4098f7f542c1352e65900c6468b",
+    "evidence/cp-negative-probes.txt": "65538fcbb40378c18cbaef8083f0ce39eeb3bee53e8f5f73bef81a0ba90fc176"
+  },
+  "limitations": [
+    "All checks offline; no camera/USB/root; no V2-B real-device photographs (V2-B not yet run on device).",
+    "Rerun tests were executed in a /tmp shadow copy so the audited SHA256SUMS was not rewritten; the stage2 10th step (SHA256SUMS -c) therefore shows only a path-artifact FAIL in the shadow (see OBS-6).",
+    "RUNBOOK merge / top-level SHA rebuild are lead actions; this report does not modify docs or sums outside verify/."
+  ]
+}

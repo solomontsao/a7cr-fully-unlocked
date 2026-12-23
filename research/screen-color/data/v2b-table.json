@@ -1,0 +1,648 @@
+{
+  "schema": "a7cr-screen-color/v2b-table/1",
+  "note": "V2-B 16-step tint-only ladder + 7-step colour temperature. Recomputable from the V2-B live engine with the neutral boot preset; no camera involved.",
+  "source": {
+    "engine": "screen_color/live/a7cr_live_cp.py",
+    "engine_sha256": "f55973d7ea4936591cc214a2089756648f7105e588bd91ab064ca11402c64032",
+    "manifest": "screen_color/live/out/studio211/candidate-manifest.json",
+    "manifest_sha256": "7ab99ab0b27186aeca0075db28687c87295bb6d505b4d0cdb33e4266fb2f6c3c",
+    "worktree": "work/screencolor-port/round7/v2b/live/"
+  },
+  "boot": {
+    "preset": "neutral (DEFAULT_CONFIG)",
+    "config": {
+      "in_camera_menu": true
+    },
+    "gain_rgb_q7": [
+      128,
+      128,
+      128
+    ],
+    "gamma_poly_q10": [
+      0,
+      0,
+      0
+    ],
+    "note": "Relative profiles are layered on this boot; at the factory neutral boot d0==d8 and every row is 'tint only'."
+  },
+  "constants": {
+    "BOOT_TEMP_RAW": 4,
+    "BOOT_PROFILE_RAW": 7,
+    "MIRED_PER_STEP": 5.0,
+    "DUV_PER_STEP": 0.002,
+    "PANEL_GAMMA": 2.6,
+    "WB_LIMIT": 10.0,
+    "display_to_raw": "display = 15 - raw  (raw = 0x7d3 value)",
+    "temp_raw_to_ab": "temp_ab = (4 - raw) * 2.5",
+    "combine": "active.gain[i] = clamp((profile.gain[i] * temp.gain[i] + 64) >> 7, 32, 240); bytes 3..27 untouched",
+    "state": "0x10C800 64 B: +5 temp_idx^4, +6 color_idx^7, +7 dirty; zero state -> temp 4 / color 7 / display 8"
+  },
+  "profiles": [
+    {
+      "display": 0,
+      "raw": 15,
+      "name_zh": "固件预设",
+      "name_en": "Firmware Preset",
+      "cfg": "BOOT_DEFAULT",
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "flags_live": "0xb1",
+      "flags_normalised": "0xa1",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "luma_ratio_vs_d8": 1.0,
+      "green_share": 0.3333
+    },
+    {
+      "display": 1,
+      "raw": 14,
+      "name_zh": "偏绿 G+3.5",
+      "name_en": "Tint Green G+3.5",
+      "cfg": {
+        "tint_gm": -3.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        122,
+        128,
+        123
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9531,
+      "b_over_g": 0.9609,
+      "luma_ratio_vs_d8": 0.9872,
+      "green_share": 0.3432
+    },
+    {
+      "display": 2,
+      "raw": 13,
+      "name_zh": "偏绿 G+3",
+      "name_en": "Tint Green G+3",
+      "cfg": {
+        "tint_gm": -3.0
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        123,
+        128,
+        123
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9609,
+      "b_over_g": 0.9609,
+      "luma_ratio_vs_d8": 0.9889,
+      "green_share": 0.3422
+    },
+    {
+      "display": 3,
+      "raw": 12,
+      "name_zh": "偏绿 G+2.5",
+      "name_en": "Tint Green G+2.5",
+      "cfg": {
+        "tint_gm": -2.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        123,
+        128,
+        124
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9609,
+      "b_over_g": 0.9688,
+      "luma_ratio_vs_d8": 0.9894,
+      "green_share": 0.3413
+    },
+    {
+      "display": 4,
+      "raw": 11,
+      "name_zh": "偏绿 G+2",
+      "name_en": "Tint Green G+2",
+      "cfg": {
+        "tint_gm": -2.0
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        124,
+        128,
+        125
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9688,
+      "b_over_g": 0.9766,
+      "luma_ratio_vs_d8": 0.9917,
+      "green_share": 0.3395
+    },
+    {
+      "display": 5,
+      "raw": 10,
+      "name_zh": "偏绿 G+1.5",
+      "name_en": "Tint Green G+1.5",
+      "cfg": {
+        "tint_gm": -1.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        125,
+        128,
+        126
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9766,
+      "b_over_g": 0.9844,
+      "luma_ratio_vs_d8": 0.9939,
+      "green_share": 0.3377
+    },
+    {
+      "display": 6,
+      "raw": 9,
+      "name_zh": "偏绿 G+1",
+      "name_en": "Tint Green G+1",
+      "cfg": {
+        "tint_gm": -1.0
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        126,
+        128,
+        126
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9844,
+      "b_over_g": 0.9844,
+      "luma_ratio_vs_d8": 0.9955,
+      "green_share": 0.3368
+    },
+    {
+      "display": 7,
+      "raw": 8,
+      "name_zh": "偏绿 G+0.5",
+      "name_en": "Tint Green G+0.5",
+      "cfg": {
+        "tint_gm": -0.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        127,
+        128,
+        127
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 0.9922,
+      "b_over_g": 0.9922,
+      "luma_ratio_vs_d8": 0.9978,
+      "green_share": 0.3351
+    },
+    {
+      "display": 8,
+      "raw": 7,
+      "name_zh": "原厂直通",
+      "name_en": "Stock Neutral",
+      "cfg": {},
+      "absolute": true,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "flags_live": "0xb1",
+      "flags_normalised": "0xa1",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "luma_ratio_vs_d8": 1.0,
+      "green_share": 0.3333
+    },
+    {
+      "display": 9,
+      "raw": 6,
+      "name_zh": "偏品 M+0.5",
+      "name_en": "Tint Magenta M+0.5",
+      "cfg": {
+        "tint_gm": 0.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        127,
+        128
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0079,
+      "b_over_g": 1.0079,
+      "luma_ratio_vs_d8": 0.9944,
+      "green_share": 0.3316
+    },
+    {
+      "display": 10,
+      "raw": 5,
+      "name_zh": "偏品 M+1",
+      "name_en": "Tint Magenta M+1",
+      "cfg": {
+        "tint_gm": 1.0
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        126,
+        128
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0159,
+      "b_over_g": 1.0159,
+      "luma_ratio_vs_d8": 0.9888,
+      "green_share": 0.3298
+    },
+    {
+      "display": 11,
+      "raw": 4,
+      "name_zh": "偏品 M+1.5",
+      "name_en": "Tint Magenta M+1.5",
+      "cfg": {
+        "tint_gm": 1.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        125,
+        128
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.024,
+      "b_over_g": 1.024,
+      "luma_ratio_vs_d8": 0.9832,
+      "green_share": 0.3281
+    },
+    {
+      "display": 12,
+      "raw": 3,
+      "name_zh": "偏品 M+2",
+      "name_en": "Tint Magenta M+2",
+      "cfg": {
+        "tint_gm": 2.0
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        124,
+        128
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0323,
+      "b_over_g": 1.0323,
+      "luma_ratio_vs_d8": 0.9777,
+      "green_share": 0.3263
+    },
+    {
+      "display": 13,
+      "raw": 2,
+      "name_zh": "偏品 M+2.5",
+      "name_en": "Tint Magenta M+2.5",
+      "cfg": {
+        "tint_gm": 2.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        124,
+        127
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0323,
+      "b_over_g": 1.0242,
+      "luma_ratio_vs_d8": 0.9771,
+      "green_share": 0.3272
+    },
+    {
+      "display": 14,
+      "raw": 1,
+      "name_zh": "偏品 M+3",
+      "name_en": "Tint Magenta M+3",
+      "cfg": {
+        "tint_gm": 3.0
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        123,
+        127
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0407,
+      "b_over_g": 1.0325,
+      "luma_ratio_vs_d8": 0.9715,
+      "green_share": 0.3254
+    },
+    {
+      "display": 15,
+      "raw": 0,
+      "name_zh": "偏品 M+3.5",
+      "name_en": "Tint Magenta M+3.5",
+      "cfg": {
+        "tint_gm": 3.5
+      },
+      "absolute": false,
+      "gain_rgb_q7": [
+        128,
+        122,
+        127
+      ],
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "through": true,
+      "mat2_en": false,
+      "r_over_g": 1.0492,
+      "b_over_g": 1.041,
+      "luma_ratio_vs_d8": 0.9659,
+      "green_share": 0.3236
+    }
+  ],
+  "temp_steps": [
+    {
+      "raw": 0,
+      "label_zh": "暖 +4 (A4)",
+      "label_en": "Warm +4 (A4)",
+      "temp_ab": 10.0,
+      "mired": 203.75,
+      "cct_nominal_k": 4908,
+      "gain_rgb_q7": [
+        128,
+        118,
+        104
+      ],
+      "r_over_g": 1.0847,
+      "b_over_g": 0.8814,
+      "luma_ratio_vs_standard": 0.9306
+    },
+    {
+      "raw": 1,
+      "label_zh": "暖 +3 (A3)",
+      "label_en": "Warm +3 (A3)",
+      "temp_ab": 7.5,
+      "mired": 191.25,
+      "cct_nominal_k": 5229,
+      "gain_rgb_q7": [
+        128,
+        121,
+        110
+      ],
+      "r_over_g": 1.0579,
+      "b_over_g": 0.9091,
+      "luma_ratio_vs_standard": 0.9507
+    },
+    {
+      "raw": 2,
+      "label_zh": "暖 +2 (A2)",
+      "label_en": "Warm +2 (A2)",
+      "temp_ab": 5.0,
+      "mired": 178.75,
+      "cct_nominal_k": 5594,
+      "gain_rgb_q7": [
+        128,
+        123,
+        116
+      ],
+      "r_over_g": 1.0407,
+      "b_over_g": 0.9431,
+      "luma_ratio_vs_standard": 0.9653
+    },
+    {
+      "raw": 3,
+      "label_zh": "暖 +1 (A1)",
+      "label_en": "Warm +1 (A1)",
+      "temp_ab": 2.5,
+      "mired": 166.25,
+      "cct_nominal_k": 6015,
+      "gain_rgb_q7": [
+        128,
+        126,
+        122
+      ],
+      "r_over_g": 1.0159,
+      "b_over_g": 0.9683,
+      "luma_ratio_vs_standard": 0.9854
+    },
+    {
+      "raw": 4,
+      "label_zh": "标准 (0)",
+      "label_en": "Standard (0)",
+      "temp_ab": 0.0,
+      "mired": 153.75,
+      "cct_nominal_k": 6504,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "luma_ratio_vs_standard": 1.0
+    },
+    {
+      "raw": 5,
+      "label_zh": "冷 -1 (B1)",
+      "label_en": "Cool -1 (B1)",
+      "temp_ab": -2.5,
+      "mired": 141.25,
+      "cct_nominal_k": 7080,
+      "gain_rgb_q7": [
+        122,
+        124,
+        128
+      ],
+      "r_over_g": 0.9839,
+      "b_over_g": 1.0323,
+      "luma_ratio_vs_standard": 0.9677
+    },
+    {
+      "raw": 6,
+      "label_zh": "冷 -2 (B2)",
+      "label_en": "Cool -2 (B2)",
+      "temp_ab": -5.0,
+      "mired": 128.75,
+      "cct_nominal_k": 7767,
+      "gain_rgb_q7": [
+        116,
+        121,
+        128
+      ],
+      "r_over_g": 0.9587,
+      "b_over_g": 1.0579,
+      "luma_ratio_vs_standard": 0.941
+    }
+  ]
+}

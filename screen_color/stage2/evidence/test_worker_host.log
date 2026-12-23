@@ -1,0 +1,199 @@
+== A7CR Stage2 a7apwrite host-shim worker tests (x86_64; temp copies only) ==
+PASS  host_runner built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/build/host_runner
+
+--- A. synthetic 4096 B appFw-like file ---
+PASS  A derive: 2 windows, 14 changed bytes  :: [4, 10]
+PASS  A1 install status 0 / DONE  :: 0 OK phase=10
+PASS  A1 install file == candidate
+PASS  A1 writes=2 readback=2/14  :: (2, 2)
+PASS  A1 before/after sha
+PASS  A1 result_status_ok  :: status=0 (OK) errno=0
+PASS  A1 result_phase_done  :: phase=10 (DONE)
+PASS  A1 result_mode_write  :: 1
+PASS  A1 result_target_matches  :: target_id=0 expected=0
+PASS  A1 result_window_count  :: 2 vs 2
+PASS  A1 result_window_before_bytes  :: 14 vs 14
+PASS  A1 result_window_after_bytes  :: 14 vs 14
+PASS  A1 result_writes  :: 2 vs 2
+PASS  A1 result_readback_windows_ok  :: 2 vs 2
+PASS  A1 result_readback_bytes  :: 14 vs 14
+PASS  A1 result_rollback_status_zero  :: 0
+PASS  A1 result_before_sha  :: 4e441a3533bb2c10cd5649981d395744213e09a336746b5a3458fee4057205ec
+PASS  A1 result_after_sha  :: 259e8e66573fff911dc2aacd0be4760896f91376903238305338469749b61237
+PASS  A1 result_expected_shas
+PASS  A1 result_zero_change_flag  :: 0 vs 0
+PASS  A1 result_euid_root  :: 0
+PASS  A1 result_file_size_after_matches  :: 4096 vs 4096
+PASS  A1 result_request_bytes  :: 188 vs 188
+PASS  A2 rollback status 0  :: OK
+PASS  A2 file == stock
+PASS  A3 zero-change status 0 / flag=1  :: OK
+PASS  A3 file sha unchanged
+PASS  A4 verify-only status 0, writes=0  :: (0, 0)
+PASS  A4 verify-only file unchanged
+PASS  A5 before-sha mismatch -> BEFORE_SHA(9), no write  :: BEFORE_SHA
+PASS  A5 file unchanged
+PASS  A6 window-before mismatch -> WINDOW_BEFORE(10), no write  :: WINDOW_BEFORE
+PASS  A6 file unchanged (mutated)
+PASS  A7 after-sha mismatch -> AFTER_SHA(15) + rollback_status 0  :: ('AFTER_SHA', 0)
+PASS  A7 rolled back to stock sha
+PASS  A7 writes happened before rollback  :: (2, 2)
+PASS  A7 file size restored
+PASS  A8 pwrite fail@2 -> PWRITE(12) + rollback 0  :: ('PWRITE', 0)
+PASS  A8 rolled back to stock
+PASS  A9 fsync fail -> FSYNC(13) + rollback 0  :: ('FSYNC', 0)
+PASS  A9 rolled back to stock
+PASS  A10 readback corrupt@4 -> WINDOW_READBACK(14) + rollback 0  :: ('WINDOW_READBACK', 0)
+PASS  A10 rolled back to stock
+PASS  A11 after-hash corrupt@6 -> AFTER_SHA(15) + rollback 0  :: ('AFTER_SHA', 0)
+PASS  A11 rolled back to stock
+PASS  A12 euid 1000 -> EUID(18)  :: EUID
+PASS  A12 file unchanged
+PASS  A13 target_id 3 -> TARGET(19)  :: TARGET
+PASS  A14 bad magic -> MAGIC(2)  :: MAGIC
+PASS  A14 bad body fnv -> PARAM(4)  :: PARAM
+PASS  A15 overlapping windows -> PARAM(4)  :: PARAM
+PASS  A16 zero-change flag with differing bytes -> ZERO_CHANGE(5)  :: ZERO_CHANGE
+PASS  A17 growth area uncovered -> PARAM(4)  :: PARAM
+PASS  A17 file unchanged
+
+--- R. stage2-remount /usr remount (host shim) ---
+PASS  R1 install status 0 DONE + A7S2M001 report 896 B  :: ('OK', 896)
+PASS  R1 report kind=write/target=0/mode=1/status OK  :: (1, 0, 0)
+PASS  R1 report: initial ro; rw & ro attempted, errno 0, verified  :: (1, 0, 0)
+PASS  R1 report lines: before ro / after-rw rw / after-ro ro  :: ('/dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0', '/dev/nflasha15 /usr ext2 rw,nodiratime,noatime,sync 0 0', '/dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0')
+PASS  R1 flags preserve nodiratime/noatime/sync: rw 0xc10 / ro 0xc11  :: ('0xc10', '0xc11')
+PASS  R1 remount contract checks pass
+PASS  R1 /proc/mounts restored to ro exactly  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+PASS  R1 target written == candidate
+PASS  R2 mount rw EPERM -> status 22 REMOUNT_RW errno 1, writes 0, phase 11  :: ('REMOUNT_RW', 1, 11)
+PASS  R2 file unchanged (open never reached)
+PASS  R2 report RW_FAILED rw_errno=1; ro restore attempted and ok  :: ('RW_FAILED', 1, 0)
+PASS  R2 mounts still ro  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+PASS  R3 mount noop@1 -> status 22, report RW_VERIFY_FAILED (rw_errno 0)  :: ('RW_VERIFY_FAILED', 0, 0)
+PASS  R3 file unchanged
+PASS  R4 ro restore EPERM -> status 23 REMOUNT_RO, writes=2, phase 12  :: ('REMOUNT_RO', 1, 2, 12)
+PASS  R4 file is candidate (write + readback succeeded)
+PASS  R4 report RO_FAILED ro_errno=1 ro_verified=0 (rw verified)  :: ('RO_FAILED', 1, 0)
+PASS  R4 mock /proc/mounts left rw (the ro mount call failed)  :: /dev/nflasha15 /usr ext2 rw,nodiratime,noatime,sync 0 0
+PASS  R5 ro restore noop@2 -> status 23, report RO_VERIFY_FAILED  :: ('RO_VERIFY_FAILED', 0, 0)
+PASS  R5 file is candidate
+PASS  R6 no /proc/mounts -> status 22, report MOUNTS_UNREADABLE errno 2  :: ('MOUNTS_UNREADABLE', 2)
+PASS  R6 file unchanged
+PASS  R7 no /usr line -> status 22, report USR_NOT_FOUND, no mount call  :: ('USR_NOT_FOUND', 0, 0)
+PASS  R7 file unchanged
+PASS  R8 verify-only: status 0, report NOT_ATTEMPTED, no mount, file unchanged  :: ('NOT_ATTEMPTED', 0)
+PASS  R8 /proc/mounts untouched ro
+PASS  R9 pwrite fail@1 -> status 12 + rollback 0, remount report OK  :: ('PWRITE', 'OK')
+PASS  R9 mounts back to ro after failure  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+PASS  R9 file rolled back to stock
+
+--- B. real UXC EN/ZH variable-length ---
+PASS  B uxc_en stock sha
+PASS  B uxc_en candidate sha
+PASS  B uxc_en sizes  :: 158100 -> 158964
+PASS  B uxc_en install windows 3 (2 edit + 1 append)  :: [42, 4, 864]
+PASS  B uxc_en zero-change windows 2 (no append)
+PASS  B1 uxc_en zero-change status 0 + sha unchanged  :: OK
+PASS  B2 uxc_en install request <= cmd16 cap  :: 1132
+PASS  B2 uxc_en install status 0 / DONE  :: OK
+PASS  B2 uxc_en file == candidate (sha + size)  :: 158964 c810ec672b5a
+PASS  B2 uxc_en writes=3 readback=3/910  :: (3, 3, 910)
+PASS  B2 uxc_en result_status_ok  :: status=0 (OK) errno=0
+PASS  B2 uxc_en result_phase_done  :: phase=10 (DONE)
+PASS  B2 uxc_en result_mode_write  :: 1
+PASS  B2 uxc_en result_target_matches  :: target_id=1 expected=1
+PASS  B2 uxc_en result_window_count  :: 3 vs 3
+PASS  B2 uxc_en result_window_before_bytes  :: 46 vs 46
+PASS  B2 uxc_en result_window_after_bytes  :: 910 vs 910
+PASS  B2 uxc_en result_writes  :: 3 vs 3
+PASS  B2 uxc_en result_readback_windows_ok  :: 3 vs 3
+PASS  B2 uxc_en result_readback_bytes  :: 910 vs 910
+PASS  B2 uxc_en result_rollback_status_zero  :: 0
+PASS  B2 uxc_en result_before_sha  :: 9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec
+PASS  B2 uxc_en result_after_sha  :: c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd
+PASS  B2 uxc_en result_expected_shas
+PASS  B2 uxc_en result_zero_change_flag  :: 0 vs 0
+PASS  B2 uxc_en result_euid_root  :: 0
+PASS  B2 uxc_en result_file_size_after_matches  :: 158964 vs 158964
+PASS  B2 uxc_en result_request_bytes  :: 1132 vs 1132
+PASS  B3 uxc_en rollback status 0, file == stock  :: OK 158100 9609ba795f4c
+PASS  B3 uxc_en rollback writes=2 (truncate window has after_len 0)  :: 2
+PASS  B3 uxc_en after_sha == stock
+PASS  B4 uxc_en grow pwrite fail@2 -> PWRITE + rollback 0  :: ('PWRITE', 0)
+PASS  B4 uxc_en rolled back to stock size+sha  :: len=158100 sha=9609ba795f4c
+PASS  B4 uxc_en rollback readback 2 windows ok, after_sha==stock  :: (2, '9609ba795f4c')
+PASS  B5 uxc_en fsync fail -> FSYNC + rollback 0, stock restored  :: ('FSYNC', 158100)
+PASS  B6 uxc_en ftruncate fail -> TRUNCATE(20) + rollback 0  :: ('TRUNCATE', 0)
+PASS  B6 uxc_en stock restored
+PASS  B7 uxc_en readback corrupt -> WINDOW_READBACK + rollback 0  :: ('WINDOW_READBACK', 0)
+PASS  B7 uxc_en stock restored after grow rollback  :: len=158100
+PASS  B8 uxc_en verify-only status 0, no writes, file unchanged  :: ('OK', 0)
+PASS  B uxc_zh stock sha
+PASS  B uxc_zh candidate sha
+PASS  B uxc_zh sizes  :: 138300 -> 139180
+PASS  B uxc_zh install windows 3 (2 edit + 1 append)  :: [42, 4, 880]
+PASS  B uxc_zh zero-change windows 2 (no append)
+PASS  B1 uxc_zh zero-change status 0 + sha unchanged  :: OK
+PASS  B2 uxc_zh install request <= cmd16 cap  :: 1148
+PASS  B2 uxc_zh install status 0 / DONE  :: OK
+PASS  B2 uxc_zh file == candidate (sha + size)  :: 139180 611a4b73dfe5
+PASS  B2 uxc_zh writes=3 readback=3/926  :: (3, 3, 926)
+PASS  B2 uxc_zh result_status_ok  :: status=0 (OK) errno=0
+PASS  B2 uxc_zh result_phase_done  :: phase=10 (DONE)
+PASS  B2 uxc_zh result_mode_write  :: 1
+PASS  B2 uxc_zh result_target_matches  :: target_id=2 expected=2
+PASS  B2 uxc_zh result_window_count  :: 3 vs 3
+PASS  B2 uxc_zh result_window_before_bytes  :: 46 vs 46
+PASS  B2 uxc_zh result_window_after_bytes  :: 926 vs 926
+PASS  B2 uxc_zh result_writes  :: 3 vs 3
+PASS  B2 uxc_zh result_readback_windows_ok  :: 3 vs 3
+PASS  B2 uxc_zh result_readback_bytes  :: 926 vs 926
+PASS  B2 uxc_zh result_rollback_status_zero  :: 0
+PASS  B2 uxc_zh result_before_sha  :: 35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2
+PASS  B2 uxc_zh result_after_sha  :: 611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925
+PASS  B2 uxc_zh result_expected_shas
+PASS  B2 uxc_zh result_zero_change_flag  :: 0 vs 0
+PASS  B2 uxc_zh result_euid_root  :: 0
+PASS  B2 uxc_zh result_file_size_after_matches  :: 139180 vs 139180
+PASS  B2 uxc_zh result_request_bytes  :: 1148 vs 1148
+PASS  B3 uxc_zh rollback status 0, file == stock  :: OK 138300 35f7f7eda7f2
+PASS  B3 uxc_zh rollback writes=2 (truncate window has after_len 0)  :: 2
+PASS  B3 uxc_zh after_sha == stock
+PASS  B4 uxc_zh grow pwrite fail@2 -> PWRITE + rollback 0  :: ('PWRITE', 0)
+PASS  B4 uxc_zh rolled back to stock size+sha  :: len=138300 sha=35f7f7eda7f2
+PASS  B4 uxc_zh rollback readback 2 windows ok, after_sha==stock  :: (2, '35f7f7eda7f2')
+PASS  B5 uxc_zh fsync fail -> FSYNC + rollback 0, stock restored  :: ('FSYNC', 138300)
+PASS  B6 uxc_zh ftruncate fail -> TRUNCATE(20) + rollback 0  :: ('TRUNCATE', 0)
+PASS  B6 uxc_zh stock restored
+PASS  B7 uxc_zh readback corrupt -> WINDOW_READBACK + rollback 0  :: ('WINDOW_READBACK', 0)
+PASS  B7 uxc_zh stock restored after grow rollback  :: len=138300
+PASS  B8 uxc_zh verify-only status 0, no writes, file unchanged  :: ('OK', 0)
+
+--- C. real Studio 2.11 appFw (100 MB) ---
+PASS  C appFw stock present (/tmp/appFw.211.so)  :: /tmp/appFw.211.so
+PASS  C appFw candidate present  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/deliveries/A7CR-屏幕校准工具-20261221/port/live-ap/out/studio211/appFw-menu.so
+PASS  C appFw stock sha 10eee311…
+PASS  C appFw candidate sha 262977cd…
+PASS  C1 appFw zero-change status 0, sha unchanged  :: OK
+PASS  C1 appFw zero-change 14 windows / 255 B, writes=14 readback=14/255  :: (14, 14, 255)
+PASS  C2 appFw install status 0  :: OK
+PASS  C2 appFw file sha == 262977cd…
+PASS  C2 appFw writes=14 readback=14/255
+PASS  C2 appFw inode/size unchanged
+PASS  C3 appFw rollback status 0, sha == stock  :: OK
+
+--- D. full 3-target Stage2 AP sequence (one root) ---
+PASS  D install appfw status 0 sha == candidate  :: OK 262977cd9ff7
+PASS  D install uxc_en status 0 sha == candidate  :: OK c810ec672b5a
+PASS  D install uxc_zh status 0 sha == candidate  :: OK 611a4b73dfe5
+PASS  D rollback appfw status 0 sha == stock  :: OK 10eee311fd25
+PASS  D rollback uxc_en status 0 sha == stock  :: OK 9609ba795f4c
+PASS  D rollback uxc_en size back to stock
+PASS  D rollback uxc_zh status 0 sha == stock  :: OK 35f7f7eda7f2
+PASS  D rollback uxc_zh size back to stock
+
+test_worker_host: 183/183 PASS; 4.1s
+RESULT: PASS
+
+[exit=0]

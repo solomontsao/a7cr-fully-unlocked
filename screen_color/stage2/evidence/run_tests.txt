@@ -1,0 +1,14 @@
+== round7/v2b/stage2 run_tests ==
+PASS  syntax
+PASS  selftest
+PASS  check
+PASS  build_host_test
+PASS  host_test
+PASS  test_worker_host
+PASS  test_remount_probe_host
+PASS  test_driver_mock
+PASS  verify_stage2_elf
+PASS  SHA256SUMS -c
+
+steps: 10/10 PASS
+RESULT: PASS

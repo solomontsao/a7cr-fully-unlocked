@@ -1,0 +1,485 @@
+{
+  "schema": "a7cr-s2-result/v2",
+  "generated_utc": "2026-12-23T15:41:56Z",
+  "round": "round7-v2b-stage2 (V2-B UXC rebuild)",
+  "verdict": "PASS",
+  "stop_reason": "OK",
+  "exit_code": 0,
+  "plan": "install",
+  "variant": "studio211",
+  "targets": [
+    "appfw",
+    "uxc_en",
+    "uxc_zh"
+  ],
+  "final_state": "candidate",
+  "step_status": {
+    "write": "PASS",
+    "wbi_drop": "PASS",
+    "verify": "PASS",
+    "rollback": null,
+    "rollback_wbi_drop": null,
+    "rollback_verify": null
+  },
+  "step_stop_reasons": {
+    "write": "OK",
+    "wbi_drop": "OK",
+    "verify": "OK",
+    "rollback": null,
+    "rollback_wbi_drop": null,
+    "rollback_verify": null
+  },
+  "expected_before_sha256": {
+    "appfw": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+    "uxc_en": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+    "uxc_zh": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2"
+  },
+  "expected_after_sha256": {
+    "appfw": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+    "uxc_en": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+    "uxc_zh": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925"
+  },
+  "write_after_sha256": {
+    "appfw": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+    "uxc_en": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+    "uxc_zh": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925"
+  },
+  "rollback_after_sha256": {},
+  "readback": {
+    "in_session": {
+      "device_path": "/dev/cnflasha15",
+      "partition": "nflasha15",
+      "fs": "ext2",
+      "expected_state": "candidate",
+      "targets": {
+        "appfw": {
+          "sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+          "size": 99960744,
+          "expected_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+          "expected_size": 99960744,
+          "equal_expected": true,
+          "inode": 171602,
+          "expected_inode": 171602,
+          "inode_matches": true,
+          "i_blocks_sectors": 196006,
+          "i_size": 99960744,
+          "window_count": 14,
+          "window_bytes": 255,
+          "window_mismatches": [],
+          "windows_all_match": true,
+          "extract_meta": {
+            "fs": "ext2",
+            "fs_path": "/lib/appFw.so",
+            "inode": 171602,
+            "mode": "0o100555",
+            "size": 99960744,
+            "block_size": 1024,
+            "inode_size": 256,
+            "has_extents": false,
+            "inode_blocks_first5": [
+              751204,
+              751205,
+              751206,
+              751207,
+              751208
+            ]
+          }
+        },
+        "uxc_en": {
+          "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+          "size": 158964,
+          "expected_sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+          "expected_size": 158964,
+          "equal_expected": true,
+          "inode": 83866,
+          "expected_inode": 83866,
+          "inode_matches": true,
+          "i_blocks_sectors": 314,
+          "i_size": 158964,
+          "window_count": 3,
+          "window_bytes": 910,
+          "window_mismatches": [],
+          "windows_all_match": true,
+          "extract_meta": {
+            "fs": "ext2",
+            "fs_path": "/share/app/string_english_func_j.uxc",
+            "inode": 83866,
+            "mode": "0o100644",
+            "size": 158964,
+            "block_size": 1024,
+            "inode_size": 256,
+            "has_extents": false,
+            "inode_blocks_first5": [
+              276446,
+              276447,
+              276448,
+              276449,
+              276450
+            ]
+          }
+        },
+        "uxc_zh": {
+          "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+          "size": 139180,
+          "expected_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+          "expected_size": 139180,
+          "equal_expected": true,
+          "inode": 83647,
+          "expected_inode": 83647,
+          "inode_matches": true,
+          "i_blocks_sectors": 274,
+          "i_size": 139180,
+          "window_count": 3,
+          "window_bytes": 926,
+          "window_mismatches": [],
+          "windows_all_match": true,
+          "extract_meta": {
+            "fs": "ext2",
+            "fs_path": "/share/app/string_simplifiedchinese_func_j.uxc",
+            "inode": 83647,
+            "mode": "0o100644",
+            "size": 139180,
+            "block_size": 1024,
+            "inode_size": 256,
+            "has_extents": false,
+            "inode_blocks_first5": [
+              342943,
+              342944,
+              342945,
+              342946,
+              342947
+            ]
+          }
+        }
+      },
+      "all_ok": true,
+      "enum_seconds": 0.04,
+      "seconds": 41.22,
+      "window_fetches": 27,
+      "bytes_fetched": 226492416,
+      "source_calls": 27,
+      "source_bytes": 226492416
+    },
+    "post_coldboot": {
+      "device_path": "/dev/cnflasha15",
+      "partition": "nflasha15",
+      "fs": "ext2",
+      "expected_state": "candidate",
+      "targets": {
+        "appfw": {
+          "sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+          "size": 99960744,
+          "expected_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+          "expected_size": 99960744,
+          "equal_expected": true,
+          "inode": 171602,
+          "expected_inode": 171602,
+          "inode_matches": true,
+          "i_blocks_sectors": 196006,
+          "i_size": 99960744,
+          "window_count": 14,
+          "window_bytes": 255,
+          "window_mismatches": [],
+          "windows_all_match": true,
+          "extract_meta": {
+            "fs": "ext2",
+            "fs_path": "/lib/appFw.so",
+            "inode": 171602,
+            "mode": "0o100555",
+            "size": 99960744,
+            "block_size": 1024,
+            "inode_size": 256,
+            "has_extents": false,
+            "inode_blocks_first5": [
+              751204,
+              751205,
+              751206,
+              751207,
+              751208
+            ]
+          }
+        },
+        "uxc_en": {
+          "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+          "size": 158964,
+          "expected_sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+          "expected_size": 158964,
+          "equal_expected": true,
+          "inode": 83866,
+          "expected_inode": 83866,
+          "inode_matches": true,
+          "i_blocks_sectors": 314,
+          "i_size": 158964,
+          "window_count": 3,
+          "window_bytes": 910,
+          "window_mismatches": [],
+          "windows_all_match": true,
+          "extract_meta": {
+            "fs": "ext2",
+            "fs_path": "/share/app/string_english_func_j.uxc",
+            "inode": 83866,
+            "mode": "0o100644",
+            "size": 158964,
+            "block_size": 1024,
+            "inode_size": 256,
+            "has_extents": false,
+            "inode_blocks_first5": [
+              276446,
+              276447,
+              276448,
+              276449,
+              276450
+            ]
+          }
+        },
+        "uxc_zh": {
+          "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+          "size": 139180,
+          "expected_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+          "expected_size": 139180,
+          "equal_expected": true,
+          "inode": 83647,
+          "expected_inode": 83647,
+          "inode_matches": true,
+          "i_blocks_sectors": 274,
+          "i_size": 139180,
+          "window_count": 3,
+          "window_bytes": 926,
+          "window_mismatches": [],
+          "windows_all_match": true,
+          "extract_meta": {
+            "fs": "ext2",
+            "fs_path": "/share/app/string_simplifiedchinese_func_j.uxc",
+            "inode": 83647,
+            "mode": "0o100644",
+            "size": 139180,
+            "block_size": 1024,
+            "inode_size": 256,
+            "has_extents": false,
+            "inode_blocks_first5": [
+              342943,
+              342944,
+              342945,
+              342946,
+              342947
+            ]
+          }
+        }
+      },
+      "all_ok": true,
+      "enum_seconds": 0.07,
+      "seconds": 41.58,
+      "window_fetches": 27,
+      "bytes_fetched": 226492416,
+      "source_calls": 27,
+      "source_bytes": 226492416
+    },
+    "rollback_in_session": null,
+    "rollback_post_coldboot": null
+  },
+  "wbi_drop": {
+    "magic": "A7WBR001",
+    "version": 1,
+    "mode": 1,
+    "status": 0,
+    "cleanup": 0,
+    "euid": 0,
+    "pid": 519,
+    "drop_write": 1,
+    "drop_close": 0,
+    "mode_write": 1,
+    "mode_close": 0,
+    "log_status": 0,
+    "before_mode": "2\n",
+    "after_mode": "0\n",
+    "before_dev": "*wbi4\n",
+    "after_dev": "*wbi4\n",
+    "fresh_drop_log": 1,
+    "reserved": 0,
+    "ok": true,
+    "image_mode_before": "2\n",
+    "image_mode_after": "0\n",
+    "image_dev": "*wbi4\n"
+  },
+  "rollback_wbi_drop": null,
+  "remount": {
+    "write": {
+      "appfw": {
+        "magic": "A7S2M001",
+        "version": 1,
+        "kind": 1,
+        "status": 0,
+        "target_id": 0,
+        "mode": 1,
+        "phase": 10,
+        "usr_found": 1,
+        "initial_ro": 1,
+        "rw_attempted": 1,
+        "rw_errno": 0,
+        "rw_verified": 1,
+        "ro_attempted": 1,
+        "ro_errno": 0,
+        "ro_verified": 1,
+        "rw_flags": 3088,
+        "ro_flags": 3089,
+        "mounts_read_errno": 0,
+        "mounts_bytes": 2642,
+        "euid": 0,
+        "pid": 519,
+        "before_len": 71,
+        "after_rw_len": 71,
+        "after_ro_len": 71,
+        "open_rw_attempted": 0,
+        "open_rw_errno": 0,
+        "open_ro_attempted": 0,
+        "open_ro_errno": 0,
+        "reserved0": 0,
+        "reserved1": 0,
+        "reserved2": 0,
+        "before_line": "/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0",
+        "after_rw_line": "/dev/nflasha15 /usr ext2 rw,sync,noatime,nodiratime,errors=continue 0 0",
+        "after_ro_line": "/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0",
+        "status_name": "OK",
+        "schema": "a7cr-s2-remount/v1"
+      },
+      "uxc_en": {
+        "magic": "A7S2M001",
+        "version": 1,
+        "kind": 1,
+        "status": 0,
+        "target_id": 1,
+        "mode": 1,
+        "phase": 10,
+        "usr_found": 1,
+        "initial_ro": 1,
+        "rw_attempted": 1,
+        "rw_errno": 0,
+        "rw_verified": 1,
+        "ro_attempted": 1,
+        "ro_errno": 0,
+        "ro_verified": 1,
+        "rw_flags": 3088,
+        "ro_flags": 3089,
+        "mounts_read_errno": 0,
+        "mounts_bytes": 2642,
+        "euid": 0,
+        "pid": 519,
+        "before_len": 71,
+        "after_rw_len": 71,
+        "after_ro_len": 71,
+        "open_rw_attempted": 0,
+        "open_rw_errno": 0,
+        "open_ro_attempted": 0,
+        "open_ro_errno": 0,
+        "reserved0": 0,
+        "reserved1": 0,
+        "reserved2": 0,
+        "before_line": "/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0",
+        "after_rw_line": "/dev/nflasha15 /usr ext2 rw,sync,noatime,nodiratime,errors=continue 0 0",
+        "after_ro_line": "/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0",
+        "status_name": "OK",
+        "schema": "a7cr-s2-remount/v1"
+      },
+      "uxc_zh": {
+        "magic": "A7S2M001",
+        "version": 1,
+        "kind": 1,
+        "status": 0,
+        "target_id": 2,
+        "mode": 1,
+        "phase": 10,
+        "usr_found": 1,
+        "initial_ro": 1,
+        "rw_attempted": 1,
+        "rw_errno": 0,
+        "rw_verified": 1,
+        "ro_attempted": 1,
+        "ro_errno": 0,
+        "ro_verified": 1,
+        "rw_flags": 3088,
+        "ro_flags": 3089,
+        "mounts_read_errno": 0,
+        "mounts_bytes": 2642,
+        "euid": 0,
+        "pid": 519,
+        "before_len": 71,
+        "after_rw_len": 71,
+        "after_ro_len": 71,
+        "open_rw_attempted": 0,
+        "open_rw_errno": 0,
+        "open_ro_attempted": 0,
+        "open_ro_errno": 0,
+        "reserved0": 0,
+        "reserved1": 0,
+        "reserved2": 0,
+        "before_line": "/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0",
+        "after_rw_line": "/dev/nflasha15 /usr ext2 rw,sync,noatime,nodiratime,errors=continue 0 0",
+        "after_ro_line": "/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0",
+        "status_name": "OK",
+        "schema": "a7cr-s2-remount/v1"
+      }
+    },
+    "rollback": {}
+  },
+  "checks": [
+    {
+      "step": "write",
+      "status": "PASS",
+      "stop_reason": "OK"
+    },
+    {
+      "step": "wbi_drop",
+      "status": "PASS",
+      "stop_reason": "OK"
+    },
+    {
+      "step": "verify",
+      "status": "PASS",
+      "stop_reason": "OK"
+    },
+    {
+      "step": "rollback",
+      "status": null,
+      "stop_reason": null
+    },
+    {
+      "step": "rollback_wbi_drop",
+      "status": null,
+      "stop_reason": null
+    },
+    {
+      "step": "rollback_verify",
+      "status": null,
+      "stop_reason": null
+    }
+  ],
+  "artifacts": {
+    "write": "s2-write.json",
+    "wbi_drop": "s2-wbi-drop.json",
+    "verify": "s2-verify.json",
+    "rollback": null,
+    "rollback_wbi_drop": null,
+    "rollback_verify": null
+  },
+  "recovery": {
+    "write_failed": false,
+    "rollback_step_pass": false,
+    "rollback_verify_pass": false,
+    "recovered_to_stock": false,
+    "note": "a failed write is always verdict=FAIL; if the partial rollback and rollback-verify both PASS, recovery.recovered_to_stock=true shows the camera is back on stock shas"
+  },
+  "facts": {
+    "targets": [
+      "appfw",
+      "uxc_en",
+      "uxc_zh"
+    ],
+    "uxc_variable_length": {
+      "uxc_en": "158100->158964",
+      "uxc_zh": "138300->139180"
+    },
+    "wbi_drop_required_for_pass": true,
+    "cold_boot_verify_required_for_pass": true,
+    "note": "PASS = write(install|zero-change) + wbi_drop + post-cold-boot verify all PASS; ROLLED_BACK = rollback + rollback_wbi_drop + post-cold-boot rollback_verify(stock) all PASS"
+  }
+}

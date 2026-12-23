@@ -1,0 +1,226 @@
+{
+  "schema": "a7cr-cponly-step/v1",
+  "step": "wbi_drop",
+  "tool": "work/screencolor-port/round7/v2b/cp-driver/cp_only_driver.py",
+  "driver_sha256": "fec1ff2078f5d0f801aec61d4049d6cee8b45528180bbe76349fef97b39fbaa1",
+  "g1_driver_dependency_sha256": "ee7c0fca5e3f569ad7ca81a8d51db46b48d6b036fdb4222d782010cf72c9fc1d",
+  "started_utc": "2026-12-23T15:28:10Z",
+  "finished_utc": "2026-12-23T15:28:27Z",
+  "duration_seconds": 17.5,
+  "camera_io": true,
+  "status": "PASS",
+  "stop_reason": "OK",
+  "reason": "",
+  "exit_code": 0,
+  "host": {
+    "euid": 0,
+    "python": "3.15.0",
+    "platform": "macOS-15.4.1-arm64-arm-64bit-Mach-O"
+  },
+  "checks": [
+    {
+      "id": "euid_root",
+      "ok": true,
+      "hard": true,
+      "detail": "euid=0"
+    },
+    {
+      "id": "wbi_worker_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "wbi.so 4664 B sha256=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4 expected=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4"
+    },
+    {
+      "id": "wbi_worker_elf",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'\\x7fELF' e_machine=183"
+    },
+    {
+      "id": "usb_mode_0e86_before",
+      "ok": true,
+      "hard": true,
+      "detail": "PIDs=['0e86'] (expect 0e86)"
+    },
+    {
+      "id": "no_0336_or_brick_state",
+      "ok": true,
+      "hard": true,
+      "detail": "no 0336/0D68/096F before auth"
+    },
+    {
+      "id": "camera_identity",
+      "ok": true,
+      "hard": true,
+      "detail": "exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=0 ports=[1]"
+    },
+    {
+      "id": "mount",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd2 mount returned"
+    },
+    {
+      "id": "no_leftover_tmp_jiritsu",
+      "ok": true,
+      "hard": true,
+      "detail": "leftover /tmp/jiritsu paths: none"
+    },
+    {
+      "id": "wbi_request_staged_readback",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd16 /tmp/jiritsu/a7cr.wbi.request 16 B (A7WBI001 mode=1)"
+    },
+    {
+      "id": "wbi_magic_abi",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'A7WBR001' version=1 mode=1"
+    },
+    {
+      "id": "wbi_status",
+      "ok": true,
+      "hard": true,
+      "detail": "status=0 log_status=0"
+    },
+    {
+      "id": "wbi_cleanup_euid_pid",
+      "ok": true,
+      "hard": true,
+      "detail": "cleanup=0 euid=0 pid=519"
+    },
+    {
+      "id": "wbi_drop_write",
+      "ok": true,
+      "hard": true,
+      "detail": "drop_write=1 drop_close=0"
+    },
+    {
+      "id": "wbi_mode_write",
+      "ok": true,
+      "hard": true,
+      "detail": "mode_write=1 mode_close=0"
+    },
+    {
+      "id": "wbi_before_mode",
+      "ok": true,
+      "hard": true,
+      "detail": "b'2\\n\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    },
+    {
+      "id": "wbi_after_mode",
+      "ok": true,
+      "hard": true,
+      "detail": "b'0\\n\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    },
+    {
+      "id": "wbi_dev_unchanged",
+      "ok": true,
+      "hard": true,
+      "detail": "before_dev=b'*wbi4\\n' after_dev=b'*wbi4\\n'"
+    },
+    {
+      "id": "wbi_fresh_drop_log",
+      "ok": true,
+      "hard": true,
+      "detail": "fresh_drop_log=1 log_status=0"
+    },
+    {
+      "id": "wbi_reserved_zero",
+      "ok": true,
+      "hard": true,
+      "detail": "reserved=0"
+    },
+    {
+      "id": "cleanup_camera_temp",
+      "ok": true,
+      "hard": false,
+      "detail": "cmd18 cleanup: 8/8 ok"
+    },
+    {
+      "id": "umount",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd2 umount returned"
+    },
+    {
+      "id": "camera_returned_0e86_after",
+      "ok": true,
+      "hard": false,
+      "detail": "after session PIDs=['0e86']"
+    }
+  ],
+  "warnings": [],
+  "phase_of": "write",
+  "out_dir": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1",
+  "device": {
+    "usb_devices_before": [
+      {
+        "pid": "0e86",
+        "product": "ILCE-7CR",
+        "interfaces": [
+          8
+        ]
+      }
+    ],
+    "model": "ILCE-7CR",
+    "normal_usb": "054c:0e86",
+    "usb_serial": "D1327034D646",
+    "usb_serial_sha256": "e6eafb81fcdfb6344eaa2d8a0446f272cafff2f9353e087041c52eba25795391",
+    "bus": 0,
+    "ports": [
+      1
+    ],
+    "usb_devices_after": [
+      {
+        "pid": "0e86",
+        "product": "ILCE-7CR",
+        "interfaces": [
+          8
+        ]
+      }
+    ]
+  },
+  "wbi_result_file": {
+    "file": "cponly-wbi-result.bin",
+    "bytes": 192,
+    "sha256": "98015ff1f6b588e599fe0077974d261fd496ff33d020739860de641320b8db49"
+  },
+  "wbi": {
+    "magic": "A7WBR001",
+    "version": 1,
+    "mode": 1,
+    "status": 0,
+    "cleanup": 0,
+    "euid": 0,
+    "pid": 519,
+    "drop_write": 1,
+    "drop_close": 0,
+    "mode_write": 1,
+    "mode_close": 0,
+    "log_status": 0,
+    "before_mode": "2\n",
+    "after_mode": "0\n",
+    "before_dev": "*wbi4\n",
+    "after_dev": "*wbi4\n",
+    "fresh_drop_log": 1,
+    "reserved": 0,
+    "ok": true,
+    "image_mode_before": "2\n",
+    "image_mode_after": "0\n",
+    "image_dev": "*wbi4\n"
+  },
+  "phase": "done",
+  "cleanup": {
+    "/tmp/jiritsu/a7cr.g1.request": true,
+    "/tmp/jiritsu/a7cr.g1.result": true,
+    "/tmp/jiritsu/a7cr.wbi.request": true,
+    "/tmp/jiritsu/a7cr.wbi.result": true,
+    "/tmp/jiritsu/a7cr.updater.request": true,
+    "/tmp/jiritsu/a7cr.updater.result": true,
+    "/tmp/jiritsu/a7cr.updater.chunk": true,
+    "/tmp/jiritsu/libJit.so": true
+  },
+  "from_write": true
+}

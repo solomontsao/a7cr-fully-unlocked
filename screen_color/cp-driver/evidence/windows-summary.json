@@ -1,0 +1,118 @@
+{
+  "generated_utc": "2026-12-23T14:29:58Z",
+  "rule": "per allowed region, greedily extend a window run-by-run while (next_run_end - window_start) <= G1_MAX_WINDOW_LEN (1024); never merge across regions",
+  "counts": {
+    "diff_runs": 157,
+    "diff_bytes": 792,
+    "windows": 10,
+    "window_bytes": 1241
+  },
+  "windows": [
+    {
+      "index": 0,
+      "name": "hook_ipc_0xbc5ea_00",
+      "region": "hook_ipc_0xbc5ea",
+      "offset": 771562,
+      "offset_hex": "0xBC5EA",
+      "length": 4,
+      "changed_bytes": 4,
+      "diff_run_count": 1
+    },
+    {
+      "index": 1,
+      "name": "hook_mat2_0x4515a8_01",
+      "region": "hook_mat2_0x4515a8",
+      "offset": 4527528,
+      "offset_hex": "0x4515A8",
+      "length": 4,
+      "changed_bytes": 3,
+      "diff_run_count": 2
+    },
+    {
+      "index": 2,
+      "name": "hook_gain1_0x4516e2_02",
+      "region": "hook_gain1_0x4516e2",
+      "offset": 4527842,
+      "offset_hex": "0x4516E2",
+      "length": 4,
+      "changed_bytes": 3,
+      "diff_run_count": 2
+    },
+    {
+      "index": 3,
+      "name": "hook_gain2_0xad975a_03",
+      "region": "hook_gain2_0xad975a",
+      "offset": 11376474,
+      "offset_hex": "0xAD975A",
+      "length": 4,
+      "changed_bytes": 4,
+      "diff_run_count": 1
+    },
+    {
+      "index": 4,
+      "name": "hook_gain3_0xad9808_04",
+      "region": "hook_gain3_0xad9808",
+      "offset": 11376648,
+      "offset_hex": "0xAD9808",
+      "length": 4,
+      "changed_bytes": 4,
+      "diff_run_count": 1
+    },
+    {
+      "index": 5,
+      "name": "hook_gain4_0xad9e60_05",
+      "region": "hook_gain4_0xad9e60",
+      "offset": 11378272,
+      "offset_hex": "0xAD9E60",
+      "length": 4,
+      "changed_bytes": 4,
+      "diff_run_count": 1
+    },
+    {
+      "index": 6,
+      "name": "hook_tick_0xada6fa_06",
+      "region": "hook_tick_0xada6fa",
+      "offset": 11380474,
+      "offset_hex": "0xADA6FA",
+      "length": 4,
+      "changed_bytes": 3,
+      "diff_run_count": 2
+    },
+    {
+      "index": 7,
+      "name": "cave_07",
+      "region": "cave",
+      "offset": 11695072,
+      "offset_hex": "0xB273E0",
+      "length": 176,
+      "changed_bytes": 89,
+      "diff_run_count": 69
+    },
+    {
+      "index": 8,
+      "name": "live_code_08",
+      "region": "live_code",
+      "offset": 11695328,
+      "offset_hex": "0xB274E0",
+      "length": 1020,
+      "changed_bytes": 675,
+      "diff_run_count": 75
+    },
+    {
+      "index": 9,
+      "name": "live_code_09",
+      "region": "live_code",
+      "offset": 11696355,
+      "offset_hex": "0xB278E3",
+      "length": 17,
+      "changed_bytes": 3,
+      "diff_run_count": 3
+    }
+  ],
+  "coverage": {
+    "every_diff_run_inside_one_window": true,
+    "every_changed_byte_covered": true,
+    "window_bytes_unchanged_inside": 449,
+    "all_windows_inside_allowed_regions": true
+  }
+}

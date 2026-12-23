@@ -1,0 +1,63 @@
+PASS  write.E1.1 ELF64 LSB aarch64 ET_DYN  :: type=ET_DYN machine=EM_AARCH64 entry=0
+PASS  write.E1.2 e_phnum=9 e_shnum=14  :: phnum=9 shnum=14
+PASS  write.E1.3 size <= 65520 (cmd16 limit)  :: 17056 B
+PASS  write.E2.1 4 PT_LOAD flags == [R, R-X, RW, RW]  :: [4, 5, 6, 6]
+PASS  write.E2.2 no W+X segment  :: [4, 5, 6, 6]
+PASS  write.E3.1 dynsym == [null, _init]  :: ['', '_init']
+PASS  write.E3.2 _init GLOBAL FUNC defined in .text, size>0  :: bind=STB_GLOBAL type=STT_FUNC size=7732
+PASS  write.E3.3 no undefined dynsym entries
+PASS  write.E3.4 no DT_NEEDED  :: tags=['DT_FLAGS', 'DT_FLAGS_1', 'DT_GNU_HASH', 'DT_HASH', 'DT_INIT', 'DT_NULL', 'DT_STRSZ', 'DT_STRTAB', 'DT_SYMENT', 'DT_SYMTAB']
+PASS  write.E3.5 no DT_RELA/DT_JMPREL/DT_REL
+PASS  write.E3.6 DT_INIT == _init st_value == .text.sh_addr  :: DT_INIT=0x106c8 st_value=0x106c8 .text=0x106c8
+PASS  write.E3.7 .text is SHF_EXECINSTR|SHF_ALLOC and inside R-X PT_LOAD
+PASS  write.E4.1 no writable initialized data section
+PASS  write.E4.2 .bss present and < 1 MiB  :: 207088
+PASS  write.E5.1 all svc numbers inferred  :: 46 svc sites
+PASS  write.E5.2 syscall numbers subset of documented set for this worker  :: ['close', 'fstat', 'fsync', 'ftruncate', 'geteuid', 'getpid', 'mount', 'openat', 'pread64', 'pwrite64', 'read', 'unlinkat', 'write']
+PASS  write.E5.3 required syscalls present (mount=40 etc)  :: missing=[]; has ftruncate46=ftruncate mount40=yes
+PASS  write.E5.4 no execve/reboot/socket/ioctl/... syscall
+PASS  write.E5.5 mount(40) sites count  :: ['0x11298', '0x11718']
+PASS  write.E5.6 every mount(40) targets /usr with MS_REMOUNT (0x20) in flags  :: [{'svc_addr': '0x11298', 'path': '/usr', 'flags_insn': 'orr x3, x8, #0x20', 'ms_remount': True}, {'svc_addr': '0x11718', 'path': '/usr', 'flags_insn': 'orr x3, x8, #0x20', 'ms_remount': True}]
+PASS  write.E6.1 openat site count  :: ['0x1099c', '0x110a0', '0x12a64', '0x12c00', '0x13244']
+PASS  write.E6.2 dynamic-path openat count  :: ['0x110a0']
+PASS  write.E6.3 literal openat (path, flags) multiset == expected whitelist  :: {'/tmp/jiritsu/a7cr.s2.request': {0: 1}, '/tmp/jiritsu/a7cr.s2.remount': {577: 1}, '/tmp/jiritsu/a7cr.s2.result': {577: 1}, '/proc/mounts': {0: 1}}
+PASS  write.E6.4 no unresolved openat path/flags  :: [{'svc_addr': '0x1099c', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.request', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x110a0', 'path_kind': 'dynamic_table', 'path': None, 'flags_kind': 'dynamic', 'flags_value': None, 'flags_values': [0, 2], 'flags_evidence': ['0x11084: mov x2, xzr', '0x11e7c: b #0x11088 <- 0x11e74: mov w2, #2'], 'dynamic_base': 'x24'}, {'svc_addr': '0x12a64', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.remount', 'flags_kind': 'literal', 'flags_value': 577, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x12c00', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.result', 'flags_kind': 'literal', 'flags_value': 577, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x13244', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}]
+PASS  write.E6.5 dynamic target openat flags are only {0,2} (verify-only / write)  :: flags=[0, 2] base_reg=x24
+PASS  write.E6.6 dynamic path base resolves to the 3-entry target-path table  :: base_reg=x24 table_va=0x4e8 hits=[{'table_va': '0x4e8', 'entries': ['/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']}]
+PASS  write.E6.7 target table entries == exactly the 3 whitelisted paths  :: [{'table_va': '0x4e8', 'entries': ['/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']}]
+PASS  write.E6.8 unlinkat only targets /tmp/jiritsu/libJit.so  :: ['/tmp/jiritsu/libJit.so']
+PASS  write.E7.1 .rodata path strings == exactly the expected set  :: ['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.s2.result', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']
+PASS  write.E7.2 no /dev /cp /setting /etc /os /updater strings  :: ['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.s2.result', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so', '/usr/share/app/string_english_func_j.uxc', '/usr/share/app/string_simplifiedchinese_func_j.uxc']
+[write] 30/30 PASS
+PASS  probe.E1.1 ELF64 LSB aarch64 ET_DYN  :: type=ET_DYN machine=EM_AARCH64 entry=0
+PASS  probe.E1.2 e_phnum=9 e_shnum=14  :: phnum=9 shnum=14
+PASS  probe.E1.3 size <= 65520 (cmd16 limit)  :: 9560 B
+PASS  probe.E2.1 4 PT_LOAD flags == [R, R-X, RW, RW]  :: [4, 5, 6, 6]
+PASS  probe.E2.2 no W+X segment  :: [4, 5, 6, 6]
+PASS  probe.E3.1 dynsym == [null, _init]  :: ['', '_init']
+PASS  probe.E3.2 _init GLOBAL FUNC defined in .text, size>0  :: bind=STB_GLOBAL type=STT_FUNC size=3664
+PASS  probe.E3.3 no undefined dynsym entries
+PASS  probe.E3.4 no DT_NEEDED  :: tags=['DT_FLAGS', 'DT_FLAGS_1', 'DT_GNU_HASH', 'DT_HASH', 'DT_INIT', 'DT_NULL', 'DT_STRSZ', 'DT_STRTAB', 'DT_SYMENT', 'DT_SYMTAB']
+PASS  probe.E3.5 no DT_RELA/DT_JMPREL/DT_REL
+PASS  probe.E3.6 DT_INIT == _init st_value == .text.sh_addr  :: DT_INIT=0x103c8 st_value=0x103c8 .text=0x103c8
+PASS  probe.E3.7 .text is SHF_EXECINSTR|SHF_ALLOC and inside R-X PT_LOAD
+PASS  probe.E4.1 no writable initialized data section
+PASS  probe.E4.2 .bss present and < 1 MiB  :: 9992
+PASS  probe.E5.1 all svc numbers inferred  :: 33 svc sites
+PASS  probe.E5.2 syscall numbers subset of documented set for this worker  :: ['close', 'fsync', 'geteuid', 'getpid', 'mount', 'openat', 'read', 'unlinkat', 'write']
+PASS  probe.E5.3 required syscalls present (mount=40 etc)  :: missing=[]; has ftruncate46=- mount40=yes
+PASS  probe.E5.4 no execve/reboot/socket/ioctl/... syscall
+PASS  probe.E5.5 mount(40) sites count  :: ['0x10a94', '0x10de0']
+PASS  probe.E5.6 every mount(40) targets /usr with MS_REMOUNT (0x20) in flags  :: [{'svc_addr': '0x10a94', 'path': '/usr', 'flags_insn': 'orr x3, x8, #0x20', 'ms_remount': True}, {'svc_addr': '0x10de0', 'path': '/usr', 'flags_insn': 'orr x3, x10, #0x20', 'ms_remount': True}]
+PASS  probe.E6.1 openat site count  :: ['0x10600', '0x10714', '0x10ac8', '0x10e14', '0x10ec0', '0x111c4', '0x11770']
+PASS  probe.E6.2 dynamic-path openat count
+PASS  probe.E6.3 literal openat (path, flags) multiset == expected whitelist  :: {'/tmp/jiritsu/a7cr.s2.request': {0: 1}, '/proc/mounts': {0: 3}, '/usr/lib/appFw.so': {2: 2}, '/tmp/jiritsu/a7cr.s2.remount': {577: 1}}
+PASS  probe.E6.4 no unresolved openat path/flags  :: [{'svc_addr': '0x10600', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.request', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10714', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10ac8', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10e14', 'path_kind': 'literal', 'path': '/proc/mounts', 'flags_kind': 'literal', 'flags_value': 0, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x10ec0', 'path_kind': 'literal', 'path': '/usr/lib/appFw.so', 'flags_kind': 'literal', 'flags_value': 2, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x111c4', 'path_kind': 'literal', 'path': '/usr/lib/appFw.so', 'flags_kind': 'literal', 'flags_value': 2, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}, {'svc_addr': '0x11770', 'path_kind': 'literal', 'path': '/tmp/jiritsu/a7cr.s2.remount', 'flags_kind': 'literal', 'flags_value': 577, 'flags_values': None, 'flags_evidence': [], 'dynamic_base': None}]
+PASS  probe.E6.8 unlinkat only targets /tmp/jiritsu/libJit.so  :: ['/tmp/jiritsu/libJit.so']
+PASS  probe.E7.1 .rodata path strings == exactly the expected set  :: ['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so']
+PASS  probe.E7.2 no /dev /cp /setting /etc /os /updater strings  :: ['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so']
+[probe] 27/27 PASS
+wrote /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/evidence/verify_stage2_elf.json
+verify_stage2_elf: PASS
+
+[exit=0]

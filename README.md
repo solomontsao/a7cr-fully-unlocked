@@ -28,6 +28,30 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [双平台软件验收与三份审阅](docs/validation/display-studio/1.0.0-rc1/README.md)记录实际安装包、完整文件恢复和跨平台数值结果，以及 Windows 构建侧模拟器的 98 条未完成 C 层归因的诊断。实际 App 不包含该模拟器。机身写入未接入，2.01 与其他未核对版本不因版本号较大而自动兼容；所缺的接口依据见[官方接口核查](docs/validation/display-studio/1.0.0-rc1/OFFICIAL-WRITE-INTERFACE.zh-CN.md)。
 
+## 机内屏幕校色：后屏实时色温 / 色彩模式（V2-B）
+
+**研究预发布 · 仅 Studio 2.11 build pair** · [使用与上机说明](docs/SCREEN-COLOR.zh-CN.md) · [验证记录](docs/SCREEN-COLOR-VALIDATION.zh-CN.md) · [方案与研究](research/screen-color/README.md) · [screen_color 产物快照](screen_color/README.md)
+
+A7CR 后屏机内实时校色：复用 `设置 > ★可访问性 > 屏幕色彩调节` 的「色温 (A-B)」「色彩模式 (0-15)」两行，由 AP helper / UXC 与 CP live 引擎把菜单值实时送到后屏 LCD 的 RGB gain。来自 Jack 的 A7C2 屏幕校色 PR #123（head `3a9b6f95`）的 A7CR 移植；A7CR 的 Matrix2 在 `through=0` 时整屏洋红，已永久停用，因此没有饱和度 / 色相档。
+
+- **V2-B 16 档**：0 固件预设（**假设**）；1–7 偏绿 G+3.5 → G+0.5；**8 原厂直通**；9–15 偏品 M+0.5 → M+3.5。`BOOT_PROFILE_RAW=7`，state 零默认 display 8 = 原厂。
+- **色温 7 档**：A4 / A3 / A2 / A1 / 标准 / B1 / B2 → `temp_ab` +10 / +7.5 / +5 / +2.5 / 0 / −2.5 / −5（每档 2.5，12.5 mired）；4 暖 2 冷来自原 7 槽与出厂默认 raw 4。
+- 两轴相乘：profile 28 B 的前 3 字节 gain × 色温表；16 档全 identity、through=1、无 `FLAG_MAT2`（只走已验的 gain 路径）。
+- **写入面**：`/cp/cpapp-b.bin` 10 窗 / 1,241 B → **`5822a911…`**；`/usr` 三件 → appFw `10eee311…`→`262977cd…`（14 窗 255 B）、UXC `9609ba79…`/`35f7f7ed…`→`c810ec67…`/`611a4b73…`（变长至 158,964 / 139,180 B）。
+- **兼容 stock**：CP `7ae3e710…`、appFw `10eee311…`、UXC `9609ba79…`/`35f7f7ed…`；stock 不符即停。**不要用于 2.70 或其他版本。**
+- 不写 state 页、NOR、`/setting`；`0x7d1` 开关仍恒关（voice lock；总开关分析已做、**未 build**）。
+- **离线**：live 64/64、`verify_candidate` 44×2×2、CP driver 113/113 + 42/41、stage2 check 48/48 + selftest 96/96 + tests 10/10 + roundtrip 70/70；独立复核 95/95 + 111/111。
+- 独立验收原件为 `PASS_WITH_REQUIRED_FIXES` / release gate HOLD；4 项必改（MF-1..4）全是文档/清单层、不改候选字节，lead 已处置（`screen_color/verify/MF-RESOLUTION.md`）。
+
+- **真机**：CP write → CP verify → AP install → AP verify → 菜单测量 PASS。
+- 菜单测量（7 档 R/G）：0.945 / 0.957 / 0.992 / 1.000 / 1.017 / 1.035 / 1.043 vs 预测 0.953 / 0.969 / 0.992 / 1.000 / 1.008 / 1.032 / 1.049，顺序单调。
+- **回滚待机主执行**：记录止于 `final_state=candidate`、`rollback=null`（未写「已回滚」）；步骤见使用说明。
+
+- **边界**：display 0 = 固件预设是假设；EVF / 录制 / HDMI 未单独验证；G2 恢复仅纸面；照片量化、无仪器；tint 0.5 档幅度小，B/G 噪声大。
+
+- **`screen_color/` 是产物快照**（候选、UXC、窗口、驱动、测试）：写驱动依赖未随仓库发布的工作树 orchestrator，**不能从 clone 直接运行**；上机命令、判读表与停手条件见[使用说明](docs/SCREEN-COLOR.zh-CN.md)。
+- clone 后可直接做的是 `cd screen_color && shasum -a 256 -c SHA256SUMS`（153 条）。
+
 ## 2.70 已停推 · 完整原生配方与残差 LUT（历史资料）
 
 **[2.70 停推公告与历史附件，请勿安装](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.70)** · **[Recipe Studio 2.0.0-rc1：Mac / Windows](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/recipe-studio-v2.0.0-rc1)** · [固件使用说明](docs/FIRMWARE-2.70.zh-CN.md) · [制作工具使用说明](docs/RECIPE-STUDIO.zh-CN.md) · [验收状态](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [连接后的验收计划](docs/FIRMWARE-2.70-ACCEPTANCE.zh-CN.md) · [跨平台 AI agent 提示词](docs/AI-AGENT-PROMPT.zh-CN.md)

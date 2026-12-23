@@ -1,0 +1,17 @@
+round7/v2b/live — legacy gain-order / old-table residue scan (V2-B acceptance)
+=============================================================================
+scope: all *.py, *.json, *.md under work/screencolor-port/round7/v2b/live
+       (sources, tests, anchors.json, out/*/candidate-manifest.json)
+method: tests/test_round7_contract.py::test_no_legacy_gain_order_residue
+        (the legacy tokens are hex-decoded in the test so the scanner source
+         itself contains no legacy token; same scan was also run from the shell)
+result: 0 matches for all 5 legacy gain-order tokens (13 files scanned: sources,
+        tests, anchors.json, both manifests)
+        0 'saturation'/'hue' keys in any of the 16 COLOR_PROFILES cfgs
+        0 gamma/contrast rows in COLOR_PROFILES (V2-B is a tint-only ladder)
+        new identifier gain_rgb_q7 is present in a7cr_sc_common.py and both manifests
+        'mode 0 is stock' / 'profile 0 is stock' / '7 Preset' wording absent from UXC labels
+status: PASS
+
+Note: `grep` was run over source + manifests + docs only; binary candidates and
+      the large JSON evidence artifacts were not grepped (out manifests were).

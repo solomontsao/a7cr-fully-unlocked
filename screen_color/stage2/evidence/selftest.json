@@ -1,0 +1,487 @@
+{
+  "checks": [
+    {
+      "id": "req magic A7S2W001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "res magic A7S2R001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "header 128 / entry 16 / result 256 / max windows 64",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "result struct is 256 B",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "cmd16 cap 65517",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3 target ids 0/1/2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "manifest schema",
+      "ok": true,
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json"
+    },
+    {
+      "id": "manifest worker sha == WORKER_SHA",
+      "ok": true,
+      "detail": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415"
+    },
+    {
+      "id": "manifest plan studio211/install builds",
+      "ok": true,
+      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+    },
+    {
+      "id": "manifest plan studio211/rollback builds",
+      "ok": true,
+      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+    },
+    {
+      "id": "manifest plan studio211/zero-change builds",
+      "ok": true,
+      "detail": "{'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}"
+    },
+    {
+      "id": "manifest plan golden201/install builds",
+      "ok": true,
+      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+    },
+    {
+      "id": "manifest plan golden201/rollback builds",
+      "ok": true,
+      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+    },
+    {
+      "id": "manifest plan golden201/zero-change builds",
+      "ok": true,
+      "detail": "{'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}"
+    },
+    {
+      "id": "studio211/appfw install windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/appfw rollback windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/appfw zero-change windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/appfw rollback == reverse(install)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/appfw zero-change after == before (stock bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/appfw install 14 windows / 255 B",
+      "ok": true,
+      "detail": "(14, 255)"
+    },
+    {
+      "id": "studio211/uxc_en install windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_en rollback windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_en zero-change windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_en rollback == reverse(install)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_en zero-change after == before (stock bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_en append window present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_zh install windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_zh rollback windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_zh zero-change windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_zh rollback == reverse(install)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_zh zero-change after == before (stock bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "studio211/uxc_zh append window present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/appfw install windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/appfw rollback windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/appfw zero-change windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/appfw rollback == reverse(install)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/appfw zero-change after == before (stock bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/appfw install 14 windows / 255 B",
+      "ok": true,
+      "detail": "(14, 255)"
+    },
+    {
+      "id": "golden201/uxc_en install windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_en rollback windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_en zero-change windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_en rollback == reverse(install)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_en zero-change after == before (stock bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_en append window present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_zh install windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_zh rollback windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_zh zero-change windows valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_zh rollback == reverse(install)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_zh zero-change after == before (stock bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "golden201/uxc_zh append window present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "build_request -> parse_request round-trip",
+      "ok": true,
+      "detail": "(3, 46, 910)"
+    },
+    {
+      "id": "parse_request rejects bad magic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "parse_request rejects bad target",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "parse_request rejects bad mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "parse_request rejects bad flags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "parse_request rejects bad fnv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "parse_request rejects truncated request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "derive_windows equal-length edit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "derive_windows grow: append window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "derive_windows shrink: truncate window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reverse_windows install->rollback exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A7S2M001 report parses (896 B)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "A7S2M001 report contract checks pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mount_line_is_ro()",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A7S2M001 RW_FAILED caught",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A7S2M001 bad magic / truncated rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A7S2M001 probe report (O_RDWR rw ok / ro EROFS) checks pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "probe request ABI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S2_ALLOWED_PATHS has 11 exact paths",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "id": "S2_WRITABLE_PATHS is request/worker only + wbi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "no target data path is JIRITSU-writable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "path not allowed: '/usr/lib/appFw.so'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "path not allowed: '/cp/cpapp-b.bin'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "path not allowed: '/tmp/jiritsu/../cp/cpapp-b.bin'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "path not allowed: '/tmp/jiritsu/a7cr.s2.request/../x'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "path not allowed: ''",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "read-only path not writable: /tmp/jiritsu/a7cr.s2.result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "read-only path not writable: /tmp/jiritsu/a7cr.s2.remount",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "read-only path not writable: /tmp/jiritsu/a7cr.updater.result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "read-only path not writable: /tmp/jiritsu/a7cr.updater.chunk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "wbi result parses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "wbi checks all pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "wbi bad magic caught by check_wbi_result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "aggregate: write+wbi without verify -> INCOMPLETE",
+      "ok": true,
+      "detail": "INCOMPLETE"
+    },
+    {
+      "id": "aggregate: install+verify -> PASS (candidate)",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "aggregate: rollback w/o wbi -> INCOMPLETE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "aggregate: all rollback steps -> ROLLED_BACK (stock)",
+      "ok": true,
+      "detail": "ROLLED_BACK"
+    },
+    {
+      "id": "aggregate: any FAIL -> FAIL",
+      "ok": true,
+      "detail": "FAIL"
+    },
+    {
+      "id": "aggregate: empty -> INCOMPLETE write_not_run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "aggregate: zero-change + verify -> PASS (stock_after_zero_change)",
+      "ok": true,
+      "detail": "stock_after_zero_change"
+    },
+    {
+      "id": "step files list complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "out root under stage2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "default worker path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "default probe worker path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "wbi worker path exists",
+      "ok": true,
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round3/g1/wbi.so"
+    },
+    {
+      "id": "dump worker path exists",
+      "ok": true,
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/live/worker/a7cr-partdump.so"
+    }
+  ],
+  "passed": 96,
+  "total": 96,
+  "result": "PASS"
+}

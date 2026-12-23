@@ -1,0 +1,45 @@
+PASS  manifest round / schema                                    
+PASS  round7 policy gain order RGB                               
+PASS  input sha256                                               2160603247968bb1e620c06f1448bf56fea6e37cb077c780a99b83082c416d67
+PASS  candidate size                                             18085024
+PASS  candidate sha256                                           2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95
+PASS  candidate differs from old base candidate                  
+PASS  candidate differs from previous round2 candidate           
+PASS  candidate differs from initial round7 candidate (sign-swapped table) 
+PASS  regions old bytes in input / new bytes in candidate        
+PASS  region replay == candidate                                 2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95
+PASS  changed bytes total                                        792
+PASS  active_cp_live(input) False                                
+PASS  active_cp_live(candidate) True                             
+PASS  inspect_cp_live matches manifest                           
+PASS  inspect through=1 / no Matrix2                             
+PASS  inspect Matrix2 identity                                   
+PASS  inspect decoded gain key is gain_rgb_q7                    
+PASS  state boot default (temp 4 / color 7 -> display 8 = stock, dirty 0) 
+PASS  revert == input                                            
+PASS  live code size constant                                    
+PASS  live code sha256                                           
+PASS  state region untouched (zero)                              
+PASS  no changed byte outside declared regions                   []
+PASS  profile table has 16 rows                                  
+PASS  profile cfg keys are tint-only (no gamma/contrast/saturation/hue/gain keys) 
+PASS  all 16 profile rows through=1 / no MAT2 / identity         
+PASS  display 0 is BOOT_DEFAULT (firmware preset)                
+PASS  display 8 is absolute stock pass-through ({})              
+PASS  1..7 = tint_gm -3.5..-0.5 (green G+3.5..G+0.5)             
+PASS  9..15 = tint_gm +0.5..+3.5 (magenta M+0.5..M+3.5)          
+PASS  green ladder 1..7 gains at neutral boot (R 128->122, G 128, B 123->127) 
+PASS  magenta ladder 9..15 gains at neutral boot (R 128, G 128->122, B 127->128) 
+PASS  all 16 profile rows gamma 0 / no gamma_en; gain_en only on tint rows 
+PASS  profile display -> raw color_idx = 15 - display            
+PASS  manifest lists 2 UXC files                                 
+PASS  UXC files match manifest sha256/size + differ from V2-A    
+PASS  UXC inverse == stock bytes                                 
+PASS  UXC labels match V2-B labels (no saturation/gamma text)    
+PASS  UXC en/zh sha are the V2-B values                          
+PASS  appFw candidate sha recorded unchanged                     
+PASS  rebuild reproduces candidate sha256                        
+PASS  rebuild reproduces manifest output sha256                  
+PASS  rebuild reproduces UXC sha256                              
+PASS  rebuild reproduces changed_bytes_total                     
+44 checks, 0 failed

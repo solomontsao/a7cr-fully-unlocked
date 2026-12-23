@@ -1,0 +1,51 @@
+{
+  "schema": "a7cr-s2-windows/v1",
+  "target": "uxc_zh",
+  "target_id": 2,
+  "runtime_path": "/usr/share/app/string_simplifiedchinese_func_j.uxc",
+  "partition_path": "/share/app/string_simplifiedchinese_func_j.uxc",
+  "variant": "studio211",
+  "direction": "zero-change",
+  "flags": 1,
+  "before_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+  "after_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+  "before_size": 138300,
+  "after_size": 138300,
+  "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+  "candidate_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+  "window_count": 2,
+  "before_bytes": 46,
+  "after_bytes": 46,
+  "changed_bytes": 0,
+  "appended_bytes": 0,
+  "truncated_bytes": 0,
+  "sources": {
+    "stock": "work/live/out/parts/nflasha15.bin (ext2 /share/app/string_simplifiedchinese_func_j.uxc)",
+    "candidate": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/uxc/string_simplifiedchinese_func_j.uxc",
+    "derivation": "exact maximal diff runs (gap=0) "
+  },
+  "windows": [
+    {
+      "index": 0,
+      "offset": 3836,
+      "offset_hex": "0xefc",
+      "before_len": 42,
+      "after_len": 42,
+      "before_hex": "103d153d203d2e3d3a3d473d533d603d6d3d753d833d8f3d9c3d9f3da23da53da83dab3dae3db13db43d",
+      "after_hex": "103d153d203d2e3d3a3d473d533d603d6d3d753d833d8f3d9c3d9f3da23da53da83dab3dae3db13db43d",
+      "before_sha256": "4330e8badc61b2d8cbd32d610fe4ca80b8864c1fc765d1cd8d8862e654cd71f3",
+      "after_sha256": "4330e8badc61b2d8cbd32d610fe4ca80b8864c1fc765d1cd8d8862e654cd71f3"
+    },
+    {
+      "index": 1,
+      "offset": 3886,
+      "offset_hex": "0xf2e",
+      "before_len": 4,
+      "after_len": 4,
+      "before_hex": "003e033e",
+      "after_hex": "003e033e",
+      "before_sha256": "1b038d4fb1c9d2522c4ef8495719853e8a0c6e0520f1ca92e033382f4a16a103",
+      "after_sha256": "1b038d4fb1c9d2522c4ef8495719853e8a0c6e0520f1ca92e033382f4a16a103"
+    }
+  ]
+}

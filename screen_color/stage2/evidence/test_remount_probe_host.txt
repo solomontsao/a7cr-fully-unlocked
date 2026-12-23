@@ -1,0 +1,36 @@
+PASS  host_runner_probe built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/build/host_runner_probe
+PASS  P1 report A7S2M001 896 B  :: 896
+PASS  P1 kind=probe / status=OK  :: (0, 'OK')
+PASS  P1 initial_ro=1, usr_found=1, rw/ro attempted+verified+errno 0  :: (1, 0, 0)
+PASS  P1 O_RDWR open probe: ok while rw (0), EROFS(30) after ro  :: (0, 30)
+PASS  P1 report lines: before ro / after-rw rw / after-ro ro  :: ('/dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0', '/dev/nflasha15 /usr ext2 rw,nodiratime,noatime,sync 0 0', '/dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0')
+PASS  P1 flags preserve nodiratime/noatime/sync: rw 0xc10 / ro 0xc11  :: ('0xc10', '0xc11')
+PASS  P1 probe contract checks pass
+PASS  P1 /proc/mounts restored to ro exactly  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+PASS  P1 appFw content untouched
+PASS  P1 self-unlink libJit.so
+PASS  P2 status RW_FAILED, rw_errno=1, rw_verified=0  :: ('RW_FAILED', 1, 0)
+PASS  P2 no O_RDWR open probe attempted after rw fail  :: (0, 0)
+PASS  P2 ro restore still attempted (call #2 ok now)  :: (0, 1)
+PASS  P2 contract checks reject it
+PASS  P3 status RW_VERIFY_FAILED, rw_errno=0, rw_verified=0  :: ('RW_VERIFY_FAILED', 0, 0)
+PASS  P3 no open probe after unverified rw
+PASS  P3 ro restored by the retry call
+PASS  P4 status RO_FAILED, ro_errno=1, ro_verified=0; rw+open ok  :: ('RO_FAILED', 1)
+PASS  P4 after-ro open probe skipped (ro not restored)
+PASS  P4 mock /proc/mounts left rw  :: /dev/nflasha15 /usr ext2 rw,nodiratime,noatime,sync 0 0
+PASS  P5 status RO_VERIFY_FAILED, ro_errno=0, ro_verified=0  :: ('RO_VERIFY_FAILED', 0, 0)
+PASS  P6 bad-magic -> BAD_REQUEST, no mount call  :: ('BAD_REQUEST', 0)
+PASS  P6 short -> BAD_REQUEST, no mount call  :: ('BAD_REQUEST', 0)
+PASS  P6 bad-version -> BAD_REQUEST, no mount call  :: ('BAD_REQUEST', 0)
+PASS  P6 bad-flags -> BAD_REQUEST, no mount call  :: ('BAD_REQUEST', 0)
+PASS  P7 status EUID, euid recorded 1000, no mount call  :: ('EUID', 1000)
+PASS  P7 mounts untouched ro
+PASS  P8 status MOUNTS_UNREADABLE, mounts_read_errno=2  :: ('MOUNTS_UNREADABLE', 2)
+PASS  P8 no mount call
+PASS  P9 status USR_NOT_FOUND, usr_found=0, no mount call  :: ('USR_NOT_FOUND', 0)
+PASS  P10 status OPEN_RW_FAILED, open_rw_errno=2 (ENOENT)  :: ('OPEN_RW_FAILED', 2)
+PASS  P10 ro restore still happens + verified
+PASS  P10 mounts back to ro  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
+
+test_remount_probe_host: 34/34 PASS

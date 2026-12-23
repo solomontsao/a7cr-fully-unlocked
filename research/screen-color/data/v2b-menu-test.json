@@ -1,0 +1,141 @@
+{
+  "schema": "a7cr-screen-color/v2b-menu-test/1",
+  "date": "2026-12-23",
+  "time_cst": "23:42-23:43",
+  "photos": {
+    "6413": 0,
+    "6414": 1,
+    "6415": 4,
+    "6416": 7,
+    "6417": 9,
+    "6418": 12,
+    "6419": 15
+  },
+  "photo_files": "IMG_6413..6419 (.jpg preview + .heic original; the photos themselves are NOT copied into this repo)",
+  "baseline_display": 0,
+  "baseline_note": "This run took no separate d8 photo; d0 (BOOT_DEFAULT) is the baseline. Under the neutral boot d0 == d8 byte-for-byte (128/128/128, gamma 0, through=1).",
+  "method": "unfilled slider cells, position-normalized to d0 (same subset d+1..15)",
+  "method_caveat": "Photos show the Color Profile (0-15) slider page, not the main-menu large grey plate; the unfilled slider cells are the only sizeable mid-tone surface. The d15 cell set is empty, so d15 is whole-screen minus slider. Single JPEG per setting, no instrument, fixed WB/exposure (not recorded in this file).",
+  "rows": [
+    {
+      "display": 1,
+      "name_zh": "偏绿 G+3.5",
+      "gain_rgb_q7": [
+        122,
+        128,
+        123
+      ],
+      "pred_r_over_g": 0.953,
+      "meas_r_over_g": 0.9451,
+      "delta_pp": -0.79,
+      "pred_b_over_g": 0.961,
+      "meas_b_over_g": 0.9802,
+      "delta_bg_pp": 1.92,
+      "r_over_g_method": "unfilled slider cells"
+    },
+    {
+      "display": 4,
+      "name_zh": "偏绿 G+2",
+      "gain_rgb_q7": [
+        124,
+        128,
+        125
+      ],
+      "pred_r_over_g": 0.969,
+      "meas_r_over_g": 0.9574,
+      "delta_pp": -1.16,
+      "pred_b_over_g": 0.977,
+      "meas_b_over_g": 0.9971,
+      "delta_bg_pp": 2.01,
+      "r_over_g_method": "unfilled slider cells"
+    },
+    {
+      "display": 7,
+      "name_zh": "偏绿 G+0.5",
+      "gain_rgb_q7": [
+        127,
+        128,
+        127
+      ],
+      "pred_r_over_g": 0.992,
+      "meas_r_over_g": 0.9924,
+      "delta_pp": 0.04,
+      "pred_b_over_g": 0.992,
+      "meas_b_over_g": 1.0224,
+      "delta_bg_pp": 3.04,
+      "r_over_g_method": "unfilled slider cells"
+    },
+    {
+      "display": 0,
+      "name_zh": "固件预设",
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "pred_r_over_g": 1.0,
+      "meas_r_over_g": 1.0,
+      "delta_pp": 0.0,
+      "pred_b_over_g": 1.0,
+      "meas_b_over_g": 1.0,
+      "delta_bg_pp": 0.0,
+      "r_over_g_method": "baseline"
+    },
+    {
+      "display": 9,
+      "name_zh": "偏品 M+0.5",
+      "gain_rgb_q7": [
+        128,
+        127,
+        128
+      ],
+      "pred_r_over_g": 1.008,
+      "meas_r_over_g": 1.0173,
+      "delta_pp": 0.93,
+      "pred_b_over_g": 1.008,
+      "meas_b_over_g": 1.0121,
+      "delta_bg_pp": 0.41,
+      "r_over_g_method": "unfilled slider cells"
+    },
+    {
+      "display": 12,
+      "name_zh": "偏品 M+2",
+      "gain_rgb_q7": [
+        128,
+        124,
+        128
+      ],
+      "pred_r_over_g": 1.032,
+      "meas_r_over_g": 1.0354,
+      "delta_pp": 0.34,
+      "pred_b_over_g": 1.032,
+      "meas_b_over_g": 1.0512,
+      "delta_bg_pp": 1.92,
+      "r_over_g_method": "unfilled slider cells"
+    },
+    {
+      "display": 15,
+      "name_zh": "偏品 M+3.5",
+      "gain_rgb_q7": [
+        128,
+        122,
+        127
+      ],
+      "pred_r_over_g": 1.049,
+      "meas_r_over_g": 1.0431,
+      "delta_pp": -0.59,
+      "pred_b_over_g": 1.041,
+      "meas_b_over_g": 1.017,
+      "delta_bg_pp": -2.4,
+      "r_over_g_method": "whole-screen minus slider"
+    }
+  ],
+  "monotonic_r_over_g": true,
+  "verdict": "V2-B tint ladder works",
+  "limits": [
+    "d1/d4 read slightly greener than predicted (delta -0.79/-1.16 pp); d9/d12 slightly more magenta (+0.93/+0.34 pp).",
+    "B/G is noisy (delta +0.41..+3.04 pp; d7 and d15 point opposite to the prediction) and is NOT a primary criterion.",
+    "d7/d9 steps (~0.8%) are at the photo noise floor; d1/d4 vs d9/d12/d15 carry the signal.",
+    "Baseline is d0, not d8; d0==d8 only under the neutral boot / display-0-as-firmware-preset assumption."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "a7cr-s2-windows/v1",
+  "target": "uxc_en",
+  "target_id": 1,
+  "runtime_path": "/usr/share/app/string_english_func_j.uxc",
+  "partition_path": "/share/app/string_english_func_j.uxc",
+  "variant": "golden201",
+  "direction": "zero-change",
+  "flags": 1,
+  "before_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+  "after_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+  "before_size": 158100,
+  "after_size": 158100,
+  "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+  "candidate_sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+  "window_count": 2,
+  "before_bytes": 46,
+  "after_bytes": 46,
+  "changed_bytes": 0,
+  "appended_bytes": 0,
+  "truncated_bytes": 0,
+  "sources": {
+    "stock": "work/live/out/parts/nflasha15.bin (ext2 /share/app/string_english_func_j.uxc)",
+    "candidate": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/uxc/string_english_func_j.uxc",
+    "derivation": "exact maximal diff runs (gap=0) "
+  },
+  "windows": [
+    {
+      "index": 0,
+      "offset": 3836,
+      "offset_hex": "0xefc",
+      "before_len": 42,
+      "after_len": 42,
+      "before_hex": "19461e462a463d464a4658466546734682468c469f46ac46ba46bd46c046c346c646ca46cd46d046d346",
+      "after_hex": "19461e462a463d464a4658466546734682468c469f46ac46ba46bd46c046c346c646ca46cd46d046d346",
+      "before_sha256": "1a0bd0db8bba7acedf46f58010ed5bc0b21eec7dfeaa2e3c41937d0f4a998c39",
+      "after_sha256": "1a0bd0db8bba7acedf46f58010ed5bc0b21eec7dfeaa2e3c41937d0f4a998c39"
+    },
+    {
+      "index": 1,
+      "offset": 3886,
+      "offset_hex": "0xf2e",
+      "before_len": 4,
+      "after_len": 4,
+      "before_hex": "30473347",
+      "after_hex": "30473347",
+      "before_sha256": "ab286736e8b603a1de4f389b93a5afc02dd16744f3cbb79aaf8b64e6dbd8c030",
+      "after_sha256": "ab286736e8b603a1de4f389b93a5afc02dd16744f3cbb79aaf8b64e6dbd8c030"
+    }
+  ]
+}

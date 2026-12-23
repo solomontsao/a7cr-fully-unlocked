@@ -1,0 +1,82 @@
+{
+ "counts": {
+  "configs": 336,
+  "through1": 336,
+  "no_mat2_flag": 336,
+  "mat2_en_false": 336,
+  "identity_matrix": 336,
+  "gains_in_range": 336
+ },
+ "boot_default_equal": {
+  "neutral": true,
+  "demo": true,
+  "verified": true
+ },
+ "state_zero": {
+  "temp_idx": 4,
+  "color_idx": 7,
+  "display": 8,
+  "dirty": 0,
+  "profile_label_en": "Stock Neutral",
+  "profile_label_zh": "原厂直通"
+ },
+ "temp_direction": {
+  "neutral": {
+   "temp0": [
+    128,
+    118,
+    104
+   ],
+   "temp4": [
+    128,
+    128,
+    128
+   ],
+   "temp6": [
+    116,
+    121,
+    128
+   ],
+   "temp0_warm_B_down": true,
+   "temp6_cool_R_down": true
+  },
+  "demo": {
+   "temp0": [
+    128,
+    117,
+    101
+   ],
+   "temp4": [
+    128,
+    128,
+    128
+   ],
+   "temp6": [
+    114,
+    119,
+    128
+   ],
+   "temp0_warm_B_down": true,
+   "temp6_cool_R_down": true
+  },
+  "verified": {
+   "temp0": [
+    128,
+    117,
+    101
+   ],
+   "temp4": [
+    128,
+    128,
+    128
+   ],
+   "temp6": [
+    114,
+    119,
+    128
+   ],
+   "temp0_warm_B_down": true,
+   "temp6_cool_R_down": true
+  }
+ }
+}

@@ -1,0 +1,54 @@
+PASS  good same-size edit parses OK
+PASS  good parse: window bytes
+PASS  bad magic -> MAGIC
+PASS  bad version -> VERSION
+PASS  target_id 3 -> TARGET
+PASS  target_id 2 accepted
+PASS  body fnv mismatch -> PARAM
+PASS  overlapping windows -> PARAM
+PASS  window past EOF -> PARAM
+PASS  mode 2 -> PARAM
+PASS  unknown flag -> PARAM
+PASS  verify-only mode parses OK
+PASS  zero-change valid -> OK
+PASS  zero-change with differing after -> ZERO_CHANGE
+PASS  zero-change parse OK (after==before)
+PASS  grow area uncovered -> PARAM
+PASS  grow area fully covered -> OK
+PASS  grow area partially covered -> PARAM
+PASS  shrink area uncovered -> PARAM
+PASS  shrink area fully covered -> OK
+PASS  zero-length window -> PARAM
+PASS  reserved0 nonzero -> PARAM
+PASS  reserved1 nonzero -> PARAM
+PASS  one byte short -> PARAM
+PASS  short header -> PARAM
+PASS  window_count 0 -> PARAM
+PASS  window_count > 64 -> PARAM
+PASS  result magic + size
+PASS  result parses
+PASS  result round-trip fields
+PASS  result wrong len rejected
+PASS  result bad magic rejected
+PASS  rm opts ro,nodiratime,noatime,sync -> 0xc11 + is_ro
+PASS  rm opts rw,nodiratime,noatime,sync -> 0xc10 + !is_ro
+PASS  rm /usr line found in multi-line /proc/mounts
+PASS  rm line_is_ro()
+PASS  rm no /usr line -> 0
+PASS  rm /usrdata is not /usr
+PASS  rm report init: NOT_ATTEMPTED/kind
+PASS  rm report magic + size 896
+PASS  rm report parses
+PASS  rm report round-trip fields
+PASS  rm report wrong len rejected
+PASS  rm report bad magic rejected
+PASS  rm status names
+PASS  status name OK
+PASS  status name TARGET
+PASS  status name TRUNCATE
+PASS  status name REMOUNT_RW
+PASS  status name REMOUNT_RO
+
+host_test: 50/50 PASS
+
+[exit=0]

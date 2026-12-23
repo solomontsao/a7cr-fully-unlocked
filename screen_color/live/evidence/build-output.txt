@@ -1,0 +1,8 @@
+golden201: 2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95
+  changed bytes: 792 in 157 ranges; regions: hook@0x5596e2(4B), hook@0xbe175a(4B), hook@0xbe1808(4B), hook@0xbe1e60(4B), hook@0x5595a8(4B), hook@0x1c45ea(4B), hook@0xbe26fa(4B), cave(176B), live_code(1044B), live_state(64B)
+  uxc string_english_func_j.uxc: c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd (158964 B)
+  uxc string_simplifiedchinese_func_j.uxc: 611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925 (139180 B)
+studio211: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+  changed bytes: 792 in 157 ranges; regions: hook@0x5596e2(4B), hook@0xbe175a(4B), hook@0xbe1808(4B), hook@0xbe1e60(4B), hook@0x5595a8(4B), hook@0x1c45ea(4B), hook@0xbe26fa(4B), cave(176B), live_code(1044B), live_state(64B)
+  uxc string_english_func_j.uxc: c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd (158964 B)
+  uxc string_simplifiedchinese_func_j.uxc: 611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925 (139180 B)

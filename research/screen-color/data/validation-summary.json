@@ -1,0 +1,201 @@
+{
+  "schema": "a7cr-screen-color/validation-summary/1",
+  "date": "2026-12-24",
+  "subject": "A7CR in-camera screen colour V2-B (16-step tint ladder)",
+  "scope": "offline candidate verification + real-machine write/verify/menu measurements; no instrument; research pre-release",
+  "build_pair": {
+    "firmware": "Studio 2.11 build pair",
+    "stock": {
+      "cpapp": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+      "appFw": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "uxc_en": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+      "uxc_zh": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2"
+    },
+    "v2b": {
+      "cpapp_studio211": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "cpapp_golden201": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
+      "uxc_en": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+      "uxc_zh": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+      "appFw": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c"
+    },
+    "not_compatible_with": "2.70 or any other firmware / build pair"
+  },
+  "v2b_status_as_of_record": {
+    "cp_write": "PASS",
+    "cp_verify": "PASS",
+    "ap_install": "PASS",
+    "ap_verify": "PASS",
+    "menu_measurement": "PASS (R/G monotonic; see v2b-menu-test.json)",
+    "rollback": "PENDING (not executed in the recorded run; owner will perform it)",
+    "evidence": {
+      "cp": "screen_color/cp-driver/out/v2b-cponly-run1/{cponly-write,cponly-verify,cponly-result}.json",
+      "ap": "screen_color/stage2/out/v2b-ap-install-1/{s2-write,s2-verify,s2-result}.json",
+      "menu": "screen_color/out/v2b-menu-test-1/{README.md,slider-measurements.json}",
+      "note": "cponly-result.json / s2-result.json: verdict=PASS, final_state=candidate, rollback fields null; no rollback run exists."
+    }
+  },
+  "v2b_real_machine": {
+    "utc": {
+      "cp_write": "2026-12-23T15:27:28Z..15:28:10Z",
+      "cp_verify": "2026-12-23T15:30:58Z..15:31:24Z",
+      "ap_write": "2026-12-23T15:31:47Z..15:33:03Z",
+      "ap_verify": "2026-12-23T15:40:59Z..15:41:56Z",
+      "menu_photos_cst": "2026-12-23 23:42-23:43"
+    },
+    "write": {
+      "before_stock_cpapp": "7ae3e710…",
+      "after_candidate_cpapp": "5822a911…",
+      "windows": 10,
+      "window_bytes": 1241,
+      "diff_runs": 157,
+      "diff_bytes": 792,
+      "readback_all_ok": true
+    },
+    "ap": {
+      "targets": [
+        "appfw",
+        "uxc_en",
+        "uxc_zh"
+      ],
+      "appfw_windows": "14 / 255 B",
+      "uxc_en_windows": "3 (46 edit + 864 append @158100)",
+      "uxc_zh_windows": "3 (46 edit + 880 append @138300)",
+      "remount": "rw->write->ro OK for all three"
+    },
+    "menu_measurement": {
+      "photos": "IMG_6413..6419",
+      "displays": [
+        0,
+        1,
+        4,
+        7,
+        9,
+        12,
+        15
+      ],
+      "rg_monotonic": true,
+      "max_rg_delta_pp": 1.16
+    }
+  },
+  "offline": {
+    "v2b": {
+      "live_run_tests": {
+        "passed": 64,
+        "total": 64,
+        "breakdown": "anchors 11 + live_engine 22 + tables 17 + contract 14"
+      },
+      "verify_candidate_rebuild": {
+        "checks_each": 44,
+        "variants": 2,
+        "runs": 2,
+        "failed": 0
+      },
+      "cp_driver_selftest": {
+        "passed": 113,
+        "total": 113
+      },
+      "cp_driver_run_tests": {
+        "unittest": 42,
+        "mock_session": 41,
+        "failed": 0
+      },
+      "stage2_check": {
+        "passed": 48,
+        "total": 48
+      },
+      "stage2_selftest": {
+        "passed": 96,
+        "total": 96
+      },
+      "stage2_tests": {
+        "steps_passed": 10,
+        "steps_total": 10
+      },
+      "stage2_roundtrip": {
+        "passed": 70,
+        "total": 70
+      },
+      "hash_checks": {
+        "v2b_SHA256SUMS_entries": 164,
+        "shasum_c_ok": true,
+        "contains_stage2_entries": 77,
+        "contains_verify_entries": 28
+      }
+    },
+    "cross_verification": {
+      "recompute": {
+        "passed": 95,
+        "total": 95
+      },
+      "stage2_recompute": {
+        "passed": 111,
+        "total": 111
+      },
+      "negative_probes_cp_driver": {
+        "passed": 6,
+        "total": 6
+      },
+      "doc_checks": {
+        "passed": 44,
+        "total": 50,
+        "failed_are": [
+          "MF-1 RUNBOOK not merged (task-74 placeholders)",
+          "MF-2 AP out dir mismatch",
+          "MF-3 rollback order wording",
+          "MF-4 top-level SHA missing stage2",
+          "MF-1 REPORT not merged",
+          "MF-4 top-level SHA covers stage2"
+        ]
+      },
+      "verdict": "PASS_WITH_REQUIRED_FIXES / release_gate HOLD",
+      "resolution": "MF-1..4 are doc/manifest-level only (no candidate bytes changed). Lead then merged RUNBOOK/report, unified the AP out dir, fixed the rollback order and rebuilt the top-level SHA256SUMS (164 entries, shasum -c OK; RUNBOOK has 0 task-74 placeholders, 2 RUNBOOK-STAGE2 references, 7 unified out-path references). doc_checks was not re-counted after the fix; the 44/50 count is the as-audited snapshot.",
+      "mf_resolution": "screen_color/verify/MF-RESOLUTION.md"
+    },
+    "earlier_round7": {
+      "round7_live_tests": 62,
+      "g3_tests": "83+33; selftest 113/113",
+      "stage2_remount": "G1-AP remount probe PASS; G1-AP zero-change PASS",
+      "stage1_static_round5": "tests 104/104; verify 41/41"
+    }
+  },
+  "real_machine_history": [
+    {
+      "date_cst": "2026-12-23 15:27-15:41",
+      "item": "G3 state probe (g3_state_probe 6e5c6e96…)",
+      "result": "PASS: wrote 0x10C820=1, read back 1, screen turned cyan; ROLLED_BACK -> stock"
+    },
+    {
+      "date_cst": "2026-12-23 17:53-18:09",
+      "item": "P3c-1 CP-only (live_cp_v2 66f3cf78…)",
+      "result": "PASS: live engine installed, state=0 -> stock-neutral, no crash; ROLLED_BACK -> stock"
+    },
+    {
+      "date_cst": "2026-12-23 19:05-19:26",
+      "item": "P3c-2 AP install + G4 (first attempt)",
+      "result": "AP install PASS, menu appeared; no colour change -> G4 FAIL. Root cause (diagnosed later): CP had been rolled back to stock before AP install; no CP live engine was installed in that run."
+    },
+    {
+      "date_cst": "2026-12-23 20:00-20:35",
+      "item": "G4 redo with CP live + AP install; 20 fixed-WB photos (IMG_6389..6408)",
+      "result": "partial: menu appeared, temperature worked, display 15 strong red worked; tint 1-4 weak but direction right; gamma/contrast rows seemed unchanged -> photo-analysis + gamma-audit conflict; V2-A never flashed; ROLLED_BACK -> stock (AP verify was missed in this run: process gap)"
+    },
+    {
+      "date_cst": "2026-12-23 23:27-23:46",
+      "item": "V2-B: CP write -> cold boot -> CP verify -> AP install -> cold boot -> AP verify -> slider-page measurement (IMG_6413..6419)",
+      "result": "write/verify PASS (CP candidate 5822a911…, AP candidate 262977cd…); R/G monotonic d1<d4<d7<d0<d9<d12<d15 -> menu measurement PASS; rollback NOT executed"
+    }
+  ],
+  "honest_limits": [
+    "V2-B rollback is pending (owner will run it); the recorded run stops at verify with final_state=candidate. No ROLLED_BACK claim is made for V2-B.",
+    "Only the Studio 2.11 build pair; do not use on 2.70 or other versions.",
+    "Menu photos are the slider page, not the main-menu grey plate; no d8 photo in the same run (d0 used as baseline); single JPEG per display; no instrument.",
+    "B/G is noisy (+0.41..+3.04 pp; d7/d15 inconsistent) and is not a primary criterion. d7/d9 steps (~0.8%) are at the noise floor.",
+    "d15 measured as whole-screen minus slider (no unfilled cell); d15 R/G 1.0431 vs 1.049 predicted.",
+    "display 0 = BOOT_DEFAULT is an assumption (owner did not specify a different meaning); at neutral boot d0 == d8 byte-for-byte.",
+    "0x7d1 switch is still hard-Off (voice lock); total-switch analysis (S-A) is done but not built.",
+    "G2 (Pico->fastboot recovery drill) is paper-only (D3=A). EVF, recording, HDMI were not separately verified.",
+    "gamma mechanism conflict (photo-analysis vs gamma-audit) is unresolved; V2-B avoids gamma entirely (all tint).",
+    "No external instrument / colorimeter; all colour numbers are relative to d0/d8 and are camera-JPEG measurements.",
+    "Offline verification proves file-level correctness, not that the ISP interprets every field the same way; the real-machine menu measurement is the acceptance signal."
+  ]
+}

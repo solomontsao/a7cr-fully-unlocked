@@ -1,0 +1,445 @@
+{"ts": "2026-12-23T15:27:28Z", "elapsed_s": 0.048, "phase": "cponly_write_start", "out": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1", "argv": ["/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/cp_only_driver.py", "write", "--candidate", "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin", "--out", "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1", "--wbi-drop"]}
+{"ts": "2026-12-23T15:27:35Z", "elapsed_s": 7.617, "phase": "cponly_windows_resolved", "source": "candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin", "window_count": 10, "window_bytes": 1241, "candidate_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"}
+{"ts": "2026-12-23T15:27:41Z", "elapsed_s": 12.926, "phase": "host_camera_unmount_intent", "disk": "disk23", "registry": 4295751391}
+{"ts": "2026-12-23T15:27:41Z", "elapsed_s": 13.342, "phase": "host_camera_unmount_returned", "disk": "disk23"}
+{"ts": "2026-12-23T15:27:42Z", "elapsed_s": 14.365, "phase": "host_camera_unmount_intent", "disk": "disk24", "registry": 4295751391}
+{"ts": "2026-12-23T15:27:42Z", "elapsed_s": 14.518, "phase": "host_camera_unmount_returned", "disk": "disk24"}
+{"ts": "2026-12-23T15:27:43Z", "elapsed_s": 15.543, "phase": "host_kernel_driver_detach_intent"}
+{"ts": "2026-12-23T15:27:43Z", "elapsed_s": 15.544, "phase": "host_kernel_driver_detach_returned"}
+{"ts": "2026-12-23T15:27:43Z", "elapsed_s": 15.545, "phase": "host_usb_interface_claimed"}
+{"ts": "2026-12-23T15:27:43Z", "elapsed_s": 15.545, "phase": "normal_authentication_intent", "identity": {"model": "ILCE-7CR", "normal_usb": "054c:0e86", "usb_serial": "D1327034D646", "bus": 0, "ports": [1]}}
+{"ts": "2026-12-23T15:27:43Z", "elapsed_s": 15.582, "phase": "normal_authentication_returned"}
+{"ts": "2026-12-23T15:27:43Z", "elapsed_s": 15.582, "phase": "usb_transition_observed", "devices": [{"pid": "0e86", "bus": 0, "ports": [1], "on_expected_port": true}]}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.088, "phase": "usb_transition_observed", "devices": []}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.593, "phase": "usb_transition_observed", "devices": [{"pid": "0336", "bus": 0, "ports": [1], "on_expected_port": true}]}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.594, "phase": "service_usb_identity_observed", "pid": "0336"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.597, "phase": "service_authentication_intent"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.636, "phase": "service_authentication_returned"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.637, "phase": "cponly_session_mount"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.638, "phase": "g1_mount_intent"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.638, "phase": "jiritsu_intent", "cmd": 2, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.653, "phase": "jiritsu_returned", "cmd": 2, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.653, "phase": "g1_mount_returned"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.654, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.656, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.663, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.663, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.665, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.668, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.668, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.671, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.675, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.675, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.678, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.681, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.681, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.683, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.685, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.685, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.686, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.689, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.689, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.693, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.695, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.695, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.696, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.702, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.702, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.703, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.704, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 2773}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.712, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.712, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.g1.request", "bytes": 2770}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.712, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.716, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.716, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.719, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 2770}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.719, "phase": "cponly_worker_upload_intent", "sha256": "f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d", "bytes": 9336}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.719, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.722, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:44Z", "elapsed_s": 16.722, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 9339}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.842, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.842, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 9336}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.843, "phase": "cponly_worker_upload_returned"}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.843, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.844, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.847, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.849, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.85, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.85, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.851, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.852, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.853, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.854, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.855, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.859, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.86, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.86, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.861, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.862, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.878, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.878, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.879, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.88, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.881, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.882, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.883, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.884, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.885, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.887, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 3907}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.9, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.901, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.904, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.904, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.905, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.908, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.908, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.91, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.91, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.921, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.921, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.921, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.923, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:48Z", "elapsed_s": 19.923, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.905, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.906, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.906, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.912, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.912, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.914, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.915, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.921, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 20.921, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.376, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 8388608}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.382, "phase": "g0_range_read", "device_path": "/dev/cnflasha8", "offset": 0, "length": 8388608, "seconds": 1.477, "sha256": "8df199e38c8773dc75a3d207158ed7483ad2db52f2cfa594d5083e69d6e3b58c"}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.475, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.477, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.479, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.479, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.48, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.502, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.502, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.504, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.504, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.511, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.511, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.511, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.512, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:49Z", "elapsed_s": 21.512, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.487, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.487, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.488, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.489, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.49, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.492, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.492, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.494, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:50Z", "elapsed_s": 22.494, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 22.943, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 8388608}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 22.948, "phase": "g0_range_read", "device_path": "/dev/cnflasha8", "offset": 8388608, "length": 8388608, "seconds": 1.468, "sha256": "214098155b520764a073268a8b5b8b11d9aa7d35316d047fd834dd3ad57610da"}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.35, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.352, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.355, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.355, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.356, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.379, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.379, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.38, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.38, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.386, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.386, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.386, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.388, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:51Z", "elapsed_s": 23.388, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.456, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.457, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.457, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.459, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.459, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.461, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.462, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.464, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:52Z", "elapsed_s": 24.464, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 24.916, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 8388608}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 24.921, "phase": "g0_range_read", "device_path": "/dev/cnflasha8", "offset": 16777216, "length": 8388608, "seconds": 1.567, "sha256": "9a60da3796a1a00e13f3b4cc96b4c38519f8a0b24990b4170cee1da0d3bcffae"}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.163, "phase": "cponly_readback_ok", "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b", "size": 18085024, "expected_state": "candidate", "windows_fetched": 3, "seconds": 5.27}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.163, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.165, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.167, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.169, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.171, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.172, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.173, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.174, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.174, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.176, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.178, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.179, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.181, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.182, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.205, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.206, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.21, "phase": "g1_cleanup", "a7cr.g1.request": true, "a7cr.g1.result": true, "a7cr.wbi.request": true, "a7cr.wbi.result": true, "a7cr.updater.request": true, "a7cr.updater.result": true, "a7cr.updater.chunk": true, "libJit.so": true}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.21, "phase": "g1_umount_intent"}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.21, "phase": "jiritsu_intent", "cmd": 2, "payload_bytes": 3}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.281, "phase": "jiritsu_returned", "cmd": 2, "payload_bytes": 0}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.281, "phase": "g1_umount_returned"}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.282, "phase": "service_exit_intent"}
+{"ts": "2026-12-23T15:27:53Z", "elapsed_s": 25.311, "phase": "service_exit_returned"}
+{"ts": "2026-12-23T15:28:10Z", "elapsed_s": 41.92, "phase": "normal_usb_returned"}
+{"ts": "2026-12-23T15:28:10Z", "elapsed_s": 41.932, "phase": "cponly_write_finished", "status": "PASS", "stop_reason": "OK", "exit_code": 0, "duration_seconds": 42.1}
+{"ts": "2026-12-23T15:28:10Z", "elapsed_s": 41.934, "phase": "cponly_wbi_drop_start", "out": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1", "wbi_phase": "write"}
+{"ts": "2026-12-23T15:28:16Z", "elapsed_s": 48.66, "phase": "host_camera_unmount_intent", "disk": "disk23", "registry": 4295751623}
+{"ts": "2026-12-23T15:28:17Z", "elapsed_s": 49.131, "phase": "host_camera_unmount_returned", "disk": "disk23"}
+{"ts": "2026-12-23T15:28:18Z", "elapsed_s": 50.2, "phase": "host_camera_unmount_intent", "disk": "disk24", "registry": 4295751623}
+{"ts": "2026-12-23T15:28:18Z", "elapsed_s": 50.316, "phase": "host_camera_unmount_returned", "disk": "disk24"}
+{"ts": "2026-12-23T15:28:19Z", "elapsed_s": 51.36, "phase": "host_kernel_driver_detach_intent"}
+{"ts": "2026-12-23T15:28:19Z", "elapsed_s": 51.362, "phase": "host_kernel_driver_detach_returned"}
+{"ts": "2026-12-23T15:28:19Z", "elapsed_s": 51.362, "phase": "host_usb_interface_claimed"}
+{"ts": "2026-12-23T15:28:19Z", "elapsed_s": 51.362, "phase": "normal_authentication_intent", "identity": {"model": "ILCE-7CR", "normal_usb": "054c:0e86", "usb_serial": "D1327034D646", "bus": 0, "ports": [1]}}
+{"ts": "2026-12-23T15:28:19Z", "elapsed_s": 51.394, "phase": "normal_authentication_returned"}
+{"ts": "2026-12-23T15:28:19Z", "elapsed_s": 51.395, "phase": "usb_transition_observed", "devices": [{"pid": "0e86", "bus": 0, "ports": [1], "on_expected_port": true}]}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 51.9, "phase": "usb_transition_observed", "devices": []}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.405, "phase": "usb_transition_observed", "devices": [{"pid": "0336", "bus": 0, "ports": [1], "on_expected_port": true}]}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.405, "phase": "service_usb_identity_observed", "pid": "0336"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.408, "phase": "service_authentication_intent"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.438, "phase": "service_authentication_returned"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.439, "phase": "g1_mount_intent"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.439, "phase": "jiritsu_intent", "cmd": 2, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.461, "phase": "jiritsu_returned", "cmd": 2, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.462, "phase": "g1_mount_returned"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.462, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.464, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.467, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.467, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.468, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.471, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.471, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.472, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.476, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.476, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.478, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.479, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.48, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.481, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.483, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.484, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.485, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.489, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.489, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.491, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.493, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.493, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.494, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.498, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.499, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.5, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.501, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 19}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.506, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.507, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.wbi.request", "bytes": 16}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.507, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.509, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.51, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.513, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 16}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.513, "phase": "cponly_wbi_worker_upload_intent", "sha256": "e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.513, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.515, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.515, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 4667}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.533, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.534, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 4664}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.534, "phase": "cponly_wbi_worker_upload_returned"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.534, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.541, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.553, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.557, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.558, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.562, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.563, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.565, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.567, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.569, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.572, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.574, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.575, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.577, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.578, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.579, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.58, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.582, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.583, "phase": "g1_cleanup", "a7cr.g1.request": true, "a7cr.g1.result": true, "a7cr.wbi.request": true, "a7cr.wbi.result": true, "a7cr.updater.request": true, "a7cr.updater.result": true, "a7cr.updater.chunk": true, "libJit.so": true}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.583, "phase": "g1_umount_intent"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.583, "phase": "jiritsu_intent", "cmd": 2, "payload_bytes": 3}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.654, "phase": "jiritsu_returned", "cmd": 2, "payload_bytes": 0}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.654, "phase": "g1_umount_returned"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.655, "phase": "service_exit_intent"}
+{"ts": "2026-12-23T15:28:20Z", "elapsed_s": 52.691, "phase": "service_exit_returned"}
+{"ts": "2026-12-23T15:28:27Z", "elapsed_s": 59.242, "phase": "normal_usb_returned"}
+{"ts": "2026-12-23T15:28:27Z", "elapsed_s": 59.245, "phase": "cponly_wbi_drop_finished", "status": "PASS", "stop_reason": "OK", "exit_code": 0}
+{"ts": "2026-12-23T15:30:58Z", "elapsed_s": 0.015, "phase": "cponly_verify_start", "out": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/out/v2b-cponly-run1", "expect": "candidate"}
+{"ts": "2026-12-23T15:31:08Z", "elapsed_s": 9.622, "phase": "host_camera_unmount_intent", "disk": "disk23", "registry": 4295752159}
+{"ts": "2026-12-23T15:31:09Z", "elapsed_s": 10.062, "phase": "host_camera_unmount_returned", "disk": "disk23"}
+{"ts": "2026-12-23T15:31:10Z", "elapsed_s": 11.07, "phase": "host_camera_unmount_intent", "disk": "disk24", "registry": 4295752159}
+{"ts": "2026-12-23T15:31:10Z", "elapsed_s": 11.184, "phase": "host_camera_unmount_returned", "disk": "disk24"}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.369, "phase": "host_kernel_driver_detach_intent"}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.371, "phase": "host_kernel_driver_detach_returned"}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.371, "phase": "host_usb_interface_claimed"}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.371, "phase": "normal_authentication_intent", "identity": {"model": "ILCE-7CR", "normal_usb": "054c:0e86", "usb_serial": "D1327034D646", "bus": 0, "ports": [1]}}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.41, "phase": "normal_authentication_returned"}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.41, "phase": "usb_transition_observed", "devices": [{"pid": "0e86", "bus": 0, "ports": [1], "on_expected_port": true}]}
+{"ts": "2026-12-23T15:31:11Z", "elapsed_s": 12.915, "phase": "usb_transition_observed", "devices": []}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.418, "phase": "usb_transition_observed", "devices": [{"pid": "0336", "bus": 0, "ports": [1], "on_expected_port": true}]}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.419, "phase": "service_usb_identity_observed", "pid": "0336"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.423, "phase": "service_authentication_intent"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.449, "phase": "service_authentication_returned"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.449, "phase": "g1_mount_intent"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.45, "phase": "jiritsu_intent", "cmd": 2, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.468, "phase": "jiritsu_returned", "cmd": 2, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.469, "phase": "g1_mount_returned"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.469, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.475, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.494, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.494, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.498, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.499, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.499, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.501, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.502, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.503, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.504, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.506, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.506, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.51, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.512, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.512, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.513, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.517, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.517, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.518, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.52, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.52, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.521, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.523, "phase": "jiritsu_negative_answer", "cmd": 17, "command_status": "0x10000006"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.523, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.526, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.527, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.528, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.529, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.532, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.532, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.535, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.535, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.541, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.541, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.541, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.543, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.543, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.561, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.561, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.561, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.563, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.563, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.567, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.567, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.586, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.587, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.592, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 3907}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.605, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.607, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.61, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.61, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.611, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.615, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.615, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.616, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.616, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.622, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.623, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.623, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.625, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:12Z", "elapsed_s": 13.625, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.711, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.712, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.712, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.714, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.714, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.716, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.716, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.717, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:13Z", "elapsed_s": 14.718, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.148, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 8388608}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.154, "phase": "g0_range_read", "device_path": "/dev/cnflasha8", "offset": 0, "length": 8388608, "seconds": 1.543, "sha256": "8df199e38c8773dc75a3d207158ed7483ad2db52f2cfa594d5083e69d6e3b58c"}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.248, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.249, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.252, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.252, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.253, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.276, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.276, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.278, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.278, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.284, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.284, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.284, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.294, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:14Z", "elapsed_s": 15.294, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.394, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.395, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.395, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.397, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.398, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.399, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.399, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.401, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.401, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.888, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 8388608}
+{"ts": "2026-12-23T15:31:15Z", "elapsed_s": 16.895, "phase": "g0_range_read", "device_path": "/dev/cnflasha8", "offset": 8388608, "length": 8388608, "seconds": 1.641, "sha256": "214098155b520764a073268a8b5b8b11d9aa7d35316d047fd834dd3ad57610da"}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.1, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.103, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.105, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.result"}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.105, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.107, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.129, "phase": "stale_output_cleared", "path": "/tmp/jiritsu/a7cr.updater.chunk"}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.129, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.131, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.131, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 67}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.137, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.137, "phase": "g1_file_written", "path": "/tmp/jiritsu/a7cr.updater.request", "bytes": 64}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.137, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.138, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:16Z", "elapsed_s": 17.138, "phase": "jiritsu_intent", "cmd": 16, "payload_bytes": 8579}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.122, "phase": "jiritsu_returned", "cmd": 16, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.124, "phase": "g1_file_written", "path": "/tmp/jiritsu/libJit.so", "bytes": 8576}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.124, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.126, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.127, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.129, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 64}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.132, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.138, "phase": "jiritsu_returned", "cmd": 15, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.138, "phase": "jiritsu_intent", "cmd": 17, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.572, "phase": "jiritsu_returned", "cmd": 17, "payload_bytes": 8388608}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.582, "phase": "g0_range_read", "device_path": "/dev/cnflasha8", "offset": 16777216, "length": 8388608, "seconds": 1.473, "sha256": "9a60da3796a1a00e13f3b4cc96b4c38519f8a0b24990b4170cee1da0d3bcffae"}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.718, "phase": "cponly_readback_ok", "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b", "size": 18085024, "expected_state": "candidate", "windows_fetched": 3, "seconds": 5.12}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.718, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.72, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.721, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 29}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.722, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.723, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 31}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.724, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.725, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 30}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.727, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.728, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 35}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.729, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.731, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 34}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.732, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.734, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 33}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.736, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.757, "phase": "jiritsu_intent", "cmd": 15, "payload_bytes": 24}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.759, "phase": "jiritsu_intent", "cmd": 18, "payload_bytes": 2}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.76, "phase": "g1_cleanup", "a7cr.g1.request": true, "a7cr.g1.result": true, "a7cr.wbi.request": true, "a7cr.wbi.result": true, "a7cr.updater.request": true, "a7cr.updater.result": true, "a7cr.updater.chunk": true, "libJit.so": true}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.76, "phase": "g1_umount_intent"}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.76, "phase": "jiritsu_intent", "cmd": 2, "payload_bytes": 3}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.846, "phase": "jiritsu_returned", "cmd": 2, "payload_bytes": 0}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.846, "phase": "g1_umount_returned"}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.846, "phase": "service_exit_intent"}
+{"ts": "2026-12-23T15:31:17Z", "elapsed_s": 18.875, "phase": "service_exit_returned"}
+{"ts": "2026-12-23T15:31:24Z", "elapsed_s": 25.44, "phase": "normal_usb_returned"}
+{"ts": "2026-12-23T15:31:24Z", "elapsed_s": 25.449, "phase": "cponly_verify_finished", "status": "PASS", "stop_reason": "OK", "exit_code": 0}
