@@ -1,0 +1,389 @@
+{
+  "schema": "a7cr-screen-color/v3-prediction-table/1",
+  "note": "V3 ZERO-NOISE predictions at neutral boot / standard colour temperature, relative to display 8. NOT measured: the V3 menu photo test was skipped by owner instruction on 2026-12-24 (no photos, no quantisation, no per-display visual). Treat these numbers as predicted targets only.",
+  "baseline": "display 8 = firmware default (BOOT_DEFAULT) at neutral boot = gain 128/128/128",
+  "measurement_status": "SKIPPED_BY_OWNER",
+  "measured_rows": null,
+  "conventions": {
+    "r_over_g": "R gain / G gain (q7 integers; baseline 1.0)",
+    "b_over_g": "B gain / G gain",
+    "y_vs_d8": "Rec.709 luma of the q7 gains (0.2126 R + 0.7152 G + 0.0722 B) / 128",
+    "delta_pct_vs_d8": "(ratio at display d) / (ratio at display 8) - 1, in percent",
+    "d0_equals_d8": "At this neutral boot d0 (absolute {}) and d8 (BOOT_DEFAULT) are both 128/128/128 gamma 0; the two are semantically different but numerically identical in this build."
+  },
+  "monotonic_r_over_g": [
+    0.9141,
+    0.9609,
+    0.9922,
+    1.0,
+    1.0079,
+    1.0407,
+    1.0847
+  ],
+  "monotonic_chain": "d1 0.914 < d4 0.961 < d7 0.992 < d8 1.000 < d9 1.008 < d12 1.041 < d15 1.085",
+  "rows": [
+    {
+      "display": 0,
+      "name_zh": "原厂直通",
+      "name_en": "Stock Neutral",
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "y_vs_d8": 1.0,
+      "rg_delta_pct_vs_d8": 0.0,
+      "bg_delta_pct_vs_d8": 0.0,
+      "y_delta_pct_vs_d8": 0.0
+    },
+    {
+      "display": 1,
+      "name_zh": "偏绿 G+6",
+      "name_en": "Tint Green G+6",
+      "gain_rgb_q7": [
+        117,
+        128,
+        119
+      ],
+      "r_over_g": 0.9141,
+      "b_over_g": 0.9297,
+      "y_vs_d8": 0.9767,
+      "rg_delta_pct_vs_d8": -8.6,
+      "bg_delta_pct_vs_d8": -7.0,
+      "y_delta_pct_vs_d8": -2.3
+    },
+    {
+      "display": 2,
+      "name_zh": "偏绿 G+5",
+      "name_en": "Tint Green G+5",
+      "gain_rgb_q7": [
+        119,
+        128,
+        120
+      ],
+      "r_over_g": 0.9297,
+      "b_over_g": 0.9375,
+      "y_vs_d8": 0.9805,
+      "rg_delta_pct_vs_d8": -7.0,
+      "bg_delta_pct_vs_d8": -6.2,
+      "y_delta_pct_vs_d8": -1.9
+    },
+    {
+      "display": 3,
+      "name_zh": "偏绿 G+4",
+      "name_en": "Tint Green G+4",
+      "gain_rgb_q7": [
+        121,
+        128,
+        122
+      ],
+      "r_over_g": 0.9453,
+      "b_over_g": 0.9531,
+      "y_vs_d8": 0.985,
+      "rg_delta_pct_vs_d8": -5.5,
+      "bg_delta_pct_vs_d8": -4.7,
+      "y_delta_pct_vs_d8": -1.5
+    },
+    {
+      "display": 4,
+      "name_zh": "偏绿 G+3",
+      "name_en": "Tint Green G+3",
+      "gain_rgb_q7": [
+        123,
+        128,
+        123
+      ],
+      "r_over_g": 0.9609,
+      "b_over_g": 0.9609,
+      "y_vs_d8": 0.9889,
+      "rg_delta_pct_vs_d8": -3.9,
+      "bg_delta_pct_vs_d8": -3.9,
+      "y_delta_pct_vs_d8": -1.1
+    },
+    {
+      "display": 5,
+      "name_zh": "偏绿 G+2",
+      "name_en": "Tint Green G+2",
+      "gain_rgb_q7": [
+        124,
+        128,
+        125
+      ],
+      "r_over_g": 0.9688,
+      "b_over_g": 0.9766,
+      "y_vs_d8": 0.9917,
+      "rg_delta_pct_vs_d8": -3.1,
+      "bg_delta_pct_vs_d8": -2.3,
+      "y_delta_pct_vs_d8": -0.8
+    },
+    {
+      "display": 6,
+      "name_zh": "偏绿 G+1",
+      "name_en": "Tint Green G+1",
+      "gain_rgb_q7": [
+        126,
+        128,
+        126
+      ],
+      "r_over_g": 0.9844,
+      "b_over_g": 0.9844,
+      "y_vs_d8": 0.9955,
+      "rg_delta_pct_vs_d8": -1.6,
+      "bg_delta_pct_vs_d8": -1.6,
+      "y_delta_pct_vs_d8": -0.4
+    },
+    {
+      "display": 7,
+      "name_zh": "偏绿 G+0.5",
+      "name_en": "Tint Green G+0.5",
+      "gain_rgb_q7": [
+        127,
+        128,
+        127
+      ],
+      "r_over_g": 0.9922,
+      "b_over_g": 0.9922,
+      "y_vs_d8": 0.9978,
+      "rg_delta_pct_vs_d8": -0.8,
+      "bg_delta_pct_vs_d8": -0.8,
+      "y_delta_pct_vs_d8": -0.2
+    },
+    {
+      "display": 8,
+      "name_zh": "固件默认",
+      "name_en": "Firmware Default",
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "y_vs_d8": 1.0,
+      "rg_delta_pct_vs_d8": 0.0,
+      "bg_delta_pct_vs_d8": 0.0,
+      "y_delta_pct_vs_d8": 0.0
+    },
+    {
+      "display": 9,
+      "name_zh": "偏品 M+0.5",
+      "name_en": "Tint Magenta M+0.5",
+      "gain_rgb_q7": [
+        128,
+        127,
+        128
+      ],
+      "r_over_g": 1.0079,
+      "b_over_g": 1.0079,
+      "y_vs_d8": 0.9944,
+      "rg_delta_pct_vs_d8": 0.8,
+      "bg_delta_pct_vs_d8": 0.8,
+      "y_delta_pct_vs_d8": -0.6
+    },
+    {
+      "display": 10,
+      "name_zh": "偏品 M+1",
+      "name_en": "Tint Magenta M+1",
+      "gain_rgb_q7": [
+        128,
+        126,
+        128
+      ],
+      "r_over_g": 1.0159,
+      "b_over_g": 1.0159,
+      "y_vs_d8": 0.9888,
+      "rg_delta_pct_vs_d8": 1.6,
+      "bg_delta_pct_vs_d8": 1.6,
+      "y_delta_pct_vs_d8": -1.1
+    },
+    {
+      "display": 11,
+      "name_zh": "偏品 M+2",
+      "name_en": "Tint Magenta M+2",
+      "gain_rgb_q7": [
+        128,
+        124,
+        128
+      ],
+      "r_over_g": 1.0323,
+      "b_over_g": 1.0323,
+      "y_vs_d8": 0.9777,
+      "rg_delta_pct_vs_d8": 3.2,
+      "bg_delta_pct_vs_d8": 3.2,
+      "y_delta_pct_vs_d8": -2.2
+    },
+    {
+      "display": 12,
+      "name_zh": "偏品 M+3",
+      "name_en": "Tint Magenta M+3",
+      "gain_rgb_q7": [
+        128,
+        123,
+        127
+      ],
+      "r_over_g": 1.0407,
+      "b_over_g": 1.0325,
+      "y_vs_d8": 0.9715,
+      "rg_delta_pct_vs_d8": 4.1,
+      "bg_delta_pct_vs_d8": 3.3,
+      "y_delta_pct_vs_d8": -2.9
+    },
+    {
+      "display": 13,
+      "name_zh": "偏品 M+4",
+      "name_en": "Tint Magenta M+4",
+      "gain_rgb_q7": [
+        128,
+        121,
+        127
+      ],
+      "r_over_g": 1.0579,
+      "b_over_g": 1.0496,
+      "y_vs_d8": 0.9603,
+      "rg_delta_pct_vs_d8": 5.8,
+      "bg_delta_pct_vs_d8": 5.0,
+      "y_delta_pct_vs_d8": -4.0
+    },
+    {
+      "display": 14,
+      "name_zh": "偏品 M+5",
+      "name_en": "Tint Magenta M+5",
+      "gain_rgb_q7": [
+        128,
+        119,
+        127
+      ],
+      "r_over_g": 1.0756,
+      "b_over_g": 1.0672,
+      "y_vs_d8": 0.9491,
+      "rg_delta_pct_vs_d8": 7.6,
+      "bg_delta_pct_vs_d8": 6.7,
+      "y_delta_pct_vs_d8": -5.1
+    },
+    {
+      "display": 15,
+      "name_zh": "偏品 M+6",
+      "name_en": "Tint Magenta M+6",
+      "gain_rgb_q7": [
+        128,
+        118,
+        127
+      ],
+      "r_over_g": 1.0847,
+      "b_over_g": 1.0763,
+      "y_vs_d8": 0.9436,
+      "rg_delta_pct_vs_d8": 8.5,
+      "bg_delta_pct_vs_d8": 7.6,
+      "y_delta_pct_vs_d8": -5.6
+    }
+  ],
+  "sample_plan": [
+    {
+      "order": 1,
+      "file": "d8.jpg",
+      "display": 8,
+      "name_zh": "固件默认",
+      "pred_rg_vs_d8": 1.0,
+      "pred_bg_vs_d8": 1.0,
+      "pred_y_vs_d8": 1.0,
+      "expected": "baseline (stock neutral)",
+      "threshold": "baseline"
+    },
+    {
+      "order": 2,
+      "file": "d0.jpg",
+      "display": 0,
+      "name_zh": "原厂直通",
+      "pred_rg_vs_d8": 1.0,
+      "pred_bg_vs_d8": 1.0,
+      "pred_y_vs_d8": 1.0,
+      "expected": "same look as d8 (neutral boot)",
+      "threshold": "|d0-d8| < 3%"
+    },
+    {
+      "order": 3,
+      "file": "d1.jpg",
+      "display": 1,
+      "name_zh": "偏绿 G+6",
+      "pred_rg_vs_d8": 0.914,
+      "pred_bg_vs_d8": 0.93,
+      "pred_y_vs_d8": 0.977,
+      "expected": "strongest green: R/B clearly down",
+      "threshold": "R/G <= 0.93; B/G <= 0.945"
+    },
+    {
+      "order": 4,
+      "file": "d4.jpg",
+      "display": 4,
+      "name_zh": "偏绿 G+3",
+      "pred_rg_vs_d8": 0.961,
+      "pred_bg_vs_d8": 0.961,
+      "pred_y_vs_d8": 0.989,
+      "expected": "medium green",
+      "threshold": "R/G <= 0.98"
+    },
+    {
+      "order": 5,
+      "file": "d7.jpg",
+      "display": 7,
+      "name_zh": "偏绿 G+0.5",
+      "pred_rg_vs_d8": 0.992,
+      "pred_bg_vs_d8": 0.992,
+      "pred_y_vs_d8": 0.998,
+      "expected": "very light green",
+      "threshold": "<= 0.997 (auxiliary)"
+    },
+    {
+      "order": 6,
+      "file": "d9.jpg",
+      "display": 9,
+      "name_zh": "偏品 M+0.5",
+      "pred_rg_vs_d8": 1.008,
+      "pred_bg_vs_d8": 1.008,
+      "pred_y_vs_d8": 0.994,
+      "expected": "very light magenta",
+      "threshold": ">= 1.003 (auxiliary)"
+    },
+    {
+      "order": 7,
+      "file": "d12.jpg",
+      "display": 12,
+      "name_zh": "偏品 M+3",
+      "pred_rg_vs_d8": 1.041,
+      "pred_bg_vs_d8": 1.033,
+      "pred_y_vs_d8": 0.972,
+      "expected": "clearly magenta (G down)",
+      "threshold": "R/G >= 1.02"
+    },
+    {
+      "order": 8,
+      "file": "d15.jpg",
+      "display": 15,
+      "name_zh": "偏品 M+6",
+      "pred_rg_vs_d8": 1.085,
+      "pred_bg_vs_d8": 1.076,
+      "pred_y_vs_d8": 0.944,
+      "expected": "strongest magenta: G clearly down",
+      "threshold": "R/G >= 1.06; B/G >= 1.04"
+    },
+    {
+      "order": 9,
+      "file": "d8b.jpg",
+      "display": 8,
+      "name_zh": "固件默认 (back to neutral)",
+      "pred_rg_vs_d8": 1.0,
+      "pred_bg_vs_d8": 1.0,
+      "pred_y_vs_d8": 1.0,
+      "expected": "neutral again",
+      "threshold": "|d8b-d8| < 3%"
+    }
+  ],
+  "recompute": {
+    "worktree": "work/screencolor-port/round7/v3/live/",
+    "engine": "a7cr_live_cp.compute_active_config(boot, 4, 15 - display)",
+    "boot": "a7cr_sc_common.normalize({'in_camera_menu': True})",
+    "full_evidence": "v3/live/evidence/v3-prediction-table.json; v3/live/evidence/full-table-7x16.json (3 boots x 112 = 336 rows)"
+  }
+}

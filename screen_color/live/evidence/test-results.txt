@@ -37,14 +37,15 @@ test_no_legacy_gain_order_residue (test_round7_contract.ArtifactsRound7.test_no_
 test_uxc_inverse_and_verify_candidate (test_round7_contract.ArtifactsRound7.test_uxc_inverse_and_verify_candidate) ... ok
 test_all_112_per_boot_have_no_matrix_and_through1 (test_round7_contract.FullTable7x16.test_all_112_per_boot_have_no_matrix_and_through1) ... ok
 test_boot_default_equals_boot (test_round7_contract.FullTable7x16.test_boot_default_equals_boot) ... ok
-test_default_zero_state_is_display_8_stock_pass_through (test_round7_contract.FullTable7x16.test_default_zero_state_is_display_8_stock_pass_through) ... ok
+test_default_zero_state_is_display_8_firmware_default (test_round7_contract.FullTable7x16.test_default_zero_state_is_display_8_firmware_default) ... ok
 test_neutral_boot_exact_tint_ladder (test_round7_contract.FullTable7x16.test_neutral_boot_exact_tint_ladder) ... ok
-test_temp0_is_warm_and_temp6_is_cool_on_display_8 (test_round7_contract.FullTable7x16.test_temp0_is_warm_and_temp6_is_cool_on_display_8) ... ok
+test_stock_pass_through_is_display_0 (test_round7_contract.FullTable7x16.test_stock_pass_through_is_display_0) ... ok
+test_temp0_is_warm_and_temp6_is_cool_on_display_0_stock (test_round7_contract.FullTable7x16.test_temp0_is_warm_and_temp6_is_cool_on_display_0_stock) ... ok
 test_tint_ladder_direction_relative_to_boot_for_all_boots_and_temps (test_round7_contract.FullTable7x16.test_tint_ladder_direction_relative_to_boot_for_all_boots_and_temps) ... ok
 test_tint_rows_are_relative_to_the_boot_preset (test_round7_contract.FullTable7x16.test_tint_rows_are_relative_to_the_boot_preset) ... ok
-test_profile_table_is_the_v2b_tint_ladder (test_round7_contract.TintLadderTable.test_profile_table_is_the_v2b_tint_ladder) ... ok
+test_profile_table_is_the_v3_tint_ladder (test_round7_contract.TintLadderTable.test_profile_table_is_the_v3_tint_ladder) ... ok
 test_uxc_candidates_have_new_shas_and_decode (test_round7_contract.UxcRound7.test_uxc_candidates_have_new_shas_and_decode) ... ok
-test_uxc_labels_describe_tint_ladder_and_mode8_stock (test_round7_contract.UxcRound7.test_uxc_labels_describe_tint_ladder_and_mode8_stock) ... ok
+test_uxc_labels_describe_v3_tint_ladder_and_mode0_stock (test_round7_contract.UxcRound7.test_uxc_labels_describe_v3_tint_ladder_and_mode0_stock) ... ok
 test_same_round5_config_layer_as_static_engine (test_tables.CrossCheckStaticPort.test_same_round5_config_layer_as_static_engine) ... ok
 test_compute_active_clamps_and_display_mapping (test_tables.LookupTables.test_compute_active_clamps_and_display_mapping) ... ok
 test_lookup_tables_combine_temp_and_color_profile (test_tables.LookupTables.test_lookup_tables_combine_temp_and_color_profile) ... ok
@@ -60,10 +61,10 @@ test_matrix2_requests_rejected_explicitly (test_tables.Round7Math.test_matrix2_r
 test_normalize_never_emits_saturation_hue_or_matrix (test_tables.Round7Math.test_normalize_never_emits_saturation_hue_or_matrix) ... ok
 test_parse_gamma_and_renormalize_round7_semantics (test_tables.Round7Math.test_parse_gamma_and_renormalize_round7_semantics) ... ok
 test_round5_config_layer_values (test_tables.Round7Math.test_round5_config_layer_values) ... ok
-test_v2b_tint_ladder_profile_table (test_tables.Round7Math.test_v2b_tint_ladder_profile_table) ... ok
+test_v3_tint_ladder_profile_table (test_tables.Round7Math.test_v3_tint_ladder_profile_table) ... ok
 test_white_point_gain_allows_for_the_tone_curve (test_tables.Round7Math.test_white_point_gain_allows_for_the_tone_curve) ... ok
 
 ----------------------------------------------------------------------
-Ran 64 tests in 4.155s
+Ran 65 tests in 4.084s
 
 OK

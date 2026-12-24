@@ -1,16 +1,16 @@
-== A7CR round7 R7-W V2-B CP-only live_cp_v2b driver offline selftest (no root, no camera) ==
+== A7CR round7 R7-V3 V3 CP-only live_cp_v3 driver offline selftest (no root, no camera) ==
 PASS  stock sha == 7ae3e710…
-PASS  candidate sha == 5822a911…
+PASS  candidate sha == 7e6b3763…
 PASS  cp-only flags == 0 (non-zero-change)
 PASS  diff counts: 157 runs / 792 B
 PASS  request counts: 10 coalesced windows / 1241 B
-PASS  candidate_index.json exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/candidate_index.json
+PASS  candidate_index.json exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/candidate_index.json
 PASS  candidate_index schema  :: a7cr-cponly-candidate-index/v1
-PASS  candidate_index has exactly the live_cp_v2b candidate  :: ['live_cp_v2b']
-PASS  candidate manifest exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json
+PASS  candidate_index has exactly the live_cp_v3 candidate  :: ['live_cp_v3']
+PASS  candidate manifest exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/candidate-manifest.json
 PASS  candidate manifest schema == a7cr-screencolor-port/cp-live-candidate/2  :: a7cr-screencolor-port/cp-live-candidate/2
 PASS  candidate manifest variant == studio211 / round == 7
-PASS  live engine is round7/v2b/live/a7cr_live_cp.py  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/a7cr_live_cp.py
+PASS  live engine is round7/v3/live/a7cr_live_cp.py  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/a7cr_live_cp.py
 PASS  g1write worker exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round3/g1/g1write.so
 PASS  g1write worker sha == pinned f5ef8fc7…  :: f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 PASS  wbi worker exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round3/g1/wbi.so
@@ -37,9 +37,9 @@ PASS  stock cave + live_code area 0xB273E0..0xB278F4 is all zero
 PASS  stock is not active (active_cp_live(stock) is False)
 PASS  inspect_cp_live(stock) is None
 PASS  stock hook words match the pinned old BL words
-PASS  candidate file exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+PASS  candidate file exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 PASS  candidate size == 18,085,024  :: 18085024
-PASS  candidate sha == index sha == 5822a911…  :: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+PASS  candidate sha == index sha == 7e6b3763…  :: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 PASS  candidate sha != stock sha
 PASS  index diff_span_count == 157 and changed_bytes == 792
 PASS  candidate_policy_problems(cand, stock, manifest) == []
@@ -47,7 +47,7 @@ PASS  candidate live_state file 0x4800..0x4840 is stock-zero
 PASS  inspect_cp_live(cand) returns the live menu info
 PASS  boot cfg: flags 0xA1, gain 128,128,128, gamma 0,0,0, matrix identity
 PASS  boot cfg: through_en True, mat2_en False, gain_en False, gamma_en False
-PASS  boot state == temp_idx 4 (Standard) / color_idx 7 -> display 8 (Stock Neutral) / dirty 0  :: temp=4 display=8 dirty=0
+PASS  boot state == temp_idx 4 (Standard) / color_idx 7 -> display 8 (Firmware Default / 固件默认) / dirty 0  :: temp=4 display=8 dirty=0
 PASS  inspect hooks == 7
 PASS  revert: patch_cp_live(cand, enabled=False) == stock
 PASS  manifest_problems(manifest, stock, cand) == []
@@ -58,16 +58,16 @@ PASS  no diff byte outside ALLOWED_CHANGE_REGIONS
 PASS  no diff byte in the live_state page 0x4800..0x4840
 PASS  all 7 hook words changed (3 B each except gain2/3/4 = 4 B)  :: hook changed bytes=25
 PASS  mat2 hook changed -> 0xC2F3E8; gain hooks -> 0xC2F3E0; ipc -> 0xC2F3F0; tick -> 0xC2F3F8
-PASS  cave changed 89 B / live_code changed 678 B (V2-B)  :: cave=89 live_code=678
-PASS  live_code bytes == manifest layout sha (2ee6ef3c…)
+PASS  cave changed 89 B / live_code changed 678 B (V3)  :: cave=89 live_code=678
+PASS  live_code bytes == manifest layout sha (f7b7d7e5…)
 PASS  candidate cave cfg bytes == manifest boot_config_raw  :: 808080b1000000000000000100000000000000010000000000000001
 PASS  index entry candidate sha == candidate sha
 PASS  index entry diff spans == recomputed
 PASS  index entry changed_bytes == 792
 PASS  index _meta.stock.sha256 == stock sha
-PASS  index _meta round == round7-R7W-v2b
+PASS  index _meta round == round7-R7V3-v3
 PASS  index allowed_regions == ALLOWED_CHANGE_REGIONS
-PASS  windows.json exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/candidates/live_cp_v2b/windows.json
+PASS  windows.json exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/candidates/live_cp_v3/windows.json
 PASS  windows.json validates
 PASS  windows.json candidate sha == candidate sha
 PASS  windows.json diff_runs == computed diff runs
@@ -109,7 +109,7 @@ PASS  validate_windows rejects wrong candidate sha
 PASS  validate_windows rejects window_count mismatch
 PASS  validate_windows rejects missing diff run
 PASS  driver (non-selftest code) does not mention old candidate shas
-PASS  driver pins the candidate sha 5822a911… and 157/792/10/1241
+PASS  driver pins the candidate sha 7e6b3763… and 157/792/10/1241
 PASS  driver allowed regions exclude live_state; state zero is a policy check
 PASS  driver requires revert == stock and manifest cross-check
 

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Build the round7 V2-B A7CR CP live-menu candidates (Studio 2.11 + golden 2.01).
+"""Build the round7 V3 A7CR CP live-menu candidates (Studio 2.11 + golden 2.01).
 
     python3 build_candidate.py --variant both          # writes out/<variant>/
     python3 build_candidate.py --variant studio211
 
-V2-B semantics (task-73 / R7-W; built on the round5 config layer):
+V3 semantics (owner mapping 2026-12-24; built on the round5 config layer):
   * gain order is (R, G, B); Matrix2 is permanently disabled (through=1,
     identity, no FLAG_MAT2);
-  * the 16 profiles are a tint-only G-M ladder (display 0 = firmware preset,
-    1..7 green G+3.5..G+0.5, display 8 = stock pass-through, 9..15 magenta
-    M+0.5..M+3.5) and **BOOT_PROFILE_RAW = 7** (zero state -> display 8);
-  * the two UXC string resources are relabelled (0x02008778 "mode 8 is stock",
-    0x02008790 the tint ladder, 0x02008777 no gamma wording) and written
+  * the 16 profiles are a tint-only G-M ladder (display 0 = stock pass-through
+    {}, 1..7 green G+6..G+0.5, display 8 = firmware default BOOT_DEFAULT, 9..15
+    magenta M+0.5..M+6) and **BOOT_PROFILE_RAW = 7** (zero state -> display 8);
+  * the two UXC string resources are relabelled (0x02008778 "mode 0 is stock",
+    0x02008790 the V3 tint ladder, 0x02008777 no gamma wording) and written
     beside the CP candidate; both sizes change.
 
 Each variant writes ``out/<variant>/cpapp-menu.bin``, ``out/<variant>/uxc/*.uxc``
@@ -58,8 +58,10 @@ VARIANTS = {
         'previous_live_candidate_sha256': '468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e',
         # round7 P3a initial build (old table sign order: 10=+5, 11=-5) — superseded by the revised table
         'initial_round7_candidate_sha256': 'ecc968bf839ef8160fc1ccfc9224a7dd1aee87841640727d26ea5e119a9263f7',
-        # V2-A (round7/v2, stronger contrast/gamma table) — superseded by V2-B
+        # V2-A (round7/v2, stronger contrast/gamma table) — superseded by V2-B / V3
         'previous_v2a_candidate_sha256': '319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe',
+        # V2-B (round7/v2b, 16-step 0.5 tint ladder, display 8 = stock) — superseded by V3
+        'previous_v2b_candidate_sha256': '5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b',
         'appfw_candidate_sha256': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c',
     },
     'golden201': {
@@ -72,10 +74,11 @@ VARIANTS = {
         'previous_live_candidate_sha256': '222c78c9414eea842741af44b7809aa55c68e0ef6c4794f9d6be54fb322e462f',
         'initial_round7_candidate_sha256': '657062c4d00eba1161aea0d4a164a2ee18ae781f9cc127525069b89982f6a813',
         'previous_v2a_candidate_sha256': 'f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf',
+        'previous_v2b_candidate_sha256': '2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95',
         'appfw_candidate_sha256': '205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288',
     },
 }
-DEFAULT_CONFIG = {'in_camera_menu': True}   # neutral boot preset: Standard + "Firmware Preset" = stock colour
+DEFAULT_CONFIG = {'in_camera_menu': True}   # neutral boot preset: Standard + "Firmware Default" = stock colour
 DEFAULT_CONFIG_JSON = json.dumps(DEFAULT_CONFIG)
 DEFAULT_OUT_DIR = HERE / 'out'
 
@@ -84,8 +87,13 @@ UXC_STOCK_SHA = {
     'string_english_func_j.uxc': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec',
     'string_simplifiedchinese_func_j.uxc': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2',
 }
-# previous UXC candidate shas (must be superseded: labels changed in V2-B)
+# previous UXC candidate shas (must be superseded: labels changed in V3)
 UXC_PREVIOUS_SHA = {
+    'string_english_func_j.uxc': 'c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd',
+    'string_simplifiedchinese_func_j.uxc': '611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925',
+}
+# historical: V2-A relabelled UXC candidate shas (old contrast/gamma ladder texts)
+UXC_V2A_SHA = {
     'string_english_func_j.uxc': '42e73a39ed3fb1e2ea3d4f05fb1f3be285fe55c713ba63c0067ffc817184c50c',
     'string_simplifiedchinese_func_j.uxc': '62942a0f4e6b1424015faaff7e3bd07b9fc8bfa407baab60b4121c642a4dd406',
 }
@@ -146,7 +154,7 @@ def uxc_inputs(variant: str) -> dict:
 
 
 def build_uxc(raw: bytes, name: str):
-    """Relabel one UXC resource from the V2-B UXC_LABELS_* tables."""
+    """Relabel one UXC resource from the V3 UXC_LABELS_* tables."""
     out, plan = m.relabel_uxc(raw, filename=name)
     if m.invert_uxc(out, plan) != raw:
         raise AssertionError('UXC inverse not exact: ' + name)
@@ -155,13 +163,13 @@ def build_uxc(raw: bytes, name: str):
     for rid, text in labels.items():
         if decoded['entries'][rid]['text'] != text:
             raise AssertionError('UXC text mismatch %s %#x' % (name, rid))
-    if sha256(out) == UXC_PREVIOUS_SHA[name]:
-        raise AssertionError('V2-B UXC candidate equals the superseded V2-A sha: ' + name)
+    if sha256(out) in (UXC_PREVIOUS_SHA[name], UXC_V2A_SHA[name]):
+        raise AssertionError('V3 UXC candidate equals a superseded V2-A/V2-B sha: ' + name)
     return out, plan
 
 
 def _profile_table_checks() -> dict:
-    """V2-B contract over the 16 profile rows (tint-only, no Matrix2, through=1)."""
+    """V3 contract over the 16 profile rows (tint-only, no Matrix2, through=1)."""
     _temp_tbl, prof_tbl = m.encode_lookup_tables(None)
     ok = True
     rows = []
@@ -244,12 +252,13 @@ def build_manifest(variant: str, stock: bytes, config: dict, out_dir: Path):
         'candidate_matrix_identity': info is not None and tuple(info['matrix2_q8']) == sc.IDENTITY_Q8,
         'candidate_state_boot': (info['state']['temp_idx'], info['state']['color_idx'], info['state']['display'],
                                  info['state']['dirty']) == (4, 7, 8, 0),
-        'candidate_state_zero_display_8_stock': info['state']['display'] == 8 and
-                                               info['state']['profile_label_en'] == 'Stock Neutral',
+        'candidate_state_zero_display_8_firmware_default': info['state']['display'] == 8 and
+                                                           info['state']['profile_label_en'] == 'Firmware Default',
         'candidate_differs_from_previous_round2': sha256(cand) != VARIANTS[variant]['previous_live_candidate_sha256'],
         'candidate_differs_from_initial_round7': sha256(cand) != VARIANTS[variant]['initial_round7_candidate_sha256'],
         'candidate_differs_from_old_base': sha256(cand) != VARIANTS[variant]['old_candidate_sha256'],
         'candidate_differs_from_previous_v2a': sha256(cand) != VARIANTS[variant]['previous_v2a_candidate_sha256'],
+        'candidate_differs_from_previous_v2b': sha256(cand) != VARIANTS[variant]['previous_v2b_candidate_sha256'],
         'revert_equals_input': reverted == stock,
         'replay_equals_candidate': bytes(replay) == cand,
         'all_changes_inside_declared_regions': not outside,
@@ -263,7 +272,8 @@ def build_manifest(variant: str, stock: bytes, config: dict, out_dir: Path):
         'state_outside_text_zero_run': m.LIVE_STATE_FILE + m.LIVE_STATE_BYTES <= m.ZERO_RUN_FILE_START,
         'profiles_all_through1_no_mat2_identity': profile_checks['all_16_through1_no_mat2_identity'],
         'uxc_input_sha_matches': all(sha256(stock_uxc[n]) == UXC_STOCK_SHA[n] for n in UXC_NAMES),
-        'uxc_new_sha_differs_from_previous_v2a': all(sha256(uxc_out[n]) != UXC_PREVIOUS_SHA[n] for n in UXC_NAMES),
+        'uxc_new_sha_differs_from_previous_v2b': all(sha256(uxc_out[n]) != UXC_PREVIOUS_SHA[n] for n in UXC_NAMES),
+        'uxc_new_sha_differs_from_previous_v2a': all(sha256(uxc_out[n]) != UXC_V2A_SHA[n] for n in UXC_NAMES),
         'uxc_inverse_exact': all(m.invert_uxc(uxc_out[n], uxc_plans[n]) == stock_uxc[n] for n in UXC_NAMES),
         'hunks_outside_regions_unchanged': not outside,
     }
@@ -275,20 +285,23 @@ def build_manifest(variant: str, stock: bytes, config: dict, out_dir: Path):
         'note': VARIANTS[variant]['note'],
         'upstream': {'repo': 'QAQLeonard/a7c2-tools', 'pr': 123,
                      'head': '3a9b6f9569ddaac17707aec5c056b212c0b30977',
-                     'port': 'A7CR CP live engine (round7/v2b/live/a7cr_live_cp.py) — round7 V2-B'},
+                     'port': 'A7CR CP live engine (round7/v3/live/a7cr_live_cp.py) — round7 V3'},
         'round7_policy': {
-            'table': 'V2-B 16-step tint-only ladder (task-73 / R7-W)',
+            'variant': 'V3',
+            'table': 'V3 16-step tint-only ladder (owner mapping 2026-12-24)',
             'gain_order': 'RGB',
             'matrix2': 'disabled (through=1, identity, no FLAG_MAT2)',
-            'tint_ladder': 'display 0 = BOOT_DEFAULT; 1..7 = tint_gm -3.5..-0.5 (green G+3.5..G+0.5); '
-                           '8 = absolute {} (stock pass-through); 9..15 = tint_gm +0.5..+3.5 (magenta M+0.5..M+3.5)',
+            'tint_ladder': 'display 0 = absolute {} (stock pass-through); 1..7 = tint_gm -6..-0.5 '
+                           '(green G+6..G+0.5); 8 = BOOT_DEFAULT (firmware default); '
+                           '9..15 = tint_gm +0.5..+6 (magenta M+0.5..M+6)',
             'boot_profile_raw': m.BOOT_PROFILE_RAW,
             'default_display': 8,
-            'profile8': {'display': 8, 'cfg': {}, 'expected': 'stock neutral pass-through'},
+            'profile0': {'display': 0, 'cfg': {}, 'expected': 'stock neutral pass-through'},
+            'profile8': {'display': 8, 'cfg': 'BOOT_DEFAULT', 'expected': 'firmware default (= installed boot preset)'},
             'decisions': ['D1=A: Matrix2 permanently disabled', 'D2=A: Stage1 f2f9b0be is final'],
         },
         'generator': {
-            'script': 'round7/v2b/live/build_candidate.py',
+            'script': 'round7/v3/live/build_candidate.py',
             'module_sha256': {
                 'a7cr_live_cp.py': sha256((HERE / 'a7cr_live_cp.py').read_bytes()),
                 'a7cr_sc_common.py': sha256((HERE / 'a7cr_sc_common.py').read_bytes()),
@@ -301,7 +314,8 @@ def build_manifest(variant: str, stock: bytes, config: dict, out_dir: Path):
                    'old_head_candidate_sha256': VARIANTS[variant]['old_head_candidate_sha256'],
                    'previous_round2_candidate_sha256': VARIANTS[variant]['previous_live_candidate_sha256'],
                    'initial_round7_candidate_sha256': VARIANTS[variant]['initial_round7_candidate_sha256'],
-                   'previous_v2a_candidate_sha256': VARIANTS[variant]['previous_v2a_candidate_sha256']},
+                   'previous_v2a_candidate_sha256': VARIANTS[variant]['previous_v2a_candidate_sha256'],
+                   'previous_v2b_candidate_sha256': VARIANTS[variant]['previous_v2b_candidate_sha256']},
         'layout': {
             'base_va': hex(sc.BASE), 'address_space': 'VA = file offset + 0x108000 (ARM32 Thumb-2)',
             'cave': {'va': hex(m.CAVE_VA), 'file': hex(m.CAVE_FILE), 'size': m.CAVE_SIZE,
@@ -347,8 +361,9 @@ def build_manifest(variant: str, stock: bytes, config: dict, out_dir: Path):
                 for name in UXC_NAMES
             ],
             'hunk_count': sum(len(uxc_plans[n]['changes']) for n in UXC_NAMES),
-            'note': 'V2-B UXC texts: 0x02008777 drops gamma wording; 0x02008778 says mode 8 is stock; '
-                    '0x02008790 describes the 16-step tint ladder (0 preset / 8 stock / 1-7 green / 9-15 magenta)',
+            'note': 'V3 UXC texts: 0x02008777 drops gamma wording; 0x02008778 says mode 0 is stock; '
+                    '0x02008790 describes the 16-step V3 tint ladder (0 stock / 8 firmware default / '
+                    '1-7 green G+6..G+0.5 / 9-15 magenta M+0.5..M+6)',
         },
         'appFw': {
             'changed': False,
@@ -357,16 +372,25 @@ def build_manifest(variant: str, stock: bytes, config: dict, out_dir: Path):
                     'string resources change, so the appFw candidate sha is unchanged.',
         },
         'superseded': {
-            'note': 'do not use these as live candidates: V2-A (round7/v2: 16 contrast/gamma rows) and all older builds '
-                    '(round7 P3a, round2 state-reloc, head/base) are superseded by this V2-B tint-ladder build; '
-                    'V2-A UXC shas are also superseded',
+            'note': 'do not use these as live candidates: V2-B (round7/v2b: 16-step 0.5 tint ladder, '
+                    'display 8 = stock), V2-A (round7/v2: 16 contrast/gamma rows) and all older builds '
+                    '(round7 P3a, round2 state-reloc, head/base) are superseded by this V3 mapping; '
+                    'V2-B and V2-A UXC shas are also superseded',
+            'v2b_cpapp_sha256': {
+                'studio211': '5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b',
+                'golden201': '2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95',
+            },
+            'v2b_uxc_sha256': {
+                'string_english_func_j.uxc': UXC_PREVIOUS_SHA['string_english_func_j.uxc'],
+                'string_simplifiedchinese_func_j.uxc': UXC_PREVIOUS_SHA['string_simplifiedchinese_func_j.uxc'],
+            },
             'v2a_cpapp_sha256': {
                 'studio211': '319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe',
                 'golden201': 'f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf',
             },
             'v2a_uxc_sha256': {
-                'string_english_func_j.uxc': UXC_PREVIOUS_SHA['string_english_func_j.uxc'],
-                'string_simplifiedchinese_func_j.uxc': UXC_PREVIOUS_SHA['string_simplifiedchinese_func_j.uxc'],
+                'string_english_func_j.uxc': UXC_V2A_SHA['string_english_func_j.uxc'],
+                'string_simplifiedchinese_func_j.uxc': UXC_V2A_SHA['string_simplifiedchinese_func_j.uxc'],
             },
             'round2_state_reloc_cpapp_sha256': {
                 'studio211': '468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e',

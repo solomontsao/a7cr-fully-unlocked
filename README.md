@@ -28,29 +28,29 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [双平台软件验收与三份审阅](docs/validation/display-studio/1.0.0-rc1/README.md)记录实际安装包、完整文件恢复和跨平台数值结果，以及 Windows 构建侧模拟器的 98 条未完成 C 层归因的诊断。实际 App 不包含该模拟器。机身写入未接入，2.01 与其他未核对版本不因版本号较大而自动兼容；所缺的接口依据见[官方接口核查](docs/validation/display-studio/1.0.0-rc1/OFFICIAL-WRITE-INTERFACE.zh-CN.md)。
 
-## 机内屏幕校色：后屏实时色温 / 色彩模式（V2-B）
+## 机内屏幕校色：后屏实时色温 / 色彩模式（V3）
 
-**研究预发布 · 仅 Studio 2.11 build pair** · [使用与上机说明](docs/SCREEN-COLOR.zh-CN.md) · [验证记录](docs/SCREEN-COLOR-VALIDATION.zh-CN.md) · [方案与研究](research/screen-color/README.md) · [screen_color 产物快照](screen_color/README.md)
+**研究预发布 · 仅 Studio 2.11 build pair · 真机 CP+AP write/verify PASS · 菜单拍照测试按机主指示跳过 · 验收完成（2026-12-24）** · [使用与上机说明](docs/SCREEN-COLOR.zh-CN.md) · [验证记录](docs/SCREEN-COLOR-VALIDATION.zh-CN.md) · [方案与研究](research/screen-color/README.md) · [screen_color 产物快照](screen_color/README.md)
 
 A7CR 后屏机内实时校色：复用 `设置 > ★可访问性 > 屏幕色彩调节` 的「色温 (A-B)」「色彩模式 (0-15)」两行，由 AP helper / UXC 与 CP live 引擎把菜单值实时送到后屏 LCD 的 RGB gain。来自 Jack 的 A7C2 屏幕校色 PR #123（head `3a9b6f95`）的 A7CR 移植；A7CR 的 Matrix2 在 `through=0` 时整屏洋红，已永久停用，因此没有饱和度 / 色相档。
 
-- **V2-B 16 档**：0 固件预设（**假设**）；1–7 偏绿 G+3.5 → G+0.5；**8 原厂直通**；9–15 偏品 M+0.5 → M+3.5。`BOOT_PROFILE_RAW=7`，state 零默认 display 8 = 原厂。
-- **色温 7 档**：A4 / A3 / A2 / A1 / 标准 / B1 / B2 → `temp_ab` +10 / +7.5 / +5 / +2.5 / 0 / −2.5 / −5（每档 2.5，12.5 mired）；4 暖 2 冷来自原 7 槽与出厂默认 raw 4。
+- **V3 16 档**：0 原厂直通（absolute `{}`）；1–7 偏绿 G+6 → G+0.5；**8 固件默认**（`BOOT_DEFAULT`）；9–15 偏品 M+0.5 → M+6。`BOOT_PROFILE_RAW=7`，state 零默认 display 8 = 固件默认（neutral boot 下与 d0 同为 128/128/128）。
+- **色温 7 档（未改）**：A4 / A3 / A2 / A1 / 标准 / B1 / B2 → `temp_ab` +10 / +7.5 / +5 / +2.5 / 0 / −2.5 / −5；4 暖 2 冷来自原 7 槽与出厂默认 raw 4。
 - 两轴相乘：profile 28 B 的前 3 字节 gain × 色温表；16 档全 identity、through=1、无 `FLAG_MAT2`（只走已验的 gain 路径）。
-- **写入面**：`/cp/cpapp-b.bin` 10 窗 / 1,241 B → **`5822a911…`**；`/usr` 三件 → appFw `10eee311…`→`262977cd…`（14 窗 255 B）、UXC `9609ba79…`/`35f7f7ed…`→`c810ec67…`/`611a4b73…`（变长至 158,964 / 139,180 B）。
+- **写入面（V3）**：`/cp/cpapp-b.bin` 10 窗 / 1,241 B（157 diff runs / 792 B）→ **`7e6b3763…`**；`/usr` 三件 → UXC EN **`fdee59ba…`**（158,972 B）/ ZH **`39b84476…`**（139,172 B），appFw `10eee311…`→`262977cd…`（14 窗 255 B，未变）。
 - **兼容 stock**：CP `7ae3e710…`、appFw `10eee311…`、UXC `9609ba79…`/`35f7f7ed…`；stock 不符即停。**不要用于 2.70 或其他版本。**
+- **V3 vs V2-B（已被取代，历史）**：cpapp 只差 16 B / 15 段（16 档 lookup 表）+ UXC 2 条文案；**0/8 语义换位、幅度约 1.8×**（V2-B 的产物/实测不能当 V3 用）。
 - 不写 state 页、NOR、`/setting`；`0x7d1` 开关仍恒关（voice lock；总开关分析已做、**未 build**）。
-- **离线**：live 64/64、`verify_candidate` 44×2×2、CP driver 113/113 + 42/41、stage2 check 48/48 + selftest 96/96 + tests 10/10 + roundtrip 70/70；独立复核 95/95 + 111/111。
-- 独立验收原件为 `PASS_WITH_REQUIRED_FIXES` / release gate HOLD；4 项必改（MF-1..4）全是文档/清单层、不改候选字节，lead 已处置（`screen_color/verify/MF-RESOLUTION.md`）。
+- **离线**：live 65/65、`verify_candidate --rebuild` 47×2×2（manifest 30/30）、CP driver 113/113 + 42/42 + 41/41、stage2 check 48/48 + selftest 96/96 + tests 10/10 + roundtrip 70/70；独立复核 206/206（快照 `PASS_WITH_REQUIRED_FIXES` → 文档同步后 206/206）。
 
-- **真机**：CP write → CP verify → AP install → AP verify → 菜单测量 PASS。
-- 菜单测量（7 档 R/G）：0.945 / 0.957 / 0.992 / 1.000 / 1.017 / 1.035 / 1.043 vs 预测 0.953 / 0.969 / 0.992 / 1.000 / 1.008 / 1.032 / 1.049，顺序单调。
-- **回滚待机主执行**：记录止于 `final_state=candidate`、`rollback=null`（未写「已回滚」）；步骤见使用说明。
+- **真机（2026-12-24 CST）**：CP V3 write → 冷启 → CP verify **PASS**（readback `7e6b3763…`）；AP V3 install → 冷启 → AP verify **PASS**（三件 candidate）。
+- **菜单拍照测试：按机主指示跳过** — 无照片、无量化、无逐档肉眼；**没有 V3 实测颜色数字**，色度/亮度只有离线预测；**不得写「菜单测试 PASS」**。
+- **验收完成**（机主 2026-12-24）。**设备记录时 = V3 candidate、未回滚**（`rollback=null`）；回滚由机主按使用说明执行。
 
-- **边界**：display 0 = 固件预设是假设；EVF / 录制 / HDMI 未单独验证；G2 恢复仅纸面；照片量化、无仪器；tint 0.5 档幅度小，B/G 噪声大。
+- **边界**：V3 未做菜单定量；EVF / 录制 / HDMI 未单独验证；G2 恢复仅纸面；V2-B 的菜单照片量化是历史、不是 V3 证据；`d0 ≡ d8` 只在 neutral boot 成立；无仪器测色。
 
-- **`screen_color/` 是产物快照**（候选、UXC、窗口、驱动、测试）：写驱动依赖未随仓库发布的工作树 orchestrator，**不能从 clone 直接运行**；上机命令、判读表与停手条件见[使用说明](docs/SCREEN-COLOR.zh-CN.md)。
-- clone 后可直接做的是 `cd screen_color && shasum -a 256 -c SHA256SUMS`（153 条）。
+- **`screen_color/` 是产物快照**（候选、UXC、窗口、驱动、测试；158 文件 / 21.46 MB）：写驱动依赖未随仓库发布的工作树 orchestrator，**不能从 clone 直接运行**；上机命令、判读表与停手条件见[使用说明](docs/SCREEN-COLOR.zh-CN.md)。
+- clone 后可直接做的是 `cd screen_color && shasum -a 256 -c SHA256SUMS`（157 条全 OK）；原始数据见 [research/screen-color/data/](research/screen-color/data/README.md)（`v3-table.json`、`v3-grid-7x16.json`、`v3-prediction-table.json`、`hashes.json`、`validation-summary.json`）。
 
 ## 2.70 已停推 · 完整原生配方与残差 LUT（历史资料）
 

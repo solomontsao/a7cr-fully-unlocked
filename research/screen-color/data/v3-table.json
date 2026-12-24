@@ -1,0 +1,776 @@
+{
+  "schema": "a7cr-screen-color/v3-table/1",
+  "note": "V3 (2026-12-24) 16-step tint-only ladder + 7-step colour temperature. Recomputable from the V3 live engine with the neutral boot preset; no camera involved. display 0 = stock pass-through (absolute {}), display 8 = firmware default (BOOT_DEFAULT); under the neutral boot d0 and d8 are numerically identical (both 128/128/128, gamma 0).",
+  "source": {
+    "engine": "screen_color/live/a7cr_live_cp.py",
+    "engine_sha256": "513cf6b2c9cd475fb37eafc181e21663fe9cad87337a2a79b48631c61ea2d9c7",
+    "manifest": "screen_color/live/out/studio211/candidate-manifest.json",
+    "manifest_sha256": "ab8a9417100d4ae2493585238793d5c507a7e3567eaadb2ec94c14d687e7a229",
+    "worktree": "work/screencolor-port/round7/v3/live/"
+  },
+  "boot": {
+    "preset": "neutral (DEFAULT_CONFIG)",
+    "config": {
+      "in_camera_menu": true
+    },
+    "gain_rgb_q7": [
+      128,
+      128,
+      128
+    ],
+    "gamma_poly_q10": [
+      0,
+      0,
+      0
+    ],
+    "note": "d0 = absolute {} ignores the boot preset; d8 = BOOT_DEFAULT = this neutral preset. They coincide here, by construction; only a non-neutral boot would separate them."
+  },
+  "constants": {
+    "BOOT_TEMP_RAW": 4,
+    "BOOT_PROFILE_RAW": 7,
+    "MIRED_PER_STEP": 5.0,
+    "DUV_PER_STEP": 0.002,
+    "PANEL_GAMMA": 2.6,
+    "WB_LIMIT": 10.0,
+    "display_to_raw": "display = 15 - raw  (raw = 0x7d3 value)",
+    "temp_raw_to_ab": "temp_ab = (4 - raw) * 2.5",
+    "combine": "active.gain[i] = clamp((profile.gain[i] * temp.gain[i] + 64) >> 7, 32, 240); bytes 3..27 untouched",
+    "state": "0x10C800 64 B: +5 temp_idx^4, +6 color_idx^7, +7 dirty; zero state -> temp 4 / color 7 / display 8 (Firmware Default)"
+  },
+  "profiles": [
+    {
+      "display": 0,
+      "raw": 15,
+      "name_zh": "原厂直通",
+      "name_en": "Stock Neutral",
+      "cfg": {},
+      "absolute": true,
+      "tint_gm": null,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      },
+      "flags_live": "0xb1",
+      "flags_normalised": "0xa1",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": false,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "y_vs_d8": 1.0,
+      "rg_delta_pct_vs_d8": 0.0,
+      "bg_delta_pct_vs_d8": 0.0,
+      "y_delta_pct_vs_d8": 0.0
+    },
+    {
+      "display": 1,
+      "raw": 14,
+      "name_zh": "偏绿 G+6",
+      "name_en": "Tint Green G+6",
+      "cfg": {
+        "tint_gm": -6.0
+      },
+      "absolute": false,
+      "tint_gm": -6.0,
+      "gain_rgb_q7": [
+        117,
+        128,
+        119
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -8.6,
+        "G": 0.0,
+        "B": -7.0
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9141,
+      "b_over_g": 0.9297,
+      "y_vs_d8": 0.9767,
+      "rg_delta_pct_vs_d8": -8.6,
+      "bg_delta_pct_vs_d8": -7.0,
+      "y_delta_pct_vs_d8": -2.3
+    },
+    {
+      "display": 2,
+      "raw": 13,
+      "name_zh": "偏绿 G+5",
+      "name_en": "Tint Green G+5",
+      "cfg": {
+        "tint_gm": -5.0
+      },
+      "absolute": false,
+      "tint_gm": -5.0,
+      "gain_rgb_q7": [
+        119,
+        128,
+        120
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -7.0,
+        "G": 0.0,
+        "B": -6.2
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9297,
+      "b_over_g": 0.9375,
+      "y_vs_d8": 0.9805,
+      "rg_delta_pct_vs_d8": -7.0,
+      "bg_delta_pct_vs_d8": -6.2,
+      "y_delta_pct_vs_d8": -1.9
+    },
+    {
+      "display": 3,
+      "raw": 12,
+      "name_zh": "偏绿 G+4",
+      "name_en": "Tint Green G+4",
+      "cfg": {
+        "tint_gm": -4.0
+      },
+      "absolute": false,
+      "tint_gm": -4.0,
+      "gain_rgb_q7": [
+        121,
+        128,
+        122
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -5.5,
+        "G": 0.0,
+        "B": -4.7
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9453,
+      "b_over_g": 0.9531,
+      "y_vs_d8": 0.985,
+      "rg_delta_pct_vs_d8": -5.5,
+      "bg_delta_pct_vs_d8": -4.7,
+      "y_delta_pct_vs_d8": -1.5
+    },
+    {
+      "display": 4,
+      "raw": 11,
+      "name_zh": "偏绿 G+3",
+      "name_en": "Tint Green G+3",
+      "cfg": {
+        "tint_gm": -3.0
+      },
+      "absolute": false,
+      "tint_gm": -3.0,
+      "gain_rgb_q7": [
+        123,
+        128,
+        123
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -3.9,
+        "G": 0.0,
+        "B": -3.9
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9609,
+      "b_over_g": 0.9609,
+      "y_vs_d8": 0.9889,
+      "rg_delta_pct_vs_d8": -3.9,
+      "bg_delta_pct_vs_d8": -3.9,
+      "y_delta_pct_vs_d8": -1.1
+    },
+    {
+      "display": 5,
+      "raw": 10,
+      "name_zh": "偏绿 G+2",
+      "name_en": "Tint Green G+2",
+      "cfg": {
+        "tint_gm": -2.0
+      },
+      "absolute": false,
+      "tint_gm": -2.0,
+      "gain_rgb_q7": [
+        124,
+        128,
+        125
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -3.1,
+        "G": 0.0,
+        "B": -2.3
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9688,
+      "b_over_g": 0.9766,
+      "y_vs_d8": 0.9917,
+      "rg_delta_pct_vs_d8": -3.1,
+      "bg_delta_pct_vs_d8": -2.3,
+      "y_delta_pct_vs_d8": -0.8
+    },
+    {
+      "display": 6,
+      "raw": 9,
+      "name_zh": "偏绿 G+1",
+      "name_en": "Tint Green G+1",
+      "cfg": {
+        "tint_gm": -1.0
+      },
+      "absolute": false,
+      "tint_gm": -1.0,
+      "gain_rgb_q7": [
+        126,
+        128,
+        126
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -1.6,
+        "G": 0.0,
+        "B": -1.6
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9844,
+      "b_over_g": 0.9844,
+      "y_vs_d8": 0.9955,
+      "rg_delta_pct_vs_d8": -1.6,
+      "bg_delta_pct_vs_d8": -1.6,
+      "y_delta_pct_vs_d8": -0.4
+    },
+    {
+      "display": 7,
+      "raw": 8,
+      "name_zh": "偏绿 G+0.5",
+      "name_en": "Tint Green G+0.5",
+      "cfg": {
+        "tint_gm": -0.5
+      },
+      "absolute": false,
+      "tint_gm": -0.5,
+      "gain_rgb_q7": [
+        127,
+        128,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -0.8,
+        "G": 0.0,
+        "B": -0.8
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 0.9922,
+      "b_over_g": 0.9922,
+      "y_vs_d8": 0.9978,
+      "rg_delta_pct_vs_d8": -0.8,
+      "bg_delta_pct_vs_d8": -0.8,
+      "y_delta_pct_vs_d8": -0.2
+    },
+    {
+      "display": 8,
+      "raw": 7,
+      "name_zh": "固件默认",
+      "name_en": "Firmware Default",
+      "cfg": "BOOT_DEFAULT",
+      "absolute": false,
+      "tint_gm": null,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      },
+      "flags_live": "0xb1",
+      "flags_normalised": "0xa1",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": false,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "y_vs_d8": 1.0,
+      "rg_delta_pct_vs_d8": 0.0,
+      "bg_delta_pct_vs_d8": 0.0,
+      "y_delta_pct_vs_d8": 0.0
+    },
+    {
+      "display": 9,
+      "raw": 6,
+      "name_zh": "偏品 M+0.5",
+      "name_en": "Tint Magenta M+0.5",
+      "cfg": {
+        "tint_gm": 0.5
+      },
+      "absolute": false,
+      "tint_gm": 0.5,
+      "gain_rgb_q7": [
+        128,
+        127,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -0.8,
+        "B": 0.0
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0079,
+      "b_over_g": 1.0079,
+      "y_vs_d8": 0.9944,
+      "rg_delta_pct_vs_d8": 0.8,
+      "bg_delta_pct_vs_d8": 0.8,
+      "y_delta_pct_vs_d8": -0.6
+    },
+    {
+      "display": 10,
+      "raw": 5,
+      "name_zh": "偏品 M+1",
+      "name_en": "Tint Magenta M+1",
+      "cfg": {
+        "tint_gm": 1.0
+      },
+      "absolute": false,
+      "tint_gm": 1.0,
+      "gain_rgb_q7": [
+        128,
+        126,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -1.6,
+        "B": 0.0
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0159,
+      "b_over_g": 1.0159,
+      "y_vs_d8": 0.9888,
+      "rg_delta_pct_vs_d8": 1.6,
+      "bg_delta_pct_vs_d8": 1.6,
+      "y_delta_pct_vs_d8": -1.1
+    },
+    {
+      "display": 11,
+      "raw": 4,
+      "name_zh": "偏品 M+2",
+      "name_en": "Tint Magenta M+2",
+      "cfg": {
+        "tint_gm": 2.0
+      },
+      "absolute": false,
+      "tint_gm": 2.0,
+      "gain_rgb_q7": [
+        128,
+        124,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -3.1,
+        "B": 0.0
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0323,
+      "b_over_g": 1.0323,
+      "y_vs_d8": 0.9777,
+      "rg_delta_pct_vs_d8": 3.2,
+      "bg_delta_pct_vs_d8": 3.2,
+      "y_delta_pct_vs_d8": -2.2
+    },
+    {
+      "display": 12,
+      "raw": 3,
+      "name_zh": "偏品 M+3",
+      "name_en": "Tint Magenta M+3",
+      "cfg": {
+        "tint_gm": 3.0
+      },
+      "absolute": false,
+      "tint_gm": 3.0,
+      "gain_rgb_q7": [
+        128,
+        123,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -3.9,
+        "B": -0.8
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0407,
+      "b_over_g": 1.0325,
+      "y_vs_d8": 0.9715,
+      "rg_delta_pct_vs_d8": 4.1,
+      "bg_delta_pct_vs_d8": 3.3,
+      "y_delta_pct_vs_d8": -2.9
+    },
+    {
+      "display": 13,
+      "raw": 2,
+      "name_zh": "偏品 M+4",
+      "name_en": "Tint Magenta M+4",
+      "cfg": {
+        "tint_gm": 4.0
+      },
+      "absolute": false,
+      "tint_gm": 4.0,
+      "gain_rgb_q7": [
+        128,
+        121,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -5.5,
+        "B": -0.8
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0579,
+      "b_over_g": 1.0496,
+      "y_vs_d8": 0.9603,
+      "rg_delta_pct_vs_d8": 5.8,
+      "bg_delta_pct_vs_d8": 5.0,
+      "y_delta_pct_vs_d8": -4.0
+    },
+    {
+      "display": 14,
+      "raw": 1,
+      "name_zh": "偏品 M+5",
+      "name_en": "Tint Magenta M+5",
+      "cfg": {
+        "tint_gm": 5.0
+      },
+      "absolute": false,
+      "tint_gm": 5.0,
+      "gain_rgb_q7": [
+        128,
+        119,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -7.0,
+        "B": -0.8
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0756,
+      "b_over_g": 1.0672,
+      "y_vs_d8": 0.9491,
+      "rg_delta_pct_vs_d8": 7.6,
+      "bg_delta_pct_vs_d8": 6.7,
+      "y_delta_pct_vs_d8": -5.1
+    },
+    {
+      "display": 15,
+      "raw": 0,
+      "name_zh": "偏品 M+6",
+      "name_en": "Tint Magenta M+6",
+      "cfg": {
+        "tint_gm": 6.0
+      },
+      "absolute": false,
+      "tint_gm": 6.0,
+      "gain_rgb_q7": [
+        128,
+        118,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -7.8,
+        "B": -0.8
+      },
+      "flags_live": "0xb9",
+      "flags_normalised": "0xa9",
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "gain_en": true,
+      "gamma_en": false,
+      "mat2_en": false,
+      "through": true,
+      "matrix_identity": true,
+      "r_over_g": 1.0847,
+      "b_over_g": 1.0763,
+      "y_vs_d8": 0.9436,
+      "rg_delta_pct_vs_d8": 8.5,
+      "bg_delta_pct_vs_d8": 7.6,
+      "y_delta_pct_vs_d8": -5.6
+    }
+  ],
+  "temp_steps": [
+    {
+      "raw": 0,
+      "label_zh": "暖 +4 (A4)",
+      "label_en": "Warm +4 (A4)",
+      "temp_ab": 10.0,
+      "mired": 203.75,
+      "cct_nominal_k": 4908,
+      "gain_rgb_q7": [
+        128,
+        118,
+        104
+      ],
+      "r_over_g": 1.0847,
+      "b_over_g": 0.8814,
+      "y_vs_standard": 0.9306
+    },
+    {
+      "raw": 1,
+      "label_zh": "暖 +3 (A3)",
+      "label_en": "Warm +3 (A3)",
+      "temp_ab": 7.5,
+      "mired": 191.25,
+      "cct_nominal_k": 5229,
+      "gain_rgb_q7": [
+        128,
+        121,
+        110
+      ],
+      "r_over_g": 1.0579,
+      "b_over_g": 0.9091,
+      "y_vs_standard": 0.9507
+    },
+    {
+      "raw": 2,
+      "label_zh": "暖 +2 (A2)",
+      "label_en": "Warm +2 (A2)",
+      "temp_ab": 5.0,
+      "mired": 178.75,
+      "cct_nominal_k": 5594,
+      "gain_rgb_q7": [
+        128,
+        123,
+        116
+      ],
+      "r_over_g": 1.0407,
+      "b_over_g": 0.9431,
+      "y_vs_standard": 0.9653
+    },
+    {
+      "raw": 3,
+      "label_zh": "暖 +1 (A1)",
+      "label_en": "Warm +1 (A1)",
+      "temp_ab": 2.5,
+      "mired": 166.25,
+      "cct_nominal_k": 6015,
+      "gain_rgb_q7": [
+        128,
+        126,
+        122
+      ],
+      "r_over_g": 1.0159,
+      "b_over_g": 0.9683,
+      "y_vs_standard": 0.9854
+    },
+    {
+      "raw": 4,
+      "label_zh": "标准 (0)",
+      "label_en": "Standard (0)",
+      "temp_ab": 0.0,
+      "mired": 153.75,
+      "cct_nominal_k": 6504,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "r_over_g": 1.0,
+      "b_over_g": 1.0,
+      "y_vs_standard": 1.0
+    },
+    {
+      "raw": 5,
+      "label_zh": "冷 -1 (B1)",
+      "label_en": "Cool -1 (B1)",
+      "temp_ab": -2.5,
+      "mired": 141.25,
+      "cct_nominal_k": 7080,
+      "gain_rgb_q7": [
+        122,
+        124,
+        128
+      ],
+      "r_over_g": 0.9839,
+      "b_over_g": 1.0323,
+      "y_vs_standard": 0.9677
+    },
+    {
+      "raw": 6,
+      "label_zh": "冷 -2 (B2)",
+      "label_en": "Cool -2 (B2)",
+      "temp_ab": -5.0,
+      "mired": 128.75,
+      "cct_nominal_k": 7767,
+      "gain_rgb_q7": [
+        116,
+        121,
+        128
+      ],
+      "r_over_g": 0.9587,
+      "b_over_g": 1.0579,
+      "y_vs_standard": 0.941
+    }
+  ]
+}

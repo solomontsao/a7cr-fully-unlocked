@@ -12,7 +12,7 @@
   "before_size": 138300,
   "after_size": 138300,
   "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-  "candidate_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
+  "candidate_sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
   "window_count": 2,
   "before_bytes": 46,
   "after_bytes": 46,
@@ -21,7 +21,7 @@
   "truncated_bytes": 0,
   "sources": {
     "stock": "work/live/out/parts/nflasha15.bin (ext2 /share/app/string_simplifiedchinese_func_j.uxc)",
-    "candidate": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/uxc/string_simplifiedchinese_func_j.uxc",
+    "candidate": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/uxc/string_simplifiedchinese_func_j.uxc",
     "derivation": "exact maximal diff runs (gap=0) "
   },
   "windows": [

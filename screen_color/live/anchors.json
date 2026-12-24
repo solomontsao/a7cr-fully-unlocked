@@ -640,8 +640,8 @@
       "file": "0xb274e0",
       "size": 1044,
       "end_va": "0xc2f8f4",
-      "sha256_neutral": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf",
-      "sha256_demo": "788f833dce6c89b838c1b2c6c4a1eed96cba3d8e5ad04f388ad8a9966f7de600"
+      "sha256_neutral": "f7b7d7e5be69a1bf6a7321e369020d1dab946901cfeb4569cecb00554a70b7ef",
+      "sha256_demo": "49dcf691bc0f82ff14afa31a12287daf3d6a6e7831aacc2ce8d230d96106d864"
     },
     "live_state": {
       "va": "0x10c800",
@@ -715,12 +715,12 @@
   ],
   "round7_policy": {
     "round": 7,
-    "variant": "V2-B",
+    "variant": "V3",
     "gain_order": "RGB",
     "matrix2": "disabled (through=1, identity, no FLAG_MAT2)",
-    "profile_table": "V2-B 16-step tint-only ladder (task-73 / R7-W): 0 = BOOT_DEFAULT, 1-7 green G+3.5..G+0.5, 8 = absolute {} stock pass-through, 9-15 magenta M+0.5..M+3.5",
+    "profile_table": "V3 16-step tint-only ladder (owner mapping 2026-12-24): 0 = absolute {} stock pass-through, 1-7 green G+6..G+0.5, 8 = BOOT_DEFAULT firmware default, 9-15 magenta M+0.5..M+6",
     "boot_profile_raw": 7,
     "default_display": 8,
-    "note": "round2 anchor values are unchanged; live_code lookup tables/code sha follow round7 V2-B (tint ladder, BOOT_PROFILE_RAW=7)"
+    "note": "round2 anchor values are unchanged; live_code lookup tables/code sha follow round7 V3 (tint ladder, BOOT_PROFILE_RAW=7)"
   }
 }

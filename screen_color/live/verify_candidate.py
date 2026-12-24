@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Verify a round7 V2-B A7CR CP live-menu candidate against its manifest (offline).
+"""Verify a round7 V3 A7CR CP live-menu candidate against its manifest (offline).
 
     python3 verify_candidate.py --dir out/studio211
     python3 verify_candidate.py --dir out/golden201 --rebuild
 
 Checks: input sha256, region replay == candidate (sha256 + bytes), every region
 old bytes present in input, module revert == input, inspect consistency, the
-V2-B tint-ladder profile table (16 rows, through=1, no Matrix2, display 0 =
-BOOT_DEFAULT, display 8 = stock pass-through, 1..7 green / 9..15 magenta), the
-relabelled UXC files (sha256, size, inverse == stock, labels), the default
-state (0 -> color_idx 7 -> display 8), and --rebuild re-runs build_candidate
-for the same config into a temp dir and requires the same candidate + UXC sha256.
+V3 tint-ladder profile table (16 rows, through=1, no Matrix2, display 0 =
+absolute stock pass-through, display 8 = BOOT_DEFAULT firmware default, 1..7
+green G+6..G+0.5 / 9..15 magenta M+0.5..M+6), the relabelled UXC files
+(sha256, size, inverse == stock, labels), the default state (0 -> color_idx 7
+-> display 8 = firmware default), and --rebuild re-runs build_candidate for the
+same config into a temp dir and requires the same candidate + UXC sha256.
 """
 from __future__ import annotations
 
@@ -48,6 +49,12 @@ def verify(dir_path: Path, rebuild: bool = False) -> list[tuple[str, bool, str]]
 
     check('manifest round / schema', man.get('round') == 7 and man.get('schema') == 'a7cr-screencolor-port/cp-live-candidate/2')
     check('round7 policy gain order RGB', man.get('round7_policy', {}).get('gain_order') == 'RGB')
+    check('round7 policy is V3 (display 0 = stock, display 8 = BOOT_DEFAULT, default 8)',
+          man.get('round7_policy', {}).get('variant') == 'V3'
+          and man.get('round7_policy', {}).get('default_display') == 8
+          and man.get('round7_policy', {}).get('boot_profile_raw') == 7
+          and man.get('round7_policy', {}).get('profile0', {}).get('cfg') == {}
+          and man.get('round7_policy', {}).get('profile8', {}).get('cfg') == 'BOOT_DEFAULT')
     check('input sha256', sha256(stock) == man['input']['sha256'] == spec['sha256'], man['input']['sha256'])
     check('candidate size', len(cand) == man['output']['size'], str(len(cand)))
     check('candidate sha256', sha256(cand) == man['output']['sha256'], sha256(cand))
@@ -56,6 +63,8 @@ def verify(dir_path: Path, rebuild: bool = False) -> list[tuple[str, bool, str]]
           sha256(cand) != spec['previous_live_candidate_sha256'])
     check('candidate differs from initial round7 candidate (sign-swapped table)',
           sha256(cand) != spec['initial_round7_candidate_sha256'])
+    check('candidate differs from previous V2-B candidate',
+          sha256(cand) != spec['previous_v2b_candidate_sha256'])
 
     replay = bytearray(stock)
     regions_ok = True
@@ -80,8 +89,11 @@ def verify(dir_path: Path, rebuild: bool = False) -> list[tuple[str, bool, str]]
           info.get('mat2_en') is False and not (info['flags'] & sc.FLAG_MAT2))
     check('inspect Matrix2 identity', info is not None and tuple(info['matrix2_q8']) == sc.IDENTITY_Q8)
     check('inspect decoded gain key is gain_rgb_q7', info is not None and 'gain_rgb_q7' in info)
-    check('state boot default (temp 4 / color 7 -> display 8 = stock, dirty 0)',
+    check('state boot default (temp 4 / color 7 -> display 8 = firmware default, dirty 0)',
           (info['state']['temp_idx'], info['state']['color_idx'], info['state']['display'], info['state']['dirty']) == (4, 7, 8, 0))
+    check('state display 8 label is Firmware Default / 固件默认',
+          info['state']['profile_label_en'] == 'Firmware Default'
+          and info['state']['profile_label_zh'] == '固件默认')
     check('revert == input', m.patch_cp_live(cand, enabled=False) == stock)
     check('live code size constant', m.LIVE_CODE_BYTES == man['layout']['live_code']['size'])
     check('live code sha256', sha256(cand[m.LIVE_CODE_FILE:m.LIVE_CODE_FILE + m.LIVE_CODE_BYTES]) == man['layout']['live_code']['sha256'])
@@ -93,7 +105,7 @@ def verify(dir_path: Path, rebuild: bool = False) -> list[tuple[str, bool, str]]
     outside = [i for i in range(len(stock)) if stock[i] != cand[i] and not declared[i]]
     check('no changed byte outside declared regions', not outside, str(outside[:4]))
 
-    # ---- V2-B 16-step tint ladder -------------------------------------------
+    # ---- V3 16-step tint ladder ---------------------------------------------
     prof = man.get('profile_table', [])
     rows = man.get('profile_rows', [])
     check('profile table has 16 rows', len(prof) == 16 and [r['display'] for r in prof] == list(range(16)))
@@ -106,24 +118,24 @@ def verify(dir_path: Path, rebuild: bool = False) -> list[tuple[str, bool, str]]
                                   and int(r['live_flags'], 16) & 0x01 == 1
                                   and int(r['live_flags'], 16) & 0xF0 == 0xB0
                                   for r in rows))
-    check('display 0 is BOOT_DEFAULT (firmware preset)',
-          prof[0]['cfg'] == 'BOOT_DEFAULT' and not prof[0]['absolute']
+    check('display 0 is absolute stock pass-through ({})',
+          prof[0]['cfg'] == {} and prof[0]['absolute'] is True
           and rows[0]['gain_rgb_q7'] == [128, 128, 128] and not rows[0]['gain_en'] and not rows[0]['gamma_en'])
-    check('display 8 is absolute stock pass-through ({})',
-          prof[8]['cfg'] == {} and prof[8]['absolute'] is True
+    check('display 8 is BOOT_DEFAULT (firmware default)',
+          prof[8]['cfg'] == 'BOOT_DEFAULT' and not prof[8]['absolute']
           and rows[8]['gain_rgb_q7'] == [128, 128, 128]
           and not rows[8]['gain_en'] and not rows[8]['gamma_en'])
-    check('1..7 = tint_gm -3.5..-0.5 (green G+3.5..G+0.5)',
-          [r['cfg'] for r in prof[1:8]] == [{'tint_gm': v} for v in (-3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5)])
-    check('9..15 = tint_gm +0.5..+3.5 (magenta M+0.5..M+3.5)',
-          [r['cfg'] for r in prof[9:16]] == [{'tint_gm': v} for v in (0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5)])
-    green_ladder = [[122, 128, 123], [123, 128, 123], [123, 128, 124], [124, 128, 125],
-                    [125, 128, 126], [126, 128, 126], [127, 128, 127]]
-    magenta_ladder = [[128, 127, 128], [128, 126, 128], [128, 125, 128], [128, 124, 128],
-                      [128, 124, 127], [128, 123, 127], [128, 122, 127]]
-    check('green ladder 1..7 gains at neutral boot (R 128->122, G 128, B 123->127)',
+    check('1..7 = tint_gm -6..-0.5 (green G+6..G+0.5)',
+          [r['cfg'] for r in prof[1:8]] == [{'tint_gm': v} for v in (-6.0, -5.0, -4.0, -3.0, -2.0, -1.0, -0.5)])
+    check('9..15 = tint_gm +0.5..+6 (magenta M+0.5..M+6)',
+          [r['cfg'] for r in prof[9:16]] == [{'tint_gm': v} for v in (0.5, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)])
+    green_ladder = [[117, 128, 119], [119, 128, 120], [121, 128, 122], [123, 128, 123],
+                    [124, 128, 125], [126, 128, 126], [127, 128, 127]]
+    magenta_ladder = [[128, 127, 128], [128, 126, 128], [128, 124, 128], [128, 123, 127],
+                      [128, 121, 127], [128, 119, 127], [128, 118, 127]]
+    check('green ladder 1..7 gains at neutral boot (R 128->117, G 128, B 119->127)',
           [r['gain_rgb_q7'] for r in rows[1:8]] == green_ladder)
-    check('magenta ladder 9..15 gains at neutral boot (R 128, G 128->122, B 127->128)',
+    check('magenta ladder 9..15 gains at neutral boot (R 128, G 128->118, B 127->128)',
           [r['gain_rgb_q7'] for r in rows[9:16]] == magenta_ladder)
     check('all 16 profile rows gamma 0 / no gamma_en; gain_en only on tint rows',
           all(r['gamma_poly_q10'] == [0, 0, 0] for r in rows) and all(not r['gamma_en'] for r in rows)
@@ -156,12 +168,12 @@ def verify(dir_path: Path, rebuild: bool = False) -> list[tuple[str, bool, str]]
         else:
             uxc_inverse_ok = False
             uxc_labels_ok = False
-    check('UXC files match manifest sha256/size + differ from V2-A', uxc_ok)
+    check('UXC files match manifest sha256/size + differ from V2-B', uxc_ok)
     check('UXC inverse == stock bytes', uxc_inverse_ok)
-    check('UXC labels match V2-B labels (no saturation/gamma text)', uxc_labels_ok)
-    check('UXC en/zh sha are the V2-B values',
-          {f['name']: f['sha256'] for f in uxc_files} == {'string_english_func_j.uxc': 'c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd',
-                                                           'string_simplifiedchinese_func_j.uxc': '611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925'})
+    check('UXC labels match V3 labels (no saturation/gamma text)', uxc_labels_ok)
+    check('UXC en/zh sha are the V3 values',
+          {f['name']: f['sha256'] for f in uxc_files} == {'string_english_func_j.uxc': 'fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d',
+                                                           'string_simplifiedchinese_func_j.uxc': '39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f'})
     check('appFw candidate sha recorded unchanged', man.get('appFw', {}).get('changed') is False and
           man.get('appFw', {}).get('candidate_sha256') == spec['appfw_candidate_sha256'])
 

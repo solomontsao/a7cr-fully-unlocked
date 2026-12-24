@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """build_cp_only.py — derive the CP-only windows + candidate index from the
-round7 V2-B live candidate, and write the offline evidence.
+round7 V3 live candidate, and write the offline evidence.
 
 Inputs (read-only):
   stock      work/screencolor-port/cp/cpapp-b.bin            sha 7ae3e710…
-  candidate  round7/v2b/live/out/studio211/cpapp-menu.bin        sha 5822a911…
-  manifest   round7/v2b/live/out/studio211/candidate-manifest.json
+  candidate  round7/v3/live/out/studio211/cpapp-menu.bin        sha 7e6b3763…
+  manifest   round7/v3/live/out/studio211/candidate-manifest.json
 
-Outputs (work/screencolor-port/round7/v2b/cp-driver/ only):
-  candidates/live_cp_v2b/windows.json   (a7cr-cponly-windows/v1; 157 diff runs
+Outputs (work/screencolor-port/round7/v3/cp-driver/ only):
+  candidates/live_cp_v3/windows.json   (a7cr-cponly-windows/v1; 157 diff runs
                                          / 792 B coalesced to 10 request windows
                                          / 1241 B)
   candidate_index.json                 (a7cr-cponly-candidate-index/v1)
@@ -121,7 +121,7 @@ def main() -> int:
     if wn["window_count"] != D.EXPECTED_WINDOW_COUNT or wn["window_bytes"] != D.EXPECTED_WINDOW_BYTES:
         raise SystemExit("window counts mismatch")
 
-    cdir = HERE / "candidates" / "live_cp_v2b"
+    cdir = HERE / "candidates" / "live_cp_v3"
     cdir.mkdir(parents=True, exist_ok=True)
     wpath = cdir / "windows.json"
     wpath.write_text(json.dumps(wn, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -133,8 +133,8 @@ def main() -> int:
         "_meta": {
             "schema": D.INDEX_SCHEMA,
             "generated_utc": utcnow(),
-            "round": "round7-R7W-v2b",
-            "purpose": "CP-only apply driver candidate index (single candidate: live_cp_v2b = V2-B)",
+            "round": "round7-R7V3-v3",
+            "purpose": "CP-only apply driver candidate index (single candidate: live_cp_v3 = V3)",
             "candidate_count": 1,
             "stock": {
                 "path": D._rel(D.DEFAULT_STOCK),
@@ -154,15 +154,16 @@ def main() -> int:
             "gates": {
                 "g3": "PASS 2026-12-23 (round7/g3/RESULT.md)",
                 "g2": "paper-only (D3=B written acceptance; NOT PASSED)",
-                "g4": "V2-B rebuild (R7-W) — real-device run pending (see round7/v2b/RUNBOOK.md)",
+                "g4": "V3 rebuild (R7-V3) — real-device run pending (see round7/v3/RUNBOOK.md)",
                 "cp_only_scope": "cpapp live only; NO AP / appFw / UXC",
             },
         },
         D.EXPECTED_CANDIDATE_NAME: {
             "name": D.EXPECTED_CANDIDATE_NAME,
-            "role": "round7 V2-B CP live-menu candidate: 16-step tint-only ladder (0 preset / 8 stock / "
-                    "1-7 green / 9-15 magenta), gain order RGB, Matrix2 off (through=1), neutral "
-                    "boot cfg (state==0 -> display 8 stock pass-through)",
+            "role": "round7 V3 CP live-menu candidate: 16-step tint ladder (0 Stock Neutral "
+                    "pass-through / 8 Firmware Default BOOT_DEFAULT / 1-7 green G+6..G+0.5 / "
+                    "9-15 magenta M+0.5..M+6), gain order RGB, Matrix2 off (through=1), neutral "
+                    "boot cfg (state==0 -> color_idx 7 -> display 8 Firmware Default, stock-like)",
             "sha256": cand_sha,
             "size": len(cand),
             "path": D._rel(D.DEFAULT_CANDIDATE),
@@ -190,12 +191,12 @@ def main() -> int:
                 "gain_en": False,
                 "gamma_en": False,
                 "state": info_live["state"],
-                "expected_observation": "stock-like (state==0 -> boot display 8 / temp 4)",
+                "expected_observation": "stock-like (state==0 -> temp 4 / color_idx 7 / display 8 Firmware Default; default boot is neutral)",
             },
             "revert_equals_stock": True,
             "state_file_zero": True,
             "manifest_agrees": True,
-            "source": "round7/v2b/live/out/studio211/cpapp-menu.bin (built by round7/v2b/live/build_candidate.py)",
+            "source": "round7/v3/live/out/studio211/cpapp-menu.bin (built by round7/v3/live/build_candidate.py)",
         },
     }
     idx_path = HERE / "candidate_index.json"

@@ -9,7 +9,7 @@ Four parts:
   A. synthetic 4 KiB file: sparse edit, rollback, zero-change, verify-only,
      before-sha / window-before / after-sha / readback / pwrite / fsync faults,
      euid, bad target/magic/fnv, overlap, uncovered growth, zero-change violation
-  B. real UXC EN + ZH (V2-B: 158,100 -> 158,964 / 138,300 -> 139,180): variable-length
+  B. real UXC EN + ZH (V3: 158,100 -> 158,972 / 138,300 -> 139,172): variable-length
      install -> rollback, zero-change, grow rollback on pwrite/fsync/ftruncate/
      readback faults
   C. real Studio 2.11 appFw (99,960,744 B): zero-change -> install -> rollback

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify_roundtrip.py — explicit apply/rollback replay for round7/v2b/stage2.
+"""verify_roundtrip.py — explicit apply/rollback replay for round7/v3/stage2.
 
 Reads stage2_manifest.json + windows/*.json and replays every window set on the
 real stock/candidate bytes (no camera, no root):
@@ -10,8 +10,8 @@ real stock/candidate bytes (no camera, no root):
     apply(candidate, reverse(install)) == stock
 
 Also asserts the manifest shas/sizes match the files and that the UXC tail
-numbers are the V2-B ones (EN 158,100 -> 158,964, tail 864 @ 158,100;
-ZH 138,300 -> 139,180, tail 880 @ 138,300) while appFw stays 14 windows / 255 B.
+numbers are the V3 ones (EN 158,100 -> 158,972, tail 872 @ 158,100;
+ZH 138,300 -> 139,172, tail 872 @ 138,300) while appFw stays 14 windows / 255 B.
 
 Writes evidence/roundtrip.txt.  Exit 0 only if every check passes.
 """
@@ -62,7 +62,7 @@ def main() -> int:
         else:
             passed += 1
 
-    lines.append("== round7/v2b/stage2 apply/rollback round-trip (offline) ==")
+    lines.append("== round7/v3/stage2 apply/rollback round-trip (offline) ==")
     for variant in ("studio211", "golden201"):
         v = m["variants"][variant]["targets"]
         roots: dict[str, dict[str, bytes]] = {}
@@ -124,8 +124,8 @@ def main() -> int:
                    f"{docs['install']['window_count']} windows / "
                    f"{docs['install']['changed_bytes']} B")
             else:
-                exp_tail = 864 if t == "uxc_en" else 880
-                ck(f"{variant}/{t} V2-B geometry: 3 windows, 46 edit B, "
+                exp_tail = 872 if t == "uxc_en" else 872
+                ck(f"{variant}/{t} V3 geometry: 3 windows, 46 edit B, "
                    f"{exp_tail} B append @ {len(s)}",
                    docs["install"]["window_count"] == 3
                    and docs["install"]["changed_bytes"] == 46

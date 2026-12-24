@@ -1,11 +1,11 @@
-[cponly] PASS windows_valid: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/candidates/live_cp_v2b/windows.json: 10 windows / 1241 B (diff 157 runs / 792 B)
+[cponly] PASS windows_valid: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/candidates/live_cp_v3/windows.json: 10 windows / 1241 B (diff 157 runs / 792 B)
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS apply:request_magic_version: version=1
 [cponly] PASS apply:request_mode_write: mode=1 (want 1)
 [cponly] PASS apply:request_flags_zero: flags=0 (want 0; G1_FLAG_ZERO_CHANGE must be clear)
@@ -13,8 +13,8 @@
 [cponly] PASS apply:request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS apply:request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS apply:request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS apply:request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS apply:request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS apply:request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS apply:request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS apply:request_windows_exact: 10 windows: before=stock after=candidate
 [cponly] PASS apply:request_size: 2770 B = 128 + 10*16 + 2*1241
 [cponly] PASS rollback:request_magic_version: version=1
@@ -23,9 +23,9 @@
 [cponly] PASS rollback:request_file_size: file_size=18085024
 [cponly] PASS rollback:request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS rollback:request_total_bytes: total=1241 (windows JSON 1241)
-[cponly] PASS rollback:request_expected_before_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS rollback:request_expected_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS rollback:request_expected_after_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS rollback:request_expected_shas_differ: before=5822a911677a986d… after=7ae3e7105cd6c641…
+[cponly] PASS rollback:request_expected_shas_differ: before=7e6b37639f009c44… after=7ae3e7105cd6c641…
 [cponly] PASS rollback:request_windows_exact: 10 windows: before=candidate after=stock
 [cponly] PASS rollback:request_size: 2770 B = 128 + 10*16 + 2*1241
-[cponly] check: PASS — candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b windows=10 bytes=1241 diff_runs=157 diff_bytes=792 (no camera I/O)
+[cponly] check: PASS — candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 windows=10 bytes=1241 diff_runs=157 diff_bytes=792 (no camera I/O)

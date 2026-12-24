@@ -12,13 +12,18 @@
   "demo": true,
   "verified": true
  },
+ "stock_pass_through": {
+  "neutral": true,
+  "demo": true,
+  "verified": true
+ },
  "state_zero": {
   "temp_idx": 4,
   "color_idx": 7,
   "display": 8,
   "dirty": 0,
-  "profile_label_en": "Stock Neutral",
-  "profile_label_zh": "原厂直通"
+  "profile_label_en": "Firmware Default",
+  "profile_label_zh": "固件默认"
  },
  "temp_direction": {
   "neutral": {
@@ -77,6 +82,18 @@
    ],
    "temp0_warm_B_down": true,
    "temp6_cool_R_down": true
+  }
+ },
+ "vs_v2b": {
+  "studio211": {
+   "diff_bytes": 16,
+   "live_code_diff_bytes": 16,
+   "profile_table_diff_bytes": 16
+  },
+  "golden201": {
+   "diff_bytes": 16,
+   "live_code_diff_bytes": 16,
+   "profile_table_diff_bytes": 16
   }
  }
 }

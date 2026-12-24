@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run_tests.py — one-shot offline test runner for round7/v2b/stage2 (V2-B).
+"""run_tests.py — one-shot offline test runner for round7/v3/stage2 (V3).
 
 No root, no camera, no /dev, no USB.  Runs:
   1. syntax check of driver / abi / mock / probe tests
@@ -117,7 +117,7 @@ def main() -> int:
 
     passed = sum(1 for _n, ok in results if ok)
     summary = "\n".join([
-        "== round7/v2b/stage2 run_tests ==",
+        "== round7/v3/stage2 run_tests ==",
         *[f"{'PASS' if ok else 'FAIL'}  {name}" for name, ok in results],
         "",
         f"steps: {passed}/{len(results)} PASS",

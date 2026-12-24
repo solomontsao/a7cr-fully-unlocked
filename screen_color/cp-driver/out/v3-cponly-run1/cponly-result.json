@@ -1,0 +1,291 @@
+{
+  "schema": "a7cr-cponly-result/v1",
+  "generated_utc": "2026-12-24T02:36:32Z",
+  "verdict": "PASS",
+  "stop_reason": "OK",
+  "exit_code": 0,
+  "final_state": "candidate",
+  "candidate": {
+    "name": "live_cp_v3",
+    "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+    "size": 18085024,
+    "path": "work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin",
+    "config": null,
+    "normalized": null,
+    "indexed": true,
+    "decoded": {
+      "name": "live_cp_v3",
+      "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "size": 18085024,
+      "diff_run_count": 157,
+      "changed_bytes_total": 792,
+      "state_file_zero": true,
+      "revert_equals_stock": true,
+      "inspect": {
+        "in_camera_menu": true,
+        "gain_rgb_q7": [
+          128,
+          128,
+          128
+        ],
+        "flags": 161,
+        "gain_en": false,
+        "gamma_en": false,
+        "mat2_en": false,
+        "through_en": true,
+        "gamma_poly_q10": [
+          0,
+          0,
+          0
+        ],
+        "matrix2_q8": [
+          256,
+          0,
+          0,
+          0,
+          256,
+          0,
+          0,
+          0,
+          256
+        ],
+        "live_code_va": 12776672,
+        "live_code_file": 11695328,
+        "live_state_va": 1099776,
+        "live_state_file": 18432,
+        "live_code_present": true,
+        "cave_va": 12776416,
+        "hooks": [
+          "0x5596e2",
+          "0xbe175a",
+          "0xbe1808",
+          "0xbe1e60",
+          "0x5595a8",
+          "0x1c45ea",
+          "0xbe26fa"
+        ],
+        "state": {
+          "temp_byte": 0,
+          "temp_idx_raw": 4,
+          "temp_idx": 4,
+          "temp_ab": 0.0,
+          "temp_label_en": "Standard (0)",
+          "temp_label_zh": "标准 (0)",
+          "color_byte": 0,
+          "color_idx": 7,
+          "display": 8,
+          "profile_label_en": "Firmware Default",
+          "profile_label_zh": "固件默认",
+          "dirty": 0,
+          "dirty_name": "clean"
+        }
+      },
+      "manifest": {
+        "path": "work/screencolor-port/round7/v3/live/out/studio211/candidate-manifest.json",
+        "problems": [],
+        "manifest_agrees": true
+      },
+      "policy_ok": true
+    }
+  },
+  "candidate_name": "live_cp_v3",
+  "candidate_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+  "stock_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+  "window_count": 10,
+  "window_bytes": 1241,
+  "step_status": {
+    "write": "PASS",
+    "wbi_drop": "PASS",
+    "verify": "PASS",
+    "rollback": null,
+    "rollback_wbi_drop": null,
+    "rollback_verify": null
+  },
+  "step_stop_reasons": {
+    "write": "OK",
+    "wbi_drop": "OK",
+    "verify": "OK",
+    "rollback": null,
+    "rollback_wbi_drop": null,
+    "rollback_verify": null
+  },
+  "expected_state_on_verify": "candidate",
+  "verified_state": "candidate",
+  "before_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+  "after_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+  "expected_before_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+  "expected_after_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+  "writes": 10,
+  "readback_windows_ok": 10,
+  "readback_bytes": 1241,
+  "rollback_status": 0,
+  "file_size": 18085024,
+  "inode": 74,
+  "wbi_drop": {
+    "magic": "A7WBR001",
+    "version": 1,
+    "mode": 1,
+    "status": 0,
+    "cleanup": 0,
+    "euid": 0,
+    "pid": 518,
+    "drop_write": 1,
+    "drop_close": 0,
+    "mode_write": 1,
+    "mode_close": 0,
+    "log_status": 0,
+    "before_mode": "2\n",
+    "after_mode": "0\n",
+    "before_dev": "*wbi4\n",
+    "after_dev": "*wbi4\n",
+    "fresh_drop_log": 1,
+    "reserved": 0,
+    "ok": true,
+    "image_mode_before": "2\n",
+    "image_mode_after": "0\n",
+    "image_dev": "*wbi4\n"
+  },
+  "rollback": null,
+  "rollback_wbi_drop": null,
+  "readback": {
+    "in_session": {
+      "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "size": 18085024,
+      "expected_state": "candidate",
+      "expected_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "expected_size": 18085024,
+      "equal_expected": true,
+      "equal_stock": false,
+      "equals_candidate": true,
+      "window_count": 10,
+      "window_bytes": 1241,
+      "window_expect_field": "after_hex",
+      "window_mismatches": [],
+      "windows_all_equal_expected": true,
+      "windows_fetched": 3,
+      "bytes_fetched": 25165824,
+      "source_calls": 3,
+      "source_bytes": 25165824,
+      "seconds": 5.08,
+      "fat_meta": {
+        "fs": "vfat/fat",
+        "fs_path": "/cpapp-b.bin",
+        "size": 18085024,
+        "mtime": 315504000
+      }
+    },
+    "post_coldboot": {
+      "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "size": 18085024,
+      "expected_state": "candidate",
+      "expected_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "expected_size": 18085024,
+      "equal_expected": true,
+      "equal_stock": false,
+      "equals_candidate": true,
+      "window_count": 10,
+      "window_bytes": 1241,
+      "window_expect_field": "after_hex",
+      "window_mismatches": [],
+      "windows_all_equal_expected": true,
+      "windows_fetched": 3,
+      "bytes_fetched": 25165824,
+      "source_calls": 3,
+      "source_bytes": 25165824,
+      "seconds": 4.89,
+      "fat_meta": {
+        "fs": "vfat/fat",
+        "fs_path": "/cpapp-b.bin",
+        "size": 18085024,
+        "mtime": 315504000
+      }
+    },
+    "rollback_in_session": null,
+    "rollback_post_coldboot": null
+  },
+  "checks": [
+    {
+      "step": "write",
+      "status": "PASS",
+      "stop_reason": "OK"
+    },
+    {
+      "step": "wbi_drop",
+      "status": "PASS",
+      "stop_reason": "OK"
+    },
+    {
+      "step": "verify",
+      "status": "PASS",
+      "stop_reason": "OK"
+    },
+    {
+      "step": "rollback",
+      "status": null,
+      "stop_reason": null
+    },
+    {
+      "step": "rollback_wbi_drop",
+      "status": null,
+      "stop_reason": null
+    },
+    {
+      "step": "rollback_verify",
+      "status": null,
+      "stop_reason": null
+    }
+  ],
+  "artifacts": {
+    "write": "cponly-write.json",
+    "wbi_drop": "cponly-wbi-drop.json",
+    "verify": "cponly-verify.json",
+    "rollback": null,
+    "rollback_wbi_drop": null,
+    "rollback_verify": null
+  },
+  "diff_run_count": 157,
+  "diff_bytes": 792,
+  "facts": {
+    "round": "round7-R7V3-v3",
+    "suite": "round7-cponly",
+    "candidate": "live_cp_v3",
+    "candidate_policy_ok": true,
+    "cp_only": true,
+    "ap_side_included": false,
+    "appfw_uxc_touched": false,
+    "live_state_file_zero_required": true,
+    "live_state_va": "0x10C800",
+    "live_state_file": "0x4800",
+    "boot_state": {
+      "temp_idx": 4,
+      "color_idx": 7,
+      "display": 8,
+      "dirty": 0
+    },
+    "boot_cfg": {
+      "flags": 161,
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gamma_poly_q10": [
+        0,
+        0,
+        0
+      ],
+      "matrix2": "identity",
+      "through_en": true,
+      "mat2_en": false
+    },
+    "g3_state_write": "PASS (2026-12-23, round7/g3/RESULT.md)",
+    "g2": "paper-only (D3=B)",
+    "g4": "NOT PASSED",
+    "flags": 0,
+    "zero_change": false,
+    "wbi_drop_required_for_pass": true,
+    "cold_boot_verify_required_for_pass": true,
+    "window_derivation": "157 exact stock<->candidate diff runs (792 B) coalesced per allowed region under G1_MAX_WINDOW_LEN=1024 -> 10 request windows / 1241 B (derived, not assumed)",
+    "note": "PASS = write + wbi_drop + post-cold-boot verify all PASS; ROLLED_BACK = rollback + rollback_wbi_drop + post-cold-boot verify(stock) all PASS. A PASS is only the byte write/readback; the visual observation (screen must stay stock-like) is a user observation in REPORT.md. CP-only does NOT include AP/appFw/UXC."
+  }
+}

@@ -7,19 +7,25 @@
     "repo": "QAQLeonard/a7c2-tools",
     "pr": 123,
     "head": "3a9b6f9569ddaac17707aec5c056b212c0b30977",
-    "port": "A7CR CP live engine (round7/v2b/live/a7cr_live_cp.py) — round7 V2-B"
+    "port": "A7CR CP live engine (round7/v3/live/a7cr_live_cp.py) — round7 V3"
   },
   "round7_policy": {
-    "table": "V2-B 16-step tint-only ladder (task-73 / R7-W)",
+    "variant": "V3",
+    "table": "V3 16-step tint-only ladder (owner mapping 2026-12-24)",
     "gain_order": "RGB",
     "matrix2": "disabled (through=1, identity, no FLAG_MAT2)",
-    "tint_ladder": "display 0 = BOOT_DEFAULT; 1..7 = tint_gm -3.5..-0.5 (green G+3.5..G+0.5); 8 = absolute {} (stock pass-through); 9..15 = tint_gm +0.5..+3.5 (magenta M+0.5..M+3.5)",
+    "tint_ladder": "display 0 = absolute {} (stock pass-through); 1..7 = tint_gm -6..-0.5 (green G+6..G+0.5); 8 = BOOT_DEFAULT (firmware default); 9..15 = tint_gm +0.5..+6 (magenta M+0.5..M+6)",
     "boot_profile_raw": 7,
     "default_display": 8,
-    "profile8": {
-      "display": 8,
+    "profile0": {
+      "display": 0,
       "cfg": {},
       "expected": "stock neutral pass-through"
+    },
+    "profile8": {
+      "display": 8,
+      "cfg": "BOOT_DEFAULT",
+      "expected": "firmware default (= installed boot preset)"
     },
     "decisions": [
       "D1=A: Matrix2 permanently disabled",
@@ -27,9 +33,9 @@
     ]
   },
   "generator": {
-    "script": "round7/v2b/live/build_candidate.py",
+    "script": "round7/v3/live/build_candidate.py",
     "module_sha256": {
-      "a7cr_live_cp.py": "f55973d7ea4936591cc214a2089756648f7105e588bd91ab064ca11402c64032",
+      "a7cr_live_cp.py": "513cf6b2c9cd475fb37eafc181e21663fe9cad87337a2a79b48631c61ea2d9c7",
       "a7cr_sc_common.py": "0921e9b0ec3cf04c4dd7fe87f6b3c2f5076b210c10431340fc32a3e5eebf44dd"
     }
   },
@@ -44,12 +50,13 @@
   "output": {
     "file": "cpapp-menu.bin",
     "size": 18085024,
-    "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+    "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
     "old_base_candidate_sha256": "7646342490a9a33b119452196cbc1fd33eef61d7da6a8b1119d79b693143f174",
     "old_head_candidate_sha256": "03ca086cbf5b59a8be20faaa8a3fcd6da4c5dc7a4d212b6dc504537f810c67d5",
     "previous_round2_candidate_sha256": "468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e",
     "initial_round7_candidate_sha256": "ecc968bf839ef8160fc1ccfc9224a7dd1aee87841640727d26ea5e119a9263f7",
-    "previous_v2a_candidate_sha256": "319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe"
+    "previous_v2a_candidate_sha256": "319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe",
+    "previous_v2b_candidate_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
   },
   "layout": {
     "base_va": "0x108000",
@@ -66,7 +73,7 @@
       "file": "0xb274e0",
       "size": 1044,
       "end_va": "0xc2f8f4",
-      "sha256": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf"
+      "sha256": "f7b7d7e5be69a1bf6a7321e369020d1dab946901cfeb4569cecb00554a70b7ef"
     },
     "live_state": {
       "va": "0x10c800",
@@ -199,9 +206,9 @@
       "va": 12776672,
       "length": 1044,
       "orig_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "patched_hex": "70b54cf60004c0f210040646a17901f00f0181f008011c2251430ff238204118304600228b58835004321c2afad1617981f00401062988bf06210ff2fc1505eb81050026815daa5d51434031c9112029b8bf2021f029c8bff02181550136032ef0d170bd10b5017a01292ed1417a0a090a2a01d00b2a28d14cf60004c0f2100401f00f030a2a07d1062b88bf062383f004036279637103e083f00703a279a3719a420dd00120e07149f69c61c0f226210968012904d14bf6f021c0f229210860002501981230019010bdbde810404ef2996cc0f21c0c6047002b04d04ef6712cc0f2bc0c604737b588b000234ef6712cc0f2bc0ce0476846fff782ff034608ac002554f8250001785a5d51434031a1f3c81101700135032df3d14df2b851c0f2a7110968022906d29df8030047f2493cc0f2be0ce04708b037bd00bf002c04d046f6b14cc0f2be0c6047f3b589b04cf60006c0f21006f3790193002b01d00023f37102a8fff74cff06460998a0f228149325218840f20042914215da521ab6f908305343b6f9067007eba3235343b6f9047007eba323514389125943238803eba12181f30a0121800234013de1d10a3609981022b15a8152023afbd509980a9946f6b14cc0f2be0ce047019b002b17d06846411c821c0023fff77eff4df2b853c0f2a7131b68022b0ad29df800009df801109df8022047f2134cc0f2be0ce04709b0bde8f38000bf08b542f62b5cc0f2be0ce0472e60002c0ad14cf60003c0f21003d979012903d10221d9710121296001990231019108bd8076680080796e00807b7400807e7a00808080007a7c800074798000808080b10000000000000001000000000000000100000000000000017a807bb90000000000000001000000000000000100000000000000017b807bb90000000000000001000000000000000100000000000000017b807cb90000000000000001000000000000000100000000000000017c807db90000000000000001000000000000000100000000000000017d807eb90000000000000001000000000000000100000000000000017e807eb90000000000000001000000000000000100000000000000017f807fb9000000000000000100000000000000010000000000000001808080b1000000000000000100000000000000010000000000000001807f80b9000000000000000100000000000000010000000000000001807e80b9000000000000000100000000000000010000000000000001807d80b9000000000000000100000000000000010000000000000001807c80b9000000000000000100000000000000010000000000000001807c7fb9000000000000000100000000000000010000000000000001807b7fb9000000000000000100000000000000010000000000000001807a7fb9000000000000000100000000000000010000000000000001",
+      "patched_hex": "70b54cf60004c0f210040646a17901f00f0181f008011c2251430ff238204118304600228b58835004321c2afad1617981f00401062988bf06210ff2fc1505eb81050026815daa5d51434031c9112029b8bf2021f029c8bff02181550136032ef0d170bd10b5017a01292ed1417a0a090a2a01d00b2a28d14cf60004c0f2100401f00f030a2a07d1062b88bf062383f004036279637103e083f00703a279a3719a420dd00120e07149f69c61c0f226210968012904d14bf6f021c0f229210860002501981230019010bdbde810404ef2996cc0f21c0c6047002b04d04ef6712cc0f2bc0c604737b588b000234ef6712cc0f2bc0ce0476846fff782ff034608ac002554f8250001785a5d51434031a1f3c81101700135032df3d14df2b851c0f2a7110968022906d29df8030047f2493cc0f2be0ce04708b037bd00bf002c04d046f6b14cc0f2be0c6047f3b589b04cf60006c0f21006f3790193002b01d00023f37102a8fff74cff06460998a0f228149325218840f20042914215da521ab6f908305343b6f9067007eba3235343b6f9047007eba323514389125943238803eba12181f30a0121800234013de1d10a3609981022b15a8152023afbd509980a9946f6b14cc0f2be0ce047019b002b17d06846411c821c0023fff77eff4df2b853c0f2a7131b68022b0ad29df800009df801109df8022047f2134cc0f2be0ce04709b0bde8f38000bf08b542f62b5cc0f2be0ce0472e60002c0ad14cf60003c0f21003d979012903d10221d9710121296001990231019108bd8076680080796e00807b7400807e7a00808080007a7c800074798000808080b1000000000000000100000000000000010000000000000001758077b9000000000000000100000000000000010000000000000001778078b900000000000000010000000000000001000000000000000179807ab90000000000000001000000000000000100000000000000017b807bb90000000000000001000000000000000100000000000000017c807db90000000000000001000000000000000100000000000000017e807eb90000000000000001000000000000000100000000000000017f807fb9000000000000000100000000000000010000000000000001808080b1000000000000000100000000000000010000000000000001807f80b9000000000000000100000000000000010000000000000001807e80b9000000000000000100000000000000010000000000000001807c80b9000000000000000100000000000000010000000000000001807b7fb900000000000000010000000000000001000000000000000180797fb900000000000000010000000000000001000000000000000180777fb900000000000000010000000000000001000000000000000180767fb9000000000000000100000000000000010000000000000001",
       "orig_sha256": "86d911c492b42593042265fd0e6f48a2cee1f9090238e1d849420feae106ccdd",
-      "patched_sha256": "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf",
+      "patched_sha256": "f7b7d7e5be69a1bf6a7321e369020d1dab946901cfeb4569cecb00554a70b7ef",
       "changed_bytes": 678
     },
     {
@@ -1059,8 +1066,8 @@
     "color_byte": 0,
     "color_idx": 7,
     "display": 8,
-    "profile_label_en": "Stock Neutral",
-    "profile_label_zh": "原厂直通",
+    "profile_label_en": "Firmware Default",
+    "profile_label_zh": "固件默认",
     "dirty": 0,
     "dirty_name": "clean"
   },
@@ -1068,24 +1075,44 @@
     {
       "display": 0,
       "raw": 15,
-      "name_zh": "固件预设",
-      "name_en": "Firmware Preset",
-      "cfg": "BOOT_DEFAULT",
-      "absolute": false
+      "name_zh": "原厂直通",
+      "name_en": "Stock Neutral",
+      "cfg": {},
+      "absolute": true
     },
     {
       "display": 1,
       "raw": 14,
-      "name_zh": "偏绿 G+3.5",
-      "name_en": "Tint Green G+3.5",
+      "name_zh": "偏绿 G+6",
+      "name_en": "Tint Green G+6",
       "cfg": {
-        "tint_gm": -3.5
+        "tint_gm": -6.0
       },
       "absolute": false
     },
     {
       "display": 2,
       "raw": 13,
+      "name_zh": "偏绿 G+5",
+      "name_en": "Tint Green G+5",
+      "cfg": {
+        "tint_gm": -5.0
+      },
+      "absolute": false
+    },
+    {
+      "display": 3,
+      "raw": 12,
+      "name_zh": "偏绿 G+4",
+      "name_en": "Tint Green G+4",
+      "cfg": {
+        "tint_gm": -4.0
+      },
+      "absolute": false
+    },
+    {
+      "display": 4,
+      "raw": 11,
       "name_zh": "偏绿 G+3",
       "name_en": "Tint Green G+3",
       "cfg": {
@@ -1094,32 +1121,12 @@
       "absolute": false
     },
     {
-      "display": 3,
-      "raw": 12,
-      "name_zh": "偏绿 G+2.5",
-      "name_en": "Tint Green G+2.5",
-      "cfg": {
-        "tint_gm": -2.5
-      },
-      "absolute": false
-    },
-    {
-      "display": 4,
-      "raw": 11,
+      "display": 5,
+      "raw": 10,
       "name_zh": "偏绿 G+2",
       "name_en": "Tint Green G+2",
       "cfg": {
         "tint_gm": -2.0
-      },
-      "absolute": false
-    },
-    {
-      "display": 5,
-      "raw": 10,
-      "name_zh": "偏绿 G+1.5",
-      "name_en": "Tint Green G+1.5",
-      "cfg": {
-        "tint_gm": -1.5
       },
       "absolute": false
     },
@@ -1146,10 +1153,10 @@
     {
       "display": 8,
       "raw": 7,
-      "name_zh": "原厂直通",
-      "name_en": "Stock Neutral",
-      "cfg": {},
-      "absolute": true
+      "name_zh": "固件默认",
+      "name_en": "Firmware Default",
+      "cfg": "BOOT_DEFAULT",
+      "absolute": false
     },
     {
       "display": 9,
@@ -1174,16 +1181,6 @@
     {
       "display": 11,
       "raw": 4,
-      "name_zh": "偏品 M+1.5",
-      "name_en": "Tint Magenta M+1.5",
-      "cfg": {
-        "tint_gm": 1.5
-      },
-      "absolute": false
-    },
-    {
-      "display": 12,
-      "raw": 3,
       "name_zh": "偏品 M+2",
       "name_en": "Tint Magenta M+2",
       "cfg": {
@@ -1192,18 +1189,8 @@
       "absolute": false
     },
     {
-      "display": 13,
-      "raw": 2,
-      "name_zh": "偏品 M+2.5",
-      "name_en": "Tint Magenta M+2.5",
-      "cfg": {
-        "tint_gm": 2.5
-      },
-      "absolute": false
-    },
-    {
-      "display": 14,
-      "raw": 1,
+      "display": 12,
+      "raw": 3,
       "name_zh": "偏品 M+3",
       "name_en": "Tint Magenta M+3",
       "cfg": {
@@ -1212,12 +1199,32 @@
       "absolute": false
     },
     {
+      "display": 13,
+      "raw": 2,
+      "name_zh": "偏品 M+4",
+      "name_en": "Tint Magenta M+4",
+      "cfg": {
+        "tint_gm": 4.0
+      },
+      "absolute": false
+    },
+    {
+      "display": 14,
+      "raw": 1,
+      "name_zh": "偏品 M+5",
+      "name_en": "Tint Magenta M+5",
+      "cfg": {
+        "tint_gm": 5.0
+      },
+      "absolute": false
+    },
+    {
       "display": 15,
       "raw": 0,
-      "name_zh": "偏品 M+3.5",
-      "name_en": "Tint Magenta M+3.5",
+      "name_zh": "偏品 M+6",
+      "name_en": "Tint Magenta M+6",
       "cfg": {
-        "tint_gm": 3.5
+        "tint_gm": 6.0
       },
       "absolute": false
     }
@@ -1248,9 +1255,9 @@
       "flags": "0xa9",
       "live_flags": "0xb9",
       "gain_rgb_q7": [
-        122,
+        117,
         128,
-        123
+        119
       ],
       "gamma_poly_q10": [
         0,
@@ -1268,9 +1275,9 @@
       "flags": "0xa9",
       "live_flags": "0xb9",
       "gain_rgb_q7": [
-        123,
+        119,
         128,
-        123
+        120
       ],
       "gamma_poly_q10": [
         0,
@@ -1288,9 +1295,9 @@
       "flags": "0xa9",
       "live_flags": "0xb9",
       "gain_rgb_q7": [
-        123,
+        121,
         128,
-        124
+        122
       ],
       "gamma_poly_q10": [
         0,
@@ -1308,9 +1315,9 @@
       "flags": "0xa9",
       "live_flags": "0xb9",
       "gain_rgb_q7": [
-        124,
+        123,
         128,
-        125
+        123
       ],
       "gamma_poly_q10": [
         0,
@@ -1328,9 +1335,9 @@
       "flags": "0xa9",
       "live_flags": "0xb9",
       "gain_rgb_q7": [
-        125,
+        124,
         128,
-        126
+        125
       ],
       "gamma_poly_q10": [
         0,
@@ -1449,7 +1456,7 @@
       "live_flags": "0xb9",
       "gain_rgb_q7": [
         128,
-        125,
+        124,
         128
       ],
       "gamma_poly_q10": [
@@ -1469,8 +1476,8 @@
       "live_flags": "0xb9",
       "gain_rgb_q7": [
         128,
-        124,
-        128
+        123,
+        127
       ],
       "gamma_poly_q10": [
         0,
@@ -1489,7 +1496,7 @@
       "live_flags": "0xb9",
       "gain_rgb_q7": [
         128,
-        124,
+        121,
         127
       ],
       "gamma_poly_q10": [
@@ -1509,7 +1516,7 @@
       "live_flags": "0xb9",
       "gain_rgb_q7": [
         128,
-        123,
+        119,
         127
       ],
       "gamma_poly_q10": [
@@ -1529,7 +1536,7 @@
       "live_flags": "0xb9",
       "gain_rgb_q7": [
         128,
-        122,
+        118,
         127
       ],
       "gamma_poly_q10": [
@@ -1550,14 +1557,14 @@
       {
         "name": "string_english_func_j.uxc",
         "file": "uxc/string_english_func_j.uxc",
-        "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
-        "size": 158964,
+        "sha256": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
+        "size": 158972,
         "before_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
         "before_size": 158100,
-        "previous_candidate_sha256": "42e73a39ed3fb1e2ea3d4f05fb1f3be285fe55c713ba63c0067ffc817184c50c",
+        "previous_candidate_sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
         "plan": {
           "before_bytes": 158100,
-          "after_bytes": 158964,
+          "after_bytes": 158972,
           "changes": [
             {
               "id": 33589110,
@@ -1703,14 +1710,14 @@
       {
         "name": "string_simplifiedchinese_func_j.uxc",
         "file": "uxc/string_simplifiedchinese_func_j.uxc",
-        "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
-        "size": 139180,
+        "sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
+        "size": 139172,
         "before_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
         "before_size": 138300,
-        "previous_candidate_sha256": "62942a0f4e6b1424015faaff7e3bd07b9fc8bfa407baab60b4121c642a4dd406",
+        "previous_candidate_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
         "plan": {
           "before_bytes": 138300,
-          "after_bytes": 139180,
+          "after_bytes": 139172,
           "changes": [
             {
               "id": 33589110,
@@ -1734,128 +1741,128 @@
               "id": 33589113,
               "index_offset": 3842,
               "before_pointer": 15662,
-              "after_pointer": 32657
+              "after_pointer": 32658
             },
             {
               "id": 33589114,
               "index_offset": 3844,
               "before_pointer": 15674,
-              "after_pointer": 32663
+              "after_pointer": 32664
             },
             {
               "id": 33589115,
               "index_offset": 3846,
               "before_pointer": 15687,
-              "after_pointer": 32669
+              "after_pointer": 32670
             },
             {
               "id": 33589116,
               "index_offset": 3848,
               "before_pointer": 15699,
-              "after_pointer": 32675
+              "after_pointer": 32676
             },
             {
               "id": 33589117,
               "index_offset": 3850,
               "before_pointer": 15712,
-              "after_pointer": 32681
+              "after_pointer": 32682
             },
             {
               "id": 33589118,
               "index_offset": 3852,
               "before_pointer": 15725,
-              "after_pointer": 32687
+              "after_pointer": 32688
             },
             {
               "id": 33589119,
               "index_offset": 3854,
               "before_pointer": 15733,
-              "after_pointer": 32704
+              "after_pointer": 32705
             },
             {
               "id": 33589120,
               "index_offset": 3856,
               "before_pointer": 15747,
-              "after_pointer": 32715
+              "after_pointer": 32716
             },
             {
               "id": 33589121,
               "index_offset": 3858,
               "before_pointer": 15759,
-              "after_pointer": 32721
+              "after_pointer": 32722
             },
             {
               "id": 33589122,
               "index_offset": 3860,
               "before_pointer": 15772,
-              "after_pointer": 32727
+              "after_pointer": 32728
             },
             {
               "id": 33589123,
               "index_offset": 3862,
               "before_pointer": 15775,
-              "after_pointer": 32731
+              "after_pointer": 32732
             },
             {
               "id": 33589124,
               "index_offset": 3864,
               "before_pointer": 15778,
-              "after_pointer": 32735
+              "after_pointer": 32736
             },
             {
               "id": 33589125,
               "index_offset": 3866,
               "before_pointer": 15781,
-              "after_pointer": 32739
+              "after_pointer": 32740
             },
             {
               "id": 33589126,
               "index_offset": 3868,
               "before_pointer": 15784,
-              "after_pointer": 32743
+              "after_pointer": 32744
             },
             {
               "id": 33589127,
               "index_offset": 3870,
               "before_pointer": 15787,
-              "after_pointer": 32747
+              "after_pointer": 32748
             },
             {
               "id": 33589128,
               "index_offset": 3872,
               "before_pointer": 15790,
-              "after_pointer": 32751
+              "after_pointer": 32752
             },
             {
               "id": 33589129,
               "index_offset": 3874,
               "before_pointer": 15793,
-              "after_pointer": 32755
+              "after_pointer": 32756
             },
             {
               "id": 33589130,
               "index_offset": 3876,
               "before_pointer": 15796,
-              "after_pointer": 32760
+              "after_pointer": 32761
             },
             {
               "id": 33589135,
               "index_offset": 3886,
               "before_pointer": 15872,
-              "after_pointer": 32779
+              "after_pointer": 32780
             },
             {
               "id": 33589136,
               "index_offset": 3888,
               "before_pointer": 15875,
-              "after_pointer": 32785
+              "after_pointer": 32786
             }
           ]
         }
       }
     ],
     "hunk_count": 46,
-    "note": "V2-B UXC texts: 0x02008777 drops gamma wording; 0x02008778 says mode 8 is stock; 0x02008790 describes the 16-step tint ladder (0 preset / 8 stock / 1-7 green / 9-15 magenta)"
+    "note": "V3 UXC texts: 0x02008777 drops gamma wording; 0x02008778 says mode 0 is stock; 0x02008790 describes the 16-step V3 tint ladder (0 stock / 8 firmware default / 1-7 green G+6..G+0.5 / 9-15 magenta M+0.5..M+6)"
   },
   "appFw": {
     "changed": false,
@@ -1863,7 +1870,15 @@
     "note": "AP helper/voice-lock bytes unchanged (round1 live-ap candidate); only the two UXC string resources change, so the appFw candidate sha is unchanged."
   },
   "superseded": {
-    "note": "do not use these as live candidates: V2-A (round7/v2: 16 contrast/gamma rows) and all older builds (round7 P3a, round2 state-reloc, head/base) are superseded by this V2-B tint-ladder build; V2-A UXC shas are also superseded",
+    "note": "do not use these as live candidates: V2-B (round7/v2b: 16-step 0.5 tint ladder, display 8 = stock), V2-A (round7/v2: 16 contrast/gamma rows) and all older builds (round7 P3a, round2 state-reloc, head/base) are superseded by this V3 mapping; V2-B and V2-A UXC shas are also superseded",
+    "v2b_cpapp_sha256": {
+      "studio211": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+      "golden201": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95"
+    },
+    "v2b_uxc_sha256": {
+      "string_english_func_j.uxc": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
+      "string_simplifiedchinese_func_j.uxc": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925"
+    },
     "v2a_cpapp_sha256": {
       "studio211": "319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe",
       "golden201": "f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf"
@@ -1904,11 +1919,12 @@
     "candidate_through_1_no_mat2": true,
     "candidate_matrix_identity": true,
     "candidate_state_boot": true,
-    "candidate_state_zero_display_8_stock": true,
+    "candidate_state_zero_display_8_firmware_default": true,
     "candidate_differs_from_previous_round2": true,
     "candidate_differs_from_initial_round7": true,
     "candidate_differs_from_old_base": true,
     "candidate_differs_from_previous_v2a": true,
+    "candidate_differs_from_previous_v2b": true,
     "revert_equals_input": true,
     "replay_equals_candidate": true,
     "all_changes_inside_declared_regions": true,
@@ -1919,6 +1935,7 @@
     "state_outside_text_zero_run": true,
     "profiles_all_through1_no_mat2_identity": true,
     "uxc_input_sha_matches": true,
+    "uxc_new_sha_differs_from_previous_v2b": true,
     "uxc_new_sha_differs_from_previous_v2a": true,
     "uxc_inverse_exact": true,
     "hunks_outside_regions_unchanged": true

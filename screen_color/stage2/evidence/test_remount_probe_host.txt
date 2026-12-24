@@ -1,4 +1,4 @@
-PASS  host_runner_probe built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/build/host_runner_probe
+PASS  host_runner_probe built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/build/host_runner_probe
 PASS  P1 report A7S2M001 896 B  :: 896
 PASS  P1 kind=probe / status=OK  :: (0, 'OK')
 PASS  P1 initial_ro=1, usr_found=1, rw/ro attempted+verified+errno 0  :: (1, 0, 0)

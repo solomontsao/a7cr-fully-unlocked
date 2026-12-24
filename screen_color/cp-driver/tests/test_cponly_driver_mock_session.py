@@ -11,8 +11,8 @@ transport and the /dev/cnflasha8 readback are faked; all driver orchestration,
 request/result validation, WBI result checks, aggregation and state-machine
 guards are the real cp_only_driver code.
 
-The candidate is the real round7 V2-B live candidate (live_cp_v2b):
-  sha256 5822a911…  /  18,085,024 B  /  157 diff runs / 792 B
+The candidate is the real round7 V3 live candidate (live_cp_v3):
+  sha256 7e6b3763…  /  18,085,024 B  /  157 diff runs / 792 B
   -> coalesced into 10 request windows / 1241 B (7 hooks + 176 B cave +
      1044 B live code, split 1020 + 17 because G1_MAX_WINDOW_LEN == 1024)
 """
@@ -40,7 +40,7 @@ CAND = D.DEFAULT_CANDIDATE
 WINDOWS = D.DEFAULT_WINDOWS
 RUNNER = CP / "build" / "host_runner"
 STOCK_SHA = "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
-CAND_SHA = "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
+CAND_SHA = "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7"
 WIN_COUNT = 10
 WIN_BYTES = 1241
 DIFF_RUNS = 157
@@ -212,7 +212,7 @@ def main() -> int:
         print(("PASS  " if ok else "FAIL  ") + name + (("  :: " + str(detail)) if detail else ""))
         return bool(ok)
 
-    print("== Round7 R7-W V2-B CP-only cp_only_driver mock-session dry run "
+    print("== Round7 R7-V3 V3 CP-only cp_only_driver mock-session dry run "
           "(no camera; NOT device evidence) ==", flush=True)
     if not RUNNER.is_file():
         build_runner()
@@ -221,7 +221,7 @@ def main() -> int:
     stock = STOCK.read_bytes()
     cand = CAND.read_bytes()
     ck("stock sha == 7ae3e710…", sha256_file(STOCK) == STOCK_SHA)
-    ck("candidate sha == 5822a911…", sha256_file(CAND) == CAND_SHA)
+    ck("candidate sha == 7e6b3763…", sha256_file(CAND) == CAND_SHA)
     ck("candidate diff == 157 runs / 792 B", len(D.diff_runs(stock, cand)) == DIFF_RUNS
        and sum(l for _o, l in D.diff_runs(stock, cand)) == DIFF_BYTES)
     g1write = (D.G1_DIR / "g1write.so").read_bytes()
@@ -315,10 +315,10 @@ def main() -> int:
                and wj["result"]["zero_change"] == 0)
             ck("mock write: in-session readback sha == candidate",
                wj["readback"]["sha256"] == CAND_SHA, wj["readback"]["sha256"])
-            ck("mock write: real worker changed the temp cpapp copy to candidate 5822a911…",
+            ck("mock write: real worker changed the temp cpapp copy to candidate 7e6b3763…",
                cam.sha() == CAND_SHA)
-            ck("mock write: candidate policy recorded (live_cp_v2b / revert==stock / state zero)",
-               wj["candidate"]["name"] == "live_cp_v2b"
+            ck("mock write: candidate policy recorded (live_cp_v3 / revert==stock / state zero)",
+               wj["candidate"]["name"] == "live_cp_v3"
                and wj["candidate"]["sha256"] == CAND_SHA
                and wj["candidate"]["decoded"]["policy_ok"] is True
                and wj["candidate"]["decoded"]["revert_equals_stock"] is True
@@ -453,9 +453,9 @@ def main() -> int:
             rc = D.run_write(parser.parse_args(
                 ["write", "--windows", str(WINDOWS), "--out", str(out4), "--wbi-drop"]))
             w4 = json.loads((out4 / "cponly-write.json").read_text(encoding="utf-8"))
-            ck("mock --windows write: exit 0, candidate=live_cp_v2b, 10 windows, sha == candidate",
+            ck("mock --windows write: exit 0, candidate=live_cp_v3, 10 windows, sha == candidate",
                rc == 0 and w4["status"] == "PASS"
-               and w4["candidate"]["name"] == "live_cp_v2b"
+               and w4["candidate"]["name"] == "live_cp_v3"
                and w4["candidate"]["sha256"] == CAND_SHA
                and w4["windows"]["window_count"] == 10
                and w4["windows"]["window_bytes"] == 1241
@@ -472,11 +472,11 @@ def main() -> int:
             cam.reset(stock)
             session.files = {}
             rc = D.run_write(parser.parse_args(
-                ["write", "--candidate-name", "live_cp_v2b", "--out", str(out5)]))
+                ["write", "--candidate-name", "live_cp_v3", "--out", str(out5)]))
             w5 = json.loads((out5 / "cponly-write.json").read_text(encoding="utf-8"))
-            ck("mock --candidate-name write: exit 0, candidate=live_cp_v2b, sha == index sha",
+            ck("mock --candidate-name write: exit 0, candidate=live_cp_v3, sha == index sha",
                rc == 0 and w5["status"] == "PASS"
-               and w5["candidate"]["name"] == "live_cp_v2b"
+               and w5["candidate"]["name"] == "live_cp_v3"
                and w5["candidate"]["sha256"] == CAND_SHA
                and cam.sha() == CAND_SHA,
                f"rc={rc} stop={w5['stop_reason']}")

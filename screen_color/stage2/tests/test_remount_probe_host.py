@@ -97,7 +97,7 @@ def main() -> int:
         return bool(ok)
 
     t0 = time.time()
-    print("== A7CR v2b/stage2 (stage2-remount) probe host-shim tests (x86_64; temp copies only) ==",
+    print("== A7CR v3/stage2 (stage2-remount) probe host-shim tests (x86_64; temp copies only) ==",
           flush=True)
     build_runner()
     ck("host_runner_probe built", RUNNER.is_file(), str(RUNNER))

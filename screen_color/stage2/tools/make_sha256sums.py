@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""make_sha256sums.py — write SHA256SUMS for round7/v2b/stage2 (V2-B UXC).
+"""make_sha256sums.py — write SHA256SUMS for round7/v3/stage2 (V3 UXC).
 
-Covers everything under v2b/stage2/ except volatile/build dirs and the files
+Covers everything under v3/stage2/ except volatile/build dirs and the files
 that are regenerated after the manifest is written:
   excluded dirs:  out/  build/  __pycache__/  .git/
   excluded files: SHA256SUMS  evidence/sha256sums_check.txt  .DS_Store

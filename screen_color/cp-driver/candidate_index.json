@@ -1,9 +1,9 @@
 {
   "_meta": {
     "schema": "a7cr-cponly-candidate-index/v1",
-    "generated_utc": "2026-12-23T14:29:58Z",
-    "round": "round7-R7W-v2b",
-    "purpose": "CP-only apply driver candidate index (single candidate: live_cp_v2b = V2-B)",
+    "generated_utc": "2026-12-24T01:55:58Z",
+    "round": "round7-R7V3-v3",
+    "purpose": "CP-only apply driver candidate index (single candidate: live_cp_v3 = V3)",
     "candidate_count": 1,
     "stock": {
       "path": "work/screencolor-port/cp/cpapp-b.bin",
@@ -11,34 +11,34 @@
       "sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
     },
     "candidate_manifest": {
-      "path": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
-      "sha256": "7ab99ab0b27186aeca0075db28687c87295bb6d505b4d0cdb33e4266fb2f6c3c"
+      "path": "work/screencolor-port/round7/v3/live/out/studio211/candidate-manifest.json",
+      "sha256": "ab8a9417100d4ae2493585238793d5c507a7e3567eaadb2ec94c14d687e7a229"
     },
     "live_engine": {
-      "path": "work/screencolor-port/round7/v2b/live/a7cr_live_cp.py",
-      "sha256": "f55973d7ea4936591cc214a2089756648f7105e588bd91ab064ca11402c64032"
+      "path": "work/screencolor-port/round7/v3/live/a7cr_live_cp.py",
+      "sha256": "513cf6b2c9cd475fb37eafc181e21663fe9cad87337a2a79b48631c61ea2d9c7"
     },
     "driver": {
-      "path": "work/screencolor-port/round7/v2b/cp-driver/cp_only_driver.py"
+      "path": "work/screencolor-port/round7/v3/cp-driver/cp_only_driver.py"
     },
     "builder": {
-      "path": "work/screencolor-port/round7/v2b/cp-driver/build_cp_only.py"
+      "path": "work/screencolor-port/round7/v3/cp-driver/build_cp_only.py"
     },
     "gates": {
       "g3": "PASS 2026-12-23 (round7/g3/RESULT.md)",
       "g2": "paper-only (D3=B written acceptance; NOT PASSED)",
-      "g4": "V2-B rebuild (R7-W) — real-device run pending (see round7/v2b/RUNBOOK.md)",
+      "g4": "V3 rebuild (R7-V3) — real-device run pending (see round7/v3/RUNBOOK.md)",
       "cp_only_scope": "cpapp live only; NO AP / appFw / UXC"
     }
   },
-  "live_cp_v2b": {
-    "name": "live_cp_v2b",
-    "role": "round7 V2-B CP live-menu candidate: 16-step tint-only ladder (0 preset / 8 stock / 1-7 green / 9-15 magenta), gain order RGB, Matrix2 off (through=1), neutral boot cfg (state==0 -> display 8 stock pass-through)",
-    "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+  "live_cp_v3": {
+    "name": "live_cp_v3",
+    "role": "round7 V3 CP live-menu candidate: 16-step tint ladder (0 Stock Neutral pass-through / 8 Firmware Default BOOT_DEFAULT / 1-7 green G+6..G+0.5 / 9-15 magenta M+0.5..M+6), gain order RGB, Matrix2 off (through=1), neutral boot cfg (state==0 -> color_idx 7 -> display 8 Firmware Default, stock-like)",
+    "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
     "size": 18085024,
-    "path": "work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin",
-    "manifest": "work/screencolor-port/round7/v2b/live/out/studio211/candidate-manifest.json",
-    "windows_json": "work/screencolor-port/round7/v2b/cp-driver/candidates/live_cp_v2b/windows.json",
+    "path": "work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin",
+    "manifest": "work/screencolor-port/round7/v3/live/out/studio211/candidate-manifest.json",
+    "windows_json": "work/screencolor-port/round7/v3/cp-driver/candidates/live_cp_v3/windows.json",
     "diff_span_count": 157,
     "changed_bytes": 792,
     "window_count": 10,
@@ -1079,16 +1079,16 @@
         "color_byte": 0,
         "color_idx": 7,
         "display": 8,
-        "profile_label_en": "Stock Neutral",
-        "profile_label_zh": "原厂直通",
+        "profile_label_en": "Firmware Default",
+        "profile_label_zh": "固件默认",
         "dirty": 0,
         "dirty_name": "clean"
       },
-      "expected_observation": "stock-like (state==0 -> boot display 8 / temp 4)"
+      "expected_observation": "stock-like (state==0 -> temp 4 / color_idx 7 / display 8 Firmware Default; default boot is neutral)"
     },
     "revert_equals_stock": true,
     "state_file_zero": true,
     "manifest_agrees": true,
-    "source": "round7/v2b/live/out/studio211/cpapp-menu.bin (built by round7/v2b/live/build_candidate.py)"
+    "source": "round7/v3/live/out/studio211/cpapp-menu.bin (built by round7/v3/live/build_candidate.py)"
   }
 }

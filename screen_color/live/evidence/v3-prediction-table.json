@@ -1,0 +1,392 @@
+{
+  "schema": "a7cr-screencolor-round7-live-v3-prediction/1",
+  "baseline": "neutral boot (default config) / display 8 (BOOT_DEFAULT) = gain 128/128/128",
+  "conventions": {
+    "gain_delta_pct_vs_128": "(gain/128 - 1) * 100 per channel",
+    "rg_vs_d8": "(R/G at display d) / (R/G at display 8)",
+    "bg_vs_d8": "(B/G at display d) / (B/G at display 8)",
+    "y_vs_d8": "(Rec.709 luma of gains at d) / (Rec.709 luma at display 8)"
+  },
+  "rows": [
+    {
+      "display": 0,
+      "name_zh": "原厂直通",
+      "name_en": "Stock Neutral",
+      "cfg": {},
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      },
+      "rg_vs_d8": 1.0,
+      "bg_vs_d8": 1.0,
+      "rg_delta_pct_vs_d8": 0.0,
+      "bg_delta_pct_vs_d8": 0.0,
+      "y_vs_d8": 1.0,
+      "y_delta_pct_vs_d8": 0.0
+    },
+    {
+      "display": 1,
+      "name_zh": "偏绿 G+6",
+      "name_en": "Tint Green G+6",
+      "cfg": {
+        "tint_gm": -6.0
+      },
+      "gain_rgb_q7": [
+        117,
+        128,
+        119
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -8.6,
+        "G": 0.0,
+        "B": -7.0
+      },
+      "rg_vs_d8": 0.9141,
+      "bg_vs_d8": 0.9297,
+      "rg_delta_pct_vs_d8": -8.6,
+      "bg_delta_pct_vs_d8": -7.0,
+      "y_vs_d8": 0.9767,
+      "y_delta_pct_vs_d8": -2.3
+    },
+    {
+      "display": 2,
+      "name_zh": "偏绿 G+5",
+      "name_en": "Tint Green G+5",
+      "cfg": {
+        "tint_gm": -5.0
+      },
+      "gain_rgb_q7": [
+        119,
+        128,
+        120
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -7.0,
+        "G": 0.0,
+        "B": -6.2
+      },
+      "rg_vs_d8": 0.9297,
+      "bg_vs_d8": 0.9375,
+      "rg_delta_pct_vs_d8": -7.0,
+      "bg_delta_pct_vs_d8": -6.2,
+      "y_vs_d8": 0.9805,
+      "y_delta_pct_vs_d8": -1.9
+    },
+    {
+      "display": 3,
+      "name_zh": "偏绿 G+4",
+      "name_en": "Tint Green G+4",
+      "cfg": {
+        "tint_gm": -4.0
+      },
+      "gain_rgb_q7": [
+        121,
+        128,
+        122
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -5.5,
+        "G": 0.0,
+        "B": -4.7
+      },
+      "rg_vs_d8": 0.9453,
+      "bg_vs_d8": 0.9531,
+      "rg_delta_pct_vs_d8": -5.5,
+      "bg_delta_pct_vs_d8": -4.7,
+      "y_vs_d8": 0.985,
+      "y_delta_pct_vs_d8": -1.5
+    },
+    {
+      "display": 4,
+      "name_zh": "偏绿 G+3",
+      "name_en": "Tint Green G+3",
+      "cfg": {
+        "tint_gm": -3.0
+      },
+      "gain_rgb_q7": [
+        123,
+        128,
+        123
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -3.9,
+        "G": 0.0,
+        "B": -3.9
+      },
+      "rg_vs_d8": 0.9609,
+      "bg_vs_d8": 0.9609,
+      "rg_delta_pct_vs_d8": -3.9,
+      "bg_delta_pct_vs_d8": -3.9,
+      "y_vs_d8": 0.9889,
+      "y_delta_pct_vs_d8": -1.1
+    },
+    {
+      "display": 5,
+      "name_zh": "偏绿 G+2",
+      "name_en": "Tint Green G+2",
+      "cfg": {
+        "tint_gm": -2.0
+      },
+      "gain_rgb_q7": [
+        124,
+        128,
+        125
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -3.1,
+        "G": 0.0,
+        "B": -2.3
+      },
+      "rg_vs_d8": 0.9688,
+      "bg_vs_d8": 0.9766,
+      "rg_delta_pct_vs_d8": -3.1,
+      "bg_delta_pct_vs_d8": -2.3,
+      "y_vs_d8": 0.9917,
+      "y_delta_pct_vs_d8": -0.8
+    },
+    {
+      "display": 6,
+      "name_zh": "偏绿 G+1",
+      "name_en": "Tint Green G+1",
+      "cfg": {
+        "tint_gm": -1.0
+      },
+      "gain_rgb_q7": [
+        126,
+        128,
+        126
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -1.6,
+        "G": 0.0,
+        "B": -1.6
+      },
+      "rg_vs_d8": 0.9844,
+      "bg_vs_d8": 0.9844,
+      "rg_delta_pct_vs_d8": -1.6,
+      "bg_delta_pct_vs_d8": -1.6,
+      "y_vs_d8": 0.9955,
+      "y_delta_pct_vs_d8": -0.4
+    },
+    {
+      "display": 7,
+      "name_zh": "偏绿 G+0.5",
+      "name_en": "Tint Green G+0.5",
+      "cfg": {
+        "tint_gm": -0.5
+      },
+      "gain_rgb_q7": [
+        127,
+        128,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": -0.8,
+        "G": 0.0,
+        "B": -0.8
+      },
+      "rg_vs_d8": 0.9922,
+      "bg_vs_d8": 0.9922,
+      "rg_delta_pct_vs_d8": -0.8,
+      "bg_delta_pct_vs_d8": -0.8,
+      "y_vs_d8": 0.9978,
+      "y_delta_pct_vs_d8": -0.2
+    },
+    {
+      "display": 8,
+      "name_zh": "固件默认",
+      "name_en": "Firmware Default",
+      "cfg": "BOOT_DEFAULT",
+      "gain_rgb_q7": [
+        128,
+        128,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      },
+      "rg_vs_d8": 1.0,
+      "bg_vs_d8": 1.0,
+      "rg_delta_pct_vs_d8": 0.0,
+      "bg_delta_pct_vs_d8": 0.0,
+      "y_vs_d8": 1.0,
+      "y_delta_pct_vs_d8": 0.0
+    },
+    {
+      "display": 9,
+      "name_zh": "偏品 M+0.5",
+      "name_en": "Tint Magenta M+0.5",
+      "cfg": {
+        "tint_gm": 0.5
+      },
+      "gain_rgb_q7": [
+        128,
+        127,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -0.8,
+        "B": 0.0
+      },
+      "rg_vs_d8": 1.0079,
+      "bg_vs_d8": 1.0079,
+      "rg_delta_pct_vs_d8": 0.8,
+      "bg_delta_pct_vs_d8": 0.8,
+      "y_vs_d8": 0.9944,
+      "y_delta_pct_vs_d8": -0.6
+    },
+    {
+      "display": 10,
+      "name_zh": "偏品 M+1",
+      "name_en": "Tint Magenta M+1",
+      "cfg": {
+        "tint_gm": 1.0
+      },
+      "gain_rgb_q7": [
+        128,
+        126,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -1.6,
+        "B": 0.0
+      },
+      "rg_vs_d8": 1.0159,
+      "bg_vs_d8": 1.0159,
+      "rg_delta_pct_vs_d8": 1.6,
+      "bg_delta_pct_vs_d8": 1.6,
+      "y_vs_d8": 0.9888,
+      "y_delta_pct_vs_d8": -1.1
+    },
+    {
+      "display": 11,
+      "name_zh": "偏品 M+2",
+      "name_en": "Tint Magenta M+2",
+      "cfg": {
+        "tint_gm": 2.0
+      },
+      "gain_rgb_q7": [
+        128,
+        124,
+        128
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -3.1,
+        "B": 0.0
+      },
+      "rg_vs_d8": 1.0323,
+      "bg_vs_d8": 1.0323,
+      "rg_delta_pct_vs_d8": 3.2,
+      "bg_delta_pct_vs_d8": 3.2,
+      "y_vs_d8": 0.9777,
+      "y_delta_pct_vs_d8": -2.2
+    },
+    {
+      "display": 12,
+      "name_zh": "偏品 M+3",
+      "name_en": "Tint Magenta M+3",
+      "cfg": {
+        "tint_gm": 3.0
+      },
+      "gain_rgb_q7": [
+        128,
+        123,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -3.9,
+        "B": -0.8
+      },
+      "rg_vs_d8": 1.0407,
+      "bg_vs_d8": 1.0325,
+      "rg_delta_pct_vs_d8": 4.1,
+      "bg_delta_pct_vs_d8": 3.3,
+      "y_vs_d8": 0.9715,
+      "y_delta_pct_vs_d8": -2.9
+    },
+    {
+      "display": 13,
+      "name_zh": "偏品 M+4",
+      "name_en": "Tint Magenta M+4",
+      "cfg": {
+        "tint_gm": 4.0
+      },
+      "gain_rgb_q7": [
+        128,
+        121,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -5.5,
+        "B": -0.8
+      },
+      "rg_vs_d8": 1.0579,
+      "bg_vs_d8": 1.0496,
+      "rg_delta_pct_vs_d8": 5.8,
+      "bg_delta_pct_vs_d8": 5.0,
+      "y_vs_d8": 0.9603,
+      "y_delta_pct_vs_d8": -4.0
+    },
+    {
+      "display": 14,
+      "name_zh": "偏品 M+5",
+      "name_en": "Tint Magenta M+5",
+      "cfg": {
+        "tint_gm": 5.0
+      },
+      "gain_rgb_q7": [
+        128,
+        119,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -7.0,
+        "B": -0.8
+      },
+      "rg_vs_d8": 1.0756,
+      "bg_vs_d8": 1.0672,
+      "rg_delta_pct_vs_d8": 7.6,
+      "bg_delta_pct_vs_d8": 6.7,
+      "y_vs_d8": 0.9491,
+      "y_delta_pct_vs_d8": -5.1
+    },
+    {
+      "display": 15,
+      "name_zh": "偏品 M+6",
+      "name_en": "Tint Magenta M+6",
+      "cfg": {
+        "tint_gm": 6.0
+      },
+      "gain_rgb_q7": [
+        128,
+        118,
+        127
+      ],
+      "gain_delta_pct_vs_128": {
+        "R": 0.0,
+        "G": -7.8,
+        "B": -0.8
+      },
+      "rg_vs_d8": 1.0847,
+      "bg_vs_d8": 1.0763,
+      "rg_delta_pct_vs_d8": 8.5,
+      "bg_delta_pct_vs_d8": 7.6,
+      "y_vs_d8": 0.9436,
+      "y_delta_pct_vs_d8": -5.6
+    }
+  ]
+}

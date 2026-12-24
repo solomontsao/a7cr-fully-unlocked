@@ -1,16 +1,19 @@
-round7/v2b/live — legacy gain-order / old-table residue scan (V2-B acceptance)
+round7/v3/live — legacy gain-order / old-table residue scan (V3 acceptance)
 =============================================================================
-scope: all *.py, *.json, *.md under work/screencolor-port/round7/v2b/live
-       (sources, tests, anchors.json, out/*/candidate-manifest.json)
+scope: all *.py, *.json, *.md under work/screencolor-port/round7/v3/live
+       (sources, tests, anchors.json, out/*/candidate-manifest.json; docs/evidence excluded)
 method: tests/test_round7_contract.py::test_no_legacy_gain_order_residue
         (the legacy tokens are hex-decoded in the test so the scanner source
          itself contains no legacy token; same scan was also run from the shell)
-result: 0 matches for all 5 legacy gain-order tokens (13 files scanned: sources,
-        tests, anchors.json, both manifests)
+result: 0 matches for all 5 legacy gain-order tokens
         0 'saturation'/'hue' keys in any of the 16 COLOR_PROFILES cfgs
-        0 gamma/contrast rows in COLOR_PROFILES (V2-B is a tint-only ladder)
+        0 gamma/contrast rows in COLOR_PROFILES (V3 is a tint-only ladder)
         new identifier gain_rgb_q7 is present in a7cr_sc_common.py and both manifests
-        'mode 0 is stock' / 'profile 0 is stock' / '7 Preset' wording absent from UXC labels
+        old V2-B / V2-A label wording absent from both UXC_LABELS_* tables:
+          '模式8为原厂' / 'profile 8 is stock' / 'G+3.5' / 'M+3.5' /
+          '固件预设' / 'Firmware Preset' -> each False (EN + ZH)
+        V3 wording present: '模式0为原厂直通' / 'profile 0 is stock' /
+          G+6..G+0.5 / M+0.5..M+6 / '固件默认' / 'Firmware Default'
 status: PASS
 
 Note: `grep` was run over source + manifests + docs only; binary candidates and

@@ -3,7 +3,7 @@
     {
       "id": "manifest readable + schema",
       "ok": true,
-      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json"
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_manifest.json"
     },
     {
       "id": "worker file sha == manifest worker.sha256",
@@ -51,9 +51,9 @@
       "detail": "99960744->99960744"
     },
     {
-      "id": "install/uxc_en request 1132 B <= cmd16 data cap",
+      "id": "install/uxc_en request 1140 B <= cmd16 data cap",
       "ok": true,
-      "detail": "1132 B"
+      "detail": "1140 B"
     },
     {
       "id": "install/uxc_en flags == 0",
@@ -63,12 +63,12 @@
     {
       "id": "install/uxc_en after > before only for UXC",
       "ok": true,
-      "detail": "158100->158964"
+      "detail": "158100->158972"
     },
     {
-      "id": "install/uxc_zh request 1148 B <= cmd16 data cap",
+      "id": "install/uxc_zh request 1140 B <= cmd16 data cap",
       "ok": true,
-      "detail": "1148 B"
+      "detail": "1140 B"
     },
     {
       "id": "install/uxc_zh flags == 0",
@@ -78,7 +78,7 @@
     {
       "id": "install/uxc_zh after > before only for UXC",
       "ok": true,
-      "detail": "138300->139180"
+      "detail": "138300->139172"
     },
     {
       "id": "plan rollback valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
@@ -96,9 +96,9 @@
       "detail": "99960744"
     },
     {
-      "id": "rollback/uxc_en request 1132 B <= cmd16 data cap",
+      "id": "rollback/uxc_en request 1140 B <= cmd16 data cap",
       "ok": true,
-      "detail": "1132 B"
+      "detail": "1140 B"
     },
     {
       "id": "rollback/uxc_en size shrink mirrors install",
@@ -106,9 +106,9 @@
       "detail": "158100"
     },
     {
-      "id": "rollback/uxc_zh request 1148 B <= cmd16 data cap",
+      "id": "rollback/uxc_zh request 1140 B <= cmd16 data cap",
       "ok": true,
-      "detail": "1148 B"
+      "detail": "1140 B"
     },
     {
       "id": "rollback/uxc_zh size shrink mirrors install",

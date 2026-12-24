@@ -1,17 +1,17 @@
-# round7/v2b/stage2 RUNBOOK-STAGE2 — V2-B AP install / verify / rollback（`/usr` 三件）
+# round7/v3/stage2 RUNBOOK-STAGE2 — V3 AP install / verify / rollback（`/usr` 三件）
 
-> 2026-12-23 · task-74（R7-X）· `v2b-stage2-builder` · **离线交付；本 runbook 未执行、未碰相机**
+> 2026-12-24 · task-88（R7-V3B）· `v3-driver-builder` · **离线交付；本 runbook 未执行、未碰相机**
 > 适用：**Studio 2.11** 机身（`/usr` appFw stock `10eee311…`；UXC stock `9609ba79…` / `35f7f7ed…`）。
-> 配套：`round7/v2b/RUNBOOK.md`（CP V2-B + 菜单测试判读 §4）。**本文件只写 AP 的 3 件**（appFw + 2×UXC）。
-> driver：`.../round7/v2b/stage2/stage2_driver.py` · sha256 **`9b058bc1ee9f2bcca70953c27580b02047cfbea57c66a0db730281a1b3881f8b`**
-> 全量 sha 校验：`.../round7/v2b/stage2/SHA256SUMS`。
+> 配套：`round7/v3/RUNBOOK.md`（CP V3 + 菜单测试判读 §4）。**本文件只写 AP 的 3 件**（appFw + 2×UXC）。
+> driver：`.../round7/v3/stage2/stage2_driver.py` · sha256 **`3251ede39dd63997b6397d2f0574e3fe2b3883aca67da07b5c9bb1e39f4a6f9f`**
+> 全量 sha 校验：`.../round7/v3/stage2/SHA256SUMS`。
 >
-> ⛔ **不要用 `round7/stage2-remount/stage2_driver.py`**：它 pin 的 UXC 是 V2-A（`42e73a39…` / `62942a0f…`），
-> 与 V2-B 新 UXC `c810ec67…` / `611a4b73…` 不符 → 会装错文案 / 在 before-sha 处被拒。也不要用更老的 `round7/stage2/`。
+> ⛔ **不要用 `round7/stage2-remount/` 或 `v2b/stage2/` 的 driver**：它们分别 pin V2-A（`42e73a39…` / `62942a0f…`）与 V2-B（`c810ec67…` / `611a4b73…`）UXC，
+> 与 V3 新 UXC `fdee59ba…` / `39b84476…` 不符 → 会装错文案 / 在 before-sha 处被拒。也不要用更老的 `round7/stage2/`。
 >
-> **起点**：按 `round7/v2b/RUNBOOK.md` 已完成 **CP V2-B** 的 write → 冷启动 #1 → `cponly verify` **PASS**（§3.1–3.3）；
+> **起点**：按 `round7/v3/RUNBOOK.md` 已完成 **CP V3** 的 write → 冷启动 #1 → `cponly verify` **PASS**（§3.1–3.3）；
 > 此刻 AP 仍是 stock（appFw `10eee311…`、UXC `9609ba79…`/`35f7f7ed…`）。若不确认 AP 是 stock → **先停，回 lead**。
-> 本 runbook 对应 `v2b/RUNBOOK.md` 的 §3.4 / §3.5 / §3.6 / §3.9（`v2b/RUNBOOK.md` 已并入同一组命令；两处一致）。
+> 本 runbook 对应 `v3/RUNBOOK.md` 的 §3.4 / §3.5 / §3.6 / §3.9（`v3/RUNBOOK.md` 已并入同一组命令；两处一致）。
 >
 > 所有命令都从 `cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev"` 开始；路径全是绝对路径，照抄即可。
 
@@ -22,25 +22,25 @@
 1. **AP verify `--expect candidate` 必须跑，不能跳！**（G4-redo 曾漏掉这一步。）
    `write` 的 in-session readback 不能代替冷启后的 `verify`；**没跑 `verify` 就没有 `s2-result.json` 的
    `verdict=PASS / final_state=candidate`**（会停在 `INCOMPLETE / awaiting_cold_boot_verify`），且菜单测试不算有效验收。
-2. **`out` 必须是新目录** `.../v2b/stage2/out/v2b-ap-install-1`；已存在就 **停手**（不要复用/覆盖，不要 `--force`）。
+2. **`out` 必须是新目录** `.../v3/stage2/out/v3-ap-install-1`；已存在就 **停手**（不要复用/覆盖，不要 `--force`）。
 3. **任一命令 `exit != 0` → 停手、不重试**（不重跑同一条、不 `--force`、不 `--no-readback`）；保留 `out/` + `events.jsonl`，看 `stop_reason` 回 lead。
 
 ---
 
-## 0. 一页流程（衔接 `v2b/RUNBOOK.md`）
+## 0. 一页流程（衔接 `v3/RUNBOOK.md`）
 
 | # | 动作 | 输出 | 判定 |
 |---:|---|---|---|
-| 0 | 前置：CP V2-B verify PASS（`v2b/RUNBOOK.md` §3.3）| — | 后屏仍是 stock 中性；CP `5822a911…` |
+| 0 | 前置：CP V3 verify PASS（`v3/RUNBOOK.md` §3.3）| — | 后屏仍是 stock 中性；CP `7e6b3763…` |
 | 1 | 离线预检（非 root，不碰相机）| `check` / `run_tests` / `shasum` | 见 §2 全 PASS |
-| 2 | **AP install**（`write --plan install --wbi-drop`）→ **`v2b/stage2/out/v2b-ap-install-1`** | `s2-write.json` PASS；三件 = 候选 | §3 |
+| 2 | **AP install**（`write --plan install --wbi-drop`）→ **`v3/stage2/out/v3-ap-install-1`** | `s2-write.json` PASS；三件 = 候选 | §3 |
 | 3 | **冷启动 #2**（手工）| 回 MSC `054c:0e86` | §4 |
 | 4 | **AP verify `--expect candidate`**（**必跑**）| `s2-verify.json` PASS；`s2-result.json` = **PASS / candidate** | §5 |
-| 5 | 菜单测试（`v2b/RUNBOOK.md` §3.7 / §4）| 照片 + `plate-measurements.json` | 按 v2b RUNBOOK 判读 |
+| 5 | 菜单测试（`v3/RUNBOOK.md` §3.7 / §4）| 照片 + `plate-measurements.json` | 按 v3 RUNBOOK 判读 |
 | 6 | 回中性 → **AP rollback**（`rollback --wbi-drop`，同一 out）| `s2-rollback.json` PASS；三件 = stock | §6 |
 | 7 | **冷启动 #3**（手工）| 回 MSC `054c:0e86` | §7 |
 | 8 | **AP rollback-verify**（同一 out）| `s2-result.json` = **ROLLED_BACK / stock** | §8 |
-| 9 | 接 `v2b/RUNBOOK.md` §3.12–3.14：回滚 CP → 冷启 #4 → CP rollback-verify | 两边 `ROLLED_BACK / stock` | v2b RUNBOOK |
+| 9 | 接 `v3/RUNBOOK.md` §3.12–3.14：回滚 CP → 冷启 #4 → CP rollback-verify | 两边 `ROLLED_BACK / stock` | v3 RUNBOOK |
 
 **一句话判据**：步骤 1、2、4、6、8 全 exit 0；`s2-result.json` 依次 `INCOMPLETE → PASS(candidate) → INCOMPLETE → ROLLED_BACK(stock)`；
 三件 sha/size 与 §9 表一致；**verify 一定在冷启后跑过**。
@@ -49,17 +49,17 @@
 
 ## 1. 本次会写什么（台账）
 
-| 目标（`/usr` 内）| before（stock）| after（V2-B 候选）| 窗口 |
+| 目标（`/usr` 内）| before（stock）| after（V3 候选）| 窗口 |
 |---|---|---|---|
 | `/usr/lib/appFw.so` | `10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a`（99,960,744 B）| `262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c`（99,960,744 B，**未变**）| 14 窗 / 255 B |
-| `/usr/share/app/string_english_func_j.uxc` | `9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec`（158,100 B）| **`c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd`**（**158,964 B**）| 3 窗：2 编辑 46 B + append 864 B @158,100 |
-| `/usr/share/app/string_simplifiedchinese_func_j.uxc` | `35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2`（138,300 B）| **`611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925`**（**139,180 B**）| 3 窗：2 编辑 46 B + append 880 B @138,300 |
+| `/usr/share/app/string_english_func_j.uxc` | `9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec`（158,100 B）| **`fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d`**（**158,972 B**）| 3 窗：2 编辑 46 B + append 872 B @158,100 |
+| `/usr/share/app/string_simplifiedchinese_func_j.uxc` | `35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2`（138,300 B）| **`39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f`**（**139,172 B**）| 3 窗：2 编辑 46 B + append 872 B @138,300 |
 
 - 写通道：`a7apwrite.so`（sha `8ee1254f…`，**与 stage2-remount 同一 worker**）在 open 前 `mount(MS_REMOUNT, rw)`、
   写后（无论成败）回 `ro`（`/usr`；报告 `/tmp/jiritsu/a7cr.s2.remount` `A7S2M001` 896 B）；`A7S2R001` 256 B 写结果不变。
-- **不写**：`/cp`（由 `v2b/cp-driver/cp_only_driver.py` 单独负责）、`live_state`、NOR、nflasha1、`/setting`。
+- **不写**：`/cp`（由 `v3/cp-driver/cp_only_driver.py` 单独负责）、`live_state`、NOR、nflasha1、`/setting`。
 - ext2：EN 需分配 **1** 个新数据块（155→156 块，i_blocks 312→314）；ZH 不分配（136 块，i_blocks 274 不变）；appFw 不变。
-- 三个 request 大小：appFw 862 B、UXC EN 1,132 B、UXC ZH 1,148 B（install/rollback 合计 3,142 B）。
+- 三个 request 大小：appFw 862 B、UXC EN 1,140 B、UXC ZH 1,140 B（install/rollback 合计 3,142 B）。
 
 ---
 
@@ -68,19 +68,19 @@
 ```bash
 cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev"
 
-/usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" check
+/usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" check
 
-/usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" selftest
+/usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" selftest
 
-/usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/tests/run_tests.py"
+/usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/tests/run_tests.py"
 
-cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2"
+cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2"
 shasum -a 256 -c SHA256SUMS
 ```
 
 期望：
 
-- `check` → **`[s2] check: 48/48 PASS`**（plan install/rollback/zero-change 均 valid；requests 862/1132/1148；whitelist 11）
+- `check` → **`[s2] check: 48/48 PASS`**（plan install/rollback/zero-change 均 valid；requests 862/1140/1140；whitelist 11）
 - `selftest` → **`selftest: 96/96 PASS`** / `RESULT: PASS`
 - `tests/run_tests.py` → **`steps: 10/10 PASS`** / `RESULT: PASS`（含 `SHA256SUMS -c`）
 - `shasum` → 全 `OK`
@@ -94,22 +94,22 @@ shasum -a 256 -c SHA256SUMS
 ```bash
 cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev"
 
-sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" write \
+sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" write \
     --plan install \
     --wbi-drop \
-    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/out/v2b-ap-install-1"
+    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/out/v3-ap-install-1"
 ```
 
 **期望（全部满足）**：**exit 0**；输出末尾出现
 `[s2] write step: PASS stop_reason=OK` 与 `NEXT: cold boot … verify --expect candidate …`。
 
-- `out/v2b-ap-install-1/s2-write.json`：`status=PASS`、`stop_reason=OK`、`plan=install`、`variant=studio211`、
+- `out/v3-ap-install-1/s2-write.json`：`status=PASS`、`stop_reason=OK`、`plan=install`、`variant=studio211`、
   `targets=[appfw,uxc_en,uxc_zh]`。
-  - `s2-plan.json` 的 3 条 `before_sha256` → `after_sha256` 分别 = §1 表（`10eee311…→262977cd…`、`9609ba79…→c810ec67…`、`35f7f7ed…→611a4b73…`）。
+  - `s2-plan.json` 的 3 条 `before_sha256` → `after_sha256` 分别 = §1 表（`10eee311…→262977cd…`、`9609ba79…→fdee59ba…`、`35f7f7ed…→39b84476…`）。
   - `results` 3 个 `status=0`：
     - `appfw`：`writes=14`、`readback_windows_ok=14`、`readback_bytes=255`、`after_sha256=262977cd…`
-    - `uxc_en`：`writes=3`、`readback_windows_ok=3`、`readback_bytes=910`、`after_sha256=c810ec67…`、`file_size_after=158964`
-    - `uxc_zh`：`writes=3`、`readback_windows_ok=3`、`readback_bytes=926`、`after_sha256=611a4b73…`、`file_size_after=139180`
+    - `uxc_en`：`writes=3`、`readback_windows_ok=3`、`readback_bytes=918`、`after_sha256=fdee59ba…`、`file_size_after=158972`
+    - `uxc_zh`：`writes=3`、`readback_windows_ok=3`、`readback_bytes=918`、`after_sha256=39b84476…`、`file_size_after=139172`
   - `remount.<t>`（3 个）：`status=0 (OK)`、`rw_errno=0`、`ro_errno=0`、`rw_verified=1`、`ro_verified=1`；
     `s2-remount-appfw.bin` / `s2-remount-uxc_en.bin` / `s2-remount-uxc_zh.bin` 各 896 B。
   - `readback.all_ok=true`、`expected_state=candidate`；`readback.targets.uxc_en.i_blocks_sectors=314`（+2 = 1 新块）、
@@ -135,17 +135,17 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 ```bash
 cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev"
 
-sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" verify \
+sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" verify \
     --expect candidate \
-    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/out/v2b-ap-install-1"
+    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/out/v3-ap-install-1"
 ```
 
 **期望（全部满足）**：**exit 0**；`[s2] verdict=PASS stop_reason=OK … final_state=candidate`。
 
 - `s2-verify.json`：`status=PASS`、`expected_state=candidate`；`readback.all_ok=true`；`readback.targets`：
   - `appfw`：`sha256=262977cd…`、`size=99960744`、`equal_expected=true`
-  - `uxc_en`：`sha256=c810ec67…`、`size=**158964**`、`equal_expected=true`
-  - `uxc_zh`：`sha256=611a4b73…`、`size=**139180**`、`equal_expected=true`
+  - `uxc_en`：`sha256=fdee59ba…`、`size=**158972**`、`equal_expected=true`
+  - `uxc_zh`：`sha256=39b84476…`、`size=**139172**`、`equal_expected=true`
 - `s2-result.json`：**`verdict=PASS`、`final_state=candidate`**（`step_status`：write/wbi_drop/verify 均 PASS）。
 
 **verify FAIL / exit != 0 → 停手，不进入菜单测试**；不要重写、不 `--force`；保留 out 与 `events.jsonl`，看
@@ -157,9 +157,9 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 
 ## 6. 菜单测试 → 回中性 → AP rollback（sudo；`--wbi-drop`）
 
-菜单测试（**此时 AP 已装，才做**）：完全按 `round7/v2b/RUNBOOK.md` §3.7 与 §4 执行 ——
-`设置 > ★可访问性 > 屏幕色彩调节`；`色温 标准(0)` + **`色彩模式 8`（原厂直通）** 基线 d8 → **1 → 4 → 7 → 9 → 12 → 15** → 8（d8b）；
-每档回主菜单大灰板拍 1 张；照片放 `.../round7/v2b/out/v2b-menu-test-1/photo/`，用 `v2b/measure_plate.py` 量化。
+菜单测试（**此时 AP 已装，才做**）：完全按 `round7/v3/RUNBOOK.md` §3.7 与 §4 执行 ——
+`设置 > ★可访问性 > 屏幕色彩调节`；`色温 标准(0)` + **`色彩模式 8`（固件默认）** 基线 d8 → **1 → 4 → 7 → 9 → 12 → 15** → 8（d8b）；
+每档回主菜单大灰板拍 1 张；照片放 `.../round7/v3/out/v3-menu-test-1/photo/`，用 `v3/measure_plate.py` 量化。
 （**先把 stored `色彩模式` 设 8 / `色温` 标准**；`屏幕色彩调节` 开关始终「关」是 voice lock 预期，不要反复试。）
 
 **回中性**：菜单里 `色彩模式` 设回 **8**、`色温` 设回 **标准（0）** → 按 MENU 回主菜单页拍 d8b（应与 d8 差 <±3%）。
@@ -169,9 +169,9 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 ```bash
 cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev"
 
-sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" rollback \
+sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" rollback \
     --wbi-drop \
-    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/out/v2b-ap-install-1"
+    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/out/v3-ap-install-1"
 ```
 
 **期望（全部满足）**：**exit 0**；`[s2] rollback step: PASS stop_reason=OK`；`NEXT: cold boot … rollback-verify …`。
@@ -185,7 +185,7 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 
 **exit != 0 → 停手**（不重复写；保留 out；看 `stop_reason`，回 lead）。
 
-> 此时 CP 仍是 V2-B 候选（`5822a911…`）；下一步回滚 CP（`v2b/RUNBOOK.md` §3.12）→ 冷启动 #4 → CP rollback-verify（§3.13–3.14）。
+> 此时 CP 仍是 V3 候选（`7e6b3763…`）；下一步回滚 CP（`v3/RUNBOOK.md` §3.12）→ 冷启动 #4 → CP rollback-verify（§3.13–3.14）。
 
 ---
 
@@ -202,8 +202,8 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 ```bash
 cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev"
 
-sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" rollback-verify \
-    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/out/v2b-ap-install-1"
+sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" rollback-verify \
+    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/out/v3-ap-install-1"
 ```
 
 **期望（全部满足）**：**exit 0**；`[s2] verdict=ROLLED_BACK stop_reason=OK … final_state=stock`。
@@ -215,10 +215,10 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 
 **FAIL → 停手、只读取证**；不要再次写；回 lead。
 
-**接着**：按 `v2b/RUNBOOK.md` §3.12 回滚 CP（`--wbi-drop`）→ §3.13 冷启动 #4 → §3.14 CP rollback-verify。
+**接着**：按 `v3/RUNBOOK.md` §3.12 回滚 CP（`--wbi-drop`）→ §3.13 冷启动 #4 → §3.14 CP rollback-verify。
 最终两边都应为 `ROLLED_BACK / stock`。
 
-> 注：本文件 §7 的冷启动 #3 只用于 AP rollback-verify；CP 回滚与冷启动 #4 在 `v2b/RUNBOOK.md` §3.12–3.14。统一顺序（G4-redo 真机验证过）：**AP rollback → 冷启 #3 → AP rbv → CP rollback → 冷启 #4 → CP rbv**。
+> 注：本文件 §7 的冷启动 #3 只用于 AP rollback-verify；CP 回滚与冷启动 #4 在 `v3/RUNBOOK.md` §3.12–3.14。统一顺序（G4-redo 真机验证过）：**AP rollback → 冷启 #3 → AP rbv → CP rollback → 冷启 #4 → CP rbv**。
 
 ---
 
@@ -226,16 +226,16 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 
 | 项 | sha256 |
 |---|---|
-| **stage2 driver** | `9b058bc1ee9f2bcca70953c27580b02047cfbea57c66a0db730281a1b3881f8b` |
-| stage2 abi | `90aefad32fbe85cda17b02731b2ecc6e0a503717f96a25d8b707191bafd30b99` |
-| stage2 manifest | `f70da1a99ce1ad3e8d86ce018d8cb74fca63b229705a4100226323763d0da6f4` |
+| **stage2 driver** | `3251ede39dd63997b6397d2f0574e3fe2b3883aca67da07b5c9bb1e39f4a6f9f` |
+| stage2 abi | `a85acee3044c167950ad72fd1fb5fb034904b90ae2366e8178ea53772c8cac97` |
+| stage2 manifest | `974ffdd173481f4623ca082b07bffe5f2aa80322d86f9ee21c60f2b69aa76191` |
 | a7apwrite.so（worker）| `8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415` |
 | a7remountprobe.so | `92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d` |
 | appFw stock / candidate | `10eee311…` / `262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c` |
-| UXC EN stock / **V2-B candidate** | `9609ba79…`（158,100 B）/ **`c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd`**（**158,964 B**）|
-| UXC ZH stock / **V2-B candidate** | `35f7f7ed…`（138,300 B）/ **`611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925`**（**139,180 B**）|
-| CP V2-B（配套）| `5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b` |
-| 全量 sha | `.../round7/v2b/stage2/SHA256SUMS`（`shasum -a 256 -c`）|
+| UXC EN stock / **V3 candidate** | `9609ba79…`（158,100 B）/ **`fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d`**（**158,972 B**）|
+| UXC ZH stock / **V3 candidate** | `35f7f7ed…`（138,300 B）/ **`39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f`**（**139,172 B**）|
+| CP V3（配套）| `7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7` |
+| 全量 sha | `.../round7/v3/stage2/SHA256SUMS`（`shasum -a 256 -c`）|
 
 ---
 
@@ -275,8 +275,8 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 G4 两次 AP install 也走同一 worker；**本轮无需重跑**。若怀疑挂载状态，可只读探针（不写数据字节）：
 
 ```bash
-sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" remount-probe \
-    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/out/v2b-remount-probe-1"
+sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" remount-probe \
+    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/out/v3-remount-probe-1"
 ```
 
 期望：exit 0、`status=PASS`、`report.status=0`、`rw_errno=0`、`rw_verified=1`、`open_rw_errno=0`、`ro_errno=0`、
@@ -285,8 +285,8 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 **（可选）离线重聚合**（无相机；当 `s2-result.json` 缺失/想重算时）：
 
 ```bash
-sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_driver.py" status \
-    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/out/v2b-ap-install-1"
+sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_driver.py" status \
+    --out "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/out/v3-ap-install-1"
 ```
 
 **（可选）安装后检查 `s2-result.json` 期望**：`verdict=PASS` / `final_state=candidate` / `expected_after_sha256` 三件 = 候选；
@@ -296,11 +296,11 @@ sudo -E /usr/local/bin/python3 "/Users/solomoncao/Documents/deepseek-harness/A7C
 
 ## 12. 收尾（全部完成后交 lead）
 
-- [ ] `v2b/stage2/out/v2b-ap-install-1/`：`s2-write.json`、`s2-wbi-drop.json`、**`s2-verify.json`（必须有！）**、
+- [ ] `v3/stage2/out/v3-ap-install-1/`：`s2-write.json`、`s2-wbi-drop.json`、**`s2-verify.json`（必须有！）**、
       `s2-rollback.json`、`s2-rollback-wbi-drop.json`、`s2-rollback-verify.json`、`s2-result.json`（`verdict=ROLLED_BACK`）、
       `s2-request-*.bin`、`s2-result-*.bin`、`s2-remount-*.bin`（896 B）。
-- [ ] 照片 + `menu-log.md` + `plate-measurements.json`（`v2b/out/v2b-menu-test-1/`；按 v2b RUNBOOK §4）。
+- [ ] 照片 + `menu-log.md` + `plate-measurements.json`（`v3/out/v3-menu-test-1/`；按 v3 RUNBOOK §4）。
 - [ ] `s2-result.json` 里 `verdict` 轨迹：`INCOMPLETE → PASS(candidate) → INCOMPLETE → ROLLED_BACK(stock)`；
       **确认曾真正跑过 `verify --expect candidate` 且 PASS**。
-- [ ] CP rollback-verify 也 PASS（`v2b/cp-driver/out/v2b-cponly-run1/` 的 `cponly-result.json` = ROLLED_BACK / stock）。
+- [ ] CP rollback-verify 也 PASS（`v3/cp-driver/out/v3-cponly-run1/` 的 `cponly-result.json` = ROLLED_BACK / stock）。
 - [ ] 任何 FAIL：交 `events.jsonl` 末尾 + 对应 step JSON + `stop_reason`。

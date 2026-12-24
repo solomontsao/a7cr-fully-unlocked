@@ -3,7 +3,7 @@
   "results": [
     {
       "kind": "write",
-      "so": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/a7apwrite.so",
+      "so": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/a7apwrite.so",
       "sha256": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415",
       "size": 17056,
       "checks": [
@@ -502,7 +502,7 @@
     },
     {
       "kind": "probe",
-      "so": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/a7remountprobe.so",
+      "so": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/a7remountprobe.so",
       "sha256": "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d",
       "size": 9560,
       "checks": [

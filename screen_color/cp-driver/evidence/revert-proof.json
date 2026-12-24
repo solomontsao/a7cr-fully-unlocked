@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-23T14:29:58Z",
+  "generated_utc": "2026-12-24T01:55:58Z",
   "stock_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
-  "candidate_sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
+  "candidate_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
   "revert_method": "a7cr_live_cp.patch_cp_live(candidate, enabled=False) -> hooks restored to stock BL words; cave/live_code/state zeroed; result compared to stock byte-for-byte",
   "revert_sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
   "revert_equals_stock": true,
@@ -53,15 +53,15 @@
       "color_byte": 0,
       "color_idx": 7,
       "display": 8,
-      "profile_label_en": "Stock Neutral",
-      "profile_label_zh": "原厂直通",
+      "profile_label_en": "Firmware Default",
+      "profile_label_zh": "固件默认",
       "dirty": 0,
       "dirty_name": "clean"
     }
   },
   "manifest_problems": [],
-  "manifest_checks_true": 28,
-  "manifest_checks_total": 28,
+  "manifest_checks_true": 30,
+  "manifest_checks_total": 30,
   "allowed_change_regions": [
     [
       "hook_ipc_0xbc5ea",

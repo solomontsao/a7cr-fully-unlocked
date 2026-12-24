@@ -1,22 +1,22 @@
 ..........................................
 ----------------------------------------------------------------------
-Ran 42 tests in 53.692s
+Ran 42 tests in 55.852s
 
 OK
-== Round7 R7-W V2-B CP-only cp_only_driver mock-session dry run (no camera; NOT device evidence) ==
+== Round7 R7-V3 V3 CP-only cp_only_driver mock-session dry run (no camera; NOT device evidence) ==
 PASS  host_runner exists (built from audited g1write.c)
 PASS  stock sha == 7ae3e710…
-PASS  candidate sha == 5822a911…
+PASS  candidate sha == 7e6b3763…
 PASS  candidate diff == 157 runs / 792 B
 [cponly] PASS euid_root: euid=0
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
-[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 [cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
@@ -31,17 +31,17 @@ PASS  candidate diff == 157 runs / 792 B
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
-[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811500 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-cponly
+[cponly] PASS host_free_space: free=809597 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-cponly
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -53,15 +53,15 @@ PASS  candidate diff == 157 runs / 792 B
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
 [cponly] PASS result_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…
+[cponly] PASS result_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
-[cponly] PASS readback_cpapp_sha256: sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS readback_windows_equal_expected: mismatches=0
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
@@ -87,13 +87,13 @@ PASS  candidate diff == 157 runs / 792 B
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] wbi-drop (write): PASS stop_reason=OK exit=0
-[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-cponly
+[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-cponly
 [cponly] NEXT: power the camera OFF, take the battery out for >=60 s, reinsert, boot; then run: cponly_driver.py verify --out <this dir>
 PASS  mock write: exit 0, cponly-write.json PASS  :: rc=0 stop=OK
 PASS  mock write: result before=stock after=candidate flags=0 mode=1 zero_change=0
-PASS  mock write: in-session readback sha == candidate  :: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-PASS  mock write: real worker changed the temp cpapp copy to candidate 5822a911…
-PASS  mock write: candidate policy recorded (live_cp_v2b / revert==stock / state zero)
+PASS  mock write: in-session readback sha == candidate  :: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+PASS  mock write: real worker changed the temp cpapp copy to candidate 7e6b3763…
+PASS  mock write: candidate policy recorded (live_cp_v3 / revert==stock / state zero)
 PASS  mock write: dynamic diff 157 runs / 792 B, windows 10 / 1241 B
 PASS  mock write: request 2770 B flags=0 saved; windows saved in out dir
 PASS  mock write: WBI drop PASS (before 2 -> after 0, *wbi4, fresh_drop_log=1)
@@ -104,12 +104,12 @@ PASS  mock write: request result writes=10 readback=10 bytes=1241 rollback=0
 [cponly] PASS euid_root: euid=0
 [cponly] PASS write_evidence_pass: cponly-write.json status=PASS
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
@@ -117,14 +117,14 @@ PASS  mock write: request result writes=10 readback=10 bytes=1241 rollback=0
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS readback_cpapp_sha256: sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS readback_windows_equal_expected: mismatches=0
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] verdict=PASS stop_reason=OK exit_code=0
-[cponly] candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
 PASS  mock verify(candidate): exit 0, cponly-verify.json PASS  :: rc=0 stop=OK
 PASS  mock verify(candidate): verdict PASS, final_state=candidate  :: PASS
@@ -132,12 +132,12 @@ PASS  mock verify(candidate): readback expected_state candidate sha == candidate
 [cponly] PASS euid_root: euid=0
 [cponly] PASS prior_write_evidence: cponly-write.json status=PASS
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
@@ -152,18 +152,18 @@ PASS  mock verify(candidate): readback expected_state candidate sha == candidate
 [cponly] PASS request_file_size: file_size=18085024
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
-[cponly] PASS request_expected_before_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS request_expected_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS request_expected_after_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_shas_differ: before=5822a911677a986d… after=7ae3e7105cd6c641…
+[cponly] PASS request_expected_shas_differ: before=7e6b37639f009c44… after=7ae3e7105cd6c641…
 [cponly] PASS request_windows_exact: 10 windows: before=candidate after=stock
-[cponly] PASS request_built: cponly-rollback-request.bin: 2770 B sha256=ff569638c01ae6f4… direction=rollback mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-rollback-request.bin: 2770 B sha256=5e36a95ebd419c47… direction=rollback mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811498 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-cponly
+[cponly] PASS host_free_space: free=809597 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-cponly
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=ff569638c01ae6f4b11dd390d17380da4c738bf82e70cc878a67774c72fa2def
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=5e36a95ebd419c472e061192af967a6ad5f1eac91182bbfd45fa78ca5977748a
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -175,11 +175,11 @@ PASS  mock verify(candidate): readback expected_state candidate sha == candidate
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
-[cponly] PASS result_before_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS result_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS result_after_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_expected_shas: exp_before=5822a911677a986d… exp_after=7ae3e7105cd6c641…
+[cponly] PASS result_expected_shas: exp_before=7e6b37639f009c44… exp_after=7ae3e7105cd6c641…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
@@ -209,7 +209,7 @@ PASS  mock verify(candidate): readback expected_state candidate sha == candidate
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] wbi-drop (rollback): PASS stop_reason=OK exit=0
-[cponly] rollback step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-cponly
+[cponly] rollback step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-cponly
 [cponly] NEXT: power the camera OFF, take the battery out for >=60 s, reinsert, boot; then run: cponly_driver.py rollback-verify --out <this dir>
 PASS  mock rollback: exit 0, cponly-rollback.json PASS  :: rc=0 stop=OK
 PASS  mock rollback: result before=candidate after=stock flags=0
@@ -218,12 +218,12 @@ PASS  mock rollback: aggregate INCOMPLETE awaiting_rollback_cold_boot_verify  ::
 [cponly] PASS euid_root: euid=0
 [cponly] PASS rollback_evidence_pass: cponly-rollback.json status=PASS
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
@@ -237,19 +237,19 @@ PASS  mock rollback: aggregate INCOMPLETE awaiting_rollback_cold_boot_verify  ::
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] verdict=ROLLED_BACK stop_reason=OK exit_code=0
-[cponly] candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
 PASS  mock rollback-verify: exit 0, PASS, readback == stock
 PASS  mock rollback-verify: verdict ROLLED_BACK, final_state=stock, exit 0  :: ROLLED_BACK
 PASS  mock: rollback bytes equal the original stock (exact inverse)
 [cponly] verify: rollback_recorded_use_expect_stock: cponly-rollback.json is PASS; candidate is no longer the expected state — run verify --expect stock / rollback-verify
 PASS  mock: verify --expect candidate after rollback -> exit 2, evidence intact
-[cponly] rollback: rollback_already_recorded: /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-cponly/cponly-rollback.json status=PASS; use --force only if you really intend another rollback attempt
+[cponly] rollback: rollback_already_recorded: /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-cponly/cponly-rollback.json status=PASS; use --force only if you really intend another rollback attempt
 PASS  mock: second rollback -> exit 2, ROLLED_BACK evidence intact
 [cponly] verdict=ROLLED_BACK stop_reason=OK exit_code=0
-[cponly] candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
 [cponly]   write: status=PASS stop_reason=OK
 [cponly]   wbi_drop: status=PASS stop_reason=OK
@@ -260,13 +260,13 @@ PASS  mock: second rollback -> exit 2, ROLLED_BACK evidence intact
 PASS  mock status --out: ROLLED_BACK -> exit 0
 [cponly] PASS euid_root: euid=0
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
-[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 [cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
@@ -279,17 +279,17 @@ PASS  mock status --out: ROLLED_BACK -> exit 0
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
-[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811489 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-before-mismatch
+[cponly] PASS host_free_space: free=809595 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-before-mismatch
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] FAIL result_status_ok: status=9 (BEFORE_SHA) errno=0
 [cponly] FAIL result_phase_done: phase=3
@@ -301,27 +301,27 @@ PASS  mock status --out: ROLLED_BACK -> exit 0
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] FAIL result_file_size: file_size=18085024 file_size_after=0
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
-[cponly] FAIL result_before_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] FAIL result_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] FAIL result_after_sha: 0000000000000000000000000000000000000000000000000000000000000000
-[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
-[cponly] write step: FAIL stop_reason=result_validation_failed exit=4 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-before-mismatch
+[cponly] write step: FAIL stop_reason=result_validation_failed exit=4 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-before-mismatch
 PASS  mock: write on candidate -> exit 4, FAIL result_validation_failed (status 9 BEFORE_SHA), file untouched  :: rc=4 stop=result_validation_failed st=9
 [cponly] PASS euid_root: euid=0
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
-[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 [cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
@@ -334,17 +334,17 @@ PASS  mock: write on candidate -> exit 4, FAIL result_validation_failed (status 
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
-[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811484 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-silent-revert
+[cponly] PASS host_free_space: free=809595 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-silent-revert
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -356,30 +356,30 @@ PASS  mock: write on candidate -> exit 4, FAIL result_validation_failed (status 
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
 [cponly] PASS result_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…
+[cponly] PASS result_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
-[cponly] PASS readback_cpapp_sha256: sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS readback_windows_equal_expected: mismatches=0
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
-[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-silent-revert
+[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-silent-revert
 [cponly] write PASS but --wbi-drop was NOT requested: run `cponly_driver.py wbi-drop --out <this dir>` (new session) before the cold boot; the aggregate stays INCOMPLETE until it is done
 [cponly] PASS euid_root: euid=0
 [cponly] PASS write_evidence_pass: cponly-write.json status=PASS
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
@@ -387,24 +387,24 @@ PASS  mock: write on candidate -> exit 4, FAIL result_validation_failed (status 
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] FAIL readback_cpapp_sha256: sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] FAIL readback_cpapp_sha256: sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] FAIL readback_windows_equal_expected: mismatches=10
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
 [cponly] verdict=FAIL stop_reason=verify:readback_sha_mismatch exit_code=4
-[cponly] candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
 PASS  mock: write PASS then silent revert -> verify exit 4, FAIL readback_sha_mismatch  :: rc=0,4 verify_stop=readback_sha_mismatch
 [cponly] PASS euid_root: euid=0
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
-[cponly] PASS windows_json_valid: source=windows:/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/cp-driver/candidates/live_cp_v2b/windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=windows:/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/candidates/live_cp_v3/windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 [cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
@@ -419,17 +419,17 @@ PASS  mock: write PASS then silent revert -> verify exit 4, FAIL readback_sha_mi
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
-[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811481 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-windows
+[cponly] PASS host_free_space: free=809595 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-windows
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -441,15 +441,15 @@ PASS  mock: write PASS then silent revert -> verify exit 4, FAIL readback_sha_mi
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
 [cponly] PASS result_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…
+[cponly] PASS result_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
-[cponly] PASS readback_cpapp_sha256: sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS readback_windows_equal_expected: mismatches=0
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
@@ -475,18 +475,18 @@ PASS  mock: write PASS then silent revert -> verify exit 4, FAIL readback_sha_mi
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] wbi-drop (write): PASS stop_reason=OK exit=0
-[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-windows
+[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-windows
 [cponly] NEXT: power the camera OFF, take the battery out for >=60 s, reinsert, boot; then run: cponly_driver.py verify --out <this dir>
-PASS  mock --windows write: exit 0, candidate=live_cp_v2b, 10 windows, sha == candidate  :: rc=0 stop=OK
+PASS  mock --windows write: exit 0, candidate=live_cp_v3, 10 windows, sha == candidate  :: rc=0 stop=OK
 [cponly] PASS euid_root: euid=0
 [cponly] PASS write_evidence_pass: cponly-write.json status=PASS
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
@@ -494,25 +494,25 @@ PASS  mock --windows write: exit 0, candidate=live_cp_v2b, 10 windows, sha == ca
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS readback_cpapp_sha256: sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS readback_windows_equal_expected: mismatches=0
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] verdict=PASS stop_reason=OK exit_code=0
-[cponly] candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
 PASS  mock --windows verify: exit 0, verdict PASS, state=candidate
 [cponly] PASS euid_root: euid=0
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
-[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 [cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
@@ -525,17 +525,17 @@ PASS  mock --windows verify: exit 0, verdict PASS, state=candidate
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
-[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811487 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-name
+[cponly] PASS host_free_space: free=809592 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-name
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -547,31 +547,31 @@ PASS  mock --windows verify: exit 0, verdict PASS, state=candidate
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
 [cponly] PASS result_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…
+[cponly] PASS result_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
-[cponly] PASS readback_cpapp_sha256: sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS readback_windows_equal_expected: mismatches=0
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
-[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-name
+[cponly] write step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-name
 [cponly] write PASS but --wbi-drop was NOT requested: run `cponly_driver.py wbi-drop --out <this dir>` (new session) before the cold boot; the aggregate stays INCOMPLETE until it is done
-PASS  mock --candidate-name write: exit 0, candidate=live_cp_v2b, sha == index sha  :: rc=0 stop=OK
+PASS  mock --candidate-name write: exit 0, candidate=live_cp_v3, sha == index sha  :: rc=0 stop=OK
 [cponly] PASS euid_root: euid=0
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
-[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
 [cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
@@ -584,17 +584,17 @@ PASS  mock --candidate-name write: exit 0, candidate=live_cp_v2b, sha == index s
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
 [cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=5822a911677a986d…
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
 [cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
-[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=91b580e87dfddb0f… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811483 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-readback-error
+[cponly] PASS host_free_space: free=809592 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-readback-error
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=91b580e87dfddb0fb7b49bab4139d86dfc88039c92d4f1e9eec50e4ea9ee0778
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -606,29 +606,29 @@ PASS  mock --candidate-name write: exit 0, candidate=live_cp_v2b, sha == index s
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
 [cponly] PASS result_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_after_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=5822a911677a986d…
+[cponly] PASS result_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
-[cponly] FAIL readback_cpapp_sha256: sha256=f56cf3ba6c3fd01a0aac0234d89bedb89a1853ccb0e2988ba23a262dfa5191c3 expected_candidate=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] FAIL readback_cpapp_sha256: sha256=87b9f627b9ffea29e987cbb941c5b42752aaa6ba1b0cccc065c635199ae936f1 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] FAIL readback_windows_equal_expected: mismatches=1
 [cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
 [cponly] PASS umount: cmd2 umount returned
-[cponly] write step: FAIL stop_reason=readback_sha_mismatch exit=4 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-readback-error
-PASS  mock readback-error: write -> exit 4, FAIL readback_sha_mismatch (worker bytes really are candidate)  :: rc=4 stop=readback_sha_mismatch cam=5822a911
+[cponly] write step: FAIL stop_reason=readback_sha_mismatch exit=4 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-readback-error
+PASS  mock readback-error: write -> exit 4, FAIL readback_sha_mismatch (worker bytes really are candidate)  :: rc=4 stop=readback_sha_mismatch cam=7e6b3763
 [cponly] PASS euid_root: euid=0
 [cponly] PASS prior_write_evidence: cponly-write.json status=FAIL
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
@@ -643,18 +643,18 @@ PASS  mock readback-error: write -> exit 4, FAIL readback_sha_mismatch (worker b
 [cponly] PASS request_file_size: file_size=18085024
 [cponly] PASS request_window_count: window_count=10 (windows JSON 10)
 [cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
-[cponly] PASS request_expected_before_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS request_expected_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS request_expected_after_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS request_expected_shas_differ: before=5822a911677a986d… after=7ae3e7105cd6c641…
+[cponly] PASS request_expected_shas_differ: before=7e6b37639f009c44… after=7ae3e7105cd6c641…
 [cponly] PASS request_windows_exact: 10 windows: before=candidate after=stock
-[cponly] PASS request_built: cponly-rollback-request.bin: 2770 B sha256=ff569638c01ae6f4… direction=rollback mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_built: cponly-rollback-request.bin: 2770 B sha256=5e36a95ebd419c47… direction=rollback mode=1 flags=0 windows=10 bytes=1241
 [cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
-[cponly] PASS host_free_space: free=811482 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-readback-error
+[cponly] PASS host_free_space: free=809592 MiB at /private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-readback-error
 [cponly] PASS mock_camera_identity: fake session: ILCE-7CR 054c:0e86 (no USB in this test)
 [cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
 [cponly] PASS mount: cmd2 mount returned
 [cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
-[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=ff569638c01ae6f4b11dd390d17380da4c738bf82e70cc878a67774c72fa2def
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=5e36a95ebd419c472e061192af967a6ad5f1eac91182bbfd45fa78ca5977748a
 [cponly] PASS result_magic: magic=b'A7G1R001' version=1
 [cponly] PASS result_status_ok: status=0 (OK) errno=0
 [cponly] PASS result_phase_done: phase=10
@@ -666,11 +666,11 @@ PASS  mock readback-error: write -> exit 4, FAIL readback_sha_mismatch (worker b
 [cponly] PASS result_errno_zero: errno_value=0
 [cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
 [cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
-[cponly] PASS result_inode_nonzero: inode=105496549
+[cponly] PASS result_inode_nonzero: inode=105656958
 [cponly] PASS result_euid_pid: euid=0 pid=4242
-[cponly] PASS result_before_sha: 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] PASS result_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] PASS result_after_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
-[cponly] PASS result_expected_shas: exp_before=5822a911677a986d… exp_after=7ae3e7105cd6c641…
+[cponly] PASS result_expected_shas: exp_before=7e6b37639f009c44… exp_after=7ae3e7105cd6c641…
 [cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
 [cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
 [cponly] PASS result_worker_cleanup: worker self-unlink ok
@@ -700,18 +700,18 @@ PASS  mock readback-error: write -> exit 4, FAIL readback_sha_mismatch (worker b
 [cponly] PASS umount: cmd2 umount returned
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] wbi-drop (rollback): PASS stop_reason=OK exit=0
-[cponly] rollback step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_677ctw9m/out-readback-error
+[cponly] rollback step: PASS stop_reason=OK exit=0 out=/private/var/folders/_5/qv5lnq2105554j86gtpv0nzw0000gn/T/a7cr_cponly_mock_41xtpy33/out-readback-error
 [cponly] NEXT: power the camera OFF, take the battery out for >=60 s, reinsert, boot; then run: cponly_driver.py rollback-verify --out <this dir>
 PASS  mock readback-error: rollback after the failed write -> exit 0 PASS, camera back to stock 7ae3e710…  :: rc=0 stop=OK
 [cponly] PASS euid_root: euid=0
 [cponly] PASS rollback_evidence_pass: cponly-rollback.json status=PASS
 [cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
-[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
 [cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
 [cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
-[cponly] PASS candidate_indexed: candidate sha256=5822a911677a986d… index entry=live_cp_v2b
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
 [cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
-[cponly] PASS candidate_policy_recomputed: live_cp_v2b sha=5822a911677a986d… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
 [cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
 [cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
 [cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
@@ -726,11 +726,11 @@ PASS  mock readback-error: rollback after the failed write -> exit 0 PASS, camer
 [cponly] PASS mock_post_session_snapshot: fake session (no USB snapshot)
 [cponly] verify readback PASS but fix verdict=FAIL stop_reason=write:readback_sha_mismatch (missing/failed earlier step)
 [cponly] verdict=FAIL stop_reason=write:readback_sha_mismatch exit_code=4
-[cponly] candidate=live_cp_v2b sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
-[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
 [cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
 PASS  mock readback-error: rollback-verify step PASS readback==stock (aggregate stays FAIL from the readback-error write)  :: rc=4 step=PASS verdict=FAIL
-PASS  mock: out-of-bounds candidate (stray 0x100) rejected before any camera I/O  :: candidate_config_invalid: candidate oob-candidate.bin sha256=1ab06f4f300dacaafa2967ba6b0f27dbde64056cb7741bb367bf262a60d1f053 is not the audited live_cp_v2b (5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b): sha256=1ab06f4f300dacaafa2967ba6b0f
+PASS  mock: out-of-bounds candidate (stray 0x100) rejected before any camera I/O  :: candidate_config_invalid: candidate oob-candidate.bin sha256=e793748d25f616266b91f666df483e9dfc7fa799ba13ba2734ca9b9ed4470b4b is not the audited live_cp_v3 (7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7): sha256=e793748d25f616266b91f666df483
 PASS  worker auto-rollback: wrong expected_after -> AFTER_SHA (15), writes=10, rollback_status=0, rollback_windows_ok=10  :: status=15 writes=10 rb=10 rb_st=0
 PASS  worker auto-rollback: file is byte-identical to stock again
 PASS  mock: events.jsonl has write/verify/rollback phases

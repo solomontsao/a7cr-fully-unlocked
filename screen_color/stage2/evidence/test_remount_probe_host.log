@@ -1,5 +1,5 @@
-== A7CR v2b/stage2 (stage2-remount) probe host-shim tests (x86_64; temp copies only) ==
-PASS  host_runner_probe built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/build/host_runner_probe
+== A7CR v3/stage2 (stage2-remount) probe host-shim tests (x86_64; temp copies only) ==
+PASS  host_runner_probe built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/build/host_runner_probe
 
 --- P1 success: ro -> rw -> open OK -> ro -> open EROFS ---
 PASS  P1 report A7S2M001 896 B  :: 896
@@ -54,7 +54,7 @@ PASS  P10 status OPEN_RW_FAILED, open_rw_errno=2 (ENOENT)  :: ('OPEN_RW_FAILED',
 PASS  P10 ro restore still happens + verified
 PASS  P10 mounts back to ro  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
 
-test_remount_probe_host: 34/34 PASS; 0.6s
+test_remount_probe_host: 34/34 PASS; 0.9s
 RESULT: PASS
 
 [exit=0]

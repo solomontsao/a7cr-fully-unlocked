@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""cp_only_driver.py — A7CR round7 R7-W V2-B CP-only apply/readback/rollback driver.
+"""cp_only_driver.py — A7CR round7 R7-V3 V3 CP-only apply/readback/rollback driver.
 
 WHAT THIS IS
 ------------
 A copy of the round7 P3b ``g3_driver.py`` state machine (same write -> WBI drop
 -> cold boot -> verify -> rollback -> rollback-verify flow, same A7G1W001
 request / A7G1R001 result ABI, same audited workers, same out JSON lineage)
-retargeted to the **round7 V2-B CP live-menu candidate** — the only bytes it
+retargeted to the **round7 V3 CP live-menu candidate** — the only bytes it
 is allowed to write are that candidate's declared change regions inside
 ``/cp/cpapp-b.bin``.
 
-CANDIDATE (pinned; ``candidate_index.json`` -> ``live_cp_v2b``)
+CANDIDATE (pinned; ``candidate_index.json`` -> ``live_cp_v3``)
 ---------------------------------------------------------------
-  path   work/screencolor-port/round7/v2b/live/out/studio211/cpapp-menu.bin
-  sha256 5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b
+  path   work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
+  sha256 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
   size   18,085,024 B   (Studio 2.11 stock 7ae3e710… is the before state)
   diff   157 runs / 792 changed bytes, all inside the declared change regions:
             * 7 hook words (4 B each) — 4 shared veneers in the cave:
@@ -33,7 +33,8 @@ CANDIDATE (pinned; ``candidate_index.json`` -> ``live_cp_v2b``)
   decode_config reports 0xA1 (no GAIN/GAMMA), gain (R,G,B)=(128,128,128),
   gamma (0,0,0), matrix identity -> the installed
   engine is neutral: state==0 -> boot display (temp 4 = Standard, display 8 =
-  Stock Neutral / 原厂直通, color_idx 7).  So the post-cold-boot observation must be **stock-like**.
+  Firmware Default / 固件默认, color_idx 7).  The default boot is neutral, so the
+  post-cold-boot observation must be **stock-like**.
 
 WINDOWS: DERIVED, THEN COALESCED (G1 ABI limits)
 ------------------------------------------------
@@ -53,7 +54,7 @@ both: ``windows`` (10 request spans) and ``diff_runs`` (the 157 exact runs).
 
 GUARDRAILS (all hard; exit 2/4 on any failure, never retried)
 -------------------------------------------------------------
-  * candidate content pinned: sha256 5822a911…, 157 runs / 792 B, all inside
+  * candidate content pinned: sha256 7e6b3763…, 157 runs / 792 B, all inside
     ALLOWED_CHANGE_REGIONS, state file 0x4800..0x4840 stock-zero,
     ``a7cr_live_cp.inspect_cp_live`` OK (through=1, no MAT2, identity, neutral
     boot cfg), ``patch_cp_live(enabled=False) == stock`` (revert == stock),
@@ -80,7 +81,7 @@ STATUS / GATES (do not overclaim)
 
 SUBCOMMANDS
 -----------
-  write          apply session: stock -> live_cp_v2b candidate (flags=0);
+  write          apply session: stock -> live_cp_v3 candidate (flags=0);
                  in-session readback == candidate; ``--wbi-drop`` chains WBI.
   verify         post-cold-boot readback. default ``--expect candidate``;
                  ``--expect stock`` = rollback confirmation.
@@ -100,7 +101,7 @@ CANONICAL FLOW (full absolute paths: see REPORT.md; the user has copied
   user: power off -> battery out >=60 s -> reinsert -> boot -> MSC 0E86
   verify --out ...
   user: LOOK at the rear LCD: it must stay STOCK-LIKE (state==0 -> boot
-        display 8 / temp 4); any strong tint / black screen / card not
+        display 8 = Firmware Default / 固件默认, temp 4); any strong tint / black screen / card not
         recognised / 0D68 -> STOP (see REPORT.md judgment table)
   rollback --out ... --wbi-drop
   user: cold boot again -> MSC 0E86
@@ -155,8 +156,8 @@ g0_read = G1.g0_read                # noqa: E402
 # ---------------------------------------------------------------------------
 EXPECTED_STOCK_SHA = "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
 EXPECTED_CPAPP_SIZE = 18085024
-EXPECTED_CANDIDATE_SHA = "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
-EXPECTED_CANDIDATE_NAME = "live_cp_v2b"
+EXPECTED_CANDIDATE_SHA = "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7"
+EXPECTED_CANDIDATE_NAME = "live_cp_v3"
 EXPECTED_DIFF_RUN_COUNT = 157
 EXPECTED_CHANGED_BYTES = 792
 EXPECTED_WINDOW_COUNT = 10
@@ -178,7 +179,7 @@ DEFAULT_STOCK = WS / "work" / "screencolor-port" / "cp" / "cpapp-b.bin"
 DEFAULT_CANDIDATE = LIVE_DIR / "out" / "studio211" / "cpapp-menu.bin"
 DEFAULT_MANIFEST = LIVE_DIR / "out" / "studio211" / "candidate-manifest.json"
 DEFAULT_INDEX = HERE / "candidate_index.json"
-DEFAULT_WINDOWS = HERE / "candidates" / "live_cp_v2b" / "windows.json"
+DEFAULT_WINDOWS = HERE / "candidates" / "live_cp_v3" / "windows.json"
 DEFAULT_WORKER = G1_DIR / "g1write.so"
 DEFAULT_WBI_WORKER = G1_DIR / "wbi.so"
 DEFAULT_DUMP_WORKER = WS / "work" / "live" / "worker" / "a7cr-partdump.so"
@@ -350,7 +351,7 @@ def _rel(path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# live_cp_v2b candidate policy (structural, engine-backed, manifest cross-check)
+# live_cp_v3 candidate policy (structural, engine-backed, manifest cross-check)
 # ---------------------------------------------------------------------------
 def _manifest_changed_ranges(manifest: dict) -> list[tuple[int, int]]:
     out: list[tuple[int, int]] = []
@@ -374,11 +375,11 @@ def _manifest_regions(manifest: dict) -> list[dict]:
     return out
 
 
-MANIFEST_CHECKS_REQUIRED = 28
+MANIFEST_CHECKS_REQUIRED = 30
 
 
 def manifest_problems(manifest: dict | None, stock: bytes, cand: bytes) -> list[str]:
-    """Cross-check the V2-B candidate manifest against the actual bytes."""
+    """Cross-check the V3 candidate manifest against the actual bytes."""
     problems: list[str] = []
     if not isinstance(manifest, dict):
         return ["candidate manifest missing or not a JSON object"]
@@ -447,13 +448,13 @@ def manifest_problems(manifest: dict | None, stock: bytes, cand: bytes) -> list[
 
 def candidate_policy_problems(data: bytes, stock: bytes | None = None,
                               manifest: dict | None = None) -> list[str]:
-    """Reasons a candidate is NOT the audited round7 live_cp_v2b cpapp candidate.
+    """Reasons a candidate is NOT the audited round7 live_cp_v3 cpapp candidate.
 
-    Accepted candidate = EXACTLY the single live candidate: sha256 5822a911…,
+    Accepted candidate = EXACTLY the single live candidate: sha256 7e6b3763…,
     18,085,024 B, 157 diff runs / 792 B all inside ALLOWED_CHANGE_REGIONS,
     state page stock-zero, ``inspect_cp_live`` OK (through=1, no MAT2,
     identity, neutral boot cfg), ``patch_cp_live(enabled=False) == stock``,
-    and (if given) the V2-B candidate-manifest cross-check.
+    and (if given) the V3 candidate-manifest cross-check.
     """
     problems: list[str] = []
     if not isinstance(data, (bytes, bytearray)):
@@ -463,7 +464,7 @@ def candidate_policy_problems(data: bytes, stock: bytes | None = None,
         return [f"size={len(data)} != {EXPECTED_CPAPP_SIZE}"]
     sha = sha256_hex(data)
     if sha != EXPECTED_CANDIDATE_SHA:
-        problems.append(f"sha256={sha} != audited live_cp_v2b {EXPECTED_CANDIDATE_SHA}")
+        problems.append(f"sha256={sha} != audited live_cp_v3 {EXPECTED_CANDIDATE_SHA}")
     if data[LIVE_STATE_FILE:LIVE_STATE_FILE + LIVE_STATE_BYTES] != bytes(LIVE_STATE_BYTES):
         problems.append("live_state file page 0x4800..0x4840 is not stock-zero "
                         "(state must not be baked into the file)")
@@ -578,7 +579,7 @@ def resolve_candidate(args, *, stock_data: bytes | None = None) -> dict | None:
     """Resolve --candidate / --candidate-name to a validated candidate info dict.
 
     Returns None when neither option was given.  Hard checks: file exists,
-    18,085,024 B, indexed sha, and the full live_cp_v2b policy (sha pinned,
+    18,085,024 B, indexed sha, and the full live_cp_v3 policy (sha pinned,
     157 runs / 792 B inside the allowed regions, state page zero, live engine
     inspect OK, revert == stock, candidate-manifest cross-check).
     """
@@ -612,7 +613,7 @@ def resolve_candidate(args, *, stock_data: bytes | None = None) -> dict | None:
             problems = candidate_policy_problems(data, stock_data, manifest)
             raise G1.G1Stop("candidate_config_invalid",
                             f"candidate {path.name} sha256={sha} is not the audited "
-                            f"live_cp_v2b ({EXPECTED_CANDIDATE_SHA}): "
+                            f"live_cp_v3 ({EXPECTED_CANDIDATE_SHA}): "
                             + "; ".join(problems[:10]), EXIT_PREFLIGHT)
     else:
         name = name_opt
@@ -636,7 +637,7 @@ def resolve_candidate(args, *, stock_data: bytes | None = None) -> dict | None:
     problems = candidate_policy_problems(data, stock_data, manifest)
     if problems:
         raise G1.G1Stop("candidate_config_invalid",
-                        "candidate fails the live_cp_v2b policy: " + "; ".join(problems[:10]),
+                        "candidate fails the live_cp_v3 policy: " + "; ".join(problems[:10]),
                         EXIT_PREFLIGHT)
     decoded = candidate_facts(data, stock_data, manifest)
     return {
@@ -719,7 +720,7 @@ def derive_windows(stock: bytes, cand: bytes, *, candidate_name: str | None = No
         manifest = load_json(DEFAULT_MANIFEST)
     problems = candidate_policy_problems(cand, stock, manifest)
     if problems:
-        raise ValueError("candidate fails the live_cp_v2b policy: " + "; ".join(problems[:8]))
+        raise ValueError("candidate fails the live_cp_v3 policy: " + "; ".join(problems[:8]))
     runs = diff_runs(stock, cand)
     if not runs:
         raise ValueError("no diff runs between stock and candidate")
@@ -776,7 +777,7 @@ def derive_windows(stock: bytes, cand: bytes, *, candidate_name: str | None = No
     out = {
         "schema": CPONLY_SCHEMA,
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "purpose": "Round7 R7-W V2-B CP-only apply: stock -> live_cp_v2b cpapp-menu.bin; "
+        "purpose": "Round7 R7-V3 V3 CP-only apply: stock -> live_cp_v3 cpapp-menu.bin; "
                    "diff_runs = exact maximal runs (157/792 B); windows = coalesced "
                    "G1 request spans (10/1241 B); before_hex := stock, after_hex := candidate",
         "rule": "diff runs are derived, never assumed; request windows are the deterministic "
@@ -852,7 +853,7 @@ def validate_windows(wn: dict, *, expect_stock_sha: str | None = None) -> list[s
             or any(c not in "0123456789abcdef" for c in csha)):
         errors.append(f"candidate.sha256={csha!r} is not a sha256")
     elif csha != EXPECTED_CANDIDATE_SHA:
-        errors.append(f"candidate.sha256={csha!r} != audited live_cp_v2b {EXPECTED_CANDIDATE_SHA!r}")
+        errors.append(f"candidate.sha256={csha!r} != audited live_cp_v3 {EXPECTED_CANDIDATE_SHA!r}")
     if cand.get("size") != EXPECTED_CPAPP_SIZE:
         errors.append(f"candidate.size={cand.get('size')!r} != {EXPECTED_CPAPP_SIZE}")
     if csha is not None and csha == stock.get("sha256"):
@@ -1329,7 +1330,7 @@ def base_state(step: str) -> dict:
     return {
         "schema": STEP_SCHEMA,
         "step": step,
-        "tool": "work/screencolor-port/round7/v2b/cp-driver/cp_only_driver.py",
+        "tool": "work/screencolor-port/round7/v3/cp-driver/cp_only_driver.py",
         "driver_sha256": sha256_file(Path(__file__).resolve()),
         "g1_driver_dependency_sha256": sha256_file(G1_DIR / "g1_driver.py"),
         "started_utc": utcnow(),
@@ -1527,7 +1528,7 @@ def _candidate_side_checks(state: dict, args, wn: dict, cinfo: dict | None) -> N
                   f"manifest_agrees={(dec.get('manifest') or {}).get('manifest_agrees')}")
         if not ok_rec:
             raise G1.G1Stop("candidate_config_invalid",
-                            "windows JSON decoded_config is not a valid live_cp_v2b policy record",
+                            "windows JSON decoded_config is not a valid live_cp_v3 policy record",
                             EXIT_PREFLIGHT)
         state["candidate_decoded"] = dec
     else:
@@ -1545,12 +1546,12 @@ def _candidate_side_checks(state: dict, args, wn: dict, cinfo: dict | None) -> N
         problems = candidate_policy_problems(cand_data, stock_data, manifest)
         runs = diff_runs(stock_data, cand_data) if len(stock_data) == len(cand_data) else []
         add_check(state, "candidate_policy_recomputed", not problems,
-                  f"live_cp_v2b sha={sha256_hex(cand_data)[:16]}… diff={len(runs)} runs / "
+                  f"live_cp_v3 sha={sha256_hex(cand_data)[:16]}… diff={len(runs)} runs / "
                   f"{sum(l for _o, l in runs)} B; sha-pin/state-zero/inspect/revert/manifest "
                   + (f"problems={problems[:4]}" if problems else "ok"))
         if problems:
             raise G1.G1Stop("candidate_config_invalid",
-                            "candidate fails the live_cp_v2b policy: " + "; ".join(problems[:8]),
+                            "candidate fails the live_cp_v3 policy: " + "; ".join(problems[:8]),
                             EXIT_PREFLIGHT)
         state["candidate_facts_recomputed"] = candidate_facts(cand_data, stock_data, manifest)
     else:
@@ -1863,7 +1864,7 @@ def _common_write_preflight(state: dict, args, wn: dict, *, direction: str,
 
 
 # ---------------------------------------------------------------------------
-# WRITE session (CP-only apply: stock -> live_cp_v2b, flags=0)
+# WRITE session (CP-only apply: stock -> live_cp_v3, flags=0)
 # ---------------------------------------------------------------------------
 def run_write(args) -> int:
     try:
@@ -2462,9 +2463,9 @@ def refresh_result(out_dir: Path) -> dict:
         "diff_run_count": win.get("diff_run_count"),
         "diff_bytes": win.get("diff_bytes"),
         "facts": {
-            "round": "round7-R7W-v2b",
+            "round": "round7-R7V3-v3",
             "suite": "round7-cponly",
-            "candidate": "live_cp_v2b",
+            "candidate": "live_cp_v3",
             "candidate_policy_ok": bool((cand.get("decoded") or {}).get("policy_ok")),
             "cp_only": True,
             "ap_side_included": False,
@@ -2715,12 +2716,12 @@ def run_selftest(args=None) -> int:
               flush=True)
         return ok
 
-    print("== A7CR round7 R7-W V2-B CP-only live_cp_v2b driver offline selftest "
+    print("== A7CR round7 R7-V3 V3 CP-only live_cp_v3 driver offline selftest "
           "(no root, no camera) ==", flush=True)
 
     # 1) constants + artifacts ------------------------------------------------
     ck("stock sha == 7ae3e710…", EXPECTED_STOCK_SHA.startswith("7ae3e710"))
-    ck("candidate sha == 5822a911…", EXPECTED_CANDIDATE_SHA.startswith("5822a911"))
+    ck("candidate sha == 7e6b3763…", EXPECTED_CANDIDATE_SHA.startswith("7e6b3763"))
     ck("cp-only flags == 0 (non-zero-change)", CPONLY_FLAGS == 0)
     ck("diff counts: 157 runs / 792 B",
        (EXPECTED_DIFF_RUN_COUNT, EXPECTED_CHANGED_BYTES) == (157, 792))
@@ -2730,8 +2731,8 @@ def run_selftest(args=None) -> int:
     idx_doc = load_json(DEFAULT_INDEX) or {}
     ck("candidate_index schema", idx_doc.get("_meta", {}).get("schema") == INDEX_SCHEMA,
        idx_doc.get("_meta", {}).get("schema"))
-    ck("candidate_index has exactly the live_cp_v2b candidate",
-       names == ["live_cp_v2b"], names)
+    ck("candidate_index has exactly the live_cp_v3 candidate",
+       names == ["live_cp_v3"], names)
     ck("candidate manifest exists", isinstance(manifest, dict), str(DEFAULT_MANIFEST))
     ck("candidate manifest schema == a7cr-screencolor-port/cp-live-candidate/2",
        isinstance(manifest, dict)
@@ -2740,7 +2741,7 @@ def run_selftest(args=None) -> int:
     ck("candidate manifest variant == studio211 / round == 7",
        isinstance(manifest, dict) and manifest.get("variant") == "studio211"
        and manifest.get("round") == 7)
-    ck("live engine is round7/v2b/live/a7cr_live_cp.py",
+    ck("live engine is round7/v3/live/a7cr_live_cp.py",
        Path(LIVE.__file__).resolve() == (LIVE_DIR / "a7cr_live_cp.py").resolve(),
        str(Path(LIVE.__file__).resolve()))
     ck("g1write worker exists", DEFAULT_WORKER.is_file(), str(DEFAULT_WORKER))
@@ -2815,12 +2816,12 @@ def run_selftest(args=None) -> int:
        all(stock[at:at + 4] == old for at, old, _n in hooks))
 
     # 4) candidate -------------------------------------------------------------
-    entry = index.get("live_cp_v2b") or {}
+    entry = index.get("live_cp_v3") or {}
     cpath = _ws_path(entry.get("path", "")) if entry else DEFAULT_CANDIDATE
     ck("candidate file exists", cpath.is_file(), str(cpath))
     cand = cpath.read_bytes() if cpath.is_file() else b""
     ck("candidate size == 18,085,024", len(cand) == EXPECTED_CPAPP_SIZE, len(cand))
-    ck("candidate sha == index sha == 5822a911…",
+    ck("candidate sha == index sha == 7e6b3763…",
        sha256_hex(cand) == entry.get("sha256") == EXPECTED_CANDIDATE_SHA, sha256_hex(cand))
     ck("candidate sha != stock sha", sha256_hex(cand) != EXPECTED_STOCK_SHA)
     ck("index diff_span_count == 157 and changed_bytes == 792",
@@ -2839,7 +2840,7 @@ def run_selftest(args=None) -> int:
        info.get("through_en") is True and info.get("mat2_en") is False
        and info.get("gain_en") is False and info.get("gamma_en") is False)
     st = info.get("state") or {}
-    ck("boot state == temp_idx 4 (Standard) / color_idx 7 -> display 8 (Stock Neutral) / dirty 0",
+    ck("boot state == temp_idx 4 (Standard) / color_idx 7 -> display 8 (Firmware Default / 固件默认) / dirty 0",
        st.get("temp_idx") == 4 and st.get("color_idx") == 7 and st.get("display") == 8 and st.get("dirty") == 0,
        f"temp={st.get('temp_idx')} display={st.get('display')} dirty={st.get('dirty')}")
     ck("inspect hooks == 7", len(info.get("hooks") or []) == 7)
@@ -2871,13 +2872,13 @@ def run_selftest(args=None) -> int:
        and cand[0xADA6FA:0xADA6FE] == hooks[6][2])
     cave_changed = sum(l for o, l in runs if region_for(o, l) == "cave")
     code_changed = sum(l for o, l in runs if region_for(o, l) == "live_code")
-    ck("cave changed 89 B / live_code changed 678 B (V2-B)",
+    ck("cave changed 89 B / live_code changed 678 B (V3)",
        cave_changed == 89 and code_changed == 678,
        f"cave={cave_changed} live_code={code_changed}")
-    ck("live_code bytes == manifest layout sha (2ee6ef3c…)",
+    ck("live_code bytes == manifest layout sha (f7b7d7e5…)",
        sha256_hex(cand[LIVE_CODE_FILE:LIVE_CODE_FILE + LIVE_CODE_SIZE])
        == (manifest or {}).get("layout", {}).get("live_code", {}).get("sha256")
-       == "2ee6ef3c5fd5f284090cc13a41dba5d2e32b347c59825a31a59dca10074400bf")
+       == "f7b7d7e5be69a1bf6a7321e369020d1dab946901cfeb4569cecb00554a70b7ef")
     ck("candidate cave cfg bytes == manifest boot_config_raw",
        cand[LIVE_CFG_FILE:LIVE_CFG_FILE + LIVE_CFG_SIZE].hex()
        == (manifest or {}).get("boot_config_raw"),
@@ -2890,7 +2891,7 @@ def run_selftest(args=None) -> int:
     ck("index entry changed_bytes == 792", entry.get("changed_bytes") == 792)
     ck("index _meta.stock.sha256 == stock sha",
        (idx_doc.get("_meta", {}).get("stock") or {}).get("sha256") == EXPECTED_STOCK_SHA)
-    ck("index _meta round == round7-R7W-v2b", idx_doc.get("_meta", {}).get("round") == "round7-R7W-v2b")
+    ck("index _meta round == round7-R7V3-v3", idx_doc.get("_meta", {}).get("round") == "round7-R7V3-v3")
     ck("index allowed_regions == ALLOWED_CHANGE_REGIONS",
        [(r.get("name"), r.get("offset"), r.get("length"))
         for r in entry.get("allowed_regions", [])] == list(ALLOWED_CHANGE_REGIONS))
@@ -3040,7 +3041,7 @@ def run_selftest(args=None) -> int:
     ck("driver (non-selftest code) does not mention old candidate shas",
        "f2f9b0be" not in head_src and "2d661b9f" not in head_src
        and "62984f28" not in head_src and "6e5c6e96" not in head_src)
-    ck("driver pins the candidate sha 5822a911… and 157/792/10/1241",
+    ck("driver pins the candidate sha 7e6b3763… and 157/792/10/1241",
        EXPECTED_CANDIDATE_SHA in head_src and "EXPECTED_DIFF_RUN_COUNT = 157" in head_src
        and "EXPECTED_CHANGED_BYTES = 792" in head_src
        and "EXPECTED_WINDOW_COUNT = 10" in head_src
@@ -3070,14 +3071,14 @@ def _raises(fn) -> bool:
 # ---------------------------------------------------------------------------
 def _add_common(ap: argparse.ArgumentParser, *, windows_default=None) -> None:
     ap.add_argument("--out", default=None,
-                    help="evidence dir (write default: work/.../v2b/cp-driver/out/v2-cponly-<UTC>; "
+                    help="evidence dir (write default: work/.../v3/cp-driver/out/v2-cponly-<UTC>; "
                          "verify/rollback/wbi-drop/status default: latest cponly-* dir)")
     ap.add_argument("--windows", default=windows_default,
                     help="windows JSON (a7cr-cponly-windows/v1); write derives it from "
                          "--candidate when omitted; verify/rollback reuse <out>/cponly-windows.json")
     ap.add_argument("--candidate", default=None,
-                    help="candidate cpapp-menu.bin; must be the audited live_cp_v2b "
-                         "(sha256 5822a911…); windows + expected after sha are derived from "
+                    help="candidate cpapp-menu.bin; must be the audited live_cp_v3 "
+                         "(sha256 7e6b3763…); windows + expected after sha are derived from "
                          "the exact stock<->candidate diff")
     ap.add_argument("--candidate-name", default=None,
                     help="candidate name from candidate_index.json (alternative to --candidate)")
@@ -3086,7 +3087,7 @@ def _add_common(ap: argparse.ArgumentParser, *, windows_default=None) -> None:
     ap.add_argument("--index", default=str(DEFAULT_INDEX),
                     help="candidate_index.json path")
     ap.add_argument("--manifest", default=str(DEFAULT_MANIFEST),
-                    help="V2-B candidate-manifest.json path (required; cross-checked)")
+                    help="V3 candidate-manifest.json path (required; cross-checked)")
     ap.add_argument("--worker", default=str(DEFAULT_WORKER))
     ap.add_argument("--dump-worker", default=str(DEFAULT_DUMP_WORKER))
     ap.add_argument("--wbi-worker", default=str(DEFAULT_WBI_WORKER))
@@ -3108,14 +3109,14 @@ def _add_common(ap: argparse.ArgumentParser, *, windows_default=None) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        description="A7CR round7 R7-W V2-B CP-only apply/readback/rollback driver "
-                    "(live_cp_v2b cpapp candidate only: sha256 5822a911…, 792 B / 157 "
+        description="A7CR round7 R7-V3 V3 CP-only apply/readback/rollback driver "
+                    "(live_cp_v3 cpapp candidate only: sha256 7e6b3763…, 792 B / 157 "
                     "diff runs in 7 hooks + cave + live_code; flags=0; windows derived "
                     "from the stock<->candidate diff and coalesced to 10 G1 request "
                     "windows; write/verify/rollback/rollback-verify)")
     sub = ap.add_subparsers(dest="command", required=True)
 
-    pw = sub.add_parser("write", help="CP-only apply session: stock -> live_cp_v2b candidate "
+    pw = sub.add_parser("write", help="CP-only apply session: stock -> live_cp_v3 candidate "
                                       "(derived windows, flags=0) + readback; --wbi-drop "
                                       "chains WBI")
     _add_common(pw)

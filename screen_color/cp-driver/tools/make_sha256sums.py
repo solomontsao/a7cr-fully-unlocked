@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""make_sha256sums.py — (re)write round7/v2b/cp-driver/SHA256SUMS.
+"""make_sha256sums.py — (re)write round7/v3/cp-driver/SHA256SUMS.
 
-Covers every regular file under round7/v2b/cp-driver/ except SHA256SUMS itself and
+Covers every regular file under round7/v3/cp-driver/ except SHA256SUMS itself and
 the self-referential evidence/sha256sums_check.txt (and __pycache__ / .DS_Store
 junk).  Format is `shasum -a 256 -c` compatible.
 """

@@ -1,1492 +1,484 @@
 {
-  "schema": "a7cr-screencolor-round7-verify-v2b/1",
-  "round": 7,
-  "task": "task-75 (R7-Y)",
-  "verifier": "v2b-verifier",
-  "generated_at": "2026-12-23",
+  "schema": "a7cr-round7-v3-verify-verdict/1",
+  "task": "task-90 (R7-V3D — V3 独立交叉验收)",
+  "verifier": "v3-verifier (independent; wrote only v3/verify/**)",
+  "generated_utc": "2026-12-24T02:19:00+00:00",
+  "generated_local": "2026-12-24 10:16 CST (Asia/Shanghai)",
   "verdict": "PASS_WITH_REQUIRED_FIXES",
-  "release_gate": "HOLD_UNTIL_REQUIRED_FIXES",
-  "headline": "V2-B offline technical acceptance PASS: 95/95 recompute + 111/111 stage2 + 64 live + 44x4 verify_candidate + 113 selftest + 42/41 driver + 48/96/70 stage2 + 18/18 own replay + 6/6 negative probes. Release gate HOLD: v2b/RUNBOOK.md is not merged with stage2 (16 task-74 placeholders, no AP commands, no RUNBOOK-STAGE2 link), AP out dir and rollback-order conflict between the two runbooks, and top-level v2b/SHA256SUMS omits stage2 (77 files). No candidate bytes need to change.",
-  "review": {
-    "1_table": {
-      "status": "PASS",
-      "note": "cfg strict 0.5 tint ladder; d8 neutral 0xA1; R/G axis non-decreasing; exact 8-bit B/G + G-share blip at d12->d13 (OBS-1)"
-    },
-    "2_defaults": {
-      "status": "PASS",
-      "note": "BOOT_PROFILE_RAW=7; zero state -> display 8 Stock Neutral; (4,7)==boot; (4,8)=G+0.5 (127,128,127) != boot; old (4,8)==boot invariant gone"
-    },
-    "3_candidates": {
-      "status": "PASS",
-      "note": "studio 5822a911..., golden 2ffa7bd2...; 157 runs/792 B in 7 hooks+cave+live_code; state 64x0 untouched; revert==stock; 2 eor immediates 7<->8 only"
-    },
-    "4_uxc": {
-      "status": "PASS",
-      "note": "EN c810ec67... 158,964 B; ZH 611a4b73... 139,180 B; independent UXC-v7 decode; new tier ladder + mode 8 stock; no stale wording; inverse==stock"
-    },
-    "5_cp_driver": {
-      "status": "PASS",
-      "note": "fec1ff20...; 10 windows/1241 B; request 2770; selftest 113/113; 42/42+41/41; 6/6 negative probes reject out-of-bounds/state-baked/window tamper"
-    },
-    "6_stage2": {
-      "status": "PASS",
-      "note": "driver 9b058bc1...; appFw 14/255 identical to stage2-remount; EN 3 win 46+864 @158100 -> 158964; ZH 3 win 46+880 @138300 -> 139180; requests 862/1132/1148; own replay 18/18; roundtrip 70/70; check 48/48; selftest 96/96"
-    },
-    "7_runbook": {
-      "status": "FAIL",
-      "note": "not merged: 16 task-74 lines in v2b/RUNBOOK.md, no AP commands, no RUNBOOK-STAGE2 reference, out dir mismatch, rollback-order contradiction; see MF-1..3"
-    },
-    "8_cross_consistency": {
-      "status": "PARTIAL",
-      "note": "all content pins agree; top-level v2b/SHA256SUMS is stale (59 entries, 0 stage2, 77 files missing); see MF-4"
-    },
-    "9_risks": {
-      "status": "PASS_WITH_NOTES",
-      "note": "tint amplitude max ~5% (R/G x1.049 d15, x0.953 d1); d7/d9 +-0.8% near noise; d0==d8 assumption; d8 neutral only at temp standard; stored setting; --force guards; ext2 no journal + 1 block; no real-device V2-B evidence"
-    }
+  "one_line": "V3 的 16 档表/候选字节/UXC/pins/预测数字/测试/v2b 未改 独立复算全部通过（206 checks: 205 PASS, 唯一 FAIL = D-15 doc sync）；必改仅文档同步（F01–F03）+ lead 重建 root SHA 纳入 verify（F04）。",
+  "scope": {
+    "v3_root": "work/screencolor-port/round7/v3",
+    "comparison": "work/screencolor-port/round7/v2b (read-only)",
+    "wrote": [
+      "work/screencolor-port/round7/v3/verify/**"
+    ],
+    "did_not_write": [
+      "v3 其它目录",
+      "v2b",
+      "delivery",
+      "相机/设备"
+    ],
+    "camera_touched": false
   },
   "check_counts": {
-    "recompute": {
-      "passed": 95,
-      "total": 95,
-      "failed": []
+    "recompute_total": 206,
+    "passed": 205,
+    "failed": 1,
+    "failed_ids": [
+      "D-15"
+    ],
+    "by_section": {
+      "T (16-row table / boot)": 13,
+      "E (engine / lookup / predictions)": 29,
+      "C (candidates / diffs / rebuild)": 54,
+      "U (UXC)": 28,
+      "P (pins / stage2)": 37,
+      "D (docs / state evidence)": 18,
+      "S (SHA256SUMS)": 6,
+      "N (negative probes)": 6,
+      "L (recorded test logs)": 15
     },
-    "stage2_recompute": {
-      "passed": 111,
-      "total": 111,
-      "failed": []
+    "note": "唯一 FAIL = D-15 文档同步（lead 10:01 已重建 root SHA / 更新 measure_plate，但 5 份根文档 10:00 定稿仍写旧状态）。无代码/字节/pin/测试缺陷。"
+  },
+  "verified_facts": {
+    "mapping": {
+      "rows": 16,
+      "display_0": "absolute {}",
+      "display_8": "BOOT_DEFAULT",
+      "tint_gm": {
+        "1": -6.0,
+        "2": -5.0,
+        "3": -4.0,
+        "4": -3.0,
+        "5": -2.0,
+        "6": -1.0,
+        "7": -0.5,
+        "9": 0.5,
+        "10": 1.0,
+        "11": 2.0,
+        "12": 3.0,
+        "13": 4.0,
+        "14": 5.0,
+        "15": 6.0
+      },
+      "neutral_gains": {
+        "0": [
+          128,
+          128,
+          128
+        ],
+        "1": [
+          117,
+          128,
+          119
+        ],
+        "2": [
+          119,
+          128,
+          120
+        ],
+        "3": [
+          121,
+          128,
+          122
+        ],
+        "4": [
+          123,
+          128,
+          123
+        ],
+        "5": [
+          124,
+          128,
+          125
+        ],
+        "6": [
+          126,
+          128,
+          126
+        ],
+        "7": [
+          127,
+          128,
+          127
+        ],
+        "8": [
+          128,
+          128,
+          128
+        ],
+        "9": [
+          128,
+          127,
+          128
+        ],
+        "10": [
+          128,
+          126,
+          128
+        ],
+        "11": [
+          128,
+          124,
+          128
+        ],
+        "12": [
+          128,
+          123,
+          127
+        ],
+        "13": [
+          128,
+          121,
+          127
+        ],
+        "14": [
+          128,
+          119,
+          127
+        ],
+        "15": [
+          128,
+          118,
+          127
+        ]
+      },
+      "all_16_tint_only": true,
+      "all_identity_through1_no_mat2": true,
+      "gain_en_false_only_0_8": true
     },
-    "doc_checks": {
-      "passed": 44,
-      "total": 50,
-      "failed": [
-        "v2b/RUNBOOK.md has NO \"task-74\" placeholder left (AP merged)",
-        "v2b/RUNBOOK.md links to stage2/RUNBOOK-STAGE2.md",
-        "stage2/RUNBOOK-STAGE2.md flow table + §8 note are mutually consistent on shared cold boot #3",
-        "AP out dir is the SAME in both runbooks",
-        "v2b/REPORT.md has NO \"task-74\" placeholder left (report merged / stage2 mentioned)",
-        "top-level v2b/SHA256SUMS covers the stage2 directory"
-      ]
+    "boot": {
+      "BOOT_PROFILE_RAW": 7,
+      "BOOT_TEMP_RAW": 4,
+      "decode_live_state_zero": {
+        "temp_idx": 4,
+        "color_idx": 7,
+        "display": 8,
+        "dirty": 0,
+        "temp_label_en": "Standard (0)",
+        "profile_label_en": "Firmware Default",
+        "profile_label_zh": "固件默认"
+      },
+      "d0_equals_d8_bytes_neutral": true,
+      "d0_block": {
+        "flags": "0xa1",
+        "gain": [
+          128,
+          128,
+          128
+        ],
+        "gamma": [
+          0,
+          0,
+          0
+        ]
+      },
+      "stored_raw0_display": 15,
+      "stored_raw0_label": "Tint Magenta M+6"
     },
-    "live_run_tests": {
-      "passed": 64,
-      "total": 64
+    "candidate": {
+      "studio211": {
+        "stock": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306",
+        "candidate": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+        "size": 18085024,
+        "manifest": "ab8a9417100d4ae2493585238793d5c507a7e3567eaadb2ec94c14d687e7a229",
+        "manifest_size": 50455
+      },
+      "golden201": {
+        "stock": "2160603247968bb1e620c06f1448bf56fea6e37cb077c780a99b83082c416d67",
+        "candidate": "d5c6cd4983b197dfca0acde83839089dca1c6a21984a09441bebfb8029d91a5a",
+        "size": 18085024,
+        "manifest": "63d3ebe7cc3f3ec7d8363b7156e669cd459b898dcf0da6e9bd56ca5affc38565",
+        "manifest_size": 50446
+      },
+      "diff_vs_stock": {
+        "runs": 157,
+        "bytes": 792,
+        "regions_changed": {
+          "hooks": 25,
+          "cave": 89,
+          "live_code": 678,
+          "live_state": 0
+        }
+      },
+      "diff_vs_v2b": {
+        "runs": 15,
+        "bytes": 16,
+        "changed_rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "offsets": [
+          "0xb27750",
+          "0xb27752",
+          "0xb2776c",
+          "0xb2776e",
+          "0xb27788",
+          "0xb2778a",
+          "0xb277a4",
+          "0xb277a6",
+          "0xb277c0",
+          "0xb277c2",
+          "0xb27869",
+          "0xb27885",
+          "0xb278a1",
+          "0xb278bd",
+          "0xb278d9"
+        ]
+      },
+      "state_file_zero": true,
+      "live_code_sha256_neutral": "f7b7d7e5be69a1bf6a7321e369020d1dab946901cfeb4569cecb00554a70b7ef",
+      "live_code_sha256_demo": "49dcf691bc0f82ff14afa31a12287daf3d6a6e7831aacc2ce8d230d96106d864",
+      "verify_candidate_rebuild": {
+        "runs": 4,
+        "checks_per_run": 47,
+        "failed": 0
+      },
+      "verify_candidate_norebuild": {
+        "runs": 2,
+        "checks_per_run": 43,
+        "failed": 0
+      },
+      "manifest_checks": "30/30 true",
+      "revert_equals_stock": true,
+      "rebuild_equals_output": true,
+      "compute_active_config": {
+        "neutral_16x7": 112,
+        "all_boots_3x7x16": 336,
+        "through1": 336,
+        "no_mat2": 336,
+        "identity": 336,
+        "gains_in_range": 336
+      }
     },
-    "verify_candidate_rebuild": {
-      "runs": 4,
-      "checks_each": 44,
-      "failed": 0
+    "uxc": {
+      "en": {
+        "sha256": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
+        "size": 158972,
+        "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+        "stock_size": 158100
+      },
+      "zh": {
+        "sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
+        "size": 139172,
+        "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+        "stock_size": 138300
+      },
+      "entries_decoded": 2531,
+      "count": 3932,
+      "group": 4,
+      "labels": 23,
+      "labels_changed_vs_v2b": [
+        "0x02008778",
+        "0x02008790"
+      ],
+      "labels_changed_vs_stock": 23,
+      "diff_vs_stock": "3 runs / 918 B (42+4 edit + 872 append)",
+      "label_0x02008790": "0原厂直通 / 8固件默认 / 1-7偏绿：G+6、G+5、G+4、G+3、G+2、G+1、G+0.5 / 9-15偏品：M+0.5、M+1、M+2、M+3、M+4、M+5、M+6",
+      "label_0x02008778": "…标准色温加模式0为原厂直通。 / …Standard color temp with profile 0 is stock.",
+      "residual_old_menu_text": false
     },
-    "cp_driver_selftest": {
-      "passed": 113,
-      "total": 113
+    "pins": {
+      "cp_driver": {
+        "candidate_index": "ac6e8027124ce5fea0510ae3a55df85495e1668c59bec1603533e755656bc509",
+        "driver": "5bcaff101e47c9d85ec24fe6d7135d05520a625ad69cf48bf8ad8d4daa0d7818",
+        "builder": "039feaf8715e71349ab1186c4d6a47ada3a93d499d632a4650366053da8a5295",
+        "windows_json": "572c7dcfe780433f09bc1885c1c7a4b275a9a6918ffb8dd3340a2f6aa6548385",
+        "live_engine": "513cf6b2c9cd475fb37eafc181e21663fe9cad87337a2a79b48631c61ea2d9c7",
+        "candidate_name": "live_cp_v3",
+        "window_count": 10,
+        "window_bytes": 1241,
+        "diff_run_count": 157,
+        "changed_bytes": 792,
+        "request_bytes": 2770
+      },
+      "stage2": {
+        "driver": "3251ede39dd63997b6397d2f0574e3fe2b3883aca67da07b5c9bb1e39f4a6f9f",
+        "abi": "a85acee3044c167950ad72fd1fb5fb034904b90ae2366e8178ea53772c8cac97",
+        "manifest": "974ffdd173481f4623ca082b07bffe5f2aa80322d86f9ee21c60f2b69aa76191",
+        "worker": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415",
+        "probe": "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d",
+        "appfw_stock": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+        "appfw_studio": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+        "appfw_golden": "205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288",
+        "windows_install": {
+          "appfw": 14,
+          "uxc_en": 3,
+          "uxc_zh": 3
+        },
+        "request_bytes_install": {
+          "appfw": 862,
+          "uxc_en": 1140,
+          "uxc_zh": 1140,
+          "total": 3142
+        },
+        "request_bytes_zero_change": {
+          "appfw": 862,
+          "uxc_en": 252,
+          "uxc_zh": 252,
+          "total": 1366
+        },
+        "uxc_tail_append": 872,
+        "uxc_prefix_edit_bytes": 46,
+        "roundtrip": "70/70 PASS (independent 6x4 replay byte-exact)"
+      }
     },
-    "cp_driver_run_tests": {
-      "unittest": 42,
-      "mock_session": 41,
-      "failed": 0
+    "sums": {
+      "live": 36,
+      "cp_driver": 20,
+      "stage2": 66,
+      "root": 133,
+      "root_all_ok": true,
+      "root_includes_out": false,
+      "root_includes_verify": false,
+      "verify_files_pending_root_rebuild": true
     },
-    "stage2_check": {
-      "passed": 48,
-      "total": 48
+    "docs": {
+      "prediction_tables_checked": {
+        "EXPECTED_main": 16,
+        "EXPECTED_delta": 16,
+        "EXPECTED_sampling": 9,
+        "RUNBOOK_judgement": 8,
+        "REPORT_1_1": 16,
+        "README_2": 16,
+        "manifest_profile_rows": 16,
+        "v3_prediction_table": 16,
+        "full_table": 336
+      },
+      "runbook_paths_distinct": 15,
+      "runbook_paths_missing_expected": 5,
+      "v3_not_on_camera_stated": true,
+      "current_stock_evidence_ok": true,
+      "v2b_old_shas_only_historical": true
     },
-    "stage2_selftest": {
-      "passed": 96,
-      "total": 96
-    },
-    "stage2_roundtrip": {
-      "passed": 70,
-      "total": 70
-    },
-    "stage2_own_replay": {
-      "passed": 18,
-      "total": 18
-    },
-    "negative_probes": {
-      "passed": 6,
-      "total": 6
-    },
-    "stage2_run_tests_original": {
-      "passed": 10,
-      "total": 10
-    },
-    "stage2_run_tests_shadow_rerun": {
-      "passed": 9,
-      "total": 10,
-      "note": "only SHA256SUMS -c fails because shadow absolute path got embedded in regenerated evidence; 65/66 normalized files == original sums; original 10/10 + sums OK is consistent"
+    "v2b_unchanged": {
+      "shasum_ok": 164,
+      "shasum_total": 164,
+      "sha_covered_new_files": 0,
+      "newer_uncovered": {
+        "out": 25,
+        "pycache": 7
+      },
+      "sha256sums_sha": "0a3389bf7e97406146918daeac7a9449600b6b3ecfb5d7d0439a76eb5bf9b0e5"
     }
   },
   "required_fixes": [
     {
-      "id": "MF-1",
-      "severity": "blocking",
-      "title": "v2b/RUNBOOK.md not merged with stage2 (16 task-74 placeholders; no AP commands; no RUNBOOK-STAGE2 reference); v2b/REPORT.md also stale (11 task-74 lines, index omits stage2)",
-      "evidence": [
-        "RUNBOOK.md L8,13,18,19,23,35,96,147,149,160,162,168,210,212,247,324",
-        "REPORT.md L6,25,131,133,191,238,249,250,251,290,309",
-        "grep RUNBOOK-STAGE2 in RUNBOOK.md/REPORT.md = 0 hits",
-        "doc_checks.py: runbook merge checks FAIL"
+      "id": "F01",
+      "type": "doc-sync: root SHA256SUMS status",
+      "issue": "v3/SHA256SUMS was rebuilt by lead at 10:01 (133 entries; shasum -c rc=0; covers all v3 files except out/, __pycache__ and verify/), but five root docs still describe the old 164-entry copy as stale / not to be used.",
+      "files": [
+        {
+          "file": "README.md",
+          "lines": "121-122",
+          "text": "已知遗留 ... v3/SHA256SUMS（2026-12-23 的旧副本）已过期、不要用它 shasum -c; ..."
+        },
+        {
+          "file": "REPORT.md",
+          "lines": "100, 229, 274-275, 326, 345",
+          "text": "未写 v3/SHA256SUMS / 未重生成已过期（旧副本 164 条）/ 旧副本（过期，待 lead 重生成）/ 待办③"
+        },
+        {
+          "file": "RUNBOOK.md",
+          "lines": "151, 532",
+          "text": "不要跑 v3/SHA256SUMS：根目录这份是旧副本、已过期 ... 不要用根 v3/SHA256SUMS（旧，待重生成）"
+        },
+        {
+          "file": "OUT-INDEX.md",
+          "line": "81",
+          "text": "v3/SHA256SUMS（根）是旧副本、已过期（待 lead 重生成）"
+        }
       ],
-      "fix": "Replace §3.4/3.6/3.9/3.12 placeholders with the absolute-path stage2_driver.py commands from stage2/RUNBOOK-STAGE2.md; update §0 flow, §2 preflight (add stage2 check/selftest/run_tests/shasum), §7 checklist; add pointer to stage2/RUNBOOK-STAGE2.md; update REPORT with stage2 delivery + numbers and remove task-74 text."
+      "required": "Update all to: root v3/SHA256SUMS has been rebuilt and `shasum -a 256 -c SHA256SUMS` is all OK (133 entries before verify/; covers v3/ except out/, __pycache__). After adding v3/verify/**, lead must rebuild it once more so verify/ is included; then state the new count. Do NOT tell the operator not to use the root SHA."
     },
     {
-      "id": "MF-2",
-      "severity": "blocking",
-      "title": "AP out dir mismatch: v2b/RUNBOOK.md uses .../round7/v2b/out/v2b-ap-install-1; stage2/RUNBOOK-STAGE2.md commands use .../round7/v2b/stage2/out/v2b-ap-install-1",
-      "evidence": [
-        "v2b/RUNBOOK.md L150,162,212,247,353",
-        "stage2/RUNBOOK-STAGE2.md L25,36,100,140,174,206,289,299"
+      "id": "F02",
+      "type": "doc-sync: measure_plate.py docstring already upgraded",
+      "issue": "lead updated measure_plate.py at 10:01 to V3 text (its --help now says V3 and lists d1 R/G x0.914 etc.); docs still say 'docstring 仍是 V2-B 文字 / 测量代码未变 / docstring 旧'.",
+      "files": [
+        {
+          "file": "README.md",
+          "lines": "34, 122"
+        },
+        {
+          "file": "REPORT.md",
+          "lines": "270, 276, 325"
+        },
+        {
+          "file": "RUNBOOK.md",
+          "lines": "294"
+        },
+        {
+          "file": "EXPECTED-TABLE.md",
+          "lines": "189"
+        }
       ],
-      "fix": "Unify to .../round7/v2b/stage2/out/v2b-ap-install-1 (all four stage2 commands already use it); update v2b RUNBOOK flow/checklist/handoff accordingly."
+      "required": "Remove/replace the 'V2-B docstring' caveats: state that measure_plate.py --help now carries the V3 judgement table; still judge by RUNBOOK §4 / EXPECTED-TABLE (measurement code unchanged). DELETE README §5 '已知遗留' sentence about docstring; REPORT §5.4 item 2; REPORT line 325 file-tree note; RUNBOOK line 294 note; EXPECTED line 189 note. (RUNBOOK line 296's V2-B measurement-experience note is historical and is fine.)"
     },
     {
-      "id": "MF-3",
-      "severity": "blocking",
-      "title": "Rollback order contradiction in stage2/RUNBOOK-STAGE2.md: §0 rows 7-9 (cold boot #3 -> AP rbv -> CP rollback -> cold boot -> CP rbv) contradicts its own §8 note and v2b/RUNBOOK.md (AP rollback -> CP rollback -> ONE shared cold boot #3 -> both rbv)",
-      "evidence": [
-        "stage2/RUNBOOK-STAGE2.md L41-43 vs L218-221",
-        "v2b/RUNBOOK.md L40-42, L210-252"
+      "id": "F03",
+      "type": "doc-sync: independent verifier is now done",
+      "issue": "After this report, statements saying the independent verifier has not run are stale.",
+      "files": [
+        {
+          "file": "README.md",
+          "line": "120",
+          "text": "... 独立 verifier 复核未做。"
+        },
+        {
+          "file": "REPORT.md",
+          "lines": "242, 277",
+          "text": "未做: ... 独立 verifier 复核（由 lead 另行安排） / 3. 本轮无独立 verifier 复核"
+        },
+        {
+          "file": "REPORT.md",
+          "line": "345",
+          "text": "待办 ② 独立 verifier 复核（可选）"
+        }
       ],
-      "fix": "Adopt the shared cold boot: AP rollback -> CP rollback -> cold boot #3 -> AP rbv + CP rbv. Rewrite stage2 §0 rows 7-9 and the '接着...' at L218; keep numbering consistent with v2b RUNBOOK."
+      "required": "Replace with: 独立 verifier 复核已完成 → v3/verify/VERIFY-REPORT.md（task-90 / R7-V3D：PASS_WITH_REQUIRED_FIXES；evidence/recompute.json 205/206, only D-15 = these doc-sync items）。Update README 验收状态 accordingly."
     },
     {
-      "id": "MF-4",
-      "severity": "blocking",
-      "title": "top-level v2b/SHA256SUMS is stale: 59 entries, 0 stage2 entries; 77 stage2 files (+ itself) not covered",
-      "evidence": [
-        "v2b/SHA256SUMS has 59 lines, grep stage2/ = 0",
-        "doc_checks: missing 78 = stage2 77 + SHA256SUMS",
-        "stage2/REPORT.md §7.5 already notes top sums need lead rebuild"
-      ],
-      "fix": "After MF-1..3 edits, regenerate stage2/SHA256SUMS if stage2 docs change, then rebuild top-level v2b/SHA256SUMS covering the whole tree (stage2 mandatory; include verify/ recommended) and verify `shasum -a 256 -c SHA256SUMS` is all OK."
+      "id": "F04",
+      "type": "lead action: rebuild root SHA after verify/ is added",
+      "issue": "Root v3/SHA256SUMS (133 entries, all OK) predates v3/verify/** and therefore does not cover the verifier deliverables. This is expected per task-90 ('lead 之后重建 v3 根 SHA256SUMS 纳入 verify').",
+      "required": "After applying F01-F03: regenerate v3/SHA256SUMS over v3/ excluding out/ and __pycache__ (include verify/** and the updated docs); confirm `cd v3 && shasum -a 256 -c SHA256SUMS` all OK; update documented count. Re-run `python3 v3/verify/recompute.py` -> expect 206/206 (D-15 clears once docs are fixed)."
     }
   ],
   "non_blocking_notes": [
-    {
-      "id": "OBS-1",
-      "topic": "gain monotonicity wording",
-      "detail": "Exact 8-bit gains are NOT strictly monotonic: d12=(128,124,128)->d13=(128,124,127) makes B/G 1.0323->1.0242 (d14 1.0325) and G-share 0.32632->0.32718; G abs ties d12=d13. tint_gm cfg is a strict 0.5 ladder and R/G is non-decreasing (ties d2=d3,d12=d13); sampled d1/4/7/8/9/12/15 are monotonic in both R/G and B/G. Amend REPORT/RUNBOOK wording to 'R/G primary axis'."
-    },
-    {
-      "id": "OBS-2",
-      "topic": "small amplitude at d7/d9",
-      "detail": "d7 R/G 0.9922 and d9 1.0079 are only +-0.8% from d8 (near photo noise); d1 0.9531 (-4.7%), d15 1.0492 (+4.9%), Y d15 0.966, d1-d15 R/G span 10.1%. Judge with d1/d4 vs d12/d15; RUNBOOK's d1<=0.97 / d15>=1.03 gates are reasonable."
-    },
-    {
-      "id": "OBS-3",
-      "topic": "d8 neutral only at temp standard",
-      "detail": "compute_active_config multiplies every profile row (incl d8 {}) by the temp axis; d8 at temp 0..6: (128,118,104), (128,121,110), (128,123,116), (128,126,122), (128,128,128), (122,124,128), (116,121,128). RUNBOOK already requires 色温 标准(0)."
-    },
-    {
-      "id": "OBS-4",
-      "topic": "display 0 assumption",
-      "detail": "display 0 = BOOT_DEFAULT per task table (unspecified kept old meaning); under neutral boot d0 == d8 (both 0xA1 128/128/128/gamma0); non-neutral boot d0==boot!=d8. Needs owner sign-off."
-    },
-    {
-      "id": "OBS-5",
-      "topic": "--force / --no-readback",
-      "detail": "Both drivers still accept --force (bypasses fresh-out / prior-rollback guards) and --no-readback (stage2 skips in-session readback; cp-only has the arg). RUNBOOK forbids them and no bash block contains them (doc_checks PASS). Remind operator."
-    },
-    {
-      "id": "OBS-6",
-      "topic": "stage2 evidence embeds absolute paths",
-      "detail": "run_tests.py rewrites evidence then runs SHA256SUMS -c. Rerunning in a shadow/renamed dir makes evidence differ by path -> sums fail. In the real dir it is deterministic. Never compare shadow evidence to original sums; after any in-place rerun regenerate sums."
-    },
-    {
-      "id": "OBS-7",
-      "topic": "no V2-B real-device evidence",
-      "detail": "All V2-B checks are offline. Prior G4-redo was an earlier P3a candidate (66f3cf78...): menu/temp/gain-15 worked, tint direction consistent but weak, gamma rows not visible. V2-B is all tint via the validated gain path but smaller (+-0.5..3.5). Needs photo quantisation."
-    }
+    "stage2/tests/run_tests.py 会重写 stage2/evidence/*（受 stage2/SHA256SUMS 覆盖）；在镜像路径里跑会因路径字符串写入 evidence 使 SHA 步 9/10。路径归一后 9 个 evidence 与原文件逐字节相同；原树 SHA 66/66 OK 且原 evidence/run_tests.txt=10/10 → 非缺陷。",
+    "stage2/a7ap_sha256.h 是 SHA-256 实现（无 pin 常量，b9c8ef08…，与 v2b 同）；UXC/appFw/request pin 在 stage2_abi.py TARGETS + stage2_manifest.json（全部核对一致）。",
+    "measure_plate.py 的 docstring/--help 已是 V3（lead 10:01 更新；与 v2b diff 只在该 docstring），docs 中“仍是 V2-B”文案陈旧 → F02。",
+    "v2b 未覆盖的 out/(25) 与 __pycache__/(7) 较新（真机 rollback / 解释器缓存）；SHA 覆盖 164 文件全部 OK 且无 00:00 后修改 → v2b 未被本轮改。",
+    "v3/SHA256SUMS 当前 133 条不含 verify/（符合 task-90 约定，lead 之后重建） → F04。"
   ],
-  "artifacts": {
-    "studio_candidate": {
-      "sha256": "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b",
-      "size": 18085024,
-      "changed_bytes": 792,
-      "diff_runs": 157,
-      "windows": 10,
-      "window_bytes": 1241
-    },
-    "golden_candidate": {
-      "sha256": "2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95",
-      "size": 18085024,
-      "changed_bytes": 792,
-      "diff_runs": 157
-    },
-    "uxc_en": {
-      "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
-      "size": 158964,
-      "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
-      "stock_size": 158100
-    },
-    "uxc_zh": {
-      "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
-      "size": 139180,
-      "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-      "stock_size": 138300
-    },
-    "cp_only_driver": {
-      "sha256": "fec1ff2078f5d0f801aec61d4049d6cee8b45528180bbe76349fef97b39fbaa1"
-    },
-    "stage2_driver": {
-      "sha256": "9b058bc1ee9f2bcca70953c27580b02047cfbea57c66a0db730281a1b3881f8b"
-    },
-    "stage2_abi": {
-      "sha256": "90aefad32fbe85cda17b02731b2ecc6e0a503717f96a25d8b707191bafd30b99"
-    },
-    "stage2_manifest": {
-      "sha256": "f70da1a99ce1ad3e8d86ce018d8cb74fca63b229705a4100226323763d0da6f4"
-    }
-  },
-  "table": {
-    "display_to_gain_neutral_boot": {
-      "0": [
-        128,
-        128,
-        128
-      ],
-      "1": [
-        122,
-        128,
-        123
-      ],
-      "2": [
-        123,
-        128,
-        123
-      ],
-      "3": [
-        123,
-        128,
-        124
-      ],
-      "4": [
-        124,
-        128,
-        125
-      ],
-      "5": [
-        125,
-        128,
-        126
-      ],
-      "6": [
-        126,
-        128,
-        126
-      ],
-      "7": [
-        127,
-        128,
-        127
-      ],
-      "8": [
-        128,
-        128,
-        128
-      ],
-      "9": [
-        128,
-        127,
-        128
-      ],
-      "10": [
-        128,
-        126,
-        128
-      ],
-      "11": [
-        128,
-        125,
-        128
-      ],
-      "12": [
-        128,
-        124,
-        128
-      ],
-      "13": [
-        128,
-        124,
-        127
-      ],
-      "14": [
-        128,
-        123,
-        127
-      ],
-      "15": [
-        128,
-        122,
-        127
-      ]
-    },
-    "display_to_flags_hex": {
-      "0": "0xa1",
-      "1": "0xa9",
-      "2": "0xa9",
-      "3": "0xa9",
-      "4": "0xa9",
-      "5": "0xa9",
-      "6": "0xa9",
-      "7": "0xa9",
-      "8": "0xa1",
-      "9": "0xa9",
-      "10": "0xa9",
-      "11": "0xa9",
-      "12": "0xa9",
-      "13": "0xa9",
-      "14": "0xa9",
-      "15": "0xa9"
-    },
-    "R_over_G": [
-      1.0,
-      0.953125,
-      0.960938,
-      0.960938,
-      0.96875,
-      0.976562,
-      0.984375,
-      0.992188,
-      1.0,
-      1.007874,
-      1.015873,
-      1.024,
-      1.032258,
-      1.032258,
-      1.04065,
-      1.04918
-    ],
-    "B_over_G": [
-      1.0,
-      0.960938,
-      0.960938,
-      0.96875,
-      0.976562,
-      0.984375,
-      0.984375,
-      0.992188,
-      1.0,
-      1.007874,
-      1.015873,
-      1.024,
-      1.032258,
-      1.024194,
-      1.03252,
-      1.040984
-    ],
-    "G_share": [
-      0.333333,
-      0.343164,
-      0.342246,
-      0.341333,
-      0.339523,
-      0.337731,
-      0.336842,
-      0.335079,
-      0.333333,
-      0.331593,
-      0.329843,
-      0.328084,
-      0.326316,
-      0.327177,
-      0.325397,
-      0.323607
-    ],
-    "G_abs": [
-      128,
-      128,
-      128,
-      128,
-      128,
-      128,
-      128,
-      128,
-      128,
-      127,
-      126,
-      125,
-      124,
-      124,
-      123,
-      122
-    ],
-    "monotonic": {
-      "tint_cfg_strict": true,
-      "R/G_non_decreasing_d1_d15": true,
-      "G_share_non_increasing_d1_d15": false,
-      "G_share_violations": [
-        [
-          12,
-          13,
-          0.326316,
-          0.327177
-        ]
-      ],
-      "B/G_non_decreasing_d1_d15": false,
-      "B/G_violations": [
-        [
-          12,
-          13,
-          1.032258,
-          1.024194
-        ]
-      ],
-      "G_abs_non_increasing_d8_d15": true
-    },
-    "predicted_ratio_vs_d8": {
-      "1": {
-        "R/G": 0.9531,
-        "B/G": 0.9609
-      },
-      "4": {
-        "R/G": 0.9688,
-        "B/G": 0.9766
-      },
-      "7": {
-        "R/G": 0.9922,
-        "B/G": 0.9922
-      },
-      "9": {
-        "R/G": 1.0079,
-        "B/G": 1.0079
-      },
-      "12": {
-        "R/G": 1.0323,
-        "B/G": 1.0323
-      },
-      "15": {
-        "R/G": 1.0492,
-        "B/G": 1.041
-      }
-    },
-    "sweep_4boots_x_7temps_green_magenta_vs_d0": "56/56 PASS",
-    "d0_assumption": "display 0 == BOOT_DEFAULT; neutral boot d0 == d8 == 0xA1 128/128/128/gamma0"
-  },
-  "defaults": {
-    "BOOT_PROFILE_RAW": 7,
-    "BOOT_TEMP_RAW": 4,
-    "bk4_wanted_hex": {
-      "0x2cf0476": "04",
-      "0x2cf0477": "07"
-    },
-    "zero_state_decoded": {
-      "temp_byte": 0,
-      "color_byte": 0,
-      "color_idx": 7,
-      "display": 8,
-      "temp_idx": 4,
-      "temp_ab": 0.0,
-      "profile_label_en": "Stock Neutral",
-      "profile_label_zh": "原厂直通",
-      "dirty": 0,
-      "dirty_name": "clean"
-    },
-    "compute_4_7_hex": "808080b1000000000000000100000000000000010000000000000001",
-    "compute_4_8_hex": "7f807fb9000000000000000100000000000000010000000000000001",
-    "compute_4_8_gain": [
-      127,
-      128,
-      127
-    ],
-    "old_invariant_holds_on_demo_boot": false
-  },
-  "candidate_geometry": {
-    "hooks_changed": 25,
-    "cave_changed": 89,
-    "live_code_changed": 678,
-    "live_state_changed": 0,
-    "allowed_bytes": 1248,
-    "window_bytes": 1241,
-    "v2a_to_v2b": {
-      "diff_bytes": 76,
-      "code_bytes": 2,
-      "table_bytes": 74,
-      "code_imm_offsets": [
-        "0x14",
-        "0x9a"
-      ],
-      "insns": [
-        "eor r1, r1, #7 -> eor r1, r1, #8",
-        "eor r3, r3, #8 -> eor r3, r3, #7"
-      ]
-    }
-  },
-  "uxc": {
-    "label_count": 23,
-    "relabelled": 23,
-    "decode_count": 3932,
-    "en": {
-      "sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
-      "size": 158964,
-      "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
-      "stock_size": 158100,
-      "text_0x02008790": "0 Preset / 8 Stock / 1-7 Green: G+3.5, G+3, G+2.5, G+2, G+1.5, G+1, G+0.5 / 9-15 Magenta: M+0.5, M+1, M+1.5, M+2, M+2.5, M+3, M+3.5",
-      "text_0x02008778": "Screen Reader stays Off. Standard color temp with profile 8 is stock.",
-      "changes": 23,
-      "count": 3932
-    },
-    "zh": {
-      "sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
-      "size": 139180,
-      "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-      "stock_size": 138300,
-      "text_0x02008790": "0固件预设 / 8原厂直通 / 1-7偏绿：G+3.5、G+3、G+2.5、G+2、G+1.5、G+1、G+0.5 / 9-15偏品：M+0.5、M+1、M+1.5、M+2、M+2.5、M+3、M+3.5",
-      "text_0x02008778": "屏幕朗读保持关闭。用“色温”和“色彩模式”调节LCD；标准色温加模式8为原厂。",
-      "changes": 23,
-      "count": 3932
-    }
-  },
-  "stage2": {
-    "windows": {
-      "studio211/appfw/install": {
-        "count": 14,
-        "before_bytes": 255,
-        "after_bytes": 255,
-        "changed_bytes": 255,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 99960744,
-        "after_size": 99960744,
-        "flags": 0,
-        "windows": [
-          [
-            24840140,
-            2,
-            2
-          ],
-          [
-            24840144,
-            4,
-            4
-          ],
-          [
-            24840188,
-            18,
-            18
-          ],
-          [
-            24840207,
-            143,
-            143
-          ],
-          [
-            24840351,
-            10,
-            10
-          ],
-          [
-            24840364,
-            2,
-            2
-          ],
-          [
-            24840367,
-            28,
-            28
-          ],
-          [
-            24840396,
-            16,
-            16
-          ],
-          [
-            29433600,
-            4,
-            4
-          ],
-          [
-            29433812,
-            8,
-            8
-          ],
-          [
-            29434056,
-            8,
-            8
-          ],
-          [
-            39290984,
-            4,
-            4
-          ],
-          [
-            45270512,
-            4,
-            4
-          ],
-          [
-            55338536,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 862
-      },
-      "studio211/appfw/rollback": {
-        "count": 14,
-        "before_bytes": 255,
-        "after_bytes": 255,
-        "changed_bytes": 255,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 99960744,
-        "after_size": 99960744,
-        "flags": 0,
-        "windows": [
-          [
-            24840140,
-            2,
-            2
-          ],
-          [
-            24840144,
-            4,
-            4
-          ],
-          [
-            24840188,
-            18,
-            18
-          ],
-          [
-            24840207,
-            143,
-            143
-          ],
-          [
-            24840351,
-            10,
-            10
-          ],
-          [
-            24840364,
-            2,
-            2
-          ],
-          [
-            24840367,
-            28,
-            28
-          ],
-          [
-            24840396,
-            16,
-            16
-          ],
-          [
-            29433600,
-            4,
-            4
-          ],
-          [
-            29433812,
-            8,
-            8
-          ],
-          [
-            29434056,
-            8,
-            8
-          ],
-          [
-            39290984,
-            4,
-            4
-          ],
-          [
-            45270512,
-            4,
-            4
-          ],
-          [
-            55338536,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 862
-      },
-      "studio211/appfw/zero-change": {
-        "count": 14,
-        "before_bytes": 255,
-        "after_bytes": 255,
-        "changed_bytes": 0,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 99960744,
-        "after_size": 99960744,
-        "flags": 1,
-        "windows": [
-          [
-            24840140,
-            2,
-            2
-          ],
-          [
-            24840144,
-            4,
-            4
-          ],
-          [
-            24840188,
-            18,
-            18
-          ],
-          [
-            24840207,
-            143,
-            143
-          ],
-          [
-            24840351,
-            10,
-            10
-          ],
-          [
-            24840364,
-            2,
-            2
-          ],
-          [
-            24840367,
-            28,
-            28
-          ],
-          [
-            24840396,
-            16,
-            16
-          ],
-          [
-            29433600,
-            4,
-            4
-          ],
-          [
-            29433812,
-            8,
-            8
-          ],
-          [
-            29434056,
-            8,
-            8
-          ],
-          [
-            39290984,
-            4,
-            4
-          ],
-          [
-            45270512,
-            4,
-            4
-          ],
-          [
-            55338536,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 862
-      },
-      "studio211/uxc_en/install": {
-        "count": 3,
-        "before_bytes": 46,
-        "after_bytes": 910,
-        "changed_bytes": 46,
-        "appended_bytes": 864,
-        "truncated_bytes": 0,
-        "before_size": 158100,
-        "after_size": 158964,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            158100,
-            0,
-            864
-          ]
-        ],
-        "request_bytes": 1132
-      },
-      "studio211/uxc_en/rollback": {
-        "count": 3,
-        "before_bytes": 910,
-        "after_bytes": 46,
-        "changed_bytes": 910,
-        "appended_bytes": 0,
-        "truncated_bytes": 864,
-        "before_size": 158964,
-        "after_size": 158100,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            158100,
-            864,
-            0
-          ]
-        ],
-        "request_bytes": 1132
-      },
-      "studio211/uxc_en/zero-change": {
-        "count": 2,
-        "before_bytes": 46,
-        "after_bytes": 46,
-        "changed_bytes": 0,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 158100,
-        "after_size": 158100,
-        "flags": 1,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 252
-      },
-      "studio211/uxc_zh/install": {
-        "count": 3,
-        "before_bytes": 46,
-        "after_bytes": 926,
-        "changed_bytes": 46,
-        "appended_bytes": 880,
-        "truncated_bytes": 0,
-        "before_size": 138300,
-        "after_size": 139180,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            138300,
-            0,
-            880
-          ]
-        ],
-        "request_bytes": 1148
-      },
-      "studio211/uxc_zh/rollback": {
-        "count": 3,
-        "before_bytes": 926,
-        "after_bytes": 46,
-        "changed_bytes": 926,
-        "appended_bytes": 0,
-        "truncated_bytes": 880,
-        "before_size": 139180,
-        "after_size": 138300,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            138300,
-            880,
-            0
-          ]
-        ],
-        "request_bytes": 1148
-      },
-      "studio211/uxc_zh/zero-change": {
-        "count": 2,
-        "before_bytes": 46,
-        "after_bytes": 46,
-        "changed_bytes": 0,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 138300,
-        "after_size": 138300,
-        "flags": 1,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 252
-      },
-      "golden201/appfw/install": {
-        "count": 14,
-        "before_bytes": 255,
-        "after_bytes": 255,
-        "changed_bytes": 255,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 99960744,
-        "after_size": 99960744,
-        "flags": 0,
-        "windows": [
-          [
-            24840140,
-            2,
-            2
-          ],
-          [
-            24840144,
-            4,
-            4
-          ],
-          [
-            24840188,
-            18,
-            18
-          ],
-          [
-            24840207,
-            143,
-            143
-          ],
-          [
-            24840351,
-            10,
-            10
-          ],
-          [
-            24840364,
-            2,
-            2
-          ],
-          [
-            24840367,
-            28,
-            28
-          ],
-          [
-            24840396,
-            16,
-            16
-          ],
-          [
-            29433600,
-            4,
-            4
-          ],
-          [
-            29433812,
-            8,
-            8
-          ],
-          [
-            29434056,
-            8,
-            8
-          ],
-          [
-            39290984,
-            4,
-            4
-          ],
-          [
-            45270512,
-            4,
-            4
-          ],
-          [
-            55338536,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 862
-      },
-      "golden201/appfw/rollback": {
-        "count": 14,
-        "before_bytes": 255,
-        "after_bytes": 255,
-        "changed_bytes": 255,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 99960744,
-        "after_size": 99960744,
-        "flags": 0,
-        "windows": [
-          [
-            24840140,
-            2,
-            2
-          ],
-          [
-            24840144,
-            4,
-            4
-          ],
-          [
-            24840188,
-            18,
-            18
-          ],
-          [
-            24840207,
-            143,
-            143
-          ],
-          [
-            24840351,
-            10,
-            10
-          ],
-          [
-            24840364,
-            2,
-            2
-          ],
-          [
-            24840367,
-            28,
-            28
-          ],
-          [
-            24840396,
-            16,
-            16
-          ],
-          [
-            29433600,
-            4,
-            4
-          ],
-          [
-            29433812,
-            8,
-            8
-          ],
-          [
-            29434056,
-            8,
-            8
-          ],
-          [
-            39290984,
-            4,
-            4
-          ],
-          [
-            45270512,
-            4,
-            4
-          ],
-          [
-            55338536,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 862
-      },
-      "golden201/appfw/zero-change": {
-        "count": 14,
-        "before_bytes": 255,
-        "after_bytes": 255,
-        "changed_bytes": 0,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 99960744,
-        "after_size": 99960744,
-        "flags": 1,
-        "windows": [
-          [
-            24840140,
-            2,
-            2
-          ],
-          [
-            24840144,
-            4,
-            4
-          ],
-          [
-            24840188,
-            18,
-            18
-          ],
-          [
-            24840207,
-            143,
-            143
-          ],
-          [
-            24840351,
-            10,
-            10
-          ],
-          [
-            24840364,
-            2,
-            2
-          ],
-          [
-            24840367,
-            28,
-            28
-          ],
-          [
-            24840396,
-            16,
-            16
-          ],
-          [
-            29433600,
-            4,
-            4
-          ],
-          [
-            29433812,
-            8,
-            8
-          ],
-          [
-            29434056,
-            8,
-            8
-          ],
-          [
-            39290984,
-            4,
-            4
-          ],
-          [
-            45270512,
-            4,
-            4
-          ],
-          [
-            55338536,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 862
-      },
-      "golden201/uxc_en/install": {
-        "count": 3,
-        "before_bytes": 46,
-        "after_bytes": 910,
-        "changed_bytes": 46,
-        "appended_bytes": 864,
-        "truncated_bytes": 0,
-        "before_size": 158100,
-        "after_size": 158964,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            158100,
-            0,
-            864
-          ]
-        ],
-        "request_bytes": 1132
-      },
-      "golden201/uxc_en/rollback": {
-        "count": 3,
-        "before_bytes": 910,
-        "after_bytes": 46,
-        "changed_bytes": 910,
-        "appended_bytes": 0,
-        "truncated_bytes": 864,
-        "before_size": 158964,
-        "after_size": 158100,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            158100,
-            864,
-            0
-          ]
-        ],
-        "request_bytes": 1132
-      },
-      "golden201/uxc_en/zero-change": {
-        "count": 2,
-        "before_bytes": 46,
-        "after_bytes": 46,
-        "changed_bytes": 0,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 158100,
-        "after_size": 158100,
-        "flags": 1,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 252
-      },
-      "golden201/uxc_zh/install": {
-        "count": 3,
-        "before_bytes": 46,
-        "after_bytes": 926,
-        "changed_bytes": 46,
-        "appended_bytes": 880,
-        "truncated_bytes": 0,
-        "before_size": 138300,
-        "after_size": 139180,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            138300,
-            0,
-            880
-          ]
-        ],
-        "request_bytes": 1148
-      },
-      "golden201/uxc_zh/rollback": {
-        "count": 3,
-        "before_bytes": 926,
-        "after_bytes": 46,
-        "changed_bytes": 926,
-        "appended_bytes": 0,
-        "truncated_bytes": 880,
-        "before_size": 139180,
-        "after_size": 138300,
-        "flags": 0,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ],
-          [
-            138300,
-            880,
-            0
-          ]
-        ],
-        "request_bytes": 1148
-      },
-      "golden201/uxc_zh/zero-change": {
-        "count": 2,
-        "before_bytes": 46,
-        "after_bytes": 46,
-        "changed_bytes": 0,
-        "appended_bytes": 0,
-        "truncated_bytes": 0,
-        "before_size": 138300,
-        "after_size": 138300,
-        "flags": 1,
-        "windows": [
-          [
-            3836,
-            42,
-            42
-          ],
-          [
-            3886,
-            4,
-            4
-          ]
-        ],
-        "request_bytes": 252
-      }
-    },
-    "request_sizes": {
-      "studio211/appfw/install": 862,
-      "studio211/appfw/rollback": 862,
-      "studio211/appfw/zero-change": 862,
-      "studio211/uxc_en/install": 1132,
-      "studio211/uxc_en/rollback": 1132,
-      "studio211/uxc_en/zero-change": 252,
-      "studio211/uxc_zh/install": 1148,
-      "studio211/uxc_zh/rollback": 1148,
-      "studio211/uxc_zh/zero-change": 252,
-      "golden201/appfw/install": 862,
-      "golden201/appfw/rollback": 862,
-      "golden201/appfw/zero-change": 862,
-      "golden201/uxc_en/install": 1132,
-      "golden201/uxc_en/rollback": 1132,
-      "golden201/uxc_en/zero-change": 252,
-      "golden201/uxc_zh/install": 1148,
-      "golden201/uxc_zh/rollback": 1148,
-      "golden201/uxc_zh/zero-change": 252
-    },
-    "replay": {
-      "passed": 18,
-      "total": 18
-    }
-  },
-  "runbook": {
-    "v2b_runbook_task74_lines": [
-      8,
-      13,
-      18,
-      19,
-      23,
-      35,
-      96,
-      147,
-      149,
-      160,
-      162,
-      168,
-      210,
-      212,
-      247,
-      324
-    ],
-    "v2b_report_task74_lines": [
-      6,
-      25,
-      131,
-      133,
-      191,
-      238,
-      249,
-      250,
-      251,
-      290,
-      309
-    ],
-    "ap_out_v2b": [
-      ".../round7/v2b/out/v2b-ap-install-1",
-      "v2b/out/v2b-ap-install-1"
-    ],
-    "ap_out_stage2": [
-      "v2b/stage2/out/v2b-ap-install-1"
-    ],
-    "stage2_flow_rows_conflict": [
-      "| 7 | **冷启动 #3**（手工）| 回 MSC `054c:0e86` | §7 |",
-      "| 8 | **AP rollback-verify**（同一 out）| `s2-result.json` = **ROLLED_BACK / stock** | §8 |",
-      "| 9 | 接 `v2b/RUNBOOK.md` §3.10–3.12：回滚 CP → 冷启 → CP rollback-verify | 两边 `ROLLED_BACK / stock` | v2b RUNBOOK |"
-    ]
-  },
-  "top_level_sha": {
-    "entries": 59,
-    "stage2_entries": 0,
-    "missing_stage2_files": 77,
-    "missing_total": 78,
-    "note": "top-level SHA256SUMS was generated before stage2 existed; case is coverage gap, all 59 existing entries verify OK"
-  },
+  "not_verified": [
+    "V3 未上真机：无 V3 写入/冷启/readback/照片/实测 R/G、B/G（全部为离线复算 + 预测）。",
+    "未做 driver 3000 行完整代码审计；只做 pin/windows/request/offline replay/mock tests。",
+    "未重跑 measure_plate 像素测量（无 V3 照片）；未验 G2/G3/G4 真机链路。",
+    "root SHA 重建含 verify 尚未发生（lead 收尾）。"
+  ],
+  "next_step_after_fix": "F01–F03 文档同步 → F04 lead 重建 v3/SHA256SUMS 纳入 verify/** → shasum -a 256 -c 全 OK → 重跑 python3 v3/verify/recompute.py 应 206/206（D-15 转 PASS）→ 最终 PASS。",
   "evidence": {
-    "recompute": "recompute.json",
-    "stage2_recompute": "stage2_recompute.json",
-    "doc_checks": "doc_checks.json",
-    "stdout": [
-      "evidence/recompute-stdout.txt",
-      "evidence/stage2-recompute-stdout.txt",
-      "evidence/doc-checks-stdout.txt"
-    ],
-    "negative_probes": "evidence/cp-negative-probes.txt",
-    "reruns": [
-      "evidence/live-run-tests-rerun.txt",
-      "evidence/live-verify-studio211-rerun1.txt",
-      "evidence/live-verify-studio211-rerun2.txt",
-      "evidence/live-verify-golden201-rerun1.txt",
-      "evidence/live-verify-golden201-rerun2.txt",
-      "evidence/cp-selftest-rerun.txt",
-      "evidence/cp-run-tests-rerun.txt",
-      "evidence/stage2-check-rerun.txt",
-      "evidence/stage2-selftest-rerun.txt",
-      "evidence/stage2-roundtrip-rerun.txt",
-      "evidence/stage2-run-tests-rerun.txt"
-    ]
-  },
-  "evidence_sha256": {
-    "VERIFY-REPORT.md": "2e81651573f6a1ae6b2760c3f27085f8745a0c6944f4dd0b3cffaa648c6cb1d6",
-    "recompute.py": "15c30f270a72755437a99a8908b28749f121a12c00baf6e2a4ca7a5a3088b389",
-    "recompute.json": "ad289612b39bbd1ed0b2822bea4bcb060cf81fd2e6e82ea0214f17a97155c3e5",
-    "stage2_recompute.py": "89cd4b12729df13cad0f41ed954ad77398a1115f994801dff1fab9ea0ee8ee97",
-    "stage2_recompute.json": "616032c761b33ae626a77379720a6b2a773df84446aeee929c55f5dc0d60e835",
-    "doc_checks.py": "3335eed6fdf300464d0ba38a3d1e6be671de5c106972adf355ab0199ea6fe69b",
-    "doc_checks.json": "303ac3ca578789ff6dce6130e3684f0d2caba9f986b72d61be1512d6a06b12ef",
-    "negative_probes.py": "6048ccbc4eef3a57317a963e2f953d9b51c7e4098f7f542c1352e65900c6468b",
-    "evidence/cp-negative-probes.txt": "65538fcbb40378c18cbaef8083f0ce39eeb3bee53e8f5f73bef81a0ba90fc176"
-  },
-  "limitations": [
-    "All checks offline; no camera/USB/root; no V2-B real-device photographs (V2-B not yet run on device).",
-    "Rerun tests were executed in a /tmp shadow copy so the audited SHA256SUMS was not rewritten; the stage2 10th step (SHA256SUMS -c) therefore shows only a path-artifact FAIL in the shadow (see OBS-6).",
-    "RUNBOOK merge / top-level SHA rebuild are lead actions; this report does not modify docs or sums outside verify/."
-  ]
+    "report": "verify/VERIFY-REPORT.md",
+    "recompute_script": "verify/recompute.py",
+    "recompute_json": "verify/evidence/recompute.json",
+    "doc_fixes": "verify/evidence/doc-fixes.json",
+    "logs_dir": "verify/evidence/logs/",
+    "sha256": {
+      "VERIFY-REPORT.md": "49050458b6ebeab54cd5c8f4467adfff45d6c94f76ccb554083c6158df62ed08",
+      "recompute.py": "edf579392e92130292ed7d3e381820e82cd0595a2d5020f7e9d43b904d65e86c",
+      "evidence/recompute.json": "be28426de92ebd676cbd35a381acc9784572b345bcca3333d360db8ed82afe28",
+      "evidence/doc-fixes.json": "0345422317c56774248bc5fd2dc21f8057e3f63b5a66159520931a28c5f193be"
+    },
+    "self_check": "verify/SHA256SUMS (covers all verify files except itself)"
+  }
 }

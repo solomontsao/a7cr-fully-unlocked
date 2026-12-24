@@ -1,4 +1,4 @@
-PASS  manifest readable + schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json
+PASS  manifest readable + schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_manifest.json
 PASS  worker file sha == manifest worker.sha256  :: 8ee1254f59cd547d… vs 8ee1254f59cd547d…
 PASS  worker file == audited WORKER_SHA  :: 8ee1254f59cd547d…
 PASS  worker size < cmd16 payload cap  :: 17056
@@ -8,18 +8,18 @@ PASS  plan install valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests
 PASS  install/appfw request 862 B <= cmd16 data cap  :: 862 B
 PASS  install/appfw flags == 0
 PASS  install/appfw after > before only for UXC  :: 99960744->99960744
-PASS  install/uxc_en request 1132 B <= cmd16 data cap  :: 1132 B
+PASS  install/uxc_en request 1140 B <= cmd16 data cap  :: 1140 B
 PASS  install/uxc_en flags == 0
-PASS  install/uxc_en after > before only for UXC  :: 158100->158964
-PASS  install/uxc_zh request 1148 B <= cmd16 data cap  :: 1148 B
+PASS  install/uxc_en after > before only for UXC  :: 158100->158972
+PASS  install/uxc_zh request 1140 B <= cmd16 data cap  :: 1140 B
 PASS  install/uxc_zh flags == 0
-PASS  install/uxc_zh after > before only for UXC  :: 138300->139180
+PASS  install/uxc_zh after > before only for UXC  :: 138300->139172
 PASS  plan rollback valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 3142 B
 PASS  rollback/appfw request 862 B <= cmd16 data cap  :: 862 B
 PASS  rollback/appfw size shrink mirrors install  :: 99960744
-PASS  rollback/uxc_en request 1132 B <= cmd16 data cap  :: 1132 B
+PASS  rollback/uxc_en request 1140 B <= cmd16 data cap  :: 1140 B
 PASS  rollback/uxc_en size shrink mirrors install  :: 158100
-PASS  rollback/uxc_zh request 1148 B <= cmd16 data cap  :: 1148 B
+PASS  rollback/uxc_zh request 1140 B <= cmd16 data cap  :: 1140 B
 PASS  rollback/uxc_zh size shrink mirrors install  :: 138300
 PASS  rollback/appfw before == install after
 PASS  rollback/appfw after == install before

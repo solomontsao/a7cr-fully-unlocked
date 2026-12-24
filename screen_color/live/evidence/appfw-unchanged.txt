@@ -1,6 +1,6 @@
-round7/v2b/live — appFw candidate is unchanged (V2-B)
+round7/v3/live — appFw candidate is unchanged (V3)
 ====================================================
-V2-B changes only the CP live engine (COLOR_PROFILES + BOOT_PROFILE_RAW) and the
+V3 changes only the CP live engine (COLOR_PROFILES 16-step tint ladder) and the
 two UXC string resources.  The AP helper/voice-lock code is unchanged, so the
 live-ap candidate shas stay:
 
@@ -8,9 +8,11 @@ studio211 appFw-menu.so sha256 = 262977cd9ff7108452a9ffb9fb5724e7138b05b13158971
 golden201 appFw-menu.so sha256 = 205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288
 
 They are recorded (not rebuilt) in out/{studio211,golden201}/candidate-manifest.json -> appFw.candidate_sha256.
-No appFw candidate file is written by round7/v2b/live/build_candidate.py.
+No appFw candidate file is written by round7/v3/live/build_candidate.py.
 Source: deliveries/A7CR-屏幕校准工具-20261221/port/live-ap/out/<variant>/appFw-menu.so
 
-NOTE (task-74): the AP side (appFw helper + UXC install) is a separate rebuild; the
-two UXC files do change in V2-B (new sha + new size), so AP install must use the
-V2-B UXC from this directory's out/<variant>/uxc/.
+NOTE: the two UXC files do change in V3 (new sha + new size), so AP install must
+use the V3 UXC from this directory's out/<variant>/uxc/:
+  EN fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d (158,972 B)
+  ZH 39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f (139,172 B)
+V2-B UXC (c810ec67… / 611a4b73…) and V2-A UXC are superseded.

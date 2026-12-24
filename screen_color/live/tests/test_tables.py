@@ -1,8 +1,9 @@
 """Round7 (== round5) CP-side math, lookup tables and relative-profile tests on A7CR constants.
 
-Round7 P3a semantics: gain order is (R, G, B); Matrix2 is permanently disabled
-(through=1, identity, no FLAG_MAT2); the 16 profiles are the lead-signed
-round7/PROFILE-TABLE.md (display 5/6/8/9/12 no longer saturation/hue).
+Round7 V3 semantics: gain order is (R, G, B); Matrix2 is permanently disabled
+(through=1, identity, no FLAG_MAT2); the 16 profiles are the V3 tint-only ladder
+(display 0 = stock pass-through, 1..7 green G+6..G+0.5, 8 = firmware default
+BOOT_DEFAULT, 9..15 magenta M+0.5..M+6).
 """
 from __future__ import annotations
 
@@ -183,23 +184,27 @@ class Round7Math(unittest.TestCase):
         self.assertIsNone(sc.normalize(neutral))
         self.assertIsNotNone(sc.normalize(dict(neutral, in_camera_menu=True)))
 
-    def test_v2b_tint_ladder_profile_table(self):
-        # V2-B (task-73 / R7-W): 16-step tint-only G-M ladder, 0.5 tint_gm per step.
-        # 0 = BOOT_DEFAULT, 1..7 = green G+3.5..G+0.5, 8 = absolute {} stock
-        # pass-through, 9..15 = magenta M+0.5..M+3.5.
+    def test_v3_tint_ladder_profile_table(self):
+        # V3 (owner mapping 2026-12-24): tint-only G-M ladder.
+        # 0 = absolute {} stock pass-through, 1..7 = green G+6..G+0.5,
+        # 8 = BOOT_DEFAULT firmware default, 9..15 = magenta M+0.5..M+6.
+        green_tint = (-6.0, -5.0, -4.0, -3.0, -2.0, -1.0, -0.5)
+        magenta_tint = (0.5, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)
+        green_names = ('G+6', 'G+5', 'G+4', 'G+3', 'G+2', 'G+1', 'G+0.5')
+        magenta_names = ('M+0.5', 'M+1', 'M+2', 'M+3', 'M+4', 'M+5', 'M+6')
         self.assertAlmostEqual(m.GAMMA_STEP, 2.2 / 2.6, places=15)
         self.assertEqual(m.BOOT_PROFILE_RAW, 7)
         self.assertEqual(m.BOOT_TEMP_RAW, 4)
-        self.assertEqual(m.COLOR_PROFILES[0]['cfg'], 'BOOT_DEFAULT')
-        self.assertFalse(m.COLOR_PROFILES[0].get('absolute'))
-        for d in range(1, 8):
-            self.assertEqual(m.COLOR_PROFILES[d]['cfg'], {'tint_gm': -0.5 * (8 - d)}, d)
+        self.assertEqual(m.COLOR_PROFILES[0]['cfg'], {})
+        self.assertTrue(m.COLOR_PROFILES[0].get('absolute'))
+        for i, d in enumerate(range(1, 8)):
+            self.assertEqual(m.COLOR_PROFILES[d]['cfg'], {'tint_gm': green_tint[i]}, d)
             self.assertNotIn('absolute', m.COLOR_PROFILES[d], d)
-        for d in range(9, 16):
-            self.assertEqual(m.COLOR_PROFILES[d]['cfg'], {'tint_gm': 0.5 * (d - 8)}, d)
+        for i, d in enumerate(range(9, 16)):
+            self.assertEqual(m.COLOR_PROFILES[d]['cfg'], {'tint_gm': magenta_tint[i]}, d)
             self.assertNotIn('absolute', m.COLOR_PROFILES[d], d)
-        self.assertEqual(m.COLOR_PROFILES[8]['cfg'], {})
-        self.assertTrue(m.COLOR_PROFILES[8].get('absolute'))
+        self.assertEqual(m.COLOR_PROFILES[8]['cfg'], 'BOOT_DEFAULT')
+        self.assertFalse(m.COLOR_PROFILES[8].get('absolute'))
         self.assertEqual([r['display'] for r in m.COLOR_PROFILES], list(range(16)))
         # only tint_gm rows remain: no gamma / contrast / saturation / hue / gain rows
         for row in m.COLOR_PROFILES:
@@ -211,16 +216,18 @@ class Round7Math(unittest.TestCase):
         for row in m.COLOR_PROFILES:
             for word in ('饱和度', 'Saturation', 'Hue', '肤色', 'Gamma', '伽马', '对比度', 'Contrast'):
                 self.assertNotIn(word, row['name_zh'] + ' ' + row['name_en'], row['display'])
-        for d in range(1, 8):
+        for i, d in enumerate(range(1, 8)):
             self.assertIn('偏绿', m.COLOR_PROFILES[d]['name_zh'])
-            self.assertIn(f'G+{0.5 * (8 - d):g}', m.COLOR_PROFILES[d]['name_zh'])
-            self.assertIn(f'G+{0.5 * (8 - d):g}', m.COLOR_PROFILES[d]['name_en'])
-        for d in range(9, 16):
+            self.assertIn(green_names[i], m.COLOR_PROFILES[d]['name_zh'])
+            self.assertIn(green_names[i], m.COLOR_PROFILES[d]['name_en'])
+        for i, d in enumerate(range(9, 16)):
             self.assertIn('偏品', m.COLOR_PROFILES[d]['name_zh'])
-            self.assertIn(f'M+{0.5 * (d - 8):g}', m.COLOR_PROFILES[d]['name_zh'])
-            self.assertIn(f'M+{0.5 * (d - 8):g}', m.COLOR_PROFILES[d]['name_en'])
-        self.assertIn('原厂直通', m.COLOR_PROFILES[8]['name_zh'])
-        self.assertIn('固件预设', m.COLOR_PROFILES[0]['name_zh'])
+            self.assertIn(magenta_names[i], m.COLOR_PROFILES[d]['name_zh'])
+            self.assertIn(magenta_names[i], m.COLOR_PROFILES[d]['name_en'])
+        self.assertIn('原厂直通', m.COLOR_PROFILES[0]['name_zh'])
+        self.assertEqual(m.COLOR_PROFILES[0]['name_en'], 'Stock Neutral')
+        self.assertIn('固件默认', m.COLOR_PROFILES[8]['name_zh'])
+        self.assertEqual(m.COLOR_PROFILES[8]['name_en'], 'Firmware Default')
         self.assertEqual([r['raw'] for r in m.TEMP_STEPS], list(range(7)))
 
     def test_clamp_gain(self):
@@ -247,22 +254,22 @@ class Round7Math(unittest.TestCase):
 class LookupTables(unittest.TestCase):
     def test_lookup_tables_combine_temp_and_color_profile(self):
         boot_norm = sc.normalize({'gamma': 'srgb_22', 'tint_gm': -1.5, 'in_camera_menu': True})
-        # V2-B: display 0 = BOOT_DEFAULT (color_idx 15); display 8 = absolute neutral (color_idx 7)
-        raw_boot = m.compute_active_config(boot_norm, 4, 15)
+        # V3: display 8 = BOOT_DEFAULT (color_idx 7); display 0 = absolute neutral (color_idx 15)
+        raw_boot = m.compute_active_config(boot_norm, 4, 7)
         boot_active = m.decode_live_cfg(raw_boot)
         self.assertEqual(boot_active['gain_rgb_q7'], boot_norm['rgb_gain_q7'])
         self.assertEqual(boot_active['gamma_poly_q10'], boot_norm['gamma_poly_q10'])
         # exactly the cave boot cfg with the live magic nibble
         self.assertEqual(raw_boot, m.encode_boot_config(boot_norm))
-        # color_idx 7 -> display 8 = stock pass-through, independent of the boot preset
-        self.assertEqual(m.compute_active_config(boot_norm, 4, 7), m.encode_boot_config(None))
-        # Switching temp_idx=1 (A3 warm) on top of display 15 (M+3.5 -> raw color_idx=0)
+        # color_idx 15 -> display 0 = stock pass-through, independent of the boot preset
+        self.assertEqual(m.compute_active_config(boot_norm, 4, 15), m.encode_boot_config(None))
+        # Switching temp_idx=1 (A3 warm) on top of display 15 (M+6 -> raw color_idx=0)
         warm_magenta = m.compute_active_config(boot_norm, 1, 0)
-        warm_neutral = m.compute_active_config(boot_norm, 1, 7)  # same temp, display 8 stock row
+        warm_neutral = m.compute_active_config(boot_norm, 1, 15)  # same temp, display 0 stock row
         cfg = m.decode_live_cfg(warm_magenta)
         cfg_neutral = m.decode_live_cfg(warm_neutral)
         self.assertTrue(cfg['gain_rgb_q7'][0] > cfg['gain_rgb_q7'][2])  # warm: R > B
-        # magenta M+3.5 pulls G down relative to the same-temperature stock row
+        # magenta M+6 pulls G down relative to the same-temperature stock row
         self.assertLess(cfg['gain_rgb_q7'][1] / sum(cfg['gain_rgb_q7']),
                         cfg_neutral['gain_rgb_q7'][1] / sum(cfg_neutral['gain_rgb_q7']))
         self.assertTrue(cfg['gamma_en'])
@@ -282,24 +289,24 @@ class LookupTables(unittest.TestCase):
         for c in range(16):
             self.assertEqual(prof_tbl[c * 28 + 3] & 0xF0, m.FLAG_LIVE_MAGIC)
         rows = _rows({})
-        # V2-B: display 0 = BOOT_DEFAULT (neutral boot here) and display 8 = stock pass-through
+        # V3: display 0 = absolute stock pass-through and display 8 = BOOT_DEFAULT (neutral boot here)
         self.assertFalse(rows[0]['gain_en'] or rows[0]['gamma_en'] or rows[0]['mat2_en'])
         self.assertEqual(rows[0]['gain_rgb_q7'], (128, 128, 128))
         self.assertEqual(rows[8]['gain_rgb_q7'], (128, 128, 128))
         self.assertFalse(rows[8]['gain_en'] or rows[8]['gamma_en'] or rows[8]['mat2_en'])
         self.assertEqual(rows[8]['matrix2_q8'], sc.IDENTITY_Q8)
         # tint-only ladder: 1..7 green (G level kept), 9..15 magenta (G falls)
-        self.assertEqual(rows[1]['gain_rgb_q7'], (122, 128, 123))
-        self.assertEqual(rows[4]['gain_rgb_q7'], (124, 128, 125))
+        self.assertEqual(rows[1]['gain_rgb_q7'], (117, 128, 119))
+        self.assertEqual(rows[4]['gain_rgb_q7'], (123, 128, 123))
         self.assertEqual(rows[7]['gain_rgb_q7'], (127, 128, 127))
         self.assertEqual(rows[9]['gain_rgb_q7'], (128, 127, 128))
-        self.assertEqual(rows[12]['gain_rgb_q7'], (128, 124, 128))
-        self.assertEqual(rows[15]['gain_rgb_q7'], (128, 122, 127))
+        self.assertEqual(rows[12]['gain_rgb_q7'], (128, 123, 127))
+        self.assertEqual(rows[15]['gain_rgb_q7'], (128, 118, 127))
         self.assertNotEqual(rows[15]['gain_rgb_q7'], rows[8]['gain_rgb_q7'])
         # each row numbered display d sits at table index d and decodes to display mapping 15 - color_idx
         self.assertEqual(m.decode_live_state(m.encode_live_state(4, 7, 0))['display'], 8)
         self.assertEqual(m.decode_live_state(bytes(m.LIVE_STATE_BYTES))['display'], 8)
-        # every decoded row: through=1, no MAT2, identity matrix, gamma 0 (V2-B is tint-only)
+        # every decoded row: through=1, no MAT2, identity matrix, gamma 0 (V3 is tint-only)
         for d in range(16):
             self.assertTrue(rows[d]['flags'] & sc.FLAG_MAT2_THROUGH, d)
             self.assertEqual(rows[d]['flags'] & sc.FLAG_MAT2, 0, d)
@@ -314,21 +321,21 @@ class LookupTables(unittest.TestCase):
             {'temp_ab': 4.0, 'tint_gm': -0.5, 'gamma': 'soft_20'},
             {'tint_gm': -1.0, 'contrast': 2.0, 'gamma': 'srgb_22'},
         ]
-        neutral_green = [(122, 128, 123), (123, 128, 123), (123, 128, 124), (124, 128, 125),
-                         (125, 128, 126), (126, 128, 126), (127, 128, 127)]
-        neutral_magenta = [(128, 127, 128), (128, 126, 128), (128, 125, 128), (128, 124, 128),
-                           (128, 124, 127), (128, 123, 127), (128, 122, 127)]
+        neutral_green = [(117, 128, 119), (119, 128, 120), (121, 128, 122), (123, 128, 123),
+                         (124, 128, 125), (126, 128, 126), (127, 128, 127)]
+        neutral_magenta = [(128, 127, 128), (128, 126, 128), (128, 124, 128), (128, 123, 127),
+                           (128, 121, 127), (128, 119, 127), (128, 118, 127)]
         for preset in presets:
             with self.subTest(preset=preset):
                 boot = sc.normalize(dict(preset, in_camera_menu=True))
                 rows = _rows(preset)
-                # display 0 == BOOT_DEFAULT == the boot preset
-                self.assertEqual(rows[0]['gain_rgb_q7'], boot['rgb_gain_q7'])
-                self.assertEqual(rows[0]['gamma_poly_q10'], boot['gamma_poly_q10'])
-                # display 8 == absolute stock pass-through, independent of the boot preset
-                self.assertEqual(rows[8]['gain_rgb_q7'], (128, 128, 128))
-                self.assertEqual(rows[8]['gamma_poly_q10'], (0, 0, 0))
-                self.assertFalse(rows[8]['gain_en'] or rows[8]['gamma_en'] or rows[8]['mat2_en'])
+                # display 0 == absolute stock pass-through, independent of the boot preset
+                self.assertEqual(rows[0]['gain_rgb_q7'], (128, 128, 128))
+                self.assertEqual(rows[0]['gamma_poly_q10'], (0, 0, 0))
+                self.assertFalse(rows[0]['gain_en'] or rows[0]['gamma_en'] or rows[0]['mat2_en'])
+                # display 8 == BOOT_DEFAULT == the boot preset
+                self.assertEqual(rows[8]['gain_rgb_q7'], boot['rgb_gain_q7'])
+                self.assertEqual(rows[8]['gamma_poly_q10'], boot['gamma_poly_q10'])
                 # tint rows are relative: gamma unchanged; only gains move; strongest channel keeps level
                 tint_rows = list(range(1, 8)) + list(range(9, 16))
                 for i in tint_rows:
@@ -338,16 +345,16 @@ class LookupTables(unittest.TestCase):
                     self.assertEqual(rows[i]['gamma_en'], boot['gamma_en'], i)
                     self.assertEqual(max(rows[i]['gain_rgb_q7']), max(boot['rgb_gain_q7']), i)
                 green = lambda row: row['gain_rgb_q7'][1] / sum(row['gain_rgb_q7'])
-                # relative to display 0 (boot), every green row raises the G share and
+                # relative to display 8 (boot), every green row raises the G share and
                 # every magenta row lowers it (at temp 4; exact gain steps are quantised)
                 for d in range(1, 8):
-                    self.assertGreater(green(rows[d]), green(rows[0]), d)
+                    self.assertGreater(green(rows[d]), green(rows[8]), d)
                 for d in range(9, 16):
-                    self.assertLess(green(rows[d]), green(rows[0]), d)
+                    self.assertLess(green(rows[d]), green(rows[8]), d)
                 # no matrix values anywhere
                 for row in rows:
                     self.assertEqual(row['matrix2_q8'], sc.IDENTITY_Q8)
-        # neutral boot exact ladder (1..7 green / 8 stock / 9..15 magenta)
+        # neutral boot exact ladder (0 stock / 1..7 green / 8 firmware default / 9..15 magenta)
         rows = _rows({})
         self.assertEqual([rows[d]['gain_rgb_q7'] for d in range(1, 8)], neutral_green)
         self.assertEqual([rows[d]['gain_rgb_q7'] for d in range(9, 16)], neutral_magenta)
@@ -393,13 +400,13 @@ class LookupTables(unittest.TestCase):
         # colors 0..15 map to the 16 distinct profile rows (non-neutral boot)
         rows = {m.compute_active_config(boot, 4, c) for c in range(16)}
         self.assertEqual(len(rows), 16)
-        # V2-B: color_idx 7 -> display 8 = absolute neutral stock pass-through
-        self.assertEqual(m.compute_active_config(boot, 4, 7), m.encode_boot_config(None))
-        # color_idx 15 -> display 0 = BOOT_DEFAULT (the boot preset itself)
-        self.assertEqual(m.compute_active_config(boot, 4, 15), m.encode_boot_config(boot))
-        # color_idx 0 -> display 15 = magenta M+3.5: R=128, G=122, B=127 at a neutral boot
+        # V3: color_idx 15 -> display 0 = absolute neutral stock pass-through
+        self.assertEqual(m.compute_active_config(boot, 4, 15), m.encode_boot_config(None))
+        # color_idx 7 -> display 8 = BOOT_DEFAULT (the boot preset itself)
+        self.assertEqual(m.compute_active_config(boot, 4, 7), m.encode_boot_config(boot))
+        # color_idx 0 -> display 15 = magenta M+6: R=128, G=118, B=127 at a neutral boot
         neutral = sc.normalize(dict(H.NEUTRAL))
-        self.assertEqual(m.compute_active_config(neutral, 4, 0)[:3], bytes((128, 122, 127)))
+        self.assertEqual(m.compute_active_config(neutral, 4, 0)[:3], bytes((128, 118, 127)))
         self.assertEqual(m.compute_active_config(neutral, 4, 0)[3], 0xB9)  # live magic | gain | through
 
 

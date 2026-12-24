@@ -39,26 +39,33 @@ OLD_GOLDEN_CAND_SHA = '7b8394beabb776b28f31784012499d26a6db18648087fc64cfba1ffdd
 # round2 state-reloc live candidates: superseded by round7 P3a (must differ)
 ROUND2_STUDIO_CAND_SHA = '468a0b571040150c27a59f7131deacc4baa533a3fa71399e449a16c97de38b5e'
 ROUND2_GOLDEN_CAND_SHA = '222c78c9414eea842741af44b7809aa55c68e0ef6c4794f9d6be54fb322e462f'
-# round7 V2-B candidates (this directory's out/)
+# round7 V3 candidates (this directory's out/)
 # round7 P3a initial build (old table sign order: 10=+5, 11=-5): superseded
 ROUND7_INITIAL_STUDIO_CAND_SHA = 'ecc968bf839ef8160fc1ccfc9224a7dd1aee87841640727d26ea5e119a9263f7'
 ROUND7_INITIAL_GOLDEN_CAND_SHA = '657062c4d00eba1161aea0d4a164a2ee18ae781f9cc127525069b89982f6a813'
-# V2-A (round7/v2: 16 contrast/gamma rows) is superseded by V2-B
+# V2-A (round7/v2: 16 contrast/gamma rows) is superseded by V2-B / V3
 V2A_STUDIO_CAND_SHA = '319411a9cc5b87db79490d563db747ed26dc432716bc5cb6600579b1a80bf9fe'
 V2A_GOLDEN_CAND_SHA = 'f269fec76c20045571e453724c53798190bff99fae68f14c1372d43b845821cf'
-ROUND7_STUDIO_CAND_SHA = '5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b'
-ROUND7_GOLDEN_CAND_SHA = '2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95'
+# V2-B (round7/v2b: 16-step 0.5 tint ladder, display 8 = stock) is superseded by V3
+V2B_STUDIO_CAND_SHA = '5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b'
+V2B_GOLDEN_CAND_SHA = '2ffa7bd2aac069c72d5985b419f0a5b47d256559f0ea699b94c2ef04d79d2a95'
+# V3 (this directory: display 0 = stock, 1-7 G+6..G+0.5, 8 = firmware default, 9-15 M+0.5..M+6)
+V3_STUDIO_CAND_SHA = '7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7'
+V3_GOLDEN_CAND_SHA = 'd5c6cd4983b197dfca0acde83839089dca1c6a21984a09441bebfb8029d91a5a'
 # stock UXC sha256 (both images are byte-identical / version independent)
 EN_SHA = '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec'
 ZH_SHA = '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'
-# V2-A relabelled UXC candidate sha256 (superseded by the V2-B tint texts)
+# V2-A relabelled UXC candidate sha256 (superseded)
 UXC_EN_V2A_SHA = '42e73a39ed3fb1e2ea3d4f05fb1f3be285fe55c713ba63c0067ffc817184c50c'
 UXC_ZH_V2A_SHA = '62942a0f4e6b1424015faaff7e3bd07b9fc8bfa407baab60b4121c642a4dd406'
-# round7 V2-B relabelled UXC candidate sha256 (16-step tint ladder texts)
-UXC_EN_R7_SHA = 'c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd'
-UXC_ZH_R7_SHA = '611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925'
-UXC_EN_R7_SIZE = 158964
-UXC_ZH_R7_SIZE = 139180
+# V2-B relabelled UXC candidate sha256 (superseded by the V3 texts)
+UXC_EN_V2B_SHA = 'c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd'
+UXC_ZH_V2B_SHA = '611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925'
+# round7 V3 relabelled UXC candidate sha256 (V3 16-step tint ladder texts)
+UXC_EN_V3_SHA = 'fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d'
+UXC_ZH_V3_SHA = '39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f'
+UXC_EN_V3_SIZE = 158972
+UXC_ZH_V3_SIZE = 139172
 # previous (round2) UXC candidate sha256 — superseded
 UXC_EN_R2_SHA = 'b028134ecd726ff5605ba33bfdb8c766b356c12f81bd2d4fdbff12b00106f8ed'
 UXC_ZH_R2_SHA = 'ed8213401e4d2f40a60458cebdbd24f946a02a50bd60d3e79d340c4397e2771b'

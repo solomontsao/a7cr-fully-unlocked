@@ -133,8 +133,8 @@ class LiveLayout(unittest.TestCase):
         self.assertEqual(d['temp_ab'], 0.0)
         self.assertEqual(d['color_idx'], 7)
         self.assertEqual(d['display'], 8)
-        self.assertEqual(d['profile_label_en'], 'Stock Neutral')
-        self.assertEqual(d['profile_label_zh'], '原厂直通')
+        self.assertEqual(d['profile_label_en'], 'Firmware Default')
+        self.assertEqual(d['profile_label_zh'], '固件默认')
         self.assertEqual(d['dirty'], 0)
         # round 2: the 64 B state block at file 0x4800 / VA 0x10C800 is zero on
         # both stock images, and the candidate never changes those bytes.
@@ -166,9 +166,9 @@ class LiveLayout(unittest.TestCase):
                 cfg = m.compute_active_config(boot_norm, t, c)
                 self.assertEqual(cfg[3] & 0xF0, m.FLAG_LIVE_MAGIC)
         self.assertEqual(len({(r['temp_idx'], r['color_idx']) for r in table}), 112)
-        # V2-B: color_idx 7 -> display 8 = stock pass-through; every color_idx has 7 temp rows
+        # V3: color_idx 7 -> display 8 = firmware default (BOOT_DEFAULT); every color_idx has 7 temp rows
         self.assertEqual(sum(1 for r in table if r['color_idx'] == 7), 7)
-        self.assertTrue(all(r['display'] == 8 and r['profile_label_en'] == 'Stock Neutral'
+        self.assertTrue(all(r['display'] == 8 and r['profile_label_en'] == 'Firmware Default'
                             for r in table if r['color_idx'] == 7))
         self.assertEqual(sum(1 for r in table if r['display'] == 8), 7)
 
@@ -342,7 +342,7 @@ class LiveUnicorn(unittest.TestCase):
         self.assertEqual(self._read_state()[5], 6 ^ 4)
         self.assertEqual(m.decode_live_state(self._read_state())['temp_idx'], 6)
 
-        # profile raw 15 -> display 0 (V2-B: firmware preset / BOOT_DEFAULT)
+        # profile raw 15 -> display 0 (V3: absolute stock pass-through)
         self._run_ipc_direct(1, 0xBF)
         d = m.decode_live_state(self._read_state())
         self.assertEqual((d['color_idx'], d['display']), (15, 0))
@@ -415,22 +415,23 @@ class LiveUnicorn(unittest.TestCase):
         self.assertEqual(r0 & 1, exp[3] & 1)
         self.assertEqual(r1, 1)  # hw_ch from slot table[0]
 
-        # display 0 (V2-B: BOOT_DEFAULT = DEMO config: gamma + tint, mat2 off; color_idx 15) -> through bit 1
+        # display 0 (V3: absolute stock pass-through; color_idx 15) -> neutral gains, through bit 1
         self.captured['through'].clear()
         self._state(4, 15, 0)
         got = self._run_gain(0)
         exp = m.compute_active_config(self.boot_norm, 4, 15)
         self.assertEqual(got, tuple(exp[:3]))
         self.assertEqual(exp[3] & 1, 1)
-        self.assertEqual(got, tuple(self.boot_norm['rgb_gain_q7']))
+        self.assertEqual(got, (128, 128, 128))
         self.assertEqual(self.captured['through'][0][0] & 1, 1)
-        # ... and the default zero state (color_idx 7 -> display 8) is the neutral pass-through
+        # ... and display 8 (V3: BOOT_DEFAULT = the DEMO boot preset: gamma + tint; color_idx 7)
+        # reproduces the installed boot cfg (not the neutral pass-through).
         self.captured['through'].clear()
         self._state(4, 7, 0)
         got = self._run_gain(0)
         exp = m.compute_active_config(self.boot_norm, 4, 7)
-        self.assertEqual(got, (128, 128, 128))
         self.assertEqual(got, tuple(exp[:3]))
+        self.assertEqual(got, tuple(self.boot_norm['rgb_gain_q7']))
         self.assertEqual(exp[3] & 1, 1)
         self.assertEqual(self.captured['through'][0][0] & 1, 1)
 

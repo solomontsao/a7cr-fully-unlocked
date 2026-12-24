@@ -174,11 +174,11 @@ int main(void) {
         a7ap_result_init(&r);
         r.phase = A7AP_PHASE_DONE; r.status = A7AP_ST_OK; r.mode = 1;
         r.target_id = 1; r.flags = 0; r.window_count = 3;
-        r.window_before_bytes = 46; r.window_after_bytes = 910;
-        r.writes = 3; r.readback_windows_ok = 3; r.readback_bytes = 910;
+        r.window_before_bytes = 46; r.window_after_bytes = 918;
+        r.writes = 3; r.readback_windows_ok = 3; r.readback_bytes = 918;
         r.rollback_status = 0; r.rollback_windows_ok = 0;
         r.errno_value = 0; r.request_bytes = 1100;
-        r.file_size_before = 158100; r.file_size_after = 158964; r.inode = 83866;
+        r.file_size_before = 158100; r.file_size_after = 158972; r.inode = 83866;
         r.euid = 0; r.pid = 4242; r.zero_change = 0; r.cleanup_status = 0;
         r.st_blocks_after = 312;
         for (i = 0; i < 32; i++) { r.before_sha[i] = (u8)i; r.after_sha[i] = (u8)(255-i); }
@@ -188,8 +188,8 @@ int main(void) {
         ck("result parses", a7ap_res_parse(raw, A7AP_RES_SIZE, &r2) == 1);
         ck("result round-trip fields", r2.phase == r.phase && r2.status == r.status &&
            r2.target_id == 1 && r2.window_before_bytes == 46 &&
-           r2.window_after_bytes == 910 && r2.writes == 3 &&
-           r2.file_size_before == 158100 && r2.file_size_after == 158964 &&
+           r2.window_after_bytes == 918 && r2.writes == 3 &&
+           r2.file_size_before == 158100 && r2.file_size_after == 158972 &&
            r2.inode == 83866 && r2.st_blocks_after == 312 &&
            r2.before_sha[5] == 5 && r2.after_sha[5] == 250);
         ck("result wrong len rejected", a7ap_res_parse(raw, 255, &r2) == 0);

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""stage2_driver.py — round7 V2-B stage2 AP writer driver (appFw + 2 UXC).
+"""stage2_driver.py — round7 V3 stage2 AP writer driver (appFw + 2 UXC).
 
 WHAT THIS IS
 ------------
-Host-side driver for the round7 Stage2 AP install, rebuilt for V2-B (the
+Host-side driver for the round7 Stage2 AP install, rebuilt for V3 (the
 stage2-remount `a7apwrite.so` + `a7remountprobe.so` are carried over
 unchanged; only the two UXC candidates / windows / manifest are re-derived
-from the V2-B UXC).  The worker also works around the EROFS failure of
+from the V3 UXC).  The worker also works around the EROFS failure of
 G1-AP attempt #1: /usr is mounted ro at runtime.  It writes THREE files
 inside the ext2 partition nflasha15
 (mounted at /usr on the camera) through the JIRITSU service session + the
@@ -14,12 +14,12 @@ a7apwrite.so worker, which now remounts /usr rw before opening the target and
 remounts it back to ro afterwards (report A7S2M001 -> /tmp/jiritsu/a7cr.s2.remount):
 
     target 0  /usr/lib/appFw.so                               (99,960,744 B)
-    target 1  /usr/share/app/string_english_func_j.uxc        (158,100 -> 158,964 B)
+    target 1  /usr/share/app/string_english_func_j.uxc        (158,100 -> 158,972 B)
     target 2  /usr/share/app/string_simplifiedchinese_func_j.uxc
-                                                              (138,300 -> 139,180 B)
+                                                              (138,300 -> 139,172 B)
 
 The two UXC resources CHANGE LENGTH: the worker rewrites the 46 changed
-pointer/index bytes, appends the new string records (864 / 880 B) at EOF and
+pointer/index bytes, appends the new string records (872 / 872 B) at EOF and
 ftruncate()s to the new size (EN grows 155 -> 156 data blocks => 1 new block,
 i_blocks 312 -> 314; ZH stays at 136 data blocks, i_blocks 274 unchanged).
 Rollback is the exact inverse.  The appFw candidate is unchanged (262977cd…).
@@ -51,19 +51,19 @@ USAGE (canonical full absolute commands in RUNBOOK-STAGE2.md / REPORT.md)
 ------------------------------------------------------------------------
   # 0) offline preflight (non-root, no camera):
   /usr/local/bin/python3 <HERE>/stage2_driver.py check
-  # 1) V2-B AP install (appFw 262977cd… + V2-B UXC EN c810ec67… / ZH 611a4b73…):
+  # 1) V3 AP install (appFw 262977cd… + V3 UXC EN fdee59ba… / ZH 39b84476…):
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py write --plan install --wbi-drop \
-      --out <HERE>/out/v2b-ap-install-1
+      --out <HERE>/out/v3-ap-install-1
   # 2) owner: power off, battery out >= 60 s, boot (back to 054C:0E86)
   # 3) verify --expect candidate (REQUIRED; never skip it):
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py verify --expect candidate \
-      --out <HERE>/out/v2b-ap-install-1
+      --out <HERE>/out/v3-ap-install-1
   # 4) rollback AP after the menu test (or on any abort):
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py rollback --wbi-drop \
-      --out <HERE>/out/v2b-ap-install-1
+      --out <HERE>/out/v3-ap-install-1
   # 5) owner: cold boot, then rollback-verify:
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py rollback-verify \
-      --out <HERE>/out/v2b-ap-install-1
+      --out <HERE>/out/v3-ap-install-1
 
   # The stage2-remount probe / zero-change drill are kept as subcommands:
   # remount-probe (writes no data) and write --plan zero-change.
@@ -112,7 +112,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# stage2 lives 4 levels below the workspace root (work/screencolor-port/round7/v2b/stage2)
+# stage2 lives 4 levels below the workspace root (work/screencolor-port/round7/v3/stage2)
 WS = HERE.parents[4]
 ORCH_DIR = WS / "work" / "live" / "orch"
 G0_DIR = WS / "work" / "screencolor-port" / "round2" / "g0"
@@ -150,7 +150,7 @@ PROBE_WORKER_SHA = "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1f
 DUMP_WORKER_SHA = A.DUMP_WORKER_SHA
 WBI_WORKER_SHA = A.WBI_WORKER_SHA
 
-STAGE2_TOOL = "work/screencolor-port/round7/v2b/stage2/stage2_driver.py"
+STAGE2_TOOL = "work/screencolor-port/round7/v3/stage2/stage2_driver.py"
 STEP_SCHEMA = "a7cr-s2-step/v1"
 RESULT_SCHEMA = "a7cr-s2-result/v2"
 
@@ -1706,7 +1706,7 @@ def refresh_result(out_dir: Path) -> dict:
     out = {
         "schema": RESULT_SCHEMA,
         "generated_utc": utcnow(),
-        "round": "round7-v2b-stage2 (V2-B UXC rebuild)",
+        "round": "round7-v3-stage2 (V3 UXC rebuild)",
         "verdict": verdict,
         "stop_reason": stop_reason,
         "exit_code": exit_code,
@@ -1756,8 +1756,8 @@ def refresh_result(out_dir: Path) -> dict:
         },
         "facts": {
             "targets": ["appfw", "uxc_en", "uxc_zh"],
-            "uxc_variable_length": {"uxc_en": "158100->158964",
-                                    "uxc_zh": "138300->139180"},
+            "uxc_variable_length": {"uxc_en": "158100->158972",
+                                    "uxc_zh": "138300->139172"},
             "wbi_drop_required_for_pass": True,
             "cold_boot_verify_required_for_pass": True,
             "note": "PASS = write(install|zero-change) + wbi_drop + post-cold-boot verify "
@@ -2185,7 +2185,7 @@ def run_selftest(args=None) -> int:
         p = A.parse_request(req)
         ck("build_request -> parse_request round-trip",
            p["window_count"] == 3 and p["total_before"] == 46
-           and p["total_after"] == 910 and p["file_size_after"] == 158964,
+           and p["total_after"] == 918 and p["file_size_after"] == 158972,
            (p["window_count"], p["total_before"], p["total_after"]))
         for label, mut in (
             ("magic", lambda b: b[:8] + b"A7S2W999"[8:]),

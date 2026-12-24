@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all round7 V2-B CP-only tests.
+"""Run all round7 V3 CP-only tests.
 
     python3 run_tests.py            # from anywhere
     python3 run_tests.py -v

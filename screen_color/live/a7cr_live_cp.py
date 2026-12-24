@@ -1,12 +1,12 @@
-"""A7CR (ILCE-7CR) real-time in-camera Sony menu — CP live engine, round7 v2-B.
+"""A7CR (ILCE-7CR) real-time in-camera Sony menu — CP live engine, round7 V3.
 
 Port of the **CP side** of PR #123 ``screencolormenu.py`` @ 3a9b6f95 onto the
 A7CR anchors (2.01 golden == Studio 2.11).  The AP side (AArch64 helper,
 notify tails, viewfinder-colour sequence, voice lock) is a separate module in
 ``port/live-ap/``; this module never touches appFw.so.
 
-**Round7 V2-B (task-73 / R7-W) semantics** — built on the round5 config layer
-(``round5/engine/a7cr_screencolor.py``):
+**Round7 V3 (2026-12-24 owner mapping) semantics** — built on the round5 config
+layer (``round5/engine/a7cr_screencolor.py``):
 
 * gain order is **(R, G, B)**: TEMP_STEPS packs ``(r, g, b)``,
   ``compute_active_config`` multiplies by ``(tr, tg, tb)`` and ``_preset_with``
@@ -15,17 +15,17 @@ notify tails, viewfinder-colour sequence, voice lock) is a separate module in
   is identity matrix + through=1 with no ``FLAG_MAT2``; ``a7cr_sc_common``
   rejects saturation / hue / non-identity matrices with
   ``ValueError(MAT2_UNSUPPORTED)``;
-* COLOR_PROFILES is the **V2-B 16-step tint-only ladder** (task-73 / R7-W),
-  every row a ``tint_gm`` tweak on the firmware preset except the two absolute
-  rows: **display 0 = firmware preset (BOOT_DEFAULT)**, 1..7 = G+3.5..G+0.5
-  (``tint_gm`` -3.5..-0.5), **display 8 = stock pass-through ({})**, 9..15 =
-  M+0.5..M+3.5 (``tint_gm`` +0.5..+3.5); no gamma/contrast/gain rows remain;
+* COLOR_PROFILES is the **V3 16-step tint-only ladder** (owner table, 2026-12-24):
+  **display 0 = stock pass-through (absolute {})**, 1..7 = G+6..G+0.5
+  (``tint_gm`` -6..-0.5), **display 8 = firmware default (BOOT_DEFAULT)**, 9..15 =
+  M+0.5..M+6 (``tint_gm`` +0.5..+6); no gamma/contrast/gain rows remain;
 * **BOOT_PROFILE_RAW = 7**: the idle (zero) live state decodes to
-  ``color_idx 7 -> display 15-7 = 8 = stock pass-through``, so an untouched
-  camera boots into the same neutral look as Sony's original firmware.
-* UXC labels (0x02008777, 0x02008778, 0x02008790, ...) describe the tint
-  ladder and point "stock" at mode 8 (no gamma / saturation wording), so the
-  relabelled UXC has a new SHA-256 and a new size.
+  ``color_idx 7 -> display 15-7 = 8 = firmware default``, so an untouched
+  camera boots into the installed boot preset (with the neutral default config
+  that is the same look as Sony's original firmware).
+* UXC labels (0x02008777, 0x02008778, 0x02008790, ...) describe the V3 tint
+  ladder and point "stock" at mode 0 / "firmware default" at mode 8 (no gamma /
+  saturation wording), so the relabelled UXC has a new SHA-256 and a new size.
 
 What changed against the earlier A7CR port (which followed upstream 3294785f)
 ------------------------------------------------------------------------------
@@ -51,8 +51,9 @@ What changed against the earlier A7CR port (which followed upstream 3294785f)
   only defined for ch 0..1), Matrix2 is committed through ``VPH_SET_MAT2``
   first and the gains are recomputed only when ``was_dirty``; dirty is cleared
   before ``compute_active``.
-* TEMP_STEPS (+-2.5 A-B per step), COLOR_PROFILES (V2-B: display 0 = preset,
-  1..7 green, 8 = stock pass-through, 9..15 magenta; no gamma/contrast rows),
+* TEMP_STEPS (+-2.5 A-B per step), COLOR_PROFILES (V3: display 0 = stock
+  pass-through, 1..7 green G+6..G+0.5, 8 = firmware default, 9..15 magenta
+  M+0.5..M+6; no gamma/contrast rows),
   GAMMA_STEP, _clamp_gain, _preset_with, _encode_profile_entry,
   encode_lookup_tables(boot_norm), inspect rebuild of the whole live code from
   the installed 28 B cfg.
@@ -198,7 +199,7 @@ ONOFF_KEY = 0x02CF0475      # 0x7d1 Screen Reader On/Off: stays 1 (Off), voice l
 TEMP_KEY = 0x02CF0476       # 0x7d2 Speed  -> Color Temp
 PROFILE_KEY = 0x02CF0477    # 0x7d3 Volume -> Color Profile
 BOOT_TEMP_RAW = 4           # Standard
-BOOT_PROFILE_RAW = 7        # V2-B: displayed 8 = stock pass-through (15 - 7 = 8)
+BOOT_PROFILE_RAW = 7        # V3: displayed 8 = firmware default (15 - 7 = 8)
 
 # PR's compose writes these one-byte records into the setting layer
 # (wanted[0][key] = bytes((value,))).  A7CR's /setting BK4 unit is a whole-RAM
@@ -228,35 +229,36 @@ TEMP_STEPS = (
 GAMMA_STEP = 2.2 / 2.6
 
 # 16-step Color Profiles (0x7d3 volume displayed as display = 15 - (raw & 0xf)).
-# V2-B (task-73 / R7-W): the whole table is one tint-only G-M ladder, one step
-# = 0.5 of ``tint_gm`` (negative = green G, positive = magenta M).  Matrix2
-# stays permanently disabled: every row is identity matrix + through=1 (no
-# FLAG_MAT2).  Display 0 keeps the old "firmware preset" meaning (BOOT_DEFAULT);
-# display 8 is the absolute stock pass-through ({}), so BOOT_PROFILE_RAW=7 makes
-# the zero live state boot into display 8 = original Sony look.
+# V3 (owner mapping, 2026-12-24): the whole table is one tint-only G-M ladder
+# (negative tint_gm = green G, positive = magenta M).  Matrix2 stays permanently
+# disabled: every row is identity matrix + through=1 (no FLAG_MAT2).
+# Display 0 is the absolute stock pass-through ({}); display 8 is the firmware
+# default (BOOT_DEFAULT); 1..7 are green G+6..G+0.5 (tint_gm -6..-0.5) and
+# 9..15 are magenta M+0.5..M+6 (tint_gm +0.5..+6).  BOOT_PROFILE_RAW=7 makes
+# the zero live state boot into display 8 = firmware default.
 COLOR_PROFILES = (
-    {'display': 0 , 'name_zh': '固件预设', 'name_en': 'Firmware Preset', 'cfg': 'BOOT_DEFAULT'},
-    {'display': 1 , 'name_zh': '偏绿 G+3.5', 'name_en': 'Tint Green G+3.5', 'cfg': {'tint_gm': -3.5}},
-    {'display': 2 , 'name_zh': '偏绿 G+3', 'name_en': 'Tint Green G+3', 'cfg': {'tint_gm': -3.0}},
-    {'display': 3 , 'name_zh': '偏绿 G+2.5', 'name_en': 'Tint Green G+2.5', 'cfg': {'tint_gm': -2.5}},
-    {'display': 4 , 'name_zh': '偏绿 G+2', 'name_en': 'Tint Green G+2', 'cfg': {'tint_gm': -2.0}},
-    {'display': 5 , 'name_zh': '偏绿 G+1.5', 'name_en': 'Tint Green G+1.5', 'cfg': {'tint_gm': -1.5}},
+    {'display': 0 , 'name_zh': '原厂直通', 'name_en': 'Stock Neutral', 'cfg': {}, 'absolute': True},
+    {'display': 1 , 'name_zh': '偏绿 G+6', 'name_en': 'Tint Green G+6', 'cfg': {'tint_gm': -6.0}},
+    {'display': 2 , 'name_zh': '偏绿 G+5', 'name_en': 'Tint Green G+5', 'cfg': {'tint_gm': -5.0}},
+    {'display': 3 , 'name_zh': '偏绿 G+4', 'name_en': 'Tint Green G+4', 'cfg': {'tint_gm': -4.0}},
+    {'display': 4 , 'name_zh': '偏绿 G+3', 'name_en': 'Tint Green G+3', 'cfg': {'tint_gm': -3.0}},
+    {'display': 5 , 'name_zh': '偏绿 G+2', 'name_en': 'Tint Green G+2', 'cfg': {'tint_gm': -2.0}},
     {'display': 6 , 'name_zh': '偏绿 G+1', 'name_en': 'Tint Green G+1', 'cfg': {'tint_gm': -1.0}},
     {'display': 7 , 'name_zh': '偏绿 G+0.5', 'name_en': 'Tint Green G+0.5', 'cfg': {'tint_gm': -0.5}},
-    {'display': 8 , 'name_zh': '原厂直通', 'name_en': 'Stock Neutral', 'cfg': {}, 'absolute': True},
+    {'display': 8 , 'name_zh': '固件默认', 'name_en': 'Firmware Default', 'cfg': 'BOOT_DEFAULT'},
     {'display': 9 , 'name_zh': '偏品 M+0.5', 'name_en': 'Tint Magenta M+0.5', 'cfg': {'tint_gm': 0.5}},
     {'display': 10, 'name_zh': '偏品 M+1', 'name_en': 'Tint Magenta M+1', 'cfg': {'tint_gm': 1.0}},
-    {'display': 11, 'name_zh': '偏品 M+1.5', 'name_en': 'Tint Magenta M+1.5', 'cfg': {'tint_gm': 1.5}},
-    {'display': 12, 'name_zh': '偏品 M+2', 'name_en': 'Tint Magenta M+2', 'cfg': {'tint_gm': 2.0}},
-    {'display': 13, 'name_zh': '偏品 M+2.5', 'name_en': 'Tint Magenta M+2.5', 'cfg': {'tint_gm': 2.5}},
-    {'display': 14, 'name_zh': '偏品 M+3', 'name_en': 'Tint Magenta M+3', 'cfg': {'tint_gm': 3.0}},
-    {'display': 15, 'name_zh': '偏品 M+3.5', 'name_en': 'Tint Magenta M+3.5', 'cfg': {'tint_gm': 3.5}},
+    {'display': 11, 'name_zh': '偏品 M+2', 'name_en': 'Tint Magenta M+2', 'cfg': {'tint_gm': 2.0}},
+    {'display': 12, 'name_zh': '偏品 M+3', 'name_en': 'Tint Magenta M+3', 'cfg': {'tint_gm': 3.0}},
+    {'display': 13, 'name_zh': '偏品 M+4', 'name_en': 'Tint Magenta M+4', 'cfg': {'tint_gm': 4.0}},
+    {'display': 14, 'name_zh': '偏品 M+5', 'name_en': 'Tint Magenta M+5', 'cfg': {'tint_gm': 5.0}},
+    {'display': 15, 'name_zh': '偏品 M+6', 'name_en': 'Tint Magenta M+6', 'cfg': {'tint_gm': 6.0}},
 )
 
 UXC_LABELS_ZH = {
     0x02008776: '屏幕色彩调节',
     0x02008777: '实时调节后背LCD的色温与色调（固件内置）。',
-    0x02008778: '屏幕朗读保持关闭。用“色温”和“色彩模式”调节LCD；标准色温加模式8为原厂。',
+    0x02008778: '屏幕朗读保持关闭。用“色温”和“色彩模式”调节LCD；标准色温加模式0为原厂直通。',
     0x02008779: '暖色温 +1 (A1)',
     0x0200877A: '暖色温 +2 (A2)',
     0x0200877B: '暖色温 +3 (A3)',
@@ -276,13 +278,13 @@ UXC_LABELS_ZH = {
     0x02008789: '色温 (A-B)',
     0x0200878A: '实时调整LCD屏幕色温：暖 (A4..A1) / 标准 / 冷 (B1..B2)。',
     0x0200878F: '色彩模式 (0-15)',
-    0x02008790: '0固件预设 / 8原厂直通 / 1-7偏绿：G+3.5、G+3、G+2.5、G+2、G+1.5、G+1、G+0.5 / 9-15偏品：M+0.5、M+1、M+1.5、M+2、M+2.5、M+3、M+3.5',
+    0x02008790: '0原厂直通 / 8固件默认 / 1-7偏绿：G+6、G+5、G+4、G+3、G+2、G+1、G+0.5 / 9-15偏品：M+0.5、M+1、M+2、M+3、M+4、M+5、M+6',
 }
 
 UXC_LABELS_EN = {
     0x02008776: 'LCD Color Calibration',
     0x02008777: 'Adjust rear LCD color temperature and tint.',
-    0x02008778: 'Screen Reader stays Off. Standard color temp with profile 8 is stock.',
+    0x02008778: 'Screen Reader stays Off. Standard color temp with profile 0 is stock.',
     0x02008779: 'Warm color temp +1 (A1)',
     0x0200877A: 'Warm color temp +2 (A2)',
     0x0200877B: 'Warm color temp +3 (A3)',
@@ -302,7 +304,7 @@ UXC_LABELS_EN = {
     0x02008789: 'Color Temp (A-B)',
     0x0200878A: 'Adjust rear LCD color temp: Warm A4..A1 / Standard / Cool B1..B2.',
     0x0200878F: 'Color Profile (0-15)',
-    0x02008790: '0 Preset / 8 Stock / 1-7 Green: G+3.5, G+3, G+2.5, G+2, G+1.5, G+1, G+0.5 / 9-15 Magenta: M+0.5, M+1, M+1.5, M+2, M+2.5, M+3, M+3.5',
+    0x02008790: '0 Stock Neutral / 8 Firmware Default / 1-7 Green: G+6, G+5, G+4, G+3, G+2, G+1, G+0.5 / 9-15 Magenta: M+0.5, M+1, M+2, M+3, M+4, M+5, M+6',
 }
 
 UXC_LABELS_BY_FILE = {

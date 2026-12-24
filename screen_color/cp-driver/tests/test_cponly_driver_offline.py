@@ -32,7 +32,7 @@ CAND = D.DEFAULT_CANDIDATE
 WINDOWS = D.DEFAULT_WINDOWS
 INDEX = D.DEFAULT_INDEX
 MANIFEST = D.DEFAULT_MANIFEST
-CAND_SHA = "5822a911677a986d492ebcba2780d0c4859680e3bd45aeb37a39b8e8cd31e69b"
+CAND_SHA = "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7"
 STOCK_SHA = "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
 OTHER_CAND = (WS / "work" / "screencolor-port" / "round4" / "fix" / "candidates"
               / "fix_demo" / "fix_demo.bin")
@@ -59,9 +59,9 @@ class CheckCli(unittest.TestCase):
         self.assertIn(CAND_SHA, p.stdout)
 
     def test_02_check_candidate_name_pass(self):
-        p = run_cli("check", "--candidate-name", "live_cp_v2b")
+        p = run_cli("check", "--candidate-name", "live_cp_v3")
         self.assertEqual(p.returncode, 0, p.stdout[-1500:])
-        self.assertIn("candidate=live_cp_v2b", p.stdout)
+        self.assertIn("candidate=live_cp_v3", p.stdout)
         self.assertIn("windows=10 bytes=1241", p.stdout)
 
     def test_03_check_windows_pass(self):
@@ -192,7 +192,8 @@ class CandidatePolicy(unittest.TestCase):
         self.assertEqual(info["state"]["temp_idx"], 4)
         self.assertEqual(info["state"]["color_idx"], 7)
         self.assertEqual(info["state"]["display"], 8)
-        self.assertEqual(info["state"]["profile_label_en"], "Stock Neutral")
+        self.assertEqual(info["state"]["profile_label_en"], "Firmware Default")
+        self.assertEqual(info["state"]["profile_label_zh"], "固件默认")
         self.assertEqual(info["state"]["dirty"], 0)
         self.assertEqual(len(info["hooks"]), 7)
 
@@ -216,7 +217,7 @@ class CandidatePolicy(unittest.TestCase):
         self.assertEqual(D._manifest_changed_ranges(self.manifest), self.runs)
         self.assertEqual(self.manifest["changed_ranges_count"], 157)
         self.assertEqual(self.manifest["changed_bytes_total"], 792)
-        self.assertEqual(len(self.manifest["checks"]), 28)
+        self.assertEqual(len(self.manifest["checks"]), 30)
         self.assertTrue(all(v is True for v in self.manifest["checks"].values()))
 
     def test_25_policy_rejects_tampering(self):
@@ -254,7 +255,7 @@ class DeriveGuards(unittest.TestCase):
         cls.wn = json.loads(WINDOWS.read_text(encoding="utf-8"))
 
     def test_30_derive_ok(self):
-        wn = D.derive_windows(self.stock, self.cand, candidate_name="live_cp_v2b")
+        wn = D.derive_windows(self.stock, self.cand, candidate_name="live_cp_v3")
         self.assertEqual(wn["window_count"], 10)
         self.assertEqual(wn["window_bytes"], 1241)
         self.assertEqual(wn["diff_run_count"], 157)
@@ -415,7 +416,7 @@ class RequestsAndResults(unittest.TestCase):
         idx = json.loads(INDEX.read_text(encoding="utf-8"))
         self.assertEqual(idx["_meta"]["schema"], D.INDEX_SCHEMA)
         self.assertEqual(idx["_meta"]["stock"]["sha256"], STOCK_SHA)
-        c = idx["live_cp_v2b"]
+        c = idx["live_cp_v3"]
         self.assertEqual(c["sha256"], CAND_SHA)
         self.assertEqual(c["diff_span_count"], 157)
         self.assertEqual(c["changed_bytes"], 792)
@@ -468,7 +469,7 @@ class DriverConstants(unittest.TestCase):
     def test_60_constants(self):
         self.assertEqual(D.EXPECTED_STOCK_SHA, STOCK_SHA)
         self.assertEqual(D.EXPECTED_CANDIDATE_SHA, CAND_SHA)
-        self.assertEqual(D.EXPECTED_CANDIDATE_NAME, "live_cp_v2b")
+        self.assertEqual(D.EXPECTED_CANDIDATE_NAME, "live_cp_v3")
         self.assertEqual(D.EXPECTED_DIFF_RUN_COUNT, 157)
         self.assertEqual(D.EXPECTED_CHANGED_BYTES, 792)
         self.assertEqual(D.EXPECTED_WINDOW_COUNT, 10)

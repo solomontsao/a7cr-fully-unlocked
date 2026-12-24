@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""stage2_abi.py — round7 V2-B stage2 AP writer: ABI constants + pure helpers.
+"""stage2_abi.py — round7 V3 stage2 AP writer: ABI constants + pure helpers.
 
 Shared by stage2_driver.py, derive_stage2.py and the offline tests.  No camera
 I/O, no root, no imports of work/live/orch here: this is the independent
 protocol definition that mirrors a7apwrite_logic.h byte for byte.
 
-round7/v2b/stage2 rebuild: the two UXC candidate shas/sizes are the V2-B UXC
-(EN c810ec67… 158,964 B / ZH 611a4b73… 139,180 B) from
-round7/v2b/live/out/studio211/uxc/; appFw candidate is unchanged (262977cd…).
+round7/v3/stage2 rebuild: the two UXC candidate shas/sizes are the V3 UXC
+(EN fdee59ba… 158,972 B / ZH 39b84476… 139,172 B) from
+round7/v3/live/out/studio211/uxc/; appFw candidate is unchanged (262977cd…).
 
 Worker request  "A7S2W001": 128 B header + N*16 B window table + before blob +
                             after blob (see a7apwrite_logic.h).
@@ -180,11 +180,11 @@ TARGETS = {
         "inode": 83866,
         "stock_size": 158100,
         "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
-        # round7 V2-B output (work/screencolor-port/round7/v2b/live/out/studio211/uxc/...)
-        "candidate_sha256": "c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd",
-        "candidate_size": 158964,
+        # round7 V3 output (work/screencolor-port/round7/v3/live/out/studio211/uxc/...)
+        "candidate_sha256": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
+        "candidate_size": 158972,
         # ext2 (dump inode 83866; 1024 B blocks): 12 direct + 143 indirect data blocks.
-        # 158,100 B -> 155 blocks; 158,964 B -> 156 blocks => ftruncate() must
+        # 158,100 B -> 155 blocks; 158,972 B -> 156 blocks => ftruncate() must
         # ALLOCATE 1 new data block (free blocks in nflasha15: 59,908; inode
         # group 41 has 6,144 free).  i_blocks 312 sectors = 155 data + 1 indirect.
         "ext2_data_blocks": 155,
@@ -200,11 +200,11 @@ TARGETS = {
         "inode": 83647,
         "stock_size": 138300,
         "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-        # round7 V2-B output (work/screencolor-port/round7/v2b/live/out/studio211/uxc/...)
-        "candidate_sha256": "611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925",
-        "candidate_size": 139180,
+        # round7 V3 output (work/screencolor-port/round7/v3/live/out/studio211/uxc/...)
+        "candidate_sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
+        "candidate_size": 139172,
         # ext2 (dump inode 83647; 1024 B blocks): 12 direct + 124 indirect data blocks.
-        # 138,300 B -> 136 blocks; 139,180 B -> 136 blocks => NO new allocation needed.
+        # 138,300 B -> 136 blocks; 139,172 B -> 136 blocks => NO new allocation needed.
         # i_blocks 274 sectors = 136 data + 1 indirect.
         "ext2_data_blocks": 136,
         "ext2_data_blocks_after": 136,

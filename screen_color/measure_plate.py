@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""measure_plate.py — V2-B 菜单测试照片的「主菜单大灰板」亮度/色度测量（离线，非真机）。
+"""measure_plate.py — V3 菜单测试照片的「主菜单大灰板」亮度/色度测量（离线，非真机）。
 
 用法（照片先转 JPG，如 iPhone HEIC → JPG；缩放/构图与 G4-redo 相同）：
     /usr/local/bin/python3 measure_plate.py PHOTO1.jpg [PHOTO2.jpg ...] [--base PHOTO0.jpg] [--json out.json]
@@ -11,11 +11,11 @@ lum∈(40,150)、R−G<25 的最大 8-连通域，bbox 落于 300<x<800、280<y<
 输出灰板的 mean R/G/B、Y=Rec.709 luma、R/G、B/G；若给 --base 再输出相对 base 的
 Y 比 / R/G 比 / B/G 比。
 
-判读（V2-B；相对 d8 = 原厂直通，neutral boot，见 ../RUNBOOK.md §4）：
-  d1  R/G ×0.953, B/G ×0.961    d4  R/G ×0.969, B/G ×0.977    d7  ×0.992
-  d9  R/G ×1.008, B/G ×1.008    d12 R/G ×1.032, B/G ×1.032    d15 R/G ×1.049, B/G ×1.041
-  d0 = 固件预设（本构建 neutral boot 时与 d8 等价）；d8b 回中性应与 d8 差 ±3% 内
-  V2-B 是 tint-only 小阶梯：最大 d15 只有 ~5% R/G，需按相对比值判读（照片量化），肉眼两端可辨
+判读（V3；相对 d8 = 固件默认，neutral boot，见 ../RUNBOOK.md §4）：
+  d1  R/G ×0.914, B/G ×0.930    d4  R/G ×0.961, B/G ×0.961    d7  ×0.992
+  d9  R/G ×1.008, B/G ×1.008    d12 R/G ×1.041, B/G ×1.033    d15 R/G ×1.085, B/G ×1.076
+  d0 = 原厂直通（本构建 neutral boot 时与 d8 等价）；d8b 回中性应与 d8 差 ±3% 内
+  V3 是 tint-only 阶梯：d1 相对 d8 的 R/G −8.6%，d15 +8.5%，按相对比值判读（照片量化），肉眼两端可辨
 """
 from __future__ import annotations
 

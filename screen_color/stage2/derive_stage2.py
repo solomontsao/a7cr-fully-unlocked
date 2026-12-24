@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""derive_stage2.py — offline: derive V2-B Stage2 AP windows + manifest (no camera).
+"""derive_stage2.py — offline: derive V3 Stage2 AP windows + manifest (no camera).
 
 Inputs (read-only):
   * stock:    the Studio 2.11 nflasha15 dump (work/live/out/parts/nflasha15.bin)
               -> /lib/appFw.so + /share/app/string_{english,simplifiedchinese}_func_j.uxc
   * appFw candidates: port/live-ap/out/{studio211,golden201}/appFw-menu.so
-  * UXC candidates:  work/screencolor-port/round7/v2b/live/out/studio211/uxc/*.uxc (V2-B)
+  * UXC candidates:  work/screencolor-port/round7/v3/live/out/studio211/uxc/*.uxc (V3)
   * golden stock appFw: work/ap/usr/lib/appFw.so
 
 Outputs (write scope: this directory only):
   stock/uxc_en.bin, stock/uxc_zh.bin          (small stock UXC copies, 296 KB)
-  candidates/uxc_en.uxc, candidates/uxc_zh.uxc (V2-B UXC copies, 298 KB)
+  candidates/uxc_en.uxc, candidates/uxc_zh.uxc (V3 UXC copies, 298 KB)
   windows/<variant>-<target>-<direction>.json  (install / rollback / zero-change)
   stage2_manifest.json                        (the index the driver reads)
   evidence/derive_stage2.txt                  (human-readable derivation log)
 
 For every pair: windows are the exact maximal diff runs (gap=0):
   appFw: 14 windows / 255 B (no size change)
-  uxc_en: 2 edit windows (46 B) + 1 append window (864 B @ 158,100) -> 158,964 B
-  uxc_zh: 2 edit windows (46 B) + 1 append window (880 B @ 138,300) -> 139,180 B
+  uxc_en: 2 edit windows (46 B) + 1 append window (872 B @ 158,100) -> 158,972 B
+  uxc_zh: 2 edit windows (46 B) + 1 append window (872 B @ 138,300) -> 139,172 B
 Every derivation is replayed in-memory: apply(stock, install) == candidate,
 apply(candidate, rollback) == stock, apply(stock, zero-change) == stock.
 """
@@ -42,16 +42,16 @@ import stage2_abi as A  # noqa: E402
 NFLASHA15 = WS / "work" / "live" / "out" / "parts" / "nflasha15.bin"
 EXT2_TOOL = WS / "tools" / "ext2.py"
 DELIV = WS / "deliveries" / "A7CR-屏幕校准工具-20261221"
-V2B_LIVE = WS / "work" / "screencolor-port" / "round7" / "v2b" / "live"
+V3_LIVE = WS / "work" / "screencolor-port" / "round7" / "v3" / "live"
 
 APPFW_STUDIO_CAND = DELIV / "port" / "live-ap" / "out" / "studio211" / "appFw-menu.so"
 APPFW_GOLDEN_CAND = DELIV / "port" / "live-ap" / "out" / "golden201" / "appFw-menu.so"
 APPFW_GOLDEN_STOCK = WS / "work" / "ap" / "usr" / "lib" / "appFw.so"
 UXC_STOCK_DIR = WS / "work" / "ap" / "usr" / "share" / "app"
-UXC_CAND_DIR = V2B_LIVE / "out" / "studio211" / "uxc"
-V2B_CPAPP = {
-    "studio211": V2B_LIVE / "out" / "studio211" / "cpapp-menu.bin",
-    "golden201": V2B_LIVE / "out" / "golden201" / "cpapp-menu.bin",
+UXC_CAND_DIR = V3_LIVE / "out" / "studio211" / "uxc"
+V3_CPAPP = {
+    "studio211": V3_LIVE / "out" / "studio211" / "cpapp-menu.bin",
+    "golden201": V3_LIVE / "out" / "golden201" / "cpapp-menu.bin",
 }
 
 EXPECTED_APPFW = {
@@ -149,13 +149,13 @@ def derive_for_variant(variant: str, stock: dict[str, bytes], *,
                         ("uxc_zh", "string_simplifiedchinese_func_j.uxc")):
         p = UXC_CAND_DIR / fname
         if not p.is_file():
-            raise SystemExit(f"missing V2-B UXC candidate: {p}")
+            raise SystemExit(f"missing V3 UXC candidate: {p}")
         cand_u = p.read_bytes()
         exp = A.TARGETS[name]["candidate_sha256"]
         if sha(cand_u) != exp and not allow_new_uxc:
             raise SystemExit(
                 f"{name} candidate sha mismatch: {sha(cand_u)} != {exp} "
-                f"(V2-B output changed? rerun with --allow-new-uxc and update stage2_abi)"
+                f"(V3 output changed? rerun with --allow-new-uxc and update stage2_abi)"
             )
         files[name] = {"candidate_path": str(p), "candidate": cand_u,
                        "candidate_sha256": sha(cand_u)}
@@ -191,24 +191,24 @@ def derive_for_variant(variant: str, stock: dict[str, bytes], *,
             for r, v in zip(reb, rev)), f"{variant}/{name}: reverse != re-derived"
         # zero-change windows must be same-size edits only
         assert all(len(w["before"]) == len(w["after"]) for w in zero)
-        # V2-B expected geometry: appFw unchanged (14 windows / 255 B);
-        # UXC EN 2 edits + 864 B append @158,100; ZH 2 edits + 880 B append @138,300
+        # V3 expected geometry: appFw unchanged (14 windows / 255 B);
+        # UXC EN 2 edits + 872 B append @158,100; ZH 2 edits + 872 B append @138,300
         if name == "appfw":
             assert len(wins) == 14 and sum(
                 len(w["before"]) for w in wins if w["before"] != w["after"]) == 255, \
                 f"{variant}/appfw: expected 14 windows / 255 B"
         elif name == "uxc_en":
             assert len(wins) == 3 and wins[-1]["before"] == b"" \
-                and wins[-1]["offset"] == 158100 and len(wins[-1]["after"]) == 864 \
+                and wins[-1]["offset"] == 158100 and len(wins[-1]["after"]) == 872 \
                 and sum(len(w["before"]) for w in wins
                         if w["before"] != w["after"]) == 46, \
-                f"{variant}/uxc_en: expected 2 edits (46 B) + 864 B append @158,100"
+                f"{variant}/uxc_en: expected 2 edits (46 B) + 872 B append @158,100"
         elif name == "uxc_zh":
             assert len(wins) == 3 and wins[-1]["before"] == b"" \
-                and wins[-1]["offset"] == 138300 and len(wins[-1]["after"]) == 880 \
+                and wins[-1]["offset"] == 138300 and len(wins[-1]["after"]) == 872 \
                 and sum(len(w["before"]) for w in wins
                         if w["before"] != w["after"]) == 46, \
-                f"{variant}/uxc_zh: expected 2 edits (46 B) + 880 B append @138,300"
+                f"{variant}/uxc_zh: expected 2 edits (46 B) + 872 B append @138,300"
 
         for direction, wl, bsha, asha, bsz, asz, fl in (
             ("install", wins, stock_sha, cand_sha, len(s), len(c), 0),
@@ -269,7 +269,7 @@ def main(argv=None) -> int:
                     help="optional local 2.01 golden appFw copy (6848096a…)")
     ap.add_argument("--golden-stock-appfw", default=None, help=argparse.SUPPRESS)
     ap.add_argument("--allow-new-uxc", action="store_true",
-                    help="accept V2-B UXC whose sha differs from stage2_abi constants")
+                    help="accept V3 UXC whose sha differs from stage2_abi constants")
     ap.add_argument("--no-write", action="store_true", help="derive + verify only")
     args = ap.parse_args(argv)
 
@@ -295,20 +295,20 @@ def main(argv=None) -> int:
         logs.extend(e.pop("log"))
         entries[v] = e
 
-    # optional V2-B CP-live info for the Stage2 sequence / report
+    # optional V3 CP-live info for the Stage2 sequence / report
     cp_info = {}
     for v in variants:
-        p = V2B_CPAPP[v]
+        p = V3_CPAPP[v]
         if p.is_file():
             cp_info[v] = {"path": str(p), "size": p.stat().st_size,
                           "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-        cp_manifest = V2B_LIVE / "out" / v / "candidate-manifest.json"
+        cp_manifest = V3_LIVE / "out" / v / "candidate-manifest.json"
         if cp_manifest.is_file():
             try:
                 m = json.loads(cp_manifest.read_text(encoding="utf-8"))
                 cp_info.setdefault(v, {})["candidate_manifest"] = str(cp_manifest)
                 if isinstance(m.get("uxc"), dict):
-                    cp_info[v]["v2b_uxc_sha256"] = {
+                    cp_info[v]["v3_uxc_sha256"] = {
                         f["name"]: f.get("sha256") for f in m["uxc"].get("files", [])}
             except Exception as exc:  # noqa: BLE001
                 cp_info.setdefault(v, {})["manifest_error"] = str(exc)
@@ -316,9 +316,9 @@ def main(argv=None) -> int:
     manifest = {
         "schema": "a7cr-s2-manifest/v1",
         "generated_utc": A.utcnow(),
-        "round": "round7/v2b/stage2 (V2-B UXC rebuild; appFw unchanged; /usr ro->rw->ro)",
-        "note": "Stage2 AP write plan for round7 V2-B (appFw 262977cd… + V2-B UXC "
-                "EN c810ec67… / ZH 611a4b73…, variable-length). a7apwrite.so remounts "
+        "round": "round7/v3/stage2 (V3 UXC rebuild; appFw unchanged; /usr ro->rw->ro)",
+        "note": "Stage2 AP write plan for round7 V3 (appFw 262977cd… + V3 UXC "
+                "EN fdee59ba… / ZH 39b84476…, variable-length). a7apwrite.so remounts "
                 "/usr rw before the target open and back to ro after; "
                 "a7remountprobe.so probes the capability without writing. "
                 "Offline derived; no camera write performed by this script.",
@@ -349,20 +349,20 @@ def main(argv=None) -> int:
                 "probe_request_magic": "A7RPW001",
                 "probe_request_bytes": A.PROBE_REQ_SIZE},
         "variants": entries,
-        "v2b_cp_live": cp_info,
+        "v3_cp_live": cp_info,
         "notes": [
             "values for variant studio211 are the ones to use on THIS camera "
             "(Studio 2.11; body SN D1327034D646)",
             "appFw stock sha 10eee311…; candidate sha 262977cd… (unchanged from "
-            "round1 live-ap). UXC candidate sha = round7 V2-B (c810ec67… / 611a4b73…).",
-            "UXC changed sizes: EN 158,100 -> 158,964 (tail 864 B); "
-            "ZH 138,300 -> 139,180 (tail 880 B).",
+            "round1 live-ap). UXC candidate sha = round7 V3 (fdee59ba… / 39b84476…).",
+            "UXC changed sizes: EN 158,100 -> 158,972 (tail 872 B); "
+            "ZH 138,300 -> 139,172 (tail 872 B).",
             "ext2 block arithmetic (dump inodes, 1024 B blocks): EN maps 155 data "
             "blocks (12 direct + 143 indirect, i_blocks 312 = 155+1 indirect) and "
-            "needs 156 for 158,964 B -> ftruncate() must ALLOCATE 1 new data block "
+            "needs 156 for 158,972 B -> ftruncate() must ALLOCATE 1 new data block "
             "(nflasha15 has 59,908 free blocks; inode group 41 has 6,144 free; "
             "expect i_blocks 312 -> 314 after install). ZH maps 136 data blocks "
-            "(12+124) and needs 136 for 139,180 B -> no new block (i_blocks 274 "
+            "(12+124) and needs 136 for 139,172 B -> no new block (i_blocks 274 "
             "unchanged). appFw is size-unchanged (97,618 data blocks, i_blocks 196006). "
             "A read-only /usr or a full ext2 would make the EN ftruncate/pwrite fail "
             "-> the worker then reports PWRITE/TRUNCATE and rolls back.",

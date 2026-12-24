@@ -33,7 +33,7 @@
     {
       "id": "manifest schema",
       "ok": true,
-      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json"
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_manifest.json"
     },
     {
       "id": "manifest worker sha == WORKER_SHA",
@@ -43,12 +43,12 @@
     {
       "id": "manifest plan studio211/install builds",
       "ok": true,
-      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+      "detail": "{'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}"
     },
     {
       "id": "manifest plan studio211/rollback builds",
       "ok": true,
-      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+      "detail": "{'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}"
     },
     {
       "id": "manifest plan studio211/zero-change builds",
@@ -58,12 +58,12 @@
     {
       "id": "manifest plan golden201/install builds",
       "ok": true,
-      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+      "detail": "{'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}"
     },
     {
       "id": "manifest plan golden201/rollback builds",
       "ok": true,
-      "detail": "{'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}"
+      "detail": "{'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}"
     },
     {
       "id": "manifest plan golden201/zero-change builds",
@@ -253,7 +253,7 @@
     {
       "id": "build_request -> parse_request round-trip",
       "ok": true,
-      "detail": "(3, 46, 910)"
+      "detail": "(3, 46, 918)"
     },
     {
       "id": "parse_request rejects bad magic",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute round7/v2b V2-B facts (no camera, no writes outside evidence/)."""
+"""Recompute round7/v3 V3 facts (no camera, no writes outside evidence/)."""
 from __future__ import annotations
 
 import hashlib
@@ -18,6 +18,11 @@ import a7cr_live_cp as m  # noqa: E402
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def luma(g):
+    """Rec.709 luma of an (R, G, B) gain triple (same weighting as measure_plate.py)."""
+    return 0.2126 * g[0] + 0.7152 * g[1] + 0.0722 * g[2]
 
 
 BOOTS = {
@@ -73,14 +78,19 @@ def main():
             'matrix_identity': tuple(cfg['matrix2_q8']) == sc.IDENTITY_Q8,
         })
 
-    # display 0 = BOOT_DEFAULT == boot cfg (color_idx 15); display 8 = absolute {} {
+    # V3: display 8 = BOOT_DEFAULT == boot cfg (color_idx 7);
+    #     display 0 = absolute {} stock pass-through (color_idx 15).
     boot_default_equal = {
-        b: (m.compute_active_config(boot, 4, 15) == m.encode_boot_config(boot))
+        b: (m.compute_active_config(boot, 4, 7) == m.encode_boot_config(boot))
         for b, boot in BOOTS.items()
     }
-    default_state_stock = {
+    stock_pass_through = {
+        b: (m.compute_active_config(boot, 4, 15) == m.encode_boot_config(None))
+        for b, boot in BOOTS.items()
+    }
+    default_state_firmware_default = {
         b: {
-            'display_8_equals_neutral_boot_cfg': m.compute_active_config(boot, 4, 7) == m.encode_boot_config(None),
+            'display_8_equals_boot_cfg': m.compute_active_config(boot, 4, 7) == m.encode_boot_config(boot),
             'gain_rgb_q7': list(m.decode_live_cfg(m.compute_active_config(boot, 4, 7))['gain_rgb_q7']),
             'gamma_poly_q10': list(m.decode_live_cfg(m.compute_active_config(boot, 4, 7))['gamma_poly_q10']),
         }
@@ -91,9 +101,10 @@ def main():
                   ('temp_idx', 'color_idx', 'display', 'dirty', 'profile_label_en', 'profile_label_zh')}
     temp_direction = {}
     for b, boot in BOOTS.items():
-        g0 = m.decode_live_cfg(m.compute_active_config(boot, 0, 7))['gain_rgb_q7']
-        g4 = m.decode_live_cfg(m.compute_active_config(boot, 4, 7))['gain_rgb_q7']
-        g6 = m.decode_live_cfg(m.compute_active_config(boot, 6, 7))['gain_rgb_q7']
+        # use display 0 (absolute stock pass-through) so the baseline at temp 4 is 128/128/128
+        g0 = m.decode_live_cfg(m.compute_active_config(boot, 0, 15))['gain_rgb_q7']
+        g4 = m.decode_live_cfg(m.compute_active_config(boot, 4, 15))['gain_rgb_q7']
+        g6 = m.decode_live_cfg(m.compute_active_config(boot, 6, 15))['gain_rgb_q7']
         temp_direction[b] = {'temp0': list(g0), 'temp4': list(g4), 'temp6': list(g6),
                              'temp0_warm_B_down': g0[2] < g4[2],
                              'temp6_cool_R_down': g6[0] < g4[0]}
@@ -101,15 +112,38 @@ def main():
     tint_ladder = {}
     for b, boot in BOOTS.items():
         rows = []
-        boot_g = boot['rgb_gain_q7']
-        boot_share = boot_g[1] / sum(boot_g)
+        base_g = m.decode_live_cfg(m.compute_active_config(boot, 4, 7))['gain_rgb_q7']  # display 8 = boot
+        base_share = base_g[1] / sum(base_g)
         for d in range(16):
             g = m.decode_live_cfg(m.compute_active_config(boot, 4, 15 - d))['gain_rgb_q7']
             rows.append({'display': d, 'gain_rgb_q7': list(g),
                          'green_share': round(g[1] / sum(g), 6),
-                         'vs_boot_green_share': 'higher' if g[1] / sum(g) > boot_share
-                         else ('lower' if g[1] / sum(g) < boot_share else 'equal')})
+                         'vs_display_8_green_share': 'higher' if g[1] / sum(g) > base_share
+                         else ('lower' if g[1] / sum(g) < base_share else 'equal')})
         tint_ladder[b] = rows
+
+    # Prediction table: neutral boot (default config), display 8 = baseline.
+    base_g = (128, 128, 128)
+    prediction = []
+    for d in range(16):
+        row = profile_rows[d]
+        g = row['gain_rgb_q7']
+        rg = g[0] / g[1]
+        bg = g[2] / g[1]
+        prediction.append({
+            'display': d, 'name_zh': row['name_zh'], 'name_en': row['name_en'],
+            'cfg': row['cfg_def'], 'gain_rgb_q7': g,
+            'gain_delta_pct_vs_128': {
+                'R': round((g[0] / 128.0 - 1) * 100, 1),
+                'G': round((g[1] / 128.0 - 1) * 100, 1),
+                'B': round((g[2] / 128.0 - 1) * 100, 1),
+            },
+            'rg_vs_d8': round(rg, 4), 'bg_vs_d8': round(bg, 4),
+            'rg_delta_pct_vs_d8': round((rg - 1) * 100, 1),
+            'bg_delta_pct_vs_d8': round((bg - 1) * 100, 1),
+            'y_vs_d8': round(luma(g) / luma(base_g), 4),
+            'y_delta_pct_vs_d8': round((luma(g) / luma(base_g) - 1) * 100, 1),
+        })
 
     artifacts = {}
     for v in ('studio211', 'golden201'):
@@ -117,6 +151,7 @@ def main():
         artifacts[v] = {
             'cpapp_menu_sha256': man['output']['sha256'],
             'cpapp_menu_size': man['output']['size'],
+            'previous_v2b_sha256': man['output']['previous_v2b_candidate_sha256'],
             'previous_v2a_sha256': man['output']['previous_v2a_candidate_sha256'],
             'previous_round2_sha256': man['output']['previous_round2_candidate_sha256'],
             'old_base_sha256': man['output']['old_base_candidate_sha256'],
@@ -127,67 +162,61 @@ def main():
             'live_code_size': man['layout']['live_code']['size'],
             'boot_config_raw': man['boot_config_raw'],
             'default_state_display': man['inspect_state']['display'],
+            'default_state_label_en': man['inspect_state']['profile_label_en'],
+            'default_state_label_zh': man['inspect_state']['profile_label_zh'],
             'uxc': {f['name']: {'sha256': f['sha256'], 'size': f['size'],
-                                 'before_sha256': f['before_sha256'],
-                                 'previous_v2a_sha256': f['previous_candidate_sha256']}
+                                 'before_sha256': f['before_sha256'], 'before_size': f['before_size'],
+                                 'previous_v2b_sha256': f['previous_candidate_sha256']}
                     for f in man['uxc']['files']},
             'appfw_candidate_sha256': man['appFw']['candidate_sha256'],
             'manifest_checks': len(man['checks']),
             'manifest_checks_all_true': all(man['checks'].values()),
         }
 
-    # V2-B vs V2-A (round7/v2): only live_code bytes differ (2 code + lookup tables).
-    vs_v2a = {}
-    sc_root = next(p for p in (PKG, *PKG.parents) if (p / 'round2' / 'state-reloc').is_dir())
-    round7_root = PKG.parents[1]  # round7/v2b/live -> round7
+    # V3 vs V2-B (round7/v2b): only 16 profile-table bytes differ; the machine code,
+    # cave, hooks and neutral boot cfg are byte-identical; UXC texts grow/shrink.
+    round7_root = PKG.parents[1]  # .../round7
+    vs_v2b = {}
     for v in ('studio211', 'golden201'):
-        prev = round7_root / 'v2' / 'live' / 'out' / v / 'cpapp-menu.bin'
+        prev = round7_root / 'v2b' / 'live' / 'out' / v / 'cpapp-menu.bin'
         if prev.is_file():
             old_cand = prev.read_bytes()
             new_cand = (PKG / 'out' / v / 'cpapp-menu.bin').read_bytes()
             diffs = [i for i, (x, y) in enumerate(zip(old_cand, new_cand)) if x != y]
             code_off = [i - m.LIVE_CODE_FILE for i in diffs
                         if m.LIVE_CODE_FILE <= i < m.LIVE_CODE_FILE + m.LIVE_CODE_BYTES]
-            vs_v2a[v] = {
-                'previous_v2a_sha256': sha256(old_cand),
+            vs_v2b[v] = {
+                'previous_v2b_sha256': sha256(old_cand),
                 'new_sha256': sha256(new_cand),
                 'diff_bytes': len(diffs),
                 'live_code_diff_bytes': len(code_off),
-                'live_code_first_diff': hex(min(code_off)) if code_off else None,
-                'live_code_last_diff': hex(max(code_off)) if code_off else None,
-                'machine_code_diff_before_temp_table': sum(1 for x in code_off if x < 0x238),
-                'lookup_table_diff_bytes': sum(1 for x in code_off if x >= 0x238),
+                'machine_code_diff_before_profile_table': sum(1 for x in code_off if x < 0x254),
+                'profile_table_diff_bytes': sum(1 for x in code_off if x >= 0x254),
+                'first_diff_offsets': [hex(i) for i in diffs[:8]],
+                'last_diff_offsets': [hex(i) for i in diffs[-4:]],
                 'only_live_code_changed': all(m.LIVE_CODE_FILE <= i < m.LIVE_CODE_FILE + m.LIVE_CODE_BYTES
                                               for i in diffs),
-                'note': 'V2-B vs V2-A: same cave/hooks/state; 2 machine-code bytes are the '
-                        'BOOT_PROFILE_RAW 8->7 XOR immediates, the rest are the new tint lookup tables',
+                'note': 'V3 vs V2-B: only 16 bytes of the 16-profile lookup table differ; the boot '
+                        'cfg is still neutral (display 8 = BOOT_DEFAULT == display 0 = absolute {} '
+                        'at the neutral boot), so hooks/cave/machine code are byte-identical',
             }
-
-    # V2-B vs round2 state-reloc: 2 machine-code bytes (BOOT_PROFILE_RAW) + tables.
-    vs_round2 = {}
-    for v in ('studio211', 'golden201'):
-        prev = sc_root / 'round2/state-reloc/live-cp/out' / v / 'cpapp-menu.bin'
-        if prev.is_file():
-            old_cand = prev.read_bytes()
-            new_cand = (PKG / 'out' / v / 'cpapp-menu.bin').read_bytes()
-            old_code = old_cand[m.LIVE_CODE_FILE:m.LIVE_CODE_FILE + m.LIVE_CODE_BYTES]
-            new_code = new_cand[m.LIVE_CODE_FILE:m.LIVE_CODE_FILE + m.LIVE_CODE_BYTES]
-            diffs = [i for i, (x, y) in enumerate(zip(old_code, new_code)) if x != y]
-            vs_round2[v] = {
-                'previous_candidate_sha256': sha256(old_cand),
-                'new_candidate_sha256': sha256(new_cand),
-                'live_code_diff_bytes': len(diffs),
-                'machine_code_diff_before_temp_table': sum(1 for i in diffs if i < 0x238),
-                'lookup_table_diff_bytes': sum(1 for i in diffs if i >= 0x238),
-                'first_diff_offsets': [hex(i) for i in diffs[:4]],
-                'note': 'round2 state-reloc: 2 machine-code bytes are the BOOT_PROFILE_RAW 8->7 XOR '
-                        'immediates (0x14 compute_active, 0x9a IPC handler); everything before 0x238 '
-                        'else is byte-identical; the rest are lookup-table bytes',
-            }
+        # UXC: V3 vs V2-B differs only in the V3 label texts
+        n_en = 'string_english_func_j.uxc'
+        n_zh = 'string_simplifiedchinese_func_j.uxc'
+        cur = {name: (PKG / 'out' / v / 'uxc' / name).read_bytes() for name in (n_en, n_zh)}
+        old = {name: (round7_root / 'v2b' / 'live' / 'out' / v / 'uxc' / name).read_bytes()
+               for name in (n_en, n_zh)}
+        vs_v2b.setdefault(v, {})
+        vs_v2b[v]['uxc'] = {
+            'v3_sha256': {n: sha256(cur[n]) for n in cur},
+            'v3_size': {n: len(cur[n]) for n in cur},
+            'v2b_size': {n: len(old[n]) for n in old},
+            'size_delta': {n: len(cur[n]) - len(old[n]) for n in cur},
+        }
 
     facts = {
-        'schema': 'a7cr-screencolor-round7-live-facts/1',
-        'generated_by': 'round7/v2b/live/evidence/build_evidence.py (V2-B rebuild)',
+        'schema': 'a7cr-screencolor-round7-live-facts/2',
+        'generated_by': 'round7/v3/live/evidence/build_evidence.py (V3 rebuild)',
         'module_sha256': {n: sha256((PKG / n).read_bytes()) for n in
                           ('a7cr_sc_common.py', 'a7cr_live_cp.py', 'build_candidate.py', 'verify_candidate.py')},
         'counts': stats,
@@ -195,13 +224,14 @@ def main():
         'boot_temp_raw': m.BOOT_TEMP_RAW,
         'state_zero': state_zero,
         'boot_default_equal': boot_default_equal,
-        'default_state_stock': default_state_stock,
+        'stock_pass_through': stock_pass_through,
+        'default_state_firmware_default': default_state_firmware_default,
         'temp_direction': temp_direction,
         'tint_ladder': tint_ladder,
         'profile_rows_temp4_neutral': profile_rows,
+        'prediction_neutral_temp4': prediction,
         'artifacts': artifacts,
-        'vs_v2a': vs_v2a,
-        'vs_round2': vs_round2,
+        'vs_v2b': vs_v2b,
         'live_code_sha256': {
             'neutral': sha256(m.assemble_live_cp(None)[1]),
             'demo': sha256(m.assemble_live_cp({'gamma': 'srgb_22', 'tint_gm': -1.5, 'in_camera_menu': True})[1]),
@@ -212,13 +242,28 @@ def main():
     }
     (HERE / 'round7-facts.json').write_text(json.dumps(facts, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     (HERE / 'full-table-7x16.json').write_text(json.dumps({
-        'schema': 'a7cr-screencolor-round7-live-7x16/1',
+        'schema': 'a7cr-screencolor-round7-live-7x16/2',
         'boots': list(BOOTS),
-        'note': 'all (temp_idx 0..6) x (color_idx 0..15) decoded live configs for three boot presets; display = 15 - color_idx',
+        'note': 'all (temp_idx 0..6) x (color_idx 0..15) decoded live configs for three boot presets; '
+                'display = 15 - color_idx; V3: display 0 = stock pass-through, display 8 = BOOT_DEFAULT',
         'rows_by_boot': rows_by_boot,
     }, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    (HERE / 'v3-prediction-table.json').write_text(json.dumps({
+        'schema': 'a7cr-screencolor-round7-live-v3-prediction/1',
+        'baseline': 'neutral boot (default config) / display 8 (BOOT_DEFAULT) = gain 128/128/128',
+        'conventions': {
+            'gain_delta_pct_vs_128': '(gain/128 - 1) * 100 per channel',
+            'rg_vs_d8': '(R/G at display d) / (R/G at display 8)',
+            'bg_vs_d8': '(B/G at display d) / (B/G at display 8)',
+            'y_vs_d8': '(Rec.709 luma of gains at d) / (Rec.709 luma at display 8)',
+        },
+        'rows': prediction,
+    }, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({'counts': stats, 'boot_default_equal': boot_default_equal,
-                      'state_zero': state_zero, 'temp_direction': temp_direction},
+                      'stock_pass_through': stock_pass_through, 'state_zero': state_zero,
+                      'temp_direction': temp_direction, 'vs_v2b': {v: {k: vs_v2b[v][k] for k in
+                                                    ('diff_bytes', 'live_code_diff_bytes', 'profile_table_diff_bytes')
+                                                    if k in vs_v2b[v]} for v in vs_v2b}},
                      indent=1, ensure_ascii=False))
 
 

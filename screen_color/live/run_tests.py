@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the whole round7/v2b/live test-suite (plain unittest; no pytest needed).
+"""Run the whole round7/v3/live test-suite (plain unittest; no pytest needed).
 
 Needs unicorn + capstone (the anchors test uses capstone only indirectly via
 anchors.json; the Unicorn tests need unicorn).  Use an interpreter that has

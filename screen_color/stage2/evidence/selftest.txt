@@ -4,13 +4,13 @@ PASS  header 128 / entry 16 / result 256 / max windows 64
 PASS  result struct is 256 B
 PASS  cmd16 cap 65517
 PASS  3 target ids 0/1/2
-PASS  manifest schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/stage2_manifest.json
+PASS  manifest schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_manifest.json
 PASS  manifest worker sha == WORKER_SHA  :: 8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415
-PASS  manifest plan studio211/install builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
-PASS  manifest plan studio211/rollback builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
+PASS  manifest plan studio211/install builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
+PASS  manifest plan studio211/rollback builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
 PASS  manifest plan studio211/zero-change builds  :: {'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}
-PASS  manifest plan golden201/install builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
-PASS  manifest plan golden201/rollback builds  :: {'appfw': 862, 'uxc_en': 1132, 'uxc_zh': 1148}
+PASS  manifest plan golden201/install builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
+PASS  manifest plan golden201/rollback builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
 PASS  manifest plan golden201/zero-change builds  :: {'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}
 PASS  studio211/appfw install windows valid
 PASS  studio211/appfw rollback windows valid
@@ -48,7 +48,7 @@ PASS  golden201/uxc_zh zero-change windows valid
 PASS  golden201/uxc_zh rollback == reverse(install)
 PASS  golden201/uxc_zh zero-change after == before (stock bytes)
 PASS  golden201/uxc_zh append window present
-PASS  build_request -> parse_request round-trip  :: (3, 46, 910)
+PASS  build_request -> parse_request round-trip  :: (3, 46, 918)
 PASS  parse_request rejects bad magic
 PASS  parse_request rejects bad target
 PASS  parse_request rejects bad mode

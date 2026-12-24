@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:29:58Z",
+  "generated_utc": "2026-12-24T01:55:58Z",
   "rule": "per allowed region, greedily extend a window run-by-run while (next_run_end - window_start) <= G1_MAX_WINDOW_LEN (1024); never merge across regions",
   "counts": {
     "diff_runs": 157,

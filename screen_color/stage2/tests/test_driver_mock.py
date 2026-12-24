@@ -218,9 +218,9 @@ def main() -> int:
         ck("S2 root shas == candidates after write",
            sh2 == {"appfw": SHAS["appfw_cand"], "uxc_en": SHAS["uxc_en_cand"],
                    "uxc_zh": SHAS["uxc_zh_cand"]}, sh2)
-        ck("S2 UXC sizes grew: 158,100->158,964 / 138,300->139,180 (V2-B)",
-           (root2 / FILES["uxc_en"]).stat().st_size == 158964
-           and (root2 / FILES["uxc_zh"]).stat().st_size == 139180,
+        ck("S2 UXC sizes grew: 158,100->158,972 / 138,300->139,172 (V3)",
+           (root2 / FILES["uxc_en"]).stat().st_size == 158972
+           and (root2 / FILES["uxc_zh"]).stat().st_size == 139172,
            ((root2 / FILES["uxc_en"]).stat().st_size,
             (root2 / FILES["uxc_zh"]).stat().st_size))
         w2 = json.loads((out2 / "s2-write.json").read_text())
@@ -228,9 +228,9 @@ def main() -> int:
            w2["status"] == "PASS"
            and w2["readback"]["all_ok"] is True
            and w2["readback"]["expected_state"] == "candidate")
-        ck("S2 uxc_en install: writes=3 readback_bytes=910 (46 edit + 864 append)",
+        ck("S2 uxc_en install: writes=3 readback_bytes=918 (46 edit + 872 append)",
            w2["results"]["uxc_en"]["writes"] == 3
-           and w2["results"]["uxc_en"]["readback_bytes"] == 910,
+           and w2["results"]["uxc_en"]["readback_bytes"] == 918,
            (w2["results"]["uxc_en"]["writes"],
             w2["results"]["uxc_en"]["readback_bytes"]))
         ck("S2 appfw install: 14 windows / 255 B",

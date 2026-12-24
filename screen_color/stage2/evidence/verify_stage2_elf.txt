@@ -57,7 +57,7 @@ PASS  probe.E6.8 unlinkat only targets /tmp/jiritsu/libJit.so  :: ['/tmp/jiritsu
 PASS  probe.E7.1 .rodata path strings == exactly the expected set  :: ['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so']
 PASS  probe.E7.2 no /dev /cp /setting /etc /os /updater strings  :: ['/proc/mounts', '/tmp/jiritsu/a7cr.s2.remount', '/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/libJit.so', '/usr', '/usr/lib/appFw.so']
 [probe] 27/27 PASS
-wrote /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v2b/stage2/evidence/verify_stage2_elf.json
+wrote /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/evidence/verify_stage2_elf.json
 verify_stage2_elf: PASS
 
 [exit=0]

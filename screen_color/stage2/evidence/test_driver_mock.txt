@@ -16,10 +16,10 @@ PASS  S1 verdict PASS / final_state stock_after_zero_change  :: ('PASS', 'stock_
 PASS  S1 verify readback expected_state=stock, all_ok
 PASS  S1 status exit 0
 PASS  S2 write install exit 0  :: [s2] NEXT: cold boot (power off, battery out >=60 s, boot) then: stage2_driver.py verify --expect candidate --out <this dir>
-PASS  S2 root shas == candidates after write  :: {'appfw': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c', 'uxc_en': 'c810ec672b5a16ce68c9936cdde48073ed140aad23b5675a97559512a75062fd', 'uxc_zh': '611a4b73dfe5fbe173c37cbe2ddcc1eb2e8f46c408d02c8e65969de628069925'}
-PASS  S2 UXC sizes grew: 158,100->158,964 / 138,300->139,180 (V2-B)  :: (158964, 139180)
+PASS  S2 root shas == candidates after write  :: {'appfw': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c', 'uxc_en': 'fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d', 'uxc_zh': '39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f'}
+PASS  S2 UXC sizes grew: 158,100->158,972 / 138,300->139,172 (V3)  :: (158972, 139172)
 PASS  S2 write PASS + readback candidate all_ok
-PASS  S2 uxc_en install: writes=3 readback_bytes=910 (46 edit + 864 append)  :: (3, 910)
+PASS  S2 uxc_en install: writes=3 readback_bytes=918 (46 edit + 872 append)  :: (3, 918)
 PASS  S2 appfw install: 14 windows / 255 B
 PASS  S2 uxc_en readback i_blocks 314 (312+2 = 1 new block allocated)  :: 314
 PASS  S2 uxc_zh readback i_blocks 274 (no allocation)  :: 274
