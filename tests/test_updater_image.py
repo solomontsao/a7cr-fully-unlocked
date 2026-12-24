@@ -265,3 +265,63 @@ def test_legacy_fixture_rejects_corrupted_or_truncated_inputs(images):
     for invalid in (delta[:-1], delta + b"\0", bytes([delta[0] ^ 1]) + delta[1:]):
         with pytest.raises(ValueError, match="delta"):
             legacy_image(images["pin"], invalid)
+
+
+def test_2023_factory_batch_digest_is_registered():
+    assert U.FACTORY_2023_SHA == "6a2463ff10e8dc1fec999ff32b70be659ea3a423adc408b79098abd1a97a47d5"
+    assert U.KNOWN_IMAGES[U.FACTORY_2023_SHA] == "factory"
+
+
+def test_alternate_factory_batch_supports_pin_and_keeps_restore_noop(images, tmp_path, monkeypatch):
+    # Simulate an alternate reviewed factory batch (e.g. 2023-06-07 / 700.100.047)
+    # whose volume serial and kernel/initrd differ from nflasha1.factory.bin while
+    # preserving the exact reviewed FAT12 DAT2/DAT3 layout.
+    alt_canonical = bytearray(images["factory"])
+    alt_canonical[0x27:0x2b] = bytes.fromhex("203b055d")
+    alt_canonical[0x14208:0x1420c] = bytes.fromhex("c9158064")
+    alt_canonical_bytes = bytes(alt_canonical)
+    alt_sha = D.sha(alt_canonical_bytes)
+    monkeypatch.setitem(U.KNOWN_IMAGES, alt_sha, "factory")
+
+    observed = times(alt_canonical_bytes, TIME_OFFSETS, 0x0050)
+    ident = U.identify(observed)
+    assert ident["kind"] == "factory"
+    assert ident["match"] == "dat2_dat3_fat_times"
+    assert ident["canonical_sha256"] == alt_sha
+
+    # restore-updater on an already-factory alternate batch must be a zero-write no-op.
+    restore_cam = FakeCamera(observed)
+    restore_res = D.operate("restore-updater", tmp_path / "restore", ASSETS,
+                            authorize="restore-updater", backend_factory=restore_cam)
+    assert restore_res["ok"] and restore_res["no_changes"] is True
+    assert restore_cam.writes == [] and restore_cam.data == observed
+    assert restore_res["updater_after_sha256"] == D.sha(observed)
+
+    # pin on the alternate factory batch targets the reviewed pin image preserving DAT2/DAT3 times,
+    # with P1CHKSUM written last, and still enforces the live 2.01 version requirement.
+    wrong_ver_cam = FakeCamera(observed, dat4=b"\x20\x02")
+    wrong_ver_res = D.operate("pin", tmp_path / "pin-wrong-ver", ASSETS, authorize="pin",
+                              firmware=research(), backend_factory=wrong_ver_cam)
+    assert not wrong_ver_res["ok"] and wrong_ver_res["phase"] == "NEEDS_REVIEW_NO_REPLAY"
+    assert wrong_ver_cam.writes == [] and wrong_ver_cam.version_writes == []
+
+    pin_cam = FakeCamera(observed)
+    pin_res = D.operate("pin", tmp_path / "pin", ASSETS, authorize="pin",
+                        firmware=research(), backend_factory=pin_cam)
+    expected_pin = times(images["pin"], TIME_OFFSETS, 0x0050)
+    assert pin_res["ok"] and pin_res["phase"] == "AWAITING_COLD_RESTART"
+    assert pin_cam.data == (tmp_path / "pin" / "updater-after.bin").read_bytes() == expected_pin
+    assert pin_cam.writes[-1] == (0xf80000, 4096)
+    assert pin_res["updater_after_identity"]["canonical_sha256"] == D.PIN_SHA
+
+    # prepare-restore accepts the alternate factory batch without rewriting the updater partition.
+    prep_cam = FakeCamera(observed, dat4=b"\x30\x02")
+    prep_res = D.operate("prepare-restore", tmp_path / "prep", ASSETS, authorize="prepare-restore",
+                         firmware=official(), backend_factory=prep_cam)
+    assert prep_res["ok"] and prep_res["phase"] == "AWAITING_OFFICIAL_CARD_UPDATE"
+    assert prep_cam.writes == [] and prep_cam.version_writes == [b"\x00\x02"]
+
+    # Any single-byte mutation outside the 4 DAT2/DAT3 time words still fails closed.
+    mutated = bytearray(observed)
+    mutated[0x27] ^= 1
+    assert U.identify(bytes(mutated))["kind"] == "unknown"
