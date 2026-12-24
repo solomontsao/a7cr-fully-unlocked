@@ -562,7 +562,10 @@ def operate(action: str, workdir: Path, assets: Path, authorize: str | None = No
                     raise ValueError("当前 updater 不属于已审阅的原厂、pin 或允许的旧版本；已备份，未写入。")
                 if action in ("pin", "repair-pin") and current_version != "2.01":
                     raise ValueError("安装或修正 pin 目前仅支持实时版本标记 2.01；已备份，未写入。")
-                target = target_preserving_times(current, factory if action == "restore-updater" else pin)
+                if action == "restore-updater" and kind == "factory":
+                    target = current
+                else:
+                    target = target_preserving_times(current, factory if action == "restore-updater" else pin)
                 rows = write_plan(current, target)
                 save("PLANNED", target_sha256=sha(target), changed_windows=len(rows),
                     target_identity=identify_updater(target),
