@@ -4,6 +4,8 @@
 
 [54 次运行数据](bus.json) · [测量程序](../../../tests/sd260_firstframe_bus.py) · [请求端](../../../tests/sd260_firstframe_bus.c) · [接收端](../../../tests/sd260_firstframe_peer.c) · [独立复算](../../../tests/test_sd260_firstframe_bus.py)
 
+如需计入 AP 与 CP 的就绪、提案、选色和软件结果，请查看[三进程联测](chain.zh-CN.md)。同一会话中的 AP 与 CP 交换就绪、提案、选色和结果四个消息，没有单独发送首代进度。六槽双信道总量减少 51.17%。
+
 ## 测试设计
 
 使用公开 v8 revision 2 的六份不同表，每份各 405 个 32 位字。按[两条路径](planes.zh-CN.md)逐字节展开并核对。每个场景对每个槽运行一次，一次启动两个全新的本机进程，加载不同的 C 库。一槽使用四个通道，次数为 1、1、1、14。之前的[固定负载模型](colour.zh-CN.md)也使用这 17 次。

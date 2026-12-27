@@ -19,9 +19,10 @@
 - [下载 macOS 与 Windows 共用的六槽离线工具包](docs/examples/sd260/A7CR-2.60-R2-firstframe.zip) · [完整使用说明](docs/FIRMWARE-2.60-FIRSTFRAME.zh-CN.md) · [解压后的三步操作](docs/examples/sd260/R2-firstframe.zh-CN.md)
 - [从启动到第一代软件发布](docs/validation/sd260-firstframe/cold.zh-CN.md) · [与 A7R5 方案对照](docs/validation/sd260-firstframe/exchange.zh-CN.md) · [第四代与视频队列](docs/validation/sd260-firstframe/continuous.zh-CN.md) · [首次视频无传输与后续 Gamma 缺席](docs/validation/sd260-firstframe/fields.zh-CN.md)
 - [独立进程交接与主辅读取](docs/validation/sd260-firstframe/relay.zh-CN.md) · [六槽双向通信计量](docs/validation/sd260-firstframe/bus.zh-CN.md) · [离线视频时间线](docs/validation/sd260-firstframe/timeline.html)
+- [从选槽到接收的三进程联测](docs/validation/sd260-firstframe/chain.zh-CN.md) · [ARM 回放与资源复核](docs/validation/sd260-firstframe/arm.zh-CN.md)
 - [复核清单与命令](docs/validation/sd260-firstframe/README.md) · [公开结果](docs/validation/sd260-firstframe/summary.json) · [上一轮通信验证](docs/validation/sd260-continuity/README.md)
 
-新增的电脑队列等待同代四段输入齐备，核对所选槽的整套记录，再分别交给主辅读者。六槽自定义和清零共 12 组桌面交接通过。独立桌面接收进程实测六槽稳态消息总量从 169,188 B 降至 73,884 B，减少 56.33%。4.25 倍仅指整表写出，不可推断机内帧率或真实带宽。电脑程序的验证和下述连续启动回放分开计算。
+新增的电脑队列等待同代四段输入齐备，核对所选槽的整套记录，再分别交给主辅读者。六槽自定义和清零共 12 组桌面交接通过。独立桌面接收进程实测六槽稳态消息总量从 169,188 B 降至 73,884 B，减少 56.33%。4.25 倍仅指整表写出，不可推断机内帧率或真实带宽。从主辅实际读回的副本取表后，计入 AP 与 CP 的交接，六槽两条信道合计从 186,252 B 降至 90,948 B，减少 51.17%。接收端往返从每槽 19 次升至 67 次。每槽独立启动，清零只核对 CPU 副本。电脑程序的验证和下述连续启动回放分开计算。
 
 本轮 168 个处理器组件用例全部通过。连续启动的 10 份 2.60 记录中，4 份收到了第一代软件进度，均未收到最终消费结果。另行安排调度的 50 项中 40 项完成软件返回。延长观察后，自定义和清零各自发布到第 4 代，归还首批视频节点，均未见 LUT 传输。下一代起 Gamma 阶段未完成，最后仍有 6 个视频节点。**实际 AP／CP 通信、ISP 独立完成与复位、全部视频读者、阻塞 SDK 回收和 2.70 故障共因仍未验收。** 模型中的传输降幅不能当作实机成绩。
 

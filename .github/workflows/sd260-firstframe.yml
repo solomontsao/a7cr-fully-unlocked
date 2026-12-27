@@ -43,6 +43,10 @@ jobs:
           tests.test_sd260_firstframe_relay
           tests.test_sd260_firstframe_binding
           tests.test_sd260_firstframe_bus
+          tests.test_sd260_firstframe_arm
+          tests.test_sd260_firstframe_trio
+          tests.test_sd260_firstframe_output
+          tests.test_sd260_firstframe_chain
       - name: Verify ZIP members, four outputs and negative cases
         run: python -I -B -S -X utf8 scripts/verify_sd_260_firstframe.py
       - name: Check CLI in an isolated desktop folder

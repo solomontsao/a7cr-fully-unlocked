@@ -16,6 +16,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from tests import sd260_firstframe_schedule as oracle
 from tools.native_recipe import firstframe_isolate as iso
 from tools.native_recipe import firstframe_planes as planes
 from tools.native_recipe.firstframe_colour import PACKAGE
@@ -166,6 +167,8 @@ def trial(libraries,case,slot):
          rx==sum(1+(0 if o&128 else EXTENT[o][1]) for o in records) and
          total==tx+rx+len(records)*32,'traffic formula')
     ordinary,monitored,uploads,resets,losses,pending=AUDIT.unpack_from(audit)
+    oracle.verify(case,records,(ordinary,monitored,uploads,resets,losses,pending),len(actions))
+    need(total==oracle.accounting(records),"independent frame budget")
     observed=ordinary+monitored
     need(observed<=17 and audit[AUDIT.size:]==table*observed,'actual receiver contents')
     need(ordinary==actions.count(1) and all(x in (1,2,3) for x in actions)
