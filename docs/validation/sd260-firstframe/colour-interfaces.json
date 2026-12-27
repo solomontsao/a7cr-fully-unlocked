@@ -1,0 +1,140 @@
+{
+  "authorized_to_skip_upload": false,
+  "camera_io": false,
+  "expanded": {
+    "authorized_to_skip_upload": false,
+    "bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+    "camera_io": false,
+    "format": 8,
+    "hardware_timing": false,
+    "installable": false,
+    "mapping_sha256": "7073168e25aad9fbb9c6924dad4ebdbd1ac187a7807ebdabbc04bfb47bb49bc1",
+    "native_mask": 63,
+    "physical_completion": false,
+    "physical_consumption": false,
+    "physical_reset": false,
+    "revision": 2,
+    "slots": [
+      {
+        "grid_sha256": "bf52ee0bd47d0642b6b1480810f7a7a29a0fb49cc74bb852bb039bf870b1b6bf",
+        "payload_sha256": "835d5d75d07cdccbd65677572cf26bcd682c69d1905068946e094ace7fa41ebd",
+        "slot": 1
+      },
+      {
+        "grid_sha256": "078f3e8bfaa4923578d83897f7dfbd314d2b7484d9ae1a8beead5ad0c9019531",
+        "payload_sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+        "slot": 2
+      },
+      {
+        "grid_sha256": "eb2b808364648fa4175c758d34801245c6b41a9c6a02f009372af336de47ac47",
+        "payload_sha256": "45eba1779a9e13ff9ce2942744b63b712fbac6587fe32bb99ed5e5452f2706d0",
+        "slot": 3
+      },
+      {
+        "grid_sha256": "d1b7de91e589f943d27264b0945a9a8625d8be18458c06f0c8bfd2859a9b6be6",
+        "payload_sha256": "590be6dd8227495a349286c4b9dd6faede1ea2ab36110569373db1e472075494",
+        "slot": 4
+      },
+      {
+        "grid_sha256": "03a2fc03fee6591a4358a6f56ebd03bd6343b30f008c84143e47baaaa241c2a3",
+        "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "slot": 5
+      },
+      {
+        "grid_sha256": "0057dbb025b80a51a8227d6877d6d04004edc90af5e5a1df35e55751015a8e3c",
+        "payload_sha256": "504d141810d3e44cdbf45c174b6f43642a53f49a433e366afe948595685bf9f1",
+        "slot": 6
+      }
+    ]
+  },
+  "hardware_timing": false,
+  "inputs": {
+    "211": {
+      "mapping_sha256": "7073168e25aad9fbb9c6924dad4ebdbd1ac187a7807ebdabbc04bfb47bb49bc1",
+      "sha256": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
+    },
+    "253": {
+      "mapping_sha256": "7073168e25aad9fbb9c6924dad4ebdbd1ac187a7807ebdabbc04bfb47bb49bc1",
+      "sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c"
+    },
+    "270": {
+      "mapping_sha256": "7073168e25aad9fbb9c6924dad4ebdbd1ac187a7807ebdabbc04bfb47bb49bc1",
+      "sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943"
+    }
+  },
+  "installable": false,
+  "interfaces": {
+    "appFw.so": {
+      "defined_dynamic_functions": 1,
+      "grouping_sha256": "bd42427d5ff5895a6c37fbbd77dd7822ca05be192b404d6635cfd69dab49fb3c",
+      "matches": {
+        "gamma": 0,
+        "isp_or_latch": 0,
+        "reset": 0,
+        "table": 0
+      },
+      "sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a"
+    },
+    "dataflowInfraFramework.so": {
+      "defined_dynamic_functions": 1592,
+      "grouping_sha256": "077a1b876ee12b4ff436cc62526ae24e0efa988ecbabcd5b9dcce7924b6ecf75",
+      "matches": {
+        "gamma": 2,
+        "isp_or_latch": 0,
+        "reset": 2,
+        "table": 0
+      },
+      "sha256": "620e04a9cd51e65bd190ed1d5459b7235ff5a4109bc6498df342972621991d47"
+    },
+    "libDmacController.so": {
+      "defined_dynamic_functions": 28,
+      "grouping_sha256": "bd42427d5ff5895a6c37fbbd77dd7822ca05be192b404d6635cfd69dab49fb3c",
+      "matches": {
+        "gamma": 0,
+        "isp_or_latch": 0,
+        "reset": 0,
+        "table": 0
+      },
+      "sha256": "1da6481fe680d6b85f5ab24e07d71625e1c478031a5ce1e1ec4a71fc688b3d8e"
+    },
+    "libInfraAvbbc.so": {
+      "defined_dynamic_functions": 3862,
+      "grouping_sha256": "2f82a7a3b33a014718f0f517906893e88225e5cf68d51321086f59e549fd6796",
+      "matches": {
+        "gamma": 1,
+        "isp_or_latch": 0,
+        "reset": 6,
+        "table": 0
+      },
+      "sha256": "676197567dbbefa54e08f528968efc6ca2aaffe8bee3ee3eae8164382ed5a7e5"
+    },
+    "libInfraInterchipDatatrans.so": {
+      "defined_dynamic_functions": 4,
+      "grouping_sha256": "bd42427d5ff5895a6c37fbbd77dd7822ca05be192b404d6635cfd69dab49fb3c",
+      "matches": {
+        "gamma": 0,
+        "isp_or_latch": 0,
+        "reset": 0,
+        "table": 0
+      },
+      "sha256": "f110314281585f5be5d6315c0905e7d8adb878652433c84b6ca33bae7dda3367"
+    }
+  },
+  "patterns": {
+    "gamma": "Gamma",
+    "isp_or_latch": "(?<![dD])(ISP|Isp)|Latch",
+    "reset": "Reset",
+    "table": "LUT|Lut|_lut|ColorTable|ColourTable|ActiveTable|ActiveBank"
+  },
+  "physical_completion": false,
+  "physical_consumption": false,
+  "physical_reset": false,
+  "r5_commit": "a6dec4bce5acfb8f12c6cd87169fda7704564b2a",
+  "r5_sources": {
+    "grid.c": "3d25d9ff6b6b91345fed0feeb48b0f3555650e2673af87ddb8d043a1323126f0",
+    "receive.c": "6cb56e58ae5394e4024b8ae339dbbb5a98cc015bfd8de64ef36ccb2195bec8f2",
+    "submit.c": "0be8b82a001bd58db5bfafd343780bb5dfac7faaf0477a13a3722d99b704a957"
+  },
+  "receiver_identity_established": false,
+  "schema": "sd260-firstframe-interface-1"
+}

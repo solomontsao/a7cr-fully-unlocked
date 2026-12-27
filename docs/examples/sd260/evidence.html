@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A7CR 2.60 · 传输成本与启动记录</title>
+<style>
+:root{color-scheme:light;--paper:#f3f4ee;--ink:#142e2b;--dim:#49615c;--line:#dbe3dd;--green:#086858;--mint:#bcf2d7;--orange:#a94618;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{width:min(1160px,94%);margin:22px auto 40px}
+header,section,article,div,li{min-width:0}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;font-weight:670;letter-spacing:-.03em;margin:.34em 0}
+h2{font-size:1.19rem;line-height:1.45;font-weight:670}h3{font-size:1rem}
+small,.fine,footer{font-size:.87rem;color:var(--dim)}
+button,select{font:inherit;color:inherit;cursor:pointer;line-height:1.45}
+button{background:none;border:0;padding:0}
+select{max-width:100%;border-radius:10px;padding:8px;border:1px solid #acbdb4;background:#fff}
+a{color:var(--green);font-size:.9rem;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #d26221;outline-offset:3px}
+[hidden]{display:none!important}
+.row{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top{margin:0 4px 16px}.brand{display:flex;align-items:center;gap:10px;font:700 .89rem var(--mono);letter-spacing:.08em}
+.mark{height:19px;display:flex;gap:3px}.mark i{background:#145045;width:5px;border-radius:1px;transform:skew(-12deg)}.mark i:nth-child(2){background:#348374}.mark i:nth-child(3){background:#c57239}
+header{border-radius:20px;overflow:hidden;background:linear-gradient(105deg,#102f2d,#234f45);color:white}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);align-items:center;gap:20px;padding:clamp(22px,3.3vw,40px)}
+.eyebrow{font-size:.82rem;font-weight:650;letter-spacing:.08em;color:var(--mint)}
+.hero p{font-size:.98rem;color:#dfeee9}
+.ratio{border-left:1px solid #66827b;padding-left:clamp(20px,3.4vw,40px)}
+.ratio b{display:block;font-weight:550;font-size:2.85rem;line-height:1.2;letter-spacing:-.035em}
+.ratio span{display:block;color:var(--mint);font-size:.89rem}
+.ticks{width:100%;height:16px;margin:12px 0;background:linear-gradient(to right,#eaa671 0 23.53%,#9ce3c8 23.53%);mask-image:repeating-linear-gradient(to right,#000 0 calc(100% / 17 - 3px),transparent calc(100% / 17 - 3px) calc(100% / 17))}
+.notice{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px clamp(22px,3.3vw,40px);font-size:.92rem;background:#fbe4c5;color:#67320f}
+.basis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin:20px 4px 24px}
+.basis article{border-left:3px solid #9dbbae;padding-left:14px}.basis article:nth-child(2){border-color:#15735f}.basis article:last-child{border-color:#d48453}
+.basis b{display:block;font-size:1.37rem;letter-spacing:-.02em}
+.sectionTitle{margin:26px 0 12px}
+.num{display:inline-block;margin-right:10px;color:var(--green);font:600 .91rem var(--mono)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,2vw,24px)}
+.switch{display:flex;flex-wrap:wrap;gap:4px;background:#e6ece4;padding:4px;border-radius:13px}
+.switch button{padding:9px 13px;border-radius:10px;font-size:.89rem;font-weight:600}
+.switch button:hover{background:white}
+.switch [aria-pressed=true]{background:var(--green);color:white}
+.workspace{display:grid;grid-template-columns:1fr 1.13fr;gap:16px;align-items:start}
+.scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.scenarios button{position:relative;text-align:left;background:#f5f7f3;border:1px solid #e2e9e4;border-radius:11px;padding:9px 12px 14px;font-size:.88rem;color:var(--dim)}
+.scenarios button b{display:block;font-size:1.04rem;color:var(--ink);font-weight:670}
+.scenarios button i{position:absolute;bottom:6px;left:7%;height:3px;border-radius:2px;background:#83ae9b}
+.scenarios button.over i{background:#d6844b}
+.scenarios button[aria-pressed=true]{background:#e0f3e9;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}
+.scenarios button:hover{border-color:var(--green)}
+.total{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:650;line-height:1.3;letter-spacing:-.035em}
+.delta{padding:5px 10px;border-radius:8px;background:#e5f3ec;color:#135b4c;font-size:.91rem;font-weight:640}
+.delta.over{background:#fff0e3;color:#8c3c12}
+#totalRow{margin:12px 0 6px}
+#context{font-size:.94rem;color:var(--dim)}
+.chart{margin:15px 0;border-block:1px solid var(--line);padding:13px 0}
+.plotLabel{font-size:.85rem;gap:3px 10px}
+.track{display:flex;overflow:hidden;border-radius:6px;background:#eff2ee;height:19px;margin:5px 0 10px}
+#normalBar{background:#749389}#writeBar{background:var(--green)}
+#serviceBar,.key.control:before{background:repeating-linear-gradient(115deg,#b45b28 0 4px,#e29960 4px 8px)}
+.key{font-size:.84rem;color:var(--dim)}
+.key:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green);margin-right:5px;vertical-align:-1px}
+.key.control:before{background-color:#e29960}
+#costs{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.89rem;margin-top:10px}
+#costs dd{font-family:var(--mono);font-size:.86rem;text-align:right;align-self:center}
+#costs small{margin-left:8px;white-space:nowrap;font-size:.8rem}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.sub{margin-top:12px}
+.edgeLayout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:18px 28px;align-items:center}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.choices label{max-width:100%;font-size:.9rem}
+.choices select{margin-left:4px;max-width:100%}
+.plot{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px;position:relative;height:150px;margin:8px 0}
+.plot:after{position:absolute;content:"";top:8.2%;left:0;right:0;border-top:1px dashed #8d4219;pointer-events:none}
+.plot button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border-radius:5px;background:#f2f5f2}
+.plot button span{display:block;border-radius:5px;width:100%;background:#91b5a6}
+.plot .over span{background:#e5a979}
+.plot button[aria-pressed=true] span,.plot button:enabled:hover span{background:#0b6757}
+.plot button.over[aria-pressed=true] span,.plot button.over:enabled:hover span{background:#ae501b}
+.plot button:disabled{cursor:default;background:repeating-linear-gradient(135deg,#f2f4f2 0 5px,#e4e9e5 5px 6px)}
+.numbers{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px;text-align:center;font-size:.76rem;color:var(--dim)}
+.edgeResult{padding:16px;border-radius:14px;background:#f3f6f2}
+.edgeResult .total{margin:5px 0}
+.policy{margin-top:16px}
+.policy .row{align-items:baseline}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.compare strong{display:block;font-size:1.18rem}
+.overText{color:var(--orange)}
+.timeline{display:grid;list-style:none;padding:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:14px 0 20px}
+.timeline li{position:relative;font-size:.89rem;padding-right:7px}
+.timeline li:before{content:"";position:absolute;top:18px;left:15px;right:-15px;border-top:2px solid #bfd1c9}
+.timeline li:last-child:before{display:none}
+.timeline b{background:#e5efe8;color:var(--green);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font:650 .95rem var(--mono);position:relative;margin-bottom:8px}
+.timeline .pub b{background:var(--green);color:white}
+.boundary{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 0}
+.boundary h3{margin-bottom:4px}
+footer{margin:16px 4px 0}code{font-family:var(--mono);font-size:.92em}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.scenarios{grid-template-columns:repeat(3,minmax(0,1fr))}.edgeLayout{grid-template-columns:1fr}.boundary{grid-template-columns:1fr}.timeline li{font-size:.82rem}.basis{gap:12px}.hero{grid-template-columns:minmax(0,1fr) minmax(190px,33%)}}
+@media(max-width:650px){.hero{display:block}.ratio{margin-top:18px;border:0;border-top:1px solid #66827b;padding:12px 0 0}.ratio b{font-size:2rem}.ticks{height:10px;max-width:280px;margin:7px 0}.basis,.compare{grid-template-columns:1fr}.basis article{display:flex;align-items:center;flex-wrap:wrap;gap:1px 13px;padding-left:10px}.basis b{font-size:1.05rem}.basis small{font-size:.81rem}.compare div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px}.compare strong{font-size:1.06rem}.timeline{grid-template-columns:1fr;gap:10px}.timeline li{display:flex;gap:12px;align-items:center;font-size:.91rem}.timeline li:before{left:18px;top:15px;right:auto;bottom:-24px;border-top:0;border-left:2px solid #bfd1c9}.timeline b{margin:0}.scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}.switch button{font-size:.84rem;padding:8px 10px}.plot,.numbers{gap:2px}.numbers{font-size:.67rem}#costs small{font-size:.77rem}}
+@media(max-width:380px){.scenarios{gap:6px}.scenarios button{padding:8px 7px 13px;font-size:.8rem}.scenarios button b{font-size:.92rem}.switch button{padding:8px}.plot,.numbers{gap:1px}.choices select{margin:3px 0 0;display:block}.choices{gap:5px 12px}.choices label{flex-grow:1}.numbers{font-size:.61rem}}
+@media print{body{background:#fff}header,.card,.timeline,.scenarios button{print-color-adjust:exact}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top row">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>A7CR &nbsp; / &nbsp; 2.60</div>
+    <a href="Start-R2.html">返回六槽滤镜制作台</a>
+  </div>
+  <header>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">电脑离线验收记录 &nbsp; / &nbsp; v8 revision 2</div>
+        <h1>传输成本与启动记录</h1>
+        <p>尚无独立 ISP 硬件完成与复位回执，仍须按每次完整上传计。下面按桌面事件计算字节数，机内带宽、帧率和画质均未测量。</p>
+      </div>
+      <div class="ratio">
+        <b>4.25 倍</b>
+        <div class="ticks" aria-hidden="true"></div>
+        <span>每槽 17 次全写 ÷ 4 次首次写入</span>
+        <span>只比较表数据，不含回执和回读</span>
+      </div>
+    </div>
+    <div class="notice"><strong>目前没有可安装的 2.60 DAT。</strong><span>2.70 仍停用，共性风险未排除。已安装该版本的机身请保持原状，不开机、不换卡、不重刷。</span></div>
+  </header>
+  <div class="basis" aria-label="六槽负载的含检查合计">
+    <article><small>无独立回执 · 六槽基线</small><b>165,240 B</b><small>102 次完整上传</small></article>
+    <article><small>假设回执可信且稳定</small><b>59,760 B</b><small>含检查减少 63.83%</small></article>
+    <article><small>持续丢失 · 常规组最高</small><b>167,184 B</b><small>比基线多 1,944 B</small></article>
+  </div>
+  <noscript><p class="card">交互计算需要启用本地 JavaScript。该页不联网。上方是六槽的三组固定结果，下方保留启动记录。</p></noscript>
+  <div id="tools" hidden>
+    <div class="sectionTitle row">
+      <h2><span class="num">01</span>每组调用要传多少数据？</h2>
+      <div class="switch" role="group" aria-label="选择实验">
+        <button id="pressure" aria-pressed="true">六槽压力 · 102 次</button>
+        <button id="post" aria-pressed="false">POST · 10 次</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="card">
+        <h3 id="groupTitle">选择接收端状态</h3>
+        <p id="scope" class="fine"></p>
+        <div class="scenarios" id="cases" role="group" aria-label="选择受控条件"></div>
+        <p class="fine" id="scopeNote"></p>
+      </section>
+      <section class="card" aria-label="传输字节明细">
+        <div class="row">
+          <h3 id="caseName"></h3>
+          <div class="switch" role="group" aria-label="选择字节口径">
+            <button id="withService" aria-pressed="true">含检查</button>
+            <button id="writeOnly" aria-pressed="false">仅表数据</button>
+          </div>
+        </div>
+        <div id="totalRow" class="row" aria-live="polite">
+          <div class="total" id="total"></div><span class="delta" id="difference"></span>
+        </div>
+        <p id="context"></p>
+        <div class="chart">
+          <div class="row plotLabel"><span>无独立回执 · 完整上传</span><b id="reference"></b></div>
+          <div class="track" aria-hidden="true"><div id="normalBar"></div></div>
+          <div class="row plotLabel"><span id="chartMode"></span><b id="chartTotal"></b></div>
+          <div class="track" aria-hidden="true"><div id="writeBar"></div><div id="serviceBar"></div></div>
+          <div class="row"><span class="key" id="writeKey"></span><span class="key control" id="serviceKey"></span></div>
+        </div>
+        <h3>按事件复算</h3>
+        <dl id="costs"></dl>
+        <p id="sum" class="fine sub"></p>
+      </section>
+    </div>
+    <p class="fine sub">每槽 BIN 残差占 1,215 B。上传按 405 个节点 × 4 B 计，每次 1,620 B。六槽稳定时只写 24 次，表数据从 165,240 B 降至 38,880 B，减少 76.47%。另有 20,880 B 检查成本。只比较写入会高估节省。模型没有计算总线帧头、缓存维护和等待时间。</p>
+
+    <div class="sectionTitle"><h2><span class="num">02</span>故障发生在哪一次调用？</h2></div>
+    <section class="card">
+      <div class="edgeLayout">
+        <div>
+          <div class="choices">
+            <label>通道分配
+              <select id="lanes"><option value="four_channels">四通道</option><option value="one_channel">单通道</option></select>
+            </label>
+            <label>单次事件
+              <select id="event"><option value="E">消费前复位</option><option value="B">请求前复位</option><option value="D">保持内容丢失</option><option value="F">外部写入覆盖</option></select>
+            </label>
+          </div>
+          <p class="fine">选择一根柱子查看该时点发生一次故障的整槽总量。虚线为全写基线 27,540 B，斜纹位置无法注入所选事件。</p>
+          <div class="plot" id="plot" role="group" aria-label="第几次调用注入事件"></div>
+          <div class="numbers" id="numbers" aria-hidden="true"></div>
+        </div>
+        <div class="edgeResult" aria-live="polite">
+          <strong id="position"></strong>
+          <div id="edgeTotal" class="total"></div>
+          <span class="delta" id="edgeDelta"></span>
+          <p class="fine sub" id="edgeNote"></p>
+        </div>
+      </div>
+      <hr>
+      <p><strong>单槽指定时序中的峰值为 29,488 B，增加 7.07%。</strong> 第五槽合成测试扫描了 709,071 条完成全部 17 次调用的路径。四通道中第 5 次首次回读后复位，第 17 次请求前再次复位，已支付的回读开销无法收回。</p>
+      <p class="fine sub">27,540 写入 + 120 查询 + 32 完成 + 1,652 回读 + 72 复位屏障 + 68 末端检查 + 4 初始序号 = 29,488 B。此处是两次复位。上方柱图每次只注入一个事件。这个峰值只适用于所测规则，未覆盖未决操作、任意并发或真实硬件时钟。</p>
+    </section>
+    <section class="card policy">
+      <div class="row">
+        <h3>撤销后退出复用，能省多少？</h3>
+        <select id="budget" aria-label="主机策略试验"></select>
+      </div>
+      <div class="compare" aria-live="polite">
+        <div><small>原控制器</small><strong id="original"></strong></div>
+        <div><small>可选退出策略</small><strong id="optional"></strong></div>
+        <div><small>相对原控制器</small><strong id="extra"></strong></div>
+      </div>
+      <p id="budgetNote"></p>
+      <p class="fine sub">本组使用主机合成表，单批和跨批实验的调用总数不同。受控接收端确认旧请求已撤销、已排空并完成普通重试后，才可暂停复用。重新启用还需独立复核。缺少可信接收端时两种策略都完整上传。</p>
+    </section>
+  </div>
+  <div class="sectionTitle"><h2><span class="num">03</span>受控冷启动推进到哪一步？</h2></div>
+  <section class="card">
+    <p>数字是主机驱动的逻辑节拍，不能换算为毫秒、实拍帧序或实际开机时间。</p>
+    <ol class="timeline" aria-label="软件启动节拍">
+      <li><b>03</b>应用启动请求</li>
+      <li><b>04</b>选择第 5 槽 NC</li>
+      <li><b>06</b>显式提供帧池服务</li>
+      <li><b>07</b>外部模式与算法输入</li>
+      <li class="pub"><b>09</b>发布软件第 1 代</li>
+      <li class="pub"><b>11</b>发布软件第 2 代</li>
+      <li class="pub"><b>13</b>发布软件第 3 代</li>
+    </ol>
+    <p><strong>AP 只观察到第 1 代诊断。</strong> 软件发布不能证明平台已完整送达，也不能证明 ISP 已接收、消费或完成复位。独立硬件完成与复位均未验证。</p>
+    <div class="boundary">
+      <article><h3>参数 21</h3><p class="fine">v8 revision 2 未单独编写参数 21 配方。隔离 CP 的路由 1 实验使用了参数 21 作为运行时输入，不能从 BIN 推断机内该参数已生效。</p></article>
+      <article><h3>视频控制与像素</h3><p class="fine">一条通知传递 28 B 控制记录，接收方另读 48 B 共享参数。另一组实验观察到本地等待返回，对端是否消费、归还仍未知。控制记录和共享参数均不计入色表上传，也不代表视频像素。</p></article>
+      <article><h3>仍待验证</h3><p class="fine">异步视频入口尚未全部覆盖。真实 AP／CP 通信、SDK 阻塞后的资源回收、独立复位和实拍画面仍需验证。不能据此认定闪线已消除或 2.70 故障已定位。</p></article>
+    </div>
+  </section>
+  <footer>依据仓库 <code>docs/validation/sd260-firstframe/</code> 中的 <code>colour-summary.json</code>、<code>colour-cp.json</code>、<code>colour-edge.json</code> 和 <code>colour-budget.json</code>。本页内嵌汇总计数，只在浏览器本地复算，不读取工程或设备。</footer>
+</main>
+<script type="application/json" id="samples">{"pressure":{"absent":[102,0,0,0,0,0,0,165240],"all":[24,102,24,6,0,102,6,62640],"every-loss":[102,12,12,0,0,12,6,167184],"every-reset":[102,6,6,0,12,6,6,166656],"force":[102,6,6,0,0,6,6,166224],"once":[30,84,12,12,0,84,6,79584],"online":[30,78,6,6,0,78,6,68712],"photo":[30,84,12,12,0,84,6,79584],"reset":[30,84,12,12,6,84,6,79800],"reset-edge":[30,90,12,12,6,84,6,80160],"rotate":[24,102,24,24,0,102,6,92376],"stable":[24,84,6,6,0,84,6,59760]},"post":{"absent":[10,0,0,0,0,0,0,16200],"every-loss":[10,2,2,0,0,2,1,16524],"late-loss":[10,2,1,1,0,2,1,18144],"loss":[2,10,2,2,0,10,1,7892],"missed-completion":[10,1,1,0,0,0,1,16296],"reset":[2,10,2,2,1,10,1,7928],"stable":[1,10,1,1,0,10,1,4588],"stale-drain":[10,1,1,0,1,1,1,16400]},"edges":{"four_channels":{"B":[9996,9996,9996,9996,27740,27900,13300,13300,13300,13300,13300,13300,13300,13300,13300,12980,11488],"E":[null,null,null,null,29452,27960,13360,13360,13360,13360,13360,13360,13360,13360,13360,13040,11548],"D":[null,null,null,null,27864,28024,13264,13264,13264,13264,13264,13264,13264,13264,13264,13104,11612],"F":[null,null,null,null,27704,27864,13264,13264,13264,13264,13264,13264,13264,13264,13264,12944,11452]},"one_channel":{"B":[5520,27740,27900,8824,8824,8824,8824,8824,8824,8824,8824,8824,8824,8824,8824,8504,7012],"E":[null,29452,27960,8884,8884,8884,8884,8884,8884,8884,8884,8884,8884,8884,8884,8564,7072],"D":[null,27864,28024,8788,8788,8788,8788,8788,8788,8788,8788,8788,8788,8788,8788,8628,7136],"F":[null,27704,27864,8788,8788,8788,8788,8788,8788,8788,8788,8788,8788,8788,8788,8468,6976]}},"budget":{"early":[1,17,29452,29464,12],"long":[1,4096,532072,532072,0],"long-checked":[256,17,2568232,2568256,24],"long-cycles":[256,17,5043716,5046788,3072],"long-recovered":[256,17,2568232,7052164,12],"long-storm":[256,17,7052188,7052164,12],"long-unavailable":[1,4096,6635520,6635520,0],"loss":[1,17,27864,27864,0],"paid":[1,17,13360,13360,0],"stable":[1,17,9960,9960,0],"two":[1,17,29488,29464,12],"unavailable":[1,17,27540,27540,0]}}</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const records = JSON.parse(get('samples').textContent);
+const number = n => n.toLocaleString('en-US');
+const bytes = n => number(n) + ' B';
+const active = (button,on) => button.setAttribute('aria-pressed', String(on));
+const create = (tag, text) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  return element;
+};
+const labels = {
+  pressure: {
+    absent: ['无独立回执','每次完整上传。未确认有独立接收能力时，采用这一基线。'],
+    stable: ['已知计划且稳定','三个短通道各写一次，长通道写一次、保持 13 次。首次复用前完整回读。'],
+    online: ['未知调用次数','先观察一次，再决定是否开始监测。每槽比已知计划多一次完整写入。'],
+    once: ['第 9 次丢失','每槽第 9 次请求前丢失保持内容，重新上传，后续复用前再次完整回读。'],
+    reset: ['第 9 次复位','每槽第 9 次请求前发生复位。旧回执失效，每槽另计一次复位屏障。'],
+    'reset-edge': ['消费前复位','每槽第 9 次请求获准保持后、消费之前复位。撤销重试额外付出一次查询。'],
+    'every-reset': ['持续复位','从第 5 次调用起持续复位，退回完整写入。已产生的监测和屏障费用仍计入总量。'],
+    'every-loss': ['持续丢失','从第 5 次调用起持续丢失，每槽前两次受监测写入和初始序号额外增加 324 B。'],
+    all: ['四通道都监测','三个只用一次的短通道也接受监测，产生额外控制开销。'],
+    rotate: ['四通道轮换','每槽调用分配改成 5、4、4、4，四个通道首次复用都需回读。'],
+    photo: ['单次外部覆盖','每槽第 9 次使用前发生模拟外部覆盖，旧内容失效。'],
+    force: ['连续外部覆盖','第 5 次起连续声明外部覆盖。监测开始时产生的成本仍然存在。']
+  },
+  post: {
+    absent: ['无独立回执','同一快照消费 10 次，每次完整上传。'],
+    stable: ['稳定保持','首次完整上传，后续 9 次保持。解释器指令数从 17,067 增至 33,259，字节减少不能直接推算耗时。'],
+    loss: ['一次丢失','第 6 次消费前丢失保持内容，重新写入并重新检查。'],
+    reset: ['一次复位','第 6 次消费前复位，相比一次丢失多一次 36 B 屏障。'],
+    'every-loss': ['持续丢失','两次受监测上传之后退回普通上传。'],
+    'missed-completion': ['缺少完成回执','一次监测操作被拒绝。已发出的查询和完成检查仍计费，不能据此认定收到回执。'],
+    'stale-drain': ['排空记录过期','排空证据过期，拒绝一次监测操作。已发生的请求仍产生字节开销。'],
+    'late-loss': ['消费前丢失','完成回读后才丢失。10 次完整上传之外仍要计入回读和末端检查。']
+  }
+};
+const prices = [1620,60,32,1652,36,68,4];
+const services = ['完整写入','状态查询','完成记录','完整回读','复位屏障','末端检查','初始序号'];
+let group = 'pressure', selected = 'stable', inclusive = true;
+function delta(id, value, base) {
+  const change = value - base;
+  const target = get(id);
+  target.textContent = change === 0 ? '与基线相同' :
+    (change > 0 ? '增加 ' : '减少 ') + (100 * Math.abs(change) / base).toFixed(2) + '%';
+  target.classList.toggle('over',change > 0);
+}
+function cost(row) {
+  return prices.map((price,index) => price * row[index]);
+}
+function subtotal(row) {
+  return inclusive ? cost(row).reduce((a,b) => a+b,0) : row[0] * prices[0];
+}
+function details() {
+  const rows = records[group], row = rows[selected], values = cost(row);
+  const value = subtotal(row), base = subtotal(rows.absent), write = values[0], total = row[7];
+  const limit = Math.max(base,value), maximum = Math.max(...Object.values(rows).map(subtotal));
+  for (const btn of get('cases').children) {
+    const key = btn.dataset.key;
+    const amount = subtotal(rows[key]);
+    active(btn,key === selected);
+    btn.classList.toggle('over', amount > base);
+    btn.querySelector('b').textContent = bytes(amount);
+    btn.querySelector('i').style.width = (86 * amount / maximum) + '%';
+  }
+  active(get('withService'), inclusive);
+  active(get('writeOnly'), !inclusive);
+  get('caseName').textContent = labels[group][selected][0];
+  get('total').textContent = bytes(value);
+  delta('difference',value,base);
+  get('context').textContent = labels[group][selected][1];
+  get('reference').textContent = bytes(base);
+  get('chartMode').textContent = inclusive ? '当前条件 · 含检查' : '当前条件 · 仅表数据';
+  get('chartTotal').textContent = bytes(value);
+  get('normalBar').style.width = (100 * base / limit) + '%';
+  get('writeBar').style.width = (100 * write / limit) + '%';
+  get('serviceBar').style.width = (100 * (value-write) / limit) + '%';
+  get('writeKey').textContent = '表数据 ' + bytes(write);
+  get('serviceKey').textContent = (inclusive ? '检查 ' : '未计检查 ') + bytes(total-write);
+  get('costs').replaceChildren();
+  values.forEach((value,i) => {
+    const dt = create('dt',services[i]);
+    dt.append(create('small',number(row[i]) + ' × ' + number(prices[i])));
+    get('costs').append(dt, create('dd',bytes(value)));
+  });
+  get('sum').textContent = '含检查合计 ' + bytes(total) + '。' +
+    (inclusive ? '增减均相对本组全写基线计算。' : '当前仅比较写入差异，检查开销仍会发生。');
+}
+function experiment(name) {
+  group = name;
+  if (!labels[group][selected]) selected = 'stable';
+  const pressure = group === 'pressure';
+  active(get('pressure'),pressure);
+  active(get('post'),!pressure);
+  get('scope').textContent = pressure ?
+    '六槽分别运行 17 次，共 102 次调用。除轮换组外，每槽通道分配为 1、1、1、14。' :
+    '隔离 CP 解释器连续消费第 5 槽 NC 的同一快照 10 次，观察 POST 返回。完整上传基线为 16,200 B。';
+  get('scopeNote').textContent = pressure ?
+    '一次故障指每槽各一次。12 组桌面场景共 72 条轨迹，另有 7 组在隔离 CP 中复核。压力实验不包含 POST 返回。' :
+    '各组返回后当前租约为 0，仍有 11 条外围通知待处理，尚未证明所有异步读取都已归还。';
+  get('cases').replaceChildren();
+  for (const [key,[name]] of Object.entries(labels[group])) {
+    const btn = create('button',name);
+    btn.dataset.key = key;
+    btn.append(create('b'),create('i'));
+    btn.addEventListener('click',() => { selected = key; details(); });
+    get('cases').append(btn);
+  }
+  details();
+}
+get('pressure').addEventListener('click',() => experiment('pressure'));
+get('post').addEventListener('click',() => experiment('post'));
+get('writeOnly').addEventListener('click',() => { inclusive = false; details(); });
+get('withService').addEventListener('click',() => { inclusive = true; details(); });
+
+function eventPlot() {
+  const single = get('lanes').value === 'one_channel';
+  const event = get('event').value;
+  const cells = records.edges[get('lanes').value][event];
+  const peak = Math.max(...cells);
+  const at = cells.indexOf(peak);
+  const plot = get('plot');
+  plot.replaceChildren();
+  get('numbers').replaceChildren();
+  function pick(index) {
+    Array.from(plot.children).forEach((btn,i) => active(btn,i === index));
+    get('position').textContent = '第 ' + (index+1) + ' 次调用 · ' + get('event').selectedOptions[0].text;
+    get('edgeTotal').textContent = bytes(cells[index]);
+    delta('edgeDelta',cells[index],27540);
+    get('edgeNote').textContent = '本组最高 ' + bytes(peak) + '，首次出现在第 ' + (at+1) +
+      ' 次调用。' + (event === 'E' ? '首次回读发生在第 ' + (single ? '2' : '5') +
+      ' 次，此时复位会失去刚付费的回读结果。' : '每根柱子的故障位置独立，不能横向叠加。');
+  }
+  cells.forEach((value,i) => {
+    const btn = create('button');
+    btn.disabled = value === null;
+    btn.setAttribute('aria-label','第 ' + (i+1) + ' 次调用，' + (btn.disabled ? '不可注入' : bytes(value)));
+    btn.title = btn.getAttribute('aria-label');
+    if (!btn.disabled) {
+      const bar = create('span');
+      bar.style.height = (100 * value / 30000) + '%';
+      btn.classList.toggle('over',value > 27540);
+      btn.append(bar);
+      btn.addEventListener('click',() => pick(i));
+    }
+    plot.append(btn);
+    get('numbers').append(create('span',i+1));
+  });
+  pick(at);
+}
+get('lanes').addEventListener('change',eventPlot);
+get('event').addEventListener('change',eventPlot);
+
+const policies = {
+  two:'两次复位', early:'首次回读后复位', paid:'四次保持后复位', loss:'持续丢失',
+  stable:'稳定保持', unavailable:'无可信接收端', long:'长单批稳定', 'long-unavailable':'长单批无可信接收端',
+  'long-storm':'每批两次复位', 'long-recovered':'首批复位后始终退出', 'long-checked':'首批复位后下批复核',
+  'long-cycles':'撤销与复核交替 128 轮'
+};
+function budget() {
+  const key = get('budget').value;
+  const [count,width,left,right,checks] = records.budget[key];
+  const change = right - left;
+  get('original').textContent = bytes(left);
+  get('optional').textContent = bytes(right);
+  get('extra').textContent = change === 0 ? '无差异' : (change > 0 ? '增加 ' : '减少 ') + bytes(Math.abs(change));
+  get('extra').classList.toggle('overText',change > 0);
+  let text = number(count) + ' 批 × 每批 ' + number(width) + ' 次，额外核对已计入 ' + bytes(checks) + '。';
+  if (key === 'two' || key === 'long-storm') text += '少一次 36 B 屏障，多一次 12 B 核对，净省 24 B。';
+  if (key === 'long-recovered') text += '接收端恢复后仍保持退出，后续批次失去复用机会。';
+  if (key === 'long-checked') text += '下一批重新确认接收端和配方后恢复监测，先重新上传。';
+  get('budgetNote').textContent = text;
+}
+for (const [key,label] of Object.entries(policies)) get('budget').add(new Option(label,key));
+get('budget').addEventListener('change',budget);
+experiment('pressure');
+eventPlot();
+budget();
+get('tools').hidden = false;
+</script>
+</body>
+</html>

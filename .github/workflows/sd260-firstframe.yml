@@ -1,0 +1,58 @@
+name: Verify SD 2.60 R2 application evidence on Mac and Windows
+on:
+  push:
+    branches: [research/sd260-r2-runtime]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+            chrome: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+          - os: windows-2022
+            arch: x64
+            chrome: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: ${{ matrix.arch }}
+      - name: Validate application evidence and the prior warning
+        run: python -I -B -S -X utf8 docs/validation/sd260-firstframe/check.py
+      - name: Exercise public records and six-slot preparation
+        run: python -B -S -X utf8 -m unittest -v tests.test_sd260_firstframe_activity tests.test_sd260_firstframe_cold tests.test_sd260_firstframe_launch tests.test_sd260_firstframe_appready tests.test_sd260_firstframe_resources tests.test_sd260_firstframe_stream_controls tests.test_sd260_firstframe_fsys_lease tests.test_sd260_firstframe_pairing tests.test_sd260_firstframe_prepare tests.test_sd260_firstframe_colour tests.test_sd260_firstframe_budget tests.test_sd260_firstframe_edge tests.test_sd260_firstframe_video_pair tests.test_sd260_firstframe_video_returns tests.test_sd260_firstframe_dispatch tests.test_sd260_firstframe_continuous tests.test_sd260_firstframe_gamma_input tests.test_sd260_firstframe_timer_hold tests.test_sd260_firstframe_fields tests.test_sd260_firstframe_link tests.test_sd260_firstframe_decision
+      - name: Verify ZIP members, four outputs and negative cases
+        run: python -I -B -S -X utf8 scripts/verify_sd_260_firstframe.py
+      - name: Check CLI in an isolated desktop folder
+        run: python -I -B -S -X utf8 tests/test_sd260_firstframe_portable.py -v
+      - name: Reproduce the Windows instructions in PowerShell
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -NonInteractive -File .\scripts\check_sd260_powershell.ps1 -Kit .\docs\examples\sd260\A7CR-2.60-R2-firstframe.zip
+      - name: Exercise the offline preparation page
+        run: python -I -B -S -X utf8 scripts/verify_firstframe_guide.py --chrome "${{ matrix.chrome }}"
+      - name: Exercise the offline cost calculator
+        run: python -I -B -S -X utf8 scripts/verify_firstframe_evidence.py --chrome "${{ matrix.chrome }}"
+      - name: Recompile and test the host C components
+        if: runner.os == 'macOS'
+        run: |
+          python -B -S -X utf8 -m unittest -v tests.test_sd260_firstframe_exchange_review tests.test_sd260_firstframe_notify tests.test_sd260_firstframe_progress_review tests.test_sd260_firstframe_fsys tests.test_sd260_firstframe_quiescence tests.test_sd260_firstframe_drain tests.test_sd260_firstframe_batch
+          python -B -S -X utf8 -m tools.native_recipe.firstframe_colour --cc cc
+          python -B -S -X utf8 -m tools.native_recipe.firstframe_budget --cc cc
+          python -B -S -X utf8 tests/test_sd260_firstframe_edge.py --cc cc
+      - name: Check the source tree
+        run: >-
+          python -I -B -S -c "import subprocess,sys; sys.exit(bool(subprocess.check_output(['git', 'status', '--porcelain=v1', '--untracked-files=all'])))"

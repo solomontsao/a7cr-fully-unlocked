@@ -14,16 +14,15 @@
 
 ## 2.60 本轮交付
 
-[完整使用说明和研究结论](docs/FIRMWARE-2.60-CONTINUITY.zh-CN.md) · [Mac / Windows 六槽制作步骤](docs/examples/sd260/R2-continuity.zh-CN.md) · **[下载电脑核验包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-continuity.zip)** · [离线验收记录](docs/validation/sd260-continuity/README.md)
+**先在电脑上准备新 BIN。** 2.60 仅接受 **v8 revision 2**。本次没有发布可安装的 DAT。请保持相机和卡片现状。2.70 停用警告和原有处置范围保持有效。
 
-**仅支持 v8 revision 2，含 24 张标签。** 请在未来升级前用 BIN Studio 1.1.0-rc3 从随包工程另存，重新制作并检查 BIN。制作器中开启参数 21 会导出不兼容的 revision 3。现阶段只在电脑上使用。
+- [下载 macOS 与 Windows 共用的六槽离线工具包](docs/examples/sd260/A7CR-2.60-R2-firstframe.zip) · [完整使用说明](docs/FIRMWARE-2.60-FIRSTFRAME.zh-CN.md) · [解压后的三步操作](docs/examples/sd260/R2-firstframe.zh-CN.md)
+- [从启动到第一代软件发布](docs/validation/sd260-firstframe/cold.zh-CN.md) · [与 A7R5 方案对照](docs/validation/sd260-firstframe/exchange.zh-CN.md) · [第四代与视频队列](docs/validation/sd260-firstframe/continuous.zh-CN.md) · [首次视频无传输与后续 Gamma 缺席](docs/validation/sd260-firstframe/fields.zh-CN.md)
+- [复核清单与命令](docs/validation/sd260-firstframe/README.md) · [公开结果](docs/validation/sd260-firstframe/summary.json) · [上一轮通信验证](docs/validation/sd260-continuity/README.md)
 
-- 两条路由、六槽与运行参数 0／21 的 24 个组合完成软件对照，另有 4 个撤销恢复用例。新工具逐槽比对 Gamma、CC1、矩阵、基准、残差和可见标签。
-- 宿主安排两次读取之间发生改写时，对焦驱动任务 99 得到了混合参数。新快照组件在独立测试中保持了版本一致性。尚未证实与 LUT 或现场故障有关。
-- 在固定负载的稳定保留场景，完整上传从每槽 17 次降到 4 次，含服务的六槽字节减少 66.30%。机内没有已验证的独立 ISP 回执，不能启用跳传。
-- [验收汇总](docs/validation/sd260-continuity/summary.json)列出 270 项测试。平台通信、全部视频消费、SDK 退出及完整冷启动和设备恢复仍未验收，2.70 共性风险未排除。
+本轮 168 个处理器组件用例全部通过。连续启动的 10 份 2.60 记录中，4 份收到了第一代软件进度，均未收到最终消费结果。另行安排调度的 50 项中 40 项完成软件返回。延长观察后，自定义和清零各自发布到第 4 代，归还首批视频节点，均未见 LUT 传输。下一代起 Gamma 阶段未完成，最后仍有 6 个视频节点。**实际 AP／CP 通信、ISP 独立完成与复位、全部视频读者、阻塞 SDK 回收和 2.70 故障共因仍未验收。** 模型中的传输降幅不能当作实机成绩。
 
-电脑包 SHA-256 为 `f3339c1cfb705b4cddc56f505e81eba43d0846db97bc0aef6f2ec17d56858476`。下方保留上一轮路由资料。
+ZIP 的 SHA-256 为 `2c77cc429c176f7a42ec8b6e76b8c39c82ba010dc22860801b0c34a7d2771e5a`。下方保留上一轮路由资料。
 
 <details>
 <summary>上一轮路由与通信验证记录</summary>

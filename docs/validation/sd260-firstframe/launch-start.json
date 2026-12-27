@@ -1,0 +1,498 @@
+{
+  "application_sha256": {
+    "211": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+    "253": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+    "270": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8"
+  },
+  "bulk_packet_bytes": 2564,
+  "configuration": {
+    "211": [
+      {
+        "cap": 0,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "bb9f7a7d61891d41fc1765c31131c2eab93b49ecbd55776427939286f282eff7",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 5,
+          "0x4017": 1,
+          "0x405a": 0,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 1,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "8626b35a29019eaccf43b745ad03d1990fb78437f7af68883b896a06713c8e30",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 0,
+          "0x4017": 0,
+          "0x405a": 0,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 2,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "af60bc27cf731863c2e888bde56b27e90477a32142efad68aef69d50c7316d9a",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 1,
+          "0x4017": 0,
+          "0x405a": 1,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 3,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "b1c9a6744f363a4b66776b1eed906fb24512e87bea9c6ac8e083843b485cbde9",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 2,
+          "0x4017": 0,
+          "0x405a": 0,
+          "0x405b": 1
+        }
+      }
+    ],
+    "253": [
+      {
+        "cap": 0,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "d3c5936a7aa9340403b8dd5bd9d3001567b29184af9b65088e70e59514cc24eb",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 5,
+          "0x4017": 1,
+          "0x405a": 0,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 1,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "a93d3acb3802399cc80219ae0ce242c199e9978993c99b75d8c5257f71ee93fe",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 0,
+          "0x4017": 0,
+          "0x405a": 0,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 2,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "aed0385447d624bec6485506699539a63b9c39884f7f58c5023d7cbcedfd0cf5",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 1,
+          "0x4017": 0,
+          "0x405a": 1,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 3,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "c727f88a2e0451368215a1fcb6a9cc81165d12670f869e927783b2dab9e934a4",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 2,
+          "0x4017": 0,
+          "0x405a": 0,
+          "0x405b": 1
+        }
+      }
+    ],
+    "270": [
+      {
+        "cap": 0,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "d3c5936a7aa9340403b8dd5bd9d3001567b29184af9b65088e70e59514cc24eb",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 5,
+          "0x4017": 1,
+          "0x405a": 0,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 1,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "a93d3acb3802399cc80219ae0ce242c199e9978993c99b75d8c5257f71ee93fe",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 0,
+          "0x4017": 0,
+          "0x405a": 0,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 2,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "aed0385447d624bec6485506699539a63b9c39884f7f58c5023d7cbcedfd0cf5",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 1,
+          "0x4017": 0,
+          "0x405a": 1,
+          "0x405b": 0
+        }
+      },
+      {
+        "cap": 3,
+        "colour_dependent_bytes": 1,
+        "custom_selectors": [
+          249,
+          250,
+          251,
+          252,
+          253,
+          254
+        ],
+        "literal_0320_or_0302": false,
+        "pair_stream_sha256": "c727f88a2e0451368215a1fcb6a9cc81165d12670f869e927783b2dab9e934a4",
+        "pairs": 204,
+        "submessage_values": {
+          "0x4016": 2,
+          "0x4017": 0,
+          "0x405a": 0,
+          "0x405b": 1
+        }
+      }
+    ]
+  },
+  "direct_packet_bytes": 12,
+  "hardware_mode_mapping_confirmed": false,
+  "natural_boot_to_ee_confirmed": false,
+  "physical_acceptance": "pending",
+  "real_camera_io": false,
+  "same_start_across_images": true,
+  "start_ee": [
+    {
+      "application_returned": false,
+      "branch": 2,
+      "caller": "sequence_start_ee::run",
+      "camera_ready": false,
+      "destination": null,
+      "host_prerequisite_reply": false,
+      "isp_completion": false,
+      "native_constructor": true,
+      "native_sequence": true,
+      "opcode": null,
+      "original_prerequisite_reply_verified": false,
+      "physical": false,
+      "platform_ipc": false,
+      "prerequisites": [
+        {
+          "bytes": 12,
+          "destination": 2416181651,
+          "opcode": 16490,
+          "reply_bytes": 0
+        },
+        {
+          "bytes": 20,
+          "destination": 2164392479,
+          "opcode": 33,
+          "reply_bytes": 20
+        }
+      ],
+      "reply_received_from_cp": false,
+      "sequence": 2147483649,
+      "source": 2147614722,
+      "state_provider": "host",
+      "wait_entered": true
+    },
+    {
+      "application_returned": false,
+      "branch": 2,
+      "bytes": 24,
+      "caller": "sequence_start_ee::run",
+      "camera_ready": false,
+      "destination": 2416115713,
+      "host_prerequisite_reply": true,
+      "host_status": 48,
+      "isp_completion": false,
+      "native_constructor": true,
+      "native_sequence": true,
+      "opcode": 12291,
+      "original_prerequisite_reply_verified": false,
+      "physical": false,
+      "platform_ipc": false,
+      "prerequisites": [
+        {
+          "bytes": 12,
+          "destination": 2416181651,
+          "opcode": 16490,
+          "reply_bytes": 0
+        },
+        {
+          "bytes": 20,
+          "destination": 2164392479,
+          "opcode": 33,
+          "reply_bytes": 20
+        }
+      ],
+      "reply_bytes": 16,
+      "reply_received_from_cp": false,
+      "request_sha256": "f63ea3b74f7943961b4199a53551f375073cf006fe8ea91592093cd6fca72530",
+      "sequence": 2147483649,
+      "source": 2147614722,
+      "state_provider": "host",
+      "wait_entered": true
+    },
+    {
+      "application_returned": false,
+      "branch": 2,
+      "bytes": 24,
+      "caller": "sequence_start_ee::run",
+      "camera_ready": false,
+      "destination": 2416115713,
+      "host_prerequisite_reply": true,
+      "host_status": 0,
+      "isp_completion": false,
+      "native_constructor": true,
+      "native_sequence": true,
+      "opcode": 12291,
+      "original_prerequisite_reply_verified": false,
+      "physical": false,
+      "platform_ipc": false,
+      "prerequisites": [
+        {
+          "bytes": 12,
+          "destination": 2416181651,
+          "opcode": 16490,
+          "reply_bytes": 0
+        },
+        {
+          "bytes": 20,
+          "destination": 2164392479,
+          "opcode": 33,
+          "reply_bytes": 20
+        }
+      ],
+      "reply_bytes": 16,
+      "reply_received_from_cp": false,
+      "request_sha256": "f63ea3b74f7943961b4199a53551f375073cf006fe8ea91592093cd6fca72530",
+      "sequence": 2147483649,
+      "source": 2147614722,
+      "state_provider": "host",
+      "wait_entered": true
+    },
+    {
+      "application_returned": false,
+      "branch": 3,
+      "caller": "sequence_start_ee::run",
+      "camera_ready": false,
+      "destination": null,
+      "host_prerequisite_reply": false,
+      "isp_completion": false,
+      "native_constructor": true,
+      "native_sequence": true,
+      "opcode": null,
+      "original_prerequisite_reply_verified": false,
+      "physical": false,
+      "platform_ipc": false,
+      "prerequisites": [
+        {
+          "bytes": 12,
+          "destination": 2416181651,
+          "opcode": 16490,
+          "reply_bytes": 0
+        },
+        {
+          "bytes": 20,
+          "destination": 2164392479,
+          "opcode": 33,
+          "reply_bytes": 20
+        }
+      ],
+      "reply_received_from_cp": false,
+      "sequence": 2147483649,
+      "source": 2147614722,
+      "state_provider": "host",
+      "wait_entered": true
+    },
+    {
+      "application_returned": false,
+      "branch": 3,
+      "bytes": 24,
+      "caller": "sequence_start_ee::run",
+      "camera_ready": false,
+      "destination": 2416115713,
+      "host_prerequisite_reply": true,
+      "host_status": 48,
+      "isp_completion": false,
+      "native_constructor": true,
+      "native_sequence": true,
+      "opcode": 12288,
+      "original_prerequisite_reply_verified": false,
+      "physical": false,
+      "platform_ipc": false,
+      "prerequisites": [
+        {
+          "bytes": 12,
+          "destination": 2416181651,
+          "opcode": 16490,
+          "reply_bytes": 0
+        },
+        {
+          "bytes": 20,
+          "destination": 2164392479,
+          "opcode": 33,
+          "reply_bytes": 20
+        }
+      ],
+      "reply_bytes": 12,
+      "reply_received_from_cp": false,
+      "request_sha256": "4649dc143a7651979d84eb8af26bd144f5393a43f971a5772d96706779a64f78",
+      "sequence": 2147483649,
+      "source": 2147614722,
+      "state_provider": "host",
+      "wait_entered": true
+    },
+    {
+      "application_returned": false,
+      "branch": 3,
+      "bytes": 24,
+      "caller": "sequence_start_ee::run",
+      "camera_ready": false,
+      "destination": 2416115713,
+      "host_prerequisite_reply": true,
+      "host_status": 0,
+      "isp_completion": false,
+      "native_constructor": true,
+      "native_sequence": true,
+      "opcode": 12288,
+      "original_prerequisite_reply_verified": false,
+      "physical": false,
+      "platform_ipc": false,
+      "prerequisites": [
+        {
+          "bytes": 12,
+          "destination": 2416181651,
+          "opcode": 16490,
+          "reply_bytes": 0
+        },
+        {
+          "bytes": 20,
+          "destination": 2164392479,
+          "opcode": 33,
+          "reply_bytes": 20
+        }
+      ],
+      "reply_bytes": 12,
+      "reply_received_from_cp": false,
+      "request_sha256": "4649dc143a7651979d84eb8af26bd144f5393a43f971a5772d96706779a64f78",
+      "sequence": 2147483649,
+      "source": 2147614722,
+      "state_provider": "host",
+      "wait_entered": true
+    }
+  ],
+  "total_pairs": 2448,
+  "whole_configuration_provider": "host"
+}

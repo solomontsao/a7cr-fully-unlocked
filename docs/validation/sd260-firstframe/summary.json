@@ -1,0 +1,302 @@
+{
+  "application": {
+    "ap_bytes": {
+      "dual-lto": 33500,
+      "dual-regular": 33296,
+      "linked-lto": 32748,
+      "linked-regular": 32584,
+      "single-lto": 32124,
+      "single-regular": 31928
+    },
+    "observers": 8,
+    "original_selections": 612,
+    "registry_entries": 768,
+    "tested_orders": 2
+  },
+  "async_observations": {
+    "applications_with_ticket": 6,
+    "camera_io": false,
+    "compared_core_streams": 16,
+    "installable": false,
+    "isp_confirmed": false,
+    "matched_frame": false,
+    "offered_pairs": 4,
+    "post_bodies": 24,
+    "reader_inventory_complete": false,
+    "real_queue_timing": false,
+    "runs": 4,
+    "software_return": false,
+    "verified_readers": 0
+  },
+  "cold": {
+    "all_async_readers": false,
+    "camera_io": false,
+    "cold": 10,
+    "controls": 4,
+    "custom_generations": 6,
+    "dat": false,
+    "hardware_acceptance": false,
+    "held_frame_tests": 2,
+    "independent_isp_completion": false,
+    "independent_isp_reset": false,
+    "interpreter_instructions": 1126666402,
+    "observed_first": 4,
+    "physical_ipc": false,
+    "real_sdk_recovery": false,
+    "total_software_generations": 15
+  },
+  "colour_fields": {
+    "active_slot": 5,
+    "camera_io": false,
+    "complete_video_coverage": false,
+    "confirmed_270_cause": false,
+    "diagnostic_only": true,
+    "extra_input_controls": 4,
+    "firmware_ready": false,
+    "four_stage_publications_per_260_record": 4,
+    "independent_flag_scans": 17,
+    "isp_completion": false,
+    "isp_reset": false,
+    "matched_table_uploads_260": 0,
+    "observed_main_calls_with_marker_one": 5,
+    "real_producer_identified": false,
+    "recovered": false,
+    "runs": 7,
+    "upstream_available_does_not_imply_gamma": true,
+    "verified_binding": false,
+    "verified_ipc": false
+  },
+  "controlled": {
+    "billed": 40,
+    "billed_models": {
+      "absent": 19,
+      "every-loss": 3,
+      "late-loss": 3,
+      "loss": 3,
+      "missed-completion": 3,
+      "reset": 3,
+      "stable": 3,
+      "stale-drain": 3
+    },
+    "cancelled": 6,
+    "declined": 4,
+    "diagnostics": 14,
+    "frame_uses": 460,
+    "isp_conditions": {
+      "absent": 25,
+      "every-loss": 3,
+      "late-loss": 3,
+      "loss": 3,
+      "missed-completion": 3,
+      "reset": 3,
+      "stable": 3,
+      "stale-drain": 3
+    },
+    "offers": 46,
+    "paired_outputs": 12,
+    "post_nodes": 552,
+    "software_returns": 40
+  },
+  "cpu_test_counts": {
+    "joint": 50,
+    "messages": 74,
+    "stream": 44
+  },
+  "dispatch": {
+    "active_slot": 5,
+    "all_async_paths": false,
+    "blocked_ordinal": 9,
+    "bytes_per_lut": 1620,
+    "camera_io": false,
+    "confirmed_270_cause": false,
+    "firmware_ready": false,
+    "hardware_result": false,
+    "held_runs": 4,
+    "independent_taps": 2,
+    "isp_latch": false,
+    "isp_reset": false,
+    "old_253_cpu_transfers": 4,
+    "runs": 16,
+    "transfers_260": 0
+  },
+  "format": [
+    8,
+    2
+  ],
+  "gamma_decision": {
+    "camera_io": false,
+    "combinations": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "complete_video_coverage": false,
+    "confirmed_270_cause": false,
+    "diagnostic_boundary_only": true,
+    "diagnostic_only": true,
+    "firmware_ready": false,
+    "follow_up_acquires": 0,
+    "input_meaning_identified": false,
+    "isp_completion": false,
+    "isp_reset": false,
+    "last_published": 4,
+    "paired_inputs": 3,
+    "real_producer_identified": false,
+    "recordings": 9,
+    "recovered": false,
+    "source_controls": 3,
+    "ticks_per_input": 4,
+    "verified_binding": false,
+    "verified_ipc": false
+  },
+  "margins": {
+    "lto": 20,
+    "regular": 184
+  },
+  "schema": "sd260-firstframe-evidence/1",
+  "stream": {
+    "blocked_polls": 70000,
+    "descriptor_bytes": 96,
+    "groups": {
+      "builds": 1,
+      "copy": 3,
+      "owners": 1,
+      "reader": 24,
+      "recovery": 4,
+      "retire": 7,
+      "video": 4
+    },
+    "hardware_timeout_bound": false,
+    "installable": false,
+    "margins": [
+      768,
+      564
+    ],
+    "max_reads": 192,
+    "no_file_opens": 3,
+    "normal_reads": 26,
+    "passed": 44,
+    "physical_io": false,
+    "protected_mixed": 0,
+    "queue34_callbacks": 4,
+    "reference_sections": 6,
+    "services": {
+      "application_builds": 3,
+      "cancellation_receipt": false,
+      "close_bound": false,
+      "exported_flags": [
+        "Fsys_SetCancelFlag",
+        "Fsys_ClearCancelFlag"
+      ],
+      "returns": [
+        "0x80000010",
+        "0x80000011"
+      ],
+      "shared_library_matches": 3
+    },
+    "submission_error_woke_sender": true,
+    "unconfirmed_opens": 0,
+    "verified_body_consumers": 0
+  },
+  "traffic": {
+    "budget_cases": 12,
+    "conditions_as_measured_on_hardware": false,
+    "may_skip_on_camera": false,
+    "post_accounting": {
+      "absent": [
+        10,
+        16200
+      ],
+      "every-loss": [
+        10,
+        16524
+      ],
+      "late-loss": [
+        10,
+        18144
+      ],
+      "loss": [
+        2,
+        7892
+      ],
+      "missed-completion": [
+        10,
+        16296
+      ],
+      "reset": [
+        2,
+        7928
+      ],
+      "stable": [
+        1,
+        4588
+      ],
+      "stale-drain": [
+        10,
+        16400
+      ]
+    },
+    "pricing_cases": 12,
+    "prior_bytes": 165240,
+    "prior_uploads": 102,
+    "snapshots": 72,
+    "stable_bytes": 59760,
+    "stable_saving": 105480,
+    "stable_uploads": 24,
+    "stable_writes": 38880
+  },
+  "verdict": {
+    "component_evidence": true,
+    "first_frame_rendered": false,
+    "hardware_accepted": false,
+    "installable": false,
+    "issuer_and_receiver_verified": false,
+    "physical_reset": false,
+    "platform_ipc": false,
+    "release": false,
+    "risk_270_excluded": false,
+    "sdk_block_recovered": false
+  },
+  "video_batches": {
+    "active_slot": 5,
+    "camera_io": false,
+    "complete_video_coverage": false,
+    "confirmed_270_cause": false,
+    "diagnostic_only": true,
+    "firmware_ready": false,
+    "isp_completion": false,
+    "isp_reset": false,
+    "per_253": {
+      "admitted": 3,
+      "returned": 3,
+      "table_bytes": 3240,
+      "transfers": 2,
+      "with_gate_bytes": 3264
+    },
+    "per_260": {
+      "admitted": 8,
+      "first_video_post_tick": 15,
+      "last_depth": 6,
+      "missing_gamma_from": 5,
+      "preparation_calls_outside_pool": 3,
+      "returned": 2,
+      "software_publications": 4,
+      "transfers": 0
+    },
+    "per_270": {
+      "admitted": 8,
+      "last_depth": 8,
+      "returned": 0,
+      "transfers": 0
+    },
+    "recordings": 11,
+    "recovered": false,
+    "scenarios": 4,
+    "verified_ipc": false
+  }
+}

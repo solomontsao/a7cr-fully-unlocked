@@ -1,0 +1,484 @@
+{
+  "application_sha256": {
+    "2.11": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+    "2.53": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+    "2.70": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8"
+  },
+  "camera_io": false,
+  "canonical": {
+    "application": {
+      "app_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "application_init_entered": true,
+      "application_init_result": 1131,
+      "application_init_returned": true,
+      "application_requested": true,
+      "application_thread_entered": true,
+      "application_thread_returned": false,
+      "camera_io": false,
+      "event": "Application_System_Init",
+      "hardware_acceptance": "pending",
+      "icdt_init_entered": true,
+      "icdt_init_result": 0,
+      "icdt_init_returned": true,
+      "icdt_last_native_call": "osal_rcv_msg_tmo",
+      "icdt_receive_called": true,
+      "icdt_receive_queue": 42076047,
+      "icdt_receive_returned": false,
+      "icdt_request": 5,
+      "icdt_thread_created": true,
+      "last_native_call": "uxengine_init2",
+      "media_ready": false,
+      "natural_worker": false,
+      "physical": false,
+      "platform_ipc": false,
+      "provider": "host",
+      "request": 131,
+      "thread_created": true,
+      "ux_returned": false
+    },
+    "bootin_im_argc": 10,
+    "fault": "",
+    "group15_join_returned": false,
+    "joined": [
+      1,
+      2,
+      4
+    ],
+    "observations": [
+      {
+        "group": "main",
+        "name": "interchip_transfer_user_init",
+        "request": 5
+      },
+      {
+        "group": "main",
+        "name": "MWF_Init",
+        "request": 14
+      },
+      {
+        "group": 2,
+        "name": "InfraMediaConfig_Init",
+        "request": 53
+      },
+      {
+        "group": 2,
+        "name": "mcmn_init",
+        "request": 54
+      },
+      {
+        "group": 2,
+        "name": "InfraFsys_Init",
+        "request": 55
+      },
+      {
+        "group": 2,
+        "name": "InfraMediaMount_Init",
+        "request": 66
+      },
+      {
+        "group": 2,
+        "name": "InfraMediaDetect_Init",
+        "request": 67
+      },
+      {
+        "group": 15,
+        "name": "Application_System_Init",
+        "request": 131
+      }
+    ],
+    "order": [
+      1,
+      2,
+      4
+    ],
+    "requests": 133
+  },
+  "common_init_sha256": "d35dbe2a4221dd4d9801a2e0119b9fc98eed034b401d63651f7db47df05add2d",
+  "common_module_sha256": {
+    "bin/bootin.elf": "dab3ce4b6c28a6c9ffd9f0b893dce1d08f3ee7302a09df87e518409e728be2f2",
+    "bin/im.elf": "5171f576d8b76cfbf15581389183b390c445bd6ff9dd97fd6668c5f64e77dc91",
+    "lib/dataflowInfraFramework.so": "620e04a9cd51e65bd190ed1d5459b7235ff5a4109bc6498df342972621991d47",
+    "lib/libIMDB.so": "14f3cd439bf27a6878b97d155c3cd97cc534a57395f922aed56e59a5b8b32f31",
+    "lib/libInfraInterchipDatatrans.so": "f110314281585f5be5d6315c0905e7d8adb878652433c84b6ca33bae7dda3367",
+    "lib/libObj.so": "c0897d72a40bf0a161fa7f89e9a34eef4d19e0506c7817a5c11a6f53897cdbbc",
+    "lib/libgcc_s.so.1": "9a348469b43aaf815f32104139a62116ef1247662a965b24e38e88e574814805",
+    "lib/libstdc++.so.6.0.22": "28f2d082aea5206c42ba15664f39e2eaf7febed8f6264305e7e16aa44c878389"
+  },
+  "common_startup_script_sha256": {
+    "sbin/init": "c83de1abeeb779f7473181b51face32ecfedfa3bd5c0fc346ae0c628f1b0ac5e",
+    "sbin/init2": "45d3b907e6ef96c9a930cd3e6f919db700bffb5f18c386abfdb655f4d9954aeb",
+    "sbin/initrc/fstab": "3936e6508ba89a025fc998c824434562c2d16234db96e179ec3f3a90a5a1d6f0",
+    "sbin/initrc/insmod_drv2": "19757bdd450061f861e2da44a6a93be2525668e3f7edc64e5a99a25bde56564e",
+    "sbin/initrc/setup_rootfs": "ee84d317484d8cb4a0f1e39d665f1f04f18bf4d193a36a6e9bf63f8666a6a34d"
+  },
+  "declarations": [
+    {
+      "declared_service": "libInfraInterchipDatatrans.so",
+      "id": 642,
+      "name": "interchip_transfer_user_init"
+    },
+    {
+      "declared_service": "libMWF.so",
+      "id": 151,
+      "name": "MWF_Init"
+    },
+    {
+      "declared_service": "libgrm.so",
+      "id": 128,
+      "name": "grm_init"
+    },
+    {
+      "declared_service": "libInfraMediaConfig.so",
+      "id": 207,
+      "name": "InfraMediaConfig_Init"
+    },
+    {
+      "declared_service": "libInfraMediaCommon.so",
+      "id": 213,
+      "name": "mcmn_init"
+    },
+    {
+      "declared_service": "libInfraFsys.so",
+      "id": 197,
+      "name": "InfraFsys_Init"
+    },
+    {
+      "declared_service": "libInfraMediaMount.so",
+      "id": 176,
+      "name": "InfraMediaMount_Init"
+    },
+    {
+      "declared_service": "libInfraMediaDetect.so",
+      "id": 175,
+      "name": "InfraMediaDetect_Init"
+    },
+    {
+      "declared_service": "appFw.so",
+      "id": 131,
+      "name": "Application_System_Init"
+    }
+  ],
+  "fault_deltas": [
+    {
+      "application_init_entered": false,
+      "application_init_result": null,
+      "application_init_returned": false,
+      "application_requested": false,
+      "application_thread_entered": false,
+      "fault": "hold-1",
+      "joined": [],
+      "last_native_call": null,
+      "request": null,
+      "requests": 128,
+      "thread_created": false
+    },
+    {
+      "application_init_entered": false,
+      "application_init_result": null,
+      "application_init_returned": false,
+      "application_requested": false,
+      "application_thread_entered": false,
+      "fault": "hold-2",
+      "joined": [
+        1
+      ],
+      "last_native_call": null,
+      "request": null,
+      "requests": 128,
+      "thread_created": false
+    },
+    {
+      "application_init_entered": false,
+      "application_init_result": null,
+      "application_init_returned": false,
+      "application_requested": false,
+      "application_thread_entered": false,
+      "fault": "hold-4",
+      "joined": [
+        1,
+        2
+      ],
+      "last_native_call": null,
+      "request": null,
+      "requests": 128,
+      "thread_created": false
+    },
+    {
+      "fault": "missing-642",
+      "icdt_init_entered": false,
+      "icdt_init_result": null,
+      "icdt_init_returned": false,
+      "icdt_last_native_call": null,
+      "icdt_receive_called": false,
+      "icdt_receive_queue": null,
+      "icdt_thread_created": false,
+      "joined": [
+        1,
+        2,
+        4
+      ],
+      "requests": 133
+    },
+    {
+      "application_init_entered": false,
+      "application_init_result": null,
+      "application_init_returned": false,
+      "application_thread_entered": false,
+      "fault": "missing-131",
+      "joined": [
+        1,
+        2,
+        4
+      ],
+      "last_native_call": null,
+      "requests": 133,
+      "thread_created": false
+    },
+    {
+      "fault": "refuse-642",
+      "icdt_init_result": 4294967295,
+      "icdt_last_native_call": null,
+      "icdt_receive_called": false,
+      "icdt_receive_queue": null,
+      "icdt_thread_created": false,
+      "joined": [
+        1,
+        2,
+        4
+      ],
+      "requests": 133
+    },
+    {
+      "application_init_result": 0,
+      "application_thread_entered": false,
+      "fault": "refuse-131",
+      "joined": [
+        1,
+        2,
+        4
+      ],
+      "last_native_call": null,
+      "requests": 133,
+      "thread_created": false
+    },
+    {
+      "fault": "defer-642",
+      "icdt_last_native_call": null,
+      "icdt_receive_called": false,
+      "icdt_receive_queue": null,
+      "joined": [
+        1,
+        2,
+        4
+      ],
+      "requests": 133
+    },
+    {
+      "application_thread_entered": false,
+      "fault": "defer-131",
+      "joined": [
+        1,
+        2,
+        4
+      ],
+      "last_native_call": null,
+      "requests": 133
+    }
+  ],
+  "graphics": [
+    {
+      "application_requested": false,
+      "boundary": "graphics-provider-assertion",
+      "graphics_service": "original",
+      "grm_init_entered": true,
+      "im_requests": 31,
+      "initializers": 31,
+      "physical": false,
+      "proves_natural_colour_message": false,
+      "provider": "host",
+      "resource_declined": true,
+      "thread_requests": [],
+      "uxengine_init2_entered": false,
+      "uxengine_init2_returned": false
+    },
+    {
+      "application_requested": true,
+      "boundary": "second-resource-thread-request",
+      "graphics_service": "modeled",
+      "grm_init_entered": false,
+      "im_requests": 133,
+      "initializers": 31,
+      "physical": false,
+      "proves_natural_colour_message": false,
+      "provider": "host",
+      "resource_declined": false,
+      "thread_requests": [
+        "uxengine_res1",
+        "uxengine_res2"
+      ],
+      "uxengine_init2_entered": true,
+      "uxengine_init2_returned": false
+    }
+  ],
+  "hardware_acceptance": "pending",
+  "installable": false,
+  "native_platform_transport": false,
+  "per_image": {
+    "controls": 9,
+    "graphics": 2,
+    "icdt": 6,
+    "schedules": 6
+  },
+  "same_results_excluding_app_sha256": true,
+  "schedules": [
+    {
+      "detect_request": 67,
+      "mount_request": 66,
+      "order": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "detect_request": 112,
+      "mount_request": 111,
+      "order": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "detect_request": 46,
+      "mount_request": 45,
+      "order": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "detect_request": 46,
+      "mount_request": 45,
+      "order": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "detect_request": 112,
+      "mount_request": 111,
+      "order": [
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "detect_request": 91,
+      "mount_request": 90,
+      "order": [
+        4,
+        2,
+        1
+      ]
+    }
+  ],
+  "scope": "offline-application-only",
+  "transport": {
+    "cases": [
+      {
+        "allocation_requested": 48,
+        "calls": [
+          "osal_valloc_msg_wait",
+          "osal_snd_sync_msg",
+          "osal_free_msg"
+        ],
+        "case": "replied",
+        "free_calls": 1,
+        "function_returned": true,
+        "input_bytes_read": 40,
+        "input_copied": true,
+        "return_u32": 324478056
+      },
+      {
+        "allocation_requested": 48,
+        "calls": [
+          "osal_valloc_msg_wait",
+          "osal_snd_sync_msg",
+          "osal_free_msg"
+        ],
+        "case": "unwritten-zero",
+        "free_calls": 1,
+        "function_returned": true,
+        "input_bytes_read": 40,
+        "input_copied": true,
+        "return_u32": 0
+      },
+      {
+        "allocation_requested": 48,
+        "calls": [
+          "osal_valloc_msg_wait",
+          "osal_snd_sync_msg",
+          "osal_free_msg"
+        ],
+        "case": "unwritten-fill",
+        "free_calls": 1,
+        "function_returned": true,
+        "input_bytes_read": 40,
+        "input_copied": true,
+        "return_u32": 2779096485
+      },
+      {
+        "allocation_requested": 48,
+        "calls": [
+          "osal_valloc_msg_wait"
+        ],
+        "case": "no-allocation",
+        "free_calls": 0,
+        "function_returned": true,
+        "input_bytes_read": 0,
+        "input_copied": false,
+        "return_u32": 5
+      },
+      {
+        "allocation_requested": 48,
+        "calls": [
+          "osal_valloc_msg_wait",
+          "osal_snd_sync_msg",
+          "osal_free_msg"
+        ],
+        "case": "send-failed",
+        "free_calls": 1,
+        "function_returned": true,
+        "input_bytes_read": 40,
+        "input_copied": true,
+        "return_u32": 5
+      },
+      {
+        "allocation_requested": 48,
+        "calls": [
+          "osal_valloc_msg_wait",
+          "osal_snd_sync_msg"
+        ],
+        "case": "held",
+        "free_calls": 0,
+        "function_returned": false,
+        "input_bytes_read": 40,
+        "input_copied": true,
+        "return_u32": null
+      }
+    ],
+    "physical": false,
+    "proves_delivery": false,
+    "provider": "host",
+    "queues": {
+      "colour_receive": "0x80020002",
+      "colour_send": "0x90030001",
+      "icdt_receive": "0x0282078f",
+      "icdt_synchronous_request": "0x02820746"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "applications": {
+    "2.11": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+    "2.53": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+    "2.70": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8"
+  },
+  "shared_files": {
+    "bin/bootin.elf": "dab3ce4b6c28a6c9ffd9f0b893dce1d08f3ee7302a09df87e518409e728be2f2",
+    "bin/im.elf": "5171f576d8b76cfbf15581389183b390c445bd6ff9dd97fd6668c5f64e77dc91",
+    "lib/dataflowInfraFramework.so": "620e04a9cd51e65bd190ed1d5459b7235ff5a4109bc6498df342972621991d47",
+    "lib/libIMDB.so": "14f3cd439bf27a6878b97d155c3cd97cc534a57395f922aed56e59a5b8b32f31",
+    "lib/libInfraInterchipDatatrans.so": "f110314281585f5be5d6315c0905e7d8adb878652433c84b6ca33bae7dda3367",
+    "lib/libInfraMediaDetect.so": "4c1dbb303cf9d2d762723e0eb2266309c83aefe7d50f050fc8baa3964e4ea70d",
+    "lib/libInfraMediaMount.so": "90571d016f5f80b4c8cb4d9ff80c7600d19e0199a1ab7cfa6e9ee5d79587f612",
+    "lib/libMWF.so": "920ba7be60711b22cc6fe65907b335b7cf9573376d9e70ca53ccdb784d867f47",
+    "lib/libObj.so": "c0897d72a40bf0a161fa7f89e9a34eef4d19e0506c7817a5c11a6f53897cdbbc",
+    "lib/libSysDef.so": "642feddd44dc4b8fc2178d64c448066e5b26ffc23c37e0b5b43708bc95dc03eb",
+    "lib/libgcc_s.so.1": "9a348469b43aaf815f32104139a62116ef1247662a965b24e38e88e574814805",
+    "lib/libstdc++.so.6.0.22": "28f2d082aea5206c42ba15664f39e2eaf7febed8f6264305e7e16aa44c878389"
+  },
+  "same_observations": true,
+  "cases": [
+    {
+      "schedule": "query-held",
+      "im_requests": 67,
+      "initializers_entered": [
+        151,
+        176,
+        175
+      ],
+      "initializers_returned": [
+        151,
+        176
+      ],
+      "mount_u32": 0,
+      "detect_u32": null,
+      "query_queues": [
+        2161705326
+      ],
+      "rm_config_u32": null,
+      "sync_callbacks": 4,
+      "callback_invocations": 0,
+      "fixed_media_queues": [
+        11567472
+      ],
+      "thread_requests": [
+        "mwf_monitor_input",
+        "IMD-Default"
+      ],
+      "waits": {},
+      "distinct_wait_pairs": 0,
+      "event_count": null,
+      "receive_calls": 0,
+      "app_created": false,
+      "ux_init_entered": false,
+      "ux_init_returned": false,
+      "colour_queue_sends": 0
+    },
+    {
+      "schedule": "media-first",
+      "im_requests": 133,
+      "initializers_entered": [
+        151,
+        176,
+        175
+      ],
+      "initializers_returned": [
+        151,
+        176,
+        175
+      ],
+      "mount_u32": 0,
+      "detect_u32": 0,
+      "query_queues": [
+        2161705326,
+        2161705326
+      ],
+      "rm_config_u32": 6,
+      "sync_callbacks": 5,
+      "callback_invocations": 0,
+      "fixed_media_queues": [
+        11567472,
+        11501935
+      ],
+      "thread_requests": [
+        "mwf_monitor_input",
+        "IMD-Default",
+        "IMD-RM",
+        "uxengine_res1",
+        "uxengine_res2"
+      ],
+      "waits": {
+        "IMD-Default": "pthread_cond_wait",
+        "IMD-RM": "pthread_cond_timedwait",
+        "AppFw": "osal_create_waitable_thread",
+        "uxengine_res1": "pthread_cond_wait",
+        "uxengine_res2": "pthread_cond_wait"
+      },
+      "distinct_wait_pairs": 4,
+      "event_count": 0,
+      "receive_calls": 0,
+      "app_created": true,
+      "ux_init_entered": true,
+      "ux_init_returned": false,
+      "colour_queue_sends": 0
+    },
+    {
+      "schedule": "app-first",
+      "im_requests": 133,
+      "initializers_entered": [
+        151,
+        176,
+        175
+      ],
+      "initializers_returned": [
+        151,
+        176,
+        175
+      ],
+      "mount_u32": 0,
+      "detect_u32": 0,
+      "query_queues": [
+        2161705326,
+        2161705326
+      ],
+      "rm_config_u32": 6,
+      "sync_callbacks": 5,
+      "callback_invocations": 0,
+      "fixed_media_queues": [
+        11567472,
+        11501935
+      ],
+      "thread_requests": [
+        "mwf_monitor_input",
+        "IMD-Default",
+        "IMD-RM",
+        "uxengine_res1",
+        "uxengine_res2"
+      ],
+      "waits": {
+        "AppFw": "osal_create_waitable_thread",
+        "uxengine_res2": "pthread_cond_wait",
+        "uxengine_res1": "pthread_cond_wait",
+        "IMD-RM": "pthread_cond_timedwait",
+        "IMD-Default": "pthread_cond_wait"
+      },
+      "distinct_wait_pairs": 4,
+      "event_count": 0,
+      "receive_calls": 0,
+      "app_created": true,
+      "ux_init_entered": true,
+      "ux_init_returned": false,
+      "colour_queue_sends": 0
+    }
+  ],
+  "emulated_os": true,
+  "emulated_graphics_service": true,
+  "camera_connected": false,
+  "scan_observed": false,
+  "natural_colour_selected": false
+}

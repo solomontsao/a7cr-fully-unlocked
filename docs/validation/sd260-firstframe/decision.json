@@ -1,0 +1,598 @@
+{
+  "limits": {
+    "camera_io": false,
+    "complete_video_coverage": false,
+    "confirmed_270_cause": false,
+    "diagnostic_boundary_only": true,
+    "diagnostic_only": true,
+    "firmware_ready": false,
+    "input_meaning_identified": false,
+    "isp_completion": false,
+    "isp_reset": false,
+    "real_producer_identified": false,
+    "recovered": false,
+    "verified_binding": false,
+    "verified_ipc": false
+  },
+  "roles": {
+    "custom": {
+      "samples": [
+        {
+          "acquire": 1,
+          "availability": [
+            1
+          ],
+          "before_copy": null,
+          "capture": [
+            1,
+            1
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "R",
+              0,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            0
+          ],
+          "tick": 14,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            0
+          ],
+          "before_copy": [
+            0,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 16,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            0
+          ],
+          "before_copy": [
+            1,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 17,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            0
+          ],
+          "before_copy": [
+            1,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 19,
+          "worker": 3
+        }
+      ],
+      "traces": {
+        "choice": "f9f0166549125f71efa7aa139130f6615b35e244066dc31d762c1a7bf647e486",
+        "guard": "15bafbe2a82bc20dea12d97bf48a5aaf22705fb0beb2295b2a1e2ba114cd9215"
+      }
+    },
+    "native-reset": {
+      "samples": [
+        {
+          "acquire": 1,
+          "availability": [
+            1
+          ],
+          "before_copy": null,
+          "capture": [
+            1,
+            6
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "R",
+              0,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            0
+          ],
+          "tick": 14,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            0
+          ],
+          "before_copy": [
+            0,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 16,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            0
+          ],
+          "before_copy": [
+            1,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 17,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            0
+          ],
+          "before_copy": [
+            1,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 19,
+          "worker": 3
+        }
+      ],
+      "traces": {
+        "choice": "2999457bb71c3dbe4740242bf0fe2d1042fa5b760416151ff9f7cab536b4ac0b",
+        "guard": "60550920c5edc3ea3d3b6c8a7522dce1b9e00cd05b220b63e8af816f8eda4c27"
+      }
+    },
+    "retained-input": {
+      "samples": [
+        {
+          "acquire": 1,
+          "availability": [
+            1
+          ],
+          "before_copy": null,
+          "capture": [
+            1,
+            1
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "R",
+              0,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            0
+          ],
+          "tick": 14,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            1
+          ],
+          "before_copy": [
+            0,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 16,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            1
+          ],
+          "before_copy": [
+            1,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 17,
+          "worker": 3
+        },
+        {
+          "acquire": 0,
+          "availability": [
+            1
+          ],
+          "before_copy": [
+            1,
+            1,
+            8
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "check": [
+            [
+              "W",
+              0,
+              0
+            ],
+            [
+              "W",
+              0,
+              1
+            ],
+            [
+              "R",
+              1,
+              null
+            ]
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "tick": 19,
+          "worker": 3
+        }
+      ],
+      "traces": {
+        "choice": "d170b5df6a973a6e006e0f5448dc62fef51c3aeb42817bddd5b52cf5e0533605",
+        "guard": "0671fb67a37868fe2f274efa10c9231e5db1f739a701553b9271a0f693d9bdef"
+      }
+    }
+  },
+  "schema": "sd260-gamma-decision/1",
+  "source_checks": {
+    "253": {
+      "input": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "status": {
+        "copied": [
+          [
+            10,
+            8,
+            1
+          ]
+        ],
+        "transfers": 2,
+        "writes": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            8
+          ],
+          [
+            9,
+            8,
+            8
+          ]
+        ]
+      },
+      "trace": "d2cb06a99325cd8fde016ea304463053d0828d0baf4997e863e7a0b412f0786c"
+    },
+    "activation": {
+      "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "status": {
+        "copied": [
+          [
+            16,
+            8,
+            1
+          ],
+          [
+            17,
+            8,
+            1
+          ],
+          [
+            19,
+            8,
+            1
+          ],
+          [
+            21,
+            8,
+            1
+          ]
+        ],
+        "transfers": 0,
+        "writes": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            8
+          ],
+          [
+            14,
+            8,
+            8
+          ]
+        ]
+      },
+      "trace": "0124cde763d0942d228f436d116b3820dbfa21c80a7cf78f703876a884771061"
+    },
+    "native-reset": {
+      "input": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "status": {
+        "copied": [
+          [
+            16,
+            8,
+            1
+          ],
+          [
+            17,
+            8,
+            1
+          ],
+          [
+            19,
+            8,
+            1
+          ],
+          [
+            21,
+            8,
+            1
+          ]
+        ],
+        "transfers": 0,
+        "writes": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            8
+          ],
+          [
+            14,
+            8,
+            8
+          ]
+        ]
+      },
+      "trace": "dededfb8ae2ca45732510aedf825a11091fd788142c000d4123fa3ba2f882bc6"
+    }
+  }
+}

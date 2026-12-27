@@ -1,0 +1,245 @@
+{
+  "schema": "sd260-firstframe-resources-1",
+  "ap_retained": {
+    "single_poll": {
+      "entries": 10,
+      "guard_bytes": 40,
+      "regular": 31928,
+      "lto": 32124
+    },
+    "single_poll_progress": {
+      "entries": 11,
+      "guard_bytes": 40,
+      "regular": 32584,
+      "lto": 32748
+    },
+    "segmented_and_poll": {
+      "entries": 16,
+      "guard_bytes": 40,
+      "regular": 33296,
+      "lto": 33500
+    }
+  },
+  "cp_separate": {
+    "receiver_bytes": 1096,
+    "observer_bytes": 938,
+    "capture_bytes": 6424,
+    "progress_bytes": 48
+  },
+  "desktop": {
+    "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+    "arch": "arm64",
+    "flags": [
+      "-std=c11",
+      "-Os",
+      "-fPIC",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fstack-usage"
+    ],
+    "sizes": {
+      "FfKey": 24,
+      "Manifest": 2676,
+      "Evidence": 3044,
+      "Offer": 2688,
+      "Reader": 2700,
+      "struct CompactContext": 8448,
+      "struct StartupState": 256,
+      "struct Context": 258480,
+      "FfState": 32,
+      "FfAp": 40,
+      "FfMailbox": 72,
+      "FfNotify": 64,
+      "FfNote": 40,
+      "FfProgress": 48,
+      "FfReceiver": 2740,
+      "FfEvent": 44,
+      "FfCapture": 6424,
+      "CRQuery": 28,
+      "CRDone": 32,
+      "CRReply": 32,
+      "FFCBarrier": 32,
+      "FFCEnd": 36,
+      "CISPSample": 1652,
+      "CISPPort": 48,
+      "CISPState": 1808,
+      "FFCImage": 32,
+      "FFCPort": 72,
+      "FFC": 2024,
+      "FFBudget": 4096,
+      "CSinkEvent": 40,
+      "CSink": 152,
+      "Device": 7000
+    },
+    "sections": {
+      "ap_poll": {
+        "__text": 1288,
+        "__unwind_info": 96
+      },
+      "ap_progress": {
+        "__text": 1936,
+        "__unwind_info": 96
+      },
+      "ap_scheduler": {
+        "__text": 2900,
+        "__unwind_info": 136,
+        "__thread_vars": 24,
+        "__thread_bss": 8
+      },
+      "ap_scheduler_progress": {
+        "__text": 3548,
+        "__unwind_info": 136,
+        "__thread_vars": 24,
+        "__thread_bss": 8
+      },
+      "cp_receiver": {
+        "__text": 1700,
+        "__const": 60,
+        "__unwind_info": 120
+      },
+      "cp_observer": {
+        "__text": 1112,
+        "__unwind_info": 96
+      },
+      "cp_pair": {
+        "__text": 2812,
+        "__const": 60,
+        "__unwind_info": 128
+      },
+      "cp_colour": {
+        "__text": 5340,
+        "__const": 32,
+        "__unwind_info": 160
+      },
+      "cp_colour_policy": {
+        "__text": 7404,
+        "__const": 40,
+        "__unwind_info": 200
+      },
+      "cp_pair_colour": {
+        "__text": 8152,
+        "__const": 96,
+        "__unwind_info": 192
+      },
+      "receiver_gate_only": {
+        "__text": 3440,
+        "__stubs": 12,
+        "__const": 32,
+        "__unwind_info": 128,
+        "__got": 8
+      }
+    },
+    "static_frames": {
+      "poll": {
+        "ff_poll": 80,
+        "same_key": 0,
+        "deliver": 64
+      },
+      "progress": {
+        "ff_read_progress": 128
+      },
+      "notify": {
+        "ff_notify_bind": 0,
+        "ff_notify_status": 16,
+        "lookup": 0,
+        "ff_notify_event": 160,
+        "checked_clock": 32,
+        "checked_post": 16
+      },
+      "step": {
+        "ff_step": 80,
+        "valid_key": 0
+      },
+      "manifest": {
+        "ho_choose": 48,
+        "owner": 0,
+        "take": 0,
+        "checksum": 0,
+        "matches": 32,
+        "ho_enter": 48,
+        "equal": 0
+      },
+      "observe": {
+        "ff_observe_bank": 16,
+        "ff_fill_progress": 0
+      },
+      "isp": {
+        "cisp_stop": 0,
+        "cisp_begin": 160,
+        "current": 0,
+        "same": 0,
+        "compare_held": 64,
+        "cisp_finish": 112
+      },
+      "colour": {
+        "ffc_stop": 32,
+        "ffc_open": 32,
+        "bound": 0,
+        "ffc_publish": 16,
+        "ffc_override": 32,
+        "leased": 0,
+        "ffc_begin": 64,
+        "drain": 80,
+        "worthwhile": 0,
+        "ffc_finish": 208
+      },
+      "budget": {
+        "ffb_stop": 32,
+        "ffb_open": 48,
+        "ffb_publish": 48,
+        "ffb_override": 32,
+        "ffb_begin": 48,
+        "same_cancel": 0,
+        "ffb_publish_checked": 48,
+        "unchanged": 32,
+        "ffb_finish": 48,
+        "contain": 32,
+        "quiet": 0
+      },
+      "sink": {
+        "csink_stop": 0,
+        "csink_open": 64,
+        "control": 0,
+        "csink_tick": 0,
+        "csink_request": 48,
+        "csink_event": 80,
+        "identity": 0,
+        "csink_completion": 48,
+        "csink_read": 64,
+        "csink_approve": 48,
+        "csink_cancel": 32
+      }
+    }
+  },
+  "reviewed_sources_sha256": {
+    "tools/sd_lut/runtime/sync_core.c": "16b540e281e6be8c56401f94cfa5d2d8fa1a08d0910f2974f25482b1ad5c188c",
+    "tools/sd_lut/runtime/sync_worker.c": "0fc51b2715743b834f97dadc8c3b9380522976707aa80bf8a1ae720454e9eec4",
+    "tools/sd_lut/runtime/sync_factory.c": "556c21d58a695eb4667e65da51fd5e9fdbc20a492c0ead8532b75dca4b7e9ecd",
+    "tools/sd_lut/runtime/sd260_compact.c": "492cd814925f432601d7da0ecea937cde1356924625f13ad69107eb09927dc15",
+    "tools/sd_lut/runtime/sd260_guard.h": "58843b70d34f57e2e1e7118398b7f70c83bc69b625b0934e73b41b3ff8f8b4c5",
+    "tools/sd_lut/runtime/continuity_sdk.py": "589437c7840cfaebc841c26c06458e21a22b8d0f34bdace567a6a9b2e06d974b",
+    "tools/sd_lut/runtime/firstframe_stream.py": "0299d5b634296280befef79fa5c7329b753371c6e07a06d32a2b62c901b4af2a",
+    "tools/native_recipe/colour_handoff.h": "350d4b77b5ecb5d1e5d432ba05484a61d8098c068d69724c0d929b109f28fec9",
+    "tools/native_recipe/colour_handoff.c": "3a729dbe4c9996b66b2f6a6cf2df78519d108269b3f28721bb03506299cdf603",
+    "tools/native_recipe/continuity_isp.h": "6ed9a89e5d88b2f604205684eccef5e869b98c59f5c0c4a4018fdcb893c4c45d",
+    "tools/native_recipe/continuity_isp.c": "a9fcb72a25df831b3713ecc4196fc58ea142e4843d7b0a734adedfadfe961f40",
+    "tools/native_recipe/continuity_sink.h": "220cb94001684c2703c2b3a26cd082505e008d0551a56f85b43945f36d191801",
+    "tools/native_recipe/continuity_sink.c": "abd7368998398d695cd992f766d5fac50ccbd51456407ea6c6f5bed8312bb8cb",
+    "tools/native_recipe/firstframe_budget.h": "90f1236b90cab6a928864df3940d25493403c98b48649fb04b0c2ef2bd5f7834",
+    "tools/native_recipe/firstframe_budget.c": "19d4ddc75153d76ad4885f35284f7e6dedba386ea69120fc19aa2afadb20a0af",
+    "tools/native_recipe/firstframe_colour.h": "b087833c2dcc51b637e64f5ea2a78d827ce1471b9cea785de74e3d65e7f8ae1b",
+    "tools/native_recipe/firstframe_colour.c": "edb2281156cd2e22630cf2452420fe3425c0196ae3aac24a7c26f673f7e24884",
+    "tools/native_recipe/firstframe_notify.h": "2415830daeb4fb8dd0a1fee595ececb1a0c18484cd82a2ca03e62a4583f70ab6",
+    "tools/native_recipe/firstframe_notify.c": "1d677cf9f9982d363d43ec6506cbbbfb51158e21944eb7cc223bb6305cdbcb65",
+    "tools/native_recipe/firstframe_post.h": "636dfce4b14e4eff69dc4e59595dffc25ca9925272daba2ca30fedb197509f2e",
+    "tools/native_recipe/firstframe_post.c": "0109a711f1b01514b3ab3bc541d73807fa5f89ff9cf5041325d5282af84d7b5d",
+    "tools/native_recipe/firstframe_progress.h": "3d7e1ef18347e2ec8cf35053bb345d19e9fc1945a16cf021135df4440c14c739",
+    "tools/native_recipe/firstframe_progress.c": "36066205291e00f9985fda406edcda96ae162e7b1b398f03ab7b9a4465777629",
+    "tools/native_recipe/colour_receipt.h": "07d8b598b249256c864f7492868c285d16e61c3922dcd70f5cd3d200cec02958",
+    "tests/sd260_firstframe_colour.c": "644e6e3af8dd163f009d3b8730fd73360b92f64d09d1435e8b78d9847ab3c8c8"
+  },
+  "firmware_linked": false,
+  "platform_memory_verified": false,
+  "hardware_accepted": false
+}

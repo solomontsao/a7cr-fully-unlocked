@@ -1,0 +1,1282 @@
+{
+  "limits": {
+    "camera_io": false,
+    "complete_video_coverage": false,
+    "confirmed_270_cause": false,
+    "diagnostic_only": true,
+    "firmware_ready": false,
+    "isp_completion": false,
+    "isp_reset": false,
+    "recovered": false,
+    "verified_ipc": false
+  },
+  "records": {
+    "253": {
+      "runs": {
+        "call-observer": {
+          "input": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+          "samples": 201,
+          "stop": "read-limit",
+          "trace": "a60c53b08e45e3a3c8b1c72ff3befda0a093ba5ac3027a35c114c4137f325c8a"
+        },
+        "extended": {
+          "input": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+          "samples": 201,
+          "stop": "read-limit",
+          "trace": "d4edf4413eedc801b61a514749b15ef0c89ae217ba01c2b818ff8c7acc7ca5f4"
+        },
+        "first-limit": {
+          "input": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+          "samples": 201,
+          "stop": "read-limit",
+          "trace": "572586105ba5e81238302d88ac4dbfef27f358535b92ad2dec18b18b9a5b99ae"
+        }
+      },
+      "series": {
+        "output": [
+          {
+            "bytes": 1620,
+            "gate": [
+              0,
+              1,
+              0
+            ],
+            "positions": 405,
+            "segment_words": [
+              75,
+              60,
+              60,
+              48,
+              50,
+              40,
+              40,
+              32
+            ],
+            "sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+            "tick": 9,
+            "words": 405
+          },
+          {
+            "bytes": 1620,
+            "gate": [
+              0,
+              1,
+              0
+            ],
+            "positions": 405,
+            "segment_words": [
+              75,
+              60,
+              60,
+              48,
+              50,
+              40,
+              40,
+              32
+            ],
+            "sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+            "tick": 10,
+            "words": 405
+          }
+        ],
+        "queue": {
+          "admissions": [
+            [
+              9,
+              0,
+              1
+            ],
+            [
+              9,
+              1,
+              2
+            ],
+            [
+              10,
+              0,
+              1
+            ]
+          ],
+          "distinct_nodes": 3,
+          "main_results": [
+            0,
+            0
+          ],
+          "pool_free": 29,
+          "post_depth": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "remaining": 0,
+          "returned": [
+            1,
+            2,
+            3
+          ],
+          "transfer_calls": 2
+        }
+      },
+      "taps": {
+        "main": [
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      }
+    },
+    "270": {
+      "runs": {
+        "extended": {
+          "input": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "samples": 201,
+          "stop": "unmapped-write",
+          "trace": "8a0af26e45e02a053afa7689f2bfd6a7ed320db3db235e6bc6f967b995bae97a"
+        },
+        "first-limit": {
+          "input": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+          "samples": 201,
+          "stop": "read-limit",
+          "trace": "8d1de3bbc4045c8f59f80b2f2fa0cfd47ddd877904aa9f41853a088dc1b12256"
+        }
+      },
+      "series": {
+        "output": [],
+        "queue": {
+          "admissions": [
+            [
+              13,
+              0,
+              1
+            ],
+            [
+              13,
+              1,
+              2
+            ],
+            [
+              15,
+              0,
+              3
+            ],
+            [
+              15,
+              1,
+              4
+            ],
+            [
+              17,
+              0,
+              5
+            ],
+            [
+              17,
+              1,
+              6
+            ],
+            [
+              19,
+              0,
+              7
+            ],
+            [
+              19,
+              1,
+              8
+            ]
+          ],
+          "distinct_nodes": 8,
+          "main_results": [],
+          "pool_free": 23,
+          "post_depth": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "remaining": 8,
+          "returned": [],
+          "transfer_calls": 0
+        }
+      },
+      "taps": null
+    },
+    "activation": {
+      "runs": {
+        "call-observer": {
+          "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+          "samples": 201,
+          "stop": "unmapped-write",
+          "trace": "f2fd5d6051ee3b7a861c9e894bedae906a080bddcd97549910d4ac6c0bd429fb"
+        },
+        "extended": {
+          "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+          "samples": 201,
+          "stop": "unmapped-write",
+          "trace": "c9d722bc41eb66836ffecd615563dc7bb96556ee63814245f757bd1c2776a903"
+        },
+        "first-limit": {
+          "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+          "samples": 201,
+          "stop": "read-limit",
+          "trace": "88909fd17b8a25b4ff864e0d5a95c3309fc2a5600d9cd7c7672fc1488ff6364e"
+        }
+      },
+      "series": {
+        "output": [],
+        "queue": {
+          "admissions": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              14,
+              1,
+              2
+            ],
+            [
+              16,
+              0,
+              1
+            ],
+            [
+              16,
+              1,
+              2
+            ],
+            [
+              19,
+              0,
+              3
+            ],
+            [
+              19,
+              1,
+              4
+            ],
+            [
+              21,
+              0,
+              5
+            ],
+            [
+              21,
+              1,
+              6
+            ]
+          ],
+          "distinct_nodes": 6,
+          "main_results": [
+            1
+          ],
+          "pool_free": 25,
+          "post_depth": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              15,
+              2
+            ]
+          ],
+          "remaining": 6,
+          "returned": [
+            1,
+            2
+          ],
+          "transfer_calls": 0
+        },
+        "schedule": {
+          "banks": [
+            [
+              9,
+              1,
+              1,
+              1,
+              4,
+              1,
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918"
+            ],
+            [
+              11,
+              2,
+              0,
+              0,
+              4,
+              1,
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918"
+            ],
+            [
+              13,
+              3,
+              1,
+              1,
+              4,
+              1,
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918"
+            ],
+            [
+              15,
+              4,
+              0,
+              0,
+              4,
+              1,
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918"
+            ]
+          ],
+          "checkpoint": [
+            [
+              "post",
+              2,
+              30,
+              8,
+              4
+            ],
+            [
+              "callback-done",
+              0,
+              32,
+              8,
+              4
+            ],
+            [
+              "exit",
+              0,
+              32,
+              0,
+              4
+            ]
+          ],
+          "offers": [
+            [
+              14,
+              78,
+              8,
+              4,
+              3,
+              1
+            ],
+            [
+              16,
+              80,
+              9,
+              5,
+              4,
+              2
+            ],
+            [
+              19,
+              83,
+              10,
+              7,
+              4,
+              3
+            ],
+            [
+              21,
+              85,
+              11,
+              8,
+              4,
+              1
+            ]
+          ],
+          "windows": [
+            [
+              14,
+              4,
+              4,
+              78,
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              3,
+              0,
+              0
+            ],
+            [
+              15,
+              4,
+              0,
+              78,
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              16,
+              5,
+              5,
+              80,
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                1
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              17,
+              6,
+              6,
+              80,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              18,
+              6,
+              0,
+              80,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              19,
+              7,
+              7,
+              83,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              20,
+              7,
+              0,
+              83,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              21,
+              8,
+              8,
+              85,
+              [
+                3,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              4,
+              2064,
+              0
+            ]
+          ]
+        }
+      },
+      "taps": {
+        "main": [
+          [
+            15,
+            null
+          ]
+        ],
+        "preparation": [
+          {
+            "cumulative": [
+              1,
+              2
+            ],
+            "outside": true,
+            "pool_frames": 490,
+            "published": 3,
+            "readers": [
+              0,
+              1,
+              0
+            ],
+            "results": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "tick": 14
+          },
+          {
+            "cumulative": [
+              2,
+              3
+            ],
+            "outside": true,
+            "pool_frames": 490,
+            "published": 4,
+            "readers": [
+              0,
+              1,
+              0
+            ],
+            "results": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "tick": 16
+          },
+          {
+            "cumulative": [
+              3,
+              4
+            ],
+            "outside": true,
+            "pool_frames": 490,
+            "published": 4,
+            "readers": [
+              0,
+              1,
+              0
+            ],
+            "results": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "tick": 19
+          }
+        ]
+      }
+    },
+    "native-reset": {
+      "runs": {
+        "call-observer": {
+          "input": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+          "samples": 201,
+          "stop": "unmapped-write",
+          "trace": "cca08fa255f6851a4e745c112047fa65ba9dd642a2b9687c0645d635d721e425"
+        },
+        "extended": {
+          "input": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+          "samples": 201,
+          "stop": "unmapped-write",
+          "trace": "73ede5d50beed08a990a0f242e8488bcfb2cc268c596ab791a13d8ad3a9d650a"
+        },
+        "first-limit": {
+          "input": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+          "samples": 201,
+          "stop": "read-limit",
+          "trace": "75599d5858fff3a6c3026a008bd2335335b0ceac71eb03e41dd2bc48927070ce"
+        }
+      },
+      "series": {
+        "output": [],
+        "queue": {
+          "admissions": [
+            [
+              14,
+              0,
+              1
+            ],
+            [
+              14,
+              1,
+              2
+            ],
+            [
+              16,
+              0,
+              1
+            ],
+            [
+              16,
+              1,
+              2
+            ],
+            [
+              19,
+              0,
+              3
+            ],
+            [
+              19,
+              1,
+              4
+            ],
+            [
+              21,
+              0,
+              5
+            ],
+            [
+              21,
+              1,
+              6
+            ]
+          ],
+          "distinct_nodes": 6,
+          "main_results": [
+            1
+          ],
+          "pool_free": 25,
+          "post_depth": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              15,
+              2
+            ]
+          ],
+          "remaining": 6,
+          "returned": [
+            1,
+            2
+          ],
+          "transfer_calls": 0
+        },
+        "schedule": {
+          "banks": [
+            [
+              9,
+              1,
+              1,
+              1,
+              2,
+              0,
+              [
+                6,
+                6,
+                0,
+                6,
+                6
+              ],
+              null
+            ],
+            [
+              11,
+              2,
+              0,
+              0,
+              2,
+              0,
+              [
+                6,
+                6,
+                0,
+                6,
+                6
+              ],
+              null
+            ],
+            [
+              13,
+              3,
+              1,
+              1,
+              2,
+              0,
+              [
+                6,
+                6,
+                0,
+                6,
+                6
+              ],
+              null
+            ],
+            [
+              15,
+              4,
+              0,
+              0,
+              2,
+              0,
+              [
+                6,
+                6,
+                0,
+                6,
+                6
+              ],
+              null
+            ]
+          ],
+          "checkpoint": [
+            [
+              "post",
+              2,
+              30,
+              8,
+              4
+            ],
+            [
+              "callback-done",
+              0,
+              32,
+              8,
+              4
+            ],
+            [
+              "exit",
+              0,
+              32,
+              0,
+              4
+            ]
+          ],
+          "offers": [
+            [
+              14,
+              78,
+              8,
+              4,
+              3,
+              1
+            ],
+            [
+              16,
+              80,
+              9,
+              5,
+              4,
+              2
+            ],
+            [
+              19,
+              83,
+              10,
+              7,
+              4,
+              3
+            ],
+            [
+              21,
+              85,
+              11,
+              8,
+              4,
+              1
+            ]
+          ],
+          "windows": [
+            [
+              14,
+              4,
+              4,
+              78,
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                6,
+                0,
+                6,
+                6
+              ],
+              3,
+              0,
+              0
+            ],
+            [
+              15,
+              4,
+              0,
+              78,
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                6,
+                0,
+                6,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              16,
+              5,
+              5,
+              80,
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              17,
+              6,
+              6,
+              80,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              18,
+              6,
+              0,
+              80,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              19,
+              7,
+              7,
+              83,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              20,
+              7,
+              0,
+              83,
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                6,
+                0,
+                0,
+                6
+              ],
+              4,
+              0,
+              0
+            ],
+            [
+              21,
+              8,
+              8,
+              85,
+              [
+                3,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              4,
+              2064,
+              0
+            ]
+          ]
+        }
+      },
+      "taps": {
+        "main": [
+          [
+            15,
+            null
+          ]
+        ],
+        "preparation": [
+          {
+            "cumulative": [
+              1,
+              2
+            ],
+            "outside": true,
+            "pool_frames": 490,
+            "published": 3,
+            "readers": [
+              0,
+              1,
+              0
+            ],
+            "results": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "tick": 14
+          },
+          {
+            "cumulative": [
+              2,
+              3
+            ],
+            "outside": true,
+            "pool_frames": 490,
+            "published": 4,
+            "readers": [
+              0,
+              1,
+              0
+            ],
+            "results": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "tick": 16
+          },
+          {
+            "cumulative": [
+              3,
+              4
+            ],
+            "outside": true,
+            "pool_frames": 490,
+            "published": 4,
+            "readers": [
+              0,
+              1,
+              0
+            ],
+            "results": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "tick": 19
+          }
+        ]
+      }
+    }
+  },
+  "schema": "sd260-video-batches/1"
+}

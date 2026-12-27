@@ -1,0 +1,996 @@
+{
+  "limits": {
+    "camera_io": false,
+    "complete_video_coverage": false,
+    "confirmed_270_cause": false,
+    "diagnostic_only": true,
+    "firmware_ready": false,
+    "isp_completion": false,
+    "isp_reset": false,
+    "real_producer_identified": false,
+    "recovered": false,
+    "verified_binding": false,
+    "verified_ipc": false
+  },
+  "runs": {
+    "clear": {
+      "flags": {
+        "scans": [
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 14
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 16
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 19
+          }
+        ],
+        "transition": {
+          "between": 23,
+          "callback_accesses": 1,
+          "next_change": [
+            19,
+            0
+          ],
+          "read": 1,
+          "read_tick": 15,
+          "same_marker": [
+            1,
+            1,
+            1
+          ],
+          "step": [
+            0,
+            1
+          ],
+          "write_tick": 14
+        }
+      },
+      "gamma": [
+        {
+          "acquire": 1,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            1,
+            6
+          ],
+          "dirty_returns": 2,
+          "inner": 1,
+          "serial": 4,
+          "source_copy": [],
+          "tick": 14,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 5,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 16,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0000",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 6,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 17,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0000",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 7,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 19,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "input": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "role": "native-reset",
+      "source": [],
+      "stop": "unmapped-write",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "trace": "4b47bafe5ecc80c4b035108be92fd383d139a18cfe8cb030e08356437b4ba746"
+    },
+    "custom": {
+      "flags": {
+        "scans": [
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 14
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 16
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 19
+          }
+        ],
+        "transition": {
+          "between": 23,
+          "callback_accesses": 1,
+          "next_change": [
+            19,
+            0
+          ],
+          "read": 1,
+          "read_tick": 15,
+          "same_marker": [
+            1,
+            1,
+            1
+          ],
+          "step": [
+            0,
+            1
+          ],
+          "write_tick": 14
+        }
+      },
+      "gamma": [
+        {
+          "acquire": 1,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            1,
+            1
+          ],
+          "dirty_returns": 2,
+          "inner": 1,
+          "serial": 4,
+          "source_copy": [],
+          "tick": 14,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 5,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 16,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0000",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 6,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 17,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0000",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 7,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 19,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "role": "activation",
+      "source": [],
+      "stop": "unmapped-write",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "trace": "21cbcbcae136c72716be9b6da65e821ab6ad32cc351a24f7ea887f32c64ac591"
+    },
+    "original": {
+      "flags": {
+        "scans": [
+          {
+            "count": 73,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 9
+          },
+          {
+            "count": 73,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 10
+          }
+        ]
+      },
+      "input": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "role": "253",
+      "source": [],
+      "stop": "read-limit",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "trace": "6370603c62e3fa5a35385314310dec8719457a39cceced69e3df68b788d7482c"
+    },
+    "upstream": {
+      "flags": {
+        "scans": [
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 14
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 16
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 19
+          }
+        ],
+        "transition": {
+          "between": 23,
+          "callback_accesses": 1,
+          "next_change": [
+            19,
+            0
+          ],
+          "read": 1,
+          "read_tick": 15,
+          "same_marker": [
+            1,
+            1,
+            1
+          ],
+          "step": [
+            0,
+            1
+          ],
+          "write_tick": 14
+        }
+      },
+      "gamma": [
+        {
+          "acquire": 1,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            1,
+            1
+          ],
+          "dirty_returns": 2,
+          "inner": 1,
+          "serial": 4,
+          "source_copy": [],
+          "tick": 14,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 5,
+          "source_copy": [
+            0,
+            1
+          ],
+          "tick": 16,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 6,
+          "source_copy": [
+            0,
+            1
+          ],
+          "tick": 17,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 7,
+          "source_copy": [
+            0,
+            1
+          ],
+          "tick": 19,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "role": "activation",
+      "source": [
+        [
+          15,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "stop": "unmapped-write",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "trace": "b11fa227ff03c020d19f6340b63bf9f22ab6b0a8b6a8e224c53c3c9457428d27"
+    },
+    "upstream-clear": {
+      "flags": {
+        "scans": [
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 14
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 16
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 19
+          }
+        ],
+        "transition": {
+          "between": 23,
+          "callback_accesses": 1,
+          "next_change": [
+            19,
+            0
+          ],
+          "read": 1,
+          "read_tick": 15,
+          "same_marker": [
+            1,
+            1,
+            1
+          ],
+          "step": [
+            0,
+            1
+          ],
+          "write_tick": 14
+        }
+      },
+      "gamma": [
+        {
+          "acquire": 1,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            1,
+            6
+          ],
+          "dirty_returns": 2,
+          "inner": 1,
+          "serial": 4,
+          "source_copy": [],
+          "tick": 14,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 5,
+          "source_copy": [
+            0,
+            1
+          ],
+          "tick": 16,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 6,
+          "source_copy": [
+            0,
+            1
+          ],
+          "tick": 17,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 7,
+          "source_copy": [
+            0,
+            1
+          ],
+          "tick": 19,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "input": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "role": "native-reset",
+      "source": [
+        [
+          15,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "stop": "unmapped-write",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "trace": "61a32e116b8f898eb280a92fc6d1e08b0e9bbdf6367b7142d6c73538411afb0d"
+    },
+    "upstream-later": {
+      "flags": {
+        "scans": [
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 14
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 16
+          },
+          {
+            "count": 75,
+            "initial": 0,
+            "scan_sha256": "8070a9096718d73219757e92c9e8975284a0767fe295f5b1886a133dff8412b5",
+            "tick": 19
+          }
+        ],
+        "transition": {
+          "between": 23,
+          "callback_accesses": 1,
+          "next_change": [
+            19,
+            0
+          ],
+          "read": 1,
+          "read_tick": 15,
+          "same_marker": [
+            1,
+            1,
+            1
+          ],
+          "step": [
+            0,
+            1
+          ],
+          "write_tick": 14
+        }
+      },
+      "gamma": [
+        {
+          "acquire": 1,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            1,
+            1
+          ],
+          "dirty_returns": 2,
+          "inner": 1,
+          "serial": 4,
+          "source_copy": [],
+          "tick": 14,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 5,
+          "source_copy": [
+            0,
+            0
+          ],
+          "tick": 16,
+          "work": [
+            [
+              4,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0000",
+            "0101"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 6,
+          "source_copy": [
+            1,
+            1
+          ],
+          "tick": 17,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0101",
+            "0101"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 7,
+          "source_copy": [
+            1,
+            1
+          ],
+          "tick": 19,
+          "work": [
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "role": "activation",
+      "source": [
+        [
+          17,
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "stop": "unmapped-write",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "trace": "57a9b77c1ab31eabf401e7974c7a115c5ba606bc417bcb4372f1d81e461125c7"
+    },
+    "work-copy": {
+      "gamma": [
+        {
+          "acquire": 1,
+          "begin_then_dirty": [
+            "0001",
+            "0001"
+          ],
+          "capture": [
+            1,
+            1
+          ],
+          "dirty_returns": 2,
+          "inner": 1,
+          "serial": 4,
+          "tick": 14
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0001",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 5,
+          "tick": 16
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0101",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 6,
+          "tick": 17
+        },
+        {
+          "acquire": 0,
+          "begin_then_dirty": [
+            "0201",
+            "0000"
+          ],
+          "capture": [
+            0,
+            0
+          ],
+          "dirty_returns": 1,
+          "inner": 0,
+          "serial": 7,
+          "tick": 19
+        }
+      ],
+      "input": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "role": "activation",
+      "source": [],
+      "stop": "unmapped-write",
+      "supplied": [
+        [
+          7,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          17,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          19,
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "trace": "3a3b52e6a1ee7a2adac41f7ecc191a18eba28d044d3444114d8edd2d4258a35b"
+    }
+  },
+  "schema": "sd260-colour-inputs/1"
+}

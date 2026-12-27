@@ -1,0 +1,1666 @@
+{
+  "bounds": {
+    "all_async_paths": false,
+    "camera_io": false,
+    "confirmed_270_cause": false,
+    "firmware_ready": false,
+    "hardware_result": false,
+    "isp_latch": false,
+    "isp_reset": false
+  },
+  "format": [
+    8,
+    2
+  ],
+  "records": {
+    "echo/253": {
+      "clock": null,
+      "control_samples": 26,
+      "cores": [
+        26105162,
+        17582156,
+        18552218,
+        10154260
+      ],
+      "end": "poll-limit",
+      "input_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "last_video_tick": 9,
+      "output": {
+        "auxiliary_transfers": 0,
+        "channel": 3,
+        "gate": [
+          0,
+          1,
+          0
+        ],
+        "isp_receipt": false,
+        "payload_bytes": 1620,
+        "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "primary_transfers": 1,
+        "segments": [
+          75,
+          60,
+          60,
+          48,
+          50,
+          40,
+          40,
+          32
+        ],
+        "tick": 9,
+        "unique_positions": 405,
+        "words": 405
+      },
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 0,
+        "handler_returns": 2,
+        "node_returns": 2,
+        "offer_tick": 9,
+        "primary_transfers": 1,
+        "release_tick": 9,
+        "secondary_transfers": 0,
+        "unrelated_frees": 1,
+        "unrelated_wrappers": 1,
+        "walk_tick": 9
+      },
+      "pending_hardware": true,
+      "pulses": 10,
+      "second_offer": 9,
+      "sha256": "d0e170efc2197afbd3493e930da383c87dc220afed23e6ab8888cf4c9fd0292d",
+      "streams": [
+        "8c8b2a5b63b3f50adb22febd406daf5dec82303af7b1d1601b8cf9f1c01cd234",
+        "bf46f941c5a274ff6eedbe6948b96c5d2f350679921e509172daa3e61732e77c",
+        "6d01719bb91fae9d1b6cf57e1df986e1e46c92d3919bec2fcf8b4a2f69cdbd7a",
+        "fbc86aabaca5cef4a91934b286ce30a8b4750ef19b8e06ccbe4437278b672148"
+      ],
+      "windows": []
+    },
+    "echo/270": {
+      "clock": null,
+      "control_samples": 26,
+      "cores": [
+        27702270,
+        19779187,
+        23752162,
+        9694771
+      ],
+      "end": "poll-limit",
+      "input_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "last_video_tick": 13,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 13,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 14,
+      "second_offer": 13,
+      "sha256": "a58333211938b3fe2b82541de812d1e5b689be1cf9ff9f2512699aef5eaf1b69",
+      "streams": [
+        "34876789b242d92987113724ed9ba60cf07d6dc4b8fdb4ec13f3a67d02e8c6ed",
+        "f3e6bc0338065c8c00d5f29596071a646cad0b1d2a26771dc9d7fdbca5e66229",
+        "d3ad692dbb119dabaa3b24da56d7d9acf454126641dc0eac3484e8960c3d929f",
+        "3ac2a6707e7e418ef10fd89456afb95e5fffc377490664c4860178271fea73df"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 13,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    "echo/activation": {
+      "clock": null,
+      "control_samples": 26,
+      "cores": [
+        28541869,
+        21220384,
+        24720015,
+        9955128
+      ],
+      "end": "poll-limit",
+      "input_sha256": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 15,
+      "second_offer": 14,
+      "sha256": "6e077d9cd7e8039616c789ea9c12521ed858424c4962de18fdf7fe5f8fa97d82",
+      "streams": [
+        "7466672d849757b3a8bbd885a2c552b43bad0330d701c3aa7cdd2b0e478dabde",
+        "e7e890d66eee67815e24feea83b4dbc0e2b22825890908d9b7cb5c0269c0aece",
+        "0fac29f7875b9be15d3b8e5ec8aac992afb16f1ee6ffe6f9a652966a27da6a8f",
+        "e7e17178fd3e54d0c1a956ee3bafc2941df1f9f50af118e3539229d3c446a026"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "echo/native-reset": {
+      "clock": null,
+      "control_samples": 26,
+      "cores": [
+        28532023,
+        21236599,
+        24698091,
+        9948678
+      ],
+      "end": "poll-limit",
+      "input_sha256": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 15,
+      "second_offer": 14,
+      "sha256": "bc659177a28d8ffa4b8e82625797577be0efeb1faf1abac68585af389985b7c4",
+      "streams": [
+        "60e8394c1452e4ebe37bbe972325be3000cae408b026a10206000f07912202d5",
+        "15a909e3bb57482facbbaccff89f4dfa7f61e01649f3877a4033582f9b3ed071",
+        "0464d7b19534fdfafb17fcfce091575d156e2a35292f65d8b1405f8ad2b572bf",
+        "25a2765ef085ef973ec314d31420a466950d8a974b5e2b34a92ba810c1a2dbd9"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "held/253": {
+      "clock": {
+        "end": 13,
+        "end_depth": 0,
+        "instructions": [
+          1830644,
+          2654650,
+          0,
+          94051
+        ],
+        "start": 9,
+        "start_depth": 0,
+        "subsequent_events": 17
+      },
+      "control_samples": 97,
+      "cores": [
+        27935806,
+        20236806,
+        18520847,
+        10248311
+      ],
+      "end": "four-ticks",
+      "input_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "last_video_tick": 12,
+      "output": {
+        "auxiliary_transfers": 0,
+        "channel": 3,
+        "gate": [
+          0,
+          1,
+          0
+        ],
+        "isp_receipt": false,
+        "payload_bytes": 1620,
+        "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "primary_transfers": 1,
+        "segments": [
+          75,
+          60,
+          60,
+          48,
+          50,
+          40,
+          40,
+          32
+        ],
+        "tick": 9,
+        "unique_positions": 405,
+        "words": 405
+      },
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 0,
+        "handler_returns": 2,
+        "node_returns": 2,
+        "offer_tick": 9,
+        "primary_transfers": 1,
+        "release_tick": 9,
+        "secondary_transfers": 0,
+        "unrelated_frees": 1,
+        "unrelated_wrappers": 1,
+        "walk_tick": 9
+      },
+      "pending_hardware": true,
+      "pulses": 14,
+      "second_offer": 9,
+      "sha256": "72b6eac4880078b76a296a0ea47300d205fea1cc5a0b2007cf2fb111cfb7bc7c",
+      "streams": [
+        "4eeec0b966dee04a0fb4b17976b1345109c8f8b5ca32cd04927287ce7b97285d",
+        "e9e22d2333022b6d0713b12f86dc486bddf21f6d0addefbaff0c2660acb848fd",
+        "7b2f277337ae99851ec05955ed4cd3b2f42527aeb09f7eb7d7f314296819761d",
+        "533238bf016f6ab24a83ccef4055fdd6f33ef45db63dfad4e924634aa9a14736"
+      ],
+      "windows": []
+    },
+    "held/270": {
+      "clock": {
+        "end": 17,
+        "end_depth": 2,
+        "instructions": [
+          1316943,
+          2523977,
+          0,
+          109103
+        ],
+        "start": 13,
+        "start_depth": 2,
+        "subsequent_events": 0
+      },
+      "control_samples": 97,
+      "cores": [
+        29019213,
+        22303164,
+        23720791,
+        9803874
+      ],
+      "end": "four-ticks",
+      "input_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "last_video_tick": 13,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 13,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 18,
+      "second_offer": 13,
+      "sha256": "1cc3793539bd6d253edf0997dac7a870708369bab55d0b12c97bdd2483904754",
+      "streams": [
+        "a7751f0e65e780fd65a544f5ed08ea13f8b85fdbcc8dae5c15b0e4395e0ed216",
+        "5c04c26897fb1adead434ca4be0f27c5b8f25d851a2115f267cf2e3d4cbeb481",
+        "38f14776f724d144794305e770dcf53309e60679569c540ffe2294f39c53d978",
+        "a284aa19277e513ffca1a97011761ffd27981d8b15e8196def771a1c70d22c6e"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 13,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 8,
+          "source_due": 1,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 9,
+          "source_due": 1,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 15,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 10,
+          "source_due": 1,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 16,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 10,
+          "source_due": 1,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 17,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    "held/activation": {
+      "clock": {
+        "end": 18,
+        "end_depth": 2,
+        "instructions": [
+          1256003,
+          2422648,
+          0,
+          94983
+        ],
+        "start": 14,
+        "start_depth": 2,
+        "subsequent_events": 0
+      },
+      "control_samples": 97,
+      "cores": [
+        29797872,
+        23643032,
+        24688644,
+        10050111
+      ],
+      "end": "four-ticks",
+      "input_sha256": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "job": {
+        "cleared": false,
+        "ordinal": 9,
+        "returned": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "same_core": true,
+        "same_task": true,
+        "serial_samples": 2,
+        "target_class": 3,
+        "trace_sha256": "c01f37aca595eb907692bbd75b7f98331a27d89b44547157cb546c66fdffa5c3"
+      },
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 19,
+      "second_offer": 14,
+      "sha256": "6d785ba7e3e0acbb23d68c991342693ef55d805f7891a9e8da3d53e1d0d0e326",
+      "streams": [
+        "f7b53a010a1492ae315eb6370be1b6c617626c7c6ce72893c94d9d7068eb1709",
+        "a500651781235853d710a9578207e710e7f156e420333ff90f69a950c22f6288",
+        "edc96ed8dbb089d97dddd67f01d2582d9ad38e5825034e4d40a218f985535f7a",
+        "398a66e1f86953227221c8ae02ecbeec7d7e4f764bdfeaf858249858fa12854a"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 8,
+          "source_due": 1,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 15,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 9,
+          "source_due": 1,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 16,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 10,
+          "source_due": 1,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 17,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 10,
+          "source_due": 1,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 18,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "held/native-reset": {
+      "clock": {
+        "end": 18,
+        "end_depth": 2,
+        "instructions": [
+          1249641,
+          2407075,
+          0,
+          94969
+        ],
+        "start": 14,
+        "start_depth": 2,
+        "subsequent_events": 0
+      },
+      "control_samples": 97,
+      "cores": [
+        29781664,
+        23643674,
+        24666720,
+        10043647
+      ],
+      "end": "four-ticks",
+      "input_sha256": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "job": {
+        "cleared": false,
+        "ordinal": 9,
+        "returned": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "same_core": true,
+        "same_task": true,
+        "serial_samples": 2,
+        "target_class": 3,
+        "trace_sha256": "9f28fb6a6910659715568b29564ce76949863a288eec11a14d436c89eb36cd4c"
+      },
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 19,
+      "second_offer": 14,
+      "sha256": "4f3f7b22520cfe50b60f5551ec759f5b32d99aaa0c12881a5ee0145853e7a0c5",
+      "streams": [
+        "6e1a9aea23b09f5a2e947cd17d6f2c5a2dd62a8fbc3ce5bf83884951dd243c9d",
+        "b584e14032b82b016037ec836f9492551cd848f2ea14765d457aec562b7556f2",
+        "4039dc4e558242f72ca941353e16edcf1fac03cec93b535763e08480f9feb250",
+        "60ad5b9b2f82654f9e61b1fd54cb946fe8bac0b6b85334733e92a39c9537ad2d"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 8,
+          "source_due": 1,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 15,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 9,
+          "source_due": 1,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 16,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 10,
+          "source_due": 1,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 17,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        },
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 10,
+          "source_due": 1,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 18,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "mask/253": {
+      "clock": null,
+      "control_samples": 17,
+      "cores": [
+        26105162,
+        17582156,
+        18520541,
+        10154260
+      ],
+      "end": "unmodeled-read",
+      "input_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "last_video_tick": 9,
+      "output": {
+        "auxiliary_transfers": 0,
+        "channel": 3,
+        "gate": [
+          0,
+          1,
+          0
+        ],
+        "isp_receipt": false,
+        "payload_bytes": 1620,
+        "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "primary_transfers": 1,
+        "segments": [
+          75,
+          60,
+          60,
+          48,
+          50,
+          40,
+          40,
+          32
+        ],
+        "tick": 9,
+        "unique_positions": 405,
+        "words": 405
+      },
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 0,
+        "handler_returns": 2,
+        "node_returns": 2,
+        "offer_tick": 9,
+        "primary_transfers": 1,
+        "release_tick": 9,
+        "secondary_transfers": 0,
+        "unrelated_frees": 1,
+        "unrelated_wrappers": 1,
+        "walk_tick": 9
+      },
+      "pending_hardware": true,
+      "pulses": 10,
+      "second_offer": 9,
+      "sha256": "d4d4b6f364eab68496ea8df88d8072361134744e6a85c93430cc86ca07b7d6b2",
+      "streams": [
+        "8c8b2a5b63b3f50adb22febd406daf5dec82303af7b1d1601b8cf9f1c01cd234",
+        "bf46f941c5a274ff6eedbe6948b96c5d2f350679921e509172daa3e61732e77c",
+        "d22ed316f1d0c966967f9ec1394977fd327f9168dac840926ab418da79953c40",
+        "fbc86aabaca5cef4a91934b286ce30a8b4750ef19b8e06ccbe4437278b672148"
+      ],
+      "windows": []
+    },
+    "mask/270": {
+      "clock": null,
+      "control_samples": 17,
+      "cores": [
+        27702270,
+        19779187,
+        23720485,
+        9694771
+      ],
+      "end": "unmodeled-read",
+      "input_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "last_video_tick": 13,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 13,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 14,
+      "second_offer": 13,
+      "sha256": "5088dd8ca2632591ad4a3bec1d676df0b7c414ac16878870b5aa0cffe813ffaf",
+      "streams": [
+        "34876789b242d92987113724ed9ba60cf07d6dc4b8fdb4ec13f3a67d02e8c6ed",
+        "f3e6bc0338065c8c00d5f29596071a646cad0b1d2a26771dc9d7fdbca5e66229",
+        "9abd2d99c9494e8632e7853f4eaf2bf9116398330fb48b5d0737d79ed78740f2",
+        "3ac2a6707e7e418ef10fd89456afb95e5fffc377490664c4860178271fea73df"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 13,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    "mask/activation": {
+      "clock": null,
+      "control_samples": 17,
+      "cores": [
+        28541869,
+        21220384,
+        24688338,
+        9955128
+      ],
+      "end": "unmodeled-read",
+      "input_sha256": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 15,
+      "second_offer": 14,
+      "sha256": "9e2cc8d5d57492708e2fd3f5c814d3394b9042b89d3199f896540a54e5eb40cd",
+      "streams": [
+        "7466672d849757b3a8bbd885a2c552b43bad0330d701c3aa7cdd2b0e478dabde",
+        "e7e890d66eee67815e24feea83b4dbc0e2b22825890908d9b7cb5c0269c0aece",
+        "4c84c10e469e4cc91cede0ce4dea3e3f7819932d02f4e6f6ac6a441c9dcfad79",
+        "e7e17178fd3e54d0c1a956ee3bafc2941df1f9f50af118e3539229d3c446a026"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "mask/native-reset": {
+      "clock": null,
+      "control_samples": 17,
+      "cores": [
+        28532023,
+        21236599,
+        24666414,
+        9948678
+      ],
+      "end": "unmodeled-read",
+      "input_sha256": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 15,
+      "second_offer": 14,
+      "sha256": "336e2684ccbda31d16b9998e08c3671b3ee21a428633b39d2dd8d48a444bc580",
+      "streams": [
+        "60e8394c1452e4ebe37bbe972325be3000cae408b026a10206000f07912202d5",
+        "15a909e3bb57482facbbaccff89f4dfa7f61e01649f3877a4033582f9b3ed071",
+        "5d40ab20f3d03d7bd3b8e8c2c9ef13b5ae91a6bad95a8a19c3b7c2aa3f69d88d",
+        "25a2765ef085ef973ec314d31420a466950d8a974b5e2b34a92ba810c1a2dbd9"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "timeout/253": {
+      "clock": null,
+      "control_reads": [
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        202004,
+        202004
+      ],
+      "control_samples": 18,
+      "cores": [
+        26271943,
+        17906091,
+        24421297,
+        10179873
+      ],
+      "end": "next-output",
+      "input_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "last_video_tick": 9,
+      "output": {
+        "auxiliary_transfers": 0,
+        "channel": 3,
+        "gate": [
+          0,
+          1,
+          0
+        ],
+        "isp_receipt": false,
+        "payload_bytes": 1620,
+        "payload_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "primary_transfers": 1,
+        "segments": [
+          75,
+          60,
+          60,
+          48,
+          50,
+          40,
+          40,
+          32
+        ],
+        "tick": 9,
+        "unique_positions": 405,
+        "words": 405
+      },
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 0,
+        "handler_returns": 2,
+        "node_returns": 2,
+        "offer_tick": 9,
+        "primary_transfers": 1,
+        "release_tick": 9,
+        "secondary_transfers": 0,
+        "unrelated_frees": 1,
+        "unrelated_wrappers": 1,
+        "walk_tick": 9
+      },
+      "pending_hardware": true,
+      "pulses": 10,
+      "second_offer": 9,
+      "sha256": "f429a1ac2a2d6afda47bf245fa6ffb83ef66713ef2fb652ff1483e16e4280c54",
+      "streams": [
+        "982af656606c232c4425126233ff44c112b43ad2e4af95fd7c336b24b40f52f1",
+        "cede720a6bb0ec8784df29e46b087e61f3d592a0538b7e406cd4b93f9cbc25c4",
+        "78a4773a330027e99214c14f9676f0743f2bde9b39178fecc19f024a0f20e235",
+        "aaf4a22fb9c2b1a74b8973bc1ff9d004b4115865767d045b74b04a6440c14242"
+      ],
+      "windows": []
+    },
+    "timeout/270": {
+      "clock": null,
+      "control_reads": [
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        202004,
+        202004
+      ],
+      "control_samples": 18,
+      "cores": [
+        27881132,
+        20105222,
+        29621297,
+        9720388
+      ],
+      "end": "next-output",
+      "input_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "last_video_tick": 13,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 13,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 14,
+      "second_offer": 13,
+      "sha256": "fcd958a35a63e5cc2881fd07ee2cdc5e422466f6c51ebeeffba4c221934fd677",
+      "streams": [
+        "0541af71cf35e2247ea41e6775e633d71f2a7a776c65fd1cc2fe8060ee471530",
+        "e65ba6af8aaff469f1c923250f1fe010e38ee6f41aa58a4d7fa584e73fae1759",
+        "653cc42c770be8e5d73d6c30b6e4a360805a9b0be2dd4f52c9e5a3429dcec971",
+        "39b2204dc28a42578d6262d4779eabfe569086b27fe9b529882943da89a2b736"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 49,
+          "inside": 0,
+          "lease": 7,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 49,
+          "pending": 0,
+          "phase": 4,
+          "published": 0,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "submitted": 9,
+          "tick": 13,
+          "timer_held": true,
+          "timer_lease": 7,
+          "work": 4,
+          "worker_state": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    "timeout/activation": {
+      "clock": null,
+      "control_reads": [
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        202004,
+        202004
+      ],
+      "control_samples": 18,
+      "cores": [
+        28710076,
+        21543974,
+        30587817,
+        10010937
+      ],
+      "end": "next-output",
+      "input_sha256": "52a68dae017adc5508e7dddc6d7be6983953042489b4185d33f95e198b06bfc9",
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 15,
+      "second_offer": 14,
+      "sha256": "ed7d7ef0941647269ebd7aec51d6c5c0605cfd65537bcce29589c52ad8c6b352",
+      "streams": [
+        "baf3f8a6cbb2b6b2d614d4335b0d54919ba29ddbd012c2188d9ea5c4ccd989a2",
+        "d52d47d55418a564c823335e4ec557aace39993a19baf432f0b68df89fb47502",
+        "5ff6026461e74b25c52c554bd701d9625da053331913701dcef6986780f66266",
+        "988a48e20012eeee03227428018907830d2b1c0e1b3fbc09d9df41eeee98dcb1"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    "timeout/native-reset": {
+      "clock": null,
+      "control_reads": [
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        50003,
+        202004,
+        202004
+      ],
+      "control_samples": 18,
+      "cores": [
+        28695355,
+        21544179,
+        30564765,
+        10004494
+      ],
+      "end": "next-output",
+      "input_sha256": "ecf416580e9a6dbc6011b1b34bdc3f71d47e7735f6a100813040091effed1ef8",
+      "last_video_tick": 14,
+      "output": null,
+      "pair": {
+        "failed_compares": 0,
+        "final_depth": 2,
+        "handler_returns": 0,
+        "node_returns": 0,
+        "offer_tick": 14,
+        "primary_transfers": 0,
+        "release_tick": null,
+        "secondary_transfers": 0,
+        "unrelated_frees": 3,
+        "unrelated_wrappers": 3,
+        "walk_tick": null
+      },
+      "pending_hardware": true,
+      "pulses": 15,
+      "second_offer": 14,
+      "sha256": "1fe1f1576def6756daa99e50633f3da831becaddfa45e67b3fa2030b4623903e",
+      "streams": [
+        "f891bfb1ba3dcaa528673e5cd33939ab0844601793e2c79584a14c2d4f2234a1",
+        "93e9b00d3607467bf06e0518515607bbf19e995fa1774bcbabe1381499950427",
+        "081259b3c60ea309d9d7612c577e9b4f61f1a2cbc07561cdb3e3042782da6b7b",
+        "1d28ef63e4a46da6f99c8f79cc7c4e25cc33b9bfb9eba632c37246e033d42ace"
+      ],
+      "windows": [
+        {
+          "armed": 0,
+          "expiry": 56,
+          "inside": 0,
+          "lease": 8,
+          "ninth_target": 3,
+          "other_aux": 0,
+          "parent_returns": 56,
+          "pending": 0,
+          "phase": 4,
+          "published": 3,
+          "running": 256,
+          "serial": 4,
+          "source_committed": 0,
+          "source_denied": 7,
+          "source_due": 0,
+          "stage": [
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "submitted": 9,
+          "tick": 14,
+          "timer_held": true,
+          "timer_lease": 8,
+          "work": 4,
+          "worker_state": [
+            4,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "schema": "firstframe-scheduling/1"
+}

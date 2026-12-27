@@ -1,0 +1,47 @@
+{
+  "arch": "arm64",
+  "camera_io": false,
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "extra_text": 1612,
+  "firmware_size_measured": false,
+  "flags": [
+    "-std=c11",
+    "-Os",
+    "-DHANDOFF_AP=1",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fstack-usage"
+  ],
+  "poll": {
+    "__text": 1288,
+    "__unwind_info": 96
+  },
+  "poll_with_scheduler": {
+    "__text": 2900,
+    "__thread_bss": 8,
+    "__thread_vars": 24,
+    "__unwind_info": 136
+  },
+  "real_sdk_bound": false,
+  "scope": "macOS-desktop-cc",
+  "source_sha256": {
+    "colour_handoff.h": "350d4b77b5ecb5d1e5d432ba05484a61d8098c068d69724c0d929b109f28fec9",
+    "firstframe_notify.c": "1d677cf9f9982d363d43ec6506cbbbfb51158e21944eb7cc223bb6305cdbcb65",
+    "firstframe_notify.h": "2415830daeb4fb8dd0a1fee595ececb1a0c18484cd82a2ca03e62a4583f70ab6",
+    "firstframe_post.c": "0109a711f1b01514b3ab3bc541d73807fa5f89ff9cf5041325d5282af84d7b5d",
+    "firstframe_post.h": "636dfce4b14e4eff69dc4e59595dffc25ca9925272daba2ca30fedb197509f2e"
+  },
+  "static_frames": {
+    "checked_clock": 32,
+    "checked_post": 16,
+    "deliver": 64,
+    "ff_notify_bind": 0,
+    "ff_notify_event": 160,
+    "ff_notify_status": 16,
+    "ff_poll": 80,
+    "lookup": 0,
+    "same_key": 0
+  }
+}

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A7CR 2.60 · 六槽滤镜制作台</title>
+<style>
+:root{color-scheme:light;--paper:#f3f4ee;--ink:#142e2b;--dim:#49615c;--line:#dbe3dd;--green:#086858;--mint:#bcf2d7;--orange:#a94618;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{width:min(1160px,94%);margin:22px auto 40px}
+h1,h2,p,pre,ol{margin:0}h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;font-weight:670;letter-spacing:-.03em;margin:.34em 0}
+h2{font-size:1.13rem;line-height:1.45;font-weight:670}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,label,select,input[type=checkbox]{cursor:pointer}
+button{border:0;background:none;line-height:1.35;border-radius:9px;font-weight:620;padding:10px 13px}
+button:disabled,select:disabled,input:disabled{cursor:default}
+:focus-visible{outline:3px solid #d26221;outline-offset:4px}
+[hidden]{display:none!important}
+code,.mono,pre{font-family:var(--mono);font-size:.94em}
+fieldset,legend{min-width:0;padding:0;border:0;margin:0}
+.sr,.switch input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.top,.row,.command-head,nav,.footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top{margin:0 4px 16px}.brand{display:flex;gap:10px;align-items:center;font:700 .89rem var(--mono);letter-spacing:.08em}
+.mark{height:19px;display:flex;align-items:stretch;gap:3px}.mark i{background:#145045;width:5px;border-radius:1px;transform:skew(-12deg)}.mark i:nth-child(2){background:#348374}.mark i:nth-child(3){background:#c57239}
+nav{font-size:.88rem;gap:10px 24px}
+header{border-radius:20px;background:linear-gradient(105deg,#102f2d,#234f45);color:white;position:relative;isolation:isolate;overflow:hidden}
+.hero{padding:clamp(22px,3.3vw,40px);max-width:78%}
+.eyebrow{color:var(--mint);font-size:.82rem;letter-spacing:.08em;font-weight:650}
+.hero p{color:#dfeee9;font-size:.98rem}
+.lens{position:absolute;z-index:-1;right:3%;top:calc(50% - 177px);width:310px;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#bde2cb77 0 .36deg,transparent .42deg 3deg);transform:rotate(-10deg);opacity:.88}
+.lens:before,.lens:after,.lens b{position:absolute;inset:6%;content:"";border-radius:50%;background:#153933;box-shadow:inset 0 0 0 1px #62837a}
+.lens:after{inset:13%;background:conic-gradient(#e9b364 0deg 58deg,#153933 58deg 60deg,#e8896f 60deg 118deg,#153933 118deg 120deg,#b895bd 120deg 178deg,#153933 178deg 180deg,#82a7c0 180deg 238deg,#153933 238deg 240deg,#54b3a7 240deg 298deg,#153933 298deg 300deg,#a2c896 300deg 358deg,#153933 358deg)}
+.lens b{z-index:1;inset:17%;background:radial-gradient(circle at 32% 20%,#49776d,#1e4844 30%,#0c2424 59%,#153b37 77%);box-shadow:inset 0 0 0 9px #153933,inset 0 0 0 10px #618078}
+.lens b:after{content:"";position:absolute;inset:28%;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#0c2425;transform:rotate(26deg)}
+.notice{display:flex;gap:8px 16px;flex-wrap:wrap;background:#fbe4c5;color:#67320f;padding:12px clamp(22px,3.3vw,40px);font-size:.92rem}
+.steps{display:grid;grid-template-columns:1fr 1.16fr 1fr;list-style:none;counter-reset:step;padding:20px 4px;gap:8px 25px;font-size:.93rem;color:var(--dim)}
+.steps li{display:flex;align-items:baseline;gap:10px}
+.steps li:before{counter-increment:step;content:counter(step,decimal-leading-zero);font:600 .84rem var(--mono);color:var(--green);flex:none;white-space:nowrap}
+.steps b{color:var(--ink)}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-bottom:16px}
+.switch{border:1px solid #d7dfd6;display:flex;flex-wrap:wrap;background:#e9ede5;padding:4px;gap:3px;border-radius:14px}
+.switch label{padding:10px 16px;border-radius:10px;line-height:1.4;font-weight:590;font-size:.92rem;text-align:center;color:#354e49}
+.switch input:checked+label{background:var(--green);color:#fff;box-shadow:0 2px 5px #0f322e12}
+.switch.os input:checked+label{color:var(--ink);background:white;box-shadow:0 2px 6px #142d2721}
+.switch input:focus-visible+label{outline:3px solid #b8470f;outline-offset:2px}
+.switch label:hover{background:#fff}
+.workspace{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{border:1px solid var(--line);background:#fff;border-radius:18px;padding:clamp(16px,2vw,24px);min-width:0}
+.muted,.details{font-size:.88rem;color:var(--dim);margin-top:7px}
+.details{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.pill{padding:5px 10px;border-radius:24px;background:#e5f3ec;font-size:.83rem;color:#135b4c;white-space:nowrap;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 4px}
+.tools button{font-size:.83rem;padding:9px;color:#055a4a;border:1px solid #bed5c9}
+.tools button:hover{background:#e9f8ee}
+#jump{display:none}
+#rows{margin-top:14px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:13px 4px;border-top:1px solid var(--line)}
+.ident{display:flex;min-width:0;align-items:center;gap:10px;line-height:1.4;cursor:default}
+.number,.ident input{flex:none;width:20px;text-align:center;color:#55716b;font:.85rem var(--mono);margin:0}
+.ident input{height:20px;accent-color:var(--green)}
+.swatch{width:7px;height:34px;border-radius:8px;flex:none}
+.slot:nth-child(1) .swatch{background:#d09d4e}.slot:nth-child(2) .swatch{background:#d47456}.slot:nth-child(3) .swatch{background:#28877d}.slot:nth-child(4) .swatch{background:#728db4}.slot:nth-child(5) .swatch{background:#a9779d}.slot:nth-child(6) .swatch{background:#809f66}
+.identity{min-width:0}.identity b{font:700 1.05rem var(--mono)}
+.long{display:block;font-size:.83rem;color:var(--dim)}
+.level{font:500 .92rem var(--mono);text-align:right}
+.controls,.ident input{display:none}
+.editing .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.editing .ident{cursor:pointer}
+.editing .ident input{display:block}
+.editing .number,.editing .level{display:none}
+.editing .slot:has(input:checked){background:#eff8f3;border-radius:8px}
+.controls label{font-size:.84rem;color:var(--dim);display:flex;align-items:center;gap:4px}
+.controls select,.amount{height:40px;border:1px solid #8daaa1;border-radius:7px;color:var(--ink);background:white;padding:5px 7px;min-width:0}
+.controls select{max-width:126px}
+.amount{width:12ch;text-align:right;font:normal .94rem var(--mono)}
+.controls :disabled{color:#5a6d66;border-color:#d7dfdb;background:#f5f6f3;opacity:1}
+.amount[aria-invalid=true]{background:#fff2eb;border-color:#c35222}
+#status.warn{color:#8e3a0e;background:#fff1de;padding:10px;border-radius:9px}
+#dest{display:grid;gap:9px;margin:22px 0}
+#dest label{display:flex;align-items:center;gap:10px;min-height:54px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:.9rem}
+#dest input{accent-color:var(--green);height:18px;width:18px;flex-shrink:0;margin:0}
+#dest label:has(input:checked){background:#ebf9f2;border-color:var(--green)}
+#dest code{margin-left:auto}
+.shell{background:#132e2c;color:#f4f9f6;border-color:#132e2c}
+.shell .muted,.shell .details{color:#c5d9d2}.shell .details{border-color:#38534e}
+.shell .mono{color:#bef0d4;font-size:.81rem}
+.command-head{margin:20px 0 8px;font-weight:580;font-size:.93rem}
+.command-head button{background:var(--mint);color:#113e35;font-size:.88rem;min-height:40px;min-width:100px}
+.command-head button:hover{background:#e5ffee}
+.command-head button:disabled{background:#35504c;color:#adc1bc}
+.command{padding:14px;border-radius:10px;border:1px solid #395953;background:#0b201f;line-height:1.7;font-size:.88rem;color:#e0fff1;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;user-select:all;cursor:text}
+.command span{white-space:nowrap}
+.shell :focus-visible{outline-color:#ffbd74}
+#feedback{font-size:.9rem;color:#ffdb9e;margin-top:10px;min-height:1.6em}
+.help{margin-top:16px}
+.help h2{margin-bottom:8px}
+.help li{margin-bottom:6px}
+.help ul{padding-left:19px;font-size:.88rem;color:var(--dim);margin:0}
+.footer{margin:20px 4px 0;border-top:1px solid #c9d3cc;padding-top:14px;color:var(--dim);font-size:.84rem}
+@media(max-width:1020px){
+.workspace{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.editing .slot{grid-template-columns:1fr}.editing .controls{padding-left:30px}
+.lens{right:-70px}.hero{max-width:73%}
+.switch label{padding:10px 12px}
+}
+@media(max-width:820px){
+.workspace,.steps{grid-template-columns:1fr}
+.steps{padding:14px 4px}.actions{align-items:stretch}
+.switch{width:100%}.switch label{flex:1 1 auto}
+.editing .slot{grid-template-columns:minmax(0,1fr) auto}.editing .controls{padding:0}
+.hero{max-width:80%}.lens{right:-130px;opacity:.56}
+#jump{display:block;color:#fff;background:var(--green);border-color:var(--green)}
+}
+@media(max-width:590px){
+main{margin:14px auto 26px;width:93%}.brand{font-size:.8rem}
+nav{font-size:.81rem;gap:8px 14px;justify-content:flex-start}.top{display:grid;grid-template-columns:1fr;gap:7px;margin-bottom:10px}
+.hero{padding:20px;max-width:100%}.hero p{max-width:83%;font-size:.88rem}
+.lens{right:-92px;top:0;width:200px;opacity:.32}
+.notice{padding:11px 20px;font-size:.86rem}
+.switch:not(.os){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.switch label{padding:11px 5px;font-size:.88rem}
+.card{padding:16px}.editing .slot{grid-template-columns:1fr}
+.editing .controls{justify-content:flex-start}
+.amount{font-size:1rem}.workspace{gap:12px}
+#dest label{flex-wrap:wrap}.command{font-size:.85rem}
+}
+@media(forced-colors:active){.switch input:checked+label,.slot:has(input:checked),#dest label:has(input:checked){outline:2px solid Highlight;outline-offset:-3px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>A7CR &nbsp; / &nbsp; 2.60</div>
+    <nav aria-label="同一工具包中的文件"><a href="../../validation/sd260-firstframe/prepare.zh-CN.md">制作指南</a><a href="../../tools/A7CR-2.60-check.html">检查 BIN 标签</a><a href="evidence.html">验收记录</a></nav>
+  </div>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">仅供电脑离线制作与核验</div>
+      <h1>六槽滤镜制作台</h1>
+      <p>2.60 仅接受 <strong>v8 revision 2</strong>。本页只生成命令，不读取你的工程，不联网，不自动执行。</p>
+    </div>
+    <div aria-hidden="true" class="lens"><b></b></div>
+    <div class="notice"><strong>目前没有可安装的 2.60 DAT。</strong><span>2.70 仍停用。已安装该版本的机身请保持原状，不开机、不换卡、不重刷。</span></div>
+  </header>
+  <ol class="steps">
+    <li><span>完整解压到<b>电脑本地磁盘</b>，不要在卡上操作。</span></li>
+    <li><span>在含 <code>prepare-r2.pyz</code> 和 <code>input</code> 的目录打开<b>终端或 PowerShell</b>。</span></li>
+    <li><span>选系统和操作，用 <b>Python 3.12</b> 逐条执行，不需要相机或驱动。</span></li>
+  </ol>
+  <noscript><p class="notice">命令生成需要浏览器支持本地 JavaScript。也可以直接阅读制作指南。</p></noscript>
+  <div id="app" hidden>
+    <div class="actions">
+      <fieldset class="switch os"><legend class="sr">电脑系统</legend>
+        <input type="radio" name="os" id="mac" value="1" checked><label for="mac">macOS</label>
+        <input type="radio" name="os" id="win" value="2"><label for="win">Windows</label>
+      </fieldset>
+      <fieldset class="switch"><legend class="sr">选择操作</legend>
+        <input type="radio" name="mode" id="sample" value="1" checked><label for="sample">复现示例</label>
+        <input type="radio" name="mode" id="edit" value="2"><label for="edit">调整槽位</label>
+        <input type="radio" name="mode" id="reset" value="3"><label for="reset">全部清零</label>
+        <input type="radio" name="mode" id="restore" value="4"><label for="restore">恢复基底</label>
+        <input type="radio" name="mode" id="verify" value="5"><label for="verify">只读复核</label>
+      </fieldset>
+    </div>
+    <div class="workspace">
+      <section class="card" aria-labelledby="operation">
+        <div class="row"><h2 id="operation"></h2><span id="badge" class="pill"></span></div>
+        <p id="hint" class="muted"></p>
+        <div id="editor">
+          <div id="tools" class="tools" hidden>
+            <button id="example" type="button">套用示例　3 → 5 · 75%</button>
+            <button id="all" type="button">全选六槽</button>
+            <button id="clear" type="button">清空选择</button>
+            <button id="jump" type="button">查看命令 ↓</button>
+          </div>
+          <div id="rows"></div>
+          <template id="slot">
+            <div class="slot">
+              <label class="ident"><span class="number" aria-hidden="true"></span><input type="checkbox">
+                <span class="swatch" aria-hidden="true"></span>
+                <span class="identity"><b></b><span class="long"></span></span>
+              </label>
+              <span class="level"></span>
+              <div class="controls">
+                <label><select aria-describedby="method"></select></label>
+                <label><input class="amount" type="text" autocomplete="off" inputmode="decimal" spellcheck="false"
+                  pattern="[0-9]{1,3}([.][0-9]{1,6})?" aria-describedby="method status" value="100">%</label>
+              </div>
+            </div>
+          </template>
+          <p id="method" class="muted" hidden>百分数为 0 至 100，最多六位小数，不填百分号。换槽会同时导入 Gamma、CC1、矩阵和残差。目标槽的名称、短码和四张图保持原样，请另记配方来源。</p>
+        </div>
+        <fieldset id="dest" hidden><legend class="sr">选择已生成的成品目录</legend>
+          <label><input type="radio" name="dest" value="1" checked>原始示例 <code>set-01</code></label>
+          <label><input type="radio" name="dest" value="2">调整结果 <code>set-02</code></label>
+          <label><input type="radio" name="dest" value="3">六槽清零 <code>set-reset</code></label>
+          <label><input type="radio" name="dest" value="4">恢复基底 <code>set-restored</code></label>
+        </fieldset>
+        <p id="status" class="details" role="status" tabindex="-1"></p>
+      </section>
+      <div>
+        <section class="card shell" aria-labelledby="shellTitle">
+          <div class="row"><h2 id="shellTitle">本地命令</h2><span class="mono" id="platform"></span></div>
+          <p class="muted" id="folder"></p>
+          <div id="build">
+            <div class="command-head"><span id="makeLabel">1　制作</span><button type="button" id="copyMake">复制制作命令</button></div>
+            <pre id="make" class="command" tabindex="0" aria-labelledby="makeLabel"></pre>
+          </div>
+          <div id="check">
+            <div class="command-head"><span id="checkLabel"></span><button type="button" id="copyCheck">复制复核命令</button></div>
+            <pre id="recheck" class="command" tabindex="0" aria-labelledby="checkLabel"></pre>
+          </div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <p class="details" id="caution"></p>
+        </section>
+        <section class="card help" aria-labelledby="readback">
+          <h2 id="readback">执行后看什么</h2>
+          <ul>
+            <li>先看 <code>checks_passed</code> 是否为 <code>true</code>，再读 <code>warnings</code> 和 <code>rounded_to_zero_slots</code>。</li>
+            <li><code>A7CR6.BIN</code> 应为 191,452 字节。另存 <code>Project.a7crproject</code>、<code>Slots</code> 和 <code>verification.json</code>，保留整份目录。</li>
+            <li>与基底相比，示例的六套原生参数没有差异，颜色变化来自残差。0% 清空该槽，过小的正强度也可能舍入为零。请勿只看 <code>active_mask</code>。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>电脑端文件核验不代表机身加载、ISP 完成或真机验收通过。</span><span class="mono">A7CR　·　R2　/　06</span></div>
+</main>
+<script>
+'use strict';
+(() => {
+  const byId = id => document.getElementById(id);
+  const names = [
+    ['X1D','Hasselblad X1D II',64], ['5207','Kodak 5207 Standard Pro-S',64],
+    ['TEL','LL Teal',64], ['M9','Leica M9 Standard',64],
+    ['NC','CLASSIC Neg. (GFX100S II)',64], ['RN','Ricoh Negative',63]
+  ];
+  const dirs = ['set-01','set-02','set-reset','set-restored'];
+  const modes = ['sample','edit','reset','restore','verify'];
+  const titles = ['随包六槽示例','按槽调整强度或配方','清空六槽活动数据','从基底恢复到 100%','复核已生成的目录'];
+  const hints = [
+    '从随包工程开始。先执行制作和复核，确认 set-01 完整后再调整槽位或清零。',
+    '使用已核对的原始 set-01。勾选目标槽，按完整基底设定强度。未勾选的槽保持原样。',
+    '以 set-01 为源，另存到 set-reset。移除全部活动原生记录，六份残差全部归零。',
+    '用 set-reset 中保留的工程重建六套完整基底。要回到原先的 75% 等中间强度，请使用当时另存的工程。',
+    '选择已经存在的本地目录。工具会从工程重建 BIN，逐一核对槽文件和报告，不会写入目录。'
+  ];
+  const notes = [
+    '每槽保留普通、选中、紧凑和竖向图，共 24 张。先在检查页核对图片和槽位。',
+    '',
+    '请保留 set-reset 里的完整工程。单独打开清零后的 BIN 调到 100% 无法找回原来的数据。清零不会恢复相机固件。',
+    '本步骤按清零工程里保存的基底重建，不会撤销此前的配方替换。请另存替换前的工程。',
+    '核对失败请保留原始工程和错误信息。参照制作指南，改用全新的本机目录重新制作。'
+  ];
+  const pad = n => String(n).padStart(2, '0');
+  const rows = names.map(([code, name], i) => {
+    const node = byId('slot').content.firstElementChild.cloneNode(true);
+    const selected = node.querySelector('input[type=checkbox]');
+    const source = node.querySelector('select');
+    const amount = node.querySelector('.amount');
+    const label = '第 ' + (i+1) + ' 槽 ' + code;
+    node.querySelector('.number').textContent = pad(i+1);
+    node.querySelector('.identity b').textContent = code;
+    node.querySelector('.long').textContent = name;
+    selected.setAttribute('aria-label', '调整' + label + ' ' + name);
+    source.setAttribute('aria-label', label + ' 的配方来源');
+    amount.setAttribute('aria-label', label + ' 的强度百分数');
+    source.add(new Option('沿用本槽', '0'));
+    names.forEach(([other], j) => {
+      if (j !== i) source.add(new Option('取 ' + (j+1) + ' · ' + other, String(j+1)));
+    });
+    byId('rows').append(node);
+    return {selected, source, amount, level:node.querySelector('.level')};
+  });
+  function parsePercent(text) {
+    // The only variable command token is a decimal. Build it again from digits.
+    const match = /^([0-9]{1,3})(?:\.([0-9]{1,6}))?$/.exec(text);
+    if (!match || match[0] !== text) return null;
+    const whole = Number(match[1]);
+    const fraction = (match[2] || '').replace(/0+$/, '');
+    const units = whole * 1000000 + Number(fraction.padEnd(6, '0'));
+    if (units > 100000000) return null;
+    return {token:String(whole) + (fraction ? '.' + fraction : ''), units};
+  }
+  function selection() {
+    const mode = modes.findIndex(id => byId(id).checked);
+    const win = byId('win').checked;
+    const dest = mode === 4 ? Array.from(document.querySelectorAll('#dest input')).findIndex(el => el.checked) : mode;
+    if (mode < 0 || !dirs[dest] || win === byId('mac').checked) return {issue:'请重新选择系统和操作。'};
+    const out = dirs[dest];
+    const prefix = win ? 'py -3.12 -I -B -S -X utf8 .\\prepare-r2.pyz' : 'python3.12 -I -B -S -X utf8 prepare-r2.pyz';
+    // Project paths come only from the packaged guide, never from page text.
+    const path = file => win ? '.\\' + file.replaceAll('/', '\\') : file;
+    const check = prefix + ' --verify ' + out;
+    const plan = {mode, out, check, badge:out, note:notes[mode]};
+    if (mode === 4) return plan;
+    const input = ['input/six-slot-r2.a7crproject','set-01/Project.a7crproject',
+                   'set-01/Project.a7crproject','set-reset/Project.a7crproject'][mode];
+    const args = [prefix, '--project', path(input)];
+    if (mode === 2) args.push('--reset-all');
+    if (mode === 3) args.push('--full-strength');
+    if (mode === 1) {
+      let count = 0;
+      const zero = [], rounded = [], errors = [];
+      rows.forEach(({selected, source, amount}, i) => {
+        amount.removeAttribute('aria-invalid');
+        source.removeAttribute('aria-invalid');
+        if (!selected.checked) return;
+        ++count;
+        const n = i + 1;
+        const s = /^[0-6]$/.test(source.value) ? Number(source.value) : -1;
+        const value = parsePercent(amount.value);
+        if (!value) amount.setAttribute('aria-invalid', 'true');
+        if (s < 0 || s === n) source.setAttribute('aria-invalid', 'true');
+        if (!value || s < 0 || s === n) { errors.push(n); return; }
+        if (s) args.push('--slot', '"' + n + '=' + path('set-01/Slots/slot-' + pad(s) + '.json') + '"');
+        args.push('--strength', n + '=' + value.token);
+        if (value.units === 0) zero.push(n);
+        // At ±0.5, nearest-even rounding also produces zero.
+        else if (value.units * names[(s || n)-1][2] <= 50000000) rounded.push(n);
+      });
+      plan.badge = '已选 ' + count + ' / 6';
+      if (!count) plan.issue = '请勾选要调整的槽位，或套用示例。';
+      else if (errors.length) plan.issue = '请检查第 ' + errors.join('、') + ' 槽。仅限列表内的来源和 0 至 100 的数字，最多六位小数。';
+      else if (rounded.length && zero.length + rounded.length === 6)
+        plan.issue = '按随包示例，六槽都会归零但仍有活动记录。请提高强度，或使用“全部清零”。';
+      else {
+        const notices = [];
+        if (zero.length) notices.push('第 ' + zero.join('、') + ' 槽将移除活动记录并清空残差。');
+        if (rounded.length) notices.push('按随包示例，第 ' + rounded.join('、') + ' 槽的残差会舍入为零，请留意报告。');
+        plan.warn = notices.length > 0;
+        plan.note = notices.join(' ') || '只使用原始 set-01 的槽封装。强度会覆盖导入值，请在复核后再次核对实际槽号。';
+      }
+    }
+    if (!plan.issue) plan.make = [...args, '--output', out].join(' ');
+    return plan;
+  }
+  function showCommand(id, text) {
+    // Keep short options intact on narrow screens, with literal spaces for copying.
+    const node = byId(id);
+    node.replaceChildren();
+    text.split(' ').forEach((word, i) => {
+      if (i) node.append(' ');
+      if (word.length > 21) node.append(word);
+      else {
+        const token = document.createElement('span');
+        token.textContent = word;
+        node.append(token);
+      }
+    });
+  }
+  let version = 0;
+  function render() {
+    ++version;
+    const plan = selection();
+    const editing = plan.mode === 1, verify = plan.mode === 4;
+    const error = !!plan.issue;
+    byId('feedback').textContent = '';
+    byId('platform').textContent = byId('win').checked ? 'Windows PowerShell' : 'macOS 终端';
+    byId('operation').textContent = titles[plan.mode] || '选择操作';
+    byId('hint').textContent = hints[plan.mode] || '';
+    byId('badge').textContent = plan.badge || '';
+    byId('editor').hidden = verify;
+    byId('dest').hidden = !verify;
+    byId('editor').classList.toggle('editing', editing);
+    byId('tools').hidden = byId('method').hidden = !editing;
+    for (const row of rows) {
+      row.selected.disabled = !editing;
+      row.amount.disabled = row.source.disabled = !editing || !row.selected.checked;
+      row.level.textContent = plan.mode === 2 ? '0%' : '100%';
+    }
+    byId('status').textContent = plan.issue || plan.note;
+    byId('status').classList.toggle('warn', error || Boolean(plan.warn));
+    byId('folder').textContent = error ? '完成有效选择后，这里会显示可复制的命令。' :
+      (verify ? '只读复核　' : '输出到新目录　') + plan.out;
+    byId('build').hidden = verify;
+    byId('checkLabel').textContent = verify ? '复核成品' : '2　制作成功后再复核';
+    showCommand('make', plan.make || '');
+    showCommand('recheck', error ? '' : plan.check);
+    byId('make').hidden = byId('recheck').hidden = error;
+    byId('copyMake').disabled = error || verify;
+    byId('copyCheck').disabled = error;
+    byId('caution').textContent = verify ?
+      '请在原来的工具包根目录执行。只读复核时不要再附加制作选项。' :
+      '每次制作都要用新目录，已有同名目录会被拒绝。请保留旧目录，按指南另选新目录。';
+    byId('app').hidden = false;
+  }
+  function choose(which) {
+    rows.forEach(({selected, source, amount}, i) => {
+      selected.checked = which === 'all' || (which === 'example' && i === 4);
+      if (which !== 'all') {
+        source.value = selected.checked ? '3' : '0';
+        amount.value = selected.checked ? '75' : '100';
+      }
+    });
+    render();
+  }
+  async function copyCommand(kind) {
+    const plan = selection();
+    const node = byId(kind);
+    const text = kind === 'make' ? plan.make : plan.check;
+    if (plan.issue || !text || node.textContent !== text) { render(); return; }
+    const ticket = ++version;
+    const feedback = byId('feedback');
+    const label = kind === 'make' ? '制作' : '复核';
+    try {
+      await navigator.clipboard.writeText(text);
+      if (ticket === version) feedback.textContent = label + '命令已复制，请到本机终端粘贴并确认。';
+    } catch {
+      if (ticket !== version) return;
+      node.focus();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = label + '命令已选中，请按 ' + (byId('win').checked ? 'Ctrl + C' : '⌘ + C') + ' 或长按复制。';
+    }
+  }
+  byId('app').addEventListener('change', render);
+  byId('rows').addEventListener('input', render);
+  byId('jump').addEventListener('click', () => {
+    const target = byId('make').hidden ? byId('status') : byId('make');
+    target.focus();
+    target.scrollIntoView({block:'center'});
+  });
+  for (const action of ['example','all','clear']) byId(action).addEventListener('click', () => choose(action));
+  byId('copyMake').addEventListener('click', () => copyCommand('make'));
+  byId('copyCheck').addEventListener('click', () => copyCommand('recheck'));
+  render();
+})();
+</script>
+</body>
+</html>

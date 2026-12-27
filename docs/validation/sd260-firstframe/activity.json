@@ -1,0 +1,552 @@
+{
+  "cases": {
+    "253-with-input": {
+      "address_digests": [
+        "4f3f86cbf316ee1c774d86184c3e239d1190163579616b0b2806005b56d4c409",
+        "c72e4dd553e427d81fb51e9d528566c5706d6b45cd4fff5b2074dadf46991321",
+        "bc2720c970f1809722e80f07351986955a3a99b09c394e481c2bfd96dde64b70",
+        "3cf3f8064ba99ef27118b1e7b38bbf486bab1edcdd4a3618f242dfb68140c578"
+      ],
+      "cores": [
+        24863167,
+        16991041,
+        17914422,
+        10027555
+      ],
+      "pair": {
+        "depth": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "distinct_nodes": true,
+        "free": [
+          31,
+          30,
+          30,
+          29
+        ],
+        "matched_dequeues": 0,
+        "matched_returns": 0,
+        "matched_uses": 0,
+        "pulse": 9,
+        "same_subject": true,
+        "signatures": [
+          "ffa8c26ec95a8fcc9d79c81fe377e4611372df14bbd328b6de74fca76f08cc2a",
+          "d78637db94ab7d1839e2b4d95e6a0b58da3075629d94aa389124784f99053ba4"
+        ]
+      },
+      "post_depths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "post_pulses": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "reference_sha256": "e394e8c7dfbba20a233552aad1dec9041330648752d10d9c0ef8b1a9544a2339",
+      "releases": [],
+      "stop": "unmodeled-peripheral-read",
+      "trace_sha256": "7d36d06cfc31a473b4e75531262fecd4951f140971c5a83bddd6cf4cd0873a46"
+    },
+    "270-with-input": {
+      "address_digests": [
+        "59fb3f41a464e4fba1275844d00c2ffbef24fc26e954ba0df7d2ae6efa754bfa",
+        "4d9eb4d77219dc7077299115a8e9df48c7ad25003df8ff73bb71f3bdee9a39d6",
+        "be4b94ae09aea1b08f2cc6e1fe7c6643a6643c24f5af953579eb9c277b61671f",
+        "2473931f87080b904c026966e430a522dff8f1adb942577eb3af1a42bf26e077"
+      ],
+      "cores": [
+        26513270,
+        19209611,
+        23124779,
+        9646862
+      ],
+      "pair": {
+        "depth": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "distinct_nodes": true,
+        "free": [
+          31,
+          30,
+          30,
+          29
+        ],
+        "matched_dequeues": 0,
+        "matched_returns": 0,
+        "matched_uses": 0,
+        "pulse": 13,
+        "same_subject": true,
+        "signatures": [
+          "ffa8c26ec95a8fcc9d79c81fe377e4611372df14bbd328b6de74fca76f08cc2a",
+          "d78637db94ab7d1839e2b4d95e6a0b58da3075629d94aa389124784f99053ba4"
+        ]
+      },
+      "post_depths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "post_pulses": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reference_sha256": "afbfc9de21e31c832d57e82b8a096b6d6cc7b9dd2cd47a7267c093b4e0d064c8",
+      "releases": [],
+      "stop": "unmodeled-peripheral-read",
+      "trace_sha256": "b9e32323757715178027594a9e1e3363c519dd86af6a7fe68095f04099f29972"
+    },
+    "activation": {
+      "address_digests": [
+        "01be97288eae81d27907fdeb6c4e83acc6dffd85030f6aa3ccec672c92eaf805",
+        "e3539967be018b23b5ea25eafe93b6236d875d4dc5f15c60af65d84c0c3abfa1",
+        "78d6122ec0070dd21f40578d2fddcb86744c27d7f8bee760ff2f02b0d93e08b5",
+        "0d3ef2884af1020afbad4ff15800a050b802a02a15a33871a06a68931b10078b"
+      ],
+      "cores": [
+        27361609,
+        20570903,
+        23869562,
+        9753007
+      ],
+      "pair": {
+        "depth": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "distinct_nodes": true,
+        "free": [
+          31,
+          30,
+          30,
+          29
+        ],
+        "matched_dequeues": 0,
+        "matched_returns": 0,
+        "matched_uses": 0,
+        "pulse": 14,
+        "same_subject": true,
+        "signatures": [
+          "ffa8c26ec95a8fcc9d79c81fe377e4611372df14bbd328b6de74fca76f08cc2a",
+          "d78637db94ab7d1839e2b4d95e6a0b58da3075629d94aa389124784f99053ba4"
+        ]
+      },
+      "post_depths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "post_pulses": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        11,
+        13
+      ],
+      "reference_sha256": "3a861d995f4a38bbc0e2e5a127f54995738f43a361f740ac2dc365ab54380ac1",
+      "releases": [
+        {
+          "epoch": 1,
+          "exit_lease": [
+            1,
+            0,
+            0
+          ],
+          "exit_slot": [
+            5,
+            0,
+            0
+          ],
+          "free": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "path": [
+            "enqueue-post",
+            "delivery",
+            "post",
+            "compare",
+            "matched",
+            "continue-post",
+            "walk",
+            "callback-done",
+            "exit"
+          ],
+          "pulse": 9,
+          "request": 71,
+          "result": 1,
+          "ticket": 5,
+          "video_depth": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "epoch": 2,
+          "exit_lease": [
+            2,
+            0,
+            0
+          ],
+          "exit_slot": [
+            6,
+            0,
+            0
+          ],
+          "free": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "path": [
+            "enqueue-post",
+            "delivery",
+            "post",
+            "compare",
+            "matched",
+            "continue-post",
+            "walk",
+            "callback-done",
+            "exit"
+          ],
+          "pulse": 11,
+          "request": 74,
+          "result": 1,
+          "ticket": 6,
+          "video_depth": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "epoch": 3,
+          "exit_lease": [
+            3,
+            0,
+            0
+          ],
+          "exit_slot": [
+            7,
+            0,
+            0
+          ],
+          "free": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "path": [
+            "enqueue-post",
+            "delivery",
+            "post",
+            "compare",
+            "matched",
+            "continue-post",
+            "walk",
+            "callback-done",
+            "exit"
+          ],
+          "pulse": 13,
+          "request": 76,
+          "result": 1,
+          "ticket": 7,
+          "video_depth": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stop": "unmodeled-peripheral-read",
+      "trace_sha256": "4a13b41e38dcd550ce64d8033b00e98aa0373e1f0f7337858b1c3ff6fb3a952a"
+    },
+    "native-reset": {
+      "address_digests": [
+        "5b5a2aaef31539472e599a45643b54109b57d7b6000d2c4e23a811028ecf758d",
+        "03a7a1498e7d8526dff05594b226eb913f46119fc9b9b27fcb747a0fa28b1df9",
+        "191467b03c128851712a91903671930da2d6e2d505486aaf50b4df3fe49c0c79",
+        "ca22ea230df2cfabc974cc864fad17d9b17fd8621e154611febb64581688e7e4"
+      ],
+      "cores": [
+        27353038,
+        20565286,
+        23846617,
+        9746174
+      ],
+      "pair": {
+        "depth": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "distinct_nodes": true,
+        "free": [
+          31,
+          30,
+          30,
+          29
+        ],
+        "matched_dequeues": 0,
+        "matched_returns": 0,
+        "matched_uses": 0,
+        "pulse": 14,
+        "same_subject": true,
+        "signatures": [
+          "ffa8c26ec95a8fcc9d79c81fe377e4611372df14bbd328b6de74fca76f08cc2a",
+          "d78637db94ab7d1839e2b4d95e6a0b58da3075629d94aa389124784f99053ba4"
+        ]
+      },
+      "post_depths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "post_pulses": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        11,
+        13
+      ],
+      "reference_sha256": "fa85ec18e7687c191defb46b2a0db2eac15665eb72e332e9c2f3709244f3e9d2",
+      "releases": [
+        {
+          "epoch": 1,
+          "exit_lease": [
+            1,
+            0,
+            0
+          ],
+          "exit_slot": [
+            5,
+            0,
+            0
+          ],
+          "free": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "path": [
+            "enqueue-post",
+            "delivery",
+            "post",
+            "compare",
+            "matched",
+            "continue-post",
+            "walk",
+            "callback-done",
+            "exit"
+          ],
+          "pulse": 9,
+          "request": 71,
+          "result": 1,
+          "ticket": 5,
+          "video_depth": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "epoch": 2,
+          "exit_lease": [
+            2,
+            0,
+            0
+          ],
+          "exit_slot": [
+            6,
+            0,
+            0
+          ],
+          "free": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "path": [
+            "enqueue-post",
+            "delivery",
+            "post",
+            "compare",
+            "matched",
+            "continue-post",
+            "walk",
+            "callback-done",
+            "exit"
+          ],
+          "pulse": 11,
+          "request": 74,
+          "result": 1,
+          "ticket": 6,
+          "video_depth": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "epoch": 3,
+          "exit_lease": [
+            3,
+            0,
+            0
+          ],
+          "exit_slot": [
+            7,
+            0,
+            0
+          ],
+          "free": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "path": [
+            "enqueue-post",
+            "delivery",
+            "post",
+            "compare",
+            "matched",
+            "continue-post",
+            "walk",
+            "callback-done",
+            "exit"
+          ],
+          "pulse": 13,
+          "request": 76,
+          "result": 1,
+          "ticket": 7,
+          "video_depth": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stop": "unmodeled-peripheral-read",
+      "trace_sha256": "803257213dbc02c984aeec044bab25e70f7c11877e66da6119dc55440a181479"
+    }
+  },
+  "format": [
+    8,
+    2
+  ],
+  "limits": {
+    "camera_io": false,
+    "installable": false,
+    "isp_confirmed": false,
+    "matched_frame": false,
+    "reader_inventory_complete": false,
+    "real_queue_timing": false,
+    "software_return": false
+  },
+  "schema": "firstframe-application-activity/1"
+}

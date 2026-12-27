@@ -1,0 +1,112 @@
+{
+  "close_duration_bounded": false,
+  "compared_bytes": true,
+  "device_calls": false,
+  "images": {
+    "archive-253": {
+      "ap_sha256": "d2d721f76d49a7104482ede1b8af6067d95feecc8c77b7433c051a1f2ccff06f",
+      "imports": [
+        "Fsys_Close",
+        "Fsys_GetDeviceInfo",
+        "Fsys_GetDriveInfo",
+        "Fsys_GetDriveLetter",
+        "Fsys_Open",
+        "Fsys_Read"
+      ],
+      "services": {
+        "libInfraFsys.so": "33451a884b65f946ac8aca44b620cd3cec677d05752c52f2ff0e212a01824bfa",
+        "libInfraInterchipDatatrans.so": "f110314281585f5be5d6315c0905e7d8adb878652433c84b6ca33bae7dda3367",
+        "libInfraMediaMount.so": "90571d016f5f80b4c8cb4d9ff80c7600d19e0199a1ab7cfa6e9ee5d79587f612"
+      }
+    },
+    "archive-270": {
+      "ap_sha256": "005f129913e7aa4aa31bc93faf9ef9c8ad41c1a933fc74b3c2d5f5f5651786a8",
+      "imports": [
+        "Fsys_Close",
+        "Fsys_GetDeviceInfo",
+        "Fsys_GetDriveInfo",
+        "Fsys_GetDriveLetter",
+        "Fsys_Open",
+        "Fsys_Read"
+      ],
+      "services": {
+        "libInfraFsys.so": "33451a884b65f946ac8aca44b620cd3cec677d05752c52f2ff0e212a01824bfa",
+        "libInfraInterchipDatatrans.so": "f110314281585f5be5d6315c0905e7d8adb878652433c84b6ca33bae7dda3367",
+        "libInfraMediaMount.so": "90571d016f5f80b4c8cb4d9ff80c7600d19e0199a1ab7cfa6e9ee5d79587f612"
+      }
+    },
+    "studio-211": {
+      "ap_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "imports": [
+        "Fsys_Close",
+        "Fsys_GetDeviceInfo",
+        "Fsys_GetDriveInfo",
+        "Fsys_GetDriveLetter",
+        "Fsys_Open",
+        "Fsys_Read"
+      ],
+      "services": {
+        "libInfraFsys.so": "33451a884b65f946ac8aca44b620cd3cec677d05752c52f2ff0e212a01824bfa",
+        "libInfraInterchipDatatrans.so": "f110314281585f5be5d6315c0905e7d8adb878652433c84b6ca33bae7dda3367",
+        "libInfraMediaMount.so": "90571d016f5f80b4c8cb4d9ff80c7600d19e0199a1ab7cfa6e9ee5d79587f612"
+      }
+    }
+  },
+  "normal_log_return_assumed": true,
+  "per_handle_cancel_proven": false,
+  "physical_acceptance": false,
+  "provider": {
+    "async_queue_allocates": true,
+    "async_queue_has_mutex": true,
+    "asynchronous_read_has_drive_queue": true,
+    "device_lock_calls_mutex": true,
+    "exported": [
+      "Fsys_ClearCancelFlag",
+      "Fsys_Close",
+      "Fsys_GetDeviceInfo",
+      "Fsys_GetDriveInfo",
+      "Fsys_GetDriveLetter",
+      "Fsys_Open",
+      "Fsys_Read",
+      "Fsys_ReadAsync",
+      "Fsys_SetCancelFlag"
+    ],
+    "flag_paths": [
+      {
+        "branch_bit": 0,
+        "nonstack_stores": [
+          "strh"
+        ],
+        "return_u32": "0x80000010",
+        "services": [
+          "fsysDepTrace_Printf",
+          "fsysDepTrace_Printf"
+        ]
+      },
+      {
+        "branch_bit": 1,
+        "nonstack_stores": [
+          "strh"
+        ],
+        "return_u32": "0x80000011",
+        "services": [
+          "fsysDepTrace_Printf",
+          "fsysDepLog_FuncIn",
+          "fsysDepLog_FuncOut",
+          "fsysDepTrace_Printf"
+        ]
+      }
+    ],
+    "indirect_call_sites": {
+      "Fsys_Close": 2,
+      "Fsys_Open": 2,
+      "Fsys_Read": 2,
+      "Fsys_ReadAsync": 0
+    },
+    "shared_flag_body": true,
+    "synchronous_read_calls_trylock": false,
+    "synchronous_read_has_device_lock": true,
+    "wrapped_args_replaced": true
+  },
+  "schema": "sd260-firstframe-services-1"
+}
