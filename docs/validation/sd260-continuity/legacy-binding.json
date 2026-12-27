@@ -1,0 +1,56 @@
+{
+  "changed_references": {
+    "docs/validation/sd260-handoff/manifest.json": [
+      "README.md",
+      "docs/validation/sd260-stream/manifest.json"
+    ],
+    "docs/validation/sd260-platform/manifest.json": [
+      "README.md",
+      "docs/validation/sd260-stream/manifest.json",
+      "docs/validation/sd260-handoff/manifest.json"
+    ],
+    "docs/validation/sd260-routing/manifest.json": [
+      "README.md",
+      "docs/validation/sd260-stream/manifest.json",
+      "docs/validation/sd260-handoff/manifest.json",
+      "docs/validation/sd260-platform/manifest.json"
+    ],
+    "docs/validation/sd260-routing/route1-manifest.json": [
+      "README.md",
+      "docs/validation/sd260-stream/manifest.json",
+      "docs/validation/sd260-handoff/manifest.json",
+      "docs/validation/sd260-platform/manifest.json",
+      "docs/validation/sd260-routing/manifest.json"
+    ],
+    "docs/validation/sd260-stream/manifest.json": [
+      "README.md"
+    ]
+  },
+  "intro_edits": [
+    [
+      "[\u79bb\u7ebf\u51c6\u5907\u5305](docs/examples/sd260/A7CR-2.60-R2-offline.zip)",
+      "[\u672c\u8f6e\u7535\u8111\u6838\u9a8c\u5305](docs/examples/sd260/A7CR-2.60-R2-continuity.zip)"
+    ],
+    [
+      "[\u4e24\u5e73\u53f0\u4f7f\u7528\u8bf4\u660e](docs/FIRMWARE-2.60-STREAM.zh-CN.md)",
+      "[\u65b0\u7248\u4e24\u5e73\u53f0\u8bf4\u660e](docs/FIRMWARE-2.60-CONTINUITY.zh-CN.md)"
+    ],
+    [
+      "[\u672c\u8f6e\u4ea4\u53c9\u9a8c\u6536](docs/validation/sd260-stream/README.md)",
+      "[R2 \u8054\u5408\u9a8c\u6536](docs/validation/sd260-continuity/README.md)"
+    ],
+    [
+      "\u9700\u8981\u79bb\u7ebf\u8bd5\u9a8c\u53c2\u6570 21 \u65f6",
+      "**\u4ee5\u4e0b\u6b65\u9aa4\u4ec5\u4f9b\u5386\u53f2 revision 3 \u7814\u7a76\uff0c2.60 \u8bf7\u8df3\u8fc7\u3002** \u9700\u8981\u79bb\u7ebf\u8bd5\u9a8c\u53c2\u6570 21 \u65f6"
+    ]
+  ],
+  "original": {
+    "README.md": "31c983222b90fbfffdbec54b45b821f9263d9e7409754ab4575e35d8623794bd",
+    "docs/validation/sd260-handoff/manifest.json": "f972e9549e6eaa921f32347e1c639b96e52f8246e83f9f75f9fb43499cbe922c",
+    "docs/validation/sd260-platform/manifest.json": "797dfa57b78df355b2abca435d1ddf7cda64f137f69710d30bfa473a45ccc46b",
+    "docs/validation/sd260-routing/manifest.json": "686bbb0e9758ed653a38da667ffba43edc6c2e132316de6bfebe6ad631ae1bf7",
+    "docs/validation/sd260-routing/route1-manifest.json": "d2c9afed7fca679d6062d83313c25f75d5b8fc9caac31087080ff5446e8b49be",
+    "docs/validation/sd260-stream/manifest.json": "4b690b855274fd8331585f7826949d860258c81c75d997a60c4b9f1e97c87c1d"
+  },
+  "previous_commit": "99c64e53066a0bb9d58b4a324df769e6e83c81a0"
+}

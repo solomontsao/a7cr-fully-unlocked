@@ -1,0 +1,56 @@
+{
+  "notes": "Pre-fix offline return-edge observation, transcribed from the initial four-case run. The runnable checker targets the corrected adapter.",
+  "hardware": false,
+  "camera_io": false,
+  "primary_junit": false,
+  "cpu_sha256": "ab58aed7d85f677ab7eb00a44f9bf0ca17ad7c919a64161878ae74a438a92719",
+  "judge_sha256": "e6d21128ba96013bff5f8212eb9c51751486921d1abe4bb56de8a5e2b58bb13f",
+  "ack_bytes": 1056,
+  "ack_sha256": "f11ef74905ef07d1102b5ff02d57b9061502f36e1d2ac09dac25285d648ad371",
+  "client_bytes": 2164,
+  "client_sha256": "bf1071d216ab7c1de8a634094c14056bd1fa919c5f8c3bcbddcd77402aa85e10",
+  "channel": 0,
+  "boundary": "Immediately after lab_choose returns, before lab_reuse checks the mask again",
+  "cases": [
+    {
+      "case": "cpu-invalidate",
+      "positive_hold_return": true,
+      "uploaded": false,
+      "can_consume": true,
+      "receipt_epoch": 0,
+      "pending": 0,
+      "retired": 0,
+      "next_full": true
+    },
+    {
+      "case": "provider-reset",
+      "positive_hold_return": true,
+      "uploaded": false,
+      "can_consume": false,
+      "receipt_epoch": 13,
+      "pending": 0,
+      "retired": 0,
+      "next_full": true
+    },
+    {
+      "case": "normal",
+      "positive_hold_return": true,
+      "uploaded": false,
+      "can_consume": true,
+      "receipt_epoch": 13,
+      "pending": 0,
+      "retired": 0,
+      "next_full": false
+    },
+    {
+      "case": "service-off",
+      "positive_hold_return": false,
+      "uploaded": true,
+      "can_consume": true,
+      "receipt_epoch": 13,
+      "pending": 0,
+      "retired": 1,
+      "next_full": true
+    }
+  ]
+}

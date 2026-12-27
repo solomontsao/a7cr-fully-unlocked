@@ -1,0 +1,27 @@
+{
+  "sequences": 279936,
+  "uses": 2239488,
+  "uploads": 1986840,
+  "holds": 252648,
+  "queries": 1764540,
+  "samples": 215451,
+  "short_reply": 32,
+  "short_done": 32,
+  "short_sample": 1652,
+  "sample_bit_change": 1652,
+  "hardware": false,
+  "host_only": true,
+  "camera_io": false,
+  "primary_junit": false,
+  "source_sha256": {
+    "docs/validation/sd260-continuity/isp-state-check.c": "c2ed545d7dcccf94878a6bf240125d46b958a86b34047b1299f9d6557216b7e1",
+    "tools/native_recipe/continuity_isp.c": "a9fcb72a25df831b3713ecc4196fc58ea142e4843d7b0a734adedfadfe961f40",
+    "tools/native_recipe/continuity_isp.h": "6ed9a89e5d88b2f604205684eccef5e869b98c59f5c0c4a4018fdcb893c4c45d",
+    "tools/native_recipe/colour_receipt.h": "07d8b598b249256c864f7492868c285d16e61c3922dcd70f5cd3d200cec02958"
+  },
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "identical_runs": [
+    "-O0",
+    "-O2"
+  ]
+}

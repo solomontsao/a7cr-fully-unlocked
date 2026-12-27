@@ -1,0 +1,51 @@
+{
+  "banks": 2,
+  "cases_per_build": 312,
+  "channels": 4,
+  "initial_and_retained_paths": 3,
+  "runs": {
+    "O0": {
+      "deadline_checks": 72,
+      "explicit_expiry_rearmed_consumed": 24,
+      "implicit_expiry_stopped": 24,
+      "late_cancel_rejected": 24,
+      "termination_after_use": 72,
+      "termination_before_use": 96
+    },
+    "O2": {
+      "deadline_checks": 72,
+      "explicit_expiry_rearmed_consumed": 24,
+      "implicit_expiry_stopped": 24,
+      "late_cancel_rejected": 24,
+      "termination_after_use": 72,
+      "termination_before_use": 96
+    },
+    "Os": {
+      "deadline_checks": 72,
+      "explicit_expiry_rearmed_consumed": 24,
+      "implicit_expiry_stopped": 24,
+      "late_cancel_rejected": 24,
+      "termination_after_use": 72,
+      "termination_before_use": 96
+    }
+  },
+  "scope": {
+    "camera_io": false,
+    "format": 8,
+    "hardware_completion": false,
+    "hardware_reset": false,
+    "installable": false,
+    "platform_drain_verified": false,
+    "revision": 2,
+    "serialized": true,
+    "skip_authorized": false,
+    "software_only": true,
+    "synthetic_events": true
+  },
+  "sources": {
+    "continuity_sink.c": "abd7368998398d695cd992f766d5fac50ccbd51456407ea6c6f5bed8312bb8cb",
+    "continuity_sink.h": "220cb94001684c2703c2b3a26cd082505e008d0551a56f85b43945f36d191801",
+    "sink-review.c": "8efb7c29fe8aedaf10f82940200b0988fd8bf1e812c8582453c9807c16d283c1",
+    "sink-review.py": "301691b55f7b2dec7091a64f00c289b1a42e63fb3f01724e2357966c58ff733b"
+  }
+}

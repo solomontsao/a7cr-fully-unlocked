@@ -1,0 +1,274 @@
+{
+  "runs": {
+    "O0": {
+      "bad_events": 156,
+      "bad_reads": 3742,
+      "boundaries": 46,
+      "orders": 56,
+      "profiles": {
+        "after-loss": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "after-reset": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "before-loss": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 271
+        },
+        "before-reset": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 271
+        },
+        "late-cancel": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-loss": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-reset": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-timeout": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "stable": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 1,
+          "uploads": 4,
+          "uses": 17,
+          "write_mask": 15
+        }
+      },
+      "races": {
+        "consumed_first": 99,
+        "revoked_first": 93
+      }
+    },
+    "O2": {
+      "bad_events": 156,
+      "bad_reads": 3742,
+      "boundaries": 46,
+      "orders": 56,
+      "profiles": {
+        "after-loss": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "after-reset": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "before-loss": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 271
+        },
+        "before-reset": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 271
+        },
+        "late-cancel": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-loss": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-reset": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-timeout": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "stable": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 1,
+          "uploads": 4,
+          "uses": 17,
+          "write_mask": 15
+        }
+      },
+      "races": {
+        "consumed_first": 100,
+        "revoked_first": 92
+      }
+    },
+    "Os": {
+      "bad_events": 156,
+      "bad_reads": 3742,
+      "boundaries": 46,
+      "orders": 56,
+      "profiles": {
+        "after-loss": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "after-reset": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "before-loss": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 271
+        },
+        "before-reset": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 271
+        },
+        "late-cancel": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-loss": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-reset": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "late-timeout": {
+          "cancelled": 1,
+          "consumed": 16,
+          "readbacks": 2,
+          "uploads": 5,
+          "uses": 17,
+          "write_mask": 527
+        },
+        "stable": {
+          "cancelled": 0,
+          "consumed": 17,
+          "readbacks": 1,
+          "uploads": 4,
+          "uses": 17,
+          "write_mask": 15
+        }
+      },
+      "races": {
+        "consumed_first": 94,
+        "revoked_first": 98
+      }
+    }
+  },
+  "scope": {
+    "camera_io": false,
+    "format": 8,
+    "hardware": false,
+    "independent_isp_ack": false,
+    "installable": false,
+    "revision": 2,
+    "serialized_software_receiver": true,
+    "skip_authorized": false
+  },
+  "sources": {
+    "tests/sd260_continuity_sink.c": "6b4092162f943f75618357c6108b971f8c6bcaa95b616805fc1a9477123c597a",
+    "tools/native_recipe/colour_receipt.h": "07d8b598b249256c864f7492868c285d16e61c3922dcd70f5cd3d200cec02958",
+    "tools/native_recipe/continuity_isp.c": "a9fcb72a25df831b3713ecc4196fc58ea142e4843d7b0a734adedfadfe961f40",
+    "tools/native_recipe/continuity_isp.h": "6ed9a89e5d88b2f604205684eccef5e869b98c59f5c0c4a4018fdcb893c4c45d",
+    "tools/native_recipe/continuity_sink.c": "abd7368998398d695cd992f766d5fac50ccbd51456407ea6c6f5bed8312bb8cb",
+    "tools/native_recipe/continuity_sink.h": "220cb94001684c2703c2b3a26cd082505e008d0551a56f85b43945f36d191801"
+  }
+}

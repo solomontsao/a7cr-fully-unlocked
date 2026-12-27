@@ -1,0 +1,69 @@
+{
+  "ack_budget": 1056,
+  "ack_bytes": 1056,
+  "ack_margin": 0,
+  "ack_sha256": "b9247b18bceb0ff531f3791e6decff64deab57f06b7f2d3a931237b0fb63858c",
+  "camera_io": false,
+  "changed_code_components": [
+    "ack",
+    "publication"
+  ],
+  "classification": [
+    {
+      "bytes_scanned": 70272,
+      "direction": "forward",
+      "empty_path_cpu_only": true,
+      "exact_whole_range": true,
+      "managed_or_classified_probes": 4,
+      "nonzero_byte_probes": 12,
+      "words": 17568
+    },
+    {
+      "bytes_scanned": 70272,
+      "direction": "reverse",
+      "empty_path_cpu_only": true,
+      "exact_whole_range": true,
+      "managed_or_classified_probes": 4,
+      "nonzero_byte_probes": 12,
+      "words": 17568
+    }
+  ],
+  "component_count": 24,
+  "cp_source_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "experiment_pages": {
+    "code_bytes": 2624,
+    "code_margin": 1472,
+    "code_sha256": "59bd86d47a5227380dd1c0c62417e1c438fdfae98c5901f4671c8048848b63b6",
+    "deferred_read_calls_eager_provider": false,
+    "hardware_provider": false,
+    "named_entry_count": 7,
+    "service_entry_bytes": 12,
+    "state_bytes": 1784,
+    "state_margin": 1288,
+    "state_overlays_inactive_eager_data": true,
+    "state_page_bytes": 4096
+  },
+  "format": 8,
+  "fragment_count": 143,
+  "frozen_cpu_receipt_sha256": "a46db13a748b819115c53058b0686ff18ef393c656edb73b49f5f7b9deae208c",
+  "full_cpu_replay": false,
+  "hardware_completion": false,
+  "installable": false,
+  "joint_bridge_sha256": "4bae0d8bb5aa60ee7cf431e77d8d5bb0eaf587928f3071960f1a1902d7143243",
+  "legacy_bin": false,
+  "old_ack_bytes": 1052,
+  "provider_verified": false,
+  "publication_changed_bytes": 2,
+  "publication_reproduced_by_reuse_binding_only": true,
+  "repeated_or_overlapping_ranges": false,
+  "reviewed_sources": {
+    "tests/sd260_continuity_cpu.c": "ab58aed7d85f677ab7eb00a44f9bf0ca17ad7c919a64161878ae74a438a92719",
+    "tests/sd260_continuity_isp_client.c": "39d37474ab6bbbdffe13dbcd59f1467ff8d48d9ee19a41da9860352cb61a81d5",
+    "tests/sd260_continuity_isp_support.py": "360821f88bd39a516a1f60f6558f0fb29d2b906752fe6dcfb7a23c90202ab8fb",
+    "tests/sd260_continuity_judge.c": "cd0391f72d4ee7792047443a3e3a34177298a30f340d2ab56cffd0c9cbb2d301",
+    "tests/sd260_continuity_start.py": "34ac6686346440399726f9911e02a0e6dfdd5061b9a9285881d73c8a3d160d2c",
+    "tools/native_recipe/continuity_isp.c": "a9fcb72a25df831b3713ecc4196fc58ea142e4843d7b0a734adedfadfe961f40",
+    "tools/native_recipe/continuity_isp.h": "6ed9a89e5d88b2f604205684eccef5e869b98c59f5c0c4a4018fdcb893c4c45d"
+  },
+  "revision": 2
+}

@@ -1,0 +1,1527 @@
+{
+  "baseline": {
+    "additional_waits": [
+      {
+        "enters": 1,
+        "entry_tick": 68773,
+        "group": 77,
+        "mask": 1024,
+        "returns": 0,
+        "task": 196
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68777,
+        "group": 77,
+        "mask": 2048,
+        "returns": 0,
+        "task": 197
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68799,
+        "group": 77,
+        "mask": 8192,
+        "returns": 0,
+        "task": 201
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68803,
+        "group": 77,
+        "mask": 16384,
+        "returns": 0,
+        "task": 202
+      }
+    ],
+    "controls": {
+      "253": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68769,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68795,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 3296063,
+        "last_service_tick": 3271135,
+        "last_service_window": 91,
+        "model_read_stop": 0,
+        "model_write_stop": 0,
+        "ordinary_record_cap": 16000,
+        "pulses": 92,
+        "reached_reference_end": 1,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68756,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68761,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68782,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 3295993,
+        "reference_points": 93,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 117,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 117,
+            "next_branches": 0,
+            "returns_after_cap": 71,
+            "task": 195,
+            "waits": 118
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 92,
+        "timeline_records": 16427,
+        "timer_11_events": 0
+      },
+      "270": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68777,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68803,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 3295993,
+        "last_service_tick": 3271163,
+        "last_service_window": 91,
+        "model_read_stop": 0,
+        "model_write_stop": 0,
+        "ordinary_record_cap": 16000,
+        "pulses": 92,
+        "reached_reference_end": 1,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68760,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68765,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68791,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 3295993,
+        "reference_points": 93,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 117,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 117,
+            "next_branches": 0,
+            "returns_after_cap": 70,
+            "task": 195,
+            "waits": 118
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 92,
+        "timeline_records": 16421,
+        "timer_11_events": 0
+      }
+    },
+    "final_model_tick": 3295993,
+    "last_service_tick": 3271144,
+    "last_service_window": 91,
+    "model_read_stop": 0,
+    "model_write_stop": 0,
+    "ordinary_record_cap": 16000,
+    "pulses": 92,
+    "reached_reference_end": 1,
+    "receiving_tasks": [
+      {
+        "enters": 1,
+        "entry_tick": 68760,
+        "group": 77,
+        "mask": 8,
+        "returns": 0,
+        "task": 193
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68765,
+        "group": 77,
+        "mask": 2,
+        "returns": 0,
+        "task": 194
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68787,
+        "group": 77,
+        "mask": 128,
+        "returns": 0,
+        "task": 198
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68791,
+        "group": 77,
+        "mask": 32,
+        "returns": 0,
+        "task": 199
+      }
+    ],
+    "reference_end_tick": 3295993,
+    "reference_points": 93,
+    "retained_markers": 13,
+    "sending_tasks": [
+      {
+        "cleared": 119,
+        "group": 77,
+        "mask": 512,
+        "matched_local_returns": 119,
+        "next_branches": 0,
+        "returns_after_cap": 70,
+        "task": 195,
+        "waits": 120
+      },
+      {
+        "cleared": 0,
+        "group": 77,
+        "mask": 4096,
+        "matched_local_returns": 0,
+        "next_branches": 0,
+        "returns_after_cap": 0,
+        "task": 200,
+        "waits": 1
+      }
+    ],
+    "sent_pulses": 92,
+    "timeline_records": 16421,
+    "timer_11_events": 0
+  },
+  "early": {
+    "additional_waits": [
+      {
+        "enters": 1,
+        "entry_tick": 68773,
+        "group": 77,
+        "mask": 1024,
+        "returns": 0,
+        "task": 196
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68777,
+        "group": 77,
+        "mask": 2048,
+        "returns": 0,
+        "task": 197
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68799,
+        "group": 77,
+        "mask": 8192,
+        "returns": 0,
+        "task": 201
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68803,
+        "group": 77,
+        "mask": 16384,
+        "returns": 0,
+        "task": 202
+      }
+    ],
+    "controls": {
+      "253": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68769,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68795,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 17908021,
+        "last_service_tick": 16163734,
+        "last_service_window": 470,
+        "local_request": {
+          "after_call_through_return": 0,
+          "after_return": 347,
+          "call_tick": 16848029,
+          "final_tick": 17904020,
+          "first_tick": 68675,
+          "four_rx_active": 947,
+          "frame": 490,
+          "last_precheck_tick": 16163733,
+          "last_precheck_window": 470,
+          "local_result": 0,
+          "nonempty_egress": 942,
+          "observed_precheck_cycles": 282,
+          "paired_cycles_after_return": 0,
+          "paired_tick_and_instruction_offsets": [
+            [
+              1,
+              191,
+              192
+            ],
+            [
+              1,
+              191,
+              192
+            ]
+          ],
+          "return_tick": 16848037,
+          "snapshot_count": 948,
+          "task": 156,
+          "through_call": 601,
+          "tx_paired_cycles": 2,
+          "tx_per_site_limit_before_frame_484": 2,
+          "tx_samples": 4,
+          "zero_tx_ready": 948
+        },
+        "model_read_stop": 0,
+        "model_write_stop": 1,
+        "ordinary_record_cap": 16000,
+        "pulses": 522,
+        "reached_reference_end": 0,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68756,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68761,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68782,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 18867993,
+        "reference_points": 551,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 282,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 282,
+            "next_branches": 0,
+            "returns_after_cap": 236,
+            "task": 195,
+            "waits": 283
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 522,
+        "shared_before_490": {
+          "pulses": 490,
+          "service": 17417,
+          "snapshots": 590
+        },
+        "timeline_records": 17417,
+        "timer_11_events": 11
+      },
+      "270": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68777,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68803,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 17942029,
+        "last_service_tick": 16162468,
+        "last_service_window": 470,
+        "local_request": {
+          "after_call_through_return": 0,
+          "after_return": 383,
+          "call_tick": 16848037,
+          "final_tick": 17940041,
+          "first_tick": 68679,
+          "four_rx_active": 991,
+          "frame": 490,
+          "last_precheck_tick": 16162467,
+          "last_precheck_window": 470,
+          "local_result": 0,
+          "nonempty_egress": 986,
+          "observed_precheck_cycles": 283,
+          "paired_cycles_after_return": 0,
+          "paired_tick_and_instruction_offsets": [
+            [
+              1,
+              191,
+              192
+            ],
+            [
+              1,
+              191,
+              192
+            ]
+          ],
+          "return_tick": 16848045,
+          "snapshot_count": 992,
+          "task": 156,
+          "through_call": 609,
+          "tx_paired_cycles": 2,
+          "tx_per_site_limit_before_frame_484": 2,
+          "tx_samples": 4,
+          "zero_tx_ready": 992
+        },
+        "model_read_stop": 0,
+        "model_write_stop": 1,
+        "ordinary_record_cap": 16000,
+        "pulses": 523,
+        "reached_reference_end": 0,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68760,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68765,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68791,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 18867993,
+        "reference_points": 551,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 283,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 283,
+            "next_branches": 0,
+            "returns_after_cap": 236,
+            "task": 195,
+            "waits": 284
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 523,
+        "shared_before_490": {
+          "pulses": 490,
+          "service": 17417,
+          "snapshots": 597
+        },
+        "timeline_records": 17417,
+        "timer_11_events": 11
+      }
+    },
+    "final_model_tick": 17228901,
+    "last_service_tick": 16162484,
+    "last_service_window": 470,
+    "local_request": {
+      "after_call_through_return": 0,
+      "after_return": 131,
+      "call_tick": 16848037,
+      "final_tick": 17228538,
+      "first_tick": 68679,
+      "four_rx_active": 739,
+      "frame": 490,
+      "last_precheck_tick": 16162482,
+      "last_precheck_window": 470,
+      "local_result": 0,
+      "nonempty_egress": 734,
+      "observed_precheck_cycles": 285,
+      "paired_cycles_after_return": 0,
+      "paired_tick_and_instruction_offsets": [
+        [
+          1,
+          191,
+          192
+        ],
+        [
+          1,
+          191,
+          192
+        ]
+      ],
+      "return_tick": 16848045,
+      "snapshot_count": 740,
+      "task": 156,
+      "through_call": 609,
+      "tx_paired_cycles": 2,
+      "tx_per_site_limit_before_frame_484": 2,
+      "tx_samples": 4,
+      "zero_tx_ready": 740
+    },
+    "model_read_stop": 1,
+    "model_write_stop": 0,
+    "ordinary_record_cap": 16000,
+    "pulses": 502,
+    "reached_reference_end": 0,
+    "receiving_tasks": [
+      {
+        "enters": 1,
+        "entry_tick": 68760,
+        "group": 77,
+        "mask": 8,
+        "returns": 0,
+        "task": 193
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68765,
+        "group": 77,
+        "mask": 2,
+        "returns": 0,
+        "task": 194
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68787,
+        "group": 77,
+        "mask": 128,
+        "returns": 0,
+        "task": 198
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68791,
+        "group": 77,
+        "mask": 32,
+        "returns": 0,
+        "task": 199
+      }
+    ],
+    "reference_end_tick": 18867993,
+    "reference_points": 551,
+    "retained_markers": 13,
+    "sending_tasks": [
+      {
+        "cleared": 285,
+        "group": 77,
+        "mask": 512,
+        "matched_local_returns": 285,
+        "next_branches": 0,
+        "returns_after_cap": 236,
+        "task": 195,
+        "waits": 286
+      },
+      {
+        "cleared": 0,
+        "group": 77,
+        "mask": 4096,
+        "matched_local_returns": 0,
+        "next_branches": 0,
+        "returns_after_cap": 0,
+        "task": 200,
+        "waits": 1
+      }
+    ],
+    "sent_pulses": 502,
+    "shared_before_490": {
+      "pulses": 490,
+      "service": 17417,
+      "snapshots": 597
+    },
+    "timeline_records": 17417,
+    "timer_11_events": 11
+  },
+  "extended": {
+    "additional_waits": [
+      {
+        "enters": 1,
+        "entry_tick": 68773,
+        "group": 77,
+        "mask": 1024,
+        "returns": 0,
+        "task": 196
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68777,
+        "group": 77,
+        "mask": 2048,
+        "returns": 0,
+        "task": 197
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68799,
+        "group": 77,
+        "mask": 8192,
+        "returns": 0,
+        "task": 201
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68803,
+        "group": 77,
+        "mask": 16384,
+        "returns": 0,
+        "task": 202
+      }
+    ],
+    "controls": {
+      "253": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68769,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68795,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 18867993,
+        "last_service_tick": 18163979,
+        "last_service_window": 529,
+        "model_read_stop": 0,
+        "model_write_stop": 0,
+        "ordinary_record_cap": 16000,
+        "pulses": 550,
+        "reached_reference_end": 1,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68756,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68761,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68782,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 18867993,
+        "reference_points": 551,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 283,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 283,
+            "next_branches": 0,
+            "returns_after_cap": 237,
+            "task": 195,
+            "waits": 284
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 550,
+        "timeline_records": 17423,
+        "timer_11_events": 0
+      },
+      "270": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68777,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68803,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 18867993,
+        "last_service_tick": 18163699,
+        "last_service_window": 529,
+        "model_read_stop": 0,
+        "model_write_stop": 0,
+        "ordinary_record_cap": 16000,
+        "pulses": 550,
+        "reached_reference_end": 1,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68760,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68765,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68791,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 18867993,
+        "reference_points": 551,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 284,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 284,
+            "next_branches": 0,
+            "returns_after_cap": 237,
+            "task": 195,
+            "waits": 285
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 550,
+        "timeline_records": 17423,
+        "timer_11_events": 0
+      }
+    },
+    "final_model_tick": 18868009,
+    "last_service_tick": 18163698,
+    "last_service_window": 529,
+    "model_read_stop": 0,
+    "model_write_stop": 0,
+    "ordinary_record_cap": 16000,
+    "pulses": 550,
+    "reached_reference_end": 1,
+    "receiving_tasks": [
+      {
+        "enters": 1,
+        "entry_tick": 68760,
+        "group": 77,
+        "mask": 8,
+        "returns": 0,
+        "task": 193
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68765,
+        "group": 77,
+        "mask": 2,
+        "returns": 0,
+        "task": 194
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68787,
+        "group": 77,
+        "mask": 128,
+        "returns": 0,
+        "task": 198
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68791,
+        "group": 77,
+        "mask": 32,
+        "returns": 0,
+        "task": 199
+      }
+    ],
+    "reference_end_tick": 18867993,
+    "reference_points": 551,
+    "retained_markers": 13,
+    "sending_tasks": [
+      {
+        "cleared": 286,
+        "group": 77,
+        "mask": 512,
+        "matched_local_returns": 286,
+        "next_branches": 0,
+        "returns_after_cap": 237,
+        "task": 195,
+        "waits": 287
+      },
+      {
+        "cleared": 0,
+        "group": 77,
+        "mask": 4096,
+        "matched_local_returns": 0,
+        "next_branches": 0,
+        "returns_after_cap": 0,
+        "task": 200,
+        "waits": 1
+      }
+    ],
+    "sent_pulses": 550,
+    "timeline_records": 17423,
+    "timer_11_events": 0
+  },
+  "late": {
+    "additional_waits": [
+      {
+        "enters": 1,
+        "entry_tick": 68773,
+        "group": 77,
+        "mask": 1024,
+        "returns": 0,
+        "task": 196
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68777,
+        "group": 77,
+        "mask": 2048,
+        "returns": 0,
+        "task": 197
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68799,
+        "group": 77,
+        "mask": 8192,
+        "returns": 0,
+        "task": 201
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68803,
+        "group": 77,
+        "mask": 16384,
+        "returns": 0,
+        "task": 202
+      }
+    ],
+    "controls": {
+      "253": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68769,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68795,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 18867993,
+        "last_service_tick": 18165495,
+        "last_service_window": 529,
+        "local_request": {
+          "after_call_through_return": 0,
+          "after_return": 440,
+          "call_tick": 17528028,
+          "final_tick": 18858028,
+          "first_tick": 68675,
+          "four_rx_active": 1240,
+          "frame": 510,
+          "last_precheck_tick": 18165493,
+          "last_precheck_window": 529,
+          "local_result": 0,
+          "nonempty_egress": 1235,
+          "observed_precheck_cycles": 283,
+          "paired_cycles_after_return": 1,
+          "paired_tick_and_instruction_offsets": [
+            [
+              1,
+              191,
+              192
+            ],
+            [
+              1,
+              191,
+              192
+            ],
+            [
+              1,
+              191,
+              192
+            ]
+          ],
+          "return_tick": 17528036,
+          "snapshot_count": 1241,
+          "task": 156,
+          "through_call": 801,
+          "tx_paired_cycles": 3,
+          "tx_per_site_limit_before_frame_484": 2,
+          "tx_samples": 6,
+          "zero_tx_ready": 1241
+        },
+        "model_read_stop": 0,
+        "model_write_stop": 0,
+        "ordinary_record_cap": 16000,
+        "pulses": 550,
+        "reached_reference_end": 1,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68756,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68761,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68782,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 18867993,
+        "reference_points": 551,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 283,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 283,
+            "next_branches": 0,
+            "returns_after_cap": 237,
+            "task": 195,
+            "waits": 284
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 550,
+        "shared_before_490": {
+          "pulses": 490,
+          "service": 17417,
+          "snapshots": 590
+        },
+        "timeline_records": 17423,
+        "timer_11_events": 11
+      },
+      "270": {
+        "additional_waits": [
+          {
+            "enters": 1,
+            "entry_tick": 68773,
+            "group": 77,
+            "mask": 1024,
+            "returns": 0,
+            "task": 196
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68777,
+            "group": 77,
+            "mask": 2048,
+            "returns": 0,
+            "task": 197
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68799,
+            "group": 77,
+            "mask": 8192,
+            "returns": 0,
+            "task": 201
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68803,
+            "group": 77,
+            "mask": 16384,
+            "returns": 0,
+            "task": 202
+          }
+        ],
+        "final_model_tick": 17909496,
+        "last_service_tick": 16162468,
+        "last_service_window": 470,
+        "local_request": {
+          "after_call_through_return": 0,
+          "after_return": 131,
+          "call_tick": 17528037,
+          "final_tick": 17906653,
+          "first_tick": 68679,
+          "four_rx_active": 959,
+          "frame": 510,
+          "last_precheck_tick": 16162467,
+          "last_precheck_window": 470,
+          "local_result": 0,
+          "nonempty_egress": 954,
+          "observed_precheck_cycles": 283,
+          "paired_cycles_after_return": 0,
+          "paired_tick_and_instruction_offsets": [
+            [
+              1,
+              191,
+              192
+            ],
+            [
+              1,
+              191,
+              192
+            ]
+          ],
+          "return_tick": 17528045,
+          "snapshot_count": 960,
+          "task": 156,
+          "through_call": 829,
+          "tx_paired_cycles": 2,
+          "tx_per_site_limit_before_frame_484": 2,
+          "tx_samples": 4,
+          "zero_tx_ready": 960
+        },
+        "model_read_stop": 0,
+        "model_write_stop": 1,
+        "ordinary_record_cap": 16000,
+        "pulses": 522,
+        "reached_reference_end": 0,
+        "receiving_tasks": [
+          {
+            "enters": 1,
+            "entry_tick": 68760,
+            "group": 77,
+            "mask": 8,
+            "returns": 0,
+            "task": 193
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68765,
+            "group": 77,
+            "mask": 2,
+            "returns": 0,
+            "task": 194
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68787,
+            "group": 77,
+            "mask": 128,
+            "returns": 0,
+            "task": 198
+          },
+          {
+            "enters": 1,
+            "entry_tick": 68791,
+            "group": 77,
+            "mask": 32,
+            "returns": 0,
+            "task": 199
+          }
+        ],
+        "reference_end_tick": 18867993,
+        "reference_points": 551,
+        "retained_markers": 13,
+        "sending_tasks": [
+          {
+            "cleared": 283,
+            "group": 77,
+            "mask": 512,
+            "matched_local_returns": 283,
+            "next_branches": 0,
+            "returns_after_cap": 236,
+            "task": 195,
+            "waits": 284
+          },
+          {
+            "cleared": 0,
+            "group": 77,
+            "mask": 4096,
+            "matched_local_returns": 0,
+            "next_branches": 0,
+            "returns_after_cap": 0,
+            "task": 200,
+            "waits": 1
+          }
+        ],
+        "sent_pulses": 522,
+        "shared_before_490": {
+          "pulses": 490,
+          "service": 17417,
+          "snapshots": 597
+        },
+        "timeline_records": 17417,
+        "timer_11_events": 11
+      }
+    },
+    "final_model_tick": 17940754,
+    "last_service_tick": 16162484,
+    "last_service_window": 470,
+    "local_request": {
+      "after_call_through_return": 0,
+      "after_return": 146,
+      "call_tick": 17528037,
+      "final_tick": 17940039,
+      "first_tick": 68679,
+      "four_rx_active": 974,
+      "frame": 510,
+      "last_precheck_tick": 16162482,
+      "last_precheck_window": 470,
+      "local_result": 0,
+      "nonempty_egress": 969,
+      "observed_precheck_cycles": 285,
+      "paired_cycles_after_return": 0,
+      "paired_tick_and_instruction_offsets": [
+        [
+          1,
+          191,
+          192
+        ],
+        [
+          1,
+          191,
+          192
+        ]
+      ],
+      "return_tick": 17528045,
+      "snapshot_count": 975,
+      "task": 156,
+      "through_call": 829,
+      "tx_paired_cycles": 2,
+      "tx_per_site_limit_before_frame_484": 2,
+      "tx_samples": 4,
+      "zero_tx_ready": 975
+    },
+    "model_read_stop": 0,
+    "model_write_stop": 1,
+    "ordinary_record_cap": 16000,
+    "pulses": 523,
+    "reached_reference_end": 0,
+    "receiving_tasks": [
+      {
+        "enters": 1,
+        "entry_tick": 68760,
+        "group": 77,
+        "mask": 8,
+        "returns": 0,
+        "task": 193
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68765,
+        "group": 77,
+        "mask": 2,
+        "returns": 0,
+        "task": 194
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68787,
+        "group": 77,
+        "mask": 128,
+        "returns": 0,
+        "task": 198
+      },
+      {
+        "enters": 1,
+        "entry_tick": 68791,
+        "group": 77,
+        "mask": 32,
+        "returns": 0,
+        "task": 199
+      }
+    ],
+    "reference_end_tick": 18867993,
+    "reference_points": 551,
+    "retained_markers": 13,
+    "sending_tasks": [
+      {
+        "cleared": 285,
+        "group": 77,
+        "mask": 512,
+        "matched_local_returns": 285,
+        "next_branches": 0,
+        "returns_after_cap": 236,
+        "task": 195,
+        "waits": 286
+      },
+      {
+        "cleared": 0,
+        "group": 77,
+        "mask": 4096,
+        "matched_local_returns": 0,
+        "next_branches": 0,
+        "returns_after_cap": 0,
+        "task": 200,
+        "waits": 1
+      }
+    ],
+    "sent_pulses": 523,
+    "shared_before_490": {
+      "pulses": 490,
+      "service": 17417,
+      "snapshots": 597
+    },
+    "timeline_records": 17417,
+    "timer_11_events": 11
+  }
+}

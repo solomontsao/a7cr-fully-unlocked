@@ -1,0 +1,658 @@
+{
+  "body_bytes": 48,
+  "box_bytes": 164,
+  "consumer_count": 1,
+  "device_io": false,
+  "input_stability_verified": false,
+  "latest_generation_max": 1073741822,
+  "latest_only": true,
+  "lease_serial_max": 4294967294,
+  "model": {
+    "edges": {
+      "admit-copy": 91,
+      "cancel": 1236,
+      "choose": 306,
+      "idle": 357,
+      "issue": 618,
+      "issue-final": 618,
+      "mark-seen": 1236,
+      "pin": 722,
+      "publish": 127,
+      "publish-final": 127,
+      "read": 1236,
+      "retry": 566,
+      "rotate-reader": 612,
+      "rotate-version": 87,
+      "rotate-writer": 36,
+      "select": 88,
+      "stale": 566,
+      "unpin": 1236,
+      "validate": 306,
+      "write-byte": 6096
+    },
+    "examples": {
+      "cancel_requires_rotation": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "issue-final",
+          1
+        ],
+        [
+          "cancel",
+          1
+        ]
+      ],
+      "in_flight_at_last_serial": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "issue-final",
+          1
+        ],
+        [
+          "publish",
+          1
+        ]
+      ],
+      "newer_after_seen": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "issue",
+          1
+        ],
+        [
+          "mark-seen",
+          1
+        ]
+      ],
+      "tag_differs_same_slot": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "stale",
+          1
+        ]
+      ],
+      "tentative_overlap": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "write-byte",
+          1
+        ]
+      ],
+      "version_full_still_readable": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish-final",
+          1
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "issue",
+          1
+        ]
+      ]
+    },
+    "longest_consumer_steps": 9,
+    "quiescent_pending": 114,
+    "states": 6525,
+    "transitions": 16267
+  },
+  "pending_is_consumer_only": true,
+  "physical_concurrency_proven": false,
+  "platform_notification_bound": false,
+  "producer_count": 1,
+  "rejected_models": {
+    "forget-cancel": {
+      "example": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "issue",
+          1
+        ],
+        [
+          "cancel",
+          1
+        ]
+      ],
+      "violation": "pending-lost"
+    },
+    "forget-newer": {
+      "example": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "issue",
+          1
+        ],
+        [
+          "mark-seen",
+          1
+        ]
+      ],
+      "violation": "wrong-version-consumed"
+    },
+    "ignore-current": {
+      "example": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          1
+        ]
+      ],
+      "violation": "writing-current-publication"
+    },
+    "ignore-pin": {
+      "example": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          1
+        ]
+      ],
+      "violation": "writing-validated-view"
+    },
+    "skip-validation": {
+      "example": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ]
+      ],
+      "violation": "stale-stamp-accepted"
+    },
+    "slot-only": {
+      "example": [
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "choose",
+          1
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "select",
+          1
+        ],
+        [
+          "admit-copy",
+          1
+        ],
+        [
+          "write-byte",
+          48
+        ],
+        [
+          "publish",
+          1
+        ],
+        [
+          "pin",
+          1
+        ],
+        [
+          "validate",
+          1
+        ]
+      ],
+      "violation": "stale-stamp-accepted"
+    }
+  },
+  "seq_cst_word_bits": 32,
+  "serial_host_probe": {
+    "last_serial_cases": 2,
+    "last_version_cases": 24,
+    "overwrites_during_hold": 256,
+    "thumb": false
+  },
+  "slots": 3,
+  "sources": {
+    "continuity_snapshot.c": "9cf0f17d2a7c8982aec4b685d7544cf108ff243021f89d6edc814238edebaf6f",
+    "continuity_snapshot.h": "121af68ba0ed4840bd11bec2e36b562c370aef28a33e5e927b6c39dd5b6290df"
+  },
+  "tentative_pin_guarantees_stability": false,
+  "terminal_flags_overapproximate": true
+}

@@ -1,0 +1,177 @@
+{
+  "all_video_consumers_verified": false,
+  "camera_io": false,
+  "device_recovery": false,
+  "firmware_approved": false,
+  "firmware_artifact": null,
+  "format": 8,
+  "hardware_acceptance": "pending",
+  "incident_cause_confirmed": false,
+  "input_pairs": {
+    "camera_io": false,
+    "changed_events": 21,
+    "hardware_consumption": false,
+    "interrupted": 2,
+    "observed_basis_fields": 10,
+    "observed_grid_fields": 23,
+    "paired_samples": 86419,
+    "pairs": 6,
+    "reader_execution_proven": false
+  },
+  "installable": false,
+  "isp_hardware_receipt": false,
+  "junit_records": 270,
+  "junit_suites": 20,
+  "legacy_accepted": false,
+  "physical_sdk_interrupt": false,
+  "platform_ipc": false,
+  "projection": {
+    "ack_paths": {
+      "delivered": 11,
+      "late": 3,
+      "lost": 3
+    },
+    "checked_packets": 12,
+    "distinct_context_tuples": 18,
+    "distinct_trace_hashes": 34,
+    "full_input_pairs": 6,
+    "independent_receiver": false,
+    "installable": false,
+    "physical_acceptance": false,
+    "projections": 43,
+    "reached_managed_publication": false,
+    "scenarios_ending_with_stop": {
+      "early": [
+        "253",
+        "260",
+        "270"
+      ],
+      "idle": [],
+      "late": [
+        "260",
+        "270"
+      ],
+      "long": [],
+      "movie": [],
+      "still": [
+        "253",
+        "260",
+        "270"
+      ]
+    },
+    "scenes": 6,
+    "stops": 16
+  },
+  "queue34": {
+    "camera_io": false,
+    "comparator_producer_reentered": false,
+    "full_trace": false,
+    "hardware_receipt": false,
+    "identical_sections": 6,
+    "installable": false,
+    "lease_after_post": 0,
+    "mixed_snapshot_in_interleaving": true,
+    "path_tests": 1,
+    "physical_multicore": false,
+    "physical_overlap_proven": false,
+    "platform_ipc": false,
+    "read_bytes": 48,
+    "tests": 4,
+    "timer_producer_reentered": true,
+    "unwritten_offsets": [
+      22,
+      23,
+      47
+    ],
+    "written_bytes": 45
+  },
+  "recovery_and_colour": {
+    "hardware_acceptance": "pending",
+    "jobs": {
+      "custom": 24,
+      "external_pending_by_route": [
+        11,
+        8
+      ],
+      "full_boot": false,
+      "matched_route_pairs": 12,
+      "native_recovery": 4,
+      "tests": 28
+    },
+    "pool": {
+      "held": 56,
+      "publications": 68,
+      "resumed_at_next_scheduled_turn": 12,
+      "tests": 1
+    },
+    "receiver": {
+      "boundaries": 46,
+      "builds": 3,
+      "camera_io": false,
+      "cancelled": 4,
+      "consumed": 149,
+      "event_controls": 156,
+      "format": 8,
+      "hardware": false,
+      "independent_isp_ack": false,
+      "installable": false,
+      "profiles": 9,
+      "read_controls": 3742,
+      "revision": 2,
+      "serialized_orders": 56,
+      "serialized_software_receiver": true,
+      "skip_authorized": false,
+      "thread_pairs": 192,
+      "uses": 153
+    },
+    "reset": {
+      "files": 71,
+      "full_boot": false,
+      "grants": 5,
+      "tests": 9,
+      "withheld": 3
+    },
+    "snapshot": {
+      "architectures": 2,
+      "device_integration": false,
+      "host_updates": 500000,
+      "observed_reads": 5507,
+      "split_points_per_target": 49,
+      "tests": 3
+    }
+  },
+  "reviews": {
+    "cooperative_calls": 384,
+    "receive_controls": 48,
+    "service_boundaries": 28,
+    "source_layout_checked": true,
+    "state_histories": 279936,
+    "terminal_cases_per_build": 312,
+    "window_tables": 12
+  },
+  "revision": 2,
+  "route_bytes": {
+    "absent": 165240,
+    "every-loss": 168552,
+    "once": 75504,
+    "reset": 75504,
+    "reset-edge": 140280,
+    "stable": 55680
+  },
+  "schema": "a7cr-continuity-1",
+  "sdk_video": {
+    "blocked_operations": 8,
+    "camera_io": false,
+    "hardware_receipt": false,
+    "installable": false,
+    "migration_requests": 14,
+    "notification_messages_per_replay": 8,
+    "sdk_tests": 36,
+    "video_tests": 4
+  },
+  "standalone_post": 4,
+  "standalone_pressure": 24,
+  "task_sequences": 4,
+  "verified_ipc_junit": 45,
+  "video_sequences": 3
+}

@@ -1,0 +1,996 @@
+{
+  "early": {
+    "activation": "4af2e26393c8c484450e95e8663b8e4803e74ec3eb5c2ba48aa0da56752ee301",
+    "checks": {
+      "descriptor_changes": {
+        "events": 30907,
+        "sha256": "29a7f141ec6131c11c677f79d134a9e073c37a33a9ffdfe8277fc3cf104e37f0"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 502,
+        "sha256": "b92311c50bd47de7333726ce371964a59ccdc555c48b84c8e40ec733590f9d0c"
+      },
+      "requests": {
+        "events": 2,
+        "sha256": "69c4c6bb9d96f88ab7a0ed8b445bfbeabaacaa5768d2524f16529934bff3e3bb"
+      },
+      "signals": {
+        "events": 1506,
+        "sha256": "863e86a32c8fc9673fbf6fa2b55a8309bdf89fa0d4ab65649a42bcec6d163051"
+      },
+      "timer11": {
+        "events": 326,
+        "sha256": "fadd19dc0a2fa0f5163a04663f8ff28dd0310c5c5fc7d33292b38c141f4e8f00"
+      },
+      "windows": {
+        "events": 503,
+        "sha256": "b0835afccc1db910e768cb751fffea6e3619e4131654f7521d20063351fba3ad"
+      }
+    },
+    "neutral": "ef7dd11526b5d2c7365dbe862e7e006d28fdbbe126fc85d25081afbf1accef5f",
+    "observer_differences": [
+      {
+        "base": 1119063,
+        "event": 1380,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "clv",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          740037139,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1418,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "clv",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 4,
+        "values": [
+          704747775,
+          0
+        ]
+      }
+    ],
+    "partial": false,
+    "pulses": 502,
+    "samples": 25924
+  },
+  "early-partial": {
+    "activation": "4af2e26393c8c484450e95e8663b8e4803e74ec3eb5c2ba48aa0da56752ee301",
+    "admitted": 0,
+    "checks": {
+      "descriptor_changes": {
+        "events": 30729,
+        "sha256": "30350f280ab4339b85e2d7f59976ca56be00fa19367a0ff64cf8342e9f305b44"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 500,
+        "sha256": "7e4687102a5d13c5571bc48e36d23c7cd22d54128790fce7486de755604a7711"
+      },
+      "requests": {
+        "events": 2,
+        "sha256": "69c4c6bb9d96f88ab7a0ed8b445bfbeabaacaa5768d2524f16529934bff3e3bb"
+      },
+      "signals": {
+        "events": 1500,
+        "sha256": "286b5846c3eb44c3e01e4075e1e58611d53c918cf333116826f284b1e5a4f167"
+      },
+      "timer11": {
+        "events": 326,
+        "sha256": "fadd19dc0a2fa0f5163a04663f8ff28dd0310c5c5fc7d33292b38c141f4e8f00"
+      },
+      "windows": {
+        "events": 500,
+        "sha256": "3b92c55efc98811a8ce06021cd0df024e4a10489cfbe934568c4c84de46b3784"
+      }
+    },
+    "end": "incomplete",
+    "faults": [],
+    "issued": 496,
+    "matched_post": 495,
+    "neutral": "aeea9a5d176efcbd9fb1264fdc8727699ce8391b472aba5b49d8205c1e78dffb",
+    "observer_differences": [
+      {
+        "base": 1119063,
+        "event": 1380,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "clv",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          740037139,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1418,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "clv",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 4,
+        "values": [
+          704747775,
+          0
+        ]
+      }
+    ],
+    "partial": true,
+    "published": 0,
+    "pulses": 500,
+    "reason": "instruction/time/zero PC boundary",
+    "received": "2e49d352a99543e371b1e43650426e3b9df1e53ea5283420c3ef4841f4280b9a",
+    "returned": 495,
+    "samples": 22377,
+    "state": "dd62de5e825358d75772e3799de9205ebb86c43c3229829b2cbc1cb4e55d1250"
+  },
+  "idle": {
+    "activation": "e7173ab39d1ce5e8b9eb8df6dc74d93540e24a86b83ce49fa6c1958758ff1d08",
+    "checks": {
+      "descriptor_changes": {
+        "events": 6208,
+        "sha256": "0cf72d31f03a60088393fc1d5c724544d812aeafdb2475e1d8e9db02867d84dd"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 92,
+        "sha256": "48823318569f39c2a0e75349ef3ddde30623b330995b936861d8e9a71c6a9a12"
+      },
+      "requests": {
+        "events": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "signals": {
+        "events": 276,
+        "sha256": "4ca929459f6df85766e73866679e5a7f15a535428a4e1edc0b29f4443560b99b"
+      },
+      "timer11": {
+        "events": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "windows": {
+        "events": 93,
+        "sha256": "161b5b0603baeaa2239db3bac3226520d5c3c73811b60200dde3620595ab8685"
+      }
+    },
+    "neutral": "7206c9fb6e28290c5a8788b1ed294b95b7971ba13ca56ead79b8e30f6d28d1b5",
+    "observer_differences": [],
+    "partial": false,
+    "pulses": 92,
+    "samples": 1640
+  },
+  "late": {
+    "activation": "c9c43cac747b6f9e5171dfdac058781b395b41d25e6bfa4e4258b5e07c1a3fed",
+    "checks": {
+      "descriptor_changes": {
+        "events": 31751,
+        "sha256": "d3d180104c468306238f5c60b3f160943a2fa055fcd30ff1c752f1de930e9f59"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 523,
+        "sha256": "a7824321fa14fd998e2dbf352c3f379b98e501ad42e9c8fb85f704df931eb1b0"
+      },
+      "requests": {
+        "events": 2,
+        "sha256": "b431296d8aa2406058f4f4d2db661ffaf0c20199ad2845cf57ab51df1706349f"
+      },
+      "signals": {
+        "events": 1569,
+        "sha256": "a995486322b6b097e979a74cc95fde55afe1f74956bbf29feb6bb86db6f81303"
+      },
+      "timer11": {
+        "events": 326,
+        "sha256": "586e05a42a9dc854bbf40d11829b7d1684daef7cbc9fc264d7578fca12ddfd73"
+      },
+      "windows": {
+        "events": 524,
+        "sha256": "144b7a26ca274c4c4d97e98f578cda642bf1b59ee811da2a0477dacdfc093264"
+      }
+    },
+    "neutral": "34b03b6f057317c508aeaed753bdada08f1ab092e668ab9467949116e8e511ea",
+    "observer_differences": [
+      {
+        "base": 1119063,
+        "event": 1380,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "clv",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          740037139,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1418,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "clv",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 4,
+        "values": [
+          704747775,
+          0
+        ]
+      }
+    ],
+    "partial": false,
+    "pulses": 523,
+    "samples": 28492
+  },
+  "late-partial": {
+    "activation": "c9c43cac747b6f9e5171dfdac058781b395b41d25e6bfa4e4258b5e07c1a3fed",
+    "admitted": 0,
+    "checks": {
+      "descriptor_changes": {
+        "events": 31434,
+        "sha256": "bc69b4ad1f007915ad63caee872b862ef271abdf13b03937e6993b9a8e64cbc8"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 517,
+        "sha256": "a59a61e5d4582a25788e8451ddf8b35290575fe80ffe2208ba639939eb357726"
+      },
+      "requests": {
+        "events": 2,
+        "sha256": "b431296d8aa2406058f4f4d2db661ffaf0c20199ad2845cf57ab51df1706349f"
+      },
+      "signals": {
+        "events": 1551,
+        "sha256": "b25a63df5e43d9d1292ab6c1f4f20d3f8ae9e51a2f2927c0c1b8fa422aa321c5"
+      },
+      "timer11": {
+        "events": 326,
+        "sha256": "586e05a42a9dc854bbf40d11829b7d1684daef7cbc9fc264d7578fca12ddfd73"
+      },
+      "windows": {
+        "events": 517,
+        "sha256": "e404fd32797912c550a22532c9bac2319f1e841d32252d6a53f4e783793bfc65"
+      }
+    },
+    "end": "incomplete",
+    "faults": [],
+    "issued": 514,
+    "matched_post": 514,
+    "neutral": "761bf1af16380c31544a501da7197d2989c1c8097c45b1ec98035a2107b7b589",
+    "observer_differences": [
+      {
+        "base": 1119063,
+        "event": 1380,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1386,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "clv",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          740037139,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1387,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1418,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1419,
+        "field": "clv",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 4,
+        "values": [
+          704747775,
+          0
+        ]
+      }
+    ],
+    "partial": true,
+    "published": 0,
+    "pulses": 517,
+    "reason": "instruction/time/zero PC boundary",
+    "received": "2e49d352a99543e371b1e43650426e3b9df1e53ea5283420c3ef4841f4280b9a",
+    "returned": 513,
+    "samples": 22268,
+    "state": "dd62de5e825358d75772e3799de9205ebb86c43c3229829b2cbc1cb4e55d1250"
+  },
+  "long": {
+    "activation": "42d3a68cd62e66b85c7c6fe0d547d0160019b648ef58dfdfbbcf45dc78486482",
+    "checks": {
+      "descriptor_changes": {
+        "events": 32467,
+        "sha256": "6726fcdbc4a17b19d22ec0cae01c62e9bb32eeb5f8ac3ce502f39427d15d3786"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 550,
+        "sha256": "41ba89399e9d70a325ed2e5fc2df55accdd12f2e3d8eebb067d24413407cda8a"
+      },
+      "requests": {
+        "events": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "signals": {
+        "events": 1650,
+        "sha256": "38b24657c2ea820be74f8ee2d1e264fdcc72278049b826f9b37f9f04d747cf00"
+      },
+      "timer11": {
+        "events": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "windows": {
+        "events": 551,
+        "sha256": "83e9c60c385159d8d91dd73ac534a0f0da0df0eff18283f8ef214806abe8c46f"
+      }
+    },
+    "neutral": "913371752450b81defda7fb29aa449f2f0463e961f668380649f6cbe3aa8b626",
+    "observer_differences": [
+      {
+        "base": 1119063,
+        "event": 1267,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1272,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1272,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1273,
+        "field": "cap",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 2,
+        "values": [
+          4627,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1273,
+        "field": "clv",
+        "frame": 17,
+        "offset": 4919,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          740037139,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 1273,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1299,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1300,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      },
+      {
+        "base": 1184599,
+        "event": 1300,
+        "field": "clv",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 4,
+        "values": [
+          704747775,
+          0
+        ]
+      }
+    ],
+    "partial": false,
+    "pulses": 550,
+    "samples": 19148
+  },
+  "movie": {
+    "activation": "1de1425bf73db43d82d2fac7f32a87d95f4ec8e2470317e6bcdafe777c465105",
+    "checks": {
+      "descriptor_changes": {
+        "events": 4271,
+        "sha256": "0433573363eb9a59ba9a3a29b43be19f392b52af2a3fc9a0d16beecd3443eebd"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 28,
+        "sha256": "a80760ab953cebe338769d88aa1c00a1d8b63611675b5846e9a4fbae66e54a41"
+      },
+      "requests": {
+        "events": 2,
+        "sha256": "bef3c452eeb84d2c66edbf49084c616360651c5ad72d627cd09ef4b0db3f4d6c"
+      },
+      "signals": {
+        "events": 84,
+        "sha256": "6497a3817eabae5376f4da308182c4baa5929f197cc0b1651f1d8d237a3c718b"
+      },
+      "timer11": {
+        "events": 326,
+        "sha256": "a8822b71bcb1e4216e9ee7ada7480822bc08a3247cd42e34cb875e6ed2e11616"
+      },
+      "windows": {
+        "events": 29,
+        "sha256": "fac098451610e03d109a13f3d45e91b82d0a669c0051d9d5d8e5c55efd1631bd"
+      }
+    },
+    "neutral": "5ab4241199443ff085e88dccc024ad90905173790a6326a8946ffe477198270f",
+    "observer_differences": [
+      {
+        "base": 1119063,
+        "event": 5742,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 5743,
+        "field": "r6cb",
+        "frame": 17,
+        "offset": 4963,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          455660,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 5801,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 5802,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      },
+      {
+        "base": 1119063,
+        "event": 5818,
+        "field": "key_path",
+        "frame": 17,
+        "offset": 5015,
+        "region": "grid",
+        "size": 4,
+        "values": [
+          859057171,
+          0
+        ]
+      }
+    ],
+    "partial": false,
+    "pulses": 28,
+    "samples": 9200
+  },
+  "still": {
+    "activation": "3448d47845b6b1012000f1dddae69c15edc4c7e311c72a58ed54d35f4d92a58f",
+    "checks": {
+      "descriptor_changes": {
+        "events": 3391,
+        "sha256": "fbb138731db545b2e5f621e19e1f43ddc17a4f7d6e28a0208325a314bd6b8adc"
+      },
+      "gates": {
+        "events": 12,
+        "sha256": "835c71beebb87bea64996590ab3a59c72be055bc48b6c547c55e529414e51da9"
+      },
+      "pulses": {
+        "events": 35,
+        "sha256": "175faacf8e15565a4eefd3b5343db57ae19cdf948645489eb2169ed93dc3ac89"
+      },
+      "requests": {
+        "events": 2,
+        "sha256": "62538c8bd13469eb408f1269e264c414d82ef2a62f5f1b119359485ad8adfe3f"
+      },
+      "signals": {
+        "events": 105,
+        "sha256": "813f85e1158a342f80d9617da1e585349c8a39a7e9822dcc71c25066637d9acc"
+      },
+      "timer11": {
+        "events": 326,
+        "sha256": "b5c74657442ae05293dc8dd48b599189b2c2c20dea3c9c47a51adf6c3c13fa08"
+      },
+      "windows": {
+        "events": 36,
+        "sha256": "5acdbad00aac76d9121ae0d62f05f248fb59c1620965995f9c844379eddf3adb"
+      }
+    },
+    "neutral": "3546b3cff2a422d4dd05d23b0ffc7661bde23de7097637b4fb0003182a337ee8",
+    "observer_differences": [
+      {
+        "base": 1184599,
+        "event": 1781,
+        "field": "cap",
+        "frame": 18,
+        "offset": 7,
+        "region": "cc1_basis",
+        "size": 2,
+        "values": [
+          39167,
+          0
+        ]
+      }
+    ],
+    "partial": false,
+    "pulses": 35,
+    "samples": 2015
+  }
+}

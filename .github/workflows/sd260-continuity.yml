@@ -1,0 +1,43 @@
+name: Check SD 2.60 continuity on Mac and Windows
+on:
+  push:
+    branches: [research/sd260-r2-runtime]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+            chrome: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+          - os: windows-2022
+            arch: x64
+            chrome: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: ${{ matrix.arch }}
+      - name: Verify archive, desktop ZIP, R2 inputs and negative controls
+        run: python -I -B -S docs/validation/sd260-continuity/check.py
+      - name: Test the two browser pages with isolated local inputs
+        run: python -I -B -S scripts/verify_sd_260_pages.py --chrome "${{ matrix.chrome }}"
+      - name: Rerun desktop receiver and snapshot controls
+        if: runner.os == 'macOS'
+        run: |
+          python -I -B -S docs/validation/sd260-continuity/sink-review.py --check
+          python -I -B -S docs/validation/sd260-continuity/snapshot-review.py --host-cc cc
+      - name: Verify no tracked file was modified
+        run: git diff --exit-code

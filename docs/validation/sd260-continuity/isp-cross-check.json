@@ -1,0 +1,59 @@
+{
+  "admission": {
+    "cases": 48,
+    "causes": [
+      "reset",
+      "expiry",
+      "duplicate",
+      "refused"
+    ],
+    "ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "premature_releases": 0,
+    "synthetic_manifest": true,
+    "unexpected_entries": 0
+  },
+  "camera_io": false,
+  "device_enabled": false,
+  "hardware": false,
+  "physical_isp_ack": false,
+  "physical_platform_ipc": false,
+  "physical_sdk_interrupt": false,
+  "primary_junit": false,
+  "sdk": {
+    "blocked_after_return": 0,
+    "cases": 384,
+    "double_wakes": 0,
+    "host_pipe": true,
+    "invalid_wakes": 0,
+    "winners": {
+      "close_complete": 128,
+      "open_cancel": 64,
+      "open_complete": 64,
+      "read_cancel": 64,
+      "read_complete": 64
+    }
+  },
+  "source_sha256": {
+    "docs/validation/sd260-continuity/isp-cross-check.py": "9faf82c681254a7c3660934316fcbcb3d530c6c4afcac2fb010c2e012766211a",
+    "tests/sd260_continuity_ipc.py": "52d4c98da35fab32427fed4939dc6ec2488c3a39476f2461f70cb74f4784fceb",
+    "tests/test_sd260_continuity_ipc_faults.py": "4e693ad630a1047c7f094299adb68dbd5bf6c82bb753c990ebe5bfc7fea94a52",
+    "tools/native_recipe/colour_handoff.c": "3a729dbe4c9996b66b2f6a6cf2df78519d108269b3f28721bb03506299cdf603",
+    "tools/native_recipe/colour_transport.c": "d151c441dfad6cc098faef6e3f213ae0b65cb6ba9f2f6785395d52f871a26a0c",
+    "tools/native_recipe/continuity_ipc.c": "0fcbacfe50a85e11397acb204df62f229d33b47d3e05e35bd3fbc2dba026f305",
+    "tools/native_recipe/continuity_ipc.h": "ea96ad7d94ce300fd9238f28598e3a6db59e99cfb51e70d10c848be89fe521cd",
+    "tools/sd_lut/runtime/continuity_sdk_provider.py": "dc344750b8067aec762111f33edee4b35f10e51e3959c5932d1d2567762caf6c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "additional_independent_cases": 0,
+  "firmware_execution_on_camera": false,
+  "groups": {
+    "color": 136,
+    "composed": 15,
+    "drain": 46,
+    "queue": 5,
+    "route": 14,
+    "transport": 54
+  },
+  "headers": 10,
+  "normalized_concurrency_cases": 4,
+  "paired_digest": "db03213c96b01dbc064fd7f9445cac03e83ed44ed1d28b0c76f7a0225e51f42b",
+  "properties": 162,
+  "replay_host": "desktop",
+  "tests": 270
+}

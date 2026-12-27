@@ -1,0 +1,210 @@
+{
+  "device_io": false,
+  "full_cold_boot": false,
+  "hardware_acceptance": "pending",
+  "independent_boot_loader": false,
+  "junit": {
+    "cp_code_bytes": 2580,
+    "cp_code_sha256": "e598803adac6496509fafed14aee082f165312aefaaade9bf7b687a294417f03",
+    "cp_state_bytes": 5456,
+    "linked": [
+      {
+        "ap_code_sha256": "b200b3677ce524e787912432439ce8ab62088848fee6be51aac20b9640321d34",
+        "colour_sha256": "1efac43244cc4bab1d8eedb13c8920d79f6ab22416fbc0f8f2b01b91eb5b86b3",
+        "cp_file_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+        "cumulative_receipts": 12,
+        "final_ack": "delivered",
+        "frame_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "gamma_sha256": "956caac085063ec89316773a0d70d59bdd729470ae5354e805004f3b7bd245c9",
+        "parameter": 21,
+        "prior_status": null,
+        "route": 1,
+        "sdk_wake": null
+      },
+      {
+        "ap_code_sha256": "b200b3677ce524e787912432439ce8ab62088848fee6be51aac20b9640321d34",
+        "colour_sha256": "6090ce670acf764c8e8c0be900024fd9d2521cdbd45b4008092b0f57b0359947",
+        "cp_file_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+        "cumulative_receipts": 11,
+        "final_ack": "lost",
+        "frame_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "gamma_sha256": "e84e129c0a5dee4ed3a909c88ac81af00060d7a0aa2e31e5180ab1e2e520d20e",
+        "parameter": 0,
+        "prior_status": null,
+        "route": 1,
+        "sdk_wake": null
+      },
+      {
+        "ap_code_sha256": "b200b3677ce524e787912432439ce8ab62088848fee6be51aac20b9640321d34",
+        "colour_sha256": "1efac43244cc4bab1d8eedb13c8920d79f6ab22416fbc0f8f2b01b91eb5b86b3",
+        "cp_file_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+        "cumulative_receipts": 11,
+        "final_ack": "late",
+        "frame_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "gamma_sha256": "956caac085063ec89316773a0d70d59bdd729470ae5354e805004f3b7bd245c9",
+        "parameter": 21,
+        "prior_status": null,
+        "route": 3,
+        "sdk_wake": null
+      },
+      {
+        "ap_code_sha256": "eeeaf96b29fe5da916a952abf1b4b266d8070da774ecb1a74953f720479cfd78",
+        "colour_sha256": "1efac43244cc4bab1d8eedb13c8920d79f6ab22416fbc0f8f2b01b91eb5b86b3",
+        "cp_file_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+        "cumulative_receipts": 12,
+        "final_ack": "delivered",
+        "frame_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "gamma_sha256": "956caac085063ec89316773a0d70d59bdd729470ae5354e805004f3b7bd245c9",
+        "parameter": 21,
+        "prior_status": -131,
+        "route": 1,
+        "sdk_wake": "interrupt"
+      },
+      {
+        "ap_code_sha256": "eeeaf96b29fe5da916a952abf1b4b266d8070da774ecb1a74953f720479cfd78",
+        "colour_sha256": "1efac43244cc4bab1d8eedb13c8920d79f6ab22416fbc0f8f2b01b91eb5b86b3",
+        "cp_file_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+        "cumulative_receipts": 12,
+        "final_ack": "delivered",
+        "frame_sha256": "668df64f35b376ea9f54644cf6b26ec481778d89ef86ad980dbfa65642e84918",
+        "gamma_sha256": "956caac085063ec89316773a0d70d59bdd729470ae5354e805004f3b7bd245c9",
+        "parameter": 21,
+        "prior_status": -203,
+        "route": 1,
+        "sdk_wake": "late"
+      }
+    ],
+    "rejection_counts": {
+      "expired": 10,
+      "mismatch": 7,
+      "protocol": 12,
+      "reset": 7,
+      "send": 4
+    },
+    "terminal_controls": 40,
+    "tests": 45
+  },
+  "platform_ipc": false,
+  "same_continuous_boot": false,
+  "separate_reset_observations": [
+    {
+      "ap_offer_in_separate_run": null,
+      "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+      "label": "253",
+      "registration_tick": 165431,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 117,
+      "task_entry_tick": 102056,
+      "trace_sha256": "513af4062f76aff6c1d07da545017a74ff7108d51f9e7f9d4ce9265a02c6a986",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    },
+    {
+      "ap_offer_in_separate_run": false,
+      "cp_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+      "label": "260-absent",
+      "registration_tick": 162424,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 119,
+      "task_entry_tick": 102060,
+      "trace_sha256": "9d1516bfe94885258fa3b6a820dac8bb8b234eebfcba414774c9e074c71733e9",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    },
+    {
+      "ap_offer_in_separate_run": true,
+      "cp_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+      "label": "260-activate",
+      "registration_tick": 162424,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 119,
+      "task_entry_tick": 102060,
+      "trace_sha256": "9d1516bfe94885258fa3b6a820dac8bb8b234eebfcba414774c9e074c71733e9",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    },
+    {
+      "ap_offer_in_separate_run": false,
+      "cp_sha256": "962accadb2d4dfcc4f4a59d33df56a6afad12589b4d3b65d71a3bf27d49b780a",
+      "label": "260-empty-card",
+      "registration_tick": 162424,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 119,
+      "task_entry_tick": 102060,
+      "trace_sha256": "38300163855d72299fbc9b98b56e1ff52eea972a15b1c6ad851814a83ae42229",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    },
+    {
+      "ap_offer_in_separate_run": true,
+      "cp_sha256": "962accadb2d4dfcc4f4a59d33df56a6afad12589b4d3b65d71a3bf27d49b780a",
+      "label": "260-neutralize",
+      "registration_tick": 162424,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 119,
+      "task_entry_tick": 102060,
+      "trace_sha256": "38300163855d72299fbc9b98b56e1ff52eea972a15b1c6ad851814a83ae42229",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    },
+    {
+      "ap_offer_in_separate_run": false,
+      "cp_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+      "label": "260-retained",
+      "registration_tick": 162424,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 119,
+      "task_entry_tick": 102060,
+      "trace_sha256": "9d1516bfe94885258fa3b6a820dac8bb8b234eebfcba414774c9e074c71733e9",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    },
+    {
+      "ap_offer_in_separate_run": null,
+      "cp_sha256": "1fad544013cfbe70b5ed579de568c87a38132c724f6f07ed8480fa2cff474943",
+      "label": "270",
+      "registration_tick": 162424,
+      "sender_next_branch_count": 0,
+      "sender_precheck_count": 117,
+      "task_entry_tick": 102060,
+      "trace_sha256": "08084a825a1e3b0331c9103813a582e3029a5cfbfeffb3bb5d3934f0d61766f2",
+      "wait_returns": 0,
+      "wait_tasks": [
+        193,
+        194,
+        198,
+        199
+      ]
+    }
+  ]
+}

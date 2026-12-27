@@ -31,7 +31,7 @@
   "errors": 0,
   "failures": 0,
   "files": {
-    "README.md": "31c983222b90fbfffdbec54b45b821f9263d9e7409754ab4575e35d8623794bd",
+    "README.md": "915804875beebe7b282b052204cc2c3c3ad569b323ac76defe565665bb1c28d6",
     "bin_studio/__init__.py": "c333ce11a45ca77289e1486a52ade3538a2477c356cdd957d571b47b33784556",
     "bin_studio/__main__.py": "bbf0d5a4a33f9f473b31bf5346337f5879a73eb0c3276c3fad37004e6a821000",
     "bin_studio/cli.py": "d20fa216321d1deaa9006a126428573c460d132d7c80bd6bfbcc2cd24027b8a8",

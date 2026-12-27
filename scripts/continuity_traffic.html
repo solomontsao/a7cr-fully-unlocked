@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A7CR 2.60 · 六槽传输记录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#142e33;font:16px/1.62 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,990px);margin:32px auto 64px}aside,.panel,article{padding:clamp(16px,3vw,30px);border-radius:14px;background:white}
+aside{background:#15373a;color:#f5fff6;position:relative;overflow:hidden}
+aside::before{content:"";position:absolute;right:-5em;top:-7em;width:19em;height:19em;border:1.6em solid #295156;border-radius:50%;box-shadow:0 0 0 2em #1b4145}
+aside>*{position:relative}aside div{font:600 .82rem ui-monospace,monospace;letter-spacing:.07em;color:#a5e1c8}
+aside p{max-width:48em;font-size:1rem}h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(25px,4vw,39px);line-height:1.3;font-weight:650;letter-spacing:-.02em}h2{font-size:1.24rem}h3{font-size:1.02rem;margin-top:1em}
+p,small,.foot,.label,.legend{color:#42595f}aside p{color:#f1faf9}
+section{margin:24px 0}input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}label{display:inline-block;padding:8px 15px;border-radius:24px;border:1px solid #afbfba;background:white;cursor:pointer;margin:0 6px 10px 0;font-size:.94rem}
+label:hover{background:#e1ebe8}input:checked+label{background:#0b625a;border-color:#0b625a;color:white}input:focus-visible+label{outline:3px solid #ba560d;outline-offset:2px}
+.case{display:none}@styles@{display:block}
+header{display:grid;grid-template-columns:.9fr 1.1fr 1.3fr;gap:12px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #dbe1de}
+strong{display:block;font-size:clamp(22px,3vw,33px);line-height:1.5}small{font-size:.56em;font-weight:500}.good{color:#086b52}.warn{color:#a53815}
+ol{display:grid;grid-template-columns:repeat(17,1fr);list-style:none;gap:4px;margin:1.1em 0 .5em;padding:0}
+li{text-align:center;font-size:.9rem;line-height:36px;border-radius:4px;font-weight:600}.write,.bar b,.legend span:first-child:before{background:#2459a4;color:white}
+.held,ol+.legend span+span:before{background:#b7ebd9;color:#174e45}.bar{height:20px;display:flex;border-radius:5px;background:#ebefee;overflow:hidden;margin:8px 0}
+.bar i,.bar+.legend span+span:before{background:#b1651e}.legend,.foot,.label{font-size:.9rem}.legend{display:flex;gap:20px;flex-wrap:wrap}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;margin-right:.45em;border-radius:2px}
+.foot{margin-top:12px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.94rem}td,th{text-align:right;border-bottom:1px solid #dee4e2;padding:10px 5px}th:first-child{text-align:left}thead{color:#51635c}
+code{overflow-wrap:anywhere;font-size:.85rem}.info{font-size:.92rem;margin-top:18px}.stop{color:#983707;font-weight:600}
+@media(max-width:710px){main{margin-top:12px}header{grid-template-columns:1fr 1fr}header>div:nth-child(3){grid-column:1/-1}ol{grid-template-columns:repeat(9,1fr)}.legend{gap:8px}label{font-size:.88rem;padding:7px 11px}.scroll{font-size:.875rem}}
+@media print{.case{display:block;break-inside:avoid}label{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scroll{overflow:visible}section{break-inside:auto}}
+</style>
+<main>
+<aside><div>A7CR &nbsp; / &nbsp; SD 2.60 &nbsp; / &nbsp; v8 R2</div>
+<h1>同一张表，需要传几次？</h1>
+<p>固定六槽样本，每槽依次使用 17 次，涉及 4 个目标。稳定保留时，完整写入次数之比为 17 ÷ 4 = 4.25。把查询、完成消息与读回也算进去，六槽总字节减少 66.30%。</p></aside>
+<section role="group" aria-label="选择接收端情况">
+@controls@
+@panels@
+</section>
+<div class="panel">
+<h2>六槽合计 · 102 次使用</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="六组条件对比">
+<table><thead><tr><th scope="col">接收端情况</th><th scope="col">完整上传</th><th scope="col">保留复用</th><th scope="col">总量 / B</th><th scope="col">相对基准</th></tr></thead>
+<tbody>@summary@</tbody></table></div>
+<p class="info">每次写入 1,620 B。色条共用 170,000 B 刻度，灰色表示剩余刻度。数字格显示各槽相同的操作次序。上方选项只切换已核验的固定案例，不读取个人 BIN。</p>
+<p class="info">回放条件为路由 1、运行参数 21。R2 文件按参数 0 制作，未内嵌独立参数 21。接收服务由软件模拟，未测量机内带宽、时延或帧率。未获得独立硬件回执前，机内不能据此跳过写入。</p>
+<p class="info">固定样本 SHA-256<br><code>@sha@</code></p>
+<p class="stop">电脑离线研究 · 2.60 尚无可安装 DAT · 2.70 继续停用</p>
+</div></main></html>

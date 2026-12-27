@@ -12,11 +12,27 @@
 
 **本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
 
+## 2.60 本轮交付
+
+[完整使用说明和研究结论](docs/FIRMWARE-2.60-CONTINUITY.zh-CN.md) · [Mac / Windows 六槽制作步骤](docs/examples/sd260/R2-continuity.zh-CN.md) · **[下载电脑核验包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-continuity.zip)** · [离线验收记录](docs/validation/sd260-continuity/README.md)
+
+**仅支持 v8 revision 2，含 24 张标签。** 请在未来升级前用 BIN Studio 1.1.0-rc3 从随包工程另存，重新制作并检查 BIN。制作器中开启参数 21 会导出不兼容的 revision 3。现阶段只在电脑上使用。
+
+- 两条路由、六槽与运行参数 0／21 的 24 个组合完成软件对照，另有 4 个撤销恢复用例。新工具逐槽比对 Gamma、CC1、矩阵、基准、残差和可见标签。
+- 宿主安排两次读取之间发生改写时，对焦驱动任务 99 得到了混合参数。新快照组件在独立测试中保持了版本一致性。尚未证实与 LUT 或现场故障有关。
+- 在固定负载的稳定保留场景，完整上传从每槽 17 次降到 4 次，含服务的六槽字节减少 66.30%。机内没有已验证的独立 ISP 回执，不能启用跳传。
+- [验收汇总](docs/validation/sd260-continuity/summary.json)列出 270 项测试。平台通信、全部视频消费、SDK 退出及完整冷启动和设备恢复仍未验收，2.70 共性风险未排除。
+
+电脑包 SHA-256 为 `f3339c1cfb705b4cddc56f505e81eba43d0846db97bc0aef6f2ec17d56858476`。下方保留上一轮路由资料。
+
+<details>
+<summary>上一轮路由与通信验证记录</summary>
+
 [完整使用说明与离线核验](docs/SD260-ROUTE1-STATUS.zh-CN.md) · [Mac / Windows 制作六槽 BIN](docs/examples/sd260/R2-routing.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-routing.zip)
 
 本分支公开了本轮 [CP 路由 C 源码](tools/native_recipe/cp_route1.c)、[构建器](tools/native_recipe/cp_route1.py)、[MMU 页表与映射](docs/validation/sd260-routing/review-route1-mmu.json)、[执行区地址与布局](docs/validation/sd260-routing/review-route1-layout.json)及[全部验收记录](docs/validation/sd260-routing/README.md)。无需原始固件即可核对归档和 47 项负控。具备本地测试输入时，可按[复现说明](docs/validation/sd260-routing/RUN-ROUTE1.zh-CN.md)重跑目标 CPU 指令。
 
-### 2.60 当前进展
+### 2.60 上一轮进展
 
 **只接收 v8 revision 2；没有可刷的 2.60 DAT。** 升级前先从随包 R2 六槽工程另存、重新制作并核验 BIN。现阶段只在电脑上准备。制作器沿用 BIN Studio 1.1.0-rc3。
 
@@ -29,6 +45,8 @@ AP 组 90 项是同一冻结代码的既有完整结果，本阶段重新执行�
 **2.70 共性风险尚未排除。** 机内 IPC、ISP 独立完成与复位回执、全部视频消费者、阻塞 SDK 的退出、完整冷启动恢复仍缺少实现或证据。机身实际 4.25 倍传输开销尚未测量或消除。本轮交付研究源码、电脑工具及说明，未发布新 DAT 或新桌面安装器。
 
 [技术报告](docs/FIRMWARE-2.60-ROUTING.zh-CN.md) · [平台接口证据](docs/validation/sd260-routing/interfaces.zh-CN.md) · [路由汇总](docs/validation/sd260-routing/route1-summary.json) · [AP 汇总](docs/validation/sd260-routing/summary.json) · [上一阶段](docs/FIRMWARE-2.60-PLATFORM.zh-CN.md)
+
+</details>
 
 ## 历史项目概览
 
@@ -46,7 +64,7 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 **升级 2.60 前，建议先在电脑上用 BIN Studio 1.1.0-rc3 重新制作并检查 v8 revision 2 的 BIN。** 2.60 即 2.6，候选加载器只接收这一种格式。v6、v7、v8 revision 1 和 revision 3 均不进入新事务。旧事务日志仍能恢复。
 
-[离线准备包](docs/examples/sd260/A7CR-2.60-R2-offline.zip) · [两平台使用说明](docs/FIRMWARE-2.60-STREAM.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [本轮交叉验收](docs/validation/sd260-stream/README.md)
+[本轮电脑核验包](docs/examples/sd260/A7CR-2.60-R2-continuity.zip) · [新版两平台说明](docs/FIRMWARE-2.60-CONTINUITY.zh-CN.md) · [六槽项目](docs/examples/sd260/six-slot-r2.a7crproject) · [成品示例](docs/examples/sd260/A7CR6.BIN) · [浏览器检查页](docs/tools/A7CR-2.60-check.html) · [R2 联合验收](docs/validation/sd260-continuity/README.md)
 
 **尚无可刷的 2.60 DAT。** 已发布的 [firmware-v2.53](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/firmware-v2.53) 仍使用 v6/v7。请保留原卡。在本分支的实验策略下，六槽在参数 0 和经过核对的参数 21 环境均可在首代提交。文件仍按 R2 写参数 0。请勿在制作器中点「启用参数 21」。完整开机、全部视频入口及 ISP 硬件回执仍未验收。
 
@@ -64,7 +82,7 @@ Sony **ILCE-7CR** updater 与自定义固件升级研究，以及 macOS / Window
 
 [运行、恢复与双平台验收](docs/NATIVE-RUNTIME.zh-CN.md) · [版本记录](docs/NATIVE-SD-BIN-STATUS.zh-CN.md) · [开发说明](docs/NATIVE-SD-BIN.zh-CN.md) · [v8 格式契约](tools/native_recipe/FORMAT.md) · [原指令与交叉审阅证据](research/native-bin/README.md)
 
-**在 2.53 上请继续使用 v7 或 v6。2.53 及以前版本不能加载 v8，本次没有发布新 DAT。** BIN Studio RC3 支持三种 v8 修订。原工程保留原修订。需要离线试验参数 21 时，先另存副本，按顺序从 revision 1 迁移到 revision 2，再用“文件 → 启用参数 21（v8 revision 3）…”并另存。
+**在 2.53 上请继续使用 v7 或 v6。2.53 及以前版本不能加载 v8，本次没有发布新 DAT。** BIN Studio RC3 支持三种 v8 修订。原工程保留原修订。**以下步骤仅供历史 revision 3 研究，2.60 请跳过。** 需要离线试验参数 21 时，先另存副本，按顺序从 revision 1 迁移到 revision 2，再用“文件 → 启用参数 21（v8 revision 3）…”并另存。
 
 [固件候选 54a8dc4](docs/validation/native-runtime-r3/README.md)在指定参数 21 输入上通过六槽原始算法对照。队列中断时等候全部工作完成，重复初始化不会清除正在使用的颜色缓冲。注入后期错误后，下一代重算整套原生结果。四阶段的同代提交与恢复范围见[运行说明](docs/NATIVE-RUNTIME.zh-CN.md)。
 
