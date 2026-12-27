@@ -34,6 +34,15 @@ jobs:
         run: python -I -B -S -X utf8 docs/validation/sd260-firstframe/check.py
       - name: Exercise public records and six-slot preparation
         run: python -B -S -X utf8 -m unittest -v tests.test_sd260_firstframe_activity tests.test_sd260_firstframe_cold tests.test_sd260_firstframe_launch tests.test_sd260_firstframe_appready tests.test_sd260_firstframe_resources tests.test_sd260_firstframe_stream_controls tests.test_sd260_firstframe_fsys_lease tests.test_sd260_firstframe_pairing tests.test_sd260_firstframe_prepare tests.test_sd260_firstframe_colour tests.test_sd260_firstframe_budget tests.test_sd260_firstframe_edge tests.test_sd260_firstframe_video_pair tests.test_sd260_firstframe_video_returns tests.test_sd260_firstframe_dispatch tests.test_sd260_firstframe_continuous tests.test_sd260_firstframe_gamma_input tests.test_sd260_firstframe_timer_hold tests.test_sd260_firstframe_fields tests.test_sd260_firstframe_link tests.test_sd260_firstframe_decision
+      - name: Exercise queued colour reads and independent desktop processes
+        run: >-
+          python -B -S -X utf8 -m unittest -v
+          tests.test_sd260_firstframe_planes
+          tests.test_sd260_firstframe_defer
+          tests.test_sd260_firstframe_isolate
+          tests.test_sd260_firstframe_relay
+          tests.test_sd260_firstframe_binding
+          tests.test_sd260_firstframe_bus
       - name: Verify ZIP members, four outputs and negative cases
         run: python -I -B -S -X utf8 scripts/verify_sd_260_firstframe.py
       - name: Check CLI in an isolated desktop folder

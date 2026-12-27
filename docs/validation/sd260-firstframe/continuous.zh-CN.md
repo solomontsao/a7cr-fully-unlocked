@@ -4,6 +4,8 @@
 
 [11 份记录的脱敏投影](continuous.json) · [验证器](../../../tools/native_recipe/firstframe_continuous.py) · [反例](../../../tests/test_sd260_firstframe_continuous.py) · [先前短窗口](dispatch.zh-CN.md) · [准备标志与 Gamma 输入](fields.zh-CN.md)
 
+[按拍查看四组时间线](timeline.html) · [后续的独立主机队列实验](relay.zh-CN.md)。新队列的受控读取结果不能替代本页缺失的视频传输。
+
 ## 观察方法与边界
 
 沿用[冷启动实验](cold.zh-CN.md)的主机调度、外部算法样本和虚拟存储。控制器接收到未就绪的测试输入，针对另一个等待环节累计 201 次观测。程序自行退出这一段等待。这里没有虚构就绪响应，也没有改写子任务、读者数、提交标志或计时器状态。与此前停在更早外设读取、或暂缓生产核的测试区分。
