@@ -46,6 +46,24 @@ python -I -B -S docs/validation/sd260-routing/review_route1_binding.py --output 
 
 首条应显示 current_route_cases=22、current_application_cases=90、latest_fresh_cpu_cases=22、application_suite_rerun=false、independent_cpu_reports=5，全部硬件和 DAT 字段为 false。独立 binding 核对 24 组件的 VA / 长度 / SHA、原映射回放与实际审阅的 source before/after；不执行 CPU 或读取原始夹具。[本地 CPU 复现步骤](RUN-ROUTE1.zh-CN.md)说明必需参数归档和两平台环境变量。
 
+## 发布快照的第二次独立执行
+
+在 macOS ARM64 上从[发布快照](https://github.com/solomontsao/a7cr-fully-unlocked/commit/58439dc1d7cc7c22b76f707588384dc2bc92418f)重新运行[主回归](replay-tests-route1.xml.gz)和[实际 AP 输出联测](replay-tests-route1-link.xml.gz)，分别耗时 431.777 秒和 104.663 秒。20 项和 2 项均通过，业务证据与首轮归档一致。两次运行覆盖相同的 22 个用例，按 22 项统计。原有 AP 组 90 项没有重跑。
+
+从仓库根目录使用下列命令，比较两次运行的公开归档。macOS 可将 `python` 换成 `python3.12`，Windows 可换成 `py -3.12`。CI 执行同一对照。命令读取两份已有的重跑归档，不启动模拟器。
+
+```sh
+python -I -B -S docs/validation/sd260-routing/check_route1.py --junit docs/validation/sd260-routing/replay-tests-route1.xml.gz docs/validation/sd260-routing/replay-tests-route1-link.xml.gz
+```
+
+[复验摘要](route1-replay.json)列出两组结果与独立报告的核对范围。[双目录 ELF 对照](review-route1-elf-paths.json)解释完整编译容器为何会随目录改变。比较组件时应核对实际运行段、地址、长度与摘要。
+
+本次复跑的 MMU、57 条等待指令检查、等待主任务、执行中取消、终态超时和恢复期读者共六份报告与首次记录逐字节相同。[首轮终态归属](review-route1-terminal-ownership.json)与[第二轮终态归属](replay-route1-terminal-ownership.json)只有两块 62 字节诊断缓冲的摘要不同。每块在同一轮中的入队与恢复后摘要一致，两次运行的其他字段也一致。原始两轮只保存摘要，无法从中逐字节还原变化。
+
+为定位差异，另做了两组各两次的终态回放。初次观察变化落在偏移 16–19。[带计数器观察的复核](review-route1-diagnostic-clock.json)中，变化落在偏移 16–20，均属于偏移 16–23 的 8 字节计数器字段。四次实际写入均与计数器读数右移一位后的值、入队内容及回放结束时的内容相符。每块其余 54 字节不变。以上是新增观察能证明的范围，无法据此确认设备时钟单位或未运行的消费者行为。
+
+运行 `python -I -B -S docs/validation/sd260-routing/review_route1_replay.py` 会核对两次原归档的所有业务属性、每轮各自的缓冲摘要、其余全部终态字段和新观察证据。[独立重跑方法](RUN-ROUTE1.zh-CN.md)提供计数器观察脚本的用法。以上额外回放不增加 pytest 用例数。
+
 ## 已冻结的完整 AP 应用验收
 
 保留的完整 AP 组件最终整组运行 **90 项通过，0 失败、0 跳过**；本阶段该组源码与机器码未变，没有再次运行这 90 项。不是从中间试跑拼接成功项。候选将 worker、撤销与恢复、快照发布和全部六个 AP 通信入口放入同一 ELF：无 LTO 32,344 B，32 KiB 窗口剩余 424 B；LTO 对照为 32,636 B。所有 15 个保留入口都在同一应用代码段，没有额外应用 BSS 或可分配数据段。

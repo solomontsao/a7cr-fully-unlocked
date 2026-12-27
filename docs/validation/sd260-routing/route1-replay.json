@@ -1,0 +1,141 @@
+{
+  "schema": "sd260-r2-route1-release-replay/1",
+  "source_commit": "58439dc1d7cc7c22b76f707588384dc2bc92418f",
+  "host": {
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.15"
+  },
+  "scope": "Second offline replay of the same 20 route and 2 AP-link cases with the published inputs and pinned local fixtures. No cases added to the original totals.",
+  "junit": {
+    "link": {
+      "case_identity_and_evidence_match": true,
+      "compared_with": "tests-route1-link.xml.gz",
+      "elapsed_seconds": 104.663,
+      "errors": 0,
+      "failures": 0,
+      "properties": 12,
+      "public_archive_sha256": "c69167f29230c226821d6ae4b459a988f12c3ce913f8d9bd21e0c37169431662",
+      "public_junit": "replay-tests-route1-link.xml.gz",
+      "raw_junit_sha256": "83b93d82b213e93ec5ccb20969eca080da1077c320c756d9b1538686334e5bf5",
+      "skipped": 0,
+      "tests": 2
+    },
+    "main": {
+      "case_identity_and_evidence_match": true,
+      "compared_with": "tests-route1.xml.gz",
+      "elapsed_seconds": 431.777,
+      "errors": 0,
+      "failures": 0,
+      "properties": 26,
+      "public_archive_sha256": "0ac277a324d0fb3f7cd789a1da0c6f4d412fbcf605bcd00e95d23e1828a2c6f0",
+      "public_junit": "replay-tests-route1.xml.gz",
+      "raw_junit_sha256": "d1156f6577b7463b770bc5b9206957df5453803cf63a2e2cafc65a616fff68d7",
+      "skipped": 0,
+      "tests": 20
+    }
+  },
+  "distinct_cases": 22,
+  "ap_90_rerun": false,
+  "retained_ap_cases": 90,
+  "independent_dynamic_reports": 5,
+  "terminal_ownership": {
+    "original_report": "review-route1-terminal-ownership.json",
+    "original_report_sha256": "b2202cf745a2e021f6fa1f49075a5e072e7b16ab601671b420c1728d457c19a8",
+    "replayed_report": "replay-route1-terminal-ownership.json",
+    "replayed_report_sha256": "fdd5982a6aa37eced9a5470b3e88caa3f837b77cb6ae129d22bf83b798b0ae2a",
+    "queued_diagnostic_bytes_each": 62,
+    "queue_sizes_before_after": [
+      15,
+      27
+    ],
+    "tracked_buffers": 2,
+    "hashes_stable_within_each_run": true,
+    "hashes_equal_between_runs": false,
+    "original_diagnostic_sha256": [
+      "4f32c3302d5e6898f46dc0f4ccad2a9cb9cb4732abb4e6052a2a365d8c0335c9",
+      "36cc1a86c01cc12266c37f738600a26566b939ee17e299a8e5ae7d7ad26d0843"
+    ],
+    "second_diagnostic_sha256": [
+      "782c6e48081710b293c27fddd482c9b9974a00d02cc78fb43515f65fd897cd29",
+      "f7ada136f25371ec4bb83fa03d3704804db720b78812b63ed81b484d1a1f8c9e"
+    ],
+    "all_other_json_fields_equal": true,
+    "consumer_executed": false,
+    "freed": false,
+    "unchanged_private_frames": true,
+    "hardware_acceptance": false
+  },
+  "archive_reports_reproduced_byte_for_byte": {
+    "review-route1-mmu.json": "c908dee38e0749e57674b600cf0b3efd31cdc3dc8cf731187825359a40c98c69",
+    "review-route1-wait-source.json": "277aaa55d0a69595baede9f2a63eb88d538412d6e678051242ca8d95acb67b4b",
+    "review-route1-pending.json": "7292a74866c7ef69db26bcdc52a7c4fc6cae7fd721e1370992eac2f636ab0133",
+    "review-route1-active.json": "1eacbfb1bded8b42e2e63406151685b5b52e4deda4785c1282b6208c41d31f74",
+    "review-route1-terminal.json": "b79b2f5ceda1349c0b11f2e0a92a5dbde7b72bbfda7be4463084a7988e332d3a",
+    "review-route1-recovery-readers.json": "4082804d99d4999f3c05f5505f7b12ef615cac7a3b8a6cd8d957d28d84053042"
+  },
+  "layout": {
+    "report": "review-route1-elf-paths.json",
+    "component_records_matched": 24,
+    "static_fragments": 143,
+    "changed_allocated_sections": [],
+    "mapped_elf_hashes_reproduced_both_ways": true
+  },
+  "windows_report_issue": {
+    "first_run": 52061364278,
+    "job": 160974926262,
+    "failed_operation": "Writing a report with a Chinese filename from the manifest to the default Windows CP1252 codec",
+    "original_runner_sha256": "7532f7ea2c8ecf490d40a00842dca8c04095e00971270a1d9bc566754d6ceb84",
+    "updated_runner_sha256": "b84294ff36dd452b0aa0c624d48a0f0be873bb879a7903c9ce1bcc255d831a63",
+    "updated_runner_rechecked_against": "58439dc1d7cc7c22b76f707588384dc2bc92418f",
+    "xml_rejections": 15,
+    "semantic_rejections": 12,
+    "independent_binding_rejections": 20,
+    "utf8_mode_disabled_in_parent": true,
+    "utf8_lf_output_verified": true,
+    "host_control_only": true,
+    "extra_default_encoding_diagnostic": "An optional warning-as-error run stopped in the frozen schema.py loader on its ASCII-only parameter0.json. The normal isolated run with UTF-8 mode disabled passed all controls. Frozen component inputs were not changed."
+  },
+  "camera_io": false,
+  "hardware_acceptance": false,
+  "independent_isp_ack": false,
+  "platform_ipc": false,
+  "installable": false,
+  "dat_built": false,
+  "additional_diagnostic_observations": {
+    "preliminary_two_replays": [
+      {
+        "buffer_index": 0,
+        "length": 62,
+        "different_offsets": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "observed_sha256": [
+          "104812fbace34fceda92369307177afff6e5f3797dee56864cb5666b121887fc",
+          "8339e2a4d763e1a67fbdc214b9df482237b32048ec7be34800f034b15a080da2"
+        ]
+      },
+      {
+        "buffer_index": 1,
+        "length": 62,
+        "different_offsets": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "observed_sha256": [
+          "c1f64da9bbc4aeba5fa27aa2781a6adde48e049ae0914525e828131263c1d7b0",
+          "b391bad1a02c0a863377f8e468a98e3a51a44d18ae2b5793747a7079b003fd26"
+        ]
+      }
+    ],
+    "full_counter_comparison_report": "review-route1-diagnostic-clock.json",
+    "report_sha256": "431854c3f77e970221dd32cb145009bafda14a9c5606c9a4c8827c1a416aedd6",
+    "added_to_pytest_count": false,
+    "scope": "Supplementary runs confirmed counter-field variation. They cannot recover per-byte differences from earlier digest-only archives."
+  }
+}

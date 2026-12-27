@@ -108,6 +108,20 @@ python -I -B -S docs/validation/sd260-routing/check_route1.py
 python -I -B -S docs/validation/sd260-routing/review_route1_binding.py --output ../route1-results/archived-binding.json
 ```
 
+## 核对终态诊断缓冲
+
+对照[首次记录](review-route1-terminal-ownership.json)和[复跑记录](replay-route1-terminal-ownership.json)时，两块排队中的 62 字节诊断缓冲在每次运行内保持原内容。两次运行的摘要不同。仓库保留两个版本的原摘要，逐一核对每次入队和恢复后的内容，再比较每一项剩余字段，包括私有帧、队列、归属和恢复状态。可用标准库运行以下检查。
+
+```sh
+python -I -B -S docs/validation/sd260-routing/review_route1_replay.py
+```
+
+若要独立观察计数器，需要前述 CP、普通参数夹具和安装过依赖的环境。下列脚本在两次额外的完整终态回放中只读取计数器和诊断缓冲，输出到一个新文件。它会比较计数器读数、实际存储值、入队值和恢复后留存值。它不会重写原始报告，也不会把计数器解释成 ISP 生效回执。
+
+```sh
+python -B docs/validation/sd260-routing/review_route1_diagnostic_clock.py --output ../route1-results/diagnostic-clock.json
+```
+
 ## 结果边界
 
 路由输入和定时调度来自明示的模拟器条件。外发通知的宿主队列保留原分配，消费者没有执行。CPU 函数返回、原生超时及帧载荷对照不能证明 ISP 硬件完成或复位。[平台接口证据](interfaces.zh-CN.md)和[技术报告](../../FIRMWARE-2.60-ROUTING.zh-CN.md)列出实际 AP／CP 端点、剩余异步服务、SDK 阻塞取消和完整设备恢复等尚待验证的项目。本流程不构建 DAT。

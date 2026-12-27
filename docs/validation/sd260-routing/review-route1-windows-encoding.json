@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "directory": "<test-directory>",
+  "old_cp1252_failure_reproduced": true,
+  "old_error": "UnicodeEncodeError: 'charmap' codec can't encode characters in position 27012-27013: character maps to <undefined>",
+  "new_passed": true,
+  "xml_controls": 15,
+  "semantic_controls": 12,
+  "independent_binding_controls": 20,
+  "new_report_sha256": "456d6f252890f39b049b248ef9ebd1ddf98af31c8076fefc8a3d04f64f514707",
+  "new_script_sha256": "b84294ff36dd452b0aa0c624d48a0f0be873bb879a7903c9ce1bcc255d831a63",
+  "report_utf8": true,
+  "report_lf_only": true,
+  "chinese_subprocess_utf8_roundtrip": true,
+  "subprocess_probe": {
+    "returncode": 1,
+    "stdout": "中文标准输出\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<test-directory>/中文异常子进程.py\", line 2, in <module>\n    raise AssertionError('中文拒绝原因')\nAssertionError: 中文拒绝原因\n"
+  },
+  "actual_windows_run": false,
+  "cpu_replay_executed": false,
+  "test_environment": "macOS control with CP1252 defaults, using a separate Chinese input path and output file",
+  "original_runner_commit": "58439dc1d7cc7c22b76f707588384dc2bc92418f",
+  "output_hash_scope": "Original local report including its test paths. The published summary omits the computer-specific directory."
+}

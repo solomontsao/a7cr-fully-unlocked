@@ -1,0 +1,70 @@
+{
+  "bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+  "buffers": [
+    {
+      "buffer": 0,
+      "different_offsets": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "equal_54_bytes_sha256": "08f3ec9662f0f20ba66baf88994b9120df653831b04524d97ac85d86c89c59ef",
+      "first_sha256": "6df7511c6aedcfb3b83b5808f450195562bef1697d809c4021e63607eb37765f",
+      "length": 62,
+      "second_sha256": "790cfd228ed2463e6276e66073be4bdccc457b4f90f88a6e71a8d6a20f158347"
+    },
+    {
+      "buffer": 1,
+      "different_offsets": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "equal_54_bytes_sha256": "e4305fbf3f3e4660c73f65ad635b209ed808b49aaff29a7781f8b724e4ba230d",
+      "first_sha256": "8be3bbe43404487ee4b232e0de3be49169c461d7a4b6b8919eacd98e5d440453",
+      "length": 62,
+      "second_sha256": "941790026abf599161699fe349ee4699dfe86017263b95be272908081e47fb9f"
+    }
+  ],
+  "camera_io": false,
+  "complete_terminal_replays": 2,
+  "component_records_matched": 24,
+  "consumer_executed": false,
+  "counter_field_length": 8,
+  "counter_field_offset": 16,
+  "counter_field_varied_in_both_buffers": true,
+  "counter_read_then_shift_matches_paired_store_and_queued_value": true,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "extra_pytest_cases": 0,
+  "frame_payloads_and_recovery_states_equal": true,
+  "hardware_completion": false,
+  "installable": false,
+  "original_raw_diagnostic_payloads_available": false,
+  "paired_stores_verified": 4,
+  "parameter_bk4_sha256": "160a1ec64af7b83e5258049561535f94fa84fc9cb608167d89706c888e9c59c8",
+  "retained_unchanged_within_each_run": true,
+  "schema": "sd260-route1-diagnostic-counter/1",
+  "scope": "Two additional observed runs. The original archived hashes do not identify individual bytes.",
+  "script_sha256": "b3aa99beb758d91df98bdd87cdb81aa30a7413ceb982eb02523514d3a4da5495",
+  "source_unchanged": true,
+  "sources_sha256": {
+    "docs/validation/sd260-routing/review_route1_pending.py": "657046b1ec5b8c67c5109fc951e97cb79623ebefb39aea206ed2630812aae8e7",
+    "docs/validation/sd260-routing/review_route1_recovery_readers.py": "1b1687ae778a62e89c183a0c50f23bfc7d5f7efcffbd36c82ed29e0e397bb521",
+    "docs/validation/sd260-routing/review_route1_terminal_ownership.py": "d6d4fbbeee05435712f5788933b3ebeebda1ed5a37e61c5469773d1c2ba6ea4a",
+    "tests/sd260_route1_profile.py": "308a2914384a84eb12fb0e358c00ccf690048e400f9b3d5379fcdad451378dc2",
+    "tests/sd260_route1_support.py": "78eef0794bf1340450baf1451589c4cc0965c560da468007195f0259ad0c6c16",
+    "tools/native_recipe/cp_commit_collector_probe.py": "08ceaf5291c396fb32f7bee45629c96addf23c91c117e28f087986e8b03b55b0",
+    "tools/native_recipe/cp_gamma_worker_probe.py": "6fbfc71bd3f9d12d0f151baf7130e54955879b300a5738608f875512b52f834c",
+    "tools/native_recipe/cp_joint_frames_probe.py": "da45242544033c91bfc6febfffc6db10001d8030aa0acad3cb514ec04a6907e8",
+    "tools/native_recipe/cp_kernel_probe.py": "6d7b3547c74cd8453e361b7072ca890ba9a15b6c9268c93a77e43370de5c43e5",
+    "tools/native_recipe/cp_route1.c": "af74d5fbb8e0066f2bce4135102ecb9f30ea189c00c92d2d0c70876eb3ad6e01",
+    "tools/native_recipe/cp_route1.py": "bd8459b5cdb34edd4833b322ca5fd10023c62ec72e5357ce9e7f5f92be4d3331",
+    "tools/native_recipe/cp_workers_probe.py": "4d5e37c1aa01ffc49f8e5bb0a1e068049986cc478b87b70660d4160602ca96ae",
+    "tools/native_recipe/cp_workers_recovery_probe.py": "a2372af486ba7d28a208169a6c6ad0f2840d47713e182a2a8223603528cd1f2d"
+  },
+  "wall_clock_duration_known": false
+}

@@ -33,16 +33,21 @@ jobs:
       - name: Check complete offline archive
         run: python -I -B -S docs/validation/sd260-routing/check_routing.py
       - name: Check conditional route-one CPU archive
-        run: python -I -B -S docs/validation/sd260-routing/check_route1.py
+        run: >-
+          python -I -B -S docs/validation/sd260-routing/check_route1.py
+          --junit docs/validation/sd260-routing/replay-tests-route1.xml.gz
+          docs/validation/sd260-routing/replay-tests-route1-link.xml.gz
       - name: Check independent CPU evidence bindings
         run: python -I -B -S docs/validation/sd260-routing/review_route1_binding.py --output "${{ runner.temp }}/route1-binding.json"
+      - name: Compare both published runs and retained diagnostic buffers
+        run: python -I -B -S docs/validation/sd260-routing/review_route1_replay.py
       - name: Reject 47 altered archive, timeout and review inputs
         run: >-
-          python -I -B -S docs/validation/sd260-routing/review_route1_archive_controls.py
+          python -I -B -S -X utf8=0 docs/validation/sd260-routing/review_route1_archive_controls.py
           --snapshot .
           --main-junit docs/validation/sd260-routing/tests-route1.xml.gz
           --link-junit docs/validation/sd260-routing/tests-route1-link.xml.gz
-          --output "${{ runner.temp }}/route1-controls.json"
+          --output "${{ runner.temp }}/路由复核 47.json"
       - run: git diff --exit-code
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

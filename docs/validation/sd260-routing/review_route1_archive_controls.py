@@ -23,11 +23,13 @@ def tree(path):
 
 
 def cli(python, checker, snapshot, paths=None):
-    args = [python, '-I', '-B', '-S', str(checker)]
+    # -I ignores PYTHONUTF8. Select the same pipe encoding at both ends,
+    # including tracebacks that contain a non-ASCII checkout path.
+    args = [python, '-I', '-B', '-S', '-X', 'utf8', str(checker)]
     if paths:
         args += ['--junit', *map(str, paths)]
     done = subprocess.run(args, cwd=snapshot, env={**os.environ,
-        'PYTHONDONTWRITEBYTECODE': '1'}, capture_output=True, text=True)
+        'PYTHONDONTWRITEBYTECODE': '1'}, capture_output=True, encoding='utf-8')
     return dict(returncode=done.returncode, stdout=done.stdout, stderr=done.stderr)
 
 
@@ -74,6 +76,8 @@ def mutate(root, name):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('Assertions must be enabled for archive controls')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snapshot', type=Path, required=True)
     parser.add_argument('--main-junit', type=Path, required=True)
@@ -126,10 +130,14 @@ def main():
                 mutate(roots[0], name)
                 write(roots)
                 result = cli(sys.executable, checker, snapshot, copies)
-                report['xml_controls'].append(dict(name=name, rejected=result['returncode'] != 0,
+                # A codec error, missing file or crashed process is not a rejection.
+                last_line = result['stderr'].rstrip().split('\n')[-1]
+                rejected = (result['returncode'] == 1 and
+                            last_line.partition(':')[0] == 'AssertionError')
+                report['xml_controls'].append(dict(name=name, rejected=rejected,
                     returncode=result['returncode'], stderr_tail=result['stderr'][-2400:],
                     main_xml_sha256=digest(copies[0]), link_xml_sha256=digest(copies[1])))
-                assert result['returncode'] != 0, 'Checker accepted XML negative control: ' + name
+                assert rejected, ('Expected a checker assertion', name, result)
                 print(json.dumps(dict(xml_control=name, rejected=True)), flush=True)
         sys.path.insert(0, str(here))
         spec = importlib.util.spec_from_file_location('independent_route1_archive_checker', checker)
@@ -211,7 +219,9 @@ def main():
         report.update(error=dict(type=type(error).__name__, message=str(error)))
         raise
     finally:
-        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n',
+                               encoding='utf-8', newline='\n')
+    assert json.loads(args.output.read_bytes().decode('utf-8')) == report
     print(json.dumps(dict(passed=True, xml_negative_controls=len(report['xml_controls']),
         semantic_negative_controls=len(report['semantic_controls']),
         independent_binding_controls=len(report['independent_binding_controls']),

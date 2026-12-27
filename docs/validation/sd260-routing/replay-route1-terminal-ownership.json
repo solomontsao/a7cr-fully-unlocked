@@ -1,0 +1,2113 @@
+{
+  "schema": "sd260-route1-independent-terminal-ownership/1",
+  "passed": true,
+  "source_sha256": {
+    "tools/native_recipe/cp_route1.c": "af74d5fbb8e0066f2bce4135102ecb9f30ea189c00c92d2d0c70876eb3ad6e01",
+    "tools/native_recipe/cp_route1.py": "bd8459b5cdb34edd4833b322ca5fd10023c62ec72e5357ce9e7f5f92be4d3331",
+    "tests/sd260_route1_support.py": "78eef0794bf1340450baf1451589c4cc0965c560da468007195f0259ad0c6c16",
+    "tests/sd260_route1_profile.py": "308a2914384a84eb12fb0e358c00ccf690048e400f9b3d5379fcdad451378dc2",
+    "tools/native_recipe/cp_kernel_probe.py": "6d7b3547c74cd8453e361b7072ca890ba9a15b6c9268c93a77e43370de5c43e5",
+    "tools/native_recipe/cp_commit_collector_probe.py": "08ceaf5291c396fb32f7bee45629c96addf23c91c117e28f087986e8b03b55b0",
+    "tools/native_recipe/cp_workers_recovery_probe.py": "a2372af486ba7d28a208169a6c6ad0f2840d47713e182a2a8223603528cd1f2d",
+    "tools/native_recipe/cp_gamma_worker_probe.py": "6fbfc71bd3f9d12d0f151baf7130e54955879b300a5738608f875512b52f834c",
+    "tools/native_recipe/cp_workers_probe.py": "4d5e37c1aa01ffc49f8e5bb0a1e068049986cc478b87b70660d4160602ca96ae",
+    "tools/native_recipe/cp_joint_frames_probe.py": "da45242544033c91bfc6febfffc6db10001d8030aa0acad3cb514ec04a6907e8",
+    "docs/validation/sd260-routing/review_route1_pending.py": "657046b1ec5b8c67c5109fc951e97cb79623ebefb39aea206ed2630812aae8e7",
+    "docs/validation/sd260-routing/review_route1_recovery_readers.py": "1b1687ae778a62e89c183a0c50f23bfc7d5f7efcffbd36c82ed29e0e397bb521",
+    "docs/validation/sd260-routing/review_route1_terminal_ownership.py": "d6d4fbbeee05435712f5788933b3ebeebda1ed5a37e61c5469773d1c2ba6ea4a"
+  },
+  "route": 1,
+  "runtime_parameter": 21,
+  "camera_io": false,
+  "hardware_completion": false,
+  "installable": false,
+  "full_cold_boot": false,
+  "platform_ipc": false,
+  "native_service_consumers_executed": false,
+  "all_notification_resources_returned": false,
+  "all_reader_coverage": false,
+  "cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "bin_sha256": "c5588630336ee2585cd1d33421581933f1f42084a88626edae27d2956a8176f3",
+  "parameter_bk4_sha256": "160a1ec64af7b83e5258049561535f94fa84fc9cb608167d89706c888e9c59c8",
+  "route1_bundle": {
+    "schema": 1,
+    "frozen_source_sha256": {
+      "cp_commit.c": "277be41a91b67a1d862e0ce87ffa46320997bd5d3f6df0b91ce40445ec25146a",
+      "cp_commit.py": "5f58c89f627443cf29fe432a625a2a90f809a78340d99d7bc80ca55bd06b6e0a",
+      "cp_bundle.py": "35b5e32b8d4ad77bf8eca9875f2a3f3233f92fea320c81275790d4cc7c30c99f",
+      "cp_workers_schedule.py": "a67ae891028fb1c709e907521f674b3a2a1622633c8bdb66144a9b7e978c00f1",
+      "cp_publication.py": "beaa41f4e1e492f7fc8cd744377b818df98c16146b497c4cf3fe11ef68c6e2ae",
+      "cp_publication.c": "754b8e4829fcfd4c1ccf4cfca682796630527493fc70cb6367940eecd29c49c6",
+      "cp_workers_recovery.py": "f68d5637a881e4d73a1709cd43b659fdf061abfebb318ef5800214f40e01c309",
+      "cp_workers_recovery.c": "45ec721f8607ed86a21cbc06e8b8781d36270475e40982bca21e5f55215977ed"
+    },
+    "candidate_source_sha256": {
+      "cp_route1.c": "af74d5fbb8e0066f2bce4135102ecb9f30ea189c00c92d2d0c70876eb3ad6e01",
+      "cp_route1.py": "bd8459b5cdb34edd4833b322ca5fd10023c62ec72e5357ce9e7f5f92be4d3331"
+    },
+    "composed_commit_source_sha256": "f40d0ec643329f5b903f43be99dcbf747815ef6a526bed34b84582fcef398b57",
+    "composed_publication_source_sha256": "b956e138a37b518fa6a15ef4c2b1aeeb1f259dab54427d5bd5a66d5e88415d82",
+    "composed_recovery_source_sha256": "82b0dd0d4fd0516770cb6c685ca332d97fe1bd747123172d7e442157d67c8f5a",
+    "code_ranges": [
+      {
+        "name": "route1",
+        "start": "0xc2fcf0",
+        "end": "0xc2fede",
+        "limit": "0xc2ff00",
+        "bytes_including_padding": 494,
+        "alignment": 4,
+        "entries": {
+          "n1_alternate_busy": "0xc2fcf0",
+          "n1_return": "0xc2fdd4",
+          "n1_stage": "0x10d4a0",
+          "n1_alternate_end": "0xc2fe48",
+          "n1_main_enter": "0x12478e",
+          "n1_main_end": "0xc2feb6",
+          "n1_main_busy": "0x124b70",
+          "n1_pending_return": "0x1260d0",
+          "n1_pending": "0x124ca4"
+        }
+      },
+      {
+        "name": "route1_adapters",
+        "start": "0x125d20",
+        "end": "0x125ed8",
+        "limit": "0x125f00",
+        "bytes_including_padding": 440,
+        "alignment": 2,
+        "entries": {
+          "n1_main_enter_slot": "0x125d20",
+          "n1_alternate_end_slot": "0x125d28",
+          "n1_main_end_slot": "0x125d30",
+          "n1_alternate_enter_slot": "0x125d38",
+          "n1_alternate_slot": "0x125d40",
+          "n1_recovery_collect": "0x125d50",
+          "n1_mask": "0x125d80",
+          "n1_alt_store": "0x125db0",
+          "n1_main_gamma": "0x125dd4",
+          "n1_main_colour": "0x125df2",
+          "n1_prepare_no_tail": "0x125e20",
+          "n1_upload_return": "0x125e50",
+          "n1_gamma_builder": "0x125e70",
+          "n1_return_1": "0x125e9e",
+          "n1_return_2": "0x125eb4",
+          "n1_return_4": "0x125ec0",
+          "n1_return_8": "0x125ecc"
+        }
+      },
+      {
+        "name": "route1_main",
+        "start": "0x124b70",
+        "end": "0x124bfa",
+        "limit": "0x124c00",
+        "bytes_including_padding": 138,
+        "alignment": 2,
+        "entries": {
+          "n1_main_busy": "0x124b70"
+        }
+      },
+      {
+        "name": "route1_entry",
+        "start": "0x12478e",
+        "end": "0x1247fc",
+        "limit": "0x124800",
+        "bytes_including_padding": 110,
+        "alignment": 2,
+        "entries": {
+          "n1_main_enter": "0x12478e"
+        }
+      },
+      {
+        "name": "route1_pending",
+        "start": "0x124ca4",
+        "end": "0x124d5a",
+        "limit": "0x124d70",
+        "bytes_including_padding": 182,
+        "alignment": 2,
+        "entries": {
+          "n1_pending": "0x124ca4"
+        }
+      },
+      {
+        "name": "route1_stage",
+        "start": "0x10d4a0",
+        "end": "0x10d4fe",
+        "limit": "0x10d500",
+        "bytes_including_padding": 94,
+        "alignment": 2,
+        "entries": {
+          "n1_stage": "0x10d4a0"
+        }
+      },
+      {
+        "name": "route1_tail",
+        "start": "0x1260d0",
+        "end": "0x1260fe",
+        "limit": "0x126100",
+        "bytes_including_padding": 46,
+        "alignment": 2,
+        "entries": {
+          "n1_pending_return": "0x1260d0"
+        }
+      },
+      {
+        "name": "route1_reuse",
+        "start": "0x125fb0",
+        "end": "0x125fda",
+        "limit": "0x126000",
+        "bytes_including_padding": 42,
+        "alignment": 2,
+        "entries": {}
+      }
+    ],
+    "moved_original_adapters": {
+      "np_prepare_no_tail": "0x125e20",
+      "np_upload_return": "0x125e50",
+      "np_residual_reuse_branch": "0x125fb0"
+    },
+    "native_route_overridden": false,
+    "stages_or_worker_busy_authored": false,
+    "state_words": {
+      "58": "active collector epoch",
+      "59": "actual Gamma get/process/merge/relay return bits",
+      "60": "completed alternate epoch",
+      "61": "current original collector entry SP",
+      "62": "epoch native route",
+      "63": "route bound epoch"
+    },
+    "native_body": "one original alternate then one original main, under one epoch writer",
+    "installable": false,
+    "hardware_completion": false
+  },
+  "components": [
+    {
+      "name": "timer",
+      "va": "0x10d000",
+      "end": "0x10d4a0",
+      "bytes": 1184,
+      "sha256": "9ea6607a0db8b2c8fddeba4211a901edbc196fbb53519a71f6cc04b625d0920c"
+    },
+    {
+      "name": "route1_stage",
+      "va": "0x10d4a0",
+      "end": "0x10d4fe",
+      "bytes": 94,
+      "sha256": "dfd029a92522931b4a38f0c5128f5051ec7702c72cbfaf3d43b24c67cf248011"
+    },
+    {
+      "name": "publication",
+      "va": "0x10d500",
+      "end": "0x10dffc",
+      "bytes": 2812,
+      "sha256": "09ac25c1c05814ff3f49b5d47b43fdebb88f2c6670ccb253704afc4633926220"
+    },
+    {
+      "name": "frame_pool",
+      "va": "0x10e000",
+      "end": "0x10efea",
+      "bytes": 4074,
+      "sha256": "9511195a81dfaa27df5fd9f1f22bfdb8918bf538082079fc87987e21bcab8bb8"
+    },
+    {
+      "name": "runtime",
+      "va": "0x124000",
+      "end": "0x12478e",
+      "bytes": 1934,
+      "sha256": "a3df1d0014ad195941ba225c6bd2f12dd0f9e2fd239d8da45668a61aef63f3e1"
+    },
+    {
+      "name": "route1_entry",
+      "va": "0x12478e",
+      "end": "0x1247fc",
+      "bytes": 110,
+      "sha256": "e3c5540e59d4916e544b47d81d62e12cce38f047280ce58f5adc3cc83952bb26"
+    },
+    {
+      "name": "residual",
+      "va": "0x124800",
+      "end": "0x1248a8",
+      "bytes": 168,
+      "sha256": "d870bf131db7f64b2ad8ce11c23166dae6a40de02f642ae77ed3210dad18c981"
+    },
+    {
+      "name": "source",
+      "va": "0x1248d0",
+      "end": "0x124b70",
+      "bytes": 672,
+      "sha256": "45396ac6f411cf6960b0b904e252f1f62864ab78a191cf53ed2defb3ad7811a4"
+    },
+    {
+      "name": "route1_main",
+      "va": "0x124b70",
+      "end": "0x124bfa",
+      "bytes": 138,
+      "sha256": "961bbc35d45e9a0f3b1a6404b6ed91b15a079a54b063d73183dd7d5a8df4d7fc"
+    },
+    {
+      "name": "policy",
+      "va": "0x124c00",
+      "end": "0x124ca4",
+      "bytes": 164,
+      "sha256": "222edec06109b6b831f301ee761566736d585e6fe85c38c24803756a20050857"
+    },
+    {
+      "name": "route1_pending",
+      "va": "0x124ca4",
+      "end": "0x124d5a",
+      "bytes": 182,
+      "sha256": "2afbb108da1a41538127bab8168b0dfe01b40b4e4298e62f2e891a664b6e9776"
+    },
+    {
+      "name": "recovery",
+      "va": "0x124d70",
+      "end": "0x124fdc",
+      "bytes": 620,
+      "sha256": "643c1713a2384f399b41565fb0e88be8af844acb08e7f2bcad4ab4e7e8986205"
+    },
+    {
+      "name": "absolute",
+      "va": "0x125000",
+      "end": "0x1257fc",
+      "bytes": 2044,
+      "sha256": "70f101e861b635e4929caf053a01be2f6f408f7c1d20f6e0ed1095177ca2dc68"
+    },
+    {
+      "name": "gamma_dirty",
+      "va": "0x125800",
+      "end": "0x1258d6",
+      "bytes": 214,
+      "sha256": "f9b0ef09a56d8294bfb7d0e36e71b3a3691ab032b1ccc9666397c971471082be"
+    },
+    {
+      "name": "ack",
+      "va": "0x125900",
+      "end": "0x125d1c",
+      "bytes": 1052,
+      "sha256": "7e4a24b91495c8862120613631007dd566334f59bb74f60bf8f58477621166c2"
+    },
+    {
+      "name": "route1_adapters",
+      "va": "0x125d20",
+      "end": "0x125ed8",
+      "bytes": 440,
+      "sha256": "47faa7e9bf4a13e20dd9a26e2dc07d780d6b2562230c47cb0d249f49fba52204"
+    },
+    {
+      "name": "startup",
+      "va": "0x125f00",
+      "end": "0x125fb0",
+      "bytes": 176,
+      "sha256": "ecdebfbf4884e8ee41447f9427daea5dc3789c90e6f25385478d668fff0fec38"
+    },
+    {
+      "name": "route1_reuse",
+      "va": "0x125fb0",
+      "end": "0x125fda",
+      "bytes": 42,
+      "sha256": "0aece995f56b468d25e7c7f5092b96d51a0b26015809a48889d4a2d4708ebd43"
+    },
+    {
+      "name": "gamma",
+      "va": "0x126000",
+      "end": "0x1260ce",
+      "bytes": 206,
+      "sha256": "ec2cc0bfe7b532f3dacdd58db186149abb6ed21bd384965269ffc39844bb0e0e"
+    },
+    {
+      "name": "route1_tail",
+      "va": "0x1260d0",
+      "end": "0x1260fe",
+      "bytes": 46,
+      "sha256": "f79065d8c35f0f50779314d1d5bab9300cbfc6abe6054d1b54273cc04483881d"
+    },
+    {
+      "name": "lifecycle",
+      "va": "0x126100",
+      "end": "0x127000",
+      "bytes": 3840,
+      "sha256": "4884ab52194b8d495e621960e61202f976703800812e97ae60961b6ef647db36"
+    },
+    {
+      "name": "commit",
+      "va": "0x127000",
+      "end": "0x127ff8",
+      "bytes": 4088,
+      "sha256": "83795f1d807bf70cfff0c574e829842a86febad5af6a811ec4bbf372867c6d6e"
+    },
+    {
+      "name": "workspace",
+      "va": "0xc2f680",
+      "end": "0xc2fcec",
+      "bytes": 1644,
+      "sha256": "9ecdf042871d55b430e6dde242fea278bab965cc47ed0e457babc630096d110b"
+    },
+    {
+      "name": "route1",
+      "va": "0xc2fcf0",
+      "end": "0xc2fede",
+      "bytes": 494,
+      "sha256": "7d2859a6468dbf6ae7189fc104b2938bbe524befccb943709fe39970b8b7c025"
+    }
+  ],
+  "route_precondition": {
+    "value": 1,
+    "supplied": "before native initializers and warmup",
+    "parameter_template_boot": false,
+    "native_profile": {
+      "bk4_sha256": "160a1ec64af7b83e5258049561535f94fa84fc9cb608167d89706c888e9c59c8",
+      "member": "CX89800_UC2.bin",
+      "native_constructor_positions": [
+        808,
+        834,
+        861,
+        874,
+        906,
+        907,
+        914,
+        916,
+        927
+      ],
+      "native_initializers": [
+        "A900A2",
+        "A8D6DE",
+        "A5FABC",
+        "A8B040"
+      ],
+      "original_parameter_decoder": true,
+      "application_object_authored": false,
+      "memory": {
+        "physical": "0x808000500",
+        "virtual": "0x8000500",
+        "bytes": 47488
+      },
+      "full_parameter_boot": false,
+      "camera_io": false
+    },
+    "extra_transport_contract": {
+      "caller": "0xa48ceb",
+      "identity": "0x807a0020",
+      "bytes": 20,
+      "source": "tests/test_native_cp_irq_schedule.py:ComparatorMachine",
+      "scope": "existing offline queue model; consumer not executed",
+      "host_provided_return": 0,
+      "native_service_contract_verified": false,
+      "native_consumer_executed": false,
+      "service_completion_supplied": false
+    }
+  },
+  "rejected_alternate_negative_control": {
+    "passed": true,
+    "source_lease_retained": 1,
+    "original_body_executed": false,
+    "source_return_supplied": false,
+    "original_200_emitted": false
+  },
+  "independent_terminal_observation": {
+    "passed": true,
+    "actual_waits": [
+      {
+        "event": 58,
+        "mask": "0x1000200",
+        "mode": 2,
+        "timeout": 4,
+        "actual_return": "0xffffffce"
+      },
+      {
+        "event": 58,
+        "mask": "0x100",
+        "mode": 2,
+        "timeout": 4,
+        "actual_return": "0x0"
+      }
+    ],
+    "native_calls": {
+      "time_initializer": 1,
+      "wait_entry": 2,
+      "native_switch": 2,
+      "native_tick": 5,
+      "native_expiry": 1,
+      "native_ready_insert": 1,
+      "native_switch_restore": 1,
+      "native_switch_return": 1,
+      "wait_actual_return": 1,
+      "diagnostic_entry": 1,
+      "diagnostic_actual_return": 1,
+      "secondary_wait_actual_return": 1,
+      "body_epilogue": 1,
+      "source_complete_return": 1,
+      "publication_source_end": 1,
+      "lifecycle_source_end": 1
+    },
+    "boundaries": [
+      {
+        "label": "time_initializer",
+        "pc": "0x5f0498",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 0,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000013",
+        "heap_pointer": "0x0",
+        "clock": null,
+        "heap_count": null
+      },
+      {
+        "label": "wait_entry",
+        "pc": "0x5ea744",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x20000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 1,
+        "heap_count": 0,
+        "event_flags_after_external_input": "0x1004100"
+      },
+      {
+        "label": "native_switch",
+        "pc": "0x5f5928",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 0,
+        "cpsr": "0x60000093",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 1,
+        "heap_count": 1
+      },
+      {
+        "label": "native_tick",
+        "pc": "0x5f0950",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x60000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 1,
+        "heap_count": 1
+      },
+      {
+        "label": "native_tick",
+        "pc": "0x5f0950",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x20000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 2,
+        "heap_count": 1
+      },
+      {
+        "label": "native_tick",
+        "pc": "0x5f0950",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x20000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 3,
+        "heap_count": 1
+      },
+      {
+        "label": "native_tick",
+        "pc": "0x5f0950",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x20000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 4,
+        "heap_count": 1
+      },
+      {
+        "label": "native_tick",
+        "pc": "0x5f0950",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x20000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 5,
+        "heap_count": 1
+      },
+      {
+        "label": "native_expiry",
+        "pc": "0x5f462c",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 42,
+        "task_wait_return": "0x0",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x60000093",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "native_ready_insert",
+        "pc": "0x5e8f10",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x0",
+        "irq_nesting": 1,
+        "cpsr": "0x60000093",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "native_switch",
+        "pc": "0x5f5928",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000093",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "native_switch_restore",
+        "pc": "0x5f597c",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x20000093",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "native_switch_return",
+        "pc": "0x5f59d4",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000093",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "wait_actual_return",
+        "pc": "0x4dce5c",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0xa0000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "diagnostic_entry",
+        "pc": "0xb443d8",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0xa0000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "diagnostic_actual_return",
+        "pc": "0x4dce72",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x33",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "wait_entry",
+        "pc": "0x5ea744",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x20000013",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0,
+        "event_flags_after_external_input": "0x1004100"
+      },
+      {
+        "label": "secondary_wait_actual_return",
+        "pc": "0x4dd37e",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1004100",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "body_epilogue",
+        "pc": "0x4dd55a",
+        "body_returned": false,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1005900",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x40000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0,
+        "actual_return_target": "0x10debc"
+      },
+      {
+        "label": "actual-original-body-return",
+        "pc": "0x10debc",
+        "body_returned": true,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 1,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1005900",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x40000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "source_complete_return",
+        "pc": "0x1248da",
+        "body_returned": true,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 0,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1005900",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "publication_source_end",
+        "pc": "0x10d9f4",
+        "body_returned": true,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 0,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 1,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1005900",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      },
+      {
+        "label": "lifecycle_source_end",
+        "pc": "0x126978",
+        "body_returned": true,
+        "resources": {
+          "epoch": 0,
+          "source_lease": 1,
+          "native_only": 1,
+          "phase": 0,
+          "failure": 0,
+          "selectors": [
+            0,
+            0
+          ],
+          "writer_epoch": 0,
+          "writer_ticket": 0,
+          "pending_epoch": 0,
+          "published_epoch": 0,
+          "failed_reservation": 0,
+          "readers": 0,
+          "collectors": 0,
+          "frame_copies": 0,
+          "writer_returns": 0,
+          "source_serial": 0,
+          "source_phase": 5,
+          "recovery_pending": 1
+        },
+        "event_flags": "0x1005900",
+        "task_status": 1,
+        "task_wait_return": "0xffffffce",
+        "current_task": "0x30610000",
+        "scheduled_task": "0x30610000",
+        "irq_nesting": 0,
+        "cpsr": "0x60000033",
+        "heap_pointer": "0x1b2f2f4",
+        "clock": 6,
+        "heap_count": 0
+      }
+    ],
+    "actual_timeout_writes": [
+      {
+        "pc": "0x5f46a8",
+        "field": "0x30610024",
+        "value": "0xffffffce"
+      }
+    ],
+    "release_writes": [
+      {
+        "field": "collector",
+        "pc": "0x10daa4",
+        "value": 0,
+        "actual_body_return_already_observed": true
+      },
+      {
+        "field": "publication_source",
+        "pc": "0x10da34",
+        "value": 0,
+        "actual_body_return_already_observed": true
+      },
+      {
+        "field": "source_lease",
+        "pc": "0x1269ca",
+        "value": 0,
+        "actual_body_return_already_observed": true
+      }
+    ],
+    "event_set_calls": [
+      {
+        "input": "0x1000100",
+        "before": "0x1004100",
+        "caller": "0x306ff001",
+        "external": true
+      },
+      {
+        "input": "0x800",
+        "before": "0x1004100",
+        "caller": "0x4dd3c7",
+        "external": false
+      },
+      {
+        "input": "0x1000",
+        "before": "0x1004900",
+        "caller": "0x4dd4bb",
+        "external": false
+      }
+    ],
+    "external_event_input": {
+      "before": "0x1004100",
+      "input": "0x1000100",
+      "after": "0x1004100",
+      "preserves_existing_bits": true
+    },
+    "native_final_event_flags": "0x1005900",
+    "native_800_is_isp_or_publication_completion": false,
+    "switch_entry_observations": "blocked yield then resume at the same original entry",
+    "original_switch_restore_executions": 1,
+    "wall_clock_timeout_verified": false,
+    "camera_timer_irq_binding_verified": false,
+    "actual_original_body_return": true,
+    "premature_owner_release": false,
+    "diagnostic_ring": {
+      "buffers": [
+        {
+          "pointer": "0x1c35918",
+          "bytes": 62,
+          "sha256": "782c6e48081710b293c27fddd482c9b9974a00d02cc78fb43515f65fd897cd29",
+          "state": "queued",
+          "host_tracker_state": "allocated",
+          "original_native_submit": "0x564d50",
+          "native_submit_result": 0,
+          "native_ring_descriptor": "0x1cf7b80",
+          "actual_linked_node": "0x1c35900",
+          "verified_in_native_ring": true,
+          "consumer_executed": false,
+          "freed": false
+        },
+        {
+          "pointer": "0x1c35898",
+          "bytes": 62,
+          "sha256": "f7ada136f25371ec4bb83fa03d3704804db720b78812b63ed81b484d1a1f8c9e",
+          "state": "queued",
+          "host_tracker_state": "allocated",
+          "original_native_submit": "0x564d50",
+          "native_submit_result": 0,
+          "native_ring_descriptor": "0x1cf7b80",
+          "actual_linked_node": "0x1c35880",
+          "verified_in_native_ring": true,
+          "consumer_executed": false,
+          "freed": false
+        }
+      ],
+      "linked_nodes": [
+        "0x1c35fc0",
+        "0x1c35f40",
+        "0x1c35ec0",
+        "0x1c35e40",
+        "0x1c35dc0",
+        "0x1c35d40",
+        "0x1c35c80",
+        "0x1c35c00",
+        "0x1c35b80",
+        "0x1c35b00",
+        "0x1c35a80",
+        "0x1c35a00",
+        "0x1c35980",
+        "0x1c35900",
+        "0x1c35880"
+      ],
+      "queued": 2,
+      "consumer_executed": false,
+      "all_freed": false
+    },
+    "successful_wait_or_200_authored": false
+  },
+  "declared_native_timer_fixture": {
+    "schema": 1,
+    "time_initializer": "0x5f0498",
+    "before_initialize": {
+      "percpu_pointer": 0,
+      "words": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "after_initialize": {
+      "percpu_pointer": 28504820,
+      "words": [
+        0,
+        0,
+        1,
+        0,
+        28483596
+      ]
+    },
+    "actual_waits": [
+      {
+        "event": 58,
+        "mask": 16777728,
+        "mode": 2,
+        "timeout": 4,
+        "entry_cpsr": 536870931,
+        "irq_nesting": 0,
+        "actual_return": 4294967246
+      },
+      {
+        "event": 58,
+        "mask": 256,
+        "mode": 2,
+        "timeout": 4,
+        "entry_cpsr": 536870931,
+        "irq_nesting": 0,
+        "actual_return": 0
+      }
+    ],
+    "blocked": {
+      "task": 811663360,
+      "status": 42,
+      "event": 811860880,
+      "mask": 16777728,
+      "mode": 2,
+      "callback": 6243884,
+      "scheduled": 0,
+      "heap": {
+        "percpu_pointer": 28504820,
+        "words": [
+          0,
+          0,
+          1,
+          1,
+          28483596
+        ]
+      },
+      "event_flags": 16793856,
+      "resources": {
+        "source_lease": 1,
+        "collectors": 1,
+        "writer": 0,
+        "readers": 0,
+        "frame_copies": 0,
+        "publication_epoch": 0,
+        "actual_apply_bits": 0
+      }
+    },
+    "ticks": [
+      {
+        "tick": 1,
+        "clock": 2,
+        "count": 1,
+        "task_status": 42,
+        "task_wait_return": 0,
+        "scheduled": 0,
+        "event_flags": 16793856,
+        "resources": {
+          "source_lease": 1,
+          "collectors": 1,
+          "writer": 0,
+          "readers": 0,
+          "frame_copies": 0,
+          "publication_epoch": 0,
+          "actual_apply_bits": 0
+        }
+      },
+      {
+        "tick": 2,
+        "clock": 3,
+        "count": 1,
+        "task_status": 42,
+        "task_wait_return": 0,
+        "scheduled": 0,
+        "event_flags": 16793856,
+        "resources": {
+          "source_lease": 1,
+          "collectors": 1,
+          "writer": 0,
+          "readers": 0,
+          "frame_copies": 0,
+          "publication_epoch": 0,
+          "actual_apply_bits": 0
+        }
+      },
+      {
+        "tick": 3,
+        "clock": 4,
+        "count": 1,
+        "task_status": 42,
+        "task_wait_return": 0,
+        "scheduled": 0,
+        "event_flags": 16793856,
+        "resources": {
+          "source_lease": 1,
+          "collectors": 1,
+          "writer": 0,
+          "readers": 0,
+          "frame_copies": 0,
+          "publication_epoch": 0,
+          "actual_apply_bits": 0
+        }
+      },
+      {
+        "tick": 4,
+        "clock": 5,
+        "count": 1,
+        "task_status": 42,
+        "task_wait_return": 0,
+        "scheduled": 0,
+        "event_flags": 16793856,
+        "resources": {
+          "source_lease": 1,
+          "collectors": 1,
+          "writer": 0,
+          "readers": 0,
+          "frame_copies": 0,
+          "publication_epoch": 0,
+          "actual_apply_bits": 0
+        }
+      },
+      {
+        "tick": 5,
+        "clock": 6,
+        "count": 0,
+        "task_status": 1,
+        "task_wait_return": 4294967246,
+        "scheduled": 811663360,
+        "event_flags": 16793856,
+        "resources": {
+          "source_lease": 1,
+          "collectors": 1,
+          "writer": 0,
+          "readers": 0,
+          "frame_copies": 0,
+          "publication_epoch": 0,
+          "actual_apply_bits": 0
+        }
+      }
+    ],
+    "native_calls": {
+      "0x5f063c": 1,
+      "0x5f5928": 2,
+      "0x5f0950": 5,
+      "0x5f1858": 1,
+      "0x5f462c": 1,
+      "0x5e8f10": 1,
+      "0xb443d8": 1,
+      "0x1248da": 1
+    },
+    "diagnostics": [
+      {
+        "format": 5100904,
+        "request": 4951,
+        "return_address": 5099123
+      }
+    ],
+    "original_switch_resumed": true,
+    "diagnostic_returned_to_original_body": true,
+    "final_heap": {
+      "percpu_pointer": 28504820,
+      "words": [
+        5,
+        5,
+        6,
+        0,
+        28483596
+      ]
+    },
+    "final_resources": {
+      "source_lease": 0,
+      "collectors": 0,
+      "writer": 0,
+      "readers": 0,
+      "frame_copies": 0,
+      "publication_epoch": 0,
+      "actual_apply_bits": 0
+    },
+    "irq_simulation": {
+      "nesting_address": "0x30600040",
+      "input": 1,
+      "restored": 0,
+      "entry_i_clear_from": "saved pre-Wait context; same I prerequisite as original 5F1778",
+      "camera_irq_binding_verified": false,
+      "wall_clock_duration_known": false
+    },
+    "event_flags_before_external": 16793856,
+    "external_set_mask": 16777472,
+    "event_flags": 16800000,
+    "original_set_flag_calls": [
+      {
+        "mask": 16777472,
+        "caller": 812642305,
+        "flags_before": 16793856
+      },
+      {
+        "mask": 2048,
+        "caller": 5100487,
+        "flags_before": 16793856
+      },
+      {
+        "mask": 4096,
+        "caller": 5100731,
+        "flags_before": 16795904
+      }
+    ],
+    "alternate_200_authored": false,
+    "wait_return_authored": false,
+    "task_or_waiter_result_authored": false,
+    "diagnostic_native_ring_consumers_executed": false,
+    "hardware_completion": false
+  },
+  "terminal_state": {
+    "epoch": 0,
+    "source_lease": 0,
+    "native_only": 1,
+    "phase": 0,
+    "failure": 0,
+    "selectors": [
+      0,
+      0
+    ],
+    "writer_epoch": 0,
+    "writer_ticket": 0,
+    "pending_epoch": 0,
+    "published_epoch": 0,
+    "failed_reservation": 0,
+    "readers": 0,
+    "collectors": 0,
+    "frame_copies": 0,
+    "writer_returns": 0,
+    "source_serial": 0,
+    "source_phase": 5,
+    "recovery_pending": 1
+  },
+  "fresh_native_frame": {
+    "epoch": 3,
+    "bytes": 1620,
+    "sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+    "independent_oracle_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+    "actual_copy": "0x749c94",
+    "positive_control": {
+      "epoch": 3,
+      "np_read_try": true,
+      "np_frame_ready": true,
+      "original_preparation": "0xb2bf54",
+      "reader_returns_delta": 1,
+      "native_optional_helpers_selected": false
+    }
+  },
+  "after_native_success": {
+    "epoch": 0,
+    "source_lease": 0,
+    "native_only": 1,
+    "phase": 3,
+    "failure": 0,
+    "selectors": [
+      1,
+      1
+    ],
+    "writer_epoch": 0,
+    "writer_ticket": 0,
+    "pending_epoch": 0,
+    "published_epoch": 3,
+    "failed_reservation": 0,
+    "readers": 0,
+    "collectors": 0,
+    "frame_copies": 0,
+    "writer_returns": 1,
+    "source_serial": 0,
+    "source_phase": 4,
+    "recovery_pending": 0
+  },
+  "old_native_stale_frame": {
+    "label": "native-frame-stale-after-custom-recovery",
+    "state": {
+      "epoch": 0,
+      "source_lease": 0,
+      "native_only": 0,
+      "phase": 3,
+      "failure": 0,
+      "selectors": [
+        0,
+        0
+      ],
+      "writer_epoch": 0,
+      "writer_ticket": 0,
+      "pending_epoch": 0,
+      "published_epoch": 4,
+      "failed_reservation": 0,
+      "readers": 0,
+      "collectors": 0,
+      "frame_copies": 0,
+      "writer_returns": 2
+    },
+    "generic_read_denied": false,
+    "frame_read_denied": true,
+    "old_frame_epoch": 3,
+    "old_payload_sha256": "47d14c08aef25f743ac7b46303522a160f3c686edead3ea7e4be8065dfcccde9",
+    "main_readers": [
+      {
+        "entry": "0xb2bfa4",
+        "original_readiness_reached": true,
+        "publication_admission_reached": true,
+        "original_refusal": true
+      },
+      {
+        "entry": "0xb2bf1c",
+        "original_readiness_reached": true,
+        "publication_admission_reached": true,
+        "original_refusal": true
+      },
+      {
+        "entry": "0xb2bf54",
+        "original_readiness_reached": true,
+        "publication_admission_reached": true,
+        "original_refusal": true
+      }
+    ],
+    "alternate_pairs": [
+      {
+        "callsite": "0x486880",
+        "frame": "0x80200000",
+        "prior_epoch": 3,
+        "current_epoch": 4,
+        "frame_unchanged": true
+      },
+      {
+        "callsite": "0xb1cc62",
+        "frame": "0x80200000",
+        "prior_epoch": 3,
+        "current_epoch": 4,
+        "frame_unchanged": true
+      },
+      {
+        "callsite": "0xb1cc92",
+        "frame": "0x80200000",
+        "prior_epoch": 3,
+        "current_epoch": 4,
+        "frame_unchanged": true
+      },
+      {
+        "callsite": "0xb1cae4",
+        "frame": "0x80200000",
+        "prior_epoch": 3,
+        "current_epoch": 4,
+        "frame_unchanged": true
+      },
+      {
+        "callsite": "0x4ab75a",
+        "frame": "0x80200000",
+        "prior_epoch": 3,
+        "current_epoch": 4,
+        "frame_unchanged": true
+      }
+    ],
+    "observed_gate_calls": {
+      "native_readiness": 3,
+      "np_frame_ready": 8,
+      "np_read_try": 8,
+      "np_read_end": 8
+    },
+    "current_bank_read_regions": [
+      {
+        "name": "colour",
+        "address": "0x2003518",
+        "bytes": 13304
+      },
+      {
+        "name": "outer_gamma",
+        "address": "0x203f2d8",
+        "bytes": 4672
+      },
+      {
+        "name": "inner_gamma",
+        "address": "0x206e198",
+        "bytes": 16272
+      }
+    ],
+    "current_bank_reads": [],
+    "consumer_bodies_executed": false
+  },
+  "next_custom_frame": {
+    "epoch": 4,
+    "slot_code": "5207",
+    "native_only": 0,
+    "stages": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "bytes": 1620,
+    "sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+    "independent_oracle_sha256": "76511ac1931826e897a35220a6630119986fc0e73c6d710b2d564f7d570785e9",
+    "actual_copy": "0x749c94",
+    "old_native_private_frame_retained": true,
+    "positive_control": {
+      "epoch": 4,
+      "np_read_try": true,
+      "np_frame_ready": true,
+      "original_preparation": "0xb2bf54",
+      "reader_returns_delta": 1,
+      "native_optional_helpers_selected": false
+    }
+  },
+  "diagnostic_ring_after_custom_success": {
+    "buffers": [
+      {
+        "pointer": "0x1c35918",
+        "bytes": 62,
+        "sha256": "782c6e48081710b293c27fddd482c9b9974a00d02cc78fb43515f65fd897cd29",
+        "state": "queued",
+        "host_tracker_state": "allocated",
+        "original_native_submit": "0x564d50",
+        "native_submit_result": 0,
+        "native_ring_descriptor": "0x1cf7b80",
+        "actual_linked_node": "0x1c35900",
+        "verified_in_native_ring": true,
+        "consumer_executed": false,
+        "freed": false
+      },
+      {
+        "pointer": "0x1c35898",
+        "bytes": 62,
+        "sha256": "f7ada136f25371ec4bb83fa03d3704804db720b78812b63ed81b484d1a1f8c9e",
+        "state": "queued",
+        "host_tracker_state": "allocated",
+        "original_native_submit": "0x564d50",
+        "native_submit_result": 0,
+        "native_ring_descriptor": "0x1cf7b80",
+        "actual_linked_node": "0x1c35880",
+        "verified_in_native_ring": true,
+        "consumer_executed": false,
+        "freed": false
+      }
+    ],
+    "linked_nodes": [
+      "0x1c35fc0",
+      "0x1c35f40",
+      "0x1c35ec0",
+      "0x1c35e40",
+      "0x1c35dc0",
+      "0x1c35d40",
+      "0x1c35c80",
+      "0x1c35c00",
+      "0x1c35b80",
+      "0x1c35b00",
+      "0x1c35a80",
+      "0x1c35a00",
+      "0x1c35980",
+      "0x1c35900",
+      "0x1c35880",
+      "0x1c35800",
+      "0x1c35780",
+      "0x1c35700",
+      "0x1c35640",
+      "0x1c355c0",
+      "0x1c35540",
+      "0x1c354c0",
+      "0x1c35440",
+      "0x1c353c0",
+      "0x1c35340",
+      "0x1c35280",
+      "0x1c35200"
+    ],
+    "queued": 2,
+    "consumer_executed": false,
+    "all_freed": false
+  },
+  "first_epoch": 1,
+  "native_retry_epoch": 2,
+  "replacement_attempts": 1,
+  "fresh_native_epoch": 3,
+  "next_custom_epoch": 4,
+  "final_state": {
+    "epoch": 0,
+    "source_lease": 0,
+    "native_only": 0,
+    "phase": 3,
+    "failure": 0,
+    "selectors": [
+      0,
+      0
+    ],
+    "writer_epoch": 0,
+    "writer_ticket": 0,
+    "pending_epoch": 0,
+    "published_epoch": 4,
+    "failed_reservation": 0,
+    "readers": 0,
+    "collectors": 0,
+    "frame_copies": 0,
+    "writer_returns": 2,
+    "source_serial": 0,
+    "source_phase": 4,
+    "recovery_pending": 0
+  },
+  "frame_or_success_receipt_authored": false,
+  "full_observation": {
+    "calls": {
+      "scheduler_receiver": 13,
+      "alternate_public": 4,
+      "main_public": 4,
+      "main_body": 3,
+      "source_return": 5,
+      "alternate_body": 2,
+      "gamma_get": 2,
+      "gamma_process": 2,
+      "gamma_merge": 2,
+      "gamma_relay": 2,
+      "colour_get": 4,
+      "colour_apply": 2,
+      "gamma_apply": 2
+    },
+    "source_returns": [
+      {
+        "epoch": 0,
+        "source_lease": 1,
+        "writer_epoch": 0,
+        "collectors": 0
+      },
+      {
+        "epoch": 3,
+        "source_lease": 2,
+        "writer_epoch": 3,
+        "collectors": 0
+      },
+      {
+        "epoch": 0,
+        "source_lease": 2,
+        "writer_epoch": 0,
+        "collectors": 0
+      },
+      {
+        "epoch": 4,
+        "source_lease": 3,
+        "writer_epoch": 4,
+        "collectors": 0
+      },
+      {
+        "epoch": 0,
+        "source_lease": 3,
+        "writer_epoch": 0,
+        "collectors": 0
+      }
+    ],
+    "event_set_flags": [
+      {
+        "mask": "0x4000",
+        "epoch": 0,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x1000100",
+        "epoch": 1,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x1000100",
+        "epoch": 0,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x800",
+        "epoch": 0,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x1000",
+        "epoch": 0,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x4000",
+        "epoch": 0,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x200",
+        "epoch": 3,
+        "writer_epoch": 3
+      },
+      {
+        "mask": "0x1000100",
+        "epoch": 3,
+        "writer_epoch": 3
+      },
+      {
+        "mask": "0x800",
+        "epoch": 3,
+        "writer_epoch": 3
+      },
+      {
+        "mask": "0x1000",
+        "epoch": 3,
+        "writer_epoch": 3
+      },
+      {
+        "mask": "0x4000",
+        "epoch": 0,
+        "writer_epoch": 0
+      },
+      {
+        "mask": "0x200",
+        "epoch": 4,
+        "writer_epoch": 4
+      },
+      {
+        "mask": "0x1000100",
+        "epoch": 4,
+        "writer_epoch": 4
+      },
+      {
+        "mask": "0x800",
+        "epoch": 4,
+        "writer_epoch": 4
+      },
+      {
+        "mask": "0x1000",
+        "epoch": 4,
+        "writer_epoch": 4
+      }
+    ],
+    "retained_notifications": [
+      {
+        "pointer": "0x1e1ffc0",
+        "bytes": 20,
+        "sha256": "447fac610ff7901042c7cd5b22ac2b572c42961cd03502807fb3979617eee41a",
+        "state": "queued",
+        "consumer_executed": false,
+        "freed": false,
+        "host_provided_transport_return": 0,
+        "native_service_completion": false
+      }
+    ]
+  },
+  "source_unchanged_during_execution": true,
+  "source_sha256_after": {
+    "tools/native_recipe/cp_route1.c": "af74d5fbb8e0066f2bce4135102ecb9f30ea189c00c92d2d0c70876eb3ad6e01",
+    "tools/native_recipe/cp_route1.py": "bd8459b5cdb34edd4833b322ca5fd10023c62ec72e5357ce9e7f5f92be4d3331",
+    "tests/sd260_route1_support.py": "78eef0794bf1340450baf1451589c4cc0965c560da468007195f0259ad0c6c16",
+    "tests/sd260_route1_profile.py": "308a2914384a84eb12fb0e358c00ccf690048e400f9b3d5379fcdad451378dc2",
+    "tools/native_recipe/cp_kernel_probe.py": "6d7b3547c74cd8453e361b7072ca890ba9a15b6c9268c93a77e43370de5c43e5",
+    "tools/native_recipe/cp_commit_collector_probe.py": "08ceaf5291c396fb32f7bee45629c96addf23c91c117e28f087986e8b03b55b0",
+    "tools/native_recipe/cp_workers_recovery_probe.py": "a2372af486ba7d28a208169a6c6ad0f2840d47713e182a2a8223603528cd1f2d",
+    "tools/native_recipe/cp_gamma_worker_probe.py": "6fbfc71bd3f9d12d0f151baf7130e54955879b300a5738608f875512b52f834c",
+    "tools/native_recipe/cp_workers_probe.py": "4d5e37c1aa01ffc49f8e5bb0a1e068049986cc478b87b70660d4160602ca96ae",
+    "tools/native_recipe/cp_joint_frames_probe.py": "da45242544033c91bfc6febfffc6db10001d8030aa0acad3cb514ec04a6907e8",
+    "docs/validation/sd260-routing/review_route1_pending.py": "657046b1ec5b8c67c5109fc951e97cb79623ebefb39aea206ed2630812aae8e7",
+    "docs/validation/sd260-routing/review_route1_recovery_readers.py": "1b1687ae778a62e89c183a0c50f23bfc7d5f7efcffbd36c82ed29e0e397bb521",
+    "docs/validation/sd260-routing/review_route1_terminal_ownership.py": "d6d4fbbeee05435712f5788933b3ebeebda1ed5a37e61c5469773d1c2ba6ea4a"
+  }
+}

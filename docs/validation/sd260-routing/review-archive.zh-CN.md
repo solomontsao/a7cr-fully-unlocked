@@ -18,6 +18,16 @@ py -3.12 -I -B -S docs/validation/sd260-routing/review_route1_archive_controls.p
 
 [脚本](review_route1_archive_controls.py)会在本地结果中写入实际电脑路径，分享前请检查路径。[公开记录](review-archive.json)将原始报告中的仓库路径改为 `.`，两份原始 JUnit 的路径改为相对路径。保留了用例、报错内容、行号、摘要、每项判断及执行前后清单。报告内的文件清单对应当时验收快照，新增文档和本报告自身由[发布清单](route1-manifest.json)另行覆盖。
 
+## Windows 的中文路径与报告
+
+[首次双平台运行](https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/52061364278)中，Windows 在保存报告时使用了 CP1252，无法写入清单中的中文文件名。隔离模式不会沿用环境变量指定的文本编码。当前脚本显式使用 UTF-8 读取子进程输出、写入报告并回读验证。XML 负控还要求检查器以退出码 1 给出断言失败。编码异常、文件缺失或进程崩溃均不计为成功拒绝。
+
+CI 使用中文输出路径，并让主脚本在关闭 Python 默认 UTF-8 模式时运行。[独立编码对照](review-route1-windows-encoding.json)还在 macOS 上模拟了 CP1252 默认编码，复现旧版异常并验证了新版中文输入、输出和错误消息。该对照与实际 Windows CI 分开记录。
+
+公开的原始报告仍绑定[首次验收脚本](https://github.com/solomontsao/a7cr-fully-unlocked/blob/58439dc1d7cc7c22b76f707588384dc2bc92418f/docs/validation/sd260-routing/review_route1_archive_controls.py)。当前脚本摘要为 `b84294ff36dd452b0aa0c624d48a0f0be873bb879a7903c9ce1bcc255d831a63`。这次修正不改动 CP 源码、原始检查器或格式契约。
+
+额外诊断中，将所有默认编码警告提升为异常时，既有 `schema.py` 读取纯 ASCII 的 `parameter0.json` 会触发 `EncodingWarning`。该文件未含非 ASCII 字符，常规隔离模式和关闭 UTF-8 默认模式的负控均可运行。为保留已验收的原生配方输入，本次没有改动该模块。
+
 ## 原始验收记录
 
 本次对最终 `publish-route1` 快照的归档校验器进行了独立标准库验收，结果通过。完整归档检查、原始主套件 20 项与联测 2 项 JUnit 对照、XML 重新序列化正控、47 项篡改负控及最后的原始 JUnit 正控均取得实际结果。审阅没有修改该快照、checker、实现或主测试，也没有再次运行 CPU、Unicorn、Zig、AP／CP 联测或设备操作。
@@ -29,7 +39,7 @@ py -3.12 -I -B -S docs/validation/sd260-routing/review_route1_archive_controls.p
 | 原始 `route1-link-final.xml`，2 项 | `e266a060eaab6d75d61ab2a94f8e6ce2be98ded7e09fc6b7a812314b98af8a71` |
 | [公开版 review-archive.json](review-archive.json) | `e81692cd06ffe6dadf284735e3c5dd5fc7adb003a2e24cbbc204742256915904` |
 | 原始本机记录（替换路径前） | `a1ab1f3f2956e2490837c9ad7cd293a95a3c91acaa05647755519e3cda639013` |
-| 独立标准库执行脚本 `review_route1_archive_controls.py` | `7532f7ea2c8ecf490d40a00842dca8c04095e00971270a1d9bc566754d6ceb84` |
+| 首次验收时的独立标准库执行脚本 | `7532f7ea2c8ecf490d40a00842dca8c04095e00971270a1d9bc566754d6ceb84` |
 
 原始验收使用 Python 3.12 的 `-I -B -S` 隔离配置。完整归档检查和两份原始 XML 对照的退出码均为 0，`offline_consistency=true`、`current_route_cases=22`、`independent_cpu_reports=5`。结果正确保留 `latest_fresh_cpu_cases=22`、`current_application_cases=90`、`application_suite_rerun=false`、`historical_suites_rerun=false`；`total_recorded_component_cases=112` 是保留组件记录总数。本次归档验收及其负控不增加 CPU／pytest 用例数，也没有把保留的 90 项解释为本轮重跑。
 

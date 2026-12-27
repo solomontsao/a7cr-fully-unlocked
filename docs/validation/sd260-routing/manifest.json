@@ -7,7 +7,7 @@
   "failures": 0,
   "files": {
     ".github/workflows/sd260-platform-tools.yml": "7fefc7c420b3ef4a207a0b085ecab66bf18143558f18f4facd4985e33f62a690",
-    ".github/workflows/sd260-routing-tools.yml": "2279e5ded18507b27c8bb26ca66d9e41c6921a607b26549a305043fcaac159a1",
+    ".github/workflows/sd260-routing-tools.yml": "163748bb739b3cfd08d139d99f11b09d0b46ae3488404b6ef1352f9bbb5f080a",
     "README.md": "31c983222b90fbfffdbec54b45b821f9263d9e7409754ab4575e35d8623794bd",
     "bin_studio/__init__.py": "c333ce11a45ca77289e1486a52ade3538a2477c356cdd957d571b47b33784556",
     "bin_studio/__main__.py": "bbf0d5a4a33f9f473b31bf5346337f5879a73eb0c3276c3fad37004e6a821000",
@@ -68,7 +68,7 @@
     "docs/validation/sd260-platform/summary.json": "26e0b9ab61c8f091adc594ebf992df2cc2e79e054981497fe03c5742caac1555",
     "docs/validation/sd260-platform/tests.xml": "b9d8b247de522afdb868ce1d4d33fe7a8788a31b126b2cb6074386b242e46060",
     "docs/validation/sd260-platform/transport.zh-CN.md": "25bf733620d198b7ee05882afe20511446ccf1bfae0267be81601e899e7cd972",
-    "docs/validation/sd260-routing/README.md": "9d84f6a9b844d4e3e78d56ab179b5f818e759345d163590b869daac503ddf3d6",
+    "docs/validation/sd260-routing/README.md": "14022e4531b1faea2aa92103340e259a59be780d6893b02a8a1db93f4249b14a",
     "docs/validation/sd260-routing/application.diff": "ee48cdbca7cdec43cb340d3c5df094a79f0256d446de841e99d5f44b7f8b8bb9",
     "docs/validation/sd260-routing/baseline-lto.json": "7477828142acb1ca6839f60df77ae0b015c97b0c59e622fae35c8e7d0baa477e",
     "docs/validation/sd260-routing/baseline-plain.json": "3f375a36f8cfde484876923a1b47641148864468c8a6c60cc0157851226c824a",
