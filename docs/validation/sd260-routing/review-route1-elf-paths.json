@@ -1,0 +1,39 @@
+{
+  "schema": "sd260-route1-elf-build-path-comparison/1",
+  "archived_elf_sha256": "5ebde6a80beee0c48ad8071d622b52684bf2a69b91a7b1e5d8c79216702f51f5",
+  "rebuilt_archived_elf_sha256": "5ebde6a80beee0c48ad8071d622b52684bf2a69b91a7b1e5d8c79216702f51f5",
+  "new_elf_sha256": "7d01d89f8db3875e359b48cfb111a00cca4de64e0c7b4dc28f6e23cb5f25388c",
+  "rebuilt_new_elf_sha256": "7d01d89f8db3875e359b48cfb111a00cca4de64e0c7b4dc28f6e23cb5f25388c",
+  "archived_compiler_inputs_reproduced": true,
+  "new_compiler_inputs_reproduced": true,
+  "changed_sections": [
+    ".debug_info",
+    ".debug_str"
+  ],
+  "changed_allocated_sections": [],
+  "elf_runtime_sections_matched": 6,
+  "component_records_matched": 24,
+  "path_fields_different": [
+    "DW_AT_comp_dir",
+    "DW_AT_name"
+  ],
+  "normalized_path_fields_match": true,
+  "dwarf_strings_equal_after_root_replacement": false,
+  "sorted_debug_strings_match": true,
+  "mapped_new_to_archived_matches": true,
+  "mapped_archived_to_new_matches": true,
+  "same_path_cross_build_matches": true,
+  "reference_report": "review-route1-layout.json",
+  "reference_report_sha256": "078c32589ec38ab76d0117f5c9c0660365713a3a47844e1cf5db7ef0507622e1",
+  "new_layout_report_sha256": "9be61ab15aeccfae461e8df4a50afc80dad393bda3424b139545839a3dbad5f5",
+  "layout_report_differing_fields": [
+    "compiler_elf_sha256"
+  ],
+  "same_mmu_report_sha256": "c908dee38e0749e57674b600cf0b3efd31cdc3dc8cf731187825359a40c98c69",
+  "compiler": "ziglang 0.13.0",
+  "method": "Rebuild the six C sections using the frozen linker layout and compiler command in two source roots. Compare sections and DWARF paths. Rebuild again with -fdebug-prefix-map from each root to the other, and again without mapping in each original root. Do not replace the recorded binaries or source files.",
+  "string_comparison": "Raw .debug_str order can change. After root normalization, the sorted strings match. A mapped build reproduces the other complete ELF in each direction.",
+  "camera_io": false,
+  "hardware_completion": false,
+  "installable": false
+}

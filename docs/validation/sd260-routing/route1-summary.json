@@ -1,0 +1,64 @@
+{
+  "ap_link_actual_cp_sha256": "10896073acd6ca4289f743fbe3dc4783f36126ffc67487a6767408ba8cc4d8bf",
+  "application_cases": 90,
+  "application_suite_rerun": false,
+  "case_families": {
+    "route1": 4,
+    "route1_active_owner": 2,
+    "route1_hold": 4,
+    "route1_link": 2,
+    "route1_recovery": 4,
+    "route1_unavailable": 2,
+    "route1_waiting_main": 4
+  },
+  "cases": 22,
+  "conditional_outbound_host_queue": true,
+  "counts": {
+    "sd260_route1": 20,
+    "sd260_route1_link": 2
+  },
+  "file_native_contract": 2,
+  "flags": {
+    "actual_traffic_measured": false,
+    "all_video_consumers": false,
+    "complete_cold_boot": false,
+    "dat_built": false,
+    "hardware_acceptance": false,
+    "incident_risk_resolved": false,
+    "independent_isp_ack": false,
+    "installable": false,
+    "platform_ipc": false,
+    "sdk_cancellation_verified": false,
+    "skip_authorized": false
+  },
+  "historical_cases": {
+    "handoff": 565,
+    "platform": 184
+  },
+  "historical_suites_rerun": false,
+  "latest_fresh_cpu_cases": 22,
+  "routes_not_accepted": [
+    0,
+    2
+  ],
+  "routes_tested": [
+    1,
+    3
+  ],
+  "runtime_parameters": [
+    0,
+    21
+  ],
+  "schema": "a7cr-route1-offline-1",
+  "slots_in_two_generation_oracle": [
+    "NC",
+    "5207"
+  ],
+  "terminal_timeout": {
+    "actual_wait_return": -50,
+    "authored_completion": false,
+    "native_ticks": 5,
+    "wall_clock_duration_known": false
+  },
+  "total_recorded_component_cases": 112
+}

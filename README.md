@@ -12,19 +12,23 @@
 
 **本分支仅用于电脑端验证，没有可刷的 2.60 DAT。** 不操作相机、SD 卡或 USB。2.70 的停用说明以[主分支](https://github.com/solomontsao/a7cr-fully-unlocked)为准。下方其他版本的发布资料保留用于对照。
 
-[本轮实现与交叉验收](docs/FIRMWARE-2.60-ROUTING.zh-CN.md) · [Mac / Windows 操作指南](docs/examples/sd260/R2-routing.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-routing.zip)
+[完整使用说明与离线核验](docs/SD260-ROUTE1-STATUS.zh-CN.md) · [Mac / Windows 制作六槽 BIN](docs/examples/sd260/R2-routing.zh-CN.md) · [下载电脑准备包](https://github.com/solomontsao/a7cr-fully-unlocked/raw/research/sd260-r2-runtime/docs/examples/sd260/A7CR-2.60-R2-routing.zip)
+
+本分支公开了本轮 [CP 路由 C 源码](tools/native_recipe/cp_route1.c)、[构建器](tools/native_recipe/cp_route1.py)、[MMU 页表与映射](docs/validation/sd260-routing/review-route1-mmu.json)、[执行区地址与布局](docs/validation/sd260-routing/review-route1-layout.json)及[全部验收记录](docs/validation/sd260-routing/README.md)。无需原始固件即可核对归档和 47 项负控。具备本地测试输入时，可按[复现说明](docs/validation/sd260-routing/RUN-ROUTE1.zh-CN.md)重跑目标 CPU 指令。
 
 ### 2.60 当前进展
 
 **只接收 v8 revision 2；没有可刷的 2.60 DAT。** 升级前先从随包 R2 六槽工程另存、重新制作并核验 BIN。现阶段只在电脑上准备。制作器沿用 BIN Studio 1.1.0-rc3。
 
-本轮完整 AP 应用的 **90 项组件测试通过**。包含 worker、恢复、快照发布和全部通信入口的代码从 33,504 B 降至 **32,344 B，剩余 424 B**，解决此前最小合编超出 668 B 的代码窗口问题。正常协议回放与 worker 使用同一 AP CPU、同一 ELF；独立审阅另验证 128 次缓冲摆放和 1,536 帧 / 回执。上一阶段 184 项与此前 565 项只核对归档，不计为本轮重跑。
+完整 AP 应用沿用冻结代码的 **90 项组件测试通过记录**。包含 worker、恢复、快照发布和全部通信入口的代码从 33,504 B 降至 **32,344 B，剩余 424 B**，解决此前最小合编超出 668 B 的代码窗口问题。正常协议回放与 worker 使用同一 AP CPU、同一 ELF。独立审阅另验证 128 次缓冲摆放和 1,536 帧 / 回执。上一阶段 184 项与此前 565 项只核对归档，不计为本轮重跑。
 
-路由 1 的忙状态传播及 Gamma / Colour 调度仍在单独核验；不能用清 busy 或重复执行备用收集器代替完整阶段回执。首次完整父任务的回放还需要已有原生颜色参数初始化，不能把离线缺失初始化等同于 2.70 真机故障。
+原生路由 1 已在限定 CPU 回放范围打通两段同代发布与恢复：保留真实 busy，独立判断发布资格；不同请求或调用栈不能借用写权。**完整路由回归 20 项、实际 AP 输出联测 2 项全部通过。** 不可用 Gamma 经原内核真实超时、完整原生恢复后，还验证了下一代 5207 自定义槽及私有帧。原参数初始化、外发宿主队列和 timer IRQ 均按明确夹具条件记录。
+
+AP 组 90 项是同一冻结代码的既有完整结果，本阶段重新执行路由 20 项和联测 2 项；独立多智能体场景另列，不拼入 pytest 数量。对应源码、实际结果与复现入口见[本轮验收](docs/validation/sd260-routing/README.md)。
 
 **2.70 共性风险尚未排除。** 机内 IPC、ISP 独立完成与复位回执、全部视频消费者、阻塞 SDK 的退出、完整冷启动恢复仍缺少实现或证据。机身实际 4.25 倍传输开销尚未测量或消除。本轮交付研究源码、电脑工具及说明，未发布新 DAT 或新桌面安装器。
 
-[验收目录](docs/validation/sd260-routing/README.md) · [平台接口证据](docs/validation/sd260-routing/interfaces.zh-CN.md) · [汇总](docs/validation/sd260-routing/summary.json) · [上一阶段](docs/FIRMWARE-2.60-PLATFORM.zh-CN.md)
+[技术报告](docs/FIRMWARE-2.60-ROUTING.zh-CN.md) · [平台接口证据](docs/validation/sd260-routing/interfaces.zh-CN.md) · [路由汇总](docs/validation/sd260-routing/route1-summary.json) · [AP 汇总](docs/validation/sd260-routing/summary.json) · [上一阶段](docs/FIRMWARE-2.60-PLATFORM.zh-CN.md)
 
 ## 历史项目概览
 

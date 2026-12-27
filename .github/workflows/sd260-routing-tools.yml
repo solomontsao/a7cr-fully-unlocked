@@ -32,11 +32,24 @@ jobs:
         run: python -I -B -S scripts/verify_sd_260_routing_tools.py --output "${{ runner.temp }}/routing-tools.json"
       - name: Check complete offline archive
         run: python -I -B -S docs/validation/sd260-routing/check_routing.py
+      - name: Check conditional route-one CPU archive
+        run: python -I -B -S docs/validation/sd260-routing/check_route1.py
+      - name: Check independent CPU evidence bindings
+        run: python -I -B -S docs/validation/sd260-routing/review_route1_binding.py --output "${{ runner.temp }}/route1-binding.json"
+      - name: Reject 47 altered archive, timeout and review inputs
+        run: >-
+          python -I -B -S docs/validation/sd260-routing/review_route1_archive_controls.py
+          --snapshot .
+          --main-junit docs/validation/sd260-routing/tests-route1.xml.gz
+          --link-junit docs/validation/sd260-routing/tests-route1-link.xml.gz
+          --output "${{ runner.temp }}/route1-controls.json"
       - run: git diff --exit-code
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: routing-tools-${{ matrix.os }}-${{ github.sha }}
-          path: ${{ runner.temp }}/routing-tools.json
+          path: |
+            ${{ runner.temp }}/routing-tools.json
+            ${{ runner.temp }}/route1-binding.json
           if-no-files-found: error
           retention-days: 14
 

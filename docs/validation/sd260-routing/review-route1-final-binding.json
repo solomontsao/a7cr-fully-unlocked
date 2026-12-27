@@ -1,0 +1,45 @@
+{
+  "schema": "sd260-route1-independent-final-binding/1",
+  "passed": true,
+  "scope": "Frozen independent layout/MMU, active cancellation, terminal finite Wait and root pending replay",
+  "source_sha256": {
+    "tools/native_recipe/cp_route1.py": "bd8459b5cdb34edd4833b322ca5fd10023c62ec72e5357ce9e7f5f92be4d3331",
+    "tools/native_recipe/cp_route1.c": "af74d5fbb8e0066f2bce4135102ecb9f30ea189c00c92d2d0c70876eb3ad6e01",
+    "tests/sd260_route1_support.py": "78eef0794bf1340450baf1451589c4cc0965c560da468007195f0259ad0c6c16",
+    "tests/sd260_route1_profile.py": "308a2914384a84eb12fb0e358c00ccf690048e400f9b3d5379fcdad451378dc2",
+    "tests/sd260_route1_oracle.py": "a51ed5ffb7e059d61b58c5ca490b443485933e9fa3d11c175f79decbd1667e6d",
+    "tests/test_sd260_route1.py": "08bda853f2beeb1d47c31225a28b273fb9442d455ee4e324df376ca92e1d14af",
+    "tests/test_sd260_route1_link.py": "b90b5638704451cd67d89ba0bc8398e5355a44de696c4505e955c9ca36233950",
+    "tools/native_recipe/cp_kernel_probe.py": "6d7b3547c74cd8453e361b7072ca890ba9a15b6c9268c93a77e43370de5c43e5"
+  },
+  "all_report_source_bindings_current": true,
+  "common_sources_consistent": true,
+  "component_count": 24,
+  "component_va_size_and_sha256_equal_across_actual_rebuilds": true,
+  "independently_rebuilt_layout": true,
+  "original_mmu_replayed": true,
+  "original_mmu_instructions": 414400,
+  "evidence_sha256": {
+    "layout": "078c32589ec38ab76d0117f5c9c0660365713a3a47844e1cf5db7ef0507622e1",
+    "mmu": "c908dee38e0749e57674b600cf0b3efd31cdc3dc8cf731187825359a40c98c69",
+    "active": "1eacbfb1bded8b42e2e63406151685b5b52e4deda4785c1282b6208c41d31f74",
+    "terminal": "b79b2f5ceda1349c0b11f2e0a92a5dbde7b72bbfda7be4463084a7988e332d3a",
+    "pending": "7292a74866c7ef69db26bcdc52a7c4fc6cae7fd721e1370992eac2f636ab0133",
+    "wait-source": "277aaa55d0a69595baede9f2a63eb88d538412d6e678051242ca8d95acb67b4b"
+  },
+  "verifier_sha256": "caacb92fd359dd9161d12d7e0200d6fc9de11f0c4e03734b3b6753e3278cac85",
+  "dynamic_cases": {
+    "active": 1,
+    "terminal": 1,
+    "pending": 2,
+    "added_to_main_pytest_count": false
+  },
+  "main_junit_verified_by_this_script": false,
+  "all_platform_services_verified": false,
+  "hardware_completion": false,
+  "native_service_contract_verified": false,
+  "physical_clock_verified": false,
+  "camera_io": false,
+  "installable": false,
+  "dat_generated": false
+}

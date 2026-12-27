@@ -1,0 +1,13 @@
+{
+  "original_manifest_sha256": "dee8d7502496ea9c7ce2fbdae2f1675eebbb7ea840c602942e113267e26ff2a0",
+  "original_values": {
+    ".github/workflows/sd260-routing-tools.yml": "bbfde7572077805fe1370b4138e702c1e9e60385ea2728f6d09eb275a0f93289",
+    "README.md": "726ecfba5cbbc51607cf1b1a3aa19f1973ceb2c9739ee73dcb9d2d348430d641",
+    "docs/FIRMWARE-2.60-ROUTING.zh-CN.md": "1e159d4b13be8489375b98741e64070756f9e14b6e814d9d822a3f22efa4a391",
+    "docs/validation/sd260-handoff/manifest.json": "9b060061e1a73a9ef63c262ea229aae725bebeabbcb64f65e3e7478a8d592c80",
+    "docs/validation/sd260-platform/manifest.json": "eeeb6a045fd99eae194c675dad98b3d239798bb5c657b0688284fb821102ff2c",
+    "docs/validation/sd260-routing/README.md": "603ac7a01e48dd506e4a319c9c52baaca6acee8d7da2610ac2c0ae5b36de01c2",
+    "docs/validation/sd260-stream/manifest.json": "fa458d811034e2b9131e12244c3468cb3f80e315a9ebaf6a4273ff86547b35a6"
+  },
+  "source_commit": "900415ec95fe4c0a0e2e33c6ed82d259a1d4cc49"
+}

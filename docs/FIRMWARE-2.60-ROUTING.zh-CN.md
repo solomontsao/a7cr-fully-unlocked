@@ -2,7 +2,20 @@
 
 本轮继续针对 **v8 revision 2**，优先处理原生路由 1 的忙状态传播，以及完整 AP 通信组件超出代码窗口的问题。机内 AP / CP 服务、独立 ISP 回执、剩余视频服务和阻塞 SDK 的退出约定仍有证据缺口；**本轮没有可安装的 2.60 DAT**。已安装 2.70 的机身继续遵守[停用公告](https://github.com/solomontsao/a7cr-fully-unlocked#readme)。
 
-[电脑准备包](examples/sd260/A7CR-2.60-R2-routing.zip) · [Mac / Windows 操作说明](examples/sd260/R2-routing.zh-CN.md) · [本轮验证](validation/sd260-routing/README.md) · [平台接口证据](validation/sd260-routing/interfaces.zh-CN.md)
+[完整使用说明](SD260-ROUTE1-STATUS.zh-CN.md) · [电脑准备包](examples/sd260/A7CR-2.60-R2-routing.zip) · [Mac / Windows 操作说明](examples/sd260/R2-routing.zh-CN.md) · [本轮验证](validation/sd260-routing/README.md) · [平台接口证据](validation/sd260-routing/interfaces.zh-CN.md)
+
+## CP 源码、内存布局与证据入口
+
+[路由协调实现](../tools/native_recipe/cp_route1.c)和[构建器](../tools/native_recipe/cp_route1.py)基于[冻结清单](validation/sd260-routing/route1-source-freeze.json)中列出的原组件。请保留同一提交的完整目录。只取两个新增文件会缺少原构建输入和接口定义。
+
+| 核对内容 | 源码、输入说明与结果 |
+| --- | --- |
+| 运行时输入、调度与独立数值对照 | [参数初始化](../tests/sd260_route1_profile.py) · [调度夹具](../tests/sd260_route1_support.py) · [参考结果计算](../tests/sd260_route1_oracle.py) |
+| 主回归和 AP 输出交接 | [20 项路由](../tests/test_sd260_route1.py) · [2 项联测](../tests/test_sd260_route1_link.py) · [业务结果](validation/sd260-routing/route1-summary.json) |
+| 可执行区、VA、长度、对齐及组件摘要 | [布局核对脚本](validation/sd260-routing/review_route1_layout.py) · [完整布局](validation/sd260-routing/review-route1-layout.json) · [映射记录](validation/sd260-routing/review-route1-mmu.json) |
+| 结果复现 | [本地重跑](validation/sd260-routing/RUN-ROUTE1.zh-CN.md) · [独立证据对应关系](validation/sd260-routing/review-route1-final-binding.json) · [归档负控](validation/sd260-routing/review-archive.zh-CN.md) |
+
+离线检查覆盖 24 个组件、143 个互不重叠的代码片段，保留 172 个既有命名入口。CP 用量为 26,438 / 26,752 字节，剩余 314 字节分布在不同区域，不能当成一块连续空间。原页表生成过程回放了 414,400 条指令。仓库保存本次记录的页表项、映射参数和可执行页属性，未从实机读取页表。下面的 AP 代码预算单独计算。
 
 ## 完整 AP 代码预算
 
@@ -19,13 +32,21 @@
 
 源码通过固定输入与唯一替换生成候选，封存源保持不变。[优化组合器](../tools/sd_lut/runtime/sd260_size.py) · [协议字节写入组合器](../tools/native_recipe/colour_transport_compact.py) · [完整候选构建与内存记录](../tests/sd260_size_support.py) · [独立审阅](validation/sd260-routing/review-size.zh-CN.md)
 
-## 路由 1 的两层问题
+## 路由 1：原生忙状态与发布资格分开
 
-上一轮证据表明：备用收集器把“本次不允许发布”并入原生持久 busy，主收集器随后保留该位并传播为 12，下一轮 Gamma / Colour 调度被跳过。除此之外，主收集器在路由 1 下本来就不执行 Gamma getter；现有完整配方就绪条件因此拒绝该路由，恢复协调器也受相同条件约束。
+原实现将“本次不能发布”并入原生持久 busy，主收集器随后传播为 12，导致后续 Gamma / Colour 调度被跳过。此外，路由 1 的主收集器本来不执行 Gamma getter，仅删去就绪条件中的路由检查仍然不能完成四阶段。
 
-必须分别处理真实 worker 是否繁忙与当前是否允许发布。清除持久忙位并不能证明四阶段已完成；仅删除路由检查也不能补上未执行的 Gamma 路径。候选需继续保留实际 stage、源所有者、代次、准备状态、写权与帧存储检查，并记录真实原生调用返回。
+候选保留实际 worker 的 busy，单独核查是否允许读取和发布。备用收集器先完整执行一次原 Gamma 路径，记录 getter、预处理、merge、relay 的真实返回；主收集器随后验证同一代、来源、准备状态与写权，再处理 Colour / CC1 / 矩阵及残差数据。没有使用重复完整备用调用来补齐 Gamma，避免额外通知和预处理副作用。
 
-原测试在 worker 返回后才设置路由 1。本轮把路由输入提前到完整父任务之前，暴露了原生回调表注册等初始化依赖。这些是离线测试环境尚未覆盖的条件；不能把空指针或缺失对象直接等同于 2.70 机身故障。当前实现、执行范围、负控及恢复结果以[本轮验证记录](validation/sd260-routing/README.md)为准。
+调用归属同时核对实际请求、代次和原调用栈。拒绝的任务只归还自身引用，不归还别人的写权，也不产生“完整原生 body 已返回”的记录。主任务早于备用阶段时先延后，避免占住收集器引用后等待备用才能产生的事件。等待主任务期间若发生取消或资格改变，必须经实际原指令返回、原队列接收和整套原生重生成处理，不能直接写完成位。
+
+不可用 Gamma 的终止排空需要原主任务走完自己的等待／超时路径。离线夹具补足原内核时间堆初始化，显式进入模拟 timer IRQ 调度片，由原 tick、到期节点与 ready 队列产生超时；恢复原任务上下文后再执行等待函数和完整 body 退出。这是测试前置与调度驱动的补全，CP 候选没有增加新定时器、修改原超时参数或插入完成事件。tick 的真实墙钟单位和机身中断绑定仍未验证。
+
+以上属于条件明确的 CPU 组件回放。已有普通参数归档用于调用原初始化函数；路由输入在初始化前由夹具提供，并非从完整机身冷启动自然得出。原生父任务的外发消息还依赖宿主入队模型：精确核对调用点、标识和 20 字节分配，保留消息与内存为待处理状态；宿主提供返回值，**没有执行 AP 收件、消费者或释放，也没有 ISP 完成回执**。不能把这个边界写成真实 AP / CP 服务已经接通。
+
+最终路由主回归是一次完整构建和执行，**20 项通过、零失败、零跳过**；优化 AP 的真实输出联测 **2 项通过**。覆盖路由 1 / 3、运行时参数 0 / 21、NC → 5207 两代、真实取消与坏指针、未就绪与读者占用，以及不可用 Gamma 的终态超时、原生再生和下一代自定义恢复。Gamma / Colour 全银行、展开数据、sealed 快照和实际私有帧有独立数值对照。AP 组件原有 90 项冻结结果保持有效，本阶段没有重跑该完整组。
+
+[路由独立审阅](validation/sd260-routing/review-route1.md)、[调用归属的独立负控](validation/sd260-routing/review-route1-pending.zh-CN.md)及[完整验证记录](validation/sd260-routing/README.md)分别记录源码绑定、已执行范围和仍未关闭的终止恢复条件。原 2.70 真机故障的因果关系尚未证明。
 
 ## 平台接口与真机边界
 
@@ -36,13 +57,15 @@
 - 七项亲和请求的完整执行，以及八块外部通知成功接收后的处理与释放。POST 列表节点回池和消息环为空不能代替外部资源归还。
 - 已阻塞 SDK 调用的取消、停止访问缓冲区、句柄回收及线程退出。现有截止控制仅能在调用之间拒绝后续工作。
 
+终态回放还观察到：实际 apply 返回位仍为零时，原主 body 继续设置 0x800 和 0x1000 事件。这些事件反映原调度经过了相应路径，不能单独认证这次完整配方已在 ISP 生效；独立硬件回执仍须另有真实接口和代次／来源约束。
+
 [接口证据清单](validation/sd260-routing/interfaces.zh-CN.md)列出已查得的原生调用、宿主替代服务与具体缺口。“未查得”只限定现有资料，不表示平台不存在相关能力。代码预算通过也不代表这些服务已经集成。
 
 本轮没有机内实际传输测量；此前 4.25 倍开销及接收策略节省率仍按离线模型解释。2.70 共性风险、完整自然冷启动、异常后的菜单 / 关机 / 卡 / USB 进展与硬件画质验收仍需分别证明。
 
 ## 版本与电脑工具
 
-候选只接收 **v8 revision 2**；不兼容 v6、v7、v8 revision 1 或 3。BIN Studio 沿用 **1.1.0-rc3**，从随包 R2 六槽工程另存并重新导出。不要启用会迁移文件到 revision 3 的“参数 21”选项。升级前先制作和检查新版 BIN；现阶段没有安装流程。
+候选只接收 **v8 revision 2**；不兼容 v6、v7、v8 revision 1 或 3。BIN Studio 沿用 **1.1.0-rc3**，从随包 R2 六槽工程另存并重新导出。不要启用会迁移文件到 revision 3 的“参数 21”选项。 回归中的运行时参数 21 指机内原生环境输入；随包 R2 文件仍写参数 0，它不表示候选接收 revision 3。升级前先制作和检查新版 BIN；现阶段没有安装流程。
 
 电脑准备包保留默认六槽、全零强度参考、24 图检查页及标准库记录 / 预算工具，更新使用说明。未重新发布桌面安装程序，也未扩大 DCP / CUBE 联合拟合能力。[两平台完整操作步骤](examples/sd260/R2-routing.zh-CN.md)
 

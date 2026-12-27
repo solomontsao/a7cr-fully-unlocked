@@ -1,0 +1,86 @@
+{
+  "schema": "a7cr-routing-ci-1",
+  "commit": "900415ec95fe4c0a0e2e33c6ed82d259a1d4cc49",
+  "run_id": 50644553565,
+  "url": "https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/50644553565",
+  "conclusion": "success",
+  "component_suite_rerun_in_ci": false,
+  "jobs": [
+    {
+      "id": 156272078462,
+      "platform": "Windows x64",
+      "tool_report": {
+        "architecture": "AMD64",
+        "camera_io": false,
+        "command_checks": 28,
+        "contents_rebuilt": true,
+        "crlf_inputs": true,
+        "dat_built": false,
+        "files": 10,
+        "hardware_acceptance": false,
+        "ok": true,
+        "package_sha256": "db20132da095c447723168c2b25e394e525f5a30091f29098b250c1d6cb43f90",
+        "platform": "Windows",
+        "python": "3.12.10",
+        "schema": "a7cr-routing-tools-1",
+        "skip_authorized": false,
+        "unicode_directory": true
+      },
+      "archive": {
+        "actual_traffic_measured": false,
+        "all_video_consumers": false,
+        "complete_cold_boot": false,
+        "current_cases": 90,
+        "dat_built": false,
+        "fresh_junit": false,
+        "hardware_acceptance": false,
+        "historical_suites_rerun": false,
+        "incident_risk_resolved": false,
+        "independent_isp_ack": false,
+        "installable": false,
+        "offline_consistency": true,
+        "platform_ipc": false,
+        "sdk_cancellation_verified": false,
+        "skip_authorized": false
+      }
+    },
+    {
+      "id": 156272078941,
+      "platform": "macOS ARM64",
+      "tool_report": {
+        "architecture": "arm64",
+        "camera_io": false,
+        "command_checks": 28,
+        "contents_rebuilt": true,
+        "crlf_inputs": true,
+        "dat_built": false,
+        "files": 10,
+        "hardware_acceptance": false,
+        "ok": true,
+        "package_sha256": "db20132da095c447723168c2b25e394e525f5a30091f29098b250c1d6cb43f90",
+        "platform": "Darwin",
+        "python": "3.12.10",
+        "schema": "a7cr-routing-tools-1",
+        "skip_authorized": false,
+        "unicode_directory": true
+      },
+      "archive": {
+        "actual_traffic_measured": false,
+        "all_video_consumers": false,
+        "complete_cold_boot": false,
+        "current_cases": 90,
+        "dat_built": false,
+        "fresh_junit": false,
+        "hardware_acceptance": false,
+        "historical_suites_rerun": false,
+        "incident_risk_resolved": false,
+        "independent_isp_ack": false,
+        "installable": false,
+        "offline_consistency": true,
+        "platform_ipc": false,
+        "sdk_cancellation_verified": false,
+        "skip_authorized": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "actual_hardware_mmu": false,
+  "auxiliary_text_page": {
+    "ap": 7,
+    "bufferable": true,
+    "cacheable": true,
+    "l1": 28886033,
+    "l2": 12777022,
+    "non_global": false,
+    "physical": 12775424,
+    "shareable": true,
+    "tex": 0,
+    "va": 12775424,
+    "xn": false
+  },
+  "auxiliary_text_preserved": true,
+  "camera_io": false,
+  "entire_reserved_window_preserved": true,
+  "executable_code_requested": true,
+  "frame_code_page": {
+    "ap": 7,
+    "l2": 1107518,
+    "physical": 1105920,
+    "va": 1105920,
+    "xn": false
+  },
+  "frame_code_preserved": true,
+  "frozen_context_consumed_by_mmu": false,
+  "frozen_context_sha256": {
+    "tests/sd260_route1_oracle.py": "a51ed5ffb7e059d61b58c5ca490b443485933e9fa3d11c175f79decbd1667e6d",
+    "tests/sd260_route1_profile.py": "308a2914384a84eb12fb0e358c00ccf690048e400f9b3d5379fcdad451378dc2",
+    "tests/sd260_route1_support.py": "78eef0794bf1340450baf1451589c4cc0965c560da468007195f0259ad0c6c16",
+    "tests/test_sd260_route1.py": "08bda853f2beeb1d47c31225a28b273fb9442d455ee4e324df376ca92e1d14af",
+    "tests/test_sd260_route1_link.py": "b90b5638704451cd67d89ba0bc8398e5355a44de696c4505e955c9ca36233950"
+  },
+  "immutable_mapping_requested": true,
+  "independent_review": true,
+  "input_cp_sha256": "1be9e75a2584849f1d905a4be4ce7d89c5cfb97054c85bb30ad7705cff730f7c",
+  "instructions": 414400,
+  "map_calls": [
+    {
+      "args": [
+        27863796,
+        786432,
+        262144,
+        786432
+      ],
+      "options": [
+        12,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        1048576,
+        32768,
+        1048576
+      ],
+      "options": [
+        13,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        1081344,
+        131072,
+        1081344
+      ],
+      "options": [
+        12,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        45088768,
+        9437184,
+        45088768
+      ],
+      "options": [
+        12,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        54525952,
+        2097152,
+        54525952
+      ],
+      "options": [
+        12,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        65011712,
+        2097152,
+        65011712
+      ],
+      "options": [
+        32,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        67108864,
+        3288334336,
+        67108864
+      ],
+      "options": [
+        12,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        3355443200,
+        134217728,
+        3355443200
+      ],
+      "options": [
+        8,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        3489660928,
+        268435456,
+        3489660928
+      ],
+      "options": [
+        9,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        3758096384,
+        369098752,
+        3758096384
+      ],
+      "options": [
+        8,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        4127195136,
+        4194304,
+        4127195136
+      ],
+      "options": [
+        32,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        4131389440,
+        29360128,
+        4131389440
+      ],
+      "options": [
+        8,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        4160749568,
+        67108864,
+        4160749568
+      ],
+      "options": [
+        32,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        4227858432,
+        33554432,
+        4227858432
+      ],
+      "options": [
+        8,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        4261412864,
+        33554432,
+        4261412864
+      ],
+      "options": [
+        32,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        1101824,
+        8192,
+        1101824
+      ],
+      "options": [
+        15,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        1122304,
+        73728,
+        1122304
+      ],
+      "options": [
+        13,
+        0,
+        4294967295
+      ]
+    },
+    {
+      "args": [
+        27863796,
+        1196032,
+        16384,
+        1196032
+      ],
+      "options": [
+        15,
+        0,
+        4294967295
+      ]
+    }
+  ],
+  "mapping_fragments": {
+    "0x5097e8": "68a3bb55da9c1362f76b04431c688ae8efeab4dd4671bbf856fd6640e19ff6fe",
+    "0xb27590": "76aedfb5e31a01aa407bb8752d9f8064e88bd648c868d6a5422b67cb648ab38b"
+  },
+  "memory_writes_to_auxiliary_text": [],
+  "memory_writes_to_frame_code": [],
+  "memory_writes_to_reserved_window": [],
+  "memory_writes_to_snapshots": [],
+  "memory_writes_to_ticket": [],
+  "modeled_boundaries": [
+    {
+      "at": 6406480,
+      "name": "startup_lock"
+    },
+    {
+      "at": 6372788,
+      "name": "hardware_mmu_prepare"
+    },
+    {
+      "at": 6371136,
+      "name": "lock_init"
+    },
+    {
+      "at": 6409100,
+      "name": "unlock"
+    }
+  ],
+  "modeled_cache_tlb": [
+    1083176,
+    12776972,
+    6363116,
+    6363120
+  ],
+  "page_table_bases": [
+    28868608,
+    28884992
+  ],
+  "pages": [
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1123903,
+      "physical": 1122304,
+      "va": 1122304,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1127999,
+      "physical": 1126400,
+      "va": 1126400,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1132095,
+      "physical": 1130496,
+      "va": 1130496,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1136191,
+      "physical": 1134592,
+      "va": 1134592,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1140287,
+      "physical": 1138688,
+      "va": 1138688,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1144383,
+      "physical": 1142784,
+      "va": 1142784,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1148479,
+      "physical": 1146880,
+      "va": 1146880,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1152575,
+      "physical": 1150976,
+      "va": 1150976,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1156671,
+      "physical": 1155072,
+      "va": 1155072,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1160767,
+      "physical": 1159168,
+      "va": 1159168,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1164863,
+      "physical": 1163264,
+      "va": 1163264,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1168959,
+      "physical": 1167360,
+      "va": 1167360,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1173055,
+      "physical": 1171456,
+      "va": 1171456,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1177151,
+      "physical": 1175552,
+      "va": 1175552,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1181247,
+      "physical": 1179648,
+      "va": 1179648,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1185343,
+      "physical": 1183744,
+      "va": 1183744,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1189439,
+      "physical": 1187840,
+      "va": 1187840,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1193535,
+      "physical": 1191936,
+      "va": 1191936,
+      "xn": true
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1197630,
+      "physical": 1196032,
+      "va": 1196032,
+      "xn": false
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1201726,
+      "physical": 1200128,
+      "va": 1200128,
+      "xn": false
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1205822,
+      "physical": 1204224,
+      "va": 1204224,
+      "xn": false
+    },
+    {
+      "ap": 7,
+      "l1": 28885009,
+      "l2": 1209918,
+      "physical": 1208320,
+      "va": 1208320,
+      "xn": false
+    }
+  ],
+  "passed": true,
+  "post_init_lifetime_accepted": false,
+  "returned": true,
+  "review_script_sha256": "e41c1453a409d6eb8ada7f072dede9f089d6e0380e36b8263efc76dbeef09690",
+  "schema": "a7cr-native-main-mmu-replay/2",
+  "snapshot_page": {
+    "ap": 1,
+    "bufferable": true,
+    "cacheable": true,
+    "l1": 28885009,
+    "l2": 1111071,
+    "non_global": false,
+    "physical": 1110016,
+    "shareable": true,
+    "tex": 0,
+    "va": 1110016,
+    "xn": true
+  },
+  "snapshots_preserved": true,
+  "source_sha256": {
+    "tools/native_recipe/cp_memory.py": "9bf6070234fb490d87571ecb2f84d868f126d72cce91cd77132ed1372af51bae",
+    "tools/native_recipe/cp_pack.py": "078f9731bc28ad2fbe77cbd346509087e86012d48e80deaae1fbc55ce445f496"
+  },
+  "state_page": {
+    "ap": 1,
+    "bufferable": true,
+    "cacheable": true,
+    "l1": 28885009,
+    "l2": 1119263,
+    "non_global": false,
+    "physical": 1118208,
+    "shareable": true,
+    "tex": 0,
+    "va": 1118208,
+    "xn": true
+  },
+  "ticket_preserved": true,
+  "timer_code_page": {
+    "ap": 7,
+    "l2": 1103422,
+    "physical": 1101824,
+    "va": 1101824,
+    "xn": false
+  },
+  "trampoline_registers_and_flags_preserved": true
+}
