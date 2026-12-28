@@ -1,0 +1,255 @@
+{
+  "added_documents": {
+    "AGENTS.md": "d330ae90b98bb45fd43d3c2d77c3c4746e9a5e3467d380c2eddfdde54f3ef9f5",
+    "docs/LOCAL-RELEASE.zh-CN.md": "2752674882120bbba49f6170d91226448b0c590915ef62231af6ce76b94c1928"
+  },
+  "count": 61,
+  "documents": {
+    "README.md": {
+      "current": "17a28dac49806115cea488e9b4951e85c5231651e7c6d71dd5eccd711ac340c9",
+      "previous": "1f728107ce6520d3b840e523ce8692ee5b8869510d0f1ddf81786c95cec0c7d6"
+    },
+    "docs/AI-AGENT-PROMPT.zh-CN.md": {
+      "current": "002378516fb5f7b574145d453df7ca9baeacfd1370f5e3be21d0aa23d20848ad",
+      "previous": "99d141ebe986e8c464269ae702b912dab5b9cd9d2e57852895d206bad44cb8c9"
+    },
+    "docs/BIN-STUDIO-BUILD.zh-CN.md": {
+      "current": "acffa5fa283261f212e158f71b3c38be6d576d21d55a966b235a43d942e6108b",
+      "previous": "46a5ec2a3f61cbf8499767bd5b49f04c6e6c2af148ca89840b16cdc07faff668"
+    },
+    "docs/BUILD.md": {
+      "current": "30dd5ef658b1b04b7433fd14dfa5c1edf01f82b8dab4a9e6d7d2c91abaebdc84",
+      "previous": "958d333ce489619587ae7c7c37235d55887d48c7b92af16e0f35b682a89332bd"
+    },
+    "docs/FIRMWARE-2.60-BOOT-RISKS.zh-CN.md": {
+      "current": "514a7572c36f91131fa10b155fc190a4830010e49bc273699abeb923cb71cbcf",
+      "previous": "e2baf997875620ba7c4061502d1a0eac852b918ed2ac71a5981be68d1b75d176"
+    },
+    "docs/FIRMWARE-2.60-CONTINUITY.zh-CN.md": {
+      "current": "f35a3310cf65edc00b63baf552ae0b239511d8ef30413261e8e7f37d58553f78",
+      "previous": "d2ef185e574f2a065f224e78065d482b838fab4bff035217eaa0e1f4e4b7d039"
+    },
+    "docs/FIRMWARE-2.60-FIRSTFRAME.zh-CN.md": {
+      "current": "f9e4ddd559ef87db8072862bfce37d492859ec5d8a243a14d0be4f12d5af2434",
+      "previous": "6026c50cde126c411893fcbf9c3df482ed1cac866964c5bbe3e387bc1d46f4c7"
+    },
+    "docs/FIRMWARE-2.60-HANDOFF.zh-CN.md": {
+      "current": "dd7f8b63dd42b7581964ff901988d051ec235e08f24c5c109b3d42f37b30b828",
+      "previous": "3c1ca1e0f46594ad236def264af04280b061d9ce1b3f4c8af15f76a8d65678c3"
+    },
+    "docs/FIRMWARE-2.60-PLATFORM.zh-CN.md": {
+      "current": "5adfbf949f70952f00452331d6716cd280c8cbf73c69e8d1064b4dd52b6aea47",
+      "previous": "a9b6b0ced33a5afa29213f6ff2ffb4ba080d28f5f10c6990206ccd254367339e"
+    },
+    "docs/FIRMWARE-2.60-ROUTING.zh-CN.md": {
+      "current": "082e051e6462b7e56b454898ccc36b457726240ed4d028b01289f2aff23be73c",
+      "previous": "c7aa8eb854186be94026bd332a5cc295ac145ba7a517faab148d3228139afb4c"
+    },
+    "docs/FIRMWARE-2.60-RUNTIME.zh-CN.md": {
+      "current": "235b11bf75896b2f8f4929e4a5dffbddcc0d67476afeacb673d598e7c6bcaded",
+      "previous": "22976f954e56c616b6b79ee4b5de7f20b37857347d4d8b9826ab851bd38dcec8"
+    },
+    "docs/FIRMWARE-2.60-STREAM.zh-CN.md": {
+      "current": "86bef0ff70503059eb257b6e8bc4b6a40899a9285355958d06261bb75c07bcc9",
+      "previous": "5f1e572f2cf3b4d2437593d664ece8872397fec5722424358cfc4f3f496606f3"
+    },
+    "docs/FIRMWARE-2.60.zh-CN.md": {
+      "current": "86a11f27785b05977b7613de85ea6b2c663039709b9fa25311ff7b24c7bed9e4",
+      "previous": "94677356d0159796cec8ffb2ecd1b6ea5db05436cdab69cd8a86b299395bff7a"
+    },
+    "docs/SD260-ROUTE1-STATUS.zh-CN.md": {
+      "current": "57c73c7994cfd0db11037b63ee60c40dc3d07249710ed63eede09a073e1e574e",
+      "previous": "64539f0097e98866fa2a71ccf5c40dfbf5748f2ed2190eedca1e040264e7f1c5"
+    },
+    "docs/examples/sd260/R2-continuity.zh-CN.md": {
+      "current": "6d22493febf30095ad2b97ff81e6b8f44ff5c97b5e8b0d13199076f22f4f7fcb",
+      "previous": "1157371d6e8d2d4b7eb4d53d8ed56accdb847f24fa3ca2f7bef1ec13ebe284f8"
+    },
+    "docs/examples/sd260/R2-firstframe.zh-CN.md": {
+      "current": "bef1ab5f00e8b6fcc7714fbdcd3ef78a5d067a44d37bc8bc6cd33218dde80e92",
+      "previous": "675e2923b65f7dedf64eba5edda2e76efa7cff194f73cb41123113f9083a6c11"
+    },
+    "docs/examples/sd260/R2-guide.zh-CN.md": {
+      "current": "d58c2dcea6cfed0138126914eaf9885ebad99d6513738ddf54728dc4dd33c1ad",
+      "previous": "543c7c638766d43a8e49499aa1afc8c841202205f687e4197edfbf4b907597a8"
+    },
+    "docs/examples/sd260/R2-handoff.zh-CN.md": {
+      "current": "2705622cfeec331e44f94baf13749d36dcc3e68de7de7fee764a64d582d6ef71",
+      "previous": "ca726353ee5f52b906d41703cce6c37d0fe23e22c776620ce65a8fc04f903e9a"
+    },
+    "docs/examples/sd260/R2-platform.zh-CN.md": {
+      "current": "37eb8deeffdcb18807211f27291e511b3c57254059c3a0b829c5d165697bf71c",
+      "previous": "f643ae67b1315b9f5efdee53a1af1af377b2d18d4b10ad931aad9ee488000ca3"
+    },
+    "docs/examples/sd260/R2-routing.zh-CN.md": {
+      "current": "443108a5b0b476012cf6a190b1d6fb656f99b3f84bbc52026af769e2643a9935",
+      "previous": "96fcde2ad1849855c3ea2ea3c38e77078ad6802ebdb653c8bc19b04277754294"
+    },
+    "docs/examples/sd260/README.md": {
+      "current": "d74274848fab4783bf5350f97694bbbb5eb463727f20775d8672de5dc9bdc5df",
+      "previous": "0ded71d431fdd0037b7e0f760aacf2717fc4672a6c1bb57cd5a198b81b3c28a4"
+    },
+    "docs/examples/sd260/Start-R2.html": {
+      "current": "4e70a65dd3adb442f16044ce8c019470c0d3af65828c383f652c2b56ac2f53ee",
+      "previous": "8edd210006d952f05e1892e13f39a0d03312f06c933378fefdeeabd2071d0c89"
+    },
+    "docs/examples/sd260/evidence.html": {
+      "current": "5f113cc56c65d98c89cbe1da3a1f5a2aa20e06899022958304ec29b5b5407078",
+      "previous": "9ad3b32cd6ed4651e8ff15c609f90e0ea12e24b9584fa10327f97d2b52c034ad"
+    },
+    "docs/tools/A7CR-2.60-check.html": {
+      "current": "fc0af6677f62cc34679e642a32c4d58fb93b220c918c5b08a4be301b0cc5664d",
+      "previous": "5f0f7efd26781ff0f035797ac2c906134742ca5e2a12253d0018b81788b7e35b"
+    },
+    "docs/validation/sd260-continuity/README.md": {
+      "current": "72b710f53b9da7e29dbdfcad11b5a7b1b3c23c38d9824002e81b0386c60eeef0",
+      "previous": "7f18cdebb811631d686748d2b1cc9f193da64ba63d10f113f7e5bc37f17a0ba0"
+    },
+    "docs/validation/sd260-continuity/boot.zh-CN.md": {
+      "current": "8debb0d92a878441c007d7a391dc8d3ee71569b06671aa0fee1c8d7bb628dcd7",
+      "previous": "418362724ddc3fcb849e5d7527b22aeed57e2b858680c2e78c648464d036be12"
+    },
+    "docs/validation/sd260-continuity/ipc.zh-CN.md": {
+      "current": "2be3794dcbd0d775d3252598d94fd1eee9a5859bc286a569ddfe7d3dcae16742",
+      "previous": "2ff379cb6c7daed66c57eaf280d561643c16667c34f27ced00b751e99adf8e22"
+    },
+    "docs/validation/sd260-continuity/isp.zh-CN.md": {
+      "current": "0eafc1e82dd3487843e46c928c5e1a6deb6dd3e9a4d0f14b0675d7ce5604b4a9",
+      "previous": "96dabce9b29da24ce060f80fc1d79b911a4f84e9371482ccc54e665d861a520e"
+    },
+    "docs/validation/sd260-continuity/snapshot.zh-CN.md": {
+      "current": "61d0f400944d4dfe70a1f60c01d1955196f89567c94738eaa3bd57c5e817d325",
+      "previous": "c0cc2cb1120605d992b6171f417c5112305841579434b50cf72ee82baf539821"
+    },
+    "docs/validation/sd260-continuity/video-channels.zh-CN.md": {
+      "current": "e2f294fe25e42fdb8d5214c94713650568ec782bf69fa2a1e45be9547be54460",
+      "previous": "2d628ec7420ac6e3612c4e876b3b7d8d8746109c74fc435267a9ad57ae54ae9b"
+    },
+    "docs/validation/sd260-continuity/video-queue34.zh-CN.md": {
+      "current": "a64b04729b2ed3a44818a80c61a1b5b2414c5f519a05fe359fc4f269d85a6b3c",
+      "previous": "58bce692f1136a6b9466b2fa6fd36875f608343e48e11b716788a16eb7a88f3c"
+    },
+    "docs/validation/sd260-continuity/video.zh-CN.md": {
+      "current": "c0ae6c1cc9434051cfd0c4b371881ed47673063e39ae691f63c8fb3ac49783e5",
+      "previous": "c5e30cec9fafb4949e0306cfecab1348b6fd7d34dfd746df5e0b70004f7cf13f"
+    },
+    "docs/validation/sd260-firstframe/README.md": {
+      "current": "eed60b345c8b90cf95d0ff844b5594df25ecd3ad2d356e558bef19f3f28036e7",
+      "previous": "1896b64f12115e0359d3c40297b700ad777086f83dfc0f9e559ee170d75f5ca2"
+    },
+    "docs/validation/sd260-firstframe/activity.zh-CN.md": {
+      "current": "01001bed326b71ce7d7c1516f2d04c36e9088db6664942a4eef4a6451f6f0032",
+      "previous": "f6d25911a4502c4ddb8bb3acf451d311ba2072feb7683f61f0ad4941413aec2c"
+    },
+    "docs/validation/sd260-firstframe/appready.zh-CN.md": {
+      "current": "761e7fcf69e777ba440402cd9f4080b5f3321c9e762c584eafb4ca014e95cd16",
+      "previous": "a8c7e501c216db8d79a16a968ddd0cd26ea247f09569ea7a02e42d1b54f30b11"
+    },
+    "docs/validation/sd260-firstframe/chain.zh-CN.md": {
+      "current": "8f0583439db0f5e36c0ab5c1e5170cb3df475c6640866a0720ed11076c48ac7b",
+      "previous": "389dfdca9149e92e18e1ce764dc743288007a4a7a88152bf4d14b2a2b6910328"
+    },
+    "docs/validation/sd260-firstframe/cold.zh-CN.md": {
+      "current": "b97f8032d1509255b54ca934c3f6a460b633e5c35e4043949dfe279a993bfe6a",
+      "previous": "aedfc989951d92ca97c70842925a820361ab9e39bacc2af7dea39f417978014b"
+    },
+    "docs/validation/sd260-firstframe/continuous.zh-CN.md": {
+      "current": "ea552204e22e08a7e53eb737683aec15544ab78106fe220f81eb4d1f41f1dd19",
+      "previous": "13968d6902cf03b2509659ef67e6b7473d624218f45cbc5f8ea7e9b8de526513"
+    },
+    "docs/validation/sd260-firstframe/dispatch.zh-CN.md": {
+      "current": "2d31a5eb8b1c38803afa1755b176ada2778687bc531dd97af6b2e9b6c3878502",
+      "previous": "79d4707fbe5f407839cb41dd0e2a1d10e8de1b34d76180344a3e611b34ad01f9"
+    },
+    "docs/validation/sd260-firstframe/exchange.zh-CN.md": {
+      "current": "7f2fcc0431fa3285c1f6ec8d5081048bb5e12557e3cdbe0d71c584aaac7b4bfb",
+      "previous": "b61adf65df82da85d2be3780776a7a5fd33954c86491d3aebc9b59b2e77b28e6"
+    },
+    "docs/validation/sd260-firstframe/launch.zh-CN.md": {
+      "current": "cf2916a31c2f6d81084829fa041f9d5eb204aeb9378fa0d3386d43fbe904378d",
+      "previous": "a1b35684ced2017f1bd359c7f666910ab881b1958fba9cfca8ccb078b6304397"
+    },
+    "docs/validation/sd260-firstframe/portable.zh-CN.md": {
+      "current": "93bc4e9da05e8c0c62f30b0b90dff1913071bc29565ef66e2299410cd99eb587",
+      "previous": "4ab42d5ffb002387ccf2def3ff8309035b32e6c7d66afac49a6bec1892b790fe"
+    },
+    "docs/validation/sd260-firstframe/relay.zh-CN.md": {
+      "current": "ac5e03e980c60b552b8b2e94f1a8a5222b473123cc6d13f0d61e00c187f254d2",
+      "previous": "ae9210b3d53684a9506454f27581bb774900512e754454cad18e585f5017b747"
+    },
+    "docs/validation/sd260-firstframe/resources.zh-CN.md": {
+      "current": "df5c849bfdd2a6b632d08fbe385133ef230b624faf0e51f451a73a2723ad2ae5",
+      "previous": "2dd5379018fc73f255408287e5dad3cb0c76f094b78d9c0e6fa0df31e38dc8e5"
+    },
+    "docs/validation/sd260-firstframe/stream.zh-CN.md": {
+      "current": "6027f630ac0f104504b64928cbb59d401f2fa532636c5cfed4cbd3e05ff851ea",
+      "previous": "fc245a769bd6647b95195a5d3106f7785cab238b28936d2bbf260c0dbef024b6"
+    },
+    "docs/validation/sd260-firstframe/timeline.html": {
+      "current": "a630c97d3c51afd2f7a80f3c9efb306452bfd578a32a73e7cee79cb16e70583c",
+      "previous": "2aecd49d1bb213bd37ac75bccce6bae3d6eabd88572a30f6c3ec6d561ceffa48"
+    },
+    "docs/validation/sd260-firstframe/video-pair.zh-CN.md": {
+      "current": "0f9b1f03dd45545177edd6f17db620de9b80e24dfb9989f9581c9cbd9240dac8",
+      "previous": "63e6021d804858c77716fc3d735dac2af8130542a3dbf5528116adb84ba07831"
+    },
+    "docs/validation/sd260-firstframe/video-returns.zh-CN.md": {
+      "current": "2cce3776ac4944d8bab4830f0c497a54a8cfe68ad4da3fd88ae2bb1de5547415",
+      "previous": "b64e029d796f2e9a03fdb8bacb7ab86d9298391556ad04c35ad0de897f745b0c"
+    },
+    "docs/validation/sd260-handoff/README.md": {
+      "current": "02c9494400866259627bbaccac315a0eb6b874b2a67ddc5d6e703dba62e32d4f",
+      "previous": "50f34083e2cf5b801b27895a34d0e306f7d0646604e4d0ad00329e7bd4d8aa4b"
+    },
+    "docs/validation/sd260-handoff/incident.zh-CN.md": {
+      "current": "de2745f4b425f3adaedddd72425caf3ddfe7cc107f2562300c36bba3d586245c",
+      "previous": "06fc37b054c3c0db75cafb0f636e143343b7dbc7df61da07a757da1f19fd4212"
+    },
+    "docs/validation/sd260-platform/README.md": {
+      "current": "c42f09e95bdebd719bbaffc40a51a8cf3e2da21914928f205ea210695b08a27b",
+      "previous": "f091b2bccd3c179426da0cc31361a254e5ce06f39b3e7f49158989cf2651b8a4"
+    },
+    "docs/validation/sd260-platform/guard.zh-CN.md": {
+      "current": "250f31f5545d2acf135b3b706aa4ce7bc3fd12447df13429223f13be572bff8d",
+      "previous": "f1bf3b673571cfe036b952103f6dd9f2b852779ee67f01014289828e9c4b9143"
+    },
+    "docs/validation/sd260-platform/incident.zh-CN.md": {
+      "current": "a9b02b51f4bf81c4fe56b2388ff2632629d0b9ffc5cd247c03d6ddbb70dfccc7",
+      "previous": "78e9ab7ee1bc9607ce47ba174fbf85e20575eb97b6c229792941c48b4a7ada51"
+    },
+    "docs/validation/sd260-platform/review-receiver.zh-CN.md": {
+      "current": "2ef9ee9163d0e12dc488c3649de27e58bde3b9f2a63a2e12554fb0ee3eb5e910",
+      "previous": "37e5db85f0fa63c110b9220f2017d20f55fcbc69357f64d3ad15d9135367c76f"
+    },
+    "docs/validation/sd260-platform/review.zh-CN.md": {
+      "current": "a6a39958102a3404e1d7461279fc6e80a5c50ebd91e9e025ff2b4ee4dd9d8c5c",
+      "previous": "91da364d768abc473c5c2c3772c26708df6406981b8df1527001a9023e00f802"
+    },
+    "docs/validation/sd260-routing/README.md": {
+      "current": "8296e7a0382220e279d99d1247fdfe972d82f424a7a31d9045f36094612602f6",
+      "previous": "14022e4531b1faea2aa92103340e259a59be780d6893b02a8a1db93f4249b14a"
+    },
+    "docs/validation/sd260-routing/interfaces.zh-CN.md": {
+      "current": "b52d82b3fd04fc16099110f19cc5f6361f1a27dcce7ece203c2fd7cd8e2e55f9",
+      "previous": "ca1a6fb2b11382539a5703a307445ce36229385f0237ae58506858d28646957c"
+    },
+    "docs/validation/sd260-stream/README.md": {
+      "current": "b9efdb4cd5234e00b10268c3d5c40e40f492f4eabcae40cbc732064fd19feab6",
+      "previous": "d940973d7785eefff2eb94d01d60c6edb2583a1cac941433c477b3931d8012ad"
+    },
+    "docs/validation/sd260-stream/incident.zh-CN.md": {
+      "current": "f3c76093ff9c70091e840c44a114c6ce5c74aac22b49fd672ccef35b1d55cc0c",
+      "previous": "fecda72211390aa0008465174510f9c056c9949ae86c5d9403a0146b97808204"
+    },
+    "docs/validation/sd260/README.md": {
+      "current": "1bd7bf85afa7777e30240f71db78281c6ed9b11130b8ec7f89a03e786be4c532",
+      "previous": "a1882d58bbef4c779e62186a505382f9e2818ab9be71bb4f60e4ea139c63d30a"
+    },
+    "scripts/continuity_traffic.html": {
+      "current": "2ecad35c509ebcab2e2b63ce5624c82791549c40e5e28dcaddf792149f79f014",
+      "previous": "76dc149da8df0474ee750038a4cc2428bb6a701327b73cb47937c695cec8438d"
+    }
+  },
+  "original_index_sha256": "498d6568154991378bf05a68bcc17d19339485dbe7e82acb2cb4bdcae0b7b7f0",
+  "schema": "public-documents/1"
+}

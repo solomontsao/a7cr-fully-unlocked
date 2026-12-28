@@ -1,6 +1,6 @@
 # A7CR 2.60 · 六槽 R2 电脑工具
 
-**仅在电脑使用。当前没有可安装的 2.60 DAT。** 本包不操作相机、USB 或 SD 卡。已经安装 2.70 的用户请遵守[停用公告](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，保持机身和卡的原状，不开机、不换卡、不重刷。
+**仅在电脑使用。当前没有可安装的 2.60 DAT。** 本包不操作相机、USB 或 SD 卡。使用已撤版本的用户请遵守[项目安全提示](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，保持机身和卡的原状，不开机、不换卡、不重刷。
 
 ## 先确认对应关系
 

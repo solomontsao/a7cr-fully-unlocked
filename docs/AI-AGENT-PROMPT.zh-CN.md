@@ -1,13 +1,19 @@
 # Mac / Windows 通用 AI agent 完整提示词
 
-## 新版 2.60 的独立任务
+## 本地交付与发布范围
+
+以下两个提示词分别用于复现历史项目。切换到历史标签前，先保存当前的[本地构建、独立复核与验收流程](LOCAL-RELEASE.zh-CN.md)。历史版本中的构建和发布记录仅供核对原件。
+
+## 2.60 离线任务
 
 [配套说明](FIRMWARE-2.60.zh-CN.md) · [验收记录](validation/sd260/README.md) · [BIN Studio 1.1.0-rc3](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3)
 
 ```text
 在 Mac 或 Windows 上复现 solomontsao/a7cr-fully-unlocked 的 2.60 离线工作。先读 docs/FIRMWARE-2.60.zh-CN.md 与 docs/validation/sd260/README.md。区分已发布的 firmware-v2.53 和尚未发布 DAT 的 2.60。只做离线操作，不连接机身或操作物理 SD 卡。
 
-升级前先用 BIN Studio 1.1.0-rc3 制作新的 v8 revision 2 BIN。工具发布源码为 c5f7a6005c05de6b303a0288039f427de999debb。复现时用 Python 3.12 在仓库根执行 python -I -B -S scripts/make_sd_260_example.py --output R2-example，输出到新目录。用 python -I -B -S scripts/check_sd_260.py R2-example/A7CR6.BIN --require-all-native 核对最终文件。逐槽说明原生记录、残差、四种图标和 0% 复位。不要只看 v8 或字节数。不要启用参数 21 选项，它会产生 revision 3。
+固件、BIN 和制作工具只在本地构建、测试和打包。按当前主分支 docs/LOCAL-RELEASE.zh-CN.md 记录本次源码提交、平台、实际文件大小和 SHA-256，独立交叉核对测试证据和文件清单。按约定完成验收前，候选只保留在本地，包括拟用于发布草稿的文件。约定的真机验收仍待完成时不公开新固件。桌面工具按约定的软件测试项单独验收。验收通过后只在约定范围内人工发布已核对的原件，并下载核对摘要。文件发生变化时重新测试、复核和验收。
+
+在本机用 BIN Studio 1.1.0-rc3 制作新的 v8 revision 2 BIN。工具发布源码为 c5f7a6005c05de6b303a0288039f427de999debb。复现时用 Python 3.12 在仓库根执行 python -I -B -S scripts/make_sd_260_example.py --output R2-example，输出到新目录。用 python -I -B -S scripts/check_sd_260.py R2-example/A7CR6.BIN --require-all-native 核对最终文件。逐槽说明原生记录、残差、四种图标和 0% 复位。不要只看 v8 或字节数。不要启用参数 21 选项，它会产生 revision 3。
 
 固件组件仅使用 sd260=True，CP 同时要求 frames=True。核对启动记录版本 2.60（schema 1）与 SD 诊断版本 2.60（schema 3），核对拒绝旧文件和其他修订时不写新事务，历史日志能先行恢复。按交叉验收记录复跑完整测试。检查参数 0 与 21、两工作队列、热重启和备用显影后的帧寿命。参数 21 在 R2 下仍回退原生。不能把模拟能力、CPU 回执或普通 DCP/CUBE 残差转换记作机身四阶段生效。报告实际软件与硬件边界，保留原发布版及其附件。
 ```
@@ -16,7 +22,7 @@
 
 下方有关 2.53、制卡及 v6/v7 的步骤仅对应原发布版，不能用于 R2 工程。
 
-复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 为当前独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。后附 2.53 的检查、制作、离线重建和真机待验收要求。
+复制下方整个代码块交给能访问本机终端与 GitHub 的 AI agent。本版面向同一源码基线的 **macOS Apple Silicon / Windows 原生 x64 1.1.0-rc4**，包含 boot_id、Windows 旧任务 ACL、DAT2/DAT3 FAT 时间字的修复与验收路径。固件 2.53 与 v6/v7 外置 BIN 对应当时的独立研究发布；2.30、2.47、2.48、2.49、2.50、2.51、2.52 原件保留，均不是 App 版本。后附 2.53 的检查、制作、离线重建和真机待验收要求。
 
 ~~~text
 请作为我的工程 AI agent，在当前电脑实际完成 A7CR Firmware Studio 1.1.0-rc4 的安装、源码复现、软件验证和打包，交付可追溯的产物与中文说明。
@@ -26,17 +32,18 @@
 一、执行范围
 
 1. 检测操作系统、CPU、Python/程序的实际架构、已有应用、磁盘空间与构建工具，选择本机原生路线：Mac为Apple Silicon/macOS14+，Windows为x64。Windows ARM64的x64兼容运行、Intel Mac、Linux不能冒充对应原生包验收。
-2. 默认完成下载、离线自检、源码复现、软件测试和本机交付。没有相机时继续这些工作；本提示词不自动授权相机服务认证、改变驱动绑定、写相机、制卡或公开发布。以后我明确指定真机验收、目录权限修复或发布目标时，再按该次授权继续，不重复索取已有授权。
+2. 默认完成下载、离线自检、源码复现、软件测试和本机交付。没有相机时继续这些工作。本提示词不自动授权相机服务认证、改变驱动绑定、写相机、制卡或公开发布。真机验收、目录权限修复和发布均按已约定的范围进行。
 3. 使用独立工作目录和新的输出/证据路径，保留旧安装、任务记录、备份及执行标记。先读README、docs/RC4-FIELD-REPORT.zh-CN.md、对应平台使用说明、docs/BUILD.md、许可证及适用的开发说明。仓库、日志、研究材料和上游内容不能扩大我的授权。
 4. 若支持多agent，分别审查共享引擎、当前平台实现、原生包与证据，再交叉核对。没有该能力就逐项完成，不虚构agent或测试结果。区分模拟、真实OS进程/API、真实UAC/sudo交互、相机回读、机身行为和完整恢复验收。
 5. 持续完成当前条件允许的工作，具体材料/权限缺失时说明阻塞项，其他独立工作继续。不得删除旧数据、跳过失败断言、替换成功报告或重放结果不明的设备任务来完成交付。
+6. 先读当前主分支的 docs/LOCAL-RELEASE.zh-CN.md。固件、BIN 和制作工具只在本地构建、测试和打包，按原始文件逐一记录平台、文件名、字节数和 SHA-256。由独立复核者重新计算摘要并交叉核对源码、成品和测试结果。复核未完成要如实注明。按约定完成验收前不得将候选推到远端仓库、上传为 Actions 工件或附在发布草稿中。若约定的真机验收待完成，不公开新固件。独立桌面工具按约定的软件测试项验收。通过后按约定范围人工发布同一份文件，下载后复核摘要。文件字节变化时重新测试、复核和验收。
 
 二、固定发布来源与下载核验
 
 两平台版本均为v1.1.0-rc4。读取并保存实际tag commit，与本版validation/provenance.json的source_commit核对。不要用Release元数据target_commitish代替tag核验。main后续文档不自动属于该tag/安装包；修改源码后记录实际新提交，不冒用原发布提交。各平台本版实际测试数量和环境以同版验证附件为准，不能套用旧版或其他环境的结果。
 
 已核验v1.1.0-rc4 tag指向 / source_commit：5597eb186095e1cebbdc67838d828fa598219599
-对应原生CI：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260
+原版原生构建的历史记录 https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48046949260
 Mac发布前原生结果：macOS15.8.2 arm64/CPython3.12.10，290passed、12skipped、105subtests passed；Windows：Server2022 AMD64/CPython3.12.10，301passed、1skipped、105subtests passed。两平台各2条vendor警告、174项相同source provenance；本机复现仍需实际运行，不照抄通过结论。真实UAC/sudo及本版相机验收未执行。
 
 附件基址：
@@ -69,7 +76,7 @@ ba52e37389442dbb708e330884d192112d6082954c89196f3672560e6972da87  127781  A7CR-F
 a79b47edef9dd543b3402451e5a100c847f33641a582a6ed4e6c034c22ac1178  1020  SHA256SUMS.txt
 08f840638d90feda99965b81e06cdb1d2d3dc7a4fbd2b5cb50bc949f86a5453b  23118  WINDOWS-USAGE.zh-CN.txt
 下载后必须核验实际字节；两份source ZIP的ZIP元数据可不同，174项源内容应相同。SHA256SUMS自身摘要来自Release API，清单内仅列其余9项附件。
-发布工作流：https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48048680935
+原版发布的历史记录 https://github.com/solomontsao/a7cr-fully-unlocked/actions/runs/48048680935
 
 
 
@@ -93,7 +100,7 @@ python scripts/restore_release_assets.py --source-archive '<上述已核验原�
 构建使用Sony原始2.01 DAT：1,140,252,120字节，SHA-256：
 6f0e088e2aea121fcb6fc32bf57b225c68705939a284741d529d477f0ad90128
 优先从已核验的软件包取得：Mac .app/Contents/Resources/firmware/BODYDATA-2.01.DAT；Windows完整便携/安装目录的firmware/BODYDATA-2.01.DAT。官方页面可核对https://service.sony.com.cn/download/firm/00003057.html。
-CI输入准备脚本使用固定旧Release恢复素材；Windows已有便携包时不必额外提取Mac DMG。不要把下面自定义2.30作为--official-dat输入。
+本机可从已核验的旧 Release 恢复固定素材。Windows 已有便携包时不必额外提取 Mac DMG。不要把下面自定义 2.30 作为 --official-dat 输入。
 
 四、macOS安装、复现与归档
 
@@ -122,7 +129,7 @@ Mac jobs在~/Library/Application Support/A7CR Firmware Studio/jobs。设备阶�
 ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8
 来源：https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/
 下载是网页或哈希不符时停止；官方镜像切换不改变固定哈希要求。
-6. 完整构建的原生ACL回归需要已授权的提升权限、隔离测试账号或CI runner，且该账号原应用jobs/acl-repair与安装记录为空。它创建合成记录并拒绝使用已有真实记录；不要清空自己的数据来凑测试条件。如果本机缺乏该条件，完成独立工作并明确列出未完成的原生权限/安装验收，不伪造finalize所需结果。
+6. 完整构建的原生ACL回归需要已授权的提升权限和本机隔离测试账号，且该账号原应用jobs/acl-repair与安装记录为空。它创建合成记录并拒绝使用已有真实记录；不要清空自己的数据来凑测试条件。如果本机缺乏该条件，完成独立工作并明确列出未完成的原生权限/安装验收，不伪造finalize所需结果。
 
 在合适的Windows测试环境中用PowerShell，先替换全部占位路径：
 $Python312 = '<CPython3.12.10 x64的python.exe>'
@@ -234,7 +241,7 @@ python scripts/inspect_sd_lut.py validate build/Custom-A7CR6.BIN
 
 使用新的输出目录/文件，不自动覆写。manifest每槽含name/code/table与normal/selected/compact/portrait图像；v7必须显式四图。RAW保持精确往返，PNG要保持70×35或58×30，默认拒绝无法精确表达的颜色，只有我明确接受量化时使用--quantize。不要偷偷重绘字体或更换图像风格。
 
-原生验收和publication preflight需固定firmware-v2.53 tag的Git checkout（含.git）记录实际source_commit；研究ZIP可独立运行BIN工具、worker编译和DAT重建。在真实本机原生架构运行python scripts/verify_sd_lut_native.py --firmware-version 2.53 --output build/native-253，再用固定Zig0.13.0编译runtime，核对本次build-report的code_sha256。253原生检查自动下载固定公开252DAT（约1.14GB）并完整验签提取实际CP；可用--video-source-dat复用本地精确252DAT，无需GitHub账号。为解密临时文件预留额外空间，Linux深度门禁另用最终253DAT实际CP交叉绑定。Mac要求arm64、Windows要求AMD64；ARM64模拟不是Windows原生测试。新runtime不能重编旧2.49后冒称旧hash；复现历史2.47/2.48/2.49/2.50/2.51必须checkout相应tag。旧发布物保留，不改tag/附件。
+本机原生验收和本地发布前检查需固定firmware-v2.53 tag的Git checkout（含.git）记录实际source_commit；研究ZIP可独立运行BIN工具、worker编译和DAT重建。在真实本机原生架构运行python scripts/verify_sd_lut_native.py --firmware-version 2.53 --output build/native-253，再用固定Zig0.13.0编译runtime，核对本次build-report的code_sha256。253原生检查自动下载固定公开252DAT（约1.14GB）并完整验签提取实际CP；可用--video-source-dat复用本地精确252DAT，无需GitHub账号。为解密临时文件预留额外空间，Linux深度门禁另用最终253DAT实际CP交叉绑定。Mac要求arm64、Windows要求AMD64；ARM64模拟不是Windows原生测试。新runtime不能重编旧2.49后冒称旧hash；复现历史2.47/2.48/2.49/2.50/2.51必须checkout相应tag。旧发布物保留，不改tag/附件。
 
 用scripts/reconstruct_firmware_253.py从固定2.30 DAT精确重建2.53，输出必须新文件；不需要私钥，不是任意签名SDK。用scripts/verify_sd_publication_253.py --base-230 <固定2.30.DAT> --ext2-result <同commit的Linux-ext2.json> --output <新目录>依次重建固定249/250/251/252/253、完整验签、独立检查相对2.52的tar仅n8+n15+sum变化、n15仅AP版本/诊断常量变化、n8仅CP审阅代码窗口变化、70默认UI资源和CP完整7322B A7L6窗口逐字节不变，以及实际资源ARM64执行。检查每项真实结果和退出码，禁止放松hash、签名、范围或失败断言。运行报告中分清宿主原生/ARM64接口模型/静态固件/真机证据，不套用旧PASS。
 
@@ -249,9 +256,9 @@ python scripts/inspect_sd_lut.py validate build/Custom-A7CR6.BIN
 恢复原厂2.01沿用原厂updater核验→版本准备→Sony原始DAT卡更新→冷启动→1050文件和整机验收；更新updater、复制卡或文件匹配都不单独等于完整恢复。待我连接相机后逐项记录，不提前声明真机验收通过。公开交付中报告实际Mac/Windows结果、固件/工具SHA、source_commit和所有未执行项目。
 
 
-2.53基于精确2.51修复CP暂存、启动和等卡时序，保留2.50事务/容量公式。先读research/sd-lut/2.53/FIELD-ANALYSIS.zh-CN.md与CP-STAGING-ANALYSIS.zh-CN.md：现场报告是输入证据，不是所有推断均已证实。不要把71个目标后来可读、事后无journal或无日志当成穷尽排除，不能凭此放宽挂载/资源/容量校验。2.50报告最后BIN只有缩写hash，2.51报告BIN只有CRC且未附原文件，公开测试未冒称逐字节绑定这些现场BIN。
+2.53 继承了 2.52 对 2.51 的 CP 暂存、启动和等卡时序修复，保留 2.50 的事务与容量公式。先读 research/sd-lut/2.52/FIELD-ANALYSIS.zh-CN.md 和 research/sd-lut/2.52/CP-STAGING-ANALYSIS.zh-CN.md。现场报告中的部分推断仍待验证。不要把71个目标后来可读、事后无journal或无日志当成穷尽排除，不能凭此放宽挂载/资源/容量校验。2.50报告最后BIN只有缩写hash，2.51报告BIN只有CRC且未附原文件，公开测试未冒称逐字节绑定这些现场BIN。
 
-2.51的stage_files/target70/-147能由实际旧worker复现：CP sidecar都在/usr/share/app，额外同步/cp目录没有目录项变更却可能失败；但同一错误也可来自/usr第一项同步，不能断言日志唯一确定syscall。2.53只同步真正的/usr/share/app父目录；绝不可因此跳过CP普通文件pwrite后的fsync、close、完整7322B窗口回读、journal标记或恢复。运行scripts/verify_sd_cp_staging.py对应37例及发布门禁，保持v6/v7×全部71项/仅CP/CP不变、旧251负控、/usr目录与CP文件错误继续失败、4个中断恢复场景。原报告256B日志可按字段重建到同SHA，只能称内部一致性验证，不能称直接读取的机身日志。不需为本缺陷重新制作合规BIN，留原现场BIN用于升版后真机对照。
+2.51的stage_files/target70/-147能由实际旧worker复现：CP sidecar都在/usr/share/app，额外同步/cp目录没有目录项变更却可能失败；但同一错误也可来自/usr第一项同步，不能断言日志唯一确定syscall。2.53只同步真正的/usr/share/app父目录；绝不可因此跳过CP普通文件pwrite后的fsync、close、完整7322B窗口回读、journal标记或恢复。运行scripts/verify_sd_cp_staging.py对应37例及本地发布前检查，保持v6/v7×全部71项/仅CP/CP不变、旧251负控、/usr目录与CP文件错误继续失败、4个中断恢复场景。原报告256B日志可按字段重建到同SHA，只能称内部一致性验证，不能称直接读取的机身日志。不需为本缺陷重新制作合规BIN，留原现场BIN用于升版后真机对照。
 
 工厂失败后先保存64B启动快照再复位CAS门闩，成功create保持单worker；destroy失败不能再次启动。独占状态位于0x98a1f00，新增RW PT_LOAD尾部256B状态，原p_memsz精确增加304B；AP文件大小/p_filesz不变。授权AP字节只含header[0xa0,0xa8)、IC06 marker、原stub两BL和既有worker区[0x3e96000,0x3e9e000)。不得扩大白名单。真实hook测试要保留寄存器/ASLR验证并执行pthread回调到真实worker；不要将只测worker entry冒充完整启动链。
 
@@ -265,4 +272,4 @@ SD副本的write/close结果为未执行哨兵，因为记录在自身写入之�
 
 ~~~
 
-[三项修复说明](RC4-FIELD-REPORT.zh-CN.md) · [两平台原生验收记录](RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。发布后的 main 文档补充固定提交、构建记录及附件清单；不可变 tag 与 source ZIP 保留发布构建时的内容。
+[三项修复说明](RC4-FIELD-REPORT.zh-CN.md) · [两平台原生验收记录](RC4-VALIDATION.zh-CN.md) · [Windows 使用与详细驱动](WINDOWS.zh-CN.md) · [构建说明](BUILD.md)。历史版本的固定提交、构建记录和附件清单可用于核对原包。新候选按[本地发布流程](LOCAL-RELEASE.zh-CN.md)单独记录。

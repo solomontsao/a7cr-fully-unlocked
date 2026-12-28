@@ -1,6 +1,6 @@
 # A7CR 2.60 R2：路由与通信修订的电脑准备包
 
-本包更新路由与通信修订的配套说明，保留已验收的 R2 工程、BIN、检查页和电脑工具。**没有可安装的 2.60 DAT，真机验收尚未完成。** 2.70 机身继续遵守[停用公告](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，不为本次研究开机或操作卡。
+本包更新路由与通信修订的配套说明，保留已验收的 R2 工程、BIN、检查页和电脑工具。**没有可安装的 2.60 DAT，真机验收尚未完成。** 出现异常的机身请遵守[项目安全提示](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，不为本次研究开机或操作卡。
 
 ## 版本对应
 

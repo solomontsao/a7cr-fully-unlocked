@@ -1,6 +1,8 @@
 # Rebuilding A7CR Firmware Studio 1.1.0-rc4
 
-Both native platforms use the same `v1.1.0-rc4` source tag. macOS builds require Apple Silicon and macOS 14+, Windows builds require x64 CPython on Windows. A compatibility-layer run is separate evidence, not a native architecture claim. Build outputs and evidence use fresh directories; preserve existing applications, jobs and backups.
+Use the same `v1.1.0-rc4` source tag to reproduce the historical release on both platforms. Build locally on Apple Silicon with macOS 14+ or on Windows with x64 CPython. Record compatibility-layer results separately. Use fresh output and evidence directories and preserve existing applications, jobs and backups.
+
+Read the [local release process in English and Chinese](LOCAL-RELEASE.zh-CN.md) before checking out an older tag. Keep all candidates local through independent review and acceptance.
 
 ## Shared fixed inputs
 
@@ -20,7 +22,7 @@ Keep `.gitattributes` and the exact bytes of assets and the compressed legacy te
 
 Use CPython 3.12.10 x64 (with Tcl/Tk), `requirements-windows-build.txt` and NSIS 3.13. NSIS ZIP SHA-256 is `ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8`. The build checks PE architecture, fixed inputs and actual frozen entry points.
 
-The full Windows build now includes native ACL regression: it creates synthetic records under the test account's otherwise empty application data directories, reproduces the legacy Administrators-owner lock with a real restricted token, and runs source/frozen Task Runner recovery. Use an authorized elevated **isolated build/test account or CI runner** with no existing real jobs or ACL-repair records. The verifier refuses to remove or repurpose existing records; do not delete them or disable its guard to make the test pass. This is distinct from the product GUI, which normally runs unelevated and requests UAC only for explicit maintenance actions.
+The Windows build tests ACL recovery with synthetic records, a real restricted token, and both source and frozen versions of Task Runner. Use an authorized elevated **isolated local test account** with empty application data directories and no existing jobs or ACL-repair records. The verifier refuses to remove or repurpose existing records. Preserve them and keep the check enabled. The product GUI normally runs unelevated and requests UAC only for explicit maintenance actions.
 
 ```powershell
 $env:PYTHONUTF8 = '1'
@@ -56,13 +58,13 @@ Run sequentially and stop after a failure. The builder runs source tests and 15 
 
 `validation/result.json`, `terminal-protocol/result.json`, actual DMG verification and mounted-content matching must all pass before finalization. The package is ad-hoc signed and not Apple notarized. The build and checks do not connect to a camera.
 
-## Native CI and reviewed publication
+## Local review and manual release
 
-`.github/workflows/cross-platform-native.yml` builds from one source commit on `windows-2022` and Apple Silicon `macos-15`. The jobs have read-only repository access and only stage immutable validation/distribution artifacts. macOS input preparation restores the pinned old source assets and original DAT using read-only DMG mounting; Windows uses the previously verified DMG/APFS extraction and NSIS input route.
+The finalization scripts above produce local archives and checksums. Record the full source commit, verified inputs, platform, actual test results, file names, byte counts and SHA-256 values. Have an independent reviewer check the final packages against the local manifest, source tree, test results and installation evidence. Keep the final archive digest outside that archive.
 
-After review, a separate committed approval record pins the successful build run, source commit, distribution artifact IDs/digests and three reviewers. `.github/workflows/publish-native.yml` then rechecks the two native results, JUnit failures, full source archive coverage against the pinned Git tree, fixed assets, and every payload checksum. It creates a new tag exclusively, verifies the tag, publishes both platform sets and a unified checksum list, and verifies the published file sizes/digests. It does not rebuild, force-move a tag, overwrite historical artifacts or claim camera acceptance.
+Keep candidates out of remote repositories, build services and draft releases. After the agreed acceptance checks pass, manually upload the exact files covered by the agreed release scope. Verify the tag’s commit and compare the downloaded files to the local manifest. Rebuilding, signing or repackaging can change the bytes. Changed files need fresh checks and acceptance.
 
-A release source ZIP cannot contain its own final archive digest or the subsequent publication approval commit. The post-release main documentation records those final metadata; use the immutable tag/validation provenance to reproduce the actual applications.
+The [rc4 validation report](RC4-VALIDATION.zh-CN.md) records the original build and publication. Historical run IDs and test counts apply only to those packages.
 
 ## Runtime boundaries
 

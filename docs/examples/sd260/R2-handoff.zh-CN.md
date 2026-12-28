@@ -1,6 +1,6 @@
 # A7CR 2.60 R2 电脑端准备包与传输预算
 
-本包供 Mac 和 Windows 电脑验证，**没有 DAT，也不对相机、实体卡或 USB 执行操作**。已经安装 2.70 的机身请保持原状，遵守[停用公告](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，不要为测试开机或操作卡。
+本包供 Mac 和 Windows 电脑验证，**没有 DAT，也不对相机、实体卡或 USB 执行操作**。已安装撤回版本的机身请保持原状，遵守[项目安全提示](https://github.com/solomontsao/a7cr-fully-unlocked#readme)，不要为测试开机或操作卡。
 
 ## 准备六槽 BIN
 
