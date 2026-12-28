@@ -12,7 +12,7 @@ Sony ILCE-7CR 的桌面工具、版本说明与离线研究记录。
 | 目的 | 适用版本 | 资料 |
 | --- | --- | --- |
 | 为现有 SD 滤镜配置制作文件 | 2.53 对应 v6 / v7 | [BIN Studio 1.1.0-rc3](docs/BIN-STUDIO.zh-CN.md) · [版本说明](docs/FIRMWARE-2.53-SD.zh-CN.md) |
-| 在电脑上核对新版样例 | 2.60 仅用 v8 revision 2 | [准备说明](docs/FIRMWARE-2.60.zh-CN.md) · [离线测试记录](docs/validation/sd260/README.md) |
+| 在电脑上核对新版样例 | 2.60 仅用 v8 revision 2 | [准备说明](docs/FIRMWARE-2.60.zh-CN.md) · [离线测试记录](docs/validation/sd260/README.md) · [本轮集成进展](docs/FIRMWARE-2.60-PROGRESS.zh-CN.md) |
 | 调整参考图、生成色卡和分析 CSV 测量 | Display Studio 桌面源码 | [本地预览与测色](docs/DISPLAY-STUDIO.zh-CN.md) |
 | 查看独立后屏色彩研究 | Screen Color V3 仅限指定的 Studio 2.11 组合 | [说明](docs/SCREEN-COLOR.zh-CN.md) · [验证边界](docs/SCREEN-COLOR-VALIDATION.zh-CN.md) |
 | 查阅维修桌面软件的版本记录 | Firmware Studio 1.1.0-rc4 | [软件验收](docs/RC4-VALIDATION.zh-CN.md) · [本地构建](docs/BUILD.md) |
