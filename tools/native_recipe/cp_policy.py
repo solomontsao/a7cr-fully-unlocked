@@ -23,12 +23,10 @@ class PolicyImage:
     source_sha256: str
 
 
-def build_policy(validator: int, *, sd260=False, sd270=False) -> PolicyImage:
-    if type(sd260) is not bool or type(sd270) is not bool or (sd260 and sd270):
-        raise TypeError('select at most one boolean strict SD target')
+def build_policy(validator: int, *, sd260=False) -> PolicyImage:
+    if type(sd260) is not bool:
+        raise TypeError('sd260 must be a boolean')
     defines = ['-DNR_SD260=1'] if sd260 else []
-    if sd270:
-        defines.append('-DNR_SD270=1')
     from elftools.elf.elffile import ELFFile
     if type(validator) is not int or validator & 1 or not 0x124000 <= validator < POLICY_VA:
         raise ValueError('Validator must belong to the separate pinned controller allocation')

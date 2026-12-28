@@ -1,8 +1,8 @@
 # Display Studio 示例
 
-- `relative-preview.a7crdisplay`：可直接打开的相对调色工程，仅用于电脑预览。
-- `synthetic-srgb.csv`：RGB/CMY 六原色经数学转换生成的 XYZ，**不是 A7CR 实测**。导入时选择“合成数据”。
-- `synthetic-evaluation.json`：以上合成 CSV 的评估结果。有限小数产生的微小误差只是数值舍入，不是机身色准。
-- `measurement-template.csv`：同一组色块的空测量模板。XYZ 为空时会被拒绝；请填写仪器输出并按参考白统一归一化为相对 Y=100，再声明为实测。
+在[本地预览与测色指南](../../DISPLAY-STUDIO.zh-CN.md)中查看操作步骤。
 
-这些文件不会应用到相机，不能复制或更名为 `A7CR6.BIN`、BODYDATA.DAT 或显示校正固件。
+- [暖色工程](relative-preview.a7crdisplay)用于试调参数、另存和重开工程。
+- [合成测量](synthetic-srgb.csv)包含黑、灰、白、红、绿、蓝六个色块。XYZ 由理论 sRGB 值计算，导入时选择“合成数据”。
+- [示例报告](synthetic-evaluation.json)给出这六个色块的参考结果。接近零的色差来自计算与舍入，无法说明真实面板的色准。
+- [测量模板](measurement-template.csv)留空了 XYZ 列。请在副本中填入相对 XYZ 数据，以参考白 Y = 100 归一化。实测数据还需注明仪器信息。

@@ -35,19 +35,18 @@ class ComponentBundle:
 
 
 def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
-                 sd260=False, sd270=False) -> ComponentBundle:
-    if (type(sd260) is not bool or type(sd270) is not bool or (sd260 and sd270)
-            or ((sd260 or sd270) and frames is not True)):
-        raise ValueError('Strict SD targets require --frames and the immutable controller')
+                 sd260=False) -> ComponentBundle:
+    if type(sd260) is not bool or (sd260 and frames is not True):
+        raise ValueError('2.60 requires --frames and the immutable controller')
     layout = audit_layout(cp)
     source = recovery = frame_pool = None
     if frames:
         from .cp_frame_pool import build_frame_pool, probe_patches
-        frame_pool = build_frame_pool(sd260=sd260, sd270=sd270)
+        frame_pool = build_frame_pool(sd260=sd260)
         schedule = True
     if schedule:
         from .cp_workers_schedule import build_schedule_images, source_adapter_patches
-        linked = build_schedule_images(frame_pool=frame_pool, sd260=sd260, sd270=sd270)
+        linked = build_schedule_images(frame_pool=frame_pool, sd260=sd260)
         runtime, policy, lifecycle = linked.runtime, linked.policy, linked.lifecycle
         commit, pub, source = linked.commit, linked.publication, linked.source
         recovery = linked.recovery
@@ -58,7 +57,7 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
         lifecycle = build_lifecycle()
         pub = build_publication() if publication else None
         commit = build_commit(lifecycle, policy, pub)
-    absolute = build_absolute(cp, commit.entries['nc_absolute_acquire'], sd270=sd270)
+    absolute = build_absolute(cp, commit.entries['nc_absolute_acquire'])
     dirty = None
     if schedule:
         from .cp_gamma_dirty import build_gamma_dirty
@@ -203,10 +202,6 @@ def build_bundle(cp: bytes, *, publication=False, schedule=False, frames=False,
     if sd260:
         report['sd_input'] = dict(target='2.60', format=8, native_contract=2,
                                   accepts_legacy=False, parameter21=False)
-    if sd270:
-        report['sd_input'] = dict(target='2.70', format=9, native_contract=4,
-                                  accepts_legacy=False, parameter21=True,
-                                  residual_only=False, modes=['NATIVE', 'RESET'])
     return ComponentBundle({low:data for low, high, name, data in spans}, report, images)
 
 
@@ -222,12 +217,9 @@ def main():
                         help='link scheduler and bounded frame storage for offline instruction tests')
     parser.add_argument('--sd260', action='store_true',
                         help='constrain the frame-linked consumer to v8 revision 2')
-    parser.add_argument('--sd270', action='store_true',
-                        help='link the strict v9/revision-4 consumers for 2.70')
     args = parser.parse_args()
     result = build_bundle(args.cp.read_bytes(), publication=args.publication,
-                          schedule=args.schedule, frames=args.frames, sd260=args.sd260,
-                          sd270=args.sd270).report
+                          schedule=args.schedule, frames=args.frames, sd260=args.sd260).report
     with args.json.open('x', encoding='utf-8') as handle:
         json.dump(result, handle, indent=2)
         handle.write('\n')

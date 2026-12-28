@@ -44,11 +44,9 @@ class CommitImage:
     expanded_stage: int | None = None
 
 
-def build_commit(lifecycle, policy, publication=None, *, frame_pool=None, sd270=False) -> CommitImage:
+def build_commit(lifecycle, policy, publication=None, *, frame_pool=None) -> CommitImage:
     from elftools.elf.elffile import ELFFile
     from tools.video_lut.clang_thumb import asm
-    if type(sd270) is not bool or (sd270 and frame_pool is None):
-        raise ValueError('2.70 requires the frame-linked commit controller')
 
     names = ('nl_pair_returned', 'nl_publish_banks')
     stage = None
@@ -81,7 +79,7 @@ def build_commit(lifecycle, policy, publication=None, *, frame_pool=None, sd270=
         output, linker = Path(temporary)/'commit.elf', Path(temporary)/'commit.ld'
         linker.write_text(f'SECTIONS {{ . = {CODE_VA}; .code : {{ *(.text*) *(.rodata*) }} '
                           '/DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment*) } }')
-        defines = {'NR_CLASSIFY': policy.entry, 'NR_PROFILE_CONTRACT': 4 if sd270 else 3,
+        defines = {'NR_CLASSIFY': policy.entry,
                    'NL_PAIR': lifecycle.entries['nl_pair_returned'],
                    'NL_PUBLISH': lifecycle.entries['nl_publish_banks']}
         if publication is not None:

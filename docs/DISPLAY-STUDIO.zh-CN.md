@@ -1,106 +1,66 @@
-# A7CR Display Studio 1.0.0-rc1 使用说明
+# A7CR Display Studio 本地预览与测色
 
-这是面向 **A7CR 全局后屏调色研究**的独立桌面应用。它可以编辑相对参数、预览参考图、生成色卡、评估测量，并从核验通过的 A7CR CP/AP 输入生成后屏显示消费者的 **CP 研究候选和精确还原记录**。所有操作在电脑本地完成；机身安装、后屏全模式效果及恢复验收仍待连接相机完成。
+在电脑上调整 sRGB 参考图、保存工程、生成色卡，并用 CSV 测量数据计算色差。程序只处理本地文件，不连接相机。预览结果受电脑显示器和环境光影响，不能据此判断 A7CR 后屏的实际色准。
 
-本应用不把 Sony 官方视频 Display LUT 当作全局后屏校色。现有六槽 `A7CR6.BIN` 也不是显示校色文件；`.a7crdisplay` 工程不能更名后复制到 SD 卡作为机身配置。
+## 从源码启动
 
-## 下载与安装
+在仓库根目录使用 Python 3.12 创建独立环境。以下命令包含图形界面依赖。首次安装依赖后，可离线运行。
 
-从 [Display Studio 发布页](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/display-studio-v1.0.0-rc1) 获取对应版本及 `SHA256SUMS.txt`。
+**macOS**
 
-| 系统 | 下载文件 | 安装方式 |
-|---|---|---|
-| macOS 15+，Apple Silicon | `A7CR-Display-Studio-1.0.0-rc1-macOS-arm64.dmg` | 打开 DMG，将 App 拖到 Applications 后启动 |
-| Windows x64 | `A7CR-Display-Studio-1.0.0-rc1-Windows-x64-Setup.exe` | 运行按用户安装程序，默认安装在当前用户的 Programs 目录 |
-| Windows x64 便携版 | `A7CR-Display-Studio-1.0.0-rc1-Windows-x64-portable.zip` | 完整解压后打开目录中的 `A7CR Display Studio.exe`，不要只复制 EXE |
-
-Windows 版包含 Python、Qt 与数值运行库，无需另外装 Python、WinUSB、Zadig 或 Sony 服务驱动，不需要 UAC 管理员权限。它与已有 Firmware Studio、Recipe Studio 使用不同的安装目录。安装器拒绝覆盖非空目录；已有本应用安装时先卸载，工程保存在个人文档目录。卸载测试核对了程序文件删除和用户新增文件保留。
-
-macOS 包仅作临时签名、未做 Apple 公证；Windows 包未做 Authenticode 签名。按组织的软件分发策略处理系统提示，并先核对下载来源及 SHA-256。提供的 Mac 包是 arm64，不是 Intel 通用包。
-
-## 建立工程并做相对预览
-
-1. 打开“工程与目标”，保留 `ILCE-7CR / rear-lcd` 目标，填写便于追溯的工程名称。
-2. 在“相对参数预览”中查看内置的 sRGB 参考图，再逐项调整参数。默认状态为中性。
-3. 保存为新的 `.a7crdisplay` 文件。使用“保存”更新已打开工程时会检查原文件 SHA；被另一程序修改过的文件不会被静默覆盖。
-4. 重开工程核对参数。恢复中性会重置此工程的相对参数；它不是相机固件卸载，也不是已安装参数的机身恢复操作。
-
-| 控件/字段 | 中性值 | 含义 |
-|---|---:|---|
-| 色温 `temperature_mired` | 0 | 正值偏暖、负值偏冷，使用相对 mired |
-| 色偏 `tint_duv` | 0 | 正值偏绿、负值偏品红 |
-| 饱和度 `saturation` | 1 | 相对色度幅度 |
-| 色相 `hue_degrees` | 0 | 参考色度平面内的旋转角度 |
-| 相对 Gamma `gamma_relative` | 1 | 相对曲线指数，不是 A7CR 原厂绝对 Gamma |
-| 对比度 `contrast` | 0 | 保持端点的相对曲线调整 |
-| R/G/B 倍率 `rgb_gain` | 1/1/1 | 相对通道增益；当前界面使用衰减范围 |
-
-显示器自身的色彩管理、亮度和环境都会影响肉眼观察。电脑预览采用参考 sRGB 数学模型，不包含测得的 A7CR 面板光谱、实际显示顺序或寄存器量化。预览满意不表示机身一定相同；饱和度或色相调整可能触发参考色域裁切。
-
-## 生成与恢复后屏 CP 研究候选
-
-此入口适合离线检查显示消费者和参数配置。**输出不是 `BODYDATA.DAT`，不能直接用于相机升级，也不能改名成 SD 六槽滤镜 BIN。** 本应用没有刷写、签名或修改更新器的功能。
-
-1. 从同一发布页下载 `A7CR-Display-Studio-1.0.0-rc1-inputs-2.70.zip`，核对总摘要后完整解压到本地磁盘。里面的 `cpapp-b.bin`、`appFw.so` 是从既有公开 2.70 DAT 经过完整校验后只读提取的原始输入，`fixtures.json` 记录来源。它们本身尚未增加屏幕校色。
-2. 打开 App 的“全局后屏研究”，分别选择 `cpapp-b.bin` 和 `appFw.so`，点击“只读核验 CP / AP 身份”。完整文件摘要及同版配对必须匹配；仅改版本字符串或文件名不能通过。已有精确 2.53 配对也可核验，不能混用两版。
-3. 先保存当前工程。勾选“候选配置中启用相对调色”，选择一个**尚不存在的新目录**，点击“导出本地 CP 研究候选”。每次生成都以未修改的原始 CP/AP 为基线；不能把上次候选当作下一次的输入。
-4. 保留输出目录中的 `cpapp-display-research.bin`、`RESTORE.json` 和 `REPORT.json`。报告绑定输入、参数、显示消费者、改动片段及输出摘要。AP 只用于身份配对，不作改动。任一关键校验失败，应用不会将候选作为成功输出。
-5. 验证恢复时，在“全局后屏研究”页切换到“本地恢复”标签，选择该候选及其对应 `RESTORE.json`，指定新的 `cpapp-restored.bin`，点击“验证还原记录并恢复到新文件”。应用要求候选完整摘要与记录一致，恢复后再次检查整个 CP 与原始输入逐字节一致。已有文件不会被覆盖。
-
-每个候选内的参数固定；更改工程后需要从原始输入重新生成候选。这一版没有移植上游机内实时菜单，也不从 SD 卡动态读取显示参数。中性工程或取消“启用相对调色”会生成不施加调色的消费者配置，**不是卸载代码**；只有精确还原才能得到原始 CP 文件。文件还原不等于已在机身上完成恢复。
-
-软件研究已区分逻辑后屏和取景器槽位，并保留原生动态通道映射。实际后屏、EVF、HDMI、全模式覆盖、硬件锁存及像素等效性仍须真机确认。当前完整证据和范围见[固件适配记录](DISPLAY-STUDIO-RUNTIME.zh-CN.md)。
-
-## 机身写入与固件兼容范围
-
-本版尚未接入 A7CR 全局后屏校色的机身写入接口。当前支持范围按精确 CP/AP 文件身份判断，不使用“版本号大于等于 2.01”作为兼容条件。
-
-| 输入版本 | 本地候选生成与还原 | 机身写入与真机验收 |
-|---|---|---|
-| 原厂 2.01 | 未适配 | 未支持、未验收 |
-| 研究版 2.53 | 仅限已核对的精确 CP/AP 配对；本地回放已验证 | 未支持、未验收 |
-| 研究版 2.70 | 仅限配套精确 CP/AP 配对；两平台打包验收使用此输入 | 未支持、未验收 |
-| 其他版本或同版本其他文件 | 未验证，拒绝生成候选 | 未支持、未验收 |
-
-Sony Camera Remote SDK 列出 ILCE-7CR 的远程控制支持；其公开“Remote Firmware Update”公告列出的机型为 ILX-LR1，不能用这项公告证明 A7CR 支持校色写入。公开资料要求相机使用最新固件，也不能推出历史上所有 2.01 及以上固件具有同一接口。后续机身写入适配需要可核验的官方维修 SDK 或接口文档，明确参数定义、支持机型/版本、读回和恢复方式，再逐版完成验证。[Sony Camera Remote SDK](https://support.d-imaging.sony.co.jp/app/sdk/en/)
-
-## 生成色卡
-
-“生成测试色卡”提供标准 30 色块、17 级灰阶和 RGB/CMY 六原色。选择**尚不存在的新文件夹**，应用写入每块 640×480 的 PNG/JPEG、固定 sRGB 配置与 `manifest.json`，并回读核对像素、颜色标记和 SHA。
-
-色卡是未经工程调节的标准输入。前后测量应使用相同色块，不能一边修改输入图片一边把结果解释成屏幕改善。JPEG 为有损格式，清单同时记录要求的 RGB 和实际解码值；做严格数字对照时优先使用 PNG。
-
-这些图片没有 Sony DCF/MakerNote 封装，**尚未验证 A7CR 直接回放接受它们**。生成成功只说明本地文件合格，不表示复制进相机 DCIM 后一定能显示。应在机身回放输入路径确认后开展屏幕测量，保留参考图片和清单。
-
-## 导入仪器测量并比较
-
-输入是 UTF-8 CSV，列名严格为 `patch_id,r,g,b,X,Y,Z`（可调整列顺序，不可重复或缺列）：
-
-```csv
-patch_id,r,g,b,X,Y,Z
-gray-00,0,0,0,0,0,0
-gray-16,255,255,255,95.047,100,108.883
+```sh
+python3.12 -m venv .venv-display
+.venv-display/bin/python -m pip install -r requirements-display-studio.txt
+.venv-display/bin/python -m display_studio
 ```
 
-上例仅说明格式，是合成参考值，不是任何 A7CR 的测量结果。`patch_id` 必须唯一，RGB 是 0–255 的十进制整数，XYZ 为相对 `Y=100` 的非负有限数。仪器如果输出绝对亮度，应先用记录的参考白亮度将 XYZ 按同一比例归一化；本应用不会猜测单位。GUI 使用 D65 参考白，测量时须记录仪器、测量几何、屏幕亮度与环境。
+**Windows PowerShell**
 
-仓库提供[可打开的工程、合成数据和空白测量模板](examples/display/README.md)。合成样例只能选择“合成数据”；空白模板须填完真实 XYZ 后才可导入。
+```powershell
+py -3.12 -m venv .venv-display
+.\.venv-display\Scripts\python.exe -m pip install -r requirements-display-studio.txt
+.\.venv-display\Scripts\python.exe -m display_studio
+```
 
-在“测量与对比”中明确选择“仪器实测”或“合成数据”。实测必须填写仪器名，但软件不会据此自动认证数据真实性。导入基线 CSV 和调整后 CSV，再进行比较；两组必须使用相同来源类别、参考白、色块 ID 和输入 RGB。
+## 先用示例走一遍
 
-报告包含逐块参考/观测 XYZ、Lab、ΔE76、ΔE2000 和汇总值，同时记录 CSV SHA、来源声明和当时的工程参数。较低误差只对这组参考输入与测量条件成立。应用不会将“导入实测”或“误差降低”自动改成机身校准通过。
+1. 点击“打开工程”，选择[暖色示例](examples/display/relative-preview.a7crdisplay)。在“相对参数预览”中，左侧是参考图，右侧是调整结果。尝试改变色温，观察灰阶和色块的变化。
+2. 点击“工程另存为”，保存到新的 `.a7crdisplay` 文件。重开该文件可继续编辑。更新已打开的工程时，程序会检查原文件是否被其他程序修改。“恢复工程中性参数”只重置当前工程的调节值。
+3. 在“测量与对比”里选择“合成数据”，把[示例 CSV](examples/display/synthetic-srgb.csv) 导入“基线 / 调整前”，然后点击“评估基线”。六个色块的平均 ΔE2000 接近零，因为这些 XYZ 来自 sRGB 理论值。
+4. 在“报告与范围”导出 JSON，核对色块数量和逐项结果。示例工程的调节参数不会自动作用于测量数据。工程、CSV 和报告请分别保存。
 
-## 报告、恢复与研究状态
+## 怎样读预览控件
 
-从“报告与范围”导出新的 JSON 文件。更改工程或重新导入测量后应重新评估，避免旧报告被误认为对应当前参数。保留原工程、基线 CSV、调整后 CSV、色卡清单和报告，作为连接相机后的验收输入。
+| 控件 | 中性值 | 用法 |
+|---|---:|---|
+| 色温偏移 | 0 mired | 正值偏暖，负值偏冷 |
+| 色调偏移 | 0 Δuv | 正值偏绿，负值偏品红 |
+| 饱和度倍率 | 1 | 增大可加强色彩，超出 sRGB 的部分会被裁切 |
+| 色相偏移 | 0° | 在参考色度平面内旋转 |
+| 相对 Gamma | 1 | 调整相对曲线，无法推断面板的绝对 Gamma |
+| 相对对比度 | 0 | 保持曲线端点，改变中间区域的对比度 |
+| RGB 通道倍率 | 1 / 1 / 1 | 各通道可独立衰减至 0.25 |
 
-固件研究模块保留整套原生增益、12 个矩阵/偏置输入字和三通道各 49 点曲线，并验证非累加组合及整套恢复。其原指令回放在模拟寄存器中执行，**不是相机硬件锁存、持久化事务或已装固件恢复的证明**。实际固件路由与尚未闭合的范围详见[适配记录](DISPLAY-STUDIO-RUNTIME.zh-CN.md)。
+## 如何比较两次测量
 
-## 常见问题
+在“生成测试色卡”选择标准 30 色块、17 级灰阶或 RGB / CMY 六色，指定一个尚不存在的输出文件夹。程序生成 640 × 480 的 PNG、JPEG 和 `manifest.json`。色卡始终使用原始参考 RGB。两次测量请使用相同的输入图像、亮度和测量条件。
 
-- **工程或色卡保存失败**：选择本地磁盘上的新路径。已有目标、符号链接、被其他程序改动的工程和不支持原子写入的文件系统会被拒绝，原文件保留。
-- **测量 CSV 被拒绝**：检查列名、色块 ID、整数 RGB、有限 XYZ、单位、仪器名称与前后色块对应。不要把空测量、NaN 或 Infinity 填作有效值。
-- **调了滑块，相机没有变化**：桌面预览、候选生成和本地恢复都不会写入相机。本次发布的是研究 App 与 CP 候选工具，机身安装和显示效果尚未验收。
-- **输入身份核验失败**：使用配套的未修改 2.70 CP/AP 或已研究的精确 2.53 配对。不要混用版本、使用已有候选或跳过完整摘要检查。
-- **恢复被拒绝**：确认候选与 `RESTORE.json` 来自同一次导出；损坏文件或不匹配记录会被拒绝。保留原始 CP/AP、工程和导出目录可重新生成。
-- **希望复现或开发**：见[源码构建说明](DISPLAY-STUDIO-BUILD.zh-CN.md)与[技术来源和证据边界](DISPLAY-STUDIO-RESEARCH.zh-CN.md)。
+按[测量模板](examples/display/measurement-template.csv)填写数据。首行须为 `patch_id,r,g,b,X,Y,Z`。每个色块有唯一 ID，RGB 是 0 到 255 的整数。XYZ 使用 D65 参考白，按白色 Y = 100 归一化。模板中的空值需要先填完。使用其他色卡组合时，请根据对应清单调整行数、色块 ID 和 RGB。
+
+在“测量与对比”选择“仪器实测”，填写仪器信息，分别导入调整前后的 CSV，点击“对比两组测量”。两组数据必须使用相同的来源类型、参考白、色块 ID 和 RGB。程序不直接采集仪器读数。
+
+报告列出每个色块相对 sRGB 参考值的 ΔE76 和 ΔE2000。对比报告中的 `change_mean_delta_e_2000` 等于调整后的平均值减去调整前的平均值。负值表示这组色块的平均误差下降，个别色块仍可能变差。
+
+## 命令行与本地检查
+
+仅需命令行时，安装 [requirements-display-core.txt](../requirements-display-core.txt) 即可。下面的 `python` 代表上述虚拟环境中的解释器。请给每次输出选择新的文件或目录。
+
+```sh
+python -m display_studio inspect docs/examples/display/relative-preview.a7crdisplay
+python -m display_studio patches --preset gray17 --output gray-patches
+python -m display_studio evaluate docs/examples/display/synthetic-srgb.csv --source-kind synthetic --output evaluation.json
+```
+
+图形环境可用 `python -m display_studio --self-test --output display-check` 执行本地自检。自检只使用合成测量，会生成示例工程、报告、界面截图和 `result.json`。
+
+[示例文件说明](examples/display/README.md) · [应用许可](../display_studio/LICENSE.txt) · [依赖说明](../licenses/display-studio/NOTICE.md)

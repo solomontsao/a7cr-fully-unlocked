@@ -72,8 +72,7 @@ def authored_bank21_oracle(machine, recipe):
     machine.u.mem_write(CC1_COEFFICIENTS, struct.pack('<24H', *[v & 65535 for v in cc1]))
 
 
-def compare_profile21(cp, bundle, slot, *, colour_first=False, contract=3,
-                      sd_bin=None, cp_image=None):
+def compare_profile21(cp, bundle, slot, *, colour_first=False):
     """Compare both worker outputs with native consumers of independent target data."""
     from .cp_commit_collector_probe import run_collector
     from .cp_joint_frames_probe import (
@@ -86,8 +85,7 @@ def compare_profile21(cp, bundle, slot, *, colour_first=False, contract=3,
     from .cp_pack import PROPOSED_VA
     from .schema import migrate_to_profile
 
-    j = JointFrames(cp, bundle, contract=contract, all_authored=sd_bin is None,
-                    sd_bin=sd_bin, cp_image=cp_image)
+    j = JointFrames(cp, bundle, contract=3, all_authored=True)
     m = j.machine
     install_profile21(m)
     profile_inputs(m, SNAPSHOT, MASTER)
@@ -114,7 +112,7 @@ def compare_profile21(cp, bundle, slot, *, colour_first=False, contract=3,
     oracle, service = fixture(cp, bundle.images['lifecycle'], slot=slot)
     install_profile21(oracle)
     profile_inputs(oracle)
-    recipe = j.recipes[slot]
+    recipe = migrate_to_profile(authored_recipe(slot))
     rows = install_native_table_oracle(oracle, cp, recipe, j.pack, j.grids, slot)
     # The shared fixture helper initializes bank zero. Restore its original
     # contents so neither system can succeed by selecting that bank instead.
@@ -172,8 +170,7 @@ REJECTION_CASES = ('revision2', 'matrix_selector', 'cc1_selector', 'matrix_data'
                    'cc1_data', 'late_cc1', 'mixed_parameter', 'mixed_domain')
 
 
-def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None,
-                       contract=None, cp_image=None):
+def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None):
     """Run the actual parent, jobs, requeue and both native recovery workers.
 
     Use slot 6 and an explicit isolation boundary for the six unrelated
@@ -190,11 +187,9 @@ def profile21_recovery(cp, bundle, fault, *, sd_bin=None, ap_window=None,
 
     if fault not in REJECTION_CASES:
         raise ValueError('Unknown profile 21 negative control')
-    revision = (2 if fault == 'revision2' else 3) if contract is None else contract
-    if fault == 'revision2' and revision != 2:
-        raise ValueError('The revision-2 negative control requires a revision-2 input')
+    revision = 2 if fault == 'revision2' else 3
     j = JointFrames(cp, bundle, contract=revision, machine_factory=ParentMachine,
-                    sd_bin=sd_bin, ap_window=ap_window, cp_image=cp_image)
+                    sd_bin=sd_bin, ap_window=ap_window)
     m = j.machine
     images = SimpleNamespace(**j.images)
     install_profile21(m)

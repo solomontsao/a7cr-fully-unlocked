@@ -1,4 +1,4 @@
-# Independent desktop runtime; Mach-O deployment requirements are verified at build time.
+# Local preview and measurement GUI.
 -r requirements-display-core.txt
 PySide6-Essentials==6.10.2
 shiboken6==6.10.2
