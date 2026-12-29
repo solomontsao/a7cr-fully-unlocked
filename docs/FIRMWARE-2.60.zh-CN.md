@@ -4,7 +4,9 @@
 
 [下载离线准备包](examples/sd260/A7CR-2.60-offline-kit.zip) · [下载 Mac 和 Windows 版 BIN Studio](https://github.com/solomontsao/a7cr-fully-unlocked/releases/tag/bin-studio-v1.1.0-rc3) · [查看交叉验收记录](validation/sd260/README.md)
 
-本轮（2026-12-29）已完成官方源码核对、内存账本修正和 86 项离线回归，完整机内布局与平台接入仍未通过。当前没有新增安装步骤；先完成下方电脑端准备。详见[最新集成进展](FIRMWARE-2.60-PROGRESS.zh-CN.md)和[官方开源与布局报告](FIRMWARE-2.60-SONY-OSS.zh-CN.md)。
+本轮（2026-12-29）推进了 CP 原生堆分配、整套 Gamma 无损展开和 AP 原生 DMA 回调适配，完整机内布局与平台接入仍未通过。当前没有新增 DAT、Mac／Windows 安装包或刷机步骤；先完成下方电脑端准备。详见[最新集成进展](FIRMWARE-2.60-PROGRESS.zh-CN.md)、[常驻分配与 DMA 组件验收报告](FIRMWARE-2.60-PLACEMENT.zh-CN.md)和[官方开源与布局报告](FIRMWARE-2.60-SONY-OSS.zh-CN.md)。
+
+这次 Gamma 压缩是内部运行时存储研究，**没有改变 SD BIN 格式，也没有减少槽位、曲线精度或标签视图**。继续使用现有 R2 示例和检查工具；不要把本地组件测试输出当成可配套安装的固件。计划升级 2.60 前，仍需同步制作并回读验证新的 v8 revision 2 BIN。
 
 ## 先认清版本
 
@@ -82,4 +84,5 @@ python -I -B -S scripts/check_sd_260.py docs/examples/sd260/six-reset-r2.BIN --r
 早期基础组件的离线回放曾记录参数 0 六槽提交，以及参数 21 错误 14 后整套恢复。这些是对应归档组件版本的结果，不能作为当前候选的固定行为或已发布支持矩阵。后续候选包含参数 21 的离线适配，但完整机内接入、生效和恢复仍未验收。参数号与具体视频规格的对应关系尚未确认，当前状态以[最新集成进展](FIRMWARE-2.60-PROGRESS.zh-CN.md)为准。
 
 此前的离线组件回放中，五个备用显影入口处理过的帧不再沿用主路径的颜色代次。CPU 侧传输回执只能证明软件复制流程。原版组件缺少新版能力声明，完整启动、备用显影到屏幕及编码器的对应关系、真实 ISP 锁存和实拍均未验收。详见[交叉验收记录](validation/sd260/README.md)。真机验收等连接相机后再进行。
+
 
