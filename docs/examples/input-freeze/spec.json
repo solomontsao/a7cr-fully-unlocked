@@ -1,0 +1,17 @@
+{
+  "schema": "build-input-spec/v1",
+  "capture_phase": "present_snapshot",
+  "inputs": [],
+  "required_inputs": [
+    "project/src/input.txt",
+    "project/generated/settings.txt"
+  ],
+  "closure": {
+    "strategy": "full_source_tree",
+    "paths": [
+      "project"
+    ]
+  },
+  "commands": [],
+  "toolchains": []
+}
