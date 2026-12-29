@@ -1,0 +1,375 @@
+{
+  "schema": "a7cr-v4-sa-switch-sites/v1",
+  "sites": [
+    {
+      "site": "notify_0x7d1",
+      "offset": "0x1c11ee0",
+      "len": 8,
+      "stock_hex": "001040b9b4d42314",
+      "rprime_hex": "001040b9b4d42314",
+      "sa_hex": "477aee171f2003d5",
+      "sa_is_b_to_cave_nop": true
+    },
+    {
+      "site": "notify_0x7d2",
+      "offset": "0x1c11fd4",
+      "len": 8,
+      "stock_hex": "001040b977d42314",
+      "rprime_hex": "0a7aee171f2003d5",
+      "sa_hex": "0a7aee171f2003d5",
+      "sa_is_b_to_cave_nop": true
+    },
+    {
+      "site": "notify_0x7d3",
+      "offset": "0x1c120c8",
+      "len": 8,
+      "stock_hex": "001040b93ad42314",
+      "rprime_hex": "cd79ee171f2003d5",
+      "sa_hex": "cd79ee171f2003d5",
+      "sa_is_b_to_cave_nop": true
+    },
+    {
+      "site": "clamp_A",
+      "offset": "0x1c11f00",
+      "len": 4,
+      "stock_hex": "f303002a",
+      "rprime_hex": "33008052",
+      "sa_hex": "f303002a",
+      "sa_is_stock": true
+    },
+    {
+      "site": "clamp_B",
+      "offset": "0x2578868",
+      "len": 4,
+      "stock_hex": "f303012a",
+      "rprime_hex": "33008052",
+      "sa_hex": "f303012a",
+      "sa_is_stock": true
+    },
+    {
+      "site": "clamp_C",
+      "offset": "0x2b2c5f0",
+      "len": 4,
+      "stock_hex": "610240b9",
+      "rprime_hex": "21008052",
+      "sa_hex": "610240b9",
+      "sa_is_stock": true
+    },
+    {
+      "site": "speech_gate",
+      "offset": "0x17b07cc",
+      "len": 8,
+      "stock_hex": "807e805215eb0e14",
+      "rprime_hex": "00008052c0035fd6",
+      "sa_hex": "00008052c0035fd6",
+      "sa_is_patched": true
+    },
+    {
+      "site": "sequence_site",
+      "offset": "0x34c6628",
+      "len": 4,
+      "stock_hex": "908a0094",
+      "rprime_hex": "85a88b97",
+      "sa_hex": "87a88b97",
+      "sa_target": "0x17b0844",
+      "sa_is_bl_entry2": true
+    },
+    {
+      "site": "cave_helper",
+      "offset": "0x17b07fc",
+      "len": 272,
+      "rprime_old_helper_len": 224,
+      "rprime_old_helper_sha256": "feb856e0be62bcca9634881188ebdfb8767202d198c7dc35b138ba0c6e887fdb",
+      "sa_helper_len": 272,
+      "sa_helper_sha256": "7908a56f47dec318b674c045a03a693fdbd7f7614d8f7a0adeb98d17360a52ee",
+      "sa_exact": true,
+      "cave_size": 368,
+      "cave_end": "0x17b090c"
+    }
+  ],
+  "ap_context_stock": [
+    {
+      "offset": "0x17b07f4",
+      "len": 8,
+      "expected_hex": "1f1c0072a00b0054",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c11ed8",
+      "len": 8,
+      "expected_hex": "420040b9220000b9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c11ee8",
+      "len": 8,
+      "expected_hex": "c0035fd6fd7bb9a9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c11fcc",
+      "len": 8,
+      "expected_hex": "420040b9220000b9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c11fdc",
+      "len": 8,
+      "expected_hex": "c0035fd6fd7bb9a9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c120c0",
+      "len": 8,
+      "expected_hex": "420040b9220000b9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c120d0",
+      "len": 8,
+      "expected_hex": "c0035fd6fd7bb9a9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c11ef8",
+      "len": 8,
+      "expected_hex": "b5030191f35301a9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x1c11f04",
+      "len": 8,
+      "expected_hex": "e00315aacaf6ed97",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x2578860",
+      "len": 8,
+      "expected_hex": "e00315aaf35301a9",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x2578870",
+      "len": 8,
+      "expected_hex": "b42740f9c8d00b94",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x2b2c5e8",
+      "len": 8,
+      "expected_hex": "b40301916f01f597",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x2b2c5f4",
+      "len": 8,
+      "expected_hex": "011000b9e00314aa",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x34c661c",
+      "len": 12,
+      "expected_hex": "7cf40694e10314aae00313aa",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x34c662c",
+      "len": 16,
+      "expected_hex": "f35341a921058052fd7bc2a800008052",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x24d3208",
+      "len": 16,
+      "expected_hex": "fd7bbaa9fd030091f35301a9f40300aa",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x24d322c",
+      "len": 12,
+      "expected_hex": "351c0053608e1ff8f60302aa",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x24d323c",
+      "len": 8,
+      "expected_hex": "c0cb02f017205839",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x2779600",
+      "len": 12,
+      "expected_hex": "c0b702d0006040b9c0035fd6",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x277963c",
+      "len": 12,
+      "expected_hex": "c0b702d0008840b9c0035fd6",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x27795ac",
+      "len": 12,
+      "expected_hex": "c0b702d0003840b9c0035fd6",
+      "stock_ok": true,
+      "rprime_ok": true,
+      "sa_ok": true
+    }
+  ],
+  "rprime_menu_signature": [
+    {
+      "offset": "0x51e3878",
+      "len": 4,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x51e3958",
+      "len": 24,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x51e3970",
+      "len": 24,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x51e3988",
+      "len": 24,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x5a4a128",
+      "len": 4,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0x5a4a138",
+      "len": 32,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0xe34b80",
+      "len": 8,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0xe34b98",
+      "len": 8,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0xe34bb0",
+      "len": 8,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0xe34bc8",
+      "len": 8,
+      "rprime_ok": true,
+      "sa_ok": true
+    },
+    {
+      "offset": "0xe34be0",
+      "len": 8,
+      "rprime_ok": true,
+      "sa_ok": true
+    }
+  ],
+  "getters": [
+    {
+      "name": "onoff",
+      "va": "0x27795ac",
+      "bytes_hex": "c0b702d0003840b9c0035fd6",
+      "rprime_same_as_stock": true,
+      "sa_same_as_stock": true
+    },
+    {
+      "name": "temp",
+      "va": "0x2779600",
+      "bytes_hex": "c0b702d0006040b9c0035fd6",
+      "rprime_same_as_stock": true,
+      "sa_same_as_stock": true
+    },
+    {
+      "name": "profile",
+      "va": "0x277963c",
+      "bytes_hex": "c0b702d0008840b9c0035fd6",
+      "rprime_same_as_stock": true,
+      "sa_same_as_stock": true
+    }
+  ],
+  "option_row_0x7d1": {
+    "on_row": {
+      "row_start": "0x5a1e250",
+      "key": "0xbfe",
+      "option_title_label": "0x0200a024",
+      "option_desc_label": "0x0200877f",
+      "value": 0,
+      "attr": "0x7d1",
+      "meaning": "value 0 = On (Sony label On / \"Reads out text...\")"
+    },
+    "off_row": {
+      "row_start": "0x5a1e308",
+      "key": "0xbff",
+      "option_title_label": "0x0200a00f",
+      "option_desc_label": "0x0200877e",
+      "value": 1,
+      "attr": "0x7d1",
+      "meaning": "value 1 = Off (Sony label Off / \"Does not perform screen reading.\")"
+    },
+    "evidence_offsets": {
+      "value_word_at": "0x5a1e2b4 / 0x5a1e36c",
+      "attr_word_at": "0x5a1e2b8 / 0x5a1e370"
+    }
+  }
+}

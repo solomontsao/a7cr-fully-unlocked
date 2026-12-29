@@ -1,0 +1,227 @@
+{
+  "schema": "a7cr-v4-sa-switch-clamp-disasm/v1",
+  "clamps": [
+    {
+      "clamp": "A",
+      "offset": "0x1c11f00",
+      "stock": [
+        {
+          "bytes_hex": "f303002a",
+          "mnemonic": "mov",
+          "op_str": "w19, w0"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "33008052",
+          "mnemonic": "mov",
+          "op_str": "w19, #1"
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "f303002a",
+          "mnemonic": "mov",
+          "op_str": "w19, w0"
+        }
+      ]
+    },
+    {
+      "clamp": "B",
+      "offset": "0x2578868",
+      "stock": [
+        {
+          "bytes_hex": "f303012a",
+          "mnemonic": "mov",
+          "op_str": "w19, w1"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "33008052",
+          "mnemonic": "mov",
+          "op_str": "w19, #1"
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "f303012a",
+          "mnemonic": "mov",
+          "op_str": "w19, w1"
+        }
+      ]
+    },
+    {
+      "clamp": "C",
+      "offset": "0x2b2c5f0",
+      "stock": [
+        {
+          "bytes_hex": "610240b9",
+          "mnemonic": "ldr",
+          "op_str": "w1, [x19]"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "21008052",
+          "mnemonic": "mov",
+          "op_str": "w1, #1"
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "610240b9",
+          "mnemonic": "ldr",
+          "op_str": "w1, [x19]"
+        }
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "site": "0x7d1 tail",
+      "offset": "0x1c11ee0",
+      "stock": [
+        {
+          "bytes_hex": "001040b9",
+          "mnemonic": "ldr",
+          "op_str": "w0, [x0, #0x10]"
+        },
+        {
+          "bytes_hex": "b4d42314",
+          "mnemonic": "b",
+          "op_str": "#0x25071b4"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "001040b9",
+          "mnemonic": "ldr",
+          "op_str": "w0, [x0, #0x10]"
+        },
+        {
+          "bytes_hex": "b4d42314",
+          "mnemonic": "b",
+          "op_str": "#0x25071b4"
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "477aee17",
+          "mnemonic": "b",
+          "op_str": "#0x17b07fc"
+        },
+        {
+          "bytes_hex": "1f2003d5",
+          "mnemonic": "nop",
+          "op_str": ""
+        }
+      ]
+    },
+    {
+      "site": "0x7d2 tail",
+      "offset": "0x1c11fd4",
+      "stock": [
+        {
+          "bytes_hex": "001040b9",
+          "mnemonic": "ldr",
+          "op_str": "w0, [x0, #0x10]"
+        },
+        {
+          "bytes_hex": "77d42314",
+          "mnemonic": "b",
+          "op_str": "#0x25071b4"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "0a7aee17",
+          "mnemonic": "b",
+          "op_str": "#0x17b07fc"
+        },
+        {
+          "bytes_hex": "1f2003d5",
+          "mnemonic": "nop",
+          "op_str": ""
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "0a7aee17",
+          "mnemonic": "b",
+          "op_str": "#0x17b07fc"
+        },
+        {
+          "bytes_hex": "1f2003d5",
+          "mnemonic": "nop",
+          "op_str": ""
+        }
+      ]
+    },
+    {
+      "site": "0x7d3 tail",
+      "offset": "0x1c120c8",
+      "stock": [
+        {
+          "bytes_hex": "001040b9",
+          "mnemonic": "ldr",
+          "op_str": "w0, [x0, #0x10]"
+        },
+        {
+          "bytes_hex": "3ad42314",
+          "mnemonic": "b",
+          "op_str": "#0x25071b4"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "cd79ee17",
+          "mnemonic": "b",
+          "op_str": "#0x17b07fc"
+        },
+        {
+          "bytes_hex": "1f2003d5",
+          "mnemonic": "nop",
+          "op_str": ""
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "cd79ee17",
+          "mnemonic": "b",
+          "op_str": "#0x17b07fc"
+        },
+        {
+          "bytes_hex": "1f2003d5",
+          "mnemonic": "nop",
+          "op_str": ""
+        }
+      ]
+    },
+    {
+      "site": "sequence site",
+      "offset": "0x34c6628",
+      "stock": [
+        {
+          "bytes_hex": "908a0094",
+          "mnemonic": "bl",
+          "op_str": "#0x34e9068"
+        }
+      ],
+      "rprime": [
+        {
+          "bytes_hex": "85a88b97",
+          "mnemonic": "bl",
+          "op_str": "#0x17b083c"
+        }
+      ],
+      "sa": [
+        {
+          "bytes_hex": "87a88b97",
+          "mnemonic": "bl",
+          "op_str": "#0x17b0844"
+        }
+      ]
+    }
+  ]
+}

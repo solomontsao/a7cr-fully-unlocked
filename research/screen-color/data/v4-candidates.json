@@ -1,0 +1,49 @@
+{
+  "schema": "a7cr-v4-candidates/v1",
+  "generated": "2026-12-29T18:00:00+08:00",
+  "variant": "studio211",
+  "candidate": {
+    "appfw": {
+      "sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+      "size": 99960744,
+      "redistributed": false,
+      "windows": "64 / 697 B (install=rollback=zero offsets)"
+    },
+    "uxc_f_en": {
+      "sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+      "size": 146472,
+      "redistributed": true
+    },
+    "uxc_f_zh": {
+      "sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+      "size": 126640,
+      "redistributed": true
+    },
+    "cpapp_v3": {
+      "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "size": 18085024,
+      "redistributed": true,
+      "reuse_from_v3": true
+    }
+  },
+  "stock": {
+    "appfw": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+    "uxc_f_en": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+    "uxc_f_zh": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+    "func_j_en": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
+    "func_j_zh": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
+    "cpapp": "7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306"
+  },
+  "drivers": {
+    "cp_only_driver": "5bcaff101e47c9d85ec24fe6d7135d05520a625ad69cf48bf8ad8d4daa0d7818",
+    "stage2_driver": "15eda93455bfe0a7b30185ef521d4979b83e56ac1e0f4010db86bb6e96704236",
+    "stage2_abi": "1c9430938e490133c0af6700ff6e68d82652b08706451e4a263277eeaa847621",
+    "a7apwrite_so": "bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8",
+    "a7remountprobe_so": "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d"
+  },
+  "intermediates": {
+    "rprime": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+    "sa": "e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f",
+    "menu_only": "eff318cb23b94d509a548b65c3d8723bec63725da9a4a0e03b244993cd139706"
+  }
+}

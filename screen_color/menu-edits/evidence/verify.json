@@ -1,0 +1,2656 @@
+{
+ "ok": true,
+ "variant": 15,
+ "ui_type_b81": false,
+ "input_sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+ "result_sha256": "eff318cb23b94d509a548b65c3d8723bec63725da9a4a0e03b244993cd139706",
+ "summary": {
+  "checks": 503,
+  "failed": 0
+ },
+ "diff": {
+  "runs": 71,
+  "bytes": 193,
+  "expected_changed_fields": 71
+ },
+ "mapping": [
+  {
+   "index": 0,
+   "label_id": "0x21c6037",
+   "zh": "偏绿 G+6",
+   "raw_profile": 14,
+   "display": 1,
+   "cp_tag": "0xB0|14"
+  },
+  {
+   "index": 1,
+   "label_id": "0x21c6038",
+   "zh": "偏绿 G+5",
+   "raw_profile": 13,
+   "display": 2,
+   "cp_tag": "0xB0|13"
+  },
+  {
+   "index": 2,
+   "label_id": "0x21c6039",
+   "zh": "偏绿 G+4",
+   "raw_profile": 12,
+   "display": 3,
+   "cp_tag": "0xB0|12"
+  },
+  {
+   "index": 3,
+   "label_id": "0x21c603a",
+   "zh": "偏绿 G+3",
+   "raw_profile": 11,
+   "display": 4,
+   "cp_tag": "0xB0|11"
+  },
+  {
+   "index": 4,
+   "label_id": "0x21c603b",
+   "zh": "偏绿 G+2",
+   "raw_profile": 10,
+   "display": 5,
+   "cp_tag": "0xB0|10"
+  },
+  {
+   "index": 5,
+   "label_id": "0x21c603c",
+   "zh": "偏绿 G+1",
+   "raw_profile": 9,
+   "display": 6,
+   "cp_tag": "0xB0|9"
+  },
+  {
+   "index": 6,
+   "label_id": "0x21c603d",
+   "zh": "偏绿 G+0.5",
+   "raw_profile": 8,
+   "display": 7,
+   "cp_tag": "0xB0|8"
+  },
+  {
+   "index": 7,
+   "label_id": "0x21c603e",
+   "zh": "标准 (0)",
+   "raw_profile": 7,
+   "display": 8,
+   "cp_tag": "0xB0|7"
+  },
+  {
+   "index": 8,
+   "label_id": "0x21c603f",
+   "zh": "偏品 M+0.5",
+   "raw_profile": 6,
+   "display": 9,
+   "cp_tag": "0xB0|6"
+  },
+  {
+   "index": 9,
+   "label_id": "0x21c6040",
+   "zh": "偏品 M+1",
+   "raw_profile": 5,
+   "display": 10,
+   "cp_tag": "0xB0|5"
+  },
+  {
+   "index": 10,
+   "label_id": "0x21c6041",
+   "zh": "偏品 M+2",
+   "raw_profile": 4,
+   "display": 11,
+   "cp_tag": "0xB0|4"
+  },
+  {
+   "index": 11,
+   "label_id": "0x21c6042",
+   "zh": "偏品 M+3",
+   "raw_profile": 3,
+   "display": 12,
+   "cp_tag": "0xB0|3"
+  },
+  {
+   "index": 12,
+   "label_id": "0x21c6043",
+   "zh": "偏品 M+4",
+   "raw_profile": 2,
+   "display": 13,
+   "cp_tag": "0xB0|2"
+  },
+  {
+   "index": 13,
+   "label_id": "0x21c6044",
+   "zh": "偏品 M+5",
+   "raw_profile": 1,
+   "display": 14,
+   "cp_tag": "0xB0|1"
+  },
+  {
+   "index": 14,
+   "label_id": "0x21c6045",
+   "zh": "偏品 M+6",
+   "raw_profile": 0,
+   "display": 15,
+   "cp_tag": "0xB0|0"
+  }
+ ],
+ "checks": [
+  {
+   "name": "input is R-prime",
+   "ok": true,
+   "detail": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26"
+  },
+  {
+   "name": "size unchanged",
+   "ok": true,
+   "detail": "(99960744, 99960744)"
+  },
+  {
+   "name": "ELF header + phdr area unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": ".text unchanged (menu edits are data-only; V3/S-A text untouched)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": ".rela.dyn bytes identical (973540 entries)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A registry bytes unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B registry bytes unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "option registry bytes unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all diff bytes are inside expected edit fields",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "diff runs == number of changed 4-byte fields",
+   "ok": true,
+   "detail": "(71, 71)"
+  },
+  {
+   "name": "diff bytes == sum of changed bytes in expected fields",
+   "ok": true,
+   "detail": "193"
+  },
+  {
+   "name": "0x7d1.title: old 0x2008776 verified",
+   "ok": true,
+   "detail": "0x2008776"
+  },
+  {
+   "name": "0x7d1.title: new 0x21c602a",
+   "ok": true,
+   "detail": "0x21c602a"
+  },
+  {
+   "name": "0x7d1.desc: old 0x2008778 verified",
+   "ok": true,
+   "detail": "0x2008778"
+  },
+  {
+   "name": "0x7d1.desc: new 0x21c602b",
+   "ok": true,
+   "detail": "0x21c602b"
+  },
+  {
+   "name": "0x7d2.title: old 0x2008789 verified",
+   "ok": true,
+   "detail": "0x2008789"
+  },
+  {
+   "name": "0x7d2.title: new 0x21c602c",
+   "ok": true,
+   "detail": "0x21c602c"
+  },
+  {
+   "name": "0x7d2.desc: old 0x200878a verified",
+   "ok": true,
+   "detail": "0x200878a"
+  },
+  {
+   "name": "0x7d2.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d3.title: old 0x200878f verified",
+   "ok": true,
+   "detail": "0x200878f"
+  },
+  {
+   "name": "0x7d3.title: new 0x21c602e",
+   "ok": true,
+   "detail": "0x21c602e"
+  },
+  {
+   "name": "0x7d3.desc: old 0x2008790 verified",
+   "ok": true,
+   "detail": "0x2008790"
+  },
+  {
+   "name": "0x7d3.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d1.opt0.title(关): old 0x200a024 verified",
+   "ok": true,
+   "detail": "0x200a024"
+  },
+  {
+   "name": "0x7d1.opt0.title(关): new 0x21c600e",
+   "ok": true,
+   "detail": "0x21c600e"
+  },
+  {
+   "name": "0x7d1.opt0.desc: old 0x200877f verified",
+   "ok": true,
+   "detail": "0x200877f"
+  },
+  {
+   "name": "0x7d1.opt0.desc: new 0x21c602b",
+   "ok": true,
+   "detail": "0x21c602b"
+  },
+  {
+   "name": "0x7d1.opt0.value=1(关): old 0x0 verified",
+   "ok": true,
+   "detail": "0x0"
+  },
+  {
+   "name": "0x7d1.opt0.value=1(关): new 0x1",
+   "ok": true,
+   "detail": "0x1"
+  },
+  {
+   "name": "0x7d1.opt1.title(开): old 0x200a00f verified",
+   "ok": true,
+   "detail": "0x200a00f"
+  },
+  {
+   "name": "0x7d1.opt1.title(开): new 0x21c600f",
+   "ok": true,
+   "detail": "0x21c600f"
+  },
+  {
+   "name": "0x7d1.opt1.desc: old 0x200877e verified",
+   "ok": true,
+   "detail": "0x200877e"
+  },
+  {
+   "name": "0x7d1.opt1.desc: new 0x21c602b",
+   "ok": true,
+   "detail": "0x21c602b"
+  },
+  {
+   "name": "0x7d1.opt1.value=0(开): old 0x1 verified",
+   "ok": true,
+   "detail": "0x1"
+  },
+  {
+   "name": "0x7d1.opt1.value=0(开): new 0x0",
+   "ok": true,
+   "detail": "0x0"
+  },
+  {
+   "name": "0x7d2.opt0.title: old 0x2008785 verified",
+   "ok": true,
+   "detail": "0x2008785"
+  },
+  {
+   "name": "0x7d2.opt0.title: new 0x21c6030",
+   "ok": true,
+   "detail": "0x21c6030"
+  },
+  {
+   "name": "0x7d2.opt0.desc: old 0x200877c verified",
+   "ok": true,
+   "detail": "0x200877c"
+  },
+  {
+   "name": "0x7d2.opt0.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d2.opt1.title: old 0x2008784 verified",
+   "ok": true,
+   "detail": "0x2008784"
+  },
+  {
+   "name": "0x7d2.opt1.title: new 0x21c6031",
+   "ok": true,
+   "detail": "0x21c6031"
+  },
+  {
+   "name": "0x7d2.opt1.desc: old 0x200877b verified",
+   "ok": true,
+   "detail": "0x200877b"
+  },
+  {
+   "name": "0x7d2.opt1.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d2.opt2.title: old 0x2008783 verified",
+   "ok": true,
+   "detail": "0x2008783"
+  },
+  {
+   "name": "0x7d2.opt2.title: new 0x21c6032",
+   "ok": true,
+   "detail": "0x21c6032"
+  },
+  {
+   "name": "0x7d2.opt2.desc: old 0x200877a verified",
+   "ok": true,
+   "detail": "0x200877a"
+  },
+  {
+   "name": "0x7d2.opt2.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d2.opt3.title: old 0x2008782 verified",
+   "ok": true,
+   "detail": "0x2008782"
+  },
+  {
+   "name": "0x7d2.opt3.title: new 0x21c6033",
+   "ok": true,
+   "detail": "0x21c6033"
+  },
+  {
+   "name": "0x7d2.opt3.desc: old 0x2008779 verified",
+   "ok": true,
+   "detail": "0x2008779"
+  },
+  {
+   "name": "0x7d2.opt3.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d2.opt4.title: old 0x2008786 verified",
+   "ok": true,
+   "detail": "0x2008786"
+  },
+  {
+   "name": "0x7d2.opt4.title: new 0x21c6034",
+   "ok": true,
+   "detail": "0x21c6034"
+  },
+  {
+   "name": "0x7d2.opt4.desc: old 0x200877d verified",
+   "ok": true,
+   "detail": "0x200877d"
+  },
+  {
+   "name": "0x7d2.opt4.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d2.opt5.title: old 0x2008787 verified",
+   "ok": true,
+   "detail": "0x2008787"
+  },
+  {
+   "name": "0x7d2.opt5.title: new 0x21c6035",
+   "ok": true,
+   "detail": "0x21c6035"
+  },
+  {
+   "name": "0x7d2.opt5.desc: old 0x2008780 verified",
+   "ok": true,
+   "detail": "0x2008780"
+  },
+  {
+   "name": "0x7d2.opt5.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d2.opt6.title: old 0x2008788 verified",
+   "ok": true,
+   "detail": "0x2008788"
+  },
+  {
+   "name": "0x7d2.opt6.title: new 0x21c6036",
+   "ok": true,
+   "detail": "0x21c6036"
+  },
+  {
+   "name": "0x7d2.opt6.desc: old 0x2008781 verified",
+   "ok": true,
+   "detail": "0x2008781"
+  },
+  {
+   "name": "0x7d2.opt6.desc: new 0x21c602d",
+   "ok": true,
+   "detail": "0x21c602d"
+  },
+  {
+   "name": "0x7d3.count: old 0x10 verified",
+   "ok": true,
+   "detail": "0x10"
+  },
+  {
+   "name": "0x7d3.count: new 0xf",
+   "ok": true,
+   "detail": "0xf"
+  },
+  {
+   "name": "0x7d3.opt0.title: old 0x200a567 verified",
+   "ok": true,
+   "detail": "0x200a567"
+  },
+  {
+   "name": "0x7d3.opt0.title: new 0x21c6037",
+   "ok": true,
+   "detail": "0x21c6037"
+  },
+  {
+   "name": "0x7d3.opt0.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt0.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt0.value=14-i: old 0x0 verified",
+   "ok": true,
+   "detail": "0x0"
+  },
+  {
+   "name": "0x7d3.opt0.value=14-i: new 0xe",
+   "ok": true,
+   "detail": "0xe"
+  },
+  {
+   "name": "0x7d3.opt1.title: old 0x200a566 verified",
+   "ok": true,
+   "detail": "0x200a566"
+  },
+  {
+   "name": "0x7d3.opt1.title: new 0x21c6038",
+   "ok": true,
+   "detail": "0x21c6038"
+  },
+  {
+   "name": "0x7d3.opt1.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt1.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt1.value=14-i: old 0x1 verified",
+   "ok": true,
+   "detail": "0x1"
+  },
+  {
+   "name": "0x7d3.opt1.value=14-i: new 0xd",
+   "ok": true,
+   "detail": "0xd"
+  },
+  {
+   "name": "0x7d3.opt2.title: old 0x200a565 verified",
+   "ok": true,
+   "detail": "0x200a565"
+  },
+  {
+   "name": "0x7d3.opt2.title: new 0x21c6039",
+   "ok": true,
+   "detail": "0x21c6039"
+  },
+  {
+   "name": "0x7d3.opt2.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt2.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt2.value=14-i: old 0x2 verified",
+   "ok": true,
+   "detail": "0x2"
+  },
+  {
+   "name": "0x7d3.opt2.value=14-i: new 0xc",
+   "ok": true,
+   "detail": "0xc"
+  },
+  {
+   "name": "0x7d3.opt3.title: old 0x200a564 verified",
+   "ok": true,
+   "detail": "0x200a564"
+  },
+  {
+   "name": "0x7d3.opt3.title: new 0x21c603a",
+   "ok": true,
+   "detail": "0x21c603a"
+  },
+  {
+   "name": "0x7d3.opt3.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt3.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt3.value=14-i: old 0x3 verified",
+   "ok": true,
+   "detail": "0x3"
+  },
+  {
+   "name": "0x7d3.opt3.value=14-i: new 0xb",
+   "ok": true,
+   "detail": "0xb"
+  },
+  {
+   "name": "0x7d3.opt4.title: old 0x200a563 verified",
+   "ok": true,
+   "detail": "0x200a563"
+  },
+  {
+   "name": "0x7d3.opt4.title: new 0x21c603b",
+   "ok": true,
+   "detail": "0x21c603b"
+  },
+  {
+   "name": "0x7d3.opt4.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt4.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt4.value=14-i: old 0x4 verified",
+   "ok": true,
+   "detail": "0x4"
+  },
+  {
+   "name": "0x7d3.opt4.value=14-i: new 0xa",
+   "ok": true,
+   "detail": "0xa"
+  },
+  {
+   "name": "0x7d3.opt5.title: old 0x200a562 verified",
+   "ok": true,
+   "detail": "0x200a562"
+  },
+  {
+   "name": "0x7d3.opt5.title: new 0x21c603c",
+   "ok": true,
+   "detail": "0x21c603c"
+  },
+  {
+   "name": "0x7d3.opt5.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt5.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt5.value=14-i: old 0x5 verified",
+   "ok": true,
+   "detail": "0x5"
+  },
+  {
+   "name": "0x7d3.opt5.value=14-i: new 0x9",
+   "ok": true,
+   "detail": "0x9"
+  },
+  {
+   "name": "0x7d3.opt6.title: old 0x200a569 verified",
+   "ok": true,
+   "detail": "0x200a569"
+  },
+  {
+   "name": "0x7d3.opt6.title: new 0x21c603d",
+   "ok": true,
+   "detail": "0x21c603d"
+  },
+  {
+   "name": "0x7d3.opt6.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt6.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt6.value=14-i: old 0x6 verified",
+   "ok": true,
+   "detail": "0x6"
+  },
+  {
+   "name": "0x7d3.opt6.value=14-i: new 0x8",
+   "ok": true,
+   "detail": "0x8"
+  },
+  {
+   "name": "0x7d3.opt7.title: old 0x200a568 verified",
+   "ok": true,
+   "detail": "0x200a568"
+  },
+  {
+   "name": "0x7d3.opt7.title: new 0x21c603e",
+   "ok": true,
+   "detail": "0x21c603e"
+  },
+  {
+   "name": "0x7d3.opt7.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt7.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt7.value=14-i: old 0x7 verified",
+   "ok": true,
+   "detail": "0x7"
+  },
+  {
+   "name": "0x7d3.opt7.value=14-i: new 0x7",
+   "ok": true,
+   "detail": "0x7"
+  },
+  {
+   "name": "0x7d3.opt8.title: old 0x200a072 verified",
+   "ok": true,
+   "detail": "0x200a072"
+  },
+  {
+   "name": "0x7d3.opt8.title: new 0x21c603f",
+   "ok": true,
+   "detail": "0x21c603f"
+  },
+  {
+   "name": "0x7d3.opt8.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt8.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt8.value=14-i: old 0x8 verified",
+   "ok": true,
+   "detail": "0x8"
+  },
+  {
+   "name": "0x7d3.opt8.value=14-i: new 0x6",
+   "ok": true,
+   "detail": "0x6"
+  },
+  {
+   "name": "0x7d3.opt9.title: old 0x200a073 verified",
+   "ok": true,
+   "detail": "0x200a073"
+  },
+  {
+   "name": "0x7d3.opt9.title: new 0x21c6040",
+   "ok": true,
+   "detail": "0x21c6040"
+  },
+  {
+   "name": "0x7d3.opt9.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt9.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt9.value=14-i: old 0x9 verified",
+   "ok": true,
+   "detail": "0x9"
+  },
+  {
+   "name": "0x7d3.opt9.value=14-i: new 0x5",
+   "ok": true,
+   "detail": "0x5"
+  },
+  {
+   "name": "0x7d3.opt10.title: old 0x200a074 verified",
+   "ok": true,
+   "detail": "0x200a074"
+  },
+  {
+   "name": "0x7d3.opt10.title: new 0x21c6041",
+   "ok": true,
+   "detail": "0x21c6041"
+  },
+  {
+   "name": "0x7d3.opt10.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt10.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt10.value=14-i: old 0xa verified",
+   "ok": true,
+   "detail": "0xa"
+  },
+  {
+   "name": "0x7d3.opt10.value=14-i: new 0x4",
+   "ok": true,
+   "detail": "0x4"
+  },
+  {
+   "name": "0x7d3.opt11.title: old 0x200a075 verified",
+   "ok": true,
+   "detail": "0x200a075"
+  },
+  {
+   "name": "0x7d3.opt11.title: new 0x21c6042",
+   "ok": true,
+   "detail": "0x21c6042"
+  },
+  {
+   "name": "0x7d3.opt11.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt11.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt11.value=14-i: old 0xb verified",
+   "ok": true,
+   "detail": "0xb"
+  },
+  {
+   "name": "0x7d3.opt11.value=14-i: new 0x3",
+   "ok": true,
+   "detail": "0x3"
+  },
+  {
+   "name": "0x7d3.opt12.title: old 0x200a076 verified",
+   "ok": true,
+   "detail": "0x200a076"
+  },
+  {
+   "name": "0x7d3.opt12.title: new 0x21c6043",
+   "ok": true,
+   "detail": "0x21c6043"
+  },
+  {
+   "name": "0x7d3.opt12.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt12.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt12.value=14-i: old 0xc verified",
+   "ok": true,
+   "detail": "0xc"
+  },
+  {
+   "name": "0x7d3.opt12.value=14-i: new 0x2",
+   "ok": true,
+   "detail": "0x2"
+  },
+  {
+   "name": "0x7d3.opt13.title: old 0x200a077 verified",
+   "ok": true,
+   "detail": "0x200a077"
+  },
+  {
+   "name": "0x7d3.opt13.title: new 0x21c6044",
+   "ok": true,
+   "detail": "0x21c6044"
+  },
+  {
+   "name": "0x7d3.opt13.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt13.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt13.value=14-i: old 0xd verified",
+   "ok": true,
+   "detail": "0xd"
+  },
+  {
+   "name": "0x7d3.opt13.value=14-i: new 0x1",
+   "ok": true,
+   "detail": "0x1"
+  },
+  {
+   "name": "0x7d3.opt14.title: old 0x200a078 verified",
+   "ok": true,
+   "detail": "0x200a078"
+  },
+  {
+   "name": "0x7d3.opt14.title: new 0x21c6045",
+   "ok": true,
+   "detail": "0x21c6045"
+  },
+  {
+   "name": "0x7d3.opt14.desc: old 0xffffffff verified",
+   "ok": true,
+   "detail": "0xffffffff"
+  },
+  {
+   "name": "0x7d3.opt14.desc: new 0x21c602f",
+   "ok": true,
+   "detail": "0x21c602f"
+  },
+  {
+   "name": "0x7d3.opt14.value=14-i: old 0xe verified",
+   "ok": true,
+   "detail": "0xe"
+  },
+  {
+   "name": "0x7d3.opt14.value=14-i: new 0x0",
+   "ok": true,
+   "detail": "0x0"
+  },
+  {
+   "name": "0x7d1.opt0.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15.key unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15.key_dup unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15.attr unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15.visibility unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15.fn0x90 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15.fn0x98 unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt15 full record untouched in main15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1 optlist ptr unchanged",
+   "ok": true,
+   "detail": "0x5a2e258"
+  },
+  {
+   "name": "0x7d1 attr unchanged",
+   "ok": true,
+   "detail": "0x7d1"
+  },
+  {
+   "name": "0x7d1 getter unchanged",
+   "ok": true,
+   "detail": "0x1ba64d8"
+  },
+  {
+   "name": "0x7d1 setter unchanged",
+   "ok": true,
+   "detail": "0x1c11eec"
+  },
+  {
+   "name": "0x7d1 refresh unchanged",
+   "ok": true,
+   "detail": "0x1c2e970"
+  },
+  {
+   "name": "0x7d1 getter2 unchanged",
+   "ok": true,
+   "detail": "0x1ba6430"
+  },
+  {
+   "name": "0x7d1 visibility unchanged",
+   "ok": true,
+   "detail": "0x1bf21c0"
+  },
+  {
+   "name": "0x7d1 ui_type == 0x3f4",
+   "ok": true,
+   "detail": "0x3f4"
+  },
+  {
+   "name": "0x7d1 record magic/kind unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 optlist ptr unchanged",
+   "ok": true,
+   "detail": "0x59e9488"
+  },
+  {
+   "name": "0x7d2 attr unchanged",
+   "ok": true,
+   "detail": "0x7d2"
+  },
+  {
+   "name": "0x7d2 getter unchanged",
+   "ok": true,
+   "detail": "0x1ba63f8"
+  },
+  {
+   "name": "0x7d2 setter unchanged",
+   "ok": true,
+   "detail": "0x1c11fe0"
+  },
+  {
+   "name": "0x7d2 refresh unchanged",
+   "ok": true,
+   "detail": "0x0"
+  },
+  {
+   "name": "0x7d2 getter2 unchanged",
+   "ok": true,
+   "detail": "0x1ba6238"
+  },
+  {
+   "name": "0x7d2 visibility unchanged",
+   "ok": true,
+   "detail": "0x1bf21c0"
+  },
+  {
+   "name": "0x7d2 ui_type == 0x3f4",
+   "ok": true,
+   "detail": "0x3f4"
+  },
+  {
+   "name": "0x7d2 record magic/kind unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3 optlist ptr unchanged",
+   "ok": true,
+   "detail": "0x59f0c60"
+  },
+  {
+   "name": "0x7d3 attr unchanged",
+   "ok": true,
+   "detail": "0x7d3"
+  },
+  {
+   "name": "0x7d3 getter unchanged",
+   "ok": true,
+   "detail": "0x1ba6200"
+  },
+  {
+   "name": "0x7d3 setter unchanged",
+   "ok": true,
+   "detail": "0x1c120d4"
+  },
+  {
+   "name": "0x7d3 refresh unchanged",
+   "ok": true,
+   "detail": "0x0"
+  },
+  {
+   "name": "0x7d3 getter2 unchanged",
+   "ok": true,
+   "detail": "0x1ba5e48"
+  },
+  {
+   "name": "0x7d3 visibility unchanged",
+   "ok": true,
+   "detail": "0x1bf21c0"
+  },
+  {
+   "name": "0x7d3 ui_type == 0x3f4",
+   "ok": true,
+   "detail": "0x3f4"
+  },
+  {
+   "name": "0x7d3 record magic/kind unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1 order 关(1) -> 开(0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1 default stored 1 shows 关",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 0 -> title 0x21c6030",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 1 -> title 0x21c6031",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 2 -> title 0x21c6032",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 3 -> title 0x21c6033",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 4 -> title 0x21c6034",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 5 -> title 0x21c6035",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2 value 6 -> title 0x21c6036",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3 raw order 14..0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3 display order 1..15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3 index7 = 标准 (0), raw 7, display 8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3 index0 = 偏绿 G+6, raw 14, display 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3 index14 = 偏品 M+6, raw 0, display 15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "main15: no option value 15 (old stored raw 15 has no match)",
+   "ok": true,
+   "detail": "[14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]"
+  },
+  {
+   "name": "main15: count == 15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "_f 0x21c600e in v4 uxc labels = '关'",
+   "ok": true,
+   "detail": "关"
+  },
+  {
+   "name": "_f 0x21c600f in v4 uxc labels = '开'",
+   "ok": true,
+   "detail": "开"
+  },
+  {
+   "name": "_f 0x21c602a in v4 uxc labels = '屏幕校色'",
+   "ok": true,
+   "detail": "屏幕校色"
+  },
+  {
+   "name": "_f 0x21c602b in v4 uxc labels = '开启后实时调整后背LCD色温与色调。关闭时恢复原厂直通。'",
+   "ok": true,
+   "detail": "开启后实时调整后背LCD色温与色调。关闭时恢复原厂直通。"
+  },
+  {
+   "name": "_f 0x21c602c in v4 uxc labels = '屏幕色温'",
+   "ok": true,
+   "detail": "屏幕色温"
+  },
+  {
+   "name": "_f 0x21c602d in v4 uxc labels = '沿冷暖轴实时调节后背LCD色温（暖 A4..A1 / 标准 / 冷 B1..B2）。'",
+   "ok": true,
+   "detail": "沿冷暖轴实时调节后背LCD色温（暖 A4..A1 / 标准 / 冷 B1..B2）。"
+  },
+  {
+   "name": "_f 0x21c602e in v4 uxc labels = '屏幕色调'",
+   "ok": true,
+   "detail": "屏幕色调"
+  },
+  {
+   "name": "_f 0x21c602f in v4 uxc labels = '沿绿品轴实时调节后背LCD色调（偏绿 G+6..G+0.5 / 标准 / 偏品 M+0.5..M+6）。'",
+   "ok": true,
+   "detail": "沿绿品轴实时调节后背LCD色调（偏绿 G+6..G+0.5 / 标准 / 偏品 M+0.5..M+6）。"
+  },
+  {
+   "name": "_f 0x21c6030 in v4 uxc labels = '暖 +4 (A4)'",
+   "ok": true,
+   "detail": "暖 +4 (A4)"
+  },
+  {
+   "name": "_f 0x21c6031 in v4 uxc labels = '暖 +3 (A3)'",
+   "ok": true,
+   "detail": "暖 +3 (A3)"
+  },
+  {
+   "name": "_f 0x21c6032 in v4 uxc labels = '暖 +2 (A2)'",
+   "ok": true,
+   "detail": "暖 +2 (A2)"
+  },
+  {
+   "name": "_f 0x21c6033 in v4 uxc labels = '暖 +1 (A1)'",
+   "ok": true,
+   "detail": "暖 +1 (A1)"
+  },
+  {
+   "name": "_f 0x21c6034 in v4 uxc labels = '标准 (0)'",
+   "ok": true,
+   "detail": "标准 (0)"
+  },
+  {
+   "name": "_f 0x21c6035 in v4 uxc labels = '冷 -1 (B1)'",
+   "ok": true,
+   "detail": "冷 -1 (B1)"
+  },
+  {
+   "name": "_f 0x21c6036 in v4 uxc labels = '冷 -2 (B2)'",
+   "ok": true,
+   "detail": "冷 -2 (B2)"
+  },
+  {
+   "name": "_f 0x21c6037 in v4 uxc labels = '偏绿 G+6'",
+   "ok": true,
+   "detail": "偏绿 G+6"
+  },
+  {
+   "name": "_f 0x21c6038 in v4 uxc labels = '偏绿 G+5'",
+   "ok": true,
+   "detail": "偏绿 G+5"
+  },
+  {
+   "name": "_f 0x21c6039 in v4 uxc labels = '偏绿 G+4'",
+   "ok": true,
+   "detail": "偏绿 G+4"
+  },
+  {
+   "name": "_f 0x21c603a in v4 uxc labels = '偏绿 G+3'",
+   "ok": true,
+   "detail": "偏绿 G+3"
+  },
+  {
+   "name": "_f 0x21c603b in v4 uxc labels = '偏绿 G+2'",
+   "ok": true,
+   "detail": "偏绿 G+2"
+  },
+  {
+   "name": "_f 0x21c603c in v4 uxc labels = '偏绿 G+1'",
+   "ok": true,
+   "detail": "偏绿 G+1"
+  },
+  {
+   "name": "_f 0x21c603d in v4 uxc labels = '偏绿 G+0.5'",
+   "ok": true,
+   "detail": "偏绿 G+0.5"
+  },
+  {
+   "name": "_f 0x21c603e in v4 uxc labels = '标准 (0)'",
+   "ok": true,
+   "detail": "标准 (0)"
+  },
+  {
+   "name": "_f 0x21c603f in v4 uxc labels = '偏品 M+0.5'",
+   "ok": true,
+   "detail": "偏品 M+0.5"
+  },
+  {
+   "name": "_f 0x21c6040 in v4 uxc labels = '偏品 M+1'",
+   "ok": true,
+   "detail": "偏品 M+1"
+  },
+  {
+   "name": "_f 0x21c6041 in v4 uxc labels = '偏品 M+2'",
+   "ok": true,
+   "detail": "偏品 M+2"
+  },
+  {
+   "name": "_f 0x21c6042 in v4 uxc labels = '偏品 M+3'",
+   "ok": true,
+   "detail": "偏品 M+3"
+  },
+  {
+   "name": "_f 0x21c6043 in v4 uxc labels = '偏品 M+4'",
+   "ok": true,
+   "detail": "偏品 M+4"
+  },
+  {
+   "name": "_f 0x21c6044 in v4 uxc labels = '偏品 M+5'",
+   "ok": true,
+   "detail": "偏品 M+5"
+  },
+  {
+   "name": "_f 0x21c6045 in v4 uxc labels = '偏品 M+6'",
+   "ok": true,
+   "detail": "偏品 M+6"
+  },
+  {
+   "name": "_f 0x21c6046 in v4 uxc labels = '原厂直通'",
+   "ok": true,
+   "detail": "原厂直通"
+  },
+  {
+   "name": "all 31 target _f IDs have 0 refs in R-prime",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "_f 0x21c600e refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c600f refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c602a refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c602b refs == 3",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "_f 0x21c602c refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c602d refs == 8",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "_f 0x21c602e refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c602f refs == 16",
+   "ok": true,
+   "detail": "16"
+  },
+  {
+   "name": "_f 0x21c6030 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6031 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6032 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6033 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6034 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6035 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6036 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6037 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6038 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6039 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c603a refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c603b refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c603c refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c603d refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c603e refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c603f refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6040 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6041 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6042 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6043 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6044 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6045 refs == 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "_f 0x21c6046 refs == 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "unused spare label 0x21c6046 in main15 has 0 refs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page 0x36 count 12",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "name": "page 0x36 entries[9..11] = 0x402/0x403/0x404 -> rows",
+   "ok": true,
+   "detail": "[(1026, 94655048, 0), (1027, 94573472, 0), (1028, 94618616, 0)]"
+  },
+  {
+   "name": "page 0x36 entries[0..8] unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page 0x36 page_id/title unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SR group count 2",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "SR children 0x405/0x406",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reloc count 973540",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reloc table (r_offset/r_info/addend) identical",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "R-prime 5 reloc r_offsets present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.title(关) field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt0.value=1(关) field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.title(开) field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1.opt1.value=0(开) field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt0.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt1.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt2.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt3.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt4.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt5.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d2.opt6.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.count field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt0.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt1.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt2.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt3.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt4.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt5.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt6.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt7.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt8.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt9.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt10.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt11.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt12.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt13.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.title field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.desc field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d3.opt14.value=14-i field is not a reloc target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0x7d1 optlist first-row referenced by exactly 2 relocs (row+0x58 + OPT registry)",
+   "ok": true,
+   "detail": "[('0x51d3150', 6456), ('0x5a452a0', 616944)]"
+  },
+  {
+   "name": "0x7d1 option keys -> option rows unchanged in OPT registry",
+   "ok": true,
+   "detail": "{'0xbfe': '0x5a2e258', '0xbff': '0x5a2e310'}"
+  },
+  {
+   "name": "0x7d2 optlist first-row referenced by exactly 2 relocs (row+0x58 + OPT registry)",
+   "ok": true,
+   "detail": "[('0x51d3170', 6458), ('0x5a313f8', 615930)]"
+  },
+  {
+   "name": "0x7d2 option keys -> option rows unchanged in OPT registry",
+   "ok": true,
+   "detail": "{'0xc00': '0x59e9488', '0xc01': '0x59e9540', '0xc02': '0x59e95f8', '0xc03': '0x59e96b0', '0xc04': '0x59e9768', '0xc05': '0x59e9820', '0xc06': '0x59e98d8'}"
+  },
+  {
+   "name": "0x7d3 optlist first-row referenced by exactly 2 relocs (row+0x58 + OPT registry)",
+   "ok": true,
+   "detail": "[('0x51d31e0', 6465), ('0x5a3c450', 616443)]"
+  },
+  {
+   "name": "0x7d3 option keys -> option rows unchanged in OPT registry",
+   "ok": true,
+   "detail": "{'0xc07': '0x59f0c60', '0xc08': '0x59f0d18', '0xc09': '0x59f0dd0', '0xc0a': '0x59f0e88', '0xc0b': '0x59f0f40', '0xc0c': '0x59f0ff8', '0xc0d': '0x59f10b0', '0xc0e': '0x59f1168', '0xc0f': '0x59f1220', '0xc10': '0x59f12d8', '0xc11': '0x59f1390', '0xc12': '0x59f1448', '0xc13': '0x59f1500', '0xc14': '0x59f15b8', '0xc15': '0x59f1670', '0xc16': '0x59f1728'}"
+  },
+  {
+   "name": "A registry 0x402/403/404 -> 3 rows",
+   "ok": true,
+   "detail": "{'0x402': '0x5a45248', '0x403': '0x5a313a0', '0x404': '0x5a3c3f8'}"
+  },
+  {
+   "name": "0x7d1 getter 0x1ba64d8 / setter 0x1c11eec unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "R-prime V3 clamp bytes at 0x1c11f00 still present in menu-only intermediate (V4-A restores stock separately)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "failed": []
+}

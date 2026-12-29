@@ -1,0 +1,8 @@
+V4-B `_f` UXC offline tests (task-109)
+
+[PASS] build_uxc_f.py --check :: exit 0, expected 'CHECK OK'
+[PASS] audit_uxc_f.py --no-write :: exit 0, expected 'SUMMARY: 67 PASS, 0 FAIL'
+[PASS] ext2_hints.py --check :: exit 0, expected 'CHECK OK'
+[PASS] audit_stage2_hints.py --no-write :: exit 0, expected 'SUMMARY: 30 PASS, 0 FAIL'
+
+ALL TESTS PASS (4/4)

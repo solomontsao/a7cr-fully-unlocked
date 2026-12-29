@@ -1,0 +1,19 @@
+== round7/v4/stage2 OFFLINE/MOCK end-to-end run ==
+driver: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/stage2_driver.py
+driver_sha256: 15eda93455bfe0a7b30185ef521d4979b83e56ac1e0f4010db86bb6e96704236
+manifest: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/stage2_manifest.json
+manifest_sha256: b79b2151ee5ccb926dc8a37ace920c33097a51c70e355f04f730acdce650a7cd
+worker_sha256: bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8
+camera: NONE (mock only; --test-mock-root; host_runner shim + cloned ext2)
+
+[install-flow] write: exit=0
+[install-flow] verify: exit=0
+[install-flow] rollback: exit=0
+[install-flow] rollback-verify: exit=0
+[install-flow] verdict=ROLLED_BACK final_state=stock exit_code=0 step_status={'write': 'PASS', 'wbi_drop': 'PASS', 'verify': 'PASS', 'rollback': 'PASS', 'rollback_wbi_drop': 'PASS', 'rollback_verify': 'PASS'}
+[install-flow] mock root after flow == stock: True ({'appfw': '10eee311fd25', 'uxc_en': '1474d39e6190', 'uxc_zh': '64530df894a1'})
+[zero-flow] write: exit=0
+[zero-flow] verify: exit=0
+[zero-flow] verdict=PASS final_state=stock_after_zero_change exit_code=0 step_status={'write': 'PASS', 'wbi_drop': 'PASS', 'verify': 'PASS', 'rollback': None, 'rollback_wbi_drop': None, 'rollback_verify': None}
+
+mock offline run: PASS

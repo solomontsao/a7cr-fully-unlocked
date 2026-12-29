@@ -1,0 +1,2 @@
+checks 158 total, 0 failed; candidate 26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+mapping first/mid/last: {'i': 0, 'zh': '偏绿 G+6', 'raw': 14, 'display': 1, 'tag': '0xB0|14'} {'i': 7, 'zh': '标准 (0)', 'raw': 7, 'display': 8, 'tag': '0xB0|7'} {'i': 14, 'zh': '偏品 M+6', 'raw': 0, 'display': 15, 'tag': '0xB0|0'}

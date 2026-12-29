@@ -1,0 +1,68 @@
+[PASS] I1     stock EN _f sha/size = 1474d39e… / 145,660 :: 1474d39e6190b2c1… 145660
+[PASS] I2     stock ZH _f sha/size = 64530df8… / 125,912 :: 64530df894a14221… 125912
+[PASS] I3     A7C2 combo ZH _f sha/size = 73a66777… / 127,572 :: 73a667778628b277… 127572
+[PASS] I4     A7C2 combo EN _f == stock EN _f (byte-identical) :: 1474d39e… 145,660 B
+[PASS] I5     EN resource: kind 8 / group 227 / count 3799 / base 0x1DC0 :: desc=0xed8ed7
+[PASS] I6     ZH resource: kind 8 / group 227 / count 3799 / base 0x1DC0 :: desc=0xed8ed7
+[PASS] I7-EN  EN: 2701 nonempty entries, final record ends at EOF, pad 0000 :: nonempty=2701 last_end=145660 size=145660
+[PASS] I7-ZH  ZH: 2701 nonempty entries, final record ends at EOF, pad 0000 :: nonempty=2701 last_end=125912 size=125912
+[PASS] I8-EN  EN: all 31 target slots empty (0xFFFF) :: occupied=[]
+[PASS] I8-ZH  ZH: all 31 target slots empty (0xFFFF) :: occupied=[]
+[PASS] I9     combo ZH: 52 new labels = 28 screen-color + 24 other; old 2701 texts unchanged :: nonempty=2753 new=52
+[PASS] I10    combo ZH new-ID set == 0x021C6001..18 ∪ 0x021C602A..45 :: 52 ids
+[PASS] I11    combo ZH contains all 30 required labels; spare 0x021C6046 absent :: missing=[] spare_ptr=0xffff
+[PASS] I12    combo ZH has the 22 excluded 'other' labels (not to be copied) :: excluded=22
+[PASS] C1     EN candidate sha/size = 81887923… / 146,472 B :: 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7 146472
+[PASS] C2     ZH candidate sha/size = 37e982c8… / 126,640 B :: 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4 126640
+[PASS] C3     EN candidate == independent rebuild from stock + lead EN texts :: sha 818879236d9388a5…
+[PASS] C4     ZH candidate == independent rebuild from stock + combo ZH texts (+spare) :: sha 37e982c881ae0550…
+[PASS] C5-EN  EN: header/resource fields unchanged :: desc=0xed8ed7 base=0x1dc0
+[PASS] C6-EN  EN: nonempty 2701 -> 2732 (+31); 1067 slots still 0xFFFF :: nonempty=2732 empty=1067
+[PASS] C7-EN  EN: new label set == the 31 expected IDs only :: new=31 ids
+[PASS] C8-EN  EN: all 2701 stock entries decode to identical text :: unchanged=2701 mismatches=[]
+[PASS] C9-EN  EN: stock entries keep identical pointer/offset/len :: mismatches=[]
+[PASS] C10-EN EN: combo's 22 excluded 'other' labels remain empty :: non-empty=[]
+[PASS] C11-EN EN: index table unchanged outside the 31 target entries :: first_bad=-
+[PASS] C12-EN EN: all pre-EOF bytes identical outside target index entries :: first_bad=-
+[PASS] C13-EN EN: exactly 3 diff windows: edit@44(4) + edit@100(58) + append@145660 :: runs=[('edit', 44, 4, 4), ('edit', 100, 58, 58), ('append', 145660, 0, 812)]
+[PASS] C14-EN EN: 31 appended records are sequential from stock EOF (ascending ID, base-aligned) :: tail_start=145660 tail_end=146472
+[PASS] C5-ZH  ZH: header/resource fields unchanged :: desc=0xed8ed7 base=0x1dc0
+[PASS] C6-ZH  ZH: nonempty 2701 -> 2732 (+31); 1067 slots still 0xFFFF :: nonempty=2732 empty=1067
+[PASS] C7-ZH  ZH: new label set == the 31 expected IDs only :: new=31 ids
+[PASS] C8-ZH  ZH: all 2701 stock entries decode to identical text :: unchanged=2701 mismatches=[]
+[PASS] C9-ZH  ZH: stock entries keep identical pointer/offset/len :: mismatches=[]
+[PASS] C10-ZH ZH: combo's 22 excluded 'other' labels remain empty :: non-empty=[]
+[PASS] C11-ZH ZH: index table unchanged outside the 31 target entries :: first_bad=-
+[PASS] C12-ZH ZH: all pre-EOF bytes identical outside target index entries :: first_bad=-
+[PASS] C13-ZH ZH: exactly 3 diff windows: edit@44(4) + edit@100(58) + append@125912 :: runs=[('edit', 44, 4, 4), ('edit', 100, 58, 58), ('append', 125912, 0, 728)]
+[PASS] C14-ZH ZH: 31 appended records are sequential from stock EOF (ascending ID, base-aligned) :: tail_start=125912 tail_end=126640
+[PASS] Z1     ZH: 30/30 required labels: UTF-8 text + full record bytes == combo :: record bytes equal 30/30
+[PASS] Z2     ZH: contiguous 28-record screen-color block (692 B) == combo SC block :: cand@125928 len 692 sha 248ac86b936f1ef4… == combo@126880
+[PASS] Z3     ZH: 0x021C600E/0F records equal combo's 关/开 records :: Off/On record bytes identical
+[PASS] Z4     ZH: spare 0x021C6046 not from combo; text = lead-spec 原厂直通 :: '原厂直通'
+[PASS] E1     EN: 31/31 labels exactly equal lead-specified wording (0 differences) :: diffs=[]
+[PASS] E2     EN: no leading/trailing/double spaces; all nonempty :: bad=[]
+[PASS] E3     EN: all 31 strings are pure ASCII (UTF-8 length == char length) :: non-ascii=[]
+[PASS] E4     EN: new labels contain no CJK characters :: bad=[]
+[PASS] V1     Independent verifier: EN candidate clean (0 violations) :: violations=[]
+[PASS] V2     Independent verifier: ZH candidate clean (0 violations) :: violations=[]
+[PASS] N1     Mutation detected: flip_tail_byte :: verify_candidate reported violations
+[PASS] N2     Mutation detected: alter_old_entry :: verify_candidate reported violations
+[PASS] N3     Mutation detected: extra_excluded_combo_label :: verify_candidate reported violations
+[PASS] N4     Mutation detected: alter_zh_char :: verify_candidate reported violations
+[PASS] N5     Mutation detected: clear_non_target_index :: verify_candidate reported violations
+[PASS] N6     Mutation detected: truncate_candidate :: verify_candidate reported violations
+[PASS] N7     Negative controls: 6/6 mutations detected :: 6/6
+[PASS] L1     labels.json schema/task/counts: 31 = 30 required + 1 spare :: labels=31
+[PASS] L2     labels.json IDs: 31 unique, sorted, == expected set; by_id maps correctly :: 0x021C600E .. 0x021C6046
+[PASS] L3     labels.json required flags: 30 required + spare 0x021C6046 only :: spare=0x021C6046
+[PASS] L4     labels.json EN/ZH fields equal decoded candidates + spec/combo (31/31) :: bad=[]
+[PASS] L5     labels.json sources: 30 zh=a7c2-combo, 1 spare zh=lead; all en=lead-spec :: bad=[]
+[PASS] L6     labels.json per-label record metadata (pointer/offset/len/sha) == candidates (31×2) :: bad=[]
+[PASS] L7     labels.json candidate summaries (sha/size/stats/windows/records) match recomputation :: bad=[]
+[PASS] L8     labels.json combo section: 52 new (28 SC + 24 other), 22 excluded, 2 reused :: excluded 22 = 0x021C6001..0D + 0x021C6010..18
+[PASS] L9     labels.json verification block matches independent recomputation :: all claims reproduced
+[PASS] S1     stage2_hints.json targets: inodes/block counts/i_blocks/candidate sha+size :: bad=[]
+[PASS] S2     stage2_hints.json: window counts/bytes/request size match candidates :: EN 1112 B, ZH 1028 B; dump f421588d…
+[PASS] S3     stage2_hints.json: func_j do_not_write references present and stock :: func_j EN 83866 / ZH 83647 stay stock
+SUMMARY: 67 PASS, 0 FAIL, 0 SKIP (EN 818879236d9388a5… / ZH 37e982c881ae0550…; negatives 6/6)

@@ -4,51 +4,46 @@ PASS  header 128 / entry 16 / result 256 / max windows 64
 PASS  result struct is 256 B
 PASS  cmd16 cap 65517
 PASS  3 target ids 0/1/2
-PASS  manifest schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_manifest.json
-PASS  manifest worker sha == WORKER_SHA  :: 8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415
-PASS  manifest plan studio211/install builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
-PASS  manifest plan studio211/rollback builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
-PASS  manifest plan studio211/zero-change builds  :: {'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}
-PASS  manifest plan golden201/install builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
-PASS  manifest plan golden201/rollback builds  :: {'appfw': 862, 'uxc_en': 1140, 'uxc_zh': 1140}
-PASS  manifest plan golden201/zero-change builds  :: {'appfw': 862, 'uxc_en': 252, 'uxc_zh': 252}
+PASS  V4 appFw candidate pin 26ca5183… (R′ f7a1f651… + S-A + menu)
+PASS  V4 appFw window pin: 64 coalesced windows / 697 B (105 raw runs / 527 B)
+PASS  studio211-only ABI: no golden201/studio211 appFw candidate keys
+PASS  V4 _f UXC pins (EN 81887923… 146,472 / ZH 37e982c8… 126,640)
+PASS  manifest schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/stage2_manifest.json
+PASS  manifest worker sha == WORKER_SHA  :: bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8
+PASS  manifest variants == ['studio211'] only (golden201 unsupported)  :: ['studio211']
+PASS  manifest default_variant == studio211  :: studio211
+PASS  manifest plan studio211/install builds  :: {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}
+PASS  manifest plan studio211/rollback builds  :: {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}
+PASS  manifest plan studio211/zero-change builds  :: {'appfw': 2546, 'uxc_en': 284, 'uxc_zh': 284}
+PASS  golden201 variant rejected (unsupported)  :: unknown_variant
 PASS  studio211/appfw install windows valid
 PASS  studio211/appfw rollback windows valid
 PASS  studio211/appfw zero-change windows valid
 PASS  studio211/appfw rollback == reverse(install)
 PASS  studio211/appfw zero-change after == before (stock bytes)
-PASS  studio211/appfw install 14 windows / 255 B  :: (14, 255)
+PASS  studio211/appfw install 64 windows / 697 B  :: (64, 697)
+PASS  studio211/appfw window geometry == pinned V4 64 coalesced windows  :: 64 windows
+PASS  studio211/appfw install after_sha == 26ca5183…
+PASS  studio211/appfw zero-change 64 windows / 697 B identity / changed 0 / flags 1
 PASS  studio211/uxc_en install windows valid
 PASS  studio211/uxc_en rollback windows valid
 PASS  studio211/uxc_en zero-change windows valid
 PASS  studio211/uxc_en rollback == reverse(install)
 PASS  studio211/uxc_en zero-change after == before (stock bytes)
 PASS  studio211/uxc_en append window present
+PASS  studio211/uxc_en 3 windows: 2 edits 62 B + append 812 B  :: (3, 62, 812)
+PASS  studio211/uxc_en zero-change 2 windows / 62 B  :: (2, 62)
 PASS  studio211/uxc_zh install windows valid
 PASS  studio211/uxc_zh rollback windows valid
 PASS  studio211/uxc_zh zero-change windows valid
 PASS  studio211/uxc_zh rollback == reverse(install)
 PASS  studio211/uxc_zh zero-change after == before (stock bytes)
 PASS  studio211/uxc_zh append window present
-PASS  golden201/appfw install windows valid
-PASS  golden201/appfw rollback windows valid
-PASS  golden201/appfw zero-change windows valid
-PASS  golden201/appfw rollback == reverse(install)
-PASS  golden201/appfw zero-change after == before (stock bytes)
-PASS  golden201/appfw install 14 windows / 255 B  :: (14, 255)
-PASS  golden201/uxc_en install windows valid
-PASS  golden201/uxc_en rollback windows valid
-PASS  golden201/uxc_en zero-change windows valid
-PASS  golden201/uxc_en rollback == reverse(install)
-PASS  golden201/uxc_en zero-change after == before (stock bytes)
-PASS  golden201/uxc_en append window present
-PASS  golden201/uxc_zh install windows valid
-PASS  golden201/uxc_zh rollback windows valid
-PASS  golden201/uxc_zh zero-change windows valid
-PASS  golden201/uxc_zh rollback == reverse(install)
-PASS  golden201/uxc_zh zero-change after == before (stock bytes)
-PASS  golden201/uxc_zh append window present
-PASS  build_request -> parse_request round-trip  :: (3, 46, 918)
+PASS  studio211/uxc_zh 3 windows: 2 edits 62 B + append 728 B  :: (3, 62, 728)
+PASS  studio211/uxc_zh zero-change 2 windows / 62 B  :: (2, 62)
+PASS  appFw V4 build_request -> parse_request (64 windows / 697 B / 2,546 B)  :: (2546, 64, 697, 697)
+PASS  appFw V4 zero-change request (64 identity windows / flags 1 / 2,546 B)  :: (2546, 64, 1)
+PASS  V4 _f UXC EN build_request -> parse_request round-trip (3/62/874/146472)  :: (3, 62, 874)
 PASS  parse_request rejects bad magic
 PASS  parse_request rejects bad target
 PASS  parse_request rejects bad mode
@@ -95,7 +90,7 @@ PASS  default probe worker path
 PASS  wbi worker path exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round3/g1/wbi.so
 PASS  dump worker path exists  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/live/worker/a7cr-partdump.so
 
-selftest: 96/96 PASS
+selftest: 91/91 PASS
 RESULT: PASS
 
 [exit=0]

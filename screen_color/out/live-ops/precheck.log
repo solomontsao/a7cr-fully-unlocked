@@ -1,0 +1,123 @@
+== V4 precheck 2026-12-29 17:52:39 CST ==
+user=root euid=0
+
+-- USB (expect ILCE-7CR / 054c:0e86; 054c:0336 may accompany) --
+        ILCE-7CR:
+          Product ID: 0x0e86
+          Serial Number: D1327034D646
+
+-- fresh out dirs (must be absent) --
+fresh: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+fresh: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+
+-- CP rollback-verify (old V3 rollback out; READ-ONLY; expect stock 7ae3e710…) --
+[cponly] PASS euid_root: euid=0
+[cponly] PASS rollback_evidence_pass: cponly-rollback.json status=PASS
+[cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
+[cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
+[cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=out_dir:cponly-windows.json windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
+[cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
+[cponly] PASS dump_worker_elf: magic=b'\x7fELF' e_machine=183
+[cponly] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[cponly] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[cponly] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[cponly] PASS mount: cmd2 mount returned
+[cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[cponly] readback: enumerate -> /dev/cnflasha8 -> FAT extract /cpapp-b.bin (expect stock 7ae3e710…)
+[cponly] PASS readback_cnflasha8_enumerated: /dev/cnflasha8 size=67108864 enum_seconds=0.07
+[g0] nflasha8 读 /dev/cnflasha8 @0x0 +8388608 B (1.58s, 5.1 MiB/s)
+[g0] nflasha8 读 /dev/cnflasha8 @0x800000 +8388608 B (1.57s, 5.1 MiB/s)
+[g0] nflasha8 读 /dev/cnflasha8 @0x1000000 +8388608 B (1.47s, 5.4 MiB/s)
+[cponly] PASS readback_cpapp_sha256: sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 expected_stock=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
+[cponly] PASS readback_windows_equal_expected: 10 windows / 1241 B; mismatches=0
+[cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
+[cponly] PASS umount: cmd2 umount returned
+[cponly] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[cponly] verdict=ROLLED_BACK stop_reason=OK exit_code=0
+[cponly] candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] before_sha256=7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306 after_sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] windows=10 bytes=1241 writes=10 readback_windows_ok=10
+CP_ROLLBACK_VERIFY_EXIT=0
+
+-- AP V3 rollback-verify (old V3 rollback out; READ-ONLY; expect stock appFw 10eee311… + func_j 9609ba79…/35f7f7ed…) --
+[s2] PASS euid_root: euid=0
+[s2] PASS expectation_valid: stock
+[s2] PASS write_evidence_pass: s2-write.json status=PASS
+[s2] PASS rollback_evidence_pass: s2-rollback.json status=PASS
+[s2] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
+[s2] PASS dump_worker_elf: magic=b'\x7fELF' e_machine=183
+[s2] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[s2] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[s2] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[s2] PASS mount: cmd2 mount returned
+[s2] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[s2] readback: enumerate -> /dev/cnflasha15 -> ext2 extract ['appfw', 'uxc_en', 'uxc_zh'] (expect stock)
+[s2] PASS readback_cnflasha15_enumerated: /dev/cnflasha15 size=807403520 enum_seconds=0.05
+[g0] nflasha15 读 /dev/cnflasha15 @0x0 +8388608 B (1.58s, 5.1 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2A000000 +8388608 B (1.56s, 5.1 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2B000000 +8388608 B (1.48s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2B800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2C800000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2D800000 +8388608 B (1.58s, 5.1 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x800000 +8388608 B (1.55s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x1800000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x1000000 +8388608 B (1.54s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2000000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2800000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x3000000 +8388608 B (1.56s, 5.1 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x3800000 +8388608 B (1.59s, 5.0 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x4000000 +8388608 B (1.53s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x4800000 +8388608 B (1.61s, 5.0 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x5000000 +8388608 B (1.63s, 4.9 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x5800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x6000000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x6800000 +8388608 B (1.51s, 5.3 MiB/s)
+[s2] PASS readback_appfw_sha256: sha256=10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a expected=10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a
+[s2] PASS readback_appfw_size: size=99960744 expected=99960744
+[s2] PASS readback_appfw_windows: 14 windows / 255 B; mismatches=0
+[s2] PASS readback_appfw_inode: inode=171602 expected=171602
+[g0] nflasha15 读 /dev/cnflasha15 @0x15000000 +8388608 B (1.48s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x19800000 +8388608 B (1.53s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xD800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xE000000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xF000000 +8388608 B (1.54s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xF800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x10800000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x14800000 +8388608 B (1.54s, 5.2 MiB/s)
+[s2] PASS readback_uxc_en_sha256: sha256=9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec expected=9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec
+[s2] PASS readback_uxc_en_size: size=158100 expected=158100
+[s2] PASS readback_uxc_en_windows: 2 windows / 46 B; mismatches=0
+[s2] PASS readback_uxc_en_inode: inode=83866 expected=83866
+[s2] PASS readback_uxc_zh_sha256: sha256=35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2 expected=35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2
+[s2] PASS readback_uxc_zh_size: size=138300 expected=138300
+[s2] PASS readback_uxc_zh_windows: 2 windows / 46 B; mismatches=0
+[s2] PASS readback_uxc_zh_inode: inode=83647 expected=83647
+[s2] PASS cleanup_camera_temp: cmd18 cleanup: 11/11 ok
+[s2] PASS umount: cmd2 umount returned
+[s2] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[s2] verdict=ROLLED_BACK stop_reason=OK exit_code=0
+[s2] plan=install variant=studio211 targets=['appfw', 'uxc_en', 'uxc_zh'] final_state=stock
+[s2]   appfw: expected_after=262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c write_after=262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c
+[s2]   uxc_en: expected_after=fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d write_after=fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d
+[s2]   uxc_zh: expected_after=39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f write_after=39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f
+[s2]   remount[write/appfw]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[write/uxc_en]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[write/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[rollback/appfw]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[rollback/uxc_en]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[rollback/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+AP_ROLLBACK_VERIFY_EXIT=0

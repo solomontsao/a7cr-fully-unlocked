@@ -1,0 +1,340 @@
+[03-ap-write] ===== start 2026-12-29 18:01:28 CST  user=root  euid=0 =====
+[03-ap-write] sha-ok stage2_driver.py 15eda93455bfe0a7…
+[03-ap-write] sha-ok stage2_manifest.json b79b2151ee5ccb92…
+[03-ap-write] sha-ok AP appFw candidate 26ca51834dea961c…
+[03-ap-write] sha-ok AP _f EN candidate 818879236d9388a5…
+[03-ap-write] sha-ok AP _f ZH candidate 37e982c881ae0550…
+[03-ap-write] CP verify PASS (precondition met)
+[03-ap-write] fresh out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+[03-ap-write] --- offline check (read-only) ---
+PASS  manifest readable + schema  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/stage2_manifest.json
+PASS  manifest variants == ['studio211'] only (golden201 unsupported)  :: ['studio211']
+PASS  no golden201 window JSONs staged  :: none
+PASS  manifest appfw stock/candidate pins == ABI pins  :: 26ca51834dea…
+PASS  manifest uxc_en stock/candidate pins == ABI pins  :: 818879236d93…
+PASS  manifest uxc_zh stock/candidate pins == ABI pins  :: 37e982c881ae…
+PASS  worker file sha == manifest worker.sha256  :: bc9a6ccb96bfc507… vs bc9a6ccb96bfc507…
+PASS  worker file == audited WORKER_SHA  :: bc9a6ccb96bfc507…
+PASS  worker size < cmd16 payload cap  :: 17048
+PASS  probe worker file sha == PROBE_WORKER_SHA  :: 92b5a6c4089bbe74…
+PASS  probe worker size < cmd16 payload cap  :: 9560
+PASS  plan install valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 4686 B
+PASS  install request sizes == V4 pin {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}  :: {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}
+PASS  install/appfw request 2546 B <= cmd16 data cap  :: 2546 B
+PASS  install/appfw flags == 0
+PASS  install/appfw after > before only for UXC  :: 99960744->99960744
+PASS  install/appfw after_sha == ABI candidate pin  :: 26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+PASS  install/appfw 64 windows / 697 B / size unchanged 99,960,744  :: (64, 697, 99960744, 99960744)
+PASS  install/appfw window geometry == V4 coalesced pin (105 raw runs/527 B -> 64 windows/697 B)  :: 64 windows, 697 B
+PASS  install/uxc_en request 1112 B <= cmd16 data cap  :: 1112 B
+PASS  install/uxc_en flags == 0
+PASS  install/uxc_en after > before only for UXC  :: 145660->146472
+PASS  install/uxc_en after_sha == ABI candidate pin  :: 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+PASS  install/uxc_en 3 windows: 2 edits 62 B + append 812 B @ stock EOF  :: (3, 62, 812)
+PASS  install/uxc_zh request 1028 B <= cmd16 data cap  :: 1028 B
+PASS  install/uxc_zh flags == 0
+PASS  install/uxc_zh after > before only for UXC  :: 125912->126640
+PASS  install/uxc_zh after_sha == ABI candidate pin  :: 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+PASS  install/uxc_zh 3 windows: 2 edits 62 B + append 728 B @ stock EOF  :: (3, 62, 728)
+PASS  plan rollback valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 4686 B
+PASS  rollback request sizes == V4 pin {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}  :: {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}
+PASS  rollback/appfw request 2546 B <= cmd16 data cap  :: 2546 B
+PASS  rollback/appfw size shrink mirrors install  :: 99960744
+PASS  rollback/appfw 64 windows / 697 B (reverse of install)  :: (64, 697)
+PASS  rollback/uxc_en request 1112 B <= cmd16 data cap  :: 1112 B
+PASS  rollback/uxc_en size shrink mirrors install  :: 145660
+PASS  rollback/uxc_zh request 1028 B <= cmd16 data cap  :: 1028 B
+PASS  rollback/uxc_zh size shrink mirrors install  :: 125912
+PASS  rollback/appfw before == install after
+PASS  rollback/appfw after == install before
+PASS  rollback/uxc_en before == install after
+PASS  rollback/uxc_en after == install before
+PASS  rollback/uxc_zh before == install after
+PASS  rollback/uxc_zh after == install before
+PASS  plan zero-change valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])  :: requests total 3114 B
+PASS  zero-change request sizes == V4 pin {'appfw': 2546, 'uxc_en': 284, 'uxc_zh': 284}  :: {'appfw': 2546, 'uxc_en': 284, 'uxc_zh': 284}
+PASS  zero-change/appfw request 2546 B <= cmd16 data cap  :: 2546 B
+PASS  zero-change/appfw flags == ZERO_CHANGE  :: 1
+PASS  zero-change/appfw sha before == after  :: 10eee311fd25
+PASS  zero-change/appfw 64 windows / 697 B identity / changed 0 / flags 1  :: (64, 697, 0)
+PASS  zero-change/uxc_en request 284 B <= cmd16 data cap  :: 284 B
+PASS  zero-change/uxc_en flags == ZERO_CHANGE  :: 1
+PASS  zero-change/uxc_en sha before == after  :: 1474d39e6190
+PASS  zero-change/uxc_en 2 windows / 62 B identity  :: (2, 62)
+PASS  zero-change/uxc_zh request 284 B <= cmd16 data cap  :: 284 B
+PASS  zero-change/uxc_zh flags == ZERO_CHANGE  :: 1
+PASS  zero-change/uxc_zh sha before == after  :: 64530df894a1
+PASS  zero-change/uxc_zh 2 windows / 62 B identity  :: (2, 62)
+PASS  zero-change/appfw sha == stock
+PASS  zero-change/uxc_en sha == stock
+PASS  zero-change/uxc_zh sha == stock
+PASS  S2 writable set is exactly 4 /tmp/jiritsu paths  :: ['/tmp/jiritsu/a7cr.s2.request', '/tmp/jiritsu/a7cr.updater.request', '/tmp/jiritsu/a7cr.wbi.request', '/tmp/jiritsu/libJit.so']
+PASS  no /usr or /cp path in JIRITSU whitelist
+PASS  S2_ALLOWED_PATHS has 11 exact paths (10 stage2 + a7cr.s2.remount)  :: 11
+PASS  S2_REMOUNT allow-listed read-only (never a host cmd16 target)  :: /tmp/jiritsu/a7cr.s2.remount
+PASS  remount report ABI magic/size  :: (b'A7S2M001', 896)
+PASS  probe request ABI  :: 16
+
+[s2] check: 67/67 PASS
+[03-ap-write] >>> run: ap write --plan install --wbi-drop
+[s2] PASS euid_root: euid=0
+[s2] PASS plan_valid: variant=studio211 direction=install targets=['appfw', 'uxc_en', 'uxc_zh'] requests=4686 B
+[s2]   plan appfw: before=10eee311fd25… after=26ca51834dea… windows=64 (697->697 B) request=2546 B
+[s2]   plan uxc_en: before=1474d39e6190… after=818879236d93… windows=3 (62->874 B) request=1112 B
+[s2]   plan uxc_zh: before=64530df894a1… after=37e982c881ae… windows=3 (62->790 B) request=1028 B
+[s2] PASS a7apwrite_worker_sha256: a7apwrite.so 17048 B sha256=bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8 expected=bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8
+[s2] PASS a7apwrite_worker_elf: magic=b'\x7fELF' e_machine=183
+[s2] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
+[s2] PASS dump_worker_elf: magic=b'\x7fELF' e_machine=183
+[s2] PASS wbi_worker_sha256: wbi.so 4664 B sha256=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4 expected=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4
+[s2] PASS wbi_worker_elf: magic=b'\x7fELF' e_machine=183
+[s2] PASS request_appfw_built: 2546 B sha256=cc37e95dc26c9f2b… windows=64
+[s2] PASS request_uxc_en_built: 1112 B sha256=b59cd0564abc43b4… windows=3
+[s2] PASS request_uxc_zh_built: 1028 B sha256=7ce33937f7385906… windows=3
+[s2] PASS host_free_space: free=696368 MiB at /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+[s2] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[s2] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[s2] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[s2] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
+[s2] PASS mount: cmd2 mount returned
+[s2] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[s2] write: target appfw — stage request (2546 B) + upload worker
+[s2] PASS appfw_request_staged_readback: cmd16 /tmp/jiritsu/a7cr.s2.request 2546 B -> cmd17 sha256=cc37e95dc26c9f2ba1f0dc345c2b069b2cb31192d4ba2e95a97ac41805343e59
+[s2] PASS appfw_remount_report_parses: len=896 status=0 (OK)
+[s2] PASS appfw_remount_kind_matches: kind=1 expected=1
+[s2] PASS appfw_remount_target_matches: target_id=0 expected=0
+[s2] PASS appfw_remount_mode_matches: mode=1 expected=1
+[s2] PASS appfw_remount_status_ok: status=0 (OK) rw_errno=0 ro_errno=0
+[s2] PASS appfw_remount_usr_found: usr_found=1 mounts_bytes=2642 read_errno=0
+[s2] PASS appfw_remount_rw_attempted: 1
+[s2] PASS appfw_remount_rw_errno_zero: 0
+[s2] PASS appfw_remount_rw_verified: 1
+[s2] PASS appfw_remount_ro_attempted: 1
+[s2] PASS appfw_remount_ro_errno_zero: 0
+[s2] PASS appfw_remount_ro_verified: 1
+[s2] PASS appfw_remount_before_line_ro: /dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS appfw_remount_after_rw_line_rw: /dev/nflasha15 /usr ext2 rw,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS appfw_remount_after_ro_line_ro: /dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS appfw_remount_euid_root: euid=0 pid=518
+[s2] PASS appfw_remount_write_no_open_probe: 0/0
+[s2] PASS appfw_remount_initial_ro_was_ro: initial_ro=1 (1 = /usr was ro before; 0 = already rw)
+[s2] PASS appfw_result_status_ok: status=0 (OK) errno=0 phase=DONE rollback_status=0
+[s2] PASS appfw_result_status_ok: status=0 (OK) errno=0
+[s2] PASS appfw_result_phase_done: phase=10 (DONE)
+[s2] PASS appfw_result_mode_write: 1
+[s2] PASS appfw_result_target_matches: target_id=0 expected=0
+[s2] PASS appfw_result_window_count: 64 vs 64
+[s2] PASS appfw_result_window_before_bytes: 697 vs 697
+[s2] PASS appfw_result_window_after_bytes: 697 vs 697
+[s2] PASS appfw_result_writes: 64 vs 64
+[s2] PASS appfw_result_readback_windows_ok: 64 vs 64
+[s2] PASS appfw_result_readback_bytes: 697 vs 697
+[s2] PASS appfw_result_rollback_status_zero: 0
+[s2] PASS appfw_result_before_sha: 10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a
+[s2] PASS appfw_result_after_sha: 26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+[s2] PASS appfw_result_expected_shas: 
+[s2] PASS appfw_result_zero_change_flag: 0 vs 0
+[s2] PASS appfw_result_euid_root: 0
+[s2] PASS appfw_result_file_size_after_matches: 99960744 vs 99960744
+[s2] PASS appfw_result_request_bytes: 2546 vs 2546
+[s2] PASS appfw_result_worker_cleanup: worker self-unlink ok
+[s2] write: appfw result OK — writes=64 readback=64 after=26ca51834dea…
+[s2] write: target uxc_en — stage request (1112 B) + upload worker
+[s2] PASS uxc_en_request_staged_readback: cmd16 /tmp/jiritsu/a7cr.s2.request 1112 B -> cmd17 sha256=b59cd0564abc43b4f7d049298cbab05ab34899c3fb5997f09ed5e3f30c21e4fe
+[s2] PASS uxc_en_remount_report_parses: len=896 status=0 (OK)
+[s2] PASS uxc_en_remount_kind_matches: kind=1 expected=1
+[s2] PASS uxc_en_remount_target_matches: target_id=1 expected=1
+[s2] PASS uxc_en_remount_mode_matches: mode=1 expected=1
+[s2] PASS uxc_en_remount_status_ok: status=0 (OK) rw_errno=0 ro_errno=0
+[s2] PASS uxc_en_remount_usr_found: usr_found=1 mounts_bytes=2642 read_errno=0
+[s2] PASS uxc_en_remount_rw_attempted: 1
+[s2] PASS uxc_en_remount_rw_errno_zero: 0
+[s2] PASS uxc_en_remount_rw_verified: 1
+[s2] PASS uxc_en_remount_ro_attempted: 1
+[s2] PASS uxc_en_remount_ro_errno_zero: 0
+[s2] PASS uxc_en_remount_ro_verified: 1
+[s2] PASS uxc_en_remount_before_line_ro: /dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS uxc_en_remount_after_rw_line_rw: /dev/nflasha15 /usr ext2 rw,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS uxc_en_remount_after_ro_line_ro: /dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS uxc_en_remount_euid_root: euid=0 pid=518
+[s2] PASS uxc_en_remount_write_no_open_probe: 0/0
+[s2] PASS uxc_en_remount_initial_ro_was_ro: initial_ro=1 (1 = /usr was ro before; 0 = already rw)
+[s2] PASS uxc_en_result_status_ok: status=0 (OK) errno=0 phase=DONE rollback_status=0
+[s2] PASS uxc_en_result_status_ok: status=0 (OK) errno=0
+[s2] PASS uxc_en_result_phase_done: phase=10 (DONE)
+[s2] PASS uxc_en_result_mode_write: 1
+[s2] PASS uxc_en_result_target_matches: target_id=1 expected=1
+[s2] PASS uxc_en_result_window_count: 3 vs 3
+[s2] PASS uxc_en_result_window_before_bytes: 62 vs 62
+[s2] PASS uxc_en_result_window_after_bytes: 874 vs 874
+[s2] PASS uxc_en_result_writes: 3 vs 3
+[s2] PASS uxc_en_result_readback_windows_ok: 3 vs 3
+[s2] PASS uxc_en_result_readback_bytes: 874 vs 874
+[s2] PASS uxc_en_result_rollback_status_zero: 0
+[s2] PASS uxc_en_result_before_sha: 1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd
+[s2] PASS uxc_en_result_after_sha: 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+[s2] PASS uxc_en_result_expected_shas: 
+[s2] PASS uxc_en_result_zero_change_flag: 0 vs 0
+[s2] PASS uxc_en_result_euid_root: 0
+[s2] PASS uxc_en_result_file_size_after_matches: 146472 vs 146472
+[s2] PASS uxc_en_result_request_bytes: 1112 vs 1112
+[s2] PASS uxc_en_result_worker_cleanup: worker self-unlink ok
+[s2] write: uxc_en result OK — writes=3 readback=3 after=818879236d93…
+[s2] write: target uxc_zh — stage request (1028 B) + upload worker
+[s2] PASS uxc_zh_request_staged_readback: cmd16 /tmp/jiritsu/a7cr.s2.request 1028 B -> cmd17 sha256=7ce33937f73859062ad34b680c21d0e527e7550b10272c8b70b4ecf2028b8836
+[s2] PASS uxc_zh_remount_report_parses: len=896 status=0 (OK)
+[s2] PASS uxc_zh_remount_kind_matches: kind=1 expected=1
+[s2] PASS uxc_zh_remount_target_matches: target_id=2 expected=2
+[s2] PASS uxc_zh_remount_mode_matches: mode=1 expected=1
+[s2] PASS uxc_zh_remount_status_ok: status=0 (OK) rw_errno=0 ro_errno=0
+[s2] PASS uxc_zh_remount_usr_found: usr_found=1 mounts_bytes=2642 read_errno=0
+[s2] PASS uxc_zh_remount_rw_attempted: 1
+[s2] PASS uxc_zh_remount_rw_errno_zero: 0
+[s2] PASS uxc_zh_remount_rw_verified: 1
+[s2] PASS uxc_zh_remount_ro_attempted: 1
+[s2] PASS uxc_zh_remount_ro_errno_zero: 0
+[s2] PASS uxc_zh_remount_ro_verified: 1
+[s2] PASS uxc_zh_remount_before_line_ro: /dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS uxc_zh_remount_after_rw_line_rw: /dev/nflasha15 /usr ext2 rw,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS uxc_zh_remount_after_ro_line_ro: /dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+[s2] PASS uxc_zh_remount_euid_root: euid=0 pid=518
+[s2] PASS uxc_zh_remount_write_no_open_probe: 0/0
+[s2] PASS uxc_zh_remount_initial_ro_was_ro: initial_ro=1 (1 = /usr was ro before; 0 = already rw)
+[s2] PASS uxc_zh_result_status_ok: status=0 (OK) errno=0 phase=DONE rollback_status=0
+[s2] PASS uxc_zh_result_status_ok: status=0 (OK) errno=0
+[s2] PASS uxc_zh_result_phase_done: phase=10 (DONE)
+[s2] PASS uxc_zh_result_mode_write: 1
+[s2] PASS uxc_zh_result_target_matches: target_id=2 expected=2
+[s2] PASS uxc_zh_result_window_count: 3 vs 3
+[s2] PASS uxc_zh_result_window_before_bytes: 62 vs 62
+[s2] PASS uxc_zh_result_window_after_bytes: 790 vs 790
+[s2] PASS uxc_zh_result_writes: 3 vs 3
+[s2] PASS uxc_zh_result_readback_windows_ok: 3 vs 3
+[s2] PASS uxc_zh_result_readback_bytes: 790 vs 790
+[s2] PASS uxc_zh_result_rollback_status_zero: 0
+[s2] PASS uxc_zh_result_before_sha: 64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482
+[s2] PASS uxc_zh_result_after_sha: 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+[s2] PASS uxc_zh_result_expected_shas: 
+[s2] PASS uxc_zh_result_zero_change_flag: 0 vs 0
+[s2] PASS uxc_zh_result_euid_root: 0
+[s2] PASS uxc_zh_result_file_size_after_matches: 126640 vs 126640
+[s2] PASS uxc_zh_result_request_bytes: 1028 vs 1028
+[s2] PASS uxc_zh_result_worker_cleanup: worker self-unlink ok
+[s2] write: uxc_zh result OK — writes=3 readback=3 after=37e982c881ae…
+[s2] readback: enumerate -> /dev/cnflasha15 -> ext2 extract ['appfw', 'uxc_en', 'uxc_zh'] (expect candidate)
+[s2] PASS readback_cnflasha15_enumerated: /dev/cnflasha15 size=807403520 enum_seconds=0.04
+[g0] nflasha15 读 /dev/cnflasha15 @0x0 +8388608 B (1.44s, 5.6 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2A000000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2B000000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2B800000 +8388608 B (1.48s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2C800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2D800000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x800000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x1800000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x1000000 +8388608 B (1.52s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2000000 +8388608 B (1.52s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2800000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x3000000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x3800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x4000000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x4800000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x5000000 +8388608 B (1.55s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x5800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x6000000 +8388608 B (1.52s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x6800000 +8388608 B (1.50s, 5.3 MiB/s)
+[s2] PASS readback_appfw_sha256: sha256=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2 expected=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+[s2] PASS readback_appfw_size: size=99960744 expected=99960744
+[s2] PASS readback_appfw_windows: 64 windows / 697 B; mismatches=0
+[s2] PASS readback_appfw_inode: inode=171602 expected=171602
+[g0] nflasha15 读 /dev/cnflasha15 @0x15000000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x19800000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xD800000 +8388608 B (1.50s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xE000000 +8388608 B (1.52s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xF000000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xF800000 +8388608 B (1.53s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x10800000 +8388608 B (1.51s, 5.3 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x14800000 +8388608 B (1.51s, 5.3 MiB/s)
+[s2] PASS readback_uxc_en_sha256: sha256=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7 expected=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+[s2] PASS readback_uxc_en_size: size=146472 expected=146472
+[s2] PASS readback_uxc_en_windows: 3 windows / 874 B; mismatches=0
+[s2] PASS readback_uxc_en_inode: inode=83666 expected=83666
+[s2] PASS readback_uxc_zh_sha256: sha256=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4 expected=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+[s2] PASS readback_uxc_zh_size: size=126640 expected=126640
+[s2] PASS readback_uxc_zh_windows: 3 windows / 790 B; mismatches=0
+[s2] PASS readback_uxc_zh_inode: inode=83657 expected=83657
+[s2] PASS cleanup_camera_temp: cmd18 cleanup: 11/11 ok
+[s2] PASS umount: cmd2 umount returned
+[s2] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[s2] PASS euid_root: euid=0
+[s2] PASS wbi_worker_sha256: wbi.so 4664 B sha256=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4 expected=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4
+[s2] PASS wbi_worker_elf: magic=b'\x7fELF' e_machine=183
+[s2] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[s2] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[s2] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[s2] PASS mount: cmd2 mount returned
+[s2] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[s2] PASS wbi_request_staged_readback: cmd16 /tmp/jiritsu/a7cr.wbi.request 16 B (A7WBI001 mode=1)
+[s2] PASS wbi_magic_abi: magic=b'A7WBR001' version=1 mode=1
+[s2] PASS wbi_status: status=0 log_status=0
+[s2] PASS wbi_cleanup_euid_pid: cleanup=0 euid=0 pid=518
+[s2] PASS wbi_drop_write: drop_write=1 drop_close=0
+[s2] PASS wbi_mode_write: mode_write=1 mode_close=0
+[s2] PASS wbi_before_mode: b'2\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+[s2] PASS wbi_after_mode: b'0\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+[s2] PASS wbi_dev_unchanged: before_dev=b'*wbi4\n' after_dev=b'*wbi4\n'
+[s2] PASS wbi_fresh_drop_log: fresh_drop_log=1 log_status=0
+[s2] PASS wbi_reserved_zero: reserved=0
+[s2] PASS cleanup_camera_temp: cmd18 cleanup: 11/11 ok
+[s2] PASS umount: cmd2 umount returned
+[s2] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[s2] wbi-drop: PASS stop_reason=OK exit=0
+[s2] write step: PASS stop_reason=OK exit=0 out=/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+[s2] NEXT: cold boot (power off, battery out >=60 s, boot) then: stage2_driver.py verify --expect candidate --out <this dir>
+[03-ap-write] >>> ap write exit 0
+[03-ap-write] >>> summary:
+V4 live-ops status — 2026-12-29 18:02:57 
+CP out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+AP out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+==============================================================================
+CP V3 (cpapp 7e6b3763… -> 7ae3e710…)
+==============================================================================
+  write                PASS   sha=7e6b37639f009c44…
+  wbi_drop             PASS  
+  verify               PASS   sha=7e6b37639f009c44…
+  rollback               -   
+  rollback_wbi_drop      -   
+  rollback_verify        -   
+  >>> result.json verdict=PASS final_state=candidate
+      step_status={"write": "PASS", "wbi_drop": "PASS", "verify": "PASS", "rollback": null, "rollback_wbi_drop": null, "rollback_verify": null}
+  current /cp readback: 7e6b37639f009c44…  (candidate)
+==============================================================================
+AP V4 (appFw 26ca5183… + _f EN/ZH)
+==============================================================================
+  write                PASS  
+  wbi_drop             PASS  
+  verify                 -   
+  rollback               -   
+  rollback_wbi_drop      -   
+  rollback_verify        -   
+  >>> result.json verdict=INCOMPLETE final_state=None
+      step_status={"write": "PASS", "wbi_drop": "PASS", "verify": null, "rollback": null, "rollback_wbi_drop": null, "rollback_verify": null}
+  appFw   readback: 26ca51834dea961c…  (candidate)
+  _f EN   readback: 818879236d9388a5…  (candidate)
+  _f ZH   readback: 37e982c881ae0550…  (candidate)
+==============================================================================
+关键 sha 期望：
+  CP   stock 7ae3e7105cd6c641…  candidate 7e6b37639f009c44…
+  appFw stock 10eee311fd2561c8…  candidate 26ca51834dea961c…
+  _f EN stock 1474d39e6190b2c1…  candidate 818879236d9388a5…
+  _f ZH stock 64530df894a14221…  candidate 37e982c881ae0550…
+------------------------------------------------------------------------------
+NEXT: cold boot #2, then run 04-ap-verify.sh
+[03-ap-write] >>> NEXT: cold boot #2 (unplug USB -> power off -> battery out >=60 s -> reinsert -> boot -> USB MSC), then: sudo -E /bin/bash "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/out/live-ops/04-ap-verify.sh"

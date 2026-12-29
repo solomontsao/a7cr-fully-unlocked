@@ -65,8 +65,8 @@ SELF_PATH = "/tmp/jiritsu/libJit.so"
 PROC_MOUNTS = "/proc/mounts"
 USR_PATH = "/usr"
 APPFW_PATH = "/usr/lib/appFw.so"
-UXC_EN_PATH = "/usr/share/app/string_english_func_j.uxc"
-UXC_ZH_PATH = "/usr/share/app/string_simplifiedchinese_func_j.uxc"
+UXC_EN_PATH = "/usr/share/app/string_english_f.uxc"
+UXC_ZH_PATH = "/usr/share/app/string_simplifiedchinese_f.uxc"
 TARGET_PATHS = [APPFW_PATH, UXC_EN_PATH, UXC_ZH_PATH]
 
 COMMON_PATHS = {REQUEST_PATH, REMOUNT_PATH, SELF_PATH, PROC_MOUNTS, USR_PATH}

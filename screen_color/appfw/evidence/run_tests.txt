@@ -1,0 +1,23 @@
+== build_v4
+V4 candidate 26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2 size 99960744
+raw diff vs stock 105 runs 527 bytes; coalesced 64 windows 697 bytes; request 2546
+diff vs rprime 94 451
+== verify_v4
+checks 158 total, 0 failed; candidate 26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+mapping first/mid/last: {'i': 0, 'zh': '偏绿 G+6', 'raw': 14, 'display': 1, 'tag': '0xB0|14'} {'i': 7, 'zh': '标准 (0)', 'raw': 7, 'display': 8, 'tag': '0xB0|7'} {'i': 14, 'zh': '偏品 M+6', 'raw': 0, 'display': 15, 'tag': '0xB0|0'}
+== sa_logic
+----------------------------------------------------------------------
+Ran 26 tests in 3.698s
+
+OK
+== sa_unicorn
+----------------------------------------------------------------------
+Ran 19 tests in 0.390s
+
+OK
+== menu_verify
+checks 198 total, 0 failed
+intermediate sha eff318cb23b94d509a548b65c3d8723bec63725da9a4a0e03b244993cd139706 diff runs 71 bytes 193
+row1 order 关 1 / 开 0
+SHA256SUMS: 14 files, 14 OK, 0 failed
+run_tests: PASS

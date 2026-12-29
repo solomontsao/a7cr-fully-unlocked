@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""stage2_abi.py — round7 V3 stage2 AP writer: ABI constants + pure helpers.
+"""stage2_abi.py — round7 R′ stage2 AP writer: ABI constants + pure helpers.
 
 Shared by stage2_driver.py, derive_stage2.py and the offline tests.  No camera
 I/O, no root, no imports of work/live/orch here: this is the independent
 protocol definition that mirrors a7apwrite_logic.h byte for byte.
 
-round7/v3/stage2 rebuild: the two UXC candidate shas/sizes are the V3 UXC
-(EN fdee59ba… 158,972 B / ZH 39b84476… 139,172 B) from
-round7/v3/live/out/studio211/uxc/; appFw candidate is unchanged (262977cd…).
+round7/rprime/stage2 rebuild (R8-C, R′): ONLY Studio 2.11 / variant
+``studio211`` is supported (golden201 is intentionally absent — there is no
+R′ appFw candidate for it).  Pins:
+  * appFw candidate = V3 appFw (262977cd…) + Design R′ (38 B) =
+    f7a1f651… (31 windows / 293 B vs stock 10eee311…; size unchanged).
+  * UXC candidates = V3 UXC, byte-identical (EN fdee59ba… 158,972 B /
+    ZH 39b84476… 139,172 B); R′ makes no UXC text change.
+The R′ appFw candidate lives in round7/rprime/appfw/candidates/studio211/;
+the UXC candidates live in round7/rprime/uxc/candidates/; stage2 carries its
+own copies under candidates/ (sha-pinned below).
 
 Worker request  "A7S2W001": 128 B header + N*16 B window table + before blob +
                             after blob (see a7apwrite_logic.h).
@@ -15,9 +22,9 @@ Worker result   "A7S2R001": 256 B.
 
 Target whitelist (target_id -> runtime path -> nflasha15 ext2 in-partition path):
     0 appfw   /usr/lib/appFw.so                              /lib/appFw.so
-    1 uxc_en  /usr/share/app/string_english_func_j.uxc       /share/app/string_english_func_j.uxc
-    2 uxc_zh  /usr/share/app/string_simplifiedchinese_func_j.uxc
-                                                             /share/app/string_simplifiedchinese_func_j.uxc
+    1 uxc_en  /usr/share/app/string_english_f.uxc       /share/app/string_english_f.uxc
+    2 uxc_zh  /usr/share/app/string_simplifiedchinese_f.uxc
+                                                             /share/app/string_simplifiedchinese_f.uxc
 """
 from __future__ import annotations
 
@@ -170,51 +177,95 @@ TARGETS = {
         "i_blocks_sectors_expected_after": 196006,
         "stock_size": 99960744,
         "stock_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
-        "studio211_candidate_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
-        "golden201_candidate_sha256": "205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288",
+        # round7 V4 candidate = R' (f7a1f651…) + S-A true switch + _f menu labels/values:
+        # 105 raw diff runs / 527 B vs stock -> coalesced to 64 windows / 697 B.
+        # Only Studio 2.11; no golden201 V4.
+        "candidate_sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+        "candidate_size": 99960744,
+        "changed_bytes": 697,
+        "window_count_install": 64,
+        "window_count_rollback": 64,
+        "window_count_zero_change": 64,
     },
     "uxc_en": {
         "name": "uxc_en", "target_id": TARGET_UXC_EN,
-        "runtime_path": "/usr/share/app/string_english_func_j.uxc",
-        "partition_path": "/share/app/string_english_func_j.uxc",
-        "inode": 83866,
-        "stock_size": 158100,
-        "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
-        # round7 V3 output (work/screencolor-port/round7/v3/live/out/studio211/uxc/...)
-        "candidate_sha256": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
-        "candidate_size": 158972,
-        # ext2 (dump inode 83866; 1024 B blocks): 12 direct + 143 indirect data blocks.
-        # 158,100 B -> 155 blocks; 158,972 B -> 156 blocks => ftruncate() must
-        # ALLOCATE 1 new data block (free blocks in nflasha15: 59,908; inode
-        # group 41 has 6,144 free).  i_blocks 312 sectors = 155 data + 1 indirect.
-        "ext2_data_blocks": 155,
-        "ext2_data_blocks_after": 156,
+        "runtime_path": "/usr/share/app/string_english_f.uxc",
+        "partition_path": "/share/app/string_english_f.uxc",
+        "inode": 83666,
+        "stock_size": 145660,
+        "stock_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+        # V4 `_f` UXC candidate: +31 labels (30 required + 1 spare), no other edits
+        # (work/screencolor-port/round7/v4/uxc/candidates/uxc_f_en.uxc)
+        "candidate_sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+        "candidate_size": 146472,
+        # ext2 (dump inode 83666; 1024 B blocks): 12 direct + 131 indirect data blocks.
+        # 145,660 B -> 143 data blocks; 146,472 B -> 144 data blocks => ftruncate() must
+        # ALLOCATE 1 new data block. i_blocks 288 sectors = 143 data + 1 indirect.
+        "ext2_data_blocks": 143,
+        "ext2_data_blocks_after": 144,
         "ext2_needs_new_block": True,
-        "i_blocks_sectors": 312,
-        "i_blocks_sectors_expected_after": 314,
+        "i_blocks_sectors": 288,
+        "i_blocks_sectors_expected_after": 290,
     },
     "uxc_zh": {
         "name": "uxc_zh", "target_id": TARGET_UXC_ZH,
-        "runtime_path": "/usr/share/app/string_simplifiedchinese_func_j.uxc",
-        "partition_path": "/share/app/string_simplifiedchinese_func_j.uxc",
-        "inode": 83647,
-        "stock_size": 138300,
-        "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-        # round7 V3 output (work/screencolor-port/round7/v3/live/out/studio211/uxc/...)
-        "candidate_sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
-        "candidate_size": 139172,
-        # ext2 (dump inode 83647; 1024 B blocks): 12 direct + 124 indirect data blocks.
-        # 138,300 B -> 136 blocks; 139,172 B -> 136 blocks => NO new allocation needed.
-        # i_blocks 274 sectors = 136 data + 1 indirect.
-        "ext2_data_blocks": 136,
-        "ext2_data_blocks_after": 136,
-        "ext2_needs_new_block": False,
-        "i_blocks_sectors": 274,
-        "i_blocks_sectors_expected_after": 274,
+        "runtime_path": "/usr/share/app/string_simplifiedchinese_f.uxc",
+        "partition_path": "/share/app/string_simplifiedchinese_f.uxc",
+        "inode": 83657,
+        "stock_size": 125912,
+        "stock_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+        # V4 `_f` UXC candidate: +31 labels, no other edits
+        # (work/screencolor-port/round7/v4/uxc/candidates/uxc_f_zh.uxc)
+        "candidate_sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+        "candidate_size": 126640,
+        # ext2 (dump inode 83657; 1024 B blocks): 12 direct + 111 indirect data blocks.
+        # 125,912 B -> 123 data blocks; 126,640 B -> 124 data blocks => ftruncate() must
+        # ALLOCATE 1 new data block. i_blocks 248 sectors = 123 data + 1 indirect.
+        "ext2_data_blocks": 123,
+        "ext2_data_blocks_after": 124,
+        "ext2_needs_new_block": True,
+        "i_blocks_sectors": 248,
+        "i_blocks_sectors_expected_after": 250,
     },
 }
 
 TARGET_ORDER = ("appfw", "uxc_en", "uxc_zh")
+
+# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# V4 appFw window geometry (stock -> candidate), pinned for the re-pin.
+# V4 has 105 maximal diff runs (527 B) vs stock. Stage2 allows at most 64
+# windows, so runs are coalesced deterministically by repeatedly merging the
+# smallest gap (tie: lower index) until 64 windows remain; window bytes 697 B
+# (697 changed B; size unchanged).  The same 64 offsets are used for
+# install / rollback / zero-change.
+# ---------------------------------------------------------------------------
+APPFW_RPRIME_SHA256 = "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26"
+APPFW_RPRIME_SIZE = 99960744
+APPFW_V4_RAW_RUNS = 105
+APPFW_V4_RAW_BYTES = 527
+APPFW_V4_MAX_WINDOWS = 64
+APPFW_V4_EXPECTED_WINDOWS = (
+    (0xE34B80, 3), (0xE34B98, 3), (0xE34BB0, 3), (0xE34BC8, 1),
+    (0xE34BE0, 1), (0x17B07CC, 8), (0x17B07FC, 272), (0x1C11EE0, 8),
+    (0x1C11FD4, 8), (0x1C120C8, 8), (0x34C6628, 4), (0x51E3878, 1),
+    (0x51E3958, 12), (0x51E3970, 12), (0x51E3988, 12), (0x59D9490, 11),
+    (0x59D9548, 11), (0x59D9600, 11), (0x59D96B8, 11), (0x59D9770, 11),
+    (0x59D9828, 11), (0x59D98E0, 11), (0x59E0C68, 12), (0x59E0CC0, 1),
+    (0x59E0D20, 12), (0x59E0D78, 1), (0x59E0DD8, 12), (0x59E0E30, 1),
+    (0x59E0E90, 12), (0x59E0EE8, 1), (0x59E0F48, 12), (0x59E0FA0, 1),
+    (0x59E1000, 12), (0x59E1058, 1), (0x59E10B8, 12), (0x59E1110, 1),
+    (0x59E1170, 12), (0x59E1228, 12), (0x59E1280, 1), (0x59E12E0, 12),
+    (0x59E1338, 1), (0x59E1398, 12), (0x59E13F0, 1), (0x59E1450, 12),
+    (0x59E14A8, 1), (0x59E1508, 12), (0x59E1560, 1), (0x59E15C0, 12),
+    (0x59E1618, 1), (0x59E1678, 12), (0x59E16D0, 1), (0x5A1E260, 11),
+    (0x5A1E2B8, 1), (0x5A1E319, 10), (0x5A1E370, 1), (0x5A213A0, 3),
+    (0x5A213AC, 3), (0x5A2C3F8, 3), (0x5A2C404, 3), (0x5A2C44C, 1),
+    (0x5A35248, 3), (0x5A35254, 3), (0x5A4A128, 1), (0x5A4A138, 27),
+)
+APPFW_EXPECTED_WINDOWS = APPFW_V4_EXPECTED_WINDOWS  # legacy alias
+APPFW_V4_WINDOW_BYTES = 697
+APPFW_V4_CHANGED_BYTES = 697
 
 # partition-level facts (Studio 2.11 dump, 2026-12-17)
 NFLASHA15_SIZE = 807403520
@@ -906,3 +957,31 @@ def check_write_result(res: dict, *, request_bytes: int, target: str,
 
 
 __all__ = [n for n in dir() if not n.startswith("_")]
+
+
+# ---------------------------------------------------------------------------
+# V4 helper: coalesce sparse windows down to <= maxn windows (smallest gap first)
+# ---------------------------------------------------------------------------
+def coalesce_windows(windows: list[dict], stock: bytes, candidate: bytes,
+                     maxn: int = APPFW_V4_MAX_WINDOWS) -> list[dict]:
+    """Merge the smallest gaps of `windows` until at most `maxn` remain.
+
+    `windows` are dicts with offset/before/after (bytes) as returned by
+    derive_windows() on equal-size files.  Each merge extends the earlier window
+    through the next one, pulling the gap bytes from stock/candidate.  Tie-break:
+    lower window index.  Deterministic; requires stock/candidate same length.
+    """
+    wins = [dict(w) for w in windows]
+    if len(stock) != len(candidate):
+        raise ValueError("coalesce_windows requires equal-length stock/candidate")
+    while len(wins) > maxn:
+        gaps = []
+        for i in range(len(wins) - 1):
+            end = wins[i]["offset"] + len(wins[i]["before"])
+            gaps.append(wins[i + 1]["offset"] - end)
+        k = min(range(len(gaps)), key=lambda i: (gaps[i], i))
+        a, b = wins[k], wins[k + 1]
+        start = a["offset"]; end = b["offset"] + len(b["before"])
+        wins[k] = {"offset": start, "before": stock[start:end], "after": candidate[start:end]}
+        del wins[k + 1]
+    return wins

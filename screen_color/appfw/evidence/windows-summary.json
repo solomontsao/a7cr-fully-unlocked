@@ -1,0 +1,11 @@
+{
+ "raw_runs": 105,
+ "raw_bytes": 527,
+ "coalesced_windows": 64,
+ "before_bytes": 697,
+ "changed_bytes": 697,
+ "request_install": 2546,
+ "request_zero": 2546,
+ "max_window_len": 272,
+ "gaps_merged": 41
+}

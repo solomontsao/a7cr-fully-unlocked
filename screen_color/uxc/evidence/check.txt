@@ -1,0 +1,10 @@
+EN: candidates/uxc_f_en.uxc  146,472 B  sha256 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7  (stock 145,660 B; +812 B; windows 3 = 2 edits/62 B + append 812 B)
+ZH: candidates/uxc_f_zh.uxc  126,640 B  sha256 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4  (stock 125,912 B; +728 B; windows 3 = 2 edits/62 B + append 728 B)
+labels: 31 = 30 required + 1 spare; ZH combo-verbatim 30/30; EN lead-spec 31/31; combo other 22 excluded
+build checks: 15/15 PASS
+CHECK OK: 5 artifacts on disk match a fresh in-memory rebuild:
+  candidates/uxc_f_en.uxc: 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+  candidates/uxc_f_zh.uxc: 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+  evidence/build.json: 7cc7e115d1c586a51fa58a02735a292cdd60e8ecf6021239152fadd9ee3a6f21
+  evidence/inputs.json: a1fba6b295f5f2d340e20e688cfab08af789de4e272fbf10151cb6be859de1e9
+  labels.json: 9ae1935a00376e31b2a9972e2f232e53f6a0bdac1ba3fa0c94d73ea944982b71

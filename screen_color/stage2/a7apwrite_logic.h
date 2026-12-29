@@ -16,8 +16,8 @@
  * camera), two of which CHANGE LENGTH:
  *
  *   target 0: /usr/lib/appFw.so                               (99,960,744 B, size unchanged)
- *   target 1: /usr/share/app/string_english_func_j.uxc        (158,100 -> 158,980 B)
- *   target 2: /usr/share/app/string_simplifiedchinese_func_j.uxc
+ *   target 1: /usr/share/app/string_english_f.uxc        (V4: 145,660 -> 146,472 B)
+ *   target 2: /usr/share/app/string_simplifiedchinese_f.uxc (V4: 125,912 -> 126,640 B)
  *                                                             (138,300 -> 139,188 B)
  *
  * Request / result paths:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run_tests.py — one-shot offline test runner for round7/v3/stage2 (V3).
+"""run_tests.py — one-shot offline test runner for round7/v4/stage2 (V4 full combo port).
 
 No root, no camera, no /dev, no USB.  Runs:
   1. syntax check of driver / abi / mock / probe tests
@@ -7,11 +7,13 @@ No root, no camera, no /dev, no USB.  Runs:
   3. stage2_driver.py check                -> evidence/check.txt (+json)
   4. clang x86_64 host_test (C logic)      -> evidence/host_test.txt
   5. tests/test_worker_host.py             -> evidence/test_worker_host.txt
-     (a7apwrite.c host-shim incl. remount rw->ro, failure branches, reports)
+     (a7apwrite.c host-shim incl. remount rw->ro, V4 appFw 64/697, failure
+     branches, reports)
   6. tests/test_remount_probe_host.py      -> evidence/test_remount_probe_host.txt
      (a7remountprobe.c host-shim: all probe outcomes)
   7. tests/test_driver_mock.py             -> evidence/test_driver_mock.txt
-     (driver end-to-end mock camera incl. remount-probe, remount failures)
+     (driver end-to-end mock camera incl. V4 install/rollback, remount-probe,
+     remount failures)
   8. tools/verify_stage2_elf.py            -> evidence/verify_stage2_elf.json
      (independent ELF/syscall/path audit of BOTH workers)
   9. SHA256SUMS -c (if present)
@@ -117,7 +119,7 @@ def main() -> int:
 
     passed = sum(1 for _n, ok in results if ok)
     summary = "\n".join([
-        "== round7/v3/stage2 run_tests ==",
+        "== round7/v4/stage2 run_tests (V4, studio211 only) ==",
         *[f"{'PASS' if ok else 'FAIL'}  {name}" for name, ok in results],
         "",
         f"steps: {passed}/{len(results)} PASS",

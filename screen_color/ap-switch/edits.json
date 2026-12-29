@@ -1,0 +1,94 @@
+{
+  "schema": "a7cr-v4-sa-switch-edits/v1",
+  "description": "same edits as patches.json, relative to R-prime; offsets are file offsets (not VAs)",
+  "base_sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+  "result_sha256": "e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f",
+  "edits": [
+    {
+      "id": "restore_clamp_A",
+      "kind": "clamp_restore",
+      "offset": 29433600,
+      "offset_hex": "0x1c11f00",
+      "old_hex": "33008052",
+      "new_hex": "f303002a",
+      "old_len": 4,
+      "new_len": 4,
+      "region": "0x7d1 setter clamp (restore stock pass-through)"
+    },
+    {
+      "id": "restore_clamp_B",
+      "kind": "clamp_restore",
+      "offset": 39290984,
+      "offset_hex": "0x2578868",
+      "old_hex": "33008052",
+      "new_hex": "f303012a",
+      "old_len": 4,
+      "new_len": 4,
+      "region": "0x7d1 setter clamp (restore stock pass-through)"
+    },
+    {
+      "id": "restore_clamp_C",
+      "kind": "clamp_restore",
+      "offset": 45270512,
+      "offset_hex": "0x2b2c5f0",
+      "old_hex": "21008052",
+      "new_hex": "610240b9",
+      "old_len": 4,
+      "new_len": 4,
+      "region": "0x7d1 setter clamp (restore stock pass-through)"
+    },
+    {
+      "id": "hook_0x7d1_notify_tail",
+      "kind": "notify_hook",
+      "offset": 29433568,
+      "offset_hex": "0x1c11ee0",
+      "old_hex": "001040b9b4d42314",
+      "new_hex": "477aee171f2003d5",
+      "old_len": 8,
+      "new_len": 8,
+      "region": "0x7d1 notify tail (b AP_CAVE_VA; nop)"
+    },
+    {
+      "id": "helper_head",
+      "kind": "helper_replace_head",
+      "offset": 24840188,
+      "offset_hex": "0x17b07fc",
+      "old_hex": "091040b93f491f71600000543f4d1f7141010054fd7bbea9fd030091e91300b9000080d221008052020080d2788a3494e91340b9fd7bc2a8e003092a5f5a3514fd7bbea9fd030091f30b00f908e27494f30300aa6c233f94011480520800009478233f940116805205000094e00313aaf30b40f9fd7bc2a8c0035fd6fd7bbda9fd030091000c00120a00012aab018452eb2b00798b2c8052eb2f00794b018052eb3300792b009052eb3700792b008052eb730039ea770039ff7f02a9e0e880528050b272e153009142018052e38300918401805251d47494fd7bc3a8c0035fd6",
+      "new_hex": "091040b93f491f71a00000543f4d1f71600000543f451f7141010054fd7bbea9fd030091e91300b9000080d221008052020080d2768a3494e91340b9fd7bc2a8e003092a5d5a3514fd7bbea9fd030091f30b00f906e27494f30300aa55233f94e01b00b968233f94e21b40b95f0000714000005480008052011480520c00009470233f94e21b40b95f00007140000054e00180520116805205000094e00313aaf30b40f9fd7bc2a8c0035fd6fd7bbda9fd030091000c00120a00012aab018452eb2b00798b2c8052eb2f00794b018052eb3300792b009052eb3700792b008052",
+      "old_len": 224,
+      "new_len": 224,
+      "region": "dead speech body cave: first 224 B (V3 helper -> S-A helper)"
+    },
+    {
+      "id": "helper_tail_extension",
+      "kind": "helper_replace_tail",
+      "offset": 24840412,
+      "offset_hex": "0x17b08dc",
+      "old_hex": "1f7c00a9a04b40f9b80307a9a09b40b9a08300b9e00319aaf78c7494a0a30191c06a6038d6060091df0a00f160821b38",
+      "new_hex": "eb730039ea770039ff7f02a9e0e880528050b272e153009142018052e38300918401805245d47494fd7bc3a8c0035fd6",
+      "old_len": 48,
+      "new_len": 48,
+      "region": "dead speech body cave: +224..+272 (stock bytes -> S-A helper tail)"
+    },
+    {
+      "id": "sequence_site_retarget",
+      "kind": "sequence_site_bl",
+      "offset": 55338536,
+      "offset_hex": "0x34c6628",
+      "old_hex": "85a88b97",
+      "new_hex": "87a88b97",
+      "old_len": 4,
+      "new_len": 4,
+      "region": "sequence thread `bl AP_EVF_TEMP_SEND_FN` -> Entry 2"
+    }
+  ],
+  "apply_order": [
+    "restore_clamp_A",
+    "restore_clamp_B",
+    "restore_clamp_C",
+    "hook_0x7d1_notify_tail",
+    "helper_head",
+    "helper_tail_extension",
+    "sequence_site_retarget"
+  ]
+}

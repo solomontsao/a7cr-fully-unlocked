@@ -1,19 +1,19 @@
 {
   "schema": "a7cr-s2-manifest/v1",
-  "generated_utc": "2026-12-24T01:52:00+00:00",
-  "round": "round7/v3/stage2 (V3 UXC rebuild; appFw unchanged; /usr ro->rw->ro)",
-  "note": "Stage2 AP write plan for round7 V3 (appFw 262977cd… + V3 UXC EN fdee59ba… / ZH 39b84476…, variable-length). a7apwrite.so remounts /usr rw before the target open and back to ro after; a7remountprobe.so probes the capability without writing. Offline derived; no camera write performed by this script.",
+  "generated_utc": "2026-12-29T09:01:50+00:00",
+  "round": "round7/v4/stage2 (V4 full combo port: appFw R′+S-A+_f menu 64/697 + _f UXC EN/ZH; CP V3 unchanged; func_j untouched; /usr ro->rw->ro; studio211 only)",
+  "note": "Stage2 AP write plan for round7 V4 full A7C2-combo-feature port (appFw 26ca5183… = R′ f7a1f651… + S-A true switch + _f menu labels/values; 64 coalesced windows / 697 B; UXC = `_f` EN 81887923… / ZH 37e982c8…, +31 labels; func_j NOT written and must remain stock). Studio 2.11 / studio211 ONLY; golden201 unsupported and absent. a7apwrite.so remounts /usr rw before target open and back to ro after; a7remountprobe.so probes without writing. Offline derived; no camera write performed by this script.",
   "default_variant": "studio211",
   "worker": {
     "file": "a7apwrite.so",
-    "sha256": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415",
-    "size": 17056
+    "sha256": "bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8",
+    "size": 17048
   },
   "driver": {
     "file": "stage2_driver.py",
-    "sha256": "3251ede39dd63997b6397d2f0574e3fe2b3883aca67da07b5c9bb1e39f4a6f9f",
+    "sha256": "15eda93455bfe0a7b30185ef521d4979b83e56ac1e0f4010db86bb6e96704236",
     "abi": "stage2_abi.py",
-    "abi_sha256": "a85acee3044c167950ad72fd1fb5fb034904b90ae2366e8178ea53772c8cac97"
+    "abi_sha256": "1c9430938e490133c0af6700ff6e68d82652b08706451e4a263277eeaa847621"
   },
   "stock_partition": {
     "dump": "work/live/out/parts/nflasha15.bin",
@@ -43,12 +43,12 @@
           "inode": 171602,
           "stock_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
           "stock_size": 99960744,
-          "candidate_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+          "candidate_sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
           "candidate_size": 99960744,
-          "changed_bytes": 255,
-          "window_count_install": 14,
-          "window_count_rollback": 14,
-          "window_count_zero_change": 14,
+          "changed_bytes": 697,
+          "window_count_install": 64,
+          "window_count_rollback": 64,
+          "window_count_zero_change": 64,
           "windows": {
             "install": "windows/studio211-appfw-install.json",
             "rollback": "windows/studio211-appfw-rollback.json",
@@ -57,14 +57,14 @@
         },
         "uxc_en": {
           "target_id": 1,
-          "runtime_path": "/usr/share/app/string_english_func_j.uxc",
-          "partition_path": "/share/app/string_english_func_j.uxc",
-          "inode": 83866,
-          "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
-          "stock_size": 158100,
-          "candidate_sha256": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
-          "candidate_size": 158972,
-          "changed_bytes": 46,
+          "runtime_path": "/usr/share/app/string_english_f.uxc",
+          "partition_path": "/share/app/string_english_f.uxc",
+          "inode": 83666,
+          "stock_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+          "stock_size": 145660,
+          "candidate_sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+          "candidate_size": 146472,
+          "changed_bytes": 62,
           "window_count_install": 3,
           "window_count_rollback": 3,
           "window_count_zero_change": 2,
@@ -76,14 +76,14 @@
         },
         "uxc_zh": {
           "target_id": 2,
-          "runtime_path": "/usr/share/app/string_simplifiedchinese_func_j.uxc",
-          "partition_path": "/share/app/string_simplifiedchinese_func_j.uxc",
-          "inode": 83647,
-          "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-          "stock_size": 138300,
-          "candidate_sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
-          "candidate_size": 139172,
-          "changed_bytes": 46,
+          "runtime_path": "/usr/share/app/string_simplifiedchinese_f.uxc",
+          "partition_path": "/share/app/string_simplifiedchinese_f.uxc",
+          "inode": 83657,
+          "stock_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+          "stock_size": 125912,
+          "candidate_sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+          "candidate_size": 126640,
+          "changed_bytes": 62,
           "window_count_install": 3,
           "window_count_rollback": 3,
           "window_count_zero_change": 2,
@@ -91,68 +91,6 @@
             "install": "windows/studio211-uxc_zh-install.json",
             "rollback": "windows/studio211-uxc_zh-rollback.json",
             "zero-change": "windows/studio211-uxc_zh-zero-change.json"
-          }
-        }
-      }
-    },
-    "golden201": {
-      "label": "golden201",
-      "targets": {
-        "appfw": {
-          "target_id": 0,
-          "runtime_path": "/usr/lib/appFw.so",
-          "partition_path": "/lib/appFw.so",
-          "inode": 171602,
-          "stock_sha256": "6848096ac8c0c736dd084ee813215c2937c055908c36660cf274ba7249db608e",
-          "stock_size": 99960744,
-          "candidate_sha256": "205b129735a3c983482a83fbfa78a60ea2661e3593fa614f772fc0e745cd2288",
-          "candidate_size": 99960744,
-          "changed_bytes": 255,
-          "window_count_install": 14,
-          "window_count_rollback": 14,
-          "window_count_zero_change": 14,
-          "windows": {
-            "install": "windows/golden201-appfw-install.json",
-            "rollback": "windows/golden201-appfw-rollback.json",
-            "zero-change": "windows/golden201-appfw-zero-change.json"
-          }
-        },
-        "uxc_en": {
-          "target_id": 1,
-          "runtime_path": "/usr/share/app/string_english_func_j.uxc",
-          "partition_path": "/share/app/string_english_func_j.uxc",
-          "inode": 83866,
-          "stock_sha256": "9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec",
-          "stock_size": 158100,
-          "candidate_sha256": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
-          "candidate_size": 158972,
-          "changed_bytes": 46,
-          "window_count_install": 3,
-          "window_count_rollback": 3,
-          "window_count_zero_change": 2,
-          "windows": {
-            "install": "windows/golden201-uxc_en-install.json",
-            "rollback": "windows/golden201-uxc_en-rollback.json",
-            "zero-change": "windows/golden201-uxc_en-zero-change.json"
-          }
-        },
-        "uxc_zh": {
-          "target_id": 2,
-          "runtime_path": "/usr/share/app/string_simplifiedchinese_func_j.uxc",
-          "partition_path": "/share/app/string_simplifiedchinese_func_j.uxc",
-          "inode": 83647,
-          "stock_sha256": "35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2",
-          "stock_size": 138300,
-          "candidate_sha256": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f",
-          "candidate_size": 139172,
-          "changed_bytes": 46,
-          "window_count_install": 3,
-          "window_count_rollback": 3,
-          "window_count_zero_change": 2,
-          "windows": {
-            "install": "windows/golden201-uxc_zh-install.json",
-            "rollback": "windows/golden201-uxc_zh-rollback.json",
-            "zero-change": "windows/golden201-uxc_zh-zero-change.json"
           }
         }
       }
@@ -167,24 +105,20 @@
       "v3_uxc_sha256": {
         "string_english_func_j.uxc": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
         "string_simplifiedchinese_func_j.uxc": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f"
-      }
-    },
-    "golden201": {
-      "path": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/golden201/cpapp-menu.bin",
-      "size": 18085024,
-      "sha256": "d5c6cd4983b197dfca0acde83839089dca1c6a21984a09441bebfb8029d91a5a",
-      "candidate_manifest": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/golden201/candidate-manifest.json",
-      "v3_uxc_sha256": {
-        "string_english_func_j.uxc": "fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d",
-        "string_simplifiedchinese_func_j.uxc": "39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f"
-      }
+      },
+      "note": "CP is V3, unchanged by V4 (V4 writes AP only)"
     }
   },
   "notes": [
-    "values for variant studio211 are the ones to use on THIS camera (Studio 2.11; body SN D1327034D646)",
-    "appFw stock sha 10eee311…; candidate sha 262977cd… (unchanged from round1 live-ap). UXC candidate sha = round7 V3 (fdee59ba… / 39b84476…).",
-    "UXC changed sizes: EN 158,100 -> 158,972 (tail 872 B); ZH 138,300 -> 139,172 (tail 872 B).",
-    "ext2 block arithmetic (dump inodes, 1024 B blocks): EN maps 155 data blocks (12 direct + 143 indirect, i_blocks 312 = 155+1 indirect) and needs 156 for 158,972 B -> ftruncate() must ALLOCATE 1 new data block (nflasha15 has 59,908 free blocks; inode group 41 has 6,144 free; expect i_blocks 312 -> 314 after install). ZH maps 136 data blocks (12+124) and needs 136 for 139,172 B -> no new block (i_blocks 274 unchanged). appFw is size-unchanged (97,618 data blocks, i_blocks 196006). A read-only /usr or a full ext2 would make the EN ftruncate/pwrite fail -> the worker then reports PWRITE/TRUNCATE and rolls back."
+    "ONLY Studio 2.11 / variant studio211 is supported. golden201 has no V4 appFw candidate and is intentionally not in this manifest.",
+    "appFw stock sha 10eee311… -> V4 candidate sha 26ca5183… (= R′ f7a1f651… + S-A switch + menu _f labels/values). Size unchanged 99,960,744 B -> no new ext2 block.",
+    "appFw windows: 105 raw diff runs / 527 B vs stock, coalesced deterministically to 64 windows / 697 B (stage2 MAX_WINDOWS=64; smallest-gap merge, tie lower index). install/rollback/zero-change use the same 64 offsets.",
+    "UXC `_f` candidates (installed; replaces V3 func_j target set): EN 145,660 -> 146,472 B (sha 81887923…), +812 B tail, 2 edits/62 B; ZH 125,912 -> 126,640 B (sha 37e982c8…), +728 B tail, 2 edits/62 B. func_j files are NOT touched and remain stock (9609ba79… / 35f7f7ed…).",
+    "ext2 block arithmetic (dump inodes, 1024 B blocks): EN inode 83666 maps 143 data blocks (12 direct + 131 indirect, i_blocks 288 = 143+1 indirect) and needs 144 for 146,472 B -> ftruncate() must ALLOCATE 1 new data block (expect i_blocks 290). ZH inode 83657 maps 123 data blocks and needs 124 for 126,640 B -> ALLOCATE 1 new data block (expect i_blocks 250). appFw unchanged (97,618 data blocks, i_blocks 196006).",
+    "Request sizes: appFw install/rollback 2,546 B (128 + 64*16 + 697 + 697); zero-change 2,546 B (flags 1). UXC EN install 1,112 B (128 + 3*16 + 62 + 874) and ZH 1,028 B (128 + 3*16 + 62 + 790); zero-change EN/ZH 284 B (128 + 2*16 + 62 + 62). All < 65,517 B.",
+    "CP stays V3 (round7/v3/live/out/studio211/cpapp-menu.bin 7e6b3763…); V4 modifies AP only. Install CP V3 first, then AP V4.",
+    "Menu semantics: 屏幕校色 关(default value 1)=原厂直通 (AP helper sends temp=4/profile raw=15 -> display 0), 开(value 0)=apply current 色温/色调; 屏幕色温 7 档; 屏幕色调 15 档 (_f labels G+6..M+6; values 14..0 -> display 1..15). _f labels are installed by this plan; func_j stays stock.",
+    "Risks: V4 never tested on camera; S-A non-speech screen-reader side effects (0x7d1=0), ui_type 0x3f4 vs 0xb81, old stored raw 15, R′ RELACOUNT inversion & stale SR children, no camera write performed here."
   ],
   "probe_worker": {
     "file": "a7remountprobe.so",

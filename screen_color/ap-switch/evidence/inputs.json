@@ -1,0 +1,41 @@
+{
+  "schema": "a7cr-v4-sa-switch-inputs/v1",
+  "inputs": [
+    {
+      "name": "rprime",
+      "path": "work/screencolor-port/round7/rprime/appfw/candidates/studio211/appFw-menu.so",
+      "exists": true,
+      "size": 99960744,
+      "sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+      "expected_sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+      "sha_matches": true
+    },
+    {
+      "name": "stock",
+      "path": "work/screencolor-port/round7/v3/stage2/build/stock_cache/appfw.bin",
+      "exists": true,
+      "size": 99960744,
+      "sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "expected_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "sha_matches": true
+    },
+    {
+      "name": "v3_appfw",
+      "path": "deliveries/A7CR-屏幕校准工具-20261221/port/live-ap/out/studio211/appFw-menu.so",
+      "exists": true,
+      "size": 99960744,
+      "sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+      "expected_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+      "sha_matches": true
+    },
+    {
+      "name": "v3_cp",
+      "path": "work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin",
+      "exists": true,
+      "size": 18085024,
+      "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "expected_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+      "sha_matches": true
+    }
+  ]
+}

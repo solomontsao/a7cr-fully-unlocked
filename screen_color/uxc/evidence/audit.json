@@ -1,0 +1,1183 @@
+{
+  "schema": "a7cr-v4-uxc-f-audit/v1",
+  "task": "task-109 (V4-B)",
+  "auditor": "audit_uxc_f.py (independent; no imports of build/ext2 scripts)",
+  "inputs": {
+    "stock_en": {
+      "sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+      "size": 145660
+    },
+    "stock_zh": {
+      "sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+      "size": 125912
+    },
+    "combo_zh": {
+      "sha256": "73a667778628b277317789aacf0d151ba442f0546dfd51948f217273cd27e1b8",
+      "size": 127572
+    },
+    "combo_en": {
+      "sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+      "size": 145660,
+      "equals_stock_en": true
+    }
+  },
+  "candidates": {
+    "en": {
+      "sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+      "size": 146472,
+      "matches_independent_rebuild": true,
+      "diff_runs": [
+        [
+          "edit",
+          44,
+          4,
+          4
+        ],
+        [
+          "edit",
+          100,
+          58,
+          58
+        ],
+        [
+          "append",
+          145660,
+          0,
+          812
+        ]
+      ],
+      "nonempty": 2732,
+      "empty_slots": 1067
+    },
+    "zh": {
+      "sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+      "size": 126640,
+      "matches_independent_rebuild": true,
+      "diff_runs": [
+        [
+          "edit",
+          44,
+          4,
+          4
+        ],
+        [
+          "edit",
+          100,
+          58,
+          58
+        ],
+        [
+          "append",
+          125912,
+          0,
+          728
+        ]
+      ],
+      "nonempty": 2732,
+      "empty_slots": 1067
+    }
+  },
+  "zh_combo_compare": {
+    "required": {
+      "0x021C600E": {
+        "combo_text": "关",
+        "candidate_text": "关",
+        "utf8_equal": true,
+        "combo_record_offset": 126588,
+        "combo_record_len": 8,
+        "candidate_record_offset": 125912,
+        "candidate_record_len": 8,
+        "combo_record_hex": "0e601c1ee585b300",
+        "candidate_record_hex": "0e601c1ee585b300",
+        "record_bytes_equal": true
+      },
+      "0x021C600F": {
+        "combo_text": "开",
+        "candidate_text": "开",
+        "utf8_equal": true,
+        "combo_record_offset": 126596,
+        "combo_record_len": 8,
+        "candidate_record_offset": 125920,
+        "candidate_record_len": 8,
+        "combo_record_hex": "0f601c1ee5bc8000",
+        "candidate_record_hex": "0f601c1ee5bc8000",
+        "record_bytes_equal": true
+      },
+      "0x021C602A": {
+        "combo_text": "屏幕校色",
+        "candidate_text": "屏幕校色",
+        "utf8_equal": true,
+        "combo_record_offset": 126880,
+        "combo_record_len": 20,
+        "candidate_record_offset": 125928,
+        "candidate_record_len": 20,
+        "combo_record_hex": "2a601c1ee5b18fe5b995e6a0a1e889b200000000",
+        "candidate_record_hex": "2a601c1ee5b18fe5b995e6a0a1e889b200000000",
+        "record_bytes_equal": true
+      },
+      "0x021C602B": {
+        "combo_text": "开启后实时调整后背LCD色温与色调。关闭时恢复原厂直通。",
+        "candidate_text": "开启后实时调整后背LCD色温与色调。关闭时恢复原厂直通。",
+        "utf8_equal": true,
+        "combo_record_offset": 126900,
+        "combo_record_len": 84,
+        "candidate_record_offset": 125948,
+        "candidate_record_len": 84,
+        "combo_record_hex": "2b601c1ee5bc80e590afe5908ee5ae9ee697b6e8b083e695b4e5908ee8838c4c4344e889b2e6b8a9e4b88ee889b2e8b083e38082e585b3e997ade697b6e681a2e5a48de58e9fe58e82e79bb4e9809ae380820000",
+        "candidate_record_hex": "2b601c1ee5bc80e590afe5908ee5ae9ee697b6e8b083e695b4e5908ee8838c4c4344e889b2e6b8a9e4b88ee889b2e8b083e38082e585b3e997ade697b6e681a2e5a48de58e9fe58e82e79bb4e9809ae380820000",
+        "record_bytes_equal": true
+      },
+      "0x021C602C": {
+        "combo_text": "屏幕色温",
+        "candidate_text": "屏幕色温",
+        "utf8_equal": true,
+        "combo_record_offset": 126984,
+        "combo_record_len": 20,
+        "candidate_record_offset": 126032,
+        "candidate_record_len": 20,
+        "combo_record_hex": "2c601c1ee5b18fe5b995e889b2e6b8a900000000",
+        "candidate_record_hex": "2c601c1ee5b18fe5b995e889b2e6b8a900000000",
+        "record_bytes_equal": true
+      },
+      "0x021C602D": {
+        "combo_text": "沿冷暖轴实时调节后背LCD色温（暖 A4..A1 / 标准 / 冷 B1..B2）。",
+        "candidate_text": "沿冷暖轴实时调节后背LCD色温（暖 A4..A1 / 标准 / 冷 B1..B2）。",
+        "utf8_equal": true,
+        "combo_record_offset": 127004,
+        "combo_record_len": 88,
+        "candidate_record_offset": 126052,
+        "candidate_record_len": 88,
+        "combo_record_hex": "2d601c1ee6b2bfe586b7e69a96e8bdb4e5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e889b2e6b8a9efbc88e69a962041342e2e4131202f20e6a087e58786202f20e586b72042312e2e4232efbc89e3808200000000",
+        "candidate_record_hex": "2d601c1ee6b2bfe586b7e69a96e8bdb4e5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e889b2e6b8a9efbc88e69a962041342e2e4131202f20e6a087e58786202f20e586b72042312e2e4232efbc89e3808200000000",
+        "record_bytes_equal": true
+      },
+      "0x021C602E": {
+        "combo_text": "屏幕色调",
+        "candidate_text": "屏幕色调",
+        "utf8_equal": true,
+        "combo_record_offset": 127092,
+        "combo_record_len": 20,
+        "candidate_record_offset": 126140,
+        "candidate_record_len": 20,
+        "combo_record_hex": "2e601c1ee5b18fe5b995e889b2e8b08300000000",
+        "candidate_record_hex": "2e601c1ee5b18fe5b995e889b2e8b08300000000",
+        "record_bytes_equal": true
+      },
+      "0x021C602F": {
+        "combo_text": "沿绿品轴实时调节后背LCD色调（偏绿 G+6..G+0.5 / 标准 / 偏品 M+0.5..M+6）。",
+        "candidate_text": "沿绿品轴实时调节后背LCD色调（偏绿 G+6..G+0.5 / 标准 / 偏品 M+0.5..M+6）。",
+        "utf8_equal": true,
+        "combo_record_offset": 127112,
+        "combo_record_len": 100,
+        "candidate_record_offset": 126160,
+        "candidate_record_len": 100,
+        "combo_record_hex": "2f601c1ee6b2bfe7bbbfe59381e8bdb4e5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e889b2e8b083efbc88e5818fe7bbbf20472b362e2e472b302e35202f20e6a087e58786202f20e5818fe59381204d2b302e352e2e4d2b36efbc89e380820000",
+        "candidate_record_hex": "2f601c1ee6b2bfe7bbbfe59381e8bdb4e5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e889b2e8b083efbc88e5818fe7bbbf20472b362e2e472b302e35202f20e6a087e58786202f20e5818fe59381204d2b302e352e2e4d2b36efbc89e380820000",
+        "record_bytes_equal": true
+      },
+      "0x021C6030": {
+        "combo_text": "暖 +4 (A4)",
+        "candidate_text": "暖 +4 (A4)",
+        "utf8_equal": true,
+        "combo_record_offset": 127212,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126260,
+        "candidate_record_len": 16,
+        "combo_record_hex": "30601c1ee69a96202b34202841342900",
+        "candidate_record_hex": "30601c1ee69a96202b34202841342900",
+        "record_bytes_equal": true
+      },
+      "0x021C6031": {
+        "combo_text": "暖 +3 (A3)",
+        "candidate_text": "暖 +3 (A3)",
+        "utf8_equal": true,
+        "combo_record_offset": 127228,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126276,
+        "candidate_record_len": 16,
+        "combo_record_hex": "31601c1ee69a96202b33202841332900",
+        "candidate_record_hex": "31601c1ee69a96202b33202841332900",
+        "record_bytes_equal": true
+      },
+      "0x021C6032": {
+        "combo_text": "暖 +2 (A2)",
+        "candidate_text": "暖 +2 (A2)",
+        "utf8_equal": true,
+        "combo_record_offset": 127244,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126292,
+        "candidate_record_len": 16,
+        "combo_record_hex": "32601c1ee69a96202b32202841322900",
+        "candidate_record_hex": "32601c1ee69a96202b32202841322900",
+        "record_bytes_equal": true
+      },
+      "0x021C6033": {
+        "combo_text": "暖 +1 (A1)",
+        "candidate_text": "暖 +1 (A1)",
+        "utf8_equal": true,
+        "combo_record_offset": 127260,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126308,
+        "candidate_record_len": 16,
+        "combo_record_hex": "33601c1ee69a96202b31202841312900",
+        "candidate_record_hex": "33601c1ee69a96202b31202841312900",
+        "record_bytes_equal": true
+      },
+      "0x021C6034": {
+        "combo_text": "标准 (0)",
+        "candidate_text": "标准 (0)",
+        "utf8_equal": true,
+        "combo_record_offset": 127276,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126324,
+        "candidate_record_len": 16,
+        "combo_record_hex": "34601c1ee6a087e58786202830290000",
+        "candidate_record_hex": "34601c1ee6a087e58786202830290000",
+        "record_bytes_equal": true
+      },
+      "0x021C6035": {
+        "combo_text": "冷 -1 (B1)",
+        "candidate_text": "冷 -1 (B1)",
+        "utf8_equal": true,
+        "combo_record_offset": 127292,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126340,
+        "candidate_record_len": 16,
+        "combo_record_hex": "35601c1ee586b7202d31202842312900",
+        "candidate_record_hex": "35601c1ee586b7202d31202842312900",
+        "record_bytes_equal": true
+      },
+      "0x021C6036": {
+        "combo_text": "冷 -2 (B2)",
+        "candidate_text": "冷 -2 (B2)",
+        "utf8_equal": true,
+        "combo_record_offset": 127308,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126356,
+        "candidate_record_len": 16,
+        "combo_record_hex": "36601c1ee586b7202d32202842322900",
+        "candidate_record_hex": "36601c1ee586b7202d32202842322900",
+        "record_bytes_equal": true
+      },
+      "0x021C6037": {
+        "combo_text": "偏绿 G+6",
+        "candidate_text": "偏绿 G+6",
+        "utf8_equal": true,
+        "combo_record_offset": 127324,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126372,
+        "candidate_record_len": 16,
+        "combo_record_hex": "37601c1ee5818fe7bbbf20472b360000",
+        "candidate_record_hex": "37601c1ee5818fe7bbbf20472b360000",
+        "record_bytes_equal": true
+      },
+      "0x021C6038": {
+        "combo_text": "偏绿 G+5",
+        "candidate_text": "偏绿 G+5",
+        "utf8_equal": true,
+        "combo_record_offset": 127340,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126388,
+        "candidate_record_len": 16,
+        "combo_record_hex": "38601c1ee5818fe7bbbf20472b350000",
+        "candidate_record_hex": "38601c1ee5818fe7bbbf20472b350000",
+        "record_bytes_equal": true
+      },
+      "0x021C6039": {
+        "combo_text": "偏绿 G+4",
+        "candidate_text": "偏绿 G+4",
+        "utf8_equal": true,
+        "combo_record_offset": 127356,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126404,
+        "candidate_record_len": 16,
+        "combo_record_hex": "39601c1ee5818fe7bbbf20472b340000",
+        "candidate_record_hex": "39601c1ee5818fe7bbbf20472b340000",
+        "record_bytes_equal": true
+      },
+      "0x021C603A": {
+        "combo_text": "偏绿 G+3",
+        "candidate_text": "偏绿 G+3",
+        "utf8_equal": true,
+        "combo_record_offset": 127372,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126420,
+        "candidate_record_len": 16,
+        "combo_record_hex": "3a601c1ee5818fe7bbbf20472b330000",
+        "candidate_record_hex": "3a601c1ee5818fe7bbbf20472b330000",
+        "record_bytes_equal": true
+      },
+      "0x021C603B": {
+        "combo_text": "偏绿 G+2",
+        "candidate_text": "偏绿 G+2",
+        "utf8_equal": true,
+        "combo_record_offset": 127388,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126436,
+        "candidate_record_len": 16,
+        "combo_record_hex": "3b601c1ee5818fe7bbbf20472b320000",
+        "candidate_record_hex": "3b601c1ee5818fe7bbbf20472b320000",
+        "record_bytes_equal": true
+      },
+      "0x021C603C": {
+        "combo_text": "偏绿 G+1",
+        "candidate_text": "偏绿 G+1",
+        "utf8_equal": true,
+        "combo_record_offset": 127404,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126452,
+        "candidate_record_len": 16,
+        "combo_record_hex": "3c601c1ee5818fe7bbbf20472b310000",
+        "candidate_record_hex": "3c601c1ee5818fe7bbbf20472b310000",
+        "record_bytes_equal": true
+      },
+      "0x021C603D": {
+        "combo_text": "偏绿 G+0.5",
+        "candidate_text": "偏绿 G+0.5",
+        "utf8_equal": true,
+        "combo_record_offset": 127420,
+        "combo_record_len": 20,
+        "candidate_record_offset": 126468,
+        "candidate_record_len": 20,
+        "combo_record_hex": "3d601c1ee5818fe7bbbf20472b302e3500000000",
+        "candidate_record_hex": "3d601c1ee5818fe7bbbf20472b302e3500000000",
+        "record_bytes_equal": true
+      },
+      "0x021C603E": {
+        "combo_text": "标准 (0)",
+        "candidate_text": "标准 (0)",
+        "utf8_equal": true,
+        "combo_record_offset": 127440,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126488,
+        "candidate_record_len": 16,
+        "combo_record_hex": "3e601c1ee6a087e58786202830290000",
+        "candidate_record_hex": "3e601c1ee6a087e58786202830290000",
+        "record_bytes_equal": true
+      },
+      "0x021C603F": {
+        "combo_text": "偏品 M+0.5",
+        "candidate_text": "偏品 M+0.5",
+        "utf8_equal": true,
+        "combo_record_offset": 127456,
+        "combo_record_len": 20,
+        "candidate_record_offset": 126504,
+        "candidate_record_len": 20,
+        "combo_record_hex": "3f601c1ee5818fe59381204d2b302e3500000000",
+        "candidate_record_hex": "3f601c1ee5818fe59381204d2b302e3500000000",
+        "record_bytes_equal": true
+      },
+      "0x021C6040": {
+        "combo_text": "偏品 M+1",
+        "candidate_text": "偏品 M+1",
+        "utf8_equal": true,
+        "combo_record_offset": 127476,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126524,
+        "candidate_record_len": 16,
+        "combo_record_hex": "40601c1ee5818fe59381204d2b310000",
+        "candidate_record_hex": "40601c1ee5818fe59381204d2b310000",
+        "record_bytes_equal": true
+      },
+      "0x021C6041": {
+        "combo_text": "偏品 M+2",
+        "candidate_text": "偏品 M+2",
+        "utf8_equal": true,
+        "combo_record_offset": 127492,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126540,
+        "candidate_record_len": 16,
+        "combo_record_hex": "41601c1ee5818fe59381204d2b320000",
+        "candidate_record_hex": "41601c1ee5818fe59381204d2b320000",
+        "record_bytes_equal": true
+      },
+      "0x021C6042": {
+        "combo_text": "偏品 M+3",
+        "candidate_text": "偏品 M+3",
+        "utf8_equal": true,
+        "combo_record_offset": 127508,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126556,
+        "candidate_record_len": 16,
+        "combo_record_hex": "42601c1ee5818fe59381204d2b330000",
+        "candidate_record_hex": "42601c1ee5818fe59381204d2b330000",
+        "record_bytes_equal": true
+      },
+      "0x021C6043": {
+        "combo_text": "偏品 M+4",
+        "candidate_text": "偏品 M+4",
+        "utf8_equal": true,
+        "combo_record_offset": 127524,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126572,
+        "candidate_record_len": 16,
+        "combo_record_hex": "43601c1ee5818fe59381204d2b340000",
+        "candidate_record_hex": "43601c1ee5818fe59381204d2b340000",
+        "record_bytes_equal": true
+      },
+      "0x021C6044": {
+        "combo_text": "偏品 M+5",
+        "candidate_text": "偏品 M+5",
+        "utf8_equal": true,
+        "combo_record_offset": 127540,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126588,
+        "candidate_record_len": 16,
+        "combo_record_hex": "44601c1ee5818fe59381204d2b350000",
+        "candidate_record_hex": "44601c1ee5818fe59381204d2b350000",
+        "record_bytes_equal": true
+      },
+      "0x021C6045": {
+        "combo_text": "偏品 M+6",
+        "candidate_text": "偏品 M+6",
+        "utf8_equal": true,
+        "combo_record_offset": 127556,
+        "combo_record_len": 16,
+        "candidate_record_offset": 126604,
+        "candidate_record_len": 16,
+        "combo_record_hex": "45601c1ee5818fe59381204d2b360000",
+        "candidate_record_hex": "45601c1ee5818fe59381204d2b360000",
+        "record_bytes_equal": true
+      }
+    },
+    "screen_color_block": {
+      "combo_offset": 126880,
+      "combo_len": 692,
+      "combo_sha256": "248ac86b936f1ef4a90145a2ad076b443e37255d60001de93d65a7fbbfd99a56",
+      "candidate_offset": 125928,
+      "candidate_len": 692,
+      "candidate_sha256": "248ac86b936f1ef4a90145a2ad076b443e37255d60001de93d65a7fbbfd99a56",
+      "bytes_equal": true,
+      "ids": [
+        "0x021C602A",
+        "0x021C602B",
+        "0x021C602C",
+        "0x021C602D",
+        "0x021C602E",
+        "0x021C602F",
+        "0x021C6030",
+        "0x021C6031",
+        "0x021C6032",
+        "0x021C6033",
+        "0x021C6034",
+        "0x021C6035",
+        "0x021C6036",
+        "0x021C6037",
+        "0x021C6038",
+        "0x021C6039",
+        "0x021C603A",
+        "0x021C603B",
+        "0x021C603C",
+        "0x021C603D",
+        "0x021C603E",
+        "0x021C603F",
+        "0x021C6040",
+        "0x021C6041",
+        "0x021C6042",
+        "0x021C6043",
+        "0x021C6044",
+        "0x021C6045"
+      ]
+    },
+    "summary": {
+      "required_record_bytes_equal": 30,
+      "required_total": 30,
+      "screen_color_block_equal": true,
+      "spare_from_lead": true,
+      "excluded_other_count": 22
+    }
+  },
+  "en_spec_compare": {
+    "labels": {
+      "0x021C600E": {
+        "spec_en": "Off",
+        "candidate_en": "Off",
+        "equal": true,
+        "utf8_len": 3
+      },
+      "0x021C600F": {
+        "spec_en": "On",
+        "candidate_en": "On",
+        "equal": true,
+        "utf8_len": 2
+      },
+      "0x021C602A": {
+        "spec_en": "Screen Color Calibration",
+        "candidate_en": "Screen Color Calibration",
+        "equal": true,
+        "utf8_len": 24
+      },
+      "0x021C602B": {
+        "spec_en": "Enable real-time rear LCD color temperature and tint adjustment. Off restores stock pass-through.",
+        "candidate_en": "Enable real-time rear LCD color temperature and tint adjustment. Off restores stock pass-through.",
+        "equal": true,
+        "utf8_len": 97
+      },
+      "0x021C602C": {
+        "spec_en": "Screen Color Temp",
+        "candidate_en": "Screen Color Temp",
+        "equal": true,
+        "utf8_len": 17
+      },
+      "0x021C602D": {
+        "spec_en": "Adjust rear LCD color temperature along the warm-cool axis (Warm A4..A1 / Standard / Cool B1..B2).",
+        "candidate_en": "Adjust rear LCD color temperature along the warm-cool axis (Warm A4..A1 / Standard / Cool B1..B2).",
+        "equal": true,
+        "utf8_len": 98
+      },
+      "0x021C602E": {
+        "spec_en": "Screen Tint",
+        "candidate_en": "Screen Tint",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C602F": {
+        "spec_en": "Adjust rear LCD tint along the green-magenta axis (Green G+6..G+0.5 / Standard / Magenta M+0.5..M+6).",
+        "candidate_en": "Adjust rear LCD tint along the green-magenta axis (Green G+6..G+0.5 / Standard / Magenta M+0.5..M+6).",
+        "equal": true,
+        "utf8_len": 101
+      },
+      "0x021C6030": {
+        "spec_en": "Warm +4 (A4)",
+        "candidate_en": "Warm +4 (A4)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6031": {
+        "spec_en": "Warm +3 (A3)",
+        "candidate_en": "Warm +3 (A3)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6032": {
+        "spec_en": "Warm +2 (A2)",
+        "candidate_en": "Warm +2 (A2)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6033": {
+        "spec_en": "Warm +1 (A1)",
+        "candidate_en": "Warm +1 (A1)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6034": {
+        "spec_en": "Standard (0)",
+        "candidate_en": "Standard (0)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6035": {
+        "spec_en": "Cool -1 (B1)",
+        "candidate_en": "Cool -1 (B1)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6036": {
+        "spec_en": "Cool -2 (B2)",
+        "candidate_en": "Cool -2 (B2)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C6037": {
+        "spec_en": "Green G+6",
+        "candidate_en": "Green G+6",
+        "equal": true,
+        "utf8_len": 9
+      },
+      "0x021C6038": {
+        "spec_en": "Green G+5",
+        "candidate_en": "Green G+5",
+        "equal": true,
+        "utf8_len": 9
+      },
+      "0x021C6039": {
+        "spec_en": "Green G+4",
+        "candidate_en": "Green G+4",
+        "equal": true,
+        "utf8_len": 9
+      },
+      "0x021C603A": {
+        "spec_en": "Green G+3",
+        "candidate_en": "Green G+3",
+        "equal": true,
+        "utf8_len": 9
+      },
+      "0x021C603B": {
+        "spec_en": "Green G+2",
+        "candidate_en": "Green G+2",
+        "equal": true,
+        "utf8_len": 9
+      },
+      "0x021C603C": {
+        "spec_en": "Green G+1",
+        "candidate_en": "Green G+1",
+        "equal": true,
+        "utf8_len": 9
+      },
+      "0x021C603D": {
+        "spec_en": "Green G+0.5",
+        "candidate_en": "Green G+0.5",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C603E": {
+        "spec_en": "Standard (0)",
+        "candidate_en": "Standard (0)",
+        "equal": true,
+        "utf8_len": 12
+      },
+      "0x021C603F": {
+        "spec_en": "Magenta M+0.5",
+        "candidate_en": "Magenta M+0.5",
+        "equal": true,
+        "utf8_len": 13
+      },
+      "0x021C6040": {
+        "spec_en": "Magenta M+1",
+        "candidate_en": "Magenta M+1",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C6041": {
+        "spec_en": "Magenta M+2",
+        "candidate_en": "Magenta M+2",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C6042": {
+        "spec_en": "Magenta M+3",
+        "candidate_en": "Magenta M+3",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C6043": {
+        "spec_en": "Magenta M+4",
+        "candidate_en": "Magenta M+4",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C6044": {
+        "spec_en": "Magenta M+5",
+        "candidate_en": "Magenta M+5",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C6045": {
+        "spec_en": "Magenta M+6",
+        "candidate_en": "Magenta M+6",
+        "equal": true,
+        "utf8_len": 11
+      },
+      "0x021C6046": {
+        "spec_en": "Stock Neutral",
+        "candidate_en": "Stock Neutral",
+        "equal": true,
+        "utf8_len": 13
+      }
+    },
+    "summary": {
+      "matched": 31,
+      "total": 31,
+      "differences": [],
+      "wording_source": "lead-spec task-109 (verbatim)"
+    }
+  },
+  "negatives": {
+    "N1_flip_tail_byte": true,
+    "N2_alter_old_entry": true,
+    "N3_extra_excluded_combo_label": true,
+    "N4_alter_zh_char": true,
+    "N5_clear_non_target_index": true,
+    "N6_truncate_candidate": true
+  },
+  "labels_json_checked": {
+    "labels": 31,
+    "ids_sorted": true,
+    "records_checked": 62
+  },
+  "stage2_hints_crosscheck": {
+    "targets": [
+      "uxc_en",
+      "uxc_zh"
+    ],
+    "bad": []
+  },
+  "checks": [
+    {
+      "id": "I1",
+      "group": "inputs",
+      "name": "stock EN _f sha/size = 1474d39e… / 145,660",
+      "status": "PASS",
+      "detail": "1474d39e6190b2c1… 145660"
+    },
+    {
+      "id": "I2",
+      "group": "inputs",
+      "name": "stock ZH _f sha/size = 64530df8… / 125,912",
+      "status": "PASS",
+      "detail": "64530df894a14221… 125912"
+    },
+    {
+      "id": "I3",
+      "group": "inputs",
+      "name": "A7C2 combo ZH _f sha/size = 73a66777… / 127,572",
+      "status": "PASS",
+      "detail": "73a667778628b277… 127572"
+    },
+    {
+      "id": "I4",
+      "group": "inputs",
+      "name": "A7C2 combo EN _f == stock EN _f (byte-identical)",
+      "status": "PASS",
+      "detail": "1474d39e… 145,660 B"
+    },
+    {
+      "id": "I5",
+      "group": "stock",
+      "name": "EN resource: kind 8 / group 227 / count 3799 / base 0x1DC0",
+      "status": "PASS",
+      "detail": "desc=0xed8ed7"
+    },
+    {
+      "id": "I6",
+      "group": "stock",
+      "name": "ZH resource: kind 8 / group 227 / count 3799 / base 0x1DC0",
+      "status": "PASS",
+      "detail": "desc=0xed8ed7"
+    },
+    {
+      "id": "I7-EN",
+      "group": "stock",
+      "name": "EN: 2701 nonempty entries, final record ends at EOF, pad 0000",
+      "status": "PASS",
+      "detail": "nonempty=2701 last_end=145660 size=145660"
+    },
+    {
+      "id": "I7-ZH",
+      "group": "stock",
+      "name": "ZH: 2701 nonempty entries, final record ends at EOF, pad 0000",
+      "status": "PASS",
+      "detail": "nonempty=2701 last_end=125912 size=125912"
+    },
+    {
+      "id": "I8-EN",
+      "group": "stock",
+      "name": "EN: all 31 target slots empty (0xFFFF)",
+      "status": "PASS",
+      "detail": "occupied=[]"
+    },
+    {
+      "id": "I8-ZH",
+      "group": "stock",
+      "name": "ZH: all 31 target slots empty (0xFFFF)",
+      "status": "PASS",
+      "detail": "occupied=[]"
+    },
+    {
+      "id": "I9",
+      "group": "combo",
+      "name": "combo ZH: 52 new labels = 28 screen-color + 24 other; old 2701 texts unchanged",
+      "status": "PASS",
+      "detail": "nonempty=2753 new=52"
+    },
+    {
+      "id": "I10",
+      "group": "combo",
+      "name": "combo ZH new-ID set == 0x021C6001..18 ∪ 0x021C602A..45",
+      "status": "PASS",
+      "detail": "52 ids"
+    },
+    {
+      "id": "I11",
+      "group": "combo",
+      "name": "combo ZH contains all 30 required labels; spare 0x021C6046 absent",
+      "status": "PASS",
+      "detail": "missing=[] spare_ptr=0xffff"
+    },
+    {
+      "id": "I12",
+      "group": "combo",
+      "name": "combo ZH has the 22 excluded 'other' labels (not to be copied)",
+      "status": "PASS",
+      "detail": "excluded=22"
+    },
+    {
+      "id": "C1",
+      "group": "candidate",
+      "name": "EN candidate sha/size = 81887923… / 146,472 B",
+      "status": "PASS",
+      "detail": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7 146472"
+    },
+    {
+      "id": "C2",
+      "group": "candidate",
+      "name": "ZH candidate sha/size = 37e982c8… / 126,640 B",
+      "status": "PASS",
+      "detail": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4 126640"
+    },
+    {
+      "id": "C3",
+      "group": "candidate",
+      "name": "EN candidate == independent rebuild from stock + lead EN texts",
+      "status": "PASS",
+      "detail": "sha 818879236d9388a5…"
+    },
+    {
+      "id": "C4",
+      "group": "candidate",
+      "name": "ZH candidate == independent rebuild from stock + combo ZH texts (+spare)",
+      "status": "PASS",
+      "detail": "sha 37e982c881ae0550…"
+    },
+    {
+      "id": "C5-EN",
+      "group": "candidate",
+      "name": "EN: header/resource fields unchanged",
+      "status": "PASS",
+      "detail": "desc=0xed8ed7 base=0x1dc0"
+    },
+    {
+      "id": "C6-EN",
+      "group": "candidate",
+      "name": "EN: nonempty 2701 -> 2732 (+31); 1067 slots still 0xFFFF",
+      "status": "PASS",
+      "detail": "nonempty=2732 empty=1067"
+    },
+    {
+      "id": "C7-EN",
+      "group": "candidate",
+      "name": "EN: new label set == the 31 expected IDs only",
+      "status": "PASS",
+      "detail": "new=31 ids"
+    },
+    {
+      "id": "C8-EN",
+      "group": "candidate",
+      "name": "EN: all 2701 stock entries decode to identical text",
+      "status": "PASS",
+      "detail": "unchanged=2701 mismatches=[]"
+    },
+    {
+      "id": "C9-EN",
+      "group": "candidate",
+      "name": "EN: stock entries keep identical pointer/offset/len",
+      "status": "PASS",
+      "detail": "mismatches=[]"
+    },
+    {
+      "id": "C10-EN",
+      "group": "candidate",
+      "name": "EN: combo's 22 excluded 'other' labels remain empty",
+      "status": "PASS",
+      "detail": "non-empty=[]"
+    },
+    {
+      "id": "C11-EN",
+      "group": "candidate",
+      "name": "EN: index table unchanged outside the 31 target entries",
+      "status": "PASS",
+      "detail": "first_bad=-"
+    },
+    {
+      "id": "C12-EN",
+      "group": "candidate",
+      "name": "EN: all pre-EOF bytes identical outside target index entries",
+      "status": "PASS",
+      "detail": "first_bad=-"
+    },
+    {
+      "id": "C13-EN",
+      "group": "candidate",
+      "name": "EN: exactly 3 diff windows: edit@44(4) + edit@100(58) + append@145660",
+      "status": "PASS",
+      "detail": "runs=[('edit', 44, 4, 4), ('edit', 100, 58, 58), ('append', 145660, 0, 812)]"
+    },
+    {
+      "id": "C14-EN",
+      "group": "candidate",
+      "name": "EN: 31 appended records are sequential from stock EOF (ascending ID, base-aligned)",
+      "status": "PASS",
+      "detail": "tail_start=145660 tail_end=146472"
+    },
+    {
+      "id": "C5-ZH",
+      "group": "candidate",
+      "name": "ZH: header/resource fields unchanged",
+      "status": "PASS",
+      "detail": "desc=0xed8ed7 base=0x1dc0"
+    },
+    {
+      "id": "C6-ZH",
+      "group": "candidate",
+      "name": "ZH: nonempty 2701 -> 2732 (+31); 1067 slots still 0xFFFF",
+      "status": "PASS",
+      "detail": "nonempty=2732 empty=1067"
+    },
+    {
+      "id": "C7-ZH",
+      "group": "candidate",
+      "name": "ZH: new label set == the 31 expected IDs only",
+      "status": "PASS",
+      "detail": "new=31 ids"
+    },
+    {
+      "id": "C8-ZH",
+      "group": "candidate",
+      "name": "ZH: all 2701 stock entries decode to identical text",
+      "status": "PASS",
+      "detail": "unchanged=2701 mismatches=[]"
+    },
+    {
+      "id": "C9-ZH",
+      "group": "candidate",
+      "name": "ZH: stock entries keep identical pointer/offset/len",
+      "status": "PASS",
+      "detail": "mismatches=[]"
+    },
+    {
+      "id": "C10-ZH",
+      "group": "candidate",
+      "name": "ZH: combo's 22 excluded 'other' labels remain empty",
+      "status": "PASS",
+      "detail": "non-empty=[]"
+    },
+    {
+      "id": "C11-ZH",
+      "group": "candidate",
+      "name": "ZH: index table unchanged outside the 31 target entries",
+      "status": "PASS",
+      "detail": "first_bad=-"
+    },
+    {
+      "id": "C12-ZH",
+      "group": "candidate",
+      "name": "ZH: all pre-EOF bytes identical outside target index entries",
+      "status": "PASS",
+      "detail": "first_bad=-"
+    },
+    {
+      "id": "C13-ZH",
+      "group": "candidate",
+      "name": "ZH: exactly 3 diff windows: edit@44(4) + edit@100(58) + append@125912",
+      "status": "PASS",
+      "detail": "runs=[('edit', 44, 4, 4), ('edit', 100, 58, 58), ('append', 125912, 0, 728)]"
+    },
+    {
+      "id": "C14-ZH",
+      "group": "candidate",
+      "name": "ZH: 31 appended records are sequential from stock EOF (ascending ID, base-aligned)",
+      "status": "PASS",
+      "detail": "tail_start=125912 tail_end=126640"
+    },
+    {
+      "id": "Z1",
+      "group": "zh-combo",
+      "name": "ZH: 30/30 required labels: UTF-8 text + full record bytes == combo",
+      "status": "PASS",
+      "detail": "record bytes equal 30/30"
+    },
+    {
+      "id": "Z2",
+      "group": "zh-combo",
+      "name": "ZH: contiguous 28-record screen-color block (692 B) == combo SC block",
+      "status": "PASS",
+      "detail": "cand@125928 len 692 sha 248ac86b936f1ef4… == combo@126880"
+    },
+    {
+      "id": "Z3",
+      "group": "zh-combo",
+      "name": "ZH: 0x021C600E/0F records equal combo's 关/开 records",
+      "status": "PASS",
+      "detail": "Off/On record bytes identical"
+    },
+    {
+      "id": "Z4",
+      "group": "zh-combo",
+      "name": "ZH: spare 0x021C6046 not from combo; text = lead-spec 原厂直通",
+      "status": "PASS",
+      "detail": "'原厂直通'"
+    },
+    {
+      "id": "E1",
+      "group": "en-spec",
+      "name": "EN: 31/31 labels exactly equal lead-specified wording (0 differences)",
+      "status": "PASS",
+      "detail": "diffs=[]"
+    },
+    {
+      "id": "E2",
+      "group": "en-spec",
+      "name": "EN: no leading/trailing/double spaces; all nonempty",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "E3",
+      "group": "en-spec",
+      "name": "EN: all 31 strings are pure ASCII (UTF-8 length == char length)",
+      "status": "PASS",
+      "detail": "non-ascii=[]"
+    },
+    {
+      "id": "E4",
+      "group": "en-spec",
+      "name": "EN: new labels contain no CJK characters",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "V1",
+      "group": "verifier",
+      "name": "Independent verifier: EN candidate clean (0 violations)",
+      "status": "PASS",
+      "detail": "violations=[]"
+    },
+    {
+      "id": "V2",
+      "group": "verifier",
+      "name": "Independent verifier: ZH candidate clean (0 violations)",
+      "status": "PASS",
+      "detail": "violations=[]"
+    },
+    {
+      "id": "N1",
+      "group": "negative",
+      "name": "Mutation detected: flip_tail_byte",
+      "status": "PASS",
+      "detail": "verify_candidate reported violations"
+    },
+    {
+      "id": "N2",
+      "group": "negative",
+      "name": "Mutation detected: alter_old_entry",
+      "status": "PASS",
+      "detail": "verify_candidate reported violations"
+    },
+    {
+      "id": "N3",
+      "group": "negative",
+      "name": "Mutation detected: extra_excluded_combo_label",
+      "status": "PASS",
+      "detail": "verify_candidate reported violations"
+    },
+    {
+      "id": "N4",
+      "group": "negative",
+      "name": "Mutation detected: alter_zh_char",
+      "status": "PASS",
+      "detail": "verify_candidate reported violations"
+    },
+    {
+      "id": "N5",
+      "group": "negative",
+      "name": "Mutation detected: clear_non_target_index",
+      "status": "PASS",
+      "detail": "verify_candidate reported violations"
+    },
+    {
+      "id": "N6",
+      "group": "negative",
+      "name": "Mutation detected: truncate_candidate",
+      "status": "PASS",
+      "detail": "verify_candidate reported violations"
+    },
+    {
+      "id": "N7",
+      "group": "negative",
+      "name": "Negative controls: 6/6 mutations detected",
+      "status": "PASS",
+      "detail": "6/6"
+    },
+    {
+      "id": "L1",
+      "group": "labels",
+      "name": "labels.json schema/task/counts: 31 = 30 required + 1 spare",
+      "status": "PASS",
+      "detail": "labels=31"
+    },
+    {
+      "id": "L2",
+      "group": "labels",
+      "name": "labels.json IDs: 31 unique, sorted, == expected set; by_id maps correctly",
+      "status": "PASS",
+      "detail": "0x021C600E .. 0x021C6046"
+    },
+    {
+      "id": "L3",
+      "group": "labels",
+      "name": "labels.json required flags: 30 required + spare 0x021C6046 only",
+      "status": "PASS",
+      "detail": "spare=0x021C6046"
+    },
+    {
+      "id": "L4",
+      "group": "labels",
+      "name": "labels.json EN/ZH fields equal decoded candidates + spec/combo (31/31)",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "L5",
+      "group": "labels",
+      "name": "labels.json sources: 30 zh=a7c2-combo, 1 spare zh=lead; all en=lead-spec",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "L6",
+      "group": "labels",
+      "name": "labels.json per-label record metadata (pointer/offset/len/sha) == candidates (31×2)",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "L7",
+      "group": "labels",
+      "name": "labels.json candidate summaries (sha/size/stats/windows/records) match recomputation",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "L8",
+      "group": "labels",
+      "name": "labels.json combo section: 52 new (28 SC + 24 other), 22 excluded, 2 reused",
+      "status": "PASS",
+      "detail": "excluded 22 = 0x021C6001..0D + 0x021C6010..18"
+    },
+    {
+      "id": "L9",
+      "group": "labels",
+      "name": "labels.json verification block matches independent recomputation",
+      "status": "PASS",
+      "detail": "all claims reproduced"
+    },
+    {
+      "id": "S1",
+      "group": "hints",
+      "name": "stage2_hints.json targets: inodes/block counts/i_blocks/candidate sha+size",
+      "status": "PASS",
+      "detail": "bad=[]"
+    },
+    {
+      "id": "S2",
+      "group": "hints",
+      "name": "stage2_hints.json: window counts/bytes/request size match candidates",
+      "status": "PASS",
+      "detail": "EN 1112 B, ZH 1028 B; dump f421588d…"
+    },
+    {
+      "id": "S3",
+      "group": "hints",
+      "name": "stage2_hints.json: func_j do_not_write references present and stock",
+      "status": "PASS",
+      "detail": "func_j EN 83866 / ZH 83647 stay stock"
+    }
+  ],
+  "summary": {
+    "total": 67,
+    "pass": 67,
+    "fail": 0,
+    "skip": 0
+  }
+}

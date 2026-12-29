@@ -95,12 +95,12 @@ static int translate(const char *path, char *out, size_t cap) {
         snprintf(out, cap, "%s/usr/lib/appFw.so", a7ap_root);
         return 1;
     }
-    if (strcmp(path, "/usr/share/app/string_english_func_j.uxc") == 0) {
-        snprintf(out, cap, "%s/usr/share/app/string_english_func_j.uxc", a7ap_root);
+    if (strcmp(path, "/usr/share/app/string_english_f.uxc") == 0) {
+        snprintf(out, cap, "%s/usr/share/app/string_english_f.uxc", a7ap_root);
         return 1;
     }
-    if (strcmp(path, "/usr/share/app/string_simplifiedchinese_func_j.uxc") == 0) {
-        snprintf(out, cap, "%s/usr/share/app/string_simplifiedchinese_func_j.uxc", a7ap_root);
+    if (strcmp(path, "/usr/share/app/string_simplifiedchinese_f.uxc") == 0) {
+        snprintf(out, cap, "%s/usr/share/app/string_simplifiedchinese_f.uxc", a7ap_root);
         return 1;
     }
     if (strcmp(path, "/tmp/jiritsu/a7cr.s2.request") == 0) {

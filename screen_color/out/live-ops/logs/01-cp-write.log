@@ -1,0 +1,169 @@
+[01-cp-write] ===== start 2026-12-29 17:56:58 CST  user=root  euid=0 =====
+[01-cp-write] sha-ok cp_only_driver.py 5bcaff101e47c9d8…
+[01-cp-write] sha-ok CP candidate cpapp-menu.bin 7e6b37639f009c44…
+[01-cp-write] fresh out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+[01-cp-write] --- offline check (read-only) ---
+[cponly] PASS candidate_present: work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin 18085024 B
+[cponly] PASS candidate_sha256: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS candidate_indexed: index entry=live_cp_v3
+[cponly] PASS windows_derived_from_diff: 157 diff runs / 792 B -> 10 windows / 1241 B (all_zero_change=False)
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
+[cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS apply:request_magic_version: version=1
+[cponly] PASS apply:request_mode_write: mode=1 (want 1)
+[cponly] PASS apply:request_flags_zero: flags=0 (want 0; G1_FLAG_ZERO_CHANGE must be clear)
+[cponly] PASS apply:request_file_size: file_size=18085024
+[cponly] PASS apply:request_window_count: window_count=10 (windows JSON 10)
+[cponly] PASS apply:request_total_bytes: total=1241 (windows JSON 1241)
+[cponly] PASS apply:request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
+[cponly] PASS apply:request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS apply:request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
+[cponly] PASS apply:request_windows_exact: 10 windows: before=stock after=candidate
+[cponly] PASS apply:request_size: 2770 B = 128 + 10*16 + 2*1241
+[cponly] PASS rollback:request_magic_version: version=1
+[cponly] PASS rollback:request_mode_write: mode=1 (want 1)
+[cponly] PASS rollback:request_flags_zero: flags=0 (want 0; G1_FLAG_ZERO_CHANGE must be clear)
+[cponly] PASS rollback:request_file_size: file_size=18085024
+[cponly] PASS rollback:request_window_count: window_count=10 (windows JSON 10)
+[cponly] PASS rollback:request_total_bytes: total=1241 (windows JSON 1241)
+[cponly] PASS rollback:request_expected_before_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS rollback:request_expected_after_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
+[cponly] PASS rollback:request_expected_shas_differ: before=7e6b37639f009c44… after=7ae3e7105cd6c641…
+[cponly] PASS rollback:request_windows_exact: 10 windows: before=candidate after=stock
+[cponly] PASS rollback:request_size: 2770 B = 128 + 10*16 + 2*1241
+[cponly] check: PASS — candidate=live_cp_v3 sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 windows=10 bytes=1241 diff_runs=157 diff_bytes=792 (no camera I/O)
+[01-cp-write] >>> run: cp write (stock -> candidate) --wbi-drop
+[cponly] PASS euid_root: euid=0
+[cponly] PASS windows_match_stock_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/cp/cpapp-b.bin
+[cponly] PASS windows_match_candidate_file: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin
+[cponly] PASS windows_cover_exact_diff_runs: derived=157 runs / 792 B; windows diff_runs=157 runs / 792 B
+[cponly] PASS windows_match_recomputed_coalescing: recomputed 10 windows / 1241 B
+[cponly] PASS candidate_indexed: candidate sha256=7e6b37639f009c44… index entry=live_cp_v3
+[cponly] PASS candidate_policy_recorded: recorded facts: policy_ok=True revert_equals_stock=True state_file_zero=True manifest_agrees=True
+[cponly] PASS candidate_policy_recomputed: live_cp_v3 sha=7e6b37639f009c44… diff=157 runs / 792 B; sha-pin/state-zero/inspect/revert/manifest ok
+[cponly] PASS windows_json_valid: source=candidate:work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin windows=10 bytes=1241 diff_runs=157 diff_bytes=792 all_zero_change=False
+[cponly] PASS windows_cover_allowed_regions: 10 request windows / 1241 B (coalesced from 157 diff runs / 792 B): all inside the 7 hook words + 176 B cave + 1044 B live code; live_state 0x4800..0x4840 is NOT allowed
+[cponly] PASS g1write_worker_sha256: g1write.so 9336 B sha256=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d expected=f5ef8fc7652c7a64315c4b21a04df98da1ea34374a86a95334696e838ea8955d
+[cponly] PASS g1write_worker_elf: magic=b'\x7fELF' e_machine=183
+[cponly] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
+[cponly] PASS dump_worker_elf: magic=b'\x7fELF' e_machine=183
+[cponly] PASS wbi_worker_sha256: wbi.so 4664 B sha256=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4 expected=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4
+[cponly] PASS wbi_worker_elf: magic=b'\x7fELF' e_machine=183
+[cponly] PASS request_magic_version: version=1
+[cponly] PASS request_mode_write: mode=1 (want 1)
+[cponly] PASS request_flags_zero: flags=0 (want 0; G1_FLAG_ZERO_CHANGE must be clear)
+[cponly] PASS request_file_size: file_size=18085024
+[cponly] PASS request_window_count: window_count=10 (windows JSON 10)
+[cponly] PASS request_total_bytes: total=1241 (windows JSON 1241)
+[cponly] PASS request_expected_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
+[cponly] PASS request_expected_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS request_expected_shas_differ: before=7ae3e7105cd6c641… after=7e6b37639f009c44…
+[cponly] PASS request_windows_exact: 10 windows: before=stock after=candidate
+[cponly] PASS request_built: cponly-request.bin: 2770 B sha256=1cf410f634b6abea… direction=apply mode=1 flags=0 windows=10 bytes=1241
+[cponly] PASS request_before_after_differ: expected_before != expected_after and window before != after (non-zero-change)
+[cponly] PASS host_free_space: free=696386 MiB at /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+[cponly] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[cponly] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[cponly] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[cponly] PASS service_mode_entered: normal MSC auth -> 0336 -> second auth (LiveSession)
+[cponly] PASS mount: cmd2 mount returned
+[cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[cponly] PASS request_staged_readback: cmd16 /tmp/jiritsu/a7cr.g1.request 2770 B -> cmd17 sha256=1cf410f634b6abea7c6f114ae8f4f43e1cbf4cd64dff1ecc918a0ca843d4168b
+[cponly] PASS result_magic: magic=b'A7G1R001' version=1
+[cponly] PASS result_status_ok: status=0 (OK) errno=0
+[cponly] PASS result_phase_done: phase=10
+[cponly] PASS result_mode_write_flags0: mode=1 flags=0
+[cponly] PASS result_window_count: window_count=10 window_bytes=1241
+[cponly] PASS result_writes: writes=10
+[cponly] PASS result_readback_windows: readback_windows_ok=10 readback_bytes=1241
+[cponly] PASS result_rollback: rollback_status=0 rollback_windows_ok=0
+[cponly] PASS result_errno_zero: errno_value=0
+[cponly] PASS result_request_bytes: request_bytes=2770 expected=2770
+[cponly] PASS result_file_size: file_size=18085024 file_size_after=18085024
+[cponly] PASS result_inode_nonzero: inode=163
+[cponly] PASS result_euid_pid: euid=0 pid=518
+[cponly] PASS result_before_sha: 7ae3e7105cd6c6410b983370c6ec73c92c0f4b34912ffdb4e756a1d74d38f306
+[cponly] PASS result_after_sha: 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS result_expected_shas: exp_before=7ae3e7105cd6c641… exp_after=7e6b37639f009c44…
+[cponly] PASS result_zero_change_zero: zero_change=0 (CP-only apply is non-zero-change)
+[cponly] PASS result_reserved_zero: reserved=00000000000000000000000000000000
+[cponly] PASS result_worker_cleanup: worker self-unlink ok
+[cponly] readback: enumerate -> /dev/cnflasha8 -> FAT extract /cpapp-b.bin (expect candidate 7e6b3763…)
+[cponly] PASS readback_cnflasha8_enumerated: /dev/cnflasha8 size=67108864 enum_seconds=0.05
+[g0] nflasha8 读 /dev/cnflasha8 @0x0 +8388608 B (1.47s, 5.5 MiB/s)
+[g0] nflasha8 读 /dev/cnflasha8 @0x800000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha8 读 /dev/cnflasha8 @0x1000000 +8388608 B (1.50s, 5.3 MiB/s)
+[cponly] PASS readback_cpapp_sha256: sha256=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 expected_candidate=7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7
+[cponly] PASS readback_windows_equal_expected: 10 windows / 1241 B; mismatches=0
+[cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
+[cponly] PASS umount: cmd2 umount returned
+[cponly] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[cponly] PASS euid_root: euid=0
+[cponly] PASS wbi_worker_sha256: wbi.so 4664 B sha256=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4 expected=e8b98ff570c92e4e06ce8b70d4fdc2ecfc7af6dbba3228be35df92eb210044c4
+[cponly] PASS wbi_worker_elf: magic=b'\x7fELF' e_machine=183
+[cponly] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[cponly] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[cponly] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[cponly] PASS mount: cmd2 mount returned
+[cponly] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[cponly] PASS wbi_request_staged_readback: cmd16 /tmp/jiritsu/a7cr.wbi.request 16 B (A7WBI001 mode=1)
+[cponly] PASS wbi_magic_abi: magic=b'A7WBR001' version=1 mode=1
+[cponly] PASS wbi_status: status=0 log_status=0
+[cponly] PASS wbi_cleanup_euid_pid: cleanup=0 euid=0 pid=518
+[cponly] PASS wbi_drop_write: drop_write=1 drop_close=0
+[cponly] PASS wbi_mode_write: mode_write=1 mode_close=0
+[cponly] PASS wbi_before_mode: b'2\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+[cponly] PASS wbi_after_mode: b'0\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+[cponly] PASS wbi_dev_unchanged: before_dev=b'*wbi4\n' after_dev=b'*wbi4\n'
+[cponly] PASS wbi_fresh_drop_log: fresh_drop_log=1 log_status=0
+[cponly] PASS wbi_reserved_zero: reserved=0
+[cponly] PASS cleanup_camera_temp: cmd18 cleanup: 8/8 ok
+[cponly] PASS umount: cmd2 umount returned
+[cponly] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[cponly] wbi-drop (write): PASS stop_reason=OK exit=0
+[cponly] write step: PASS stop_reason=OK exit=0 out=/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+[cponly] NEXT: power the camera OFF, take the battery out for >=60 s, reinsert, boot; then run: cponly_driver.py verify --out <this dir>
+[01-cp-write] >>> cp write exit 0
+[01-cp-write] >>> summary:
+V4 live-ops status — 2026-12-29 17:58:22 
+CP out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+AP out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+==============================================================================
+CP V3 (cpapp 7e6b3763… -> 7ae3e710…)
+==============================================================================
+  write                PASS   sha=7e6b37639f009c44…
+  wbi_drop             PASS  
+  verify                 -   
+  rollback               -   
+  rollback_wbi_drop      -   
+  rollback_verify        -   
+  >>> result.json verdict=INCOMPLETE final_state=None
+      step_status={"write": "PASS", "wbi_drop": "PASS", "verify": null, "rollback": null, "rollback_wbi_drop": null, "rollback_verify": null}
+  current /cp readback: 7e6b37639f009c44…  (candidate)
+==============================================================================
+AP V4 (appFw 26ca5183… + _f EN/ZH)
+==============================================================================
+  write                  -   
+  wbi_drop               -   
+  verify                 -   
+  rollback               -   
+  rollback_wbi_drop      -   
+  rollback_verify        -   
+==============================================================================
+关键 sha 期望：
+  CP   stock 7ae3e7105cd6c641…  candidate 7e6b37639f009c44…
+  appFw stock 10eee311fd2561c8…  candidate 26ca51834dea961c…
+  _f EN stock 1474d39e6190b2c1…  candidate 818879236d9388a5…
+  _f ZH stock 64530df894a14221…  candidate 37e982c881ae0550…
+------------------------------------------------------------------------------
+NEXT: cold boot #1, then run 02-cp-verify.sh
+[01-cp-write] >>> NEXT: cold boot #1 (unplug USB -> power off -> battery out >=60 s -> reinsert -> boot -> USB MSC), then: sudo -E /bin/bash "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/out/live-ops/02-cp-verify.sh"

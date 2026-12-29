@@ -1,0 +1,211 @@
+{
+  "schema": "a7cr-v4-sa-switch-candidate/v1",
+  "input": {
+    "path": "work/screencolor-port/round7/rprime/appfw/candidates/studio211/appFw-menu.so",
+    "sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+    "size": 99960744
+  },
+  "output": {
+    "sha256": "e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f",
+    "size": 99960744,
+    "state": "switch"
+  },
+  "verify": {
+    "ok": true,
+    "state": "switch",
+    "failed": [],
+    "checks": [
+      {
+        "name": "size",
+        "ok": true,
+        "detail": "99960744 (expected 99960744)"
+      },
+      {
+        "name": "speech_gate_patched",
+        "ok": true,
+        "detail": "00008052c0035fd6"
+      },
+      {
+        "name": "clamp_A_stock",
+        "ok": true,
+        "detail": "at 0x1c11f00: f303002a (stock f303002a, V3-clamped 33008052)"
+      },
+      {
+        "name": "clamp_B_stock",
+        "ok": true,
+        "detail": "at 0x2578868: f303012a (stock f303012a, V3-clamped 33008052)"
+      },
+      {
+        "name": "clamp_C_stock",
+        "ok": true,
+        "detail": "at 0x2b2c5f0: 610240b9 (stock 610240b9, V3-clamped 21008052)"
+      },
+      {
+        "name": "notify_0x7d1_patched",
+        "ok": true,
+        "detail": "at 0x1c11ee0: 477aee171f2003d5 (stock 001040b9b4d42314)"
+      },
+      {
+        "name": "notify_0x7d2_patched",
+        "ok": true,
+        "detail": "at 0x1c11fd4: 0a7aee171f2003d5 (stock 001040b977d42314)"
+      },
+      {
+        "name": "notify_0x7d3_patched",
+        "ok": true,
+        "detail": "at 0x1c120c8: cd79ee171f2003d5 (stock 001040b93ad42314)"
+      },
+      {
+        "name": "sequence_site_patched",
+        "ok": true,
+        "detail": "at 0x34c6628: 87a88b97 (expected 87a88b97)"
+      },
+      {
+        "name": "helper_exact",
+        "ok": true,
+        "detail": "len=272 sha256=7908a56f47dec318b674c045a03a693fdbd7f7614d8f7a0adeb98d17360a52ee"
+      },
+      {
+        "name": "helper_size",
+        "ok": true,
+        "detail": "272 <= 368"
+      },
+      {
+        "name": "cave_bounds",
+        "ok": true,
+        "detail": "0x17b07fc..0x17b090c <= 0x17b096c"
+      },
+      {
+        "name": "cave_tail_stock",
+        "ok": true,
+        "detail": "0x17b090c..+96 remains stock dead-speech bytes"
+      },
+      {
+        "name": "entry2_in_cave",
+        "ok": true,
+        "detail": "entry2_va=0x17b0844"
+      },
+      {
+        "name": "context_0x17b07f4",
+        "ok": true,
+        "detail": "1f1c0072a00b0054 (expected 1f1c0072a00b0054)"
+      },
+      {
+        "name": "context_0x1c11ed8",
+        "ok": true,
+        "detail": "420040b9220000b9 (expected 420040b9220000b9)"
+      },
+      {
+        "name": "context_0x1c11ee8",
+        "ok": true,
+        "detail": "c0035fd6fd7bb9a9 (expected c0035fd6fd7bb9a9)"
+      },
+      {
+        "name": "context_0x1c11fcc",
+        "ok": true,
+        "detail": "420040b9220000b9 (expected 420040b9220000b9)"
+      },
+      {
+        "name": "context_0x1c11fdc",
+        "ok": true,
+        "detail": "c0035fd6fd7bb9a9 (expected c0035fd6fd7bb9a9)"
+      },
+      {
+        "name": "context_0x1c120c0",
+        "ok": true,
+        "detail": "420040b9220000b9 (expected 420040b9220000b9)"
+      },
+      {
+        "name": "context_0x1c120d0",
+        "ok": true,
+        "detail": "c0035fd6fd7bb9a9 (expected c0035fd6fd7bb9a9)"
+      },
+      {
+        "name": "context_0x1c11ef8",
+        "ok": true,
+        "detail": "b5030191f35301a9 (expected b5030191f35301a9)"
+      },
+      {
+        "name": "context_0x1c11f04",
+        "ok": true,
+        "detail": "e00315aacaf6ed97 (expected e00315aacaf6ed97)"
+      },
+      {
+        "name": "context_0x2578860",
+        "ok": true,
+        "detail": "e00315aaf35301a9 (expected e00315aaf35301a9)"
+      },
+      {
+        "name": "context_0x2578870",
+        "ok": true,
+        "detail": "b42740f9c8d00b94 (expected b42740f9c8d00b94)"
+      },
+      {
+        "name": "context_0x2b2c5e8",
+        "ok": true,
+        "detail": "b40301916f01f597 (expected b40301916f01f597)"
+      },
+      {
+        "name": "context_0x2b2c5f4",
+        "ok": true,
+        "detail": "011000b9e00314aa (expected 011000b9e00314aa)"
+      },
+      {
+        "name": "context_0x34c661c",
+        "ok": true,
+        "detail": "7cf40694e10314aae00313aa (expected 7cf40694e10314aae00313aa)"
+      },
+      {
+        "name": "context_0x34c662c",
+        "ok": true,
+        "detail": "f35341a921058052fd7bc2a800008052 (expected f35341a921058052fd7bc2a800008052)"
+      },
+      {
+        "name": "context_0x24d3208",
+        "ok": true,
+        "detail": "fd7bbaa9fd030091f35301a9f40300aa (expected fd7bbaa9fd030091f35301a9f40300aa)"
+      },
+      {
+        "name": "context_0x24d322c",
+        "ok": true,
+        "detail": "351c0053608e1ff8f60302aa (expected 351c0053608e1ff8f60302aa)"
+      },
+      {
+        "name": "context_0x24d323c",
+        "ok": true,
+        "detail": "c0cb02f017205839 (expected c0cb02f017205839)"
+      },
+      {
+        "name": "context_0x2779600",
+        "ok": true,
+        "detail": "c0b702d0006040b9c0035fd6 (expected c0b702d0006040b9c0035fd6)"
+      },
+      {
+        "name": "context_0x277963c",
+        "ok": true,
+        "detail": "c0b702d0008840b9c0035fd6 (expected c0b702d0008840b9c0035fd6)"
+      },
+      {
+        "name": "context_0x27795ac",
+        "ok": true,
+        "detail": "c0b702d0003840b9c0035fd6 (expected c0b702d0003840b9c0035fd6)"
+      }
+    ],
+    "sha256": "e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f",
+    "size": 99960744,
+    "helper": {
+      "len": 272,
+      "sha256": "7908a56f47dec318b674c045a03a693fdbd7f7614d8f7a0adeb98d17360a52ee",
+      "entry1_va": 24840188,
+      "entry1_len": 72,
+      "entry2_va": 24840260,
+      "entry2_len": 100,
+      "send_va": 24840360,
+      "send_len": 100,
+      "cave_end": 24840460,
+      "cave_free": 96
+    }
+  },
+  "candidate_bytes_written": false,
+  "note": "apply_switch(R-prime) is pure; no 100 MB candidate is stored in this directory"
+}

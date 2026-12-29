@@ -1,0 +1,447 @@
+{
+  "schema": "a7cr-s2-step/v1",
+  "step": "verify",
+  "tool": "work/screencolor-port/round7/v4/stage2/stage2_driver.py",
+  "driver_sha256": "15eda93455bfe0a7b30185ef521d4979b83e56ac1e0f4010db86bb6e96704236",
+  "started_utc": "2026-12-29T10:07:23Z",
+  "finished_utc": "2026-12-29T10:08:36Z",
+  "duration_seconds": 73.5,
+  "camera_io": true,
+  "mock": false,
+  "status": "PASS",
+  "stop_reason": "OK",
+  "reason": "",
+  "exit_code": 0,
+  "host": {
+    "euid": 0,
+    "python": "3.15.0",
+    "platform": "macOS-15.4.1-arm64-arm-64bit-Mach-O"
+  },
+  "checks": [
+    {
+      "id": "euid_root",
+      "ok": true,
+      "hard": true,
+      "detail": "euid=0"
+    },
+    {
+      "id": "expectation_valid",
+      "ok": true,
+      "hard": true,
+      "detail": "candidate"
+    },
+    {
+      "id": "write_evidence_pass",
+      "ok": true,
+      "hard": false,
+      "detail": "s2-write.json status=PASS"
+    },
+    {
+      "id": "dump_worker_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f"
+    },
+    {
+      "id": "dump_worker_elf",
+      "ok": true,
+      "hard": true,
+      "detail": "magic=b'\\x7fELF' e_machine=183"
+    },
+    {
+      "id": "usb_mode_0e86_before",
+      "ok": true,
+      "hard": true,
+      "detail": "PIDs=['0e86'] (expect 0e86)"
+    },
+    {
+      "id": "no_0336_or_brick_state",
+      "ok": true,
+      "hard": true,
+      "detail": "no 0336/0D68/096F before auth"
+    },
+    {
+      "id": "camera_identity",
+      "ok": true,
+      "hard": true,
+      "detail": "exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]"
+    },
+    {
+      "id": "mount",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd2 mount returned"
+    },
+    {
+      "id": "no_leftover_tmp_jiritsu",
+      "ok": true,
+      "hard": false,
+      "detail": "leftover /tmp/jiritsu paths: none"
+    },
+    {
+      "id": "readback_cnflasha15_enumerated",
+      "ok": true,
+      "hard": true,
+      "detail": "/dev/cnflasha15 size=807403520 enum_seconds=0.07"
+    },
+    {
+      "id": "readback_appfw_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "sha256=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2 expected=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2"
+    },
+    {
+      "id": "readback_appfw_size",
+      "ok": true,
+      "hard": true,
+      "detail": "size=99960744 expected=99960744"
+    },
+    {
+      "id": "readback_appfw_windows",
+      "ok": true,
+      "hard": true,
+      "detail": "64 windows / 697 B; mismatches=0"
+    },
+    {
+      "id": "readback_appfw_inode",
+      "ok": true,
+      "hard": false,
+      "detail": "inode=171602 expected=171602"
+    },
+    {
+      "id": "readback_uxc_en_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "sha256=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7 expected=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7"
+    },
+    {
+      "id": "readback_uxc_en_size",
+      "ok": true,
+      "hard": true,
+      "detail": "size=146472 expected=146472"
+    },
+    {
+      "id": "readback_uxc_en_windows",
+      "ok": true,
+      "hard": true,
+      "detail": "3 windows / 874 B; mismatches=0"
+    },
+    {
+      "id": "readback_uxc_en_inode",
+      "ok": true,
+      "hard": false,
+      "detail": "inode=83666 expected=83666"
+    },
+    {
+      "id": "readback_uxc_zh_sha256",
+      "ok": true,
+      "hard": true,
+      "detail": "sha256=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4 expected=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4"
+    },
+    {
+      "id": "readback_uxc_zh_size",
+      "ok": true,
+      "hard": true,
+      "detail": "size=126640 expected=126640"
+    },
+    {
+      "id": "readback_uxc_zh_windows",
+      "ok": true,
+      "hard": true,
+      "detail": "3 windows / 790 B; mismatches=0"
+    },
+    {
+      "id": "readback_uxc_zh_inode",
+      "ok": true,
+      "hard": false,
+      "detail": "inode=83657 expected=83657"
+    },
+    {
+      "id": "cleanup_camera_temp",
+      "ok": true,
+      "hard": false,
+      "detail": "cmd18 cleanup: 11/11 ok"
+    },
+    {
+      "id": "umount",
+      "ok": true,
+      "hard": true,
+      "detail": "cmd2 umount returned"
+    },
+    {
+      "id": "camera_returned_0e86_after",
+      "ok": true,
+      "hard": false,
+      "detail": "after session PIDs=['0e86']"
+    }
+  ],
+  "warnings": [],
+  "out_dir": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1",
+  "assumed_after_cold_boot": true,
+  "evidence": {
+    "s2-write.json": "PASS",
+    "s2-rollback.json": null
+  },
+  "variant": "studio211",
+  "targets": [
+    "appfw",
+    "uxc_en",
+    "uxc_zh"
+  ],
+  "plan": "install",
+  "expected_state": "candidate",
+  "write_results": {
+    "appfw": {
+      "schema": "a7cr-s2-result/v1",
+      "phase": 10,
+      "phase_name": "DONE",
+      "status": 0,
+      "status_name": "OK",
+      "mode": 1,
+      "target_id": 0,
+      "flags": 0,
+      "window_count": 64,
+      "window_before_bytes": 697,
+      "window_after_bytes": 697,
+      "writes": 64,
+      "readback_windows_ok": 64,
+      "readback_bytes": 697,
+      "rollback_status": 0,
+      "rollback_windows_ok": 0,
+      "errno_value": 0,
+      "request_bytes": 2546,
+      "file_size_before": 99960744,
+      "file_size_after": 99960744,
+      "inode": 171602,
+      "euid": 0,
+      "pid": 518,
+      "zero_change": 0,
+      "cleanup_status": 0,
+      "st_blocks_after": 196006,
+      "before_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "after_sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+      "expected_before_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "expected_after_sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2"
+    },
+    "uxc_en": {
+      "schema": "a7cr-s2-result/v1",
+      "phase": 10,
+      "phase_name": "DONE",
+      "status": 0,
+      "status_name": "OK",
+      "mode": 1,
+      "target_id": 1,
+      "flags": 0,
+      "window_count": 3,
+      "window_before_bytes": 62,
+      "window_after_bytes": 874,
+      "writes": 3,
+      "readback_windows_ok": 3,
+      "readback_bytes": 874,
+      "rollback_status": 0,
+      "rollback_windows_ok": 0,
+      "errno_value": 0,
+      "request_bytes": 1112,
+      "file_size_before": 145660,
+      "file_size_after": 146472,
+      "inode": 83666,
+      "euid": 0,
+      "pid": 518,
+      "zero_change": 0,
+      "cleanup_status": 0,
+      "st_blocks_after": 290,
+      "before_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+      "after_sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+      "expected_before_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+      "expected_after_sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7"
+    },
+    "uxc_zh": {
+      "schema": "a7cr-s2-result/v1",
+      "phase": 10,
+      "phase_name": "DONE",
+      "status": 0,
+      "status_name": "OK",
+      "mode": 1,
+      "target_id": 2,
+      "flags": 0,
+      "window_count": 3,
+      "window_before_bytes": 62,
+      "window_after_bytes": 790,
+      "writes": 3,
+      "readback_windows_ok": 3,
+      "readback_bytes": 790,
+      "rollback_status": 0,
+      "rollback_windows_ok": 0,
+      "errno_value": 0,
+      "request_bytes": 1028,
+      "file_size_before": 125912,
+      "file_size_after": 126640,
+      "inode": 83657,
+      "euid": 0,
+      "pid": 518,
+      "zero_change": 0,
+      "cleanup_status": 0,
+      "st_blocks_after": 250,
+      "before_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+      "after_sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+      "expected_before_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+      "expected_after_sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4"
+    }
+  },
+  "device": {
+    "usb_devices_before": [
+      {
+        "pid": "0e86",
+        "product": "ILCE-7CR",
+        "interfaces": [
+          8
+        ]
+      }
+    ],
+    "model": "ILCE-7CR",
+    "normal_usb": "054c:0e86",
+    "usb_serial": "D1327034D646",
+    "usb_serial_sha256": "e6eafb81fcdfb6344eaa2d8a0446f272cafff2f9353e087041c52eba25795391",
+    "bus": 3,
+    "ports": [
+      1
+    ],
+    "usb_devices_after": [
+      {
+        "pid": "0e86",
+        "product": "ILCE-7CR",
+        "interfaces": [
+          8
+        ]
+      }
+    ]
+  },
+  "readback": {
+    "device_path": "/dev/cnflasha15",
+    "partition": "nflasha15",
+    "fs": "ext2",
+    "expected_state": "candidate",
+    "targets": {
+      "appfw": {
+        "sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+        "size": 99960744,
+        "expected_sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+        "expected_size": 99960744,
+        "equal_expected": true,
+        "inode": 171602,
+        "expected_inode": 171602,
+        "inode_matches": true,
+        "i_blocks_sectors": 196006,
+        "i_size": 99960744,
+        "window_count": 64,
+        "window_bytes": 697,
+        "window_mismatches": [],
+        "windows_all_match": true,
+        "extract_meta": {
+          "fs": "ext2",
+          "fs_path": "/lib/appFw.so",
+          "inode": 171602,
+          "mode": "0o100555",
+          "size": 99960744,
+          "block_size": 1024,
+          "inode_size": 256,
+          "has_extents": false,
+          "inode_blocks_first5": [
+            751204,
+            751205,
+            751206,
+            751207,
+            751208
+          ]
+        }
+      },
+      "uxc_en": {
+        "sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+        "size": 146472,
+        "expected_sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+        "expected_size": 146472,
+        "equal_expected": true,
+        "inode": 83666,
+        "expected_inode": 83666,
+        "inode_matches": true,
+        "i_blocks_sectors": 290,
+        "i_size": 146472,
+        "window_count": 3,
+        "window_bytes": 874,
+        "window_mismatches": [],
+        "windows_all_match": true,
+        "extract_meta": {
+          "fs": "ext2",
+          "fs_path": "/share/app/string_english_f.uxc",
+          "inode": 83666,
+          "mode": "0o100644",
+          "size": 146472,
+          "block_size": 1024,
+          "inode_size": 256,
+          "has_extents": false,
+          "inode_blocks_first5": [
+            345680,
+            345681,
+            345682,
+            345683,
+            345684
+          ]
+        }
+      },
+      "uxc_zh": {
+        "sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+        "size": 126640,
+        "expected_sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+        "expected_size": 126640,
+        "equal_expected": true,
+        "inode": 83657,
+        "expected_inode": 83657,
+        "inode_matches": true,
+        "i_blocks_sectors": 250,
+        "i_size": 126640,
+        "window_count": 3,
+        "window_bytes": 790,
+        "window_mismatches": [],
+        "windows_all_match": true,
+        "extract_meta": {
+          "fs": "ext2",
+          "fs_path": "/share/app/string_simplifiedchinese_f.uxc",
+          "inode": 83657,
+          "mode": "0o100644",
+          "size": 126640,
+          "block_size": 1024,
+          "inode_size": 256,
+          "has_extents": false,
+          "inode_blocks_first5": [
+            344856,
+            344857,
+            344858,
+            344859,
+            344860
+          ]
+        }
+      }
+    },
+    "all_ok": true,
+    "enum_seconds": 0.07,
+    "seconds": 40.34,
+    "window_fetches": 27,
+    "bytes_fetched": 226492416,
+    "source_calls": 27,
+    "source_bytes": 226492416
+  },
+  "phase": "done",
+  "cleanup": {
+    "/tmp/jiritsu/a7cr.s2.request": true,
+    "/tmp/jiritsu/a7cr.s2.result": true,
+    "/tmp/jiritsu/a7cr.s2.remount": true,
+    "/tmp/jiritsu/a7cr.wbi.request": true,
+    "/tmp/jiritsu/a7cr.wbi.result": true,
+    "/tmp/jiritsu/a7cr.g1.request": true,
+    "/tmp/jiritsu/a7cr.g1.result": true,
+    "/tmp/jiritsu/a7cr.updater.request": true,
+    "/tmp/jiritsu/a7cr.updater.result": true,
+    "/tmp/jiritsu/a7cr.updater.chunk": true,
+    "/tmp/jiritsu/libJit.so": true
+  }
+}

@@ -1,0 +1,4 @@
+checks 503 total, 0 failed
+variant 15 ui_type_b81=False sha eff318cb23b94d509a548b65c3d8723bec63725da9a4a0e03b244993cd139706 diff runs 71 bytes 193
+ 0
+mapping: 1=偏绿 G+6(raw 14), 2=偏绿 G+5(raw 13), 3=偏绿 G+4(raw 12), 4=偏绿 G+3(raw 11), 5=偏绿 G+2(raw 10), 6=偏绿 G+1(raw 9), 7=偏绿 G+0.5(raw 8), 8=标准 (0)(raw 7), 9=偏品 M+0.5(raw 6), 10=偏品 M+1(raw 5), 11=偏品 M+2(raw 4), 12=偏品 M+3(raw 3), 13=偏品 M+4(raw 2), 14=偏品 M+5(raw 1), 15=偏品 M+6(raw 0)

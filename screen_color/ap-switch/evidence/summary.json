@@ -1,0 +1,103 @@
+{
+  "schema": "a7cr-v4-sa-switch-summary/v1",
+  "inputs": {
+    "rprime_sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+    "stock_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+    "v3_appfw_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+    "v3_cp_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7"
+  },
+  "helper": {
+    "len": 272,
+    "sha256": "7908a56f47dec318b674c045a03a693fdbd7f7614d8f7a0adeb98d17360a52ee",
+    "entry1_len": 72,
+    "entry2_va": "0x17b0844",
+    "entry2_len": 100,
+    "send_va": "0x17b08a8",
+    "cave_end": "0x17b090c",
+    "cave_free": 96
+  },
+  "sa_candidate_sha256": "e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f",
+  "sa_candidate_size": 99960744,
+  "verify": {
+    "ok": true,
+    "state": "switch",
+    "checks_ok": 35,
+    "checks_total": 35,
+    "failed": []
+  },
+  "diff_vs_rprime": {
+    "runs": 23,
+    "bytes": 258
+  },
+  "diff_vs_stock": {
+    "runs": 34,
+    "bytes": 334
+  },
+  "diff_vs_v3": {
+    "runs": 40,
+    "bytes": 296
+  },
+  "edits": [
+    {
+      "id": "restore_clamp_A",
+      "offset": "0x1c11f00",
+      "old_len": 4,
+      "new_len": 4
+    },
+    {
+      "id": "restore_clamp_B",
+      "offset": "0x2578868",
+      "old_len": 4,
+      "new_len": 4
+    },
+    {
+      "id": "restore_clamp_C",
+      "offset": "0x2b2c5f0",
+      "old_len": 4,
+      "new_len": 4
+    },
+    {
+      "id": "hook_0x7d1_notify_tail",
+      "offset": "0x1c11ee0",
+      "old_len": 8,
+      "new_len": 8
+    },
+    {
+      "id": "helper_head",
+      "offset": "0x17b07fc",
+      "old_len": 224,
+      "new_len": 224
+    },
+    {
+      "id": "helper_tail_extension",
+      "offset": "0x17b08dc",
+      "old_len": 48,
+      "new_len": 48
+    },
+    {
+      "id": "sequence_site_retarget",
+      "offset": "0x34c6628",
+      "old_len": 4,
+      "new_len": 4
+    }
+  ],
+  "off": {
+    "temp_raw": 4,
+    "profile_raw": 15,
+    "frames": [
+      "0xa4",
+      "0xbf"
+    ],
+    "display": 0,
+    "profile_en": "Stock Neutral",
+    "profile_zh": "原厂直通",
+    "compute_active_config_hex": "808080b1000000000000000100000000000000010000000000000001",
+    "equals_boot_config": true
+  },
+  "on_default": {
+    "temp_raw": 4,
+    "profile_raw": 7,
+    "display": 8,
+    "compute_active_config_hex": "808080b1000000000000000100000000000000010000000000000001"
+  }
+}

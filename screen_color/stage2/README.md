@@ -1,53 +1,44 @@
-# round7/v3/stage2 — V3 AP 写入（appFw 不变 + 2 个 V3 UXC）
+# round7/v4/stage2 — V4 AP 写入（appFw + `_f` EN/ZH；仅 studio211）
 
-> 2026-12-24 · task-88（R7-V3B）· `v3-driver-builder` · **离线交付；未碰相机**
-> 本目录从 `round7/v2b/stage2/` 复制并 **re-pin 到 V3 UXC**：沿用 remount worker（`/usr` ro→rw→ro），
-> 只换两个 UXC 候选并重新 derive windows / manifest / ABI。只写本目录；`v2b/stage2/`、`stage2-remount/`、`v3/live/` 等只读。
+> 2026-12-29 · task-112 (V4-E) · lead 接续（原代理因 ACCOUNT_QUOTA 中断）· **离线交付；未碰相机**
+> 从 `round7/rprime/stage2` 克隆并 re-pin 到 **V4**：appFw `26ca5183…`（64 窗/697 B）+ **`_f` EN/ZH**（替换 V3 func_j targets）；CP 仍 V3 不动；func_j 保持 stock（不写）。
 
 ## 关键产物
 
 | 文件 | 说明 |
 |---|---|
-| `stage2_driver.py` | V3 AP driver，sha256 `3251ede39dd63997b6397d2f0574e3fe2b3883aca67da07b5c9bb1e39f4a6f9f` |
-| `stage2_abi.py` | ABI + V3 pin，sha256 `a85acee3044c167950ad72fd1fb5fb034904b90ae2366e8178ea53772c8cac97` |
-| `stage2_manifest.json` | 重新 derive（sha `974ffdd1…`）；含 `v3_cp_live`（CP `7e6b3763…`）|
-| `derive_stage2.py` | 重新 derive windows/manifest + 内联 apply/rollback assert（V3）|
-| `windows/` | 18 个窗口 JSON（appFw 14 窗/255 B；UXC EN 3 窗 46→918；UXC ZH 3 窗 46→918）|
-| `candidates/` | V3 UXC 副本：EN `fdee59ba…`（158,972 B）、ZH `39b84476…`（139,172 B）|
-| `a7apwrite.so` / `a7remountprobe.so` | 与 v2b 同 worker（未改）：`8ee1254f…` / `92b5a6c4…` |
-| `RUNBOOK-STAGE2.md` | **真机 AP install / verify / rollback 完整绝对路径命令 + 判读 + 停手** |
-| `REPORT.md` | 主报告：差异、windows 表、sha、tests、风险 |
-| `SHA256SUMS` | 覆盖本目录全部交付文件（`out/`、`build/` 除外）|
+| `stage2_driver.py` | V4 AP 驱动（sha `15eda934…`）；`write/verify/rollback/rollback-verify/wbi-drop/...` |
+| `stage2_abi.py` | ABI + V4 pin（sha `1c943093…`）；appfw 64 窗/697 B；`_f` EN/ZH inode 83666/83657，i_blocks 288→290 / 248→250 |
+| `stage2_manifest.json` | derive 生成（sha 见 `SHA256SUMS`；仅 studio211；含 V3 CP ref） |
+| `derive_stage2.py` | 从 stock + V4 候选重新 derive windows/manifest（含最小 gap 合并 105→64 窗）；断言/回放 |
+| `candidates/` | `appFw-menu.so`（`26ca5183…`）、`uxc_en.uxc`（`81887923…`，`_f`）、`uxc_zh.uxc`（`37e982c8…`，`_f`） |
+| `windows/` | 9 个 JSON：appFw 64 windows/697 B（install/rollback/zero-change identity）；`_f` EN 3 窗（62+812）、ZH 3 窗（62+728）；zero-change 2 窗/62 B |
+| `a7apwrite.so` | 重建（路径改为 `_f`；sha `bc9a6ccb…`）；`a7remountprobe.so` 不变（`92b5a6c4…`） |
+| `out/v4-ap-mock-1/`、`out/v4-ap-mock-zero-1/` | **离线 MOCK** out（`MOCK-OFFLINE.md`；非真机） |
+| `RUNBOOK-STAGE2.md` / `REPORT.md` | AP 真机命令/判读/停手 + 构建报告 |
+| `SHA256SUMS` | 覆盖交付文件（`out/`、`build/` 除外） |
 
-## 新数字（V3；相对 V2-B）
-
-- UXC EN：`9609ba79…`（158,100）→ **`fdee59ba…`（158,972）**；3 窗 = 2 编辑 46 B + append **872 B @158,100**（V2-B 是 158,964 / 864）。
-- UXC ZH：`35f7f7ed…`（138,300）→ **`39b84476…`（139,172）**；3 窗 = 2 编辑 46 B + append **872 B @138,300**（V2-B 是 139,180 / 880）。
-- appFw：`10eee311…` → `262977cd…`，**未变**（14 窗 / 255 B；与 v2b 逐字节相同）。
-- ext2：EN 155→156 块（i_blocks 312→314，分配 1 新块）；ZH 136 块（i_blocks 274 不变）；appFw 不变。
-
-## 快速开始（离线，非 root）
+## 快速验证（离线，非 root）
 
 ```bash
-cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2"
-
-/usr/local/bin/python3 stage2_driver.py check       # 48/48 PASS
-/usr/local/bin/python3 stage2_driver.py selftest    # 96/96 PASS
-/usr/local/bin/python3 tests/run_tests.py           # 10/10 步 PASS（含 SHA256SUMS -c）
-/usr/local/bin/python3 tools/verify_roundtrip.py    # 70/70 PASS（apply/rollback 往返）
-shasum -a 256 -c SHA256SUMS                         # 全 OK
+cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2"
+/usr/local/bin/python3 stage2_driver.py check        # 67/67 PASS
+/usr/local/bin/python3 stage2_driver.py selftest     # 91/91 PASS
+/usr/local/bin/python3 tests/run_tests.py            # 10/10 steps PASS
+/usr/local/bin/python3 tools/verify_roundtrip.py     # 39/39 PASS
+/usr/local/bin/python3 tools/run_mock_offline.py --clean   # OFFLINE/MOCK PASS
+shasum -a 256 -c SHA256SUMS                          # 全 OK
 ```
 
-## 真机（先读 `RUNBOOK-STAGE2.md`）
+## 真机（先读 `RUNBOOK-STAGE2.md`；前置 CP V3）
 
-- 前置：按 `round7/v3/RUNBOOK.md` §3.1–3.3 先完成 **CP V3** write → 冷启 → verify PASS。
-- **AP install**：`sudo -E .../v3/stage2/stage2_driver.py write --plan install --wbi-drop --out .../v3/stage2/out/v3-ap-install-1`
-- **冷启** → **AP verify `--expect candidate`（必跑！）** → 菜单测试（`v3/RUNBOOK.md` §3.7/§4）→ 回中性 →
-  **AP rollback**（同一 out）→ 冷启 → **AP rollback-verify** → 接 CP rollback。
-- **不要用 `round7/stage2-remount/` 或 `v2b/stage2/` 的 driver**（分别 pin V2-A / V2-B UXC）。
+- 仅 **Studio 2.11 / studio211**；golden201 不支持。
+- 当前相机应为 **stock**：appFw `10eee311…`、`_f` `1474d39e…`/`64530df8…`、func_j `9609ba79…`/`35f7f7ed…`、CP `7ae3e710…`。先按根 `v4/RUNBOOK.md` 安装/验证 CP V3（`7e6b3763…`）。
+- AP install：`.../v4/stage2/stage2_driver.py write --plan install --wbi-drop --out .../v4/stage2/out/v4-ap-install-1`
+- 冷启 → `verify --expect candidate` → V4 菜单测试 → `rollback --wbi-drop` → 冷启 → `rollback-verify` → CP rollback。
+- **func_j 不写**（保持 stock）；**`_f` 才是 V4 的 UXC**；不要用 V3/R′ 的 driver/out。
+- `out/v4-ap-mock-*` 是 MOCK；真机 out `out/v4-ap-install-1` 当前不存在，install 前检查它不存在。
 
 ## 边界
 
-- 全离线：未写真机、未拍照；真机结果待机主执行。
-- `stage2-remount` 的 `/usr` ext2 无 journal 风险不变（rw 窗口内不要断电/拔线）。
-- 顶层 `round7/v3/SHA256SUMS` 由 v3-docs-writer 生成、不含本目录；本目录 `SHA256SUMS` 自洽。
+- 全离线；未触相机。V4 未上机；菜单呈现、S-A 真开关/非语音副作用、旧 stored raw 15、ui_type、loader 风险见 `../appfw/REPORT.md`、`../ap-switch/REPORT.md`、`../menu-edits/REPORT.md`、根 `../RUNBOOK.md`。

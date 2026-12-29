@@ -11,8 +11,8 @@
  *
  * WHITELIST — the ONLY three data paths this worker can ever open:
  *   target_id 0  /usr/lib/appFw.so
- *   target_id 1  /usr/share/app/string_english_func_j.uxc
- *   target_id 2  /usr/share/app/string_simplifiedchinese_func_j.uxc
+ *   target_id 1  /usr/share/app/string_english_f.uxc
+ *   target_id 2  /usr/share/app/string_simplifiedchinese_f.uxc
  * (all three are files of the ext2 partition nflasha15, mounted at /usr on
  * the camera; the request only carries a target_id, never a path string.)
  * The only other paths it ever touches:
@@ -161,8 +161,8 @@ static const char A7AP_P_PROC_MOUNTS[] = "/proc/mounts";
 static const char A7AP_P_USR[] = "/usr";
 /* the three whitelisted data targets (nflasha15 ext2 is mounted at /usr) */
 static const char A7AP_P_APPFW[] = "/usr/lib/appFw.so";
-static const char A7AP_P_UXC_EN[] = "/usr/share/app/string_english_func_j.uxc";
-static const char A7AP_P_UXC_ZH[] = "/usr/share/app/string_simplifiedchinese_func_j.uxc";
+static const char A7AP_P_UXC_EN[] = "/usr/share/app/string_english_f.uxc";
+static const char A7AP_P_UXC_ZH[] = "/usr/share/app/string_simplifiedchinese_f.uxc";
 
 static const char *a7ap_target_path(u32 target_id) {
     switch (target_id) {

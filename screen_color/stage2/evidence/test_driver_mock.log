@@ -1,14 +1,15 @@
 == stage2_driver mock-camera end-to-end tests ==
 PASS  nflasha15 dump present  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/live/out/parts/nflasha15.bin
-PASS  appFw stock copy present  :: /tmp/appFw.211.so
+PASS  appFw stock copy present  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/build/stock_cache/appfw.bin
 PASS  mock camera module importable
 
 --- S1: G1-AP zero-change drill ---
 PASS  S1 write zero-change exit 0  :: [s2] NEXT: cold boot (power off, battery out >=60 s, boot) then: stage2_driver.py verify --expect stock --out <this dir>
-PASS  S1 root shas unchanged (stock)  :: {'appfw': '10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a', 'uxc_en': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec', 'uxc_zh': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'}
+PASS  S1 root shas unchanged (stock)  :: {'appfw': '10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a', 'uxc_en': '1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd', 'uxc_zh': '64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482'}
 PASS  S1 write step PASS, plan=zero-change  :: PASS
 PASS  S1 all 3 worker results status 0 / zero_change=1  :: {'appfw': 0, 'uxc_en': 0, 'uxc_zh': 0}
 PASS  S1 worker result after_sha == stock for all 3
+PASS  S1 appFw zero-change 64 windows / 697 B, writes=64 readback=64/697  :: (64, 64, 697)
 PASS  S1 readback candidate? -> stock expected, all_ok
 PASS  S1 wbi drop PASS
 PASS  S1 remount report OK for all 3 targets (rw+ro verified, errno 0)  :: {'appfw': (0, 0, 0), 'uxc_en': (0, 0, 0), 'uxc_zh': (0, 0, 0)}
@@ -21,23 +22,24 @@ PASS  S1 status exit 0
 
 --- S2: install -> verify -> rollback -> rollback-verify ---
 PASS  S2 write install exit 0  :: [s2] NEXT: cold boot (power off, battery out >=60 s, boot) then: stage2_driver.py verify --expect candidate --out <this dir>
-PASS  S2 root shas == candidates after write  :: {'appfw': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c', 'uxc_en': 'fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d', 'uxc_zh': '39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f'}
-PASS  S2 UXC sizes grew: 158,100->158,972 / 138,300->139,172 (V3)  :: (158972, 139172)
+PASS  S2 root shas == candidates after write  :: {'appfw': '26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2', 'uxc_en': '818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7', 'uxc_zh': '37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4'}
+PASS  S2 UXC sizes grew: 145,660->146,472 / 125,912->126,640 (V4 _f)  :: (146472, 126640)
 PASS  S2 write PASS + readback candidate all_ok
-PASS  S2 uxc_en install: writes=3 readback_bytes=918 (46 edit + 872 append)  :: (3, 918)
-PASS  S2 appfw install: 14 windows / 255 B
-PASS  S2 uxc_en readback i_blocks 314 (312+2 = 1 new block allocated)  :: 314
-PASS  S2 uxc_zh readback i_blocks 274 (no allocation)  :: 274
+PASS  S2 uxc_en install: writes=3 readback_bytes=874 (62 edit + 812 append)  :: (3, 874)
+PASS  S2 appfw install: 64 windows / 697 B, writes=64 readback=64/697  :: (64, 64, 697)
+PASS  S2 appFw after_sha == V4 26ca5183… (R′ + S-A + menu)  :: 26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+PASS  S2 uxc_en readback i_blocks 290 (288+2 = 1 new block allocated)  :: 290
+PASS  S2 uxc_zh readback i_blocks 250 (248+2 = 1 new block allocated)  :: 250
 PASS  S2 install remount reports OK for all 3 (grow windows written while rw)  :: {'appfw': (0, 0, 0), 'uxc_en': (0, 0, 0), 'uxc_zh': (0, 0, 0)}
 PASS  S2 /proc/mounts back to ro after install  :: /dev/nflasha15 /usr ext2 ro,nodiratime,noatime,sync 0 0
 PASS  S2 verify (expect candidate) exit 0  :: [s2]   remount[write/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
 PASS  S2 verdict PASS / final_state candidate  :: ('PASS', 'candidate')
 PASS  S2 rollback exit 0  :: [s2] NEXT: cold boot then: stage2_driver.py rollback-verify --out <this dir>
-PASS  S2 root shas == stock after rollback  :: {'appfw': '10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a', 'uxc_en': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec', 'uxc_zh': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'}
-PASS  S2 UXC sizes back to 158,100 / 138,300
+PASS  S2 root shas == stock after rollback  :: {'appfw': '10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a', 'uxc_en': '1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd', 'uxc_zh': '64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482'}
+PASS  S2 UXC sizes back to 145,660 / 125,912
 PASS  S2 rollback PASS + readback stock all_ok
 PASS  S2 rollback uxc_en writes=2 (truncate window not pwritten)  :: 2
-PASS  S2 rollback readback i_blocks uxc_en back to 312  :: 312
+PASS  S2 rollback readback i_blocks uxc_en back to 288  :: 288
 PASS  S2 rollback-verify exit 0  :: [s2]   remount[rollback/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
 PASS  S2 verdict ROLLED_BACK / final_state stock  :: ('ROLLED_BACK', 'stock')
 PASS  S2 step_status all PASS  :: {'write': 'PASS', 'wbi_drop': 'PASS', 'verify': 'PASS', 'rollback': 'PASS', 'rollback_wbi_drop': 'PASS', 'rollback_verify': 'PASS'}
@@ -76,7 +78,7 @@ PASS  S7 verify FAIL readback_mismatch  :: ('FAIL', 'readback_mismatch')
 
 --- S8: partial write failure -> partial rollback recovery ---
 PASS  S8 write exits 4 (uxc_en pwrite failure after appfw success)  :: 4
-PASS  S8 partial state: appfw==candidate, uxc_en/uxc_zh==stock  :: {'appfw': '262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c', 'uxc_en': '9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec', 'uxc_zh': '35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2'}
+PASS  S8 partial state: appfw==candidate, uxc_en/uxc_zh==stock  :: {'appfw': '26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2', 'uxc_en': '1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd', 'uxc_zh': '64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482'}
 PASS  S8 write results: appfw 0, uxc_en 12 with rollback 0, no uxc_zh result
 PASS  S8 partial rollback (auto targets) exit 0  :: [s2] NEXT: cold boot then: stage2_driver.py rollback-verify --out <this dir>
 PASS  S8 partial rollback auto-selected only appfw  :: ['appfw']
@@ -105,7 +107,7 @@ PASS  S10 readback not reached (write failed before open)
 --- S11: ro restore failure -> remount_ro_failed ---
 PASS  S11 write exits 4  :: 4
 PASS  S11 stop_reason remount_ro_failed  :: ('FAIL', 'remount_ro_failed')
-PASS  S11 appfw status 23 REMOUNT_RO, errno 1, writes=14 (data written)  :: ('REMOUNT_RO', 1, 14)
+PASS  S11 appfw status 23 REMOUNT_RO, errno 1, writes=64 (data written)  :: ('REMOUNT_RO', 1, 64)
 PASS  S11 report RO_FAILED ro_errno=1 ro_verified=0  :: RO_FAILED
 PASS  S11 appFw == candidate (write finished), mock /proc/mounts left rw
 PASS  S11 no partial-rollback step was started by the driver (results only appfw)
@@ -116,7 +118,7 @@ PASS  S12 probe status FAIL, stop_reason remount_probe_failed  :: ('FAIL', 'remo
 PASS  S12 report RW_FAILED rw_errno=1, mounts still ro, target untouched
 PASS  S12 probe cleanup removed camera-side report/worker leftovers
 
-test_driver_mock: 92/92 PASS; 35.5s
+test_driver_mock: 94/94 PASS; 33.1s
 RESULT: PASS
 
 [exit=0]

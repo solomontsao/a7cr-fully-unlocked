@@ -9,6 +9,7 @@ a7apwrite_remount.h: OK
 a7remountprobe.c: OK
 a7remountprobe.so: OK
 build_a7apwrite.py: OK
+candidates/appFw-menu.so: OK
 candidates/uxc_en.uxc: OK
 candidates/uxc_zh.uxc: OK
 derive_stage2.py: OK
@@ -17,6 +18,7 @@ evidence/check.json: OK
 evidence/check.txt: OK
 evidence/derive_stage2.txt: OK
 evidence/host_test.txt: OK
+evidence/mock_offline.txt: OK
 evidence/roundtrip.txt: OK
 evidence/run_tests.txt: OK
 evidence/selftest.json: OK
@@ -44,17 +46,9 @@ tests/test_driver_mock.py: OK
 tests/test_remount_probe_host.py: OK
 tests/test_worker_host.py: OK
 tools/make_sha256sums.py: OK
+tools/run_mock_offline.py: OK
 tools/verify_roundtrip.py: OK
 tools/verify_stage2_elf.py: OK
-windows/golden201-appfw-install.json: OK
-windows/golden201-appfw-rollback.json: OK
-windows/golden201-appfw-zero-change.json: OK
-windows/golden201-uxc_en-install.json: OK
-windows/golden201-uxc_en-rollback.json: OK
-windows/golden201-uxc_en-zero-change.json: OK
-windows/golden201-uxc_zh-install.json: OK
-windows/golden201-uxc_zh-rollback.json: OK
-windows/golden201-uxc_zh-zero-change.json: OK
 windows/studio211-appfw-install.json: OK
 windows/studio211-appfw-rollback.json: OK
 windows/studio211-appfw-zero-change.json: OK

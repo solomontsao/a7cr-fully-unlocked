@@ -1,8 +1,8 @@
 {
   "schema": "a7cr-a7apwrite-layout/v1",
   "file": "a7apwrite.so",
-  "size": 17056,
-  "sha256": "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415",
+  "size": 17048,
+  "sha256": "bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8",
   "role": "A7CR A7AP zero-change window rewrite payload (dlopen \u2192 DT_INIT \u2192 _init)",
   "build": {
     "target": "aarch64-unknown-linux-gnu",
@@ -43,7 +43,7 @@
     "e_version": 1,
     "e_entry": 0,
     "e_phoff": 64,
-    "e_shoff": 16160,
+    "e_shoff": 16152,
     "e_flags": 0,
     "e_ehsize": 64,
     "e_phentsize": 56,
@@ -67,15 +67,15 @@
       "p_flags": 4,
       "p_offset": 0,
       "p_vaddr": 0,
-      "p_filesz": 1736,
-      "p_memsz": 1736,
+      "p_filesz": 1728,
+      "p_memsz": 1728,
       "p_align": 65536
     },
     {
       "p_type": "PT_LOAD",
       "p_flags": 5,
-      "p_offset": 1736,
-      "p_vaddr": 67272,
+      "p_offset": 1728,
+      "p_vaddr": 67264,
       "p_filesz": 14028,
       "p_memsz": 14028,
       "p_align": 65536
@@ -83,17 +83,17 @@
     {
       "p_type": "PT_LOAD",
       "p_flags": 6,
-      "p_offset": 15768,
-      "p_vaddr": 146840,
+      "p_offset": 15760,
+      "p_vaddr": 146832,
       "p_filesz": 160,
-      "p_memsz": 616,
+      "p_memsz": 624,
       "p_align": 65536
     },
     {
       "p_type": "PT_LOAD",
       "p_flags": 6,
-      "p_offset": 15928,
-      "p_vaddr": 212536,
+      "p_offset": 15920,
+      "p_vaddr": 212528,
       "p_filesz": 0,
       "p_memsz": 207088,
       "p_align": 65536
@@ -101,8 +101,8 @@
     {
       "p_type": "PT_DYNAMIC",
       "p_flags": 6,
-      "p_offset": 15768,
-      "p_vaddr": 146840,
+      "p_offset": 15760,
+      "p_vaddr": 146832,
       "p_filesz": 160,
       "p_memsz": 160,
       "p_align": 8
@@ -110,17 +110,17 @@
     {
       "p_type": "PT_GNU_RELRO",
       "p_flags": 4,
-      "p_offset": 15768,
-      "p_vaddr": 146840,
+      "p_offset": 15760,
+      "p_vaddr": 146832,
       "p_filesz": 160,
-      "p_memsz": 616,
+      "p_memsz": 624,
       "p_align": 1
     },
     {
       "p_type": "PT_GNU_EH_FRAME",
       "p_flags": 4,
-      "p_offset": 1268,
-      "p_vaddr": 1268,
+      "p_offset": 1256,
+      "p_vaddr": 1256,
       "p_filesz": 108,
       "p_memsz": 108,
       "p_align": 4
@@ -208,7 +208,7 @@
       "sh_flags": 50,
       "sh_addr": 688,
       "sh_offset": 688,
-      "sh_size": 580,
+      "sh_size": 568,
       "sh_link": 0,
       "sh_info": 0,
       "sh_addralign": 1,
@@ -219,8 +219,8 @@
       "name": ".eh_frame_hdr",
       "sh_type": "SHT_PROGBITS",
       "sh_flags": 2,
-      "sh_addr": 1268,
-      "sh_offset": 1268,
+      "sh_addr": 1256,
+      "sh_offset": 1256,
       "sh_size": 108,
       "sh_link": 0,
       "sh_info": 0,
@@ -232,8 +232,8 @@
       "name": ".eh_frame",
       "sh_type": "SHT_PROGBITS",
       "sh_flags": 2,
-      "sh_addr": 1376,
-      "sh_offset": 1376,
+      "sh_addr": 1368,
+      "sh_offset": 1368,
       "sh_size": 360,
       "sh_link": 0,
       "sh_info": 0,
@@ -245,8 +245,8 @@
       "name": ".text",
       "sh_type": "SHT_PROGBITS",
       "sh_flags": 6,
-      "sh_addr": 67272,
-      "sh_offset": 1736,
+      "sh_addr": 67264,
+      "sh_offset": 1728,
       "sh_size": 14028,
       "sh_link": 0,
       "sh_info": 0,
@@ -258,8 +258,8 @@
       "name": ".dynamic",
       "sh_type": "SHT_DYNAMIC",
       "sh_flags": 3,
-      "sh_addr": 146840,
-      "sh_offset": 15768,
+      "sh_addr": 146832,
+      "sh_offset": 15760,
       "sh_size": 160,
       "sh_link": 4,
       "sh_info": 0,
@@ -271,9 +271,9 @@
       "name": ".relro_padding",
       "sh_type": "SHT_NOBITS",
       "sh_flags": 3,
-      "sh_addr": 147000,
-      "sh_offset": 15928,
-      "sh_size": 456,
+      "sh_addr": 146992,
+      "sh_offset": 15920,
+      "sh_size": 464,
       "sh_link": 0,
       "sh_info": 0,
       "sh_addralign": 1,
@@ -284,8 +284,8 @@
       "name": ".bss",
       "sh_type": "SHT_NOBITS",
       "sh_flags": 3,
-      "sh_addr": 212536,
-      "sh_offset": 15928,
+      "sh_addr": 212528,
+      "sh_offset": 15920,
       "sh_size": 207088,
       "sh_link": 0,
       "sh_info": 0,
@@ -298,7 +298,7 @@
       "sh_type": "SHT_PROGBITS",
       "sh_flags": 48,
       "sh_addr": 0,
-      "sh_offset": 15928,
+      "sh_offset": 15920,
       "sh_size": 109,
       "sh_link": 0,
       "sh_info": 0,
@@ -311,7 +311,7 @@
       "sh_type": "SHT_STRTAB",
       "sh_flags": 0,
       "sh_addr": 0,
-      "sh_offset": 16037,
+      "sh_offset": 16029,
       "sh_size": 119,
       "sh_link": 0,
       "sh_info": 0,
@@ -354,7 +354,7 @@
     },
     {
       "d_tag": "DT_INIT",
-      "d_val": 67272
+      "d_val": 67264
     },
     {
       "d_tag": "DT_NULL",
@@ -375,7 +375,7 @@
       "name": "_init",
       "st_info": "Container({'bind': 'STB_GLOBAL', 'type': 'STT_FUNC'})",
       "st_shndx": "8",
-      "st_value": 67272,
+      "st_value": 67264,
       "st_size": 7732
     }
   ],
@@ -397,7 +397,7 @@
     "hash_off": 648,
     "dynstr_off": 672,
     "rodata_off": 688,
-    "rodata_size": 580,
+    "rodata_size": 568,
     "rodata_sections": [
       {
         "name": ".rodata.cst16",
@@ -412,21 +412,21 @@
       {
         "name": ".rodata",
         "off": 72,
-        "size": 508
+        "size": 496
       }
     ],
-    "eh_frame_hdr_off": 1268,
+    "eh_frame_hdr_off": 1256,
     "eh_frame_hdr_size": 108,
-    "eh_frame_off": 1376,
+    "eh_frame_off": 1368,
     "eh_frame_size": 360,
-    "text_off": 1736,
-    "text_vaddr": 67272,
+    "text_off": 1728,
+    "text_vaddr": 67264,
     "text_size": 14028,
-    "dyn_off": 15768,
-    "dyn_vaddr": 146840,
-    "relro_pad_size": 456,
-    "bss_off": 15928,
-    "bss_vaddr": 212536,
+    "dyn_off": 15760,
+    "dyn_vaddr": 146832,
+    "relro_pad_size": 464,
+    "bss_off": 15920,
+    "bss_vaddr": 212528,
     "bss_size": 207088,
     "bss_sections": [
       {
@@ -435,8 +435,8 @@
         "size": 207088
       }
     ],
-    "comment_off": 15928,
-    "shstrtab_off": 16037
+    "comment_off": 15920,
+    "shstrtab_off": 16029
   },
   "relocation_selfcheck": {
     "checked": 359,
@@ -444,7 +444,7 @@
     "note": "\u6bcf\u4e2a\u88ab\u8865\u4e01\u7684\u6307\u4ee4\u5b57\u6309 AArch64 \u7f16\u7801\u53cd\u5411\u89e3\u7801\uff0c\u5bfb\u5740\u76ee\u6807 == \u7b26\u53f7\u6700\u7ec8\u5730\u5740"
   },
   "init_symbol": {
-    "st_value": 67272,
+    "st_value": 67264,
     "st_size": 7732
   }
 }

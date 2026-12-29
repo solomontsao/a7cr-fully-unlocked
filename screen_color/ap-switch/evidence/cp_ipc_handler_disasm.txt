@@ -1,0 +1,49 @@
+V3 CP candidate 7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7 active=True
+IPC handler VA 0xc2f544 file 0xb27544
+BOOT_TEMP_RAW=4 BOOT_PROFILE_RAW=7
+Off frames: temp=0xA4 (raw 4), profile=0xBF (raw 15) -> state[5]=0, state[6]=8 -> display 0 (Stock Neutral)
+compute_active_config(None,4,15) == encode_boot_config(None): True
+old raw 8 -> display 7 (not neutral)
+
+--- IPC handler (Thumb) ---
+0xc2f544: 10b5       push     {r4, lr}
+0xc2f546: 017a       ldrb     r1, [r0, #8]
+0xc2f548: 0129       cmp      r1, #1
+0xc2f54a: 2ed1       bne      #0xc2f5aa
+0xc2f54c: 417a       ldrb     r1, [r0, #9]
+0xc2f54e: 0a09       lsrs     r2, r1, #4
+0xc2f550: 0a2a       cmp      r2, #0xa
+0xc2f552: 01d0       beq      #0xc2f558
+0xc2f554: 0b2a       cmp      r2, #0xb
+0xc2f556: 28d1       bne      #0xc2f5aa
+0xc2f558: 4cf60004   movw     r4, #0xc800
+0xc2f55c: c0f21004   movt     r4, #0x10
+0xc2f560: 01f00f03   and      r3, r1, #0xf
+0xc2f564: 0a2a       cmp      r2, #0xa
+0xc2f566: 07d1       bne      #0xc2f578
+0xc2f568: 062b       cmp      r3, #6
+0xc2f56a: 88bf       it       hi
+0xc2f56c: 0623       movhi    r3, #6
+0xc2f56e: 83f00403   eor      r3, r3, #4
+0xc2f572: 6279       ldrb     r2, [r4, #5]
+0xc2f574: 6371       strb     r3, [r4, #5]
+0xc2f576: 03e0       b        #0xc2f580
+0xc2f578: 83f00703   eor      r3, r3, #7
+0xc2f57c: a279       ldrb     r2, [r4, #6]
+0xc2f57e: a371       strb     r3, [r4, #6]
+0xc2f580: 9a42       cmp      r2, r3
+0xc2f582: 0dd0       beq      #0xc2f5a0
+0xc2f584: 0120       movs     r0, #1
+0xc2f586: e071       strb     r0, [r4, #7]
+0xc2f588: 49f69c61   movw     r1, #0x9e9c
+0xc2f58c: c0f22621   movt     r1, #0x226
+0xc2f590: 0968       ldr      r1, [r1]
+0xc2f592: 0129       cmp      r1, #1
+0xc2f594: 04d1       bne      #0xc2f5a0
+0xc2f596: 4bf6f021   movw     r1, #0xbaf0
+0xc2f59a: c0f22921   movt     r1, #0x229
+0xc2f59e: 0860       str      r0, [r1]
+0xc2f5a0: 0025       movs     r5, #0
+0xc2f5a2: 0198       ldr      r0, [sp, #4]
+0xc2f5a4: 1230       adds     r0, #0x12
+0xc2f5a6: 0190       str      r0, [sp, #4]

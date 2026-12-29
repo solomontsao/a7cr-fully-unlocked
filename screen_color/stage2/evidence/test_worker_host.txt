@@ -1,4 +1,4 @@
-PASS  host_runner built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/build/host_runner
+PASS  host_runner built  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/build/host_runner
 PASS  A derive: 2 windows, 14 changed bytes  :: [4, 10]
 PASS  A1 install status 0 / DONE  :: 0 OK phase=10
 PASS  A1 install file == candidate
@@ -84,102 +84,102 @@ PASS  R9 mounts back to ro after failure  :: /dev/nflasha15 /usr ext2 ro,nodirat
 PASS  R9 file rolled back to stock
 PASS  B uxc_en stock sha
 PASS  B uxc_en candidate sha
-PASS  B uxc_en sizes  :: 158100 -> 158972
-PASS  B uxc_en install windows 3 (2 edit + 1 append)  :: [42, 4, 872]
+PASS  B uxc_en sizes  :: 145660 -> 146472
+PASS  B uxc_en install windows 3 (2 edit + 1 append)  :: [4, 58, 812]
 PASS  B uxc_en zero-change windows 2 (no append)
 PASS  B1 uxc_en zero-change status 0 + sha unchanged  :: OK
-PASS  B2 uxc_en install request <= cmd16 cap  :: 1140
+PASS  B2 uxc_en install request <= cmd16 cap  :: 1112
 PASS  B2 uxc_en install status 0 / DONE  :: OK
-PASS  B2 uxc_en file == candidate (sha + size)  :: 158972 fdee59ba797f
-PASS  B2 uxc_en writes=3 readback=3/918  :: (3, 3, 918)
+PASS  B2 uxc_en file == candidate (sha + size)  :: 146472 818879236d93
+PASS  B2 uxc_en writes=3 readback=3/874  :: (3, 3, 874)
 PASS  B2 uxc_en result_status_ok  :: status=0 (OK) errno=0
 PASS  B2 uxc_en result_phase_done  :: phase=10 (DONE)
 PASS  B2 uxc_en result_mode_write  :: 1
 PASS  B2 uxc_en result_target_matches  :: target_id=1 expected=1
 PASS  B2 uxc_en result_window_count  :: 3 vs 3
-PASS  B2 uxc_en result_window_before_bytes  :: 46 vs 46
-PASS  B2 uxc_en result_window_after_bytes  :: 918 vs 918
+PASS  B2 uxc_en result_window_before_bytes  :: 62 vs 62
+PASS  B2 uxc_en result_window_after_bytes  :: 874 vs 874
 PASS  B2 uxc_en result_writes  :: 3 vs 3
 PASS  B2 uxc_en result_readback_windows_ok  :: 3 vs 3
-PASS  B2 uxc_en result_readback_bytes  :: 918 vs 918
+PASS  B2 uxc_en result_readback_bytes  :: 874 vs 874
 PASS  B2 uxc_en result_rollback_status_zero  :: 0
-PASS  B2 uxc_en result_before_sha  :: 9609ba795f4c19a2ab4f7b9f8c3c194d53c44e7f4b263665e4087cb5824aaaec
-PASS  B2 uxc_en result_after_sha  :: fdee59ba797f764c75d4a98ef8113a12cc9a349bd2e6301c8ecbac883a82626d
+PASS  B2 uxc_en result_before_sha  :: 1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd
+PASS  B2 uxc_en result_after_sha  :: 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
 PASS  B2 uxc_en result_expected_shas
 PASS  B2 uxc_en result_zero_change_flag  :: 0 vs 0
 PASS  B2 uxc_en result_euid_root  :: 0
-PASS  B2 uxc_en result_file_size_after_matches  :: 158972 vs 158972
-PASS  B2 uxc_en result_request_bytes  :: 1140 vs 1140
-PASS  B3 uxc_en rollback status 0, file == stock  :: OK 158100 9609ba795f4c
+PASS  B2 uxc_en result_file_size_after_matches  :: 146472 vs 146472
+PASS  B2 uxc_en result_request_bytes  :: 1112 vs 1112
+PASS  B3 uxc_en rollback status 0, file == stock  :: OK 145660 1474d39e6190
 PASS  B3 uxc_en rollback writes=2 (truncate window has after_len 0)  :: 2
 PASS  B3 uxc_en after_sha == stock
 PASS  B4 uxc_en grow pwrite fail@2 -> PWRITE + rollback 0  :: ('PWRITE', 0)
-PASS  B4 uxc_en rolled back to stock size+sha  :: len=158100 sha=9609ba795f4c
-PASS  B4 uxc_en rollback readback 2 windows ok, after_sha==stock  :: (2, '9609ba795f4c')
-PASS  B5 uxc_en fsync fail -> FSYNC + rollback 0, stock restored  :: ('FSYNC', 158100)
+PASS  B4 uxc_en rolled back to stock size+sha  :: len=145660 sha=1474d39e6190
+PASS  B4 uxc_en rollback readback 2 windows ok, after_sha==stock  :: (2, '1474d39e6190')
+PASS  B5 uxc_en fsync fail -> FSYNC + rollback 0, stock restored  :: ('FSYNC', 145660)
 PASS  B6 uxc_en ftruncate fail -> TRUNCATE(20) + rollback 0  :: ('TRUNCATE', 0)
 PASS  B6 uxc_en stock restored
 PASS  B7 uxc_en readback corrupt -> WINDOW_READBACK + rollback 0  :: ('WINDOW_READBACK', 0)
-PASS  B7 uxc_en stock restored after grow rollback  :: len=158100
+PASS  B7 uxc_en stock restored after grow rollback  :: len=145660
 PASS  B8 uxc_en verify-only status 0, no writes, file unchanged  :: ('OK', 0)
 PASS  B uxc_zh stock sha
 PASS  B uxc_zh candidate sha
-PASS  B uxc_zh sizes  :: 138300 -> 139172
-PASS  B uxc_zh install windows 3 (2 edit + 1 append)  :: [42, 4, 872]
+PASS  B uxc_zh sizes  :: 125912 -> 126640
+PASS  B uxc_zh install windows 3 (2 edit + 1 append)  :: [4, 58, 728]
 PASS  B uxc_zh zero-change windows 2 (no append)
 PASS  B1 uxc_zh zero-change status 0 + sha unchanged  :: OK
-PASS  B2 uxc_zh install request <= cmd16 cap  :: 1140
+PASS  B2 uxc_zh install request <= cmd16 cap  :: 1028
 PASS  B2 uxc_zh install status 0 / DONE  :: OK
-PASS  B2 uxc_zh file == candidate (sha + size)  :: 139172 39b844764f3f
-PASS  B2 uxc_zh writes=3 readback=3/918  :: (3, 3, 918)
+PASS  B2 uxc_zh file == candidate (sha + size)  :: 126640 37e982c881ae
+PASS  B2 uxc_zh writes=3 readback=3/790  :: (3, 3, 790)
 PASS  B2 uxc_zh result_status_ok  :: status=0 (OK) errno=0
 PASS  B2 uxc_zh result_phase_done  :: phase=10 (DONE)
 PASS  B2 uxc_zh result_mode_write  :: 1
 PASS  B2 uxc_zh result_target_matches  :: target_id=2 expected=2
 PASS  B2 uxc_zh result_window_count  :: 3 vs 3
-PASS  B2 uxc_zh result_window_before_bytes  :: 46 vs 46
-PASS  B2 uxc_zh result_window_after_bytes  :: 918 vs 918
+PASS  B2 uxc_zh result_window_before_bytes  :: 62 vs 62
+PASS  B2 uxc_zh result_window_after_bytes  :: 790 vs 790
 PASS  B2 uxc_zh result_writes  :: 3 vs 3
 PASS  B2 uxc_zh result_readback_windows_ok  :: 3 vs 3
-PASS  B2 uxc_zh result_readback_bytes  :: 918 vs 918
+PASS  B2 uxc_zh result_readback_bytes  :: 790 vs 790
 PASS  B2 uxc_zh result_rollback_status_zero  :: 0
-PASS  B2 uxc_zh result_before_sha  :: 35f7f7eda7f2257598c0e5680ec24787cec01e16423e885097e2693a19bfd3c2
-PASS  B2 uxc_zh result_after_sha  :: 39b844764f3feef2ad96f7d81e8283ba0ddf2b894551686e632bf981e663429f
+PASS  B2 uxc_zh result_before_sha  :: 64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482
+PASS  B2 uxc_zh result_after_sha  :: 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
 PASS  B2 uxc_zh result_expected_shas
 PASS  B2 uxc_zh result_zero_change_flag  :: 0 vs 0
 PASS  B2 uxc_zh result_euid_root  :: 0
-PASS  B2 uxc_zh result_file_size_after_matches  :: 139172 vs 139172
-PASS  B2 uxc_zh result_request_bytes  :: 1140 vs 1140
-PASS  B3 uxc_zh rollback status 0, file == stock  :: OK 138300 35f7f7eda7f2
+PASS  B2 uxc_zh result_file_size_after_matches  :: 126640 vs 126640
+PASS  B2 uxc_zh result_request_bytes  :: 1028 vs 1028
+PASS  B3 uxc_zh rollback status 0, file == stock  :: OK 125912 64530df894a1
 PASS  B3 uxc_zh rollback writes=2 (truncate window has after_len 0)  :: 2
 PASS  B3 uxc_zh after_sha == stock
 PASS  B4 uxc_zh grow pwrite fail@2 -> PWRITE + rollback 0  :: ('PWRITE', 0)
-PASS  B4 uxc_zh rolled back to stock size+sha  :: len=138300 sha=35f7f7eda7f2
-PASS  B4 uxc_zh rollback readback 2 windows ok, after_sha==stock  :: (2, '35f7f7eda7f2')
-PASS  B5 uxc_zh fsync fail -> FSYNC + rollback 0, stock restored  :: ('FSYNC', 138300)
+PASS  B4 uxc_zh rolled back to stock size+sha  :: len=125912 sha=64530df894a1
+PASS  B4 uxc_zh rollback readback 2 windows ok, after_sha==stock  :: (2, '64530df894a1')
+PASS  B5 uxc_zh fsync fail -> FSYNC + rollback 0, stock restored  :: ('FSYNC', 125912)
 PASS  B6 uxc_zh ftruncate fail -> TRUNCATE(20) + rollback 0  :: ('TRUNCATE', 0)
 PASS  B6 uxc_zh stock restored
 PASS  B7 uxc_zh readback corrupt -> WINDOW_READBACK + rollback 0  :: ('WINDOW_READBACK', 0)
-PASS  B7 uxc_zh stock restored after grow rollback  :: len=138300
+PASS  B7 uxc_zh stock restored after grow rollback  :: len=125912
 PASS  B8 uxc_zh verify-only status 0, no writes, file unchanged  :: ('OK', 0)
-PASS  C appFw stock present (/tmp/appFw.211.so)  :: /tmp/appFw.211.so
-PASS  C appFw candidate present  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/deliveries/A7CR-屏幕校准工具-20261221/port/live-ap/out/studio211/appFw-menu.so
+PASS  C appFw stock present (/tmp/appFw.211.so)  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/build/stock_cache/appfw.bin
+PASS  C appFw candidate present  :: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/candidates/appFw-menu.so
 PASS  C appFw stock sha 10eee311…
-PASS  C appFw candidate sha 262977cd…
+PASS  C appFw candidate sha 26ca5183… (V4 = R′ + S-A + menu)
 PASS  C1 appFw zero-change status 0, sha unchanged  :: OK
-PASS  C1 appFw zero-change 14 windows / 255 B, writes=14 readback=14/255  :: (14, 14, 255)
+PASS  C1 appFw zero-change 64 windows / 697 B, writes=64 readback=64/697  :: (64, 64, 697)
 PASS  C2 appFw install status 0  :: OK
-PASS  C2 appFw file sha == 262977cd…
-PASS  C2 appFw writes=14 readback=14/255
+PASS  C2 appFw file sha == 26ca5183…
+PASS  C2 appFw writes=64 readback=64/697
 PASS  C2 appFw inode/size unchanged
 PASS  C3 appFw rollback status 0, sha == stock  :: OK
-PASS  D install appfw status 0 sha == candidate  :: OK 262977cd9ff7
-PASS  D install uxc_en status 0 sha == candidate  :: OK fdee59ba797f
-PASS  D install uxc_zh status 0 sha == candidate  :: OK 39b844764f3f
+PASS  D install appfw status 0 sha == candidate  :: OK 26ca51834dea
+PASS  D install uxc_en status 0 sha == candidate  :: OK 818879236d93
+PASS  D install uxc_zh status 0 sha == candidate  :: OK 37e982c881ae
 PASS  D rollback appfw status 0 sha == stock  :: OK 10eee311fd25
-PASS  D rollback uxc_en status 0 sha == stock  :: OK 9609ba795f4c
+PASS  D rollback uxc_en status 0 sha == stock  :: OK 1474d39e6190
 PASS  D rollback uxc_en size back to stock
-PASS  D rollback uxc_zh status 0 sha == stock  :: OK 35f7f7eda7f2
+PASS  D rollback uxc_zh status 0 sha == stock  :: OK 64530df894a1
 PASS  D rollback uxc_zh size back to stock
 
 test_worker_host: 183/183 PASS

@@ -1,0 +1,188 @@
+{
+  "schema": "a7cr-v4-sa-switch-state-machine/v1",
+  "cases": [
+    {
+      "case": "stock",
+      "state": "stock",
+      "verify_ok": false,
+      "failed": [
+        "speech_gate_patched",
+        "notify_0x7d1_patched",
+        "notify_0x7d2_patched",
+        "notify_0x7d3_patched",
+        "sequence_site_patched",
+        "helper_exact"
+      ]
+    },
+    {
+      "case": "v3",
+      "state": "v3",
+      "verify_ok": false,
+      "failed": [
+        "clamp_A_stock",
+        "clamp_B_stock",
+        "clamp_C_stock",
+        "notify_0x7d1_patched",
+        "sequence_site_patched",
+        "helper_exact"
+      ]
+    },
+    {
+      "case": "rprime",
+      "state": "rprime",
+      "verify_ok": false,
+      "failed": [
+        "clamp_A_stock",
+        "clamp_B_stock",
+        "clamp_C_stock",
+        "notify_0x7d1_patched",
+        "sequence_site_patched",
+        "helper_exact"
+      ]
+    },
+    {
+      "case": "sa",
+      "state": "switch",
+      "verify_ok": true,
+      "failed": []
+    },
+    {
+      "case": "rprime_clampA_restored_only",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "clamp_B_stock",
+        "clamp_C_stock",
+        "notify_0x7d1_patched",
+        "sequence_site_patched",
+        "helper_exact"
+      ]
+    },
+    {
+      "case": "sa_0x7d1_tail_stock",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "notify_0x7d1_patched"
+      ]
+    },
+    {
+      "case": "sa_clampB_v3",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "clamp_B_stock"
+      ]
+    },
+    {
+      "case": "sa_seq_old_entry2",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "sequence_site_patched"
+      ]
+    },
+    {
+      "case": "sa_helper_corrupt",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "helper_exact"
+      ]
+    },
+    {
+      "case": "sa_gate_stock",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "speech_gate_patched"
+      ]
+    },
+    {
+      "case": "empty",
+      "state": "inconsistent",
+      "verify_ok": false,
+      "failed": [
+        "size",
+        "speech_gate_patched",
+        "clamp_A_stock",
+        "clamp_B_stock",
+        "clamp_C_stock",
+        "notify_0x7d1_patched",
+        "notify_0x7d2_patched",
+        "notify_0x7d3_patched",
+        "sequence_site_patched",
+        "helper_exact",
+        "cave_tail_stock",
+        "context_0x17b07f4",
+        "context_0x1c11ed8",
+        "context_0x1c11ee8",
+        "context_0x1c11fcc",
+        "context_0x1c11fdc",
+        "context_0x1c120c0",
+        "context_0x1c120d0",
+        "context_0x1c11ef8",
+        "context_0x1c11f04",
+        "context_0x2578860",
+        "context_0x2578870",
+        "context_0x2b2c5e8",
+        "context_0x2b2c5f4",
+        "context_0x34c661c",
+        "context_0x34c662c",
+        "context_0x24d3208",
+        "context_0x24d322c",
+        "context_0x24d323c",
+        "context_0x2779600",
+        "context_0x277963c",
+        "context_0x27795ac"
+      ]
+    },
+    {
+      "case": "voice_locked_baseline",
+      "state": "voice_locked",
+      "verify_ok": false,
+      "failed": [
+        "clamp_A_stock",
+        "clamp_B_stock",
+        "clamp_C_stock",
+        "notify_0x7d1_patched",
+        "notify_0x7d2_patched",
+        "notify_0x7d3_patched",
+        "sequence_site_patched",
+        "helper_exact"
+      ]
+    }
+  ],
+  "input_validation": [
+    {
+      "input": "rprime",
+      "strict": true,
+      "accepted": true,
+      "sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26"
+    },
+    {
+      "input": "rprime",
+      "strict": false,
+      "accepted": true,
+      "sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26"
+    },
+    {
+      "input": "stock",
+      "strict": true,
+      "accepted": false,
+      "error": "input is not the R-prime candidate: sha256=10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a"
+    },
+    {
+      "input": "v3",
+      "strict": true,
+      "accepted": false,
+      "error": "input is not the R-prime candidate: sha256=262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c"
+    },
+    {
+      "input": "sa",
+      "strict": true,
+      "accepted": false,
+      "error": "input is not the R-prime candidate: sha256=e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_worker_host.py — x86_64 host-shim end-to-end tests of a7apwrite.c.
+"""test_worker_host.py — x86_64 host-shim end-to-end tests of a7apwrite.c (R′).
 
 The SAME a7apwrite.c that builds a7apwrite.so is compiled with -DA7AP_HOST_SHIM
 (POSIX syscall shim, paths redirected under a temp root) and driven through
@@ -9,10 +9,12 @@ Four parts:
   A. synthetic 4 KiB file: sparse edit, rollback, zero-change, verify-only,
      before-sha / window-before / after-sha / readback / pwrite / fsync faults,
      euid, bad target/magic/fnv, overlap, uncovered growth, zero-change violation
-  B. real UXC EN + ZH (V3: 158,100 -> 158,972 / 138,300 -> 139,172): variable-length
+  B. real UXC EN + ZH (V3 UXC reused by R′: 158,100 -> 158,972 /
+     138,300 -> 139,172): variable-length
      install -> rollback, zero-change, grow rollback on pwrite/fsync/ftruncate/
      readback faults
-  C. real Studio 2.11 appFw (99,960,744 B): zero-change -> install -> rollback
+  C. real Studio 2.11 appFw V4 candidate (99,960,744 B, 64 windows / 697 B):
+     zero-change -> install -> rollback
   D. full three-target Stage2 sequence on one root: install all -> candidates,
      rollback all -> stock
 """
@@ -47,8 +49,7 @@ def _appfw_stock_path() -> Path:
 
 
 APPFW_STOCK = _appfw_stock_path()
-APPFW_CAND = (WS / "deliveries" / "A7CR-屏幕校准工具-20261221" / "port" / "live-ap"
-              / "out" / "studio211" / "appFw-menu.so")
+APPFW_CAND = STAGE2 / "candidates" / "appFw-menu.so"
 STOCK_UXC_EN = STAGE2 / "stock" / "uxc_en.bin"
 STOCK_UXC_ZH = STAGE2 / "stock" / "uxc_zh.bin"
 CAND_UXC_EN = STAGE2 / "candidates" / "uxc_en.uxc"
@@ -85,8 +86,8 @@ def build_runner() -> None:
 
 REL = {
     0: "usr/lib/appFw.so",
-    1: "usr/share/app/string_english_func_j.uxc",
-    2: "usr/share/app/string_simplifiedchinese_func_j.uxc",
+    1: "usr/share/app/string_english_f.uxc",
+    2: "usr/share/app/string_simplifiedchinese_f.uxc",
 }
 
 
@@ -636,8 +637,10 @@ def main() -> int:
         if APPFW_STOCK.is_file() and APPFW_CAND.is_file():
             ck("C appFw stock sha 10eee311…", sha_file(APPFW_STOCK) ==
                A.TARGETS["appfw"]["stock_sha256"])
-            ck("C appFw candidate sha 262977cd…", sha_file(APPFW_CAND) ==
-               A.TARGETS["appfw"]["studio211_candidate_sha256"])
+            ck("C appFw candidate sha 26ca5183… (V4 = R′ + S-A + menu)",
+               sha_file(APPFW_CAND) ==
+               A.TARGETS["appfw"]["candidate_sha256"] ==
+               "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2")
             base_c = base / "c_appfw"
             base_c.mkdir()
             root = make_root(base_c, {})
@@ -652,20 +655,20 @@ def main() -> int:
                res["status"] == 0 and res["zero_change"] == 1 and
                sha_file(root / REL[0]) == A.TARGETS["appfw"]["stock_sha256"],
                res["status_name"])
-            ck("C1 appFw zero-change 14 windows / 255 B, writes=14 readback=14/255",
-               res["window_count"] == 14 and res["writes"] == 14 and
-               res["readback_windows_ok"] == 14 and res["readback_bytes"] == 255,
+            ck("C1 appFw zero-change 64 windows / 697 B, writes=64 readback=64/697",
+               res["window_count"] == 64 and res["writes"] == 64 and
+               res["readback_windows_ok"] == 64 and res["readback_bytes"] == 697,
                (res["writes"], res["readback_windows_ok"], res["readback_bytes"]))
 
             # C2 install -> candidate sha
             req = request_from_doc(doc_i)
             res, _ = run_request(root, req)
             ck("C2 appFw install status 0", res["status"] == 0, res["status_name"])
-            ck("C2 appFw file sha == 262977cd…",
-               sha_file(root / REL[0]) == A.TARGETS["appfw"]["studio211_candidate_sha256"])
-            ck("C2 appFw writes=14 readback=14/255",
-               res["writes"] == 14 and res["readback_windows_ok"] == 14 and
-               res["readback_bytes"] == 255)
+            ck("C2 appFw file sha == 26ca5183…",
+               sha_file(root / REL[0]) == A.TARGETS["appfw"]["candidate_sha256"])
+            ck("C2 appFw writes=64 readback=64/697",
+               res["writes"] == 64 and res["readback_windows_ok"] == 64 and
+               res["readback_bytes"] == 697)
             ck("C2 appFw inode/size unchanged",
                res["inode"] != 0 and res["file_size_after"] == 99960744)
 
@@ -692,7 +695,7 @@ def main() -> int:
                 2: A.TARGETS["uxc_zh"]["stock_sha256"],
             }
             cand_shas = {
-                0: A.TARGETS["appfw"]["studio211_candidate_sha256"],
+                0: A.TARGETS["appfw"]["candidate_sha256"],
                 1: A.TARGETS["uxc_en"]["candidate_sha256"],
                 2: A.TARGETS["uxc_zh"]["candidate_sha256"],
             }

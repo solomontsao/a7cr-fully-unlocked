@@ -1,0 +1,512 @@
+{
+  "schema": "a7cr-v4-sa-switch-cp-proof/v1",
+  "cp_module": "work/screencolor-port/round7/v3/live/a7cr_live_cp.py",
+  "cp_candidate": {
+    "path": "work/screencolor-port/round7/v3/live/out/studio211/cpapp-menu.bin",
+    "sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7",
+    "size": 18085024,
+    "active_cp_live": true,
+    "embedded_live_code_matches": true,
+    "embedded_cave_matches": true
+  },
+  "constants": {
+    "BOOT_TEMP_RAW": 4,
+    "BOOT_PROFILE_RAW": 7,
+    "TAG_TEMP": 160,
+    "TAG_PROFILE": 176,
+    "OFF_TEMP_RAW": 4,
+    "OFF_PROFILE_RAW": 15,
+    "off_temp_tag_value": "0xa4",
+    "off_profile_tag_value": "0xbf"
+  },
+  "cp_handler_raw_to_state": {
+    "temp": "state[5] = min(raw_temp & 0xf, 6) ^ BOOT_TEMP_RAW (4)",
+    "profile": "state[6] = (raw_profile & 0xf) ^ BOOT_PROFILE_RAW (7)",
+    "dirty": "state[7] = 1 when changed",
+    "code_checks": {
+      "tmp_ldrb_dev_off02": "017a",
+      "tmp_ldrb_value_off08": "417a",
+      "tmp_eor_r3_4_off2a": "83f00403",
+      "tmp_eor_r3_7_off34": "83f00703",
+      "tmp_strb_state5_off30": "6371",
+      "tmp_strb_state6_off3a": "a371"
+    },
+    "ipc_handler_va": "0xc2f544",
+    "ipc_handler_file": "0xb27544"
+  },
+  "off_4_15": {
+    "ap_frames": {
+      "temp": "0xa4",
+      "profile": "0xbf"
+    },
+    "state_bytes_5_6_7": [
+      0,
+      8,
+      1
+    ],
+    "decode": {
+      "temp_byte": 0,
+      "temp_idx_raw": 4,
+      "temp_idx": 4,
+      "temp_ab": 0.0,
+      "temp_label_en": "Standard (0)",
+      "temp_label_zh": "标准 (0)",
+      "color_byte": 8,
+      "color_idx": 15,
+      "display": 0,
+      "profile_label_en": "Stock Neutral",
+      "profile_label_zh": "原厂直通",
+      "dirty": 1,
+      "dirty_name": "pending"
+    },
+    "compute_active_config_hex": "808080b1000000000000000100000000000000010000000000000001",
+    "boot_config_hex": "808080b1000000000000000100000000000000010000000000000001",
+    "equals_boot_config": true,
+    "equals_encode_boot_config": true,
+    "neutral": true
+  },
+  "on_default_4_7": {
+    "ap_frames": {
+      "temp": "0xa4",
+      "profile": "0xb7"
+    },
+    "state_bytes_5_6_7": [
+      0,
+      0,
+      0
+    ],
+    "decode": {
+      "temp_byte": 0,
+      "temp_idx_raw": 4,
+      "temp_idx": 4,
+      "temp_ab": 0.0,
+      "temp_label_en": "Standard (0)",
+      "temp_label_zh": "标准 (0)",
+      "color_byte": 0,
+      "color_idx": 7,
+      "display": 8,
+      "profile_label_en": "Firmware Default",
+      "profile_label_zh": "固件默认",
+      "dirty": 0,
+      "dirty_name": "clean"
+    },
+    "compute_active_config_hex": "808080b1000000000000000100000000000000010000000000000001",
+    "equals_boot_config_for_neutral_boot": true,
+    "display": 8
+  },
+  "old_sa_raw_8_not_neutral": {
+    "state_bytes_5_6_7": [
+      0,
+      15,
+      0
+    ],
+    "decode": {
+      "temp_byte": 0,
+      "temp_idx_raw": 4,
+      "temp_idx": 4,
+      "temp_ab": 0.0,
+      "temp_label_en": "Standard (0)",
+      "temp_label_zh": "标准 (0)",
+      "color_byte": 15,
+      "color_idx": 8,
+      "display": 7,
+      "profile_label_en": "Tint Green G+0.5",
+      "profile_label_zh": "偏绿 G+0.5",
+      "dirty": 0,
+      "dirty_name": "clean"
+    },
+    "compute_active_config_hex": "7f807fb9000000000000000100000000000000010000000000000001",
+    "equals_boot_config": false,
+    "note": "raw profile 8 under V3 CP decodes to color_idx 8 -> display 7 (G+0.5), not neutral; S-A Off must send raw 15."
+  },
+  "raw_profile_to_display": [
+    {
+      "raw": 0,
+      "state_byte_6": 7,
+      "decoded_color_idx": 0,
+      "display": 15,
+      "label_en": "Tint Magenta M+6",
+      "label_zh": "偏品 M+6"
+    },
+    {
+      "raw": 1,
+      "state_byte_6": 6,
+      "decoded_color_idx": 1,
+      "display": 14,
+      "label_en": "Tint Magenta M+5",
+      "label_zh": "偏品 M+5"
+    },
+    {
+      "raw": 2,
+      "state_byte_6": 5,
+      "decoded_color_idx": 2,
+      "display": 13,
+      "label_en": "Tint Magenta M+4",
+      "label_zh": "偏品 M+4"
+    },
+    {
+      "raw": 3,
+      "state_byte_6": 4,
+      "decoded_color_idx": 3,
+      "display": 12,
+      "label_en": "Tint Magenta M+3",
+      "label_zh": "偏品 M+3"
+    },
+    {
+      "raw": 4,
+      "state_byte_6": 3,
+      "decoded_color_idx": 4,
+      "display": 11,
+      "label_en": "Tint Magenta M+2",
+      "label_zh": "偏品 M+2"
+    },
+    {
+      "raw": 5,
+      "state_byte_6": 2,
+      "decoded_color_idx": 5,
+      "display": 10,
+      "label_en": "Tint Magenta M+1",
+      "label_zh": "偏品 M+1"
+    },
+    {
+      "raw": 6,
+      "state_byte_6": 1,
+      "decoded_color_idx": 6,
+      "display": 9,
+      "label_en": "Tint Magenta M+0.5",
+      "label_zh": "偏品 M+0.5"
+    },
+    {
+      "raw": 7,
+      "state_byte_6": 0,
+      "decoded_color_idx": 7,
+      "display": 8,
+      "label_en": "Firmware Default",
+      "label_zh": "固件默认"
+    },
+    {
+      "raw": 8,
+      "state_byte_6": 15,
+      "decoded_color_idx": 8,
+      "display": 7,
+      "label_en": "Tint Green G+0.5",
+      "label_zh": "偏绿 G+0.5"
+    },
+    {
+      "raw": 9,
+      "state_byte_6": 14,
+      "decoded_color_idx": 9,
+      "display": 6,
+      "label_en": "Tint Green G+1",
+      "label_zh": "偏绿 G+1"
+    },
+    {
+      "raw": 10,
+      "state_byte_6": 13,
+      "decoded_color_idx": 10,
+      "display": 5,
+      "label_en": "Tint Green G+2",
+      "label_zh": "偏绿 G+2"
+    },
+    {
+      "raw": 11,
+      "state_byte_6": 12,
+      "decoded_color_idx": 11,
+      "display": 4,
+      "label_en": "Tint Green G+3",
+      "label_zh": "偏绿 G+3"
+    },
+    {
+      "raw": 12,
+      "state_byte_6": 11,
+      "decoded_color_idx": 12,
+      "display": 3,
+      "label_en": "Tint Green G+4",
+      "label_zh": "偏绿 G+4"
+    },
+    {
+      "raw": 13,
+      "state_byte_6": 10,
+      "decoded_color_idx": 13,
+      "display": 2,
+      "label_en": "Tint Green G+5",
+      "label_zh": "偏绿 G+5"
+    },
+    {
+      "raw": 14,
+      "state_byte_6": 9,
+      "decoded_color_idx": 14,
+      "display": 1,
+      "label_en": "Tint Green G+6",
+      "label_zh": "偏绿 G+6"
+    },
+    {
+      "raw": 15,
+      "state_byte_6": 8,
+      "decoded_color_idx": 15,
+      "display": 0,
+      "label_en": "Stock Neutral",
+      "label_zh": "原厂直通"
+    }
+  ],
+  "ipc_handler_disasm": [
+    {
+      "va": "0xc2f544",
+      "bytes_hex": "10b5",
+      "mnemonic": "push",
+      "op_str": "{r4, lr}"
+    },
+    {
+      "va": "0xc2f546",
+      "bytes_hex": "017a",
+      "mnemonic": "ldrb",
+      "op_str": "r1, [r0, #8]"
+    },
+    {
+      "va": "0xc2f548",
+      "bytes_hex": "0129",
+      "mnemonic": "cmp",
+      "op_str": "r1, #1"
+    },
+    {
+      "va": "0xc2f54a",
+      "bytes_hex": "2ed1",
+      "mnemonic": "bne",
+      "op_str": "#0xc2f5aa"
+    },
+    {
+      "va": "0xc2f54c",
+      "bytes_hex": "417a",
+      "mnemonic": "ldrb",
+      "op_str": "r1, [r0, #9]"
+    },
+    {
+      "va": "0xc2f54e",
+      "bytes_hex": "0a09",
+      "mnemonic": "lsrs",
+      "op_str": "r2, r1, #4"
+    },
+    {
+      "va": "0xc2f550",
+      "bytes_hex": "0a2a",
+      "mnemonic": "cmp",
+      "op_str": "r2, #0xa"
+    },
+    {
+      "va": "0xc2f552",
+      "bytes_hex": "01d0",
+      "mnemonic": "beq",
+      "op_str": "#0xc2f558"
+    },
+    {
+      "va": "0xc2f554",
+      "bytes_hex": "0b2a",
+      "mnemonic": "cmp",
+      "op_str": "r2, #0xb"
+    },
+    {
+      "va": "0xc2f556",
+      "bytes_hex": "28d1",
+      "mnemonic": "bne",
+      "op_str": "#0xc2f5aa"
+    },
+    {
+      "va": "0xc2f558",
+      "bytes_hex": "4cf60004",
+      "mnemonic": "movw",
+      "op_str": "r4, #0xc800"
+    },
+    {
+      "va": "0xc2f55c",
+      "bytes_hex": "c0f21004",
+      "mnemonic": "movt",
+      "op_str": "r4, #0x10"
+    },
+    {
+      "va": "0xc2f560",
+      "bytes_hex": "01f00f03",
+      "mnemonic": "and",
+      "op_str": "r3, r1, #0xf"
+    },
+    {
+      "va": "0xc2f564",
+      "bytes_hex": "0a2a",
+      "mnemonic": "cmp",
+      "op_str": "r2, #0xa"
+    },
+    {
+      "va": "0xc2f566",
+      "bytes_hex": "07d1",
+      "mnemonic": "bne",
+      "op_str": "#0xc2f578"
+    },
+    {
+      "va": "0xc2f568",
+      "bytes_hex": "062b",
+      "mnemonic": "cmp",
+      "op_str": "r3, #6"
+    },
+    {
+      "va": "0xc2f56a",
+      "bytes_hex": "88bf",
+      "mnemonic": "it",
+      "op_str": "hi"
+    },
+    {
+      "va": "0xc2f56c",
+      "bytes_hex": "0623",
+      "mnemonic": "movhi",
+      "op_str": "r3, #6"
+    },
+    {
+      "va": "0xc2f56e",
+      "bytes_hex": "83f00403",
+      "mnemonic": "eor",
+      "op_str": "r3, r3, #4"
+    },
+    {
+      "va": "0xc2f572",
+      "bytes_hex": "6279",
+      "mnemonic": "ldrb",
+      "op_str": "r2, [r4, #5]"
+    },
+    {
+      "va": "0xc2f574",
+      "bytes_hex": "6371",
+      "mnemonic": "strb",
+      "op_str": "r3, [r4, #5]"
+    },
+    {
+      "va": "0xc2f576",
+      "bytes_hex": "03e0",
+      "mnemonic": "b",
+      "op_str": "#0xc2f580"
+    },
+    {
+      "va": "0xc2f578",
+      "bytes_hex": "83f00703",
+      "mnemonic": "eor",
+      "op_str": "r3, r3, #7"
+    },
+    {
+      "va": "0xc2f57c",
+      "bytes_hex": "a279",
+      "mnemonic": "ldrb",
+      "op_str": "r2, [r4, #6]"
+    },
+    {
+      "va": "0xc2f57e",
+      "bytes_hex": "a371",
+      "mnemonic": "strb",
+      "op_str": "r3, [r4, #6]"
+    },
+    {
+      "va": "0xc2f580",
+      "bytes_hex": "9a42",
+      "mnemonic": "cmp",
+      "op_str": "r2, r3"
+    },
+    {
+      "va": "0xc2f582",
+      "bytes_hex": "0dd0",
+      "mnemonic": "beq",
+      "op_str": "#0xc2f5a0"
+    },
+    {
+      "va": "0xc2f584",
+      "bytes_hex": "0120",
+      "mnemonic": "movs",
+      "op_str": "r0, #1"
+    },
+    {
+      "va": "0xc2f586",
+      "bytes_hex": "e071",
+      "mnemonic": "strb",
+      "op_str": "r0, [r4, #7]"
+    },
+    {
+      "va": "0xc2f588",
+      "bytes_hex": "49f69c61",
+      "mnemonic": "movw",
+      "op_str": "r1, #0x9e9c"
+    },
+    {
+      "va": "0xc2f58c",
+      "bytes_hex": "c0f22621",
+      "mnemonic": "movt",
+      "op_str": "r1, #0x226"
+    },
+    {
+      "va": "0xc2f590",
+      "bytes_hex": "0968",
+      "mnemonic": "ldr",
+      "op_str": "r1, [r1]"
+    },
+    {
+      "va": "0xc2f592",
+      "bytes_hex": "0129",
+      "mnemonic": "cmp",
+      "op_str": "r1, #1"
+    },
+    {
+      "va": "0xc2f594",
+      "bytes_hex": "04d1",
+      "mnemonic": "bne",
+      "op_str": "#0xc2f5a0"
+    },
+    {
+      "va": "0xc2f596",
+      "bytes_hex": "4bf6f021",
+      "mnemonic": "movw",
+      "op_str": "r1, #0xbaf0"
+    },
+    {
+      "va": "0xc2f59a",
+      "bytes_hex": "c0f22921",
+      "mnemonic": "movt",
+      "op_str": "r1, #0x229"
+    },
+    {
+      "va": "0xc2f59e",
+      "bytes_hex": "0860",
+      "mnemonic": "str",
+      "op_str": "r0, [r1]"
+    },
+    {
+      "va": "0xc2f5a0",
+      "bytes_hex": "0025",
+      "mnemonic": "movs",
+      "op_str": "r5, #0"
+    },
+    {
+      "va": "0xc2f5a2",
+      "bytes_hex": "0198",
+      "mnemonic": "ldr",
+      "op_str": "r0, [sp, #4]"
+    },
+    {
+      "va": "0xc2f5a4",
+      "bytes_hex": "1230",
+      "mnemonic": "adds",
+      "op_str": "r0, #0x12"
+    },
+    {
+      "va": "0xc2f5a6",
+      "bytes_hex": "0190",
+      "mnemonic": "str",
+      "op_str": "r0, [sp, #4]"
+    }
+  ],
+  "source_refs": {
+    "a7cr_live_cp.py": {
+      "BOOT_TEMP_RAW": "L201",
+      "BOOT_PROFILE_RAW": "L202",
+      "COLOR_PROFILES_display0": "L240",
+      "COLOR_PROFILES_display8": "L248",
+      "compute_active_config": "L389-L399",
+      "encode_live_state": "L409-L419",
+      "decode_live_state": "L422-L445",
+      "ipc_handler_codegen": "L612-L675"
+    }
+  }
+}

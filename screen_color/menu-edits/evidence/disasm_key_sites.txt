@@ -1,0 +1,380 @@
+=== 0x7d1 getter 0x1ba64d8 (returns stored 0x7d1 value) ===
+01ba64d8: fd7bbda9 stp      x29, x30, [sp, #-0x30]!
+01ba64dc: fd030091 mov      x29, sp
+01ba64e0: f35301a9 stp      x19, x20, [sp, #0x10]
+01ba64e4: b3a30091 add      x19, x29, #0x28
+01ba64e8: e00313aa mov      x0, x19
+01ba64ec: 0b834994 bl       #0x2e07118
+01ba64f0: a9193394 bl       #0x286cb94
+01ba64f4: 140040b9 ldr      w20, [x0]
+01ba64f8: e00313aa mov      x0, x19
+01ba64fc: 0a824994 bl       #0x2e06d24
+01ba6500: e003142a mov      w0, w20
+01ba6504: f35341a9 ldp      x19, x20, [sp, #0x10]
+01ba6508: fd7bc3a8 ldp      x29, x30, [sp], #0x30
+01ba650c: c0035fd6 ret      
+
+=== 0x7d1 setter 0x1c11eec (R-prime/V3: mov w19,#1 clamp at 0x1c11f00; V4-A restores stock mov w19,w0) ===
+01c11eec: fd7bb9a9 stp      x29, x30, [sp, #-0x70]!
+01c11ef0: fd030091 mov      x29, sp
+01c11ef4: f55b02a9 stp      x21, x22, [sp, #0x20]
+01c11ef8: b5030191 add      x21, x29, #0x40
+01c11efc: f35301a9 stp      x19, x20, [sp, #0x10]
+
+=== 0x7d2 getter 0x1ba63f8 ===
+01ba63f8: fd7bbda9 stp      x29, x30, [sp, #-0x30]!
+01ba63fc: fd030091 mov      x29, sp
+01ba6400: f35301a9 stp      x19, x20, [sp, #0x10]
+01ba6404: b3a30091 add      x19, x29, #0x28
+01ba6408: e00313aa mov      x0, x19
+01ba640c: 43834994 bl       #0x2e07118
+01ba6410: eb193394 bl       #0x286cbbc
+01ba6414: 140040b9 ldr      w20, [x0]
+01ba6418: e00313aa mov      x0, x19
+01ba641c: 42824994 bl       #0x2e06d24
+01ba6420: e003142a mov      w0, w20
+01ba6424: f35341a9 ldp      x19, x20, [sp, #0x10]
+01ba6428: fd7bc3a8 ldp      x29, x30, [sp], #0x30
+01ba642c: c0035fd6 ret      
+
+=== 0x7d2 setter 0x1c11fe0 (w19 = w0; stores incoming value) ===
+01c11fe0: fd7bb9a9 stp      x29, x30, [sp, #-0x70]!
+01c11fe4: fd030091 mov      x29, sp
+01c11fe8: f55b02a9 stp      x21, x22, [sp, #0x20]
+01c11fec: b5030191 add      x21, x29, #0x40
+01c11ff0: f35301a9 stp      x19, x20, [sp, #0x10]
+01c11ff4: f303002a mov      w19, w0
+01c11ff8: e00315aa mov      x0, x21
+01c11ffc: 8df6ed97 bl       #0x178fa30
+01c12000: b42740f9 ldr      x20, [x29, #0x48]
+01c12004: ee6a3194 bl       #0x286cbbc
+01c12008: f60300aa mov      x22, x0
+01c1200c: f16a3194 bl       #0x286cbd0
+01c12010: 020440f9 ldr      x2, [x0, #8]
+01c12014: 41fa8052 mov      w1, #0x7d2
+01c12018: bf930139 strb     wzr, [x29, #0x64]
+01c1201c: bf970139 strb     wzr, [x29, #0x65]
+01c12020: a3f30091 add      x3, x29, #0x3c
+01c12024: b33f00b9 str      w19, [x29, #0x3c]
+01c12028: 840080d2 mov      x4, #4
+01c1202c: b60305a9 stp      x22, x0, [x29, #0x50]
+01c12030: a16300b9 str      w1, [x29, #0x60]
+01c12034: b43700f9 str      x20, [x29, #0x68]
+01c12038: c20200b4 cbz      x2, #0x1c12090
+01c1203c: e00314aa mov      x0, x20
+01c12040: 54c56994 bl       #0x3683590
+01c12044: a02f40f9 ldr      x0, [x29, #0x58]
+01c12048: 000440f9 ldr      x0, [x0, #8]
+01c1204c: 130000b9 str      w19, [x0]
+01c12050: 20008052 mov      w0, #1
+01c12054: a0970139 strb     w0, [x29, #0x65]
+01c12058: a02b40f9 ldr      x0, [x29, #0x50]
+01c1205c: 130000b9 str      w19, [x0]
+01c12060: 20008052 mov      w0, #1
+01c12064: a0930139 strb     w0, [x29, #0x64]
+01c12068: a0430191 add      x0, x29, #0x50
+01c1206c: d0ffff97 bl       #0x1c11fac
+
+=== 0x7d3 getter 0x1ba6200 ===
+01ba6200: fd7bbda9 stp      x29, x30, [sp, #-0x30]!
+01ba6204: fd030091 mov      x29, sp
+01ba6208: f35301a9 stp      x19, x20, [sp, #0x10]
+01ba620c: b3a30091 add      x19, x29, #0x28
+01ba6210: e00313aa mov      x0, x19
+01ba6214: c1834994 bl       #0x2e07118
+01ba6218: 731a3394 bl       #0x286cbe4
+01ba621c: 140040b9 ldr      w20, [x0]
+01ba6220: e00313aa mov      x0, x19
+01ba6224: c0824994 bl       #0x2e06d24
+01ba6228: e003142a mov      w0, w20
+01ba622c: f35341a9 ldp      x19, x20, [sp, #0x10]
+01ba6230: fd7bc3a8 ldp      x29, x30, [sp], #0x30
+01ba6234: c0035fd6 ret      
+
+=== 0x7d3 setter 0x1c120d4 (w19 = w0) ===
+01c120d4: fd7bb9a9 stp      x29, x30, [sp, #-0x70]!
+01c120d8: fd030091 mov      x29, sp
+01c120dc: f55b02a9 stp      x21, x22, [sp, #0x20]
+01c120e0: b5030191 add      x21, x29, #0x40
+01c120e4: f35301a9 stp      x19, x20, [sp, #0x10]
+01c120e8: f303002a mov      w19, w0
+01c120ec: e00315aa mov      x0, x21
+01c120f0: 50f6ed97 bl       #0x178fa30
+01c120f4: b42740f9 ldr      x20, [x29, #0x48]
+01c120f8: bb6a3194 bl       #0x286cbe4
+01c120fc: f60300aa mov      x22, x0
+01c12100: be6a3194 bl       #0x286cbf8
+01c12104: 020440f9 ldr      x2, [x0, #8]
+01c12108: 61fa8052 mov      w1, #0x7d3
+01c1210c: bf930139 strb     wzr, [x29, #0x64]
+01c12110: bf970139 strb     wzr, [x29, #0x65]
+01c12114: a3f30091 add      x3, x29, #0x3c
+01c12118: b33f00b9 str      w19, [x29, #0x3c]
+01c1211c: 840080d2 mov      x4, #4
+01c12120: b60305a9 stp      x22, x0, [x29, #0x50]
+01c12124: a16300b9 str      w1, [x29, #0x60]
+01c12128: b43700f9 str      x20, [x29, #0x68]
+01c1212c: c20200b4 cbz      x2, #0x1c12184
+01c12130: e00314aa mov      x0, x20
+01c12134: 17c56994 bl       #0x3683590
+01c12138: a02f40f9 ldr      x0, [x29, #0x58]
+01c1213c: 000440f9 ldr      x0, [x0, #8]
+01c12140: 130000b9 str      w19, [x0]
+01c12144: 20008052 mov      w0, #1
+01c12148: a0970139 strb     w0, [x29, #0x65]
+01c1214c: a02b40f9 ldr      x0, [x29, #0x50]
+01c12150: 130000b9 str      w19, [x0]
+01c12154: 20008052 mov      w0, #1
+01c12158: a0930139 strb     w0, [x29, #0x64]
+01c1215c: a0430191 add      x0, x29, #0x50
+01c12160: d0ffff97 bl       #0x1c120a0
+
+=== row optlist -> option value: 0x1b6eb6c ===
+01b6eb6c: fd7bbca9 stp      x29, x30, [sp, #-0x40]!
+01b6eb70: fd030091 mov      x29, sp
+01b6eb74: 020040f9 ldr      x2, [x0]
+01b6eb78: f35301a9 stp      x19, x20, [sp, #0x10]
+01b6eb7c: b4030191 add      x20, x29, #0x40
+01b6eb80: 530102b0 adrp     x19, #0x5b97000
+01b6eb84: 429441f9 ldr      x2, [x2, #0x328]
+01b6eb88: f51300f9 str      x21, [sp, #0x20]
+01b6eb8c: f503012a mov      w21, w1
+01b6eb90: 40003fd6 blr      x2
+01b6eb94: 80fcff97 bl       #0x1b6dd94
+01b6eb98: 734240f9 ldr      x19, [x19, #0x80]
+01b6eb9c: 80ce1fb8 str      w0, [x20, #-4]!
+01b6eba0: e00313aa mov      x0, x19
+01b6eba4: e10314aa mov      x1, x20
+01b6eba8: acffff97 bl       #0x1b6ea58
+01b6ebac: c00200b4 cbz      x0, #0x1b6ec04
+01b6ebb0: e10314aa mov      x1, x20
+01b6ebb4: e00313aa mov      x0, x19
+01b6ebb8: beffff97 bl       #0x1b6eab0
+01b6ebbc: 030040f9 ldr      x3, [x0]
+01b6ebc0: 00178052 mov      w0, #0xb8
+01b6ebc4: 010080d2 mov      x1, #0
+01b6ebc8: 625440b9 ldr      w2, [x3, #0x54]
+01b6ebcc: 427ca09b umull    x2, w2, w0
+01b6ebd0: 3f0002eb cmp      x1, x2
+01b6ebd4: 80010054 b.eq     #0x1b6ec04
+01b6ebd8: 602c40f9 ldr      x0, [x3, #0x58]
+01b6ebdc: 0000018b add      x0, x0, x1
+01b6ebe0: 21e00291 add      x1, x1, #0xb8
+01b6ebe4: 040440b9 ldr      w4, [x0, #4]
+01b6ebe8: bf02046b cmp      w21, w4
+01b6ebec: 21ffff54 b.ne     #0x1b6ebd0
+01b6ebf0: 006040b9 ldr      w0, [x0, #0x60]
+01b6ebf4: f35341a9 ldp      x19, x20, [sp, #0x10]
+01b6ebf8: f51340f9 ldr      x21, [sp, #0x20]
+01b6ebfc: fd7bc4a8 ldp      x29, x30, [sp], #0x40
+01b6ec00: c0035fd6 ret      
+01b6ec04: 00008012 mov      w0, #-1
+
+=== row optlist -> setter(value): 0x1b6ec3c ===
+01b6ec3c: fd7bbca9 stp      x29, x30, [sp, #-0x40]!
+01b6ec40: fd030091 mov      x29, sp
+01b6ec44: 020040f9 ldr      x2, [x0]
+01b6ec48: f35301a9 stp      x19, x20, [sp, #0x10]
+01b6ec4c: f30300aa mov      x19, x0
+01b6ec50: 422841f9 ldr      x2, [x2, #0x250]
+01b6ec54: f51300f9 str      x21, [sp, #0x20]
+01b6ec58: f503012a mov      w21, w1
+01b6ec5c: 40003fd6 blr      x2
+01b6ec60: 1f1c0072 tst      w0, #0xff
+01b6ec64: c1040054 b.ne     #0x1b6ecfc
+01b6ec68: 600240f9 ldr      x0, [x19]
+01b6ec6c: e103152a mov      w1, w21
+01b6ec70: b4030191 add      x20, x29, #0x40
+01b6ec74: 029441f9 ldr      x2, [x0, #0x328]
+01b6ec78: e00313aa mov      x0, x19
+01b6ec7c: 530102b0 adrp     x19, #0x5b97000
+01b6ec80: 40003fd6 blr      x2
+01b6ec84: 44fcff97 bl       #0x1b6dd94
+01b6ec88: 734240f9 ldr      x19, [x19, #0x80]
+01b6ec8c: 80ce1fb8 str      w0, [x20, #-4]!
+01b6ec90: e00313aa mov      x0, x19
+01b6ec94: e10314aa mov      x1, x20
+01b6ec98: 70ffff97 bl       #0x1b6ea58
+01b6ec9c: 000300b4 cbz      x0, #0x1b6ecfc
+01b6eca0: e10314aa mov      x1, x20
+01b6eca4: e00313aa mov      x0, x19
+01b6eca8: 82ffff97 bl       #0x1b6eab0
+01b6ecac: 020040f9 ldr      x2, [x0]
+01b6ecb0: 00178052 mov      w0, #0xb8
+01b6ecb4: 010080d2 mov      x1, #0
+01b6ecb8: 435440b9 ldr      w3, [x2, #0x54]
+01b6ecbc: 637ca09b umull    x3, w3, w0
+01b6ecc0: 3f0003eb cmp      x1, x3
+01b6ecc4: c0010054 b.eq     #0x1b6ecfc
+01b6ecc8: 402c40f9 ldr      x0, [x2, #0x58]
+01b6eccc: 0000018b add      x0, x0, x1
+01b6ecd0: 21e00291 add      x1, x1, #0xb8
+01b6ecd4: 040440b9 ldr      w4, [x0, #4]
+01b6ecd8: bf02046b cmp      w21, w4
+01b6ecdc: 21ffff54 b.ne     #0x1b6ecc0
+01b6ece0: 414040f9 ldr      x1, [x2, #0x80]
+01b6ece4: c10000b4 cbz      x1, #0x1b6ecfc
+01b6ece8: f35341a9 ldp      x19, x20, [sp, #0x10]
+01b6ecec: f51340f9 ldr      x21, [sp, #0x20]
+01b6ecf0: 006040b9 ldr      w0, [x0, #0x60]
+01b6ecf4: fd7bc4a8 ldp      x29, x30, [sp], #0x40
+01b6ecf8: 20001fd6 br       x1
+01b6ecfc: f35341a9 ldp      x19, x20, [sp, #0x10]
+01b6ed00: f51340f9 ldr      x21, [sp, #0x20]
+01b6ed04: fd7bc4a8 ldp      x29, x30, [sp], #0x40
+
+=== option row handler: 0x1b75188 ===
+01b75188: fd7bbca9 stp      x29, x30, [sp, #-0x40]!
+01b7518c: fd030091 mov      x29, sp
+01b75190: f35301a9 stp      x19, x20, [sp, #0x10]
+01b75194: 337c4093 sxtw     x19, w1
+01b75198: e003132a mov      w0, w19
+01b7519c: f55b02a9 stp      x21, x22, [sp, #0x20]
+01b751a0: f76303a9 stp      x23, x24, [sp, #0x30]
+01b751a4: c0e5ff97 bl       #0x1b6e8a4
+01b751a8: c3fe0190 adrp     x3, #0x5b4d000
+01b751ac: 645c42f9 ldr      x4, [x3, #0x4b8]
+01b751b0: 84200091 add      x4, x4, #8
+01b751b4: 810440f9 ldr      x1, [x4, #8]
+01b751b8: e20301aa mov      x2, x1
+01b751bc: 220100b4 cbz      x2, #0x1b751e0
+01b751c0: 452040b9 ldr      w5, [x2, #0x20]
+01b751c4: bf00006b cmp      w5, w0
+01b751c8: 8b000054 b.lt     #0x1b751d8
+01b751cc: e40302aa mov      x4, x2
+01b751d0: 420840f9 ldr      x2, [x2, #0x10]
+01b751d4: faffff17 b        #0x1b751bc
+01b751d8: 420c40f9 ldr      x2, [x2, #0x18]
+01b751dc: f8ffff17 b        #0x1b751bc
+01b751e0: 625c42f9 ldr      x2, [x3, #0x4b8]
+01b751e4: 42200091 add      x2, x2, #8
+01b751e8: 9f0002eb cmp      x4, x2
+01b751ec: 20060054 b.eq     #0x1b752b0
+01b751f0: 842040b9 ldr      w4, [x4, #0x20]
+01b751f4: 1f00046b cmp      w0, w4
+01b751f8: cb050054 b.lt     #0x1b752b0
+01b751fc: 210100b4 cbz      x1, #0x1b75220
+01b75200: 242040b9 ldr      w4, [x1, #0x20]
+01b75204: 9f00006b cmp      w4, w0
+01b75208: 8b000054 b.lt     #0x1b75218
+01b7520c: e20301aa mov      x2, x1
+01b75210: 210840f9 ldr      x1, [x1, #0x10]
+01b75214: faffff17 b        #0x1b751fc
+01b75218: 210c40f9 ldr      x1, [x1, #0x18]
+01b7521c: f8ffff17 b        #0x1b751fc
+01b75220: 635c42f9 ldr      x3, [x3, #0x4b8]
+01b75224: 63200091 add      x3, x3, #8
+01b75228: 5f0003eb cmp      x2, x3
+01b7522c: 40050054 b.eq     #0x1b752d4
+01b75230: 412040b9 ldr      w1, [x2, #0x20]
+01b75234: 1f00016b cmp      w0, w1
+01b75238: eb040054 b.lt     #0x1b752d4
+01b7523c: 561440f9 ldr      x22, [x2, #0x28]
+01b75240: 550002b0 adrp     x21, #0x5b7e000
+01b75244: 170380d2 mov      x23, #0x18
+01b75248: 777e179b mul      x23, x19, x23
+01b7524c: c02e40f9 ldr      x0, [x22, #0x58]
+01b75250: 00003fd6 blr      x0
+01b75254: b80a41f9 ldr      x24, [x21, #0x210]
+01b75258: 1403178b add      x20, x24, x23
+01b7525c: 800a0039 strb     w0, [x20, #2]
+01b75260: e00316aa mov      x0, x22
+01b75264: ef050094 bl       #0x1b76a20
+01b75268: 1f1c0072 tst      w0, #0xff
+01b7526c: 80320039 strb     w0, [x20, #0xc]
+01b75270: 61000054 b.ne     #0x1b7527c
+01b75274: 9f0e0039 strb     wzr, [x20, #3]
+01b75278: 06000014 b        #0x1b75290
+01b7527c: 006b7738 ldrb     w0, [x24, x23]
+01b75280: 20020034 cbz      w0, #0x1b752c4
+01b75284: c04e40f9 ldr      x0, [x22, #0x98]
+01b75288: 00003fd6 blr      x0
+01b7528c: 800e0039 strb     w0, [x20, #3]
+01b75290: 000380d2 mov      x0, #0x18
+01b75294: b50a41f9 ldr      x21, [x21, #0x210]
+01b75298: 7556009b madd     x21, x19, x0, x21
+01b7529c: a0124039 ldrb     w0, [x21, #4]
+01b752a0: 80000034 cbz      w0, #0x1b752b0
+01b752a4: c03a40f9 ldr      x0, [x22, #0x70]
+01b752a8: 00003fd6 blr      x0
+01b752ac: a00a00b9 str      w0, [x21, #8]
+01b752b0: f35341a9 ldp      x19, x20, [sp, #0x10]
+01b752b4: f55b42a9 ldp      x21, x22, [sp, #0x20]
+01b752b8: f76343a9 ldp      x23, x24, [sp, #0x30]
+01b752bc: fd7bc4a8 ldp      x29, x30, [sp], #0x40
+01b752c0: c0035fd6 ret      
+01b752c4: 80064039 ldrb     w0, [x20, #1]
+01b752c8: 40feff34 cbz      w0, #0x1b75290
+01b752cc: c05240f9 ldr      x0, [x22, #0xa0]
+01b752d0: eeffff17 b        #0x1b75288
+
+=== A-row handler: 0x1b754e8 ===
+01b754e8: fd7bb8a9 stp      x29, x30, [sp, #-0x80]!
+01b754ec: fd030091 mov      x29, sp
+
+=== A-row handler (lookup+getter): 0x1b75470 ===
+01b75470: 130102d0 adrp     x19, #0x5b97000
+01b75474: b4330191 add      x20, x29, #0x4c
+01b75478: e10314aa mov      x1, x20
+01b7547c: 734240f9 ldr      x19, [x19, #0x80]
+01b75480: e00313aa mov      x0, x19
+01b75484: 97ffff97 bl       #0x1b752e0
+01b75488: 61220091 add      x1, x19, #8
+01b7548c: 3f0000eb cmp      x1, x0
+01b75490: 80fdff54 b.eq     #0x1b75440
+01b75494: e10314aa mov      x1, x20
+01b75498: e00313aa mov      x0, x19
+01b7549c: 54ff01d0 adrp     x20, #0x5b5f000
+01b754a0: 170380d2 mov      x23, #0x18
+01b754a4: 83e5ff97 bl       #0x1b6eab0
+01b754a8: 150040f9 ldr      x21, [x0]
+01b754ac: b64f40b9 ldr      w22, [x29, #0x4c]
+01b754b0: a03a40f9 ldr      x0, [x21, #0x70]
+01b754b4: d67e4093 sxtw     x22, w22
+01b754b8: d77e179b mul      x23, x22, x23
+01b754bc: 00003fd6 blr      x0
+01b754c0: 988241f9 ldr      x24, [x20, #0x300]
+01b754c4: 1303178b add      x19, x24, x23
+01b754c8: 600a0039 strb     w0, [x19, #2]
+01b754cc: e00315aa mov      x0, x21
+01b754d0: 4c040094 bl       #0x1b76600
+01b754d4: 1f1c0072 tst      w0, #0xff
+01b754d8: 60320039 strb     w0, [x19, #0xc]
+01b754dc: 81f9ff54 b.ne     #0x1b7540c
+01b754e0: 7f0e0039 strb     wzr, [x19, #3]
+01b754e4: cfffff17 b        #0x1b75420
+
+=== 0x1b76a0c: kind +0xbc vs 0xb81 ===
+01b76a0c: 00bc40b9 ldr      w0, [x0, #0xbc]
+01b76a10: 1f042e71 cmp      w0, #0xb81
+01b76a14: 0410417a ccmp     w0, w1, #4, ne
+01b76a18: e0179f1a cset     w0, eq
+01b76a1c: c0035fd6 ret      
+
+=== row count/optlist helper: 0x1b76820 ===
+01b76820: a05640b9 ldr      w0, [x21, #0x54]
+01b76824: 9f02006b cmp      w20, w0
+01b76828: 02020054 b.hs     #0x1b76868
+01b7682c: a02e40f9 ldr      x0, [x21, #0x58]
+01b76830: 967eb89b umull    x22, w20, w24
+01b76834: 0000168b add      x0, x0, x22
+01b76838: 000440b9 ldr      w0, [x0, #4]
+01b7683c: cad2ff97 bl       #0x1b6b364
+01b76840: 1f1c0072 tst      w0, #0xff
+01b76844: e0000054 b.eq     #0x1b76860
+01b76848: a02e40f9 ldr      x0, [x21, #0x58]
+01b7684c: 0000168b add      x0, x0, x22
+01b76850: 000440b9 ldr      w0, [x0, #4]
+01b76854: 1f00176b cmp      w0, w23
+01b76858: a0000054 b.eq     #0x1b7686c
+01b7685c: 73060011 add      w19, w19, #1
+01b76860: 94060011 add      w20, w20, #1
+01b76864: efffff17 b        #0x1b76820
+01b76868: 13008012 mov      w19, #-1
+01b7686c: e003132a mov      w0, w19
+01b76870: f35341a9 ldp      x19, x20, [sp, #0x10]
+01b76874: f55b42a9 ldp      x21, x22, [sp, #0x20]
+01b76878: f76343a9 ldp      x23, x24, [sp, #0x30]
+01b7687c: fd7bc4a8 ldp      x29, x30, [sp], #0x40
+01b76880: c0035fd6 ret      
+

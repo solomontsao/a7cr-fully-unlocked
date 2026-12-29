@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mock_camera.py — in-process mock JIRITSU camera for stage2_driver tests.
+"""mock_camera.py — in-process mock JIRITSU camera for stage2_driver tests (V4).
 
 Emulates cmd 2/15/16/17/18 and the two camera-side workers, so the REAL
 stage2_driver.py flow (request staging -> worker upload -> result parse ->
@@ -17,8 +17,8 @@ tested on a Mac with no camera, no root, no USB:
 
 The mock root layout mirrors a real camera under a temp dir:
   <root>/usr/lib/appFw.so
-  <root>/usr/share/app/string_english_func_j.uxc
-  <root>/usr/share/app/string_simplifiedchinese_func_j.uxc
+  <root>/usr/share/app/string_english_f.uxc
+  <root>/usr/share/app/string_simplifiedchinese_f.uxc
   <root>/tmp/jiritsu/...            (select/write/read/delete targets)
   <root>/dev/cnflasha15             -> symlink to the cloned ext2 image
 
@@ -71,9 +71,9 @@ ALLOWED = {
 
 TARGET_PART = {
     "/usr/lib/appFw.so": "/lib/appFw.so",
-    "/usr/share/app/string_english_func_j.uxc": "/share/app/string_english_func_j.uxc",
-    "/usr/share/app/string_simplifiedchinese_func_j.uxc":
-        "/share/app/string_simplifiedchinese_func_j.uxc",
+    "/usr/share/app/string_english_f.uxc": "/share/app/string_english_f.uxc",
+    "/usr/share/app/string_simplifiedchinese_f.uxc":
+        "/share/app/string_simplifiedchinese_f.uxc",
 }
 
 
@@ -115,7 +115,7 @@ def _iter_blocks(fs, ino):
                 yield b
 
 
-def _alloc_free_block(fs, ino: int) -> int:
+def _alloc_free_block(fs, ino: int, img_path: Path) -> int:
     """Pick a free block from the group's block bitmap (mock allocation only).
 
     The real kernel allocates a free block during ftruncate(); the mock picks
@@ -138,7 +138,17 @@ def _alloc_free_block(fs, ino: int) -> int:
         bm = fs.pread(bm_block * fs.bs, fs.bs)
         for bit in range(fs.blocks_per_group):
             if not (bm[bit >> 3] >> (bit & 7)) & 1:
-                return fs.first_data_block + g * fs.blocks_per_group + bit
+                blk = fs.first_data_block + g * fs.blocks_per_group + bit
+                # Mark the bitmap bit used so a second growing file (V4 EN + ZH both
+                # need one new block) cannot be given the same block.  Only the mock
+                # reader's bitmap matters; superblock/group counters are not used.
+                with open(img_path, "r+b") as _f:
+                    _f.seek(bm_block * fs.bs + (bit >> 3))
+                    cur = _f.read(1)[0]
+                    _f.seek(bm_block * fs.bs + (bit >> 3))
+                    _f.write(bytes([cur | (1 << (bit & 7))]))
+                    _f.flush()
+                return blk
     raise MockJiritsuError("no free block found in any group bitmap")
 
 
@@ -169,7 +179,7 @@ def ext2_patch_file(img_path: Path, part_path: str, data: bytes) -> dict:
         ind_block = bp[12]
         ind = list(struct.unpack("<%dI" % (bs // 4), fs.block(ind_block)))
         for k in range(have, need):
-            nb = _alloc_free_block(fs, ino)
+            nb = _alloc_free_block(fs, ino, img_path)
             ind[k - 12] = nb
             allocated.append(nb)
         with open(img_path, "r+b") as f:

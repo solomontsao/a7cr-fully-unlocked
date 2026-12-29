@@ -1,0 +1,140 @@
+{
+  "schema": "a7cr-v4-menu-analysis-expected/v1",
+  "task": "task-116 (V4-LIVE-B)",
+  "generated_by": "v4-menu-analyst",
+  "status": "EXPECTED",
+  "status_note": "V4 从未上机。本文件所有预期为离线预测（来自 v4/RUNBOOK.md §4、v4/uxc/labels.json、v4/appfw/REPORT.md、v4/menu-edits/REPORT.md、v4/verify/VERIFY-REPORT.md、v3 live 表），一律待真机验证，不得视为已验证结论。",
+  "camera": {
+    "model": "A7CR",
+    "firmware": "Studio 2.11 / studio211",
+    "combo": "CP V3 + AP V4"
+  },
+  "source_authority": {
+    "labels": "v4/uxc/labels.json (group 227 = _f；31 条：2 开关 + 3 标题 + 3 描述 + 7 色温 + 15 色调 + 1 备用)",
+    "menu_values": "v4/menu-edits/REPORT.md + v4/appfw/REPORT.md（71 个 4-byte 编辑字段）",
+    "runbook": "v4/RUNBOOK.md §4"
+  },
+  "key_shas": {
+    "v4_appfw": "26ca5183…",
+    "v4_uxc_en": "81887923…",
+    "v4_uxc_zh": "37e982c8…",
+    "v4_cp": "7e6b3763…",
+    "stock_appfw": "10eee311…",
+    "stock_uxc_f_en": "1474d39e…",
+    "stock_uxc_f_zh": "64530df8…",
+    "stock_func_j_en": "9609ba79…",
+    "stock_func_j_zh": "35f7f7ed…",
+    "stock_cp": "7ae3e710…"
+  },
+  "rows": [
+    {
+      "id": "0x7d1",
+      "position": 1,
+      "title_zh": "屏幕校色",
+      "title_en": "Screen Color Calibration",
+      "title_uxc": "0x021C602A",
+      "desc_zh": "开启后实时调整后背LCD色温与色调。关闭时恢复原厂直通。",
+      "desc_en": "Enable real-time rear LCD color temperature and tint adjustment. Off restores stock pass-through.",
+      "desc_uxc": "0x021C602B",
+      "option_desc_uxc": "0x021C602B",
+      "option_order": "关 → 开（Off 在前，On 在后）",
+      "options": [
+        { "order": 0, "label_zh": "关", "label_en": "Off", "uxc": "0x021C600E", "value": 1 },
+        { "order": 1, "label_zh": "开", "label_en": "On", "uxc": "0x021C600F", "value": 0 }
+      ],
+      "default": { "label_zh": "关", "label_en": "Off", "value": 1 },
+      "internal_value_note": "A7CR 0x7d1 内部存储值：0=开/On，1=关/Off；菜单把 关 配对 value 1、开 配对 value 0。",
+      "off_semantics": "关 → AP helper 覆盖发 0xA0|4 + 0xB0|15 → CP color_idx=15 → display 0 = 原厂直通（中性）"
+    },
+    {
+      "id": "0x7d2",
+      "position": 2,
+      "title_zh": "屏幕色温",
+      "title_en": "Screen Color Temp",
+      "title_uxc": "0x021C602C",
+      "desc_zh": "沿冷暖轴实时调节后背LCD色温（暖 A4..A1 / 标准 / 冷 B1..B2）。",
+      "desc_en": "Adjust rear LCD color temperature along the warm-cool axis (Warm A4..A1 / Standard / Cool B1..B2).",
+      "desc_uxc": "0x021C602D",
+      "option_desc_uxc": "0x021C602D",
+      "option_count": 7,
+      "default": { "label_zh": "标准 (0)", "label_en": "Standard (0)", "value": 4 },
+      "cp_tag": "0xA0|value",
+      "options": [
+        { "value": 0, "label_zh": "暖 +4 (A4)", "label_en": "Warm +4 (A4)", "uxc": "0x021C6030", "gain_rgb": [128, 118, 104], "pred_rg_div_std": 1.085, "pred_bg_div_std": 0.881, "expected": "最暖（明显偏黄/红，B 明显降）" },
+        { "value": 1, "label_zh": "暖 +3 (A3)", "label_en": "Warm +3 (A3)", "uxc": "0x021C6031", "gain_rgb": [128, 121, 110], "pred_rg_div_std": 1.058, "pred_bg_div_std": 0.909, "expected": "暖" },
+        { "value": 2, "label_zh": "暖 +2 (A2)", "label_en": "Warm +2 (A2)", "uxc": "0x021C6032", "gain_rgb": [128, 123, 116], "pred_rg_div_std": 1.041, "pred_bg_div_std": 0.943, "expected": "略暖" },
+        { "value": 3, "label_zh": "暖 +1 (A1)", "label_en": "Warm +1 (A1)", "uxc": "0x021C6033", "gain_rgb": [128, 126, 122], "pred_rg_div_std": 1.016, "pred_bg_div_std": 0.968, "expected": "微暖" },
+        { "value": 4, "label_zh": "标准 (0)", "label_en": "Standard (0)", "uxc": "0x021C6034", "gain_rgb": [128, 128, 128], "pred_rg_div_std": 1.0, "pred_bg_div_std": 1.0, "expected": "基线（中性）", "is_standard": true },
+        { "value": 5, "label_zh": "冷 -1 (B1)", "label_en": "Cool -1 (B1)", "uxc": "0x021C6035", "gain_rgb": [122, 124, 128], "pred_rg_div_std": 0.984, "pred_bg_div_std": 1.032, "expected": "略冷" },
+        { "value": 6, "label_zh": "冷 -2 (B2)", "label_en": "Cool -2 (B2)", "uxc": "0x021C6036", "gain_rgb": [116, 121, 128], "pred_rg_div_std": 0.959, "pred_bg_div_std": 1.058, "expected": "最冷（偏蓝）" }
+      ]
+    },
+    {
+      "id": "0x7d3",
+      "position": 3,
+      "title_zh": "屏幕色调",
+      "title_en": "Screen Tint",
+      "title_uxc": "0x021C602E",
+      "desc_zh": "沿绿品轴实时调节后背LCD色调（偏绿 G+6..G+0.5 / 标准 / 偏品 M+0.5..M+6）。",
+      "desc_en": "Adjust rear LCD tint along the green-magenta axis (Green G+6..G+0.5 / Standard / Magenta M+0.5..M+6).",
+      "desc_uxc": "0x021C602F",
+      "option_desc_uxc": "0x021C602F",
+      "option_count": 15,
+      "default": { "label_zh": "标准 (0)", "label_en": "Standard (0)", "value": 7, "display": 8 },
+      "cp_tag": "0xB0|raw（raw = value = 14 − c）",
+      "mapping_note": "菜单序 c=0..14 → value(raw)=14−c → display=1..15 → CP tag 0xB0|raw。display=15−raw。第 16 项(key 0xc16, value 15)不再被 count=15 引用。",
+      "off_semantics": "关 → 0xB0|15 → display 0 = 原厂直通（中性）",
+      "options": [
+        { "c": 0, "value": 14, "display": 1, "label_zh": "偏绿 G+6", "label_en": "Green G+6", "uxc": "0x021C6037", "gain_rgb": [117, 128, 119], "pred_rg_div_std": 0.914, "pred_bg_div_std": 0.93, "expected": "最绿（R、B 明显下降）" },
+        { "c": 1, "value": 13, "display": 2, "label_zh": "偏绿 G+5", "label_en": "Green G+5", "uxc": "0x021C6038", "gain_rgb": [119, 128, 120], "pred_rg_div_std": 0.93, "pred_bg_div_std": 0.938, "expected": "偏绿" },
+        { "c": 2, "value": 12, "display": 3, "label_zh": "偏绿 G+4", "label_en": "Green G+4", "uxc": "0x021C6039", "gain_rgb": [121, 128, 122], "pred_rg_div_std": 0.945, "pred_bg_div_std": 0.953, "expected": "偏绿" },
+        { "c": 3, "value": 11, "display": 4, "label_zh": "偏绿 G+3", "label_en": "Green G+3", "uxc": "0x021C603A", "gain_rgb": [123, 128, 123], "pred_rg_div_std": 0.961, "pred_bg_div_std": 0.961, "expected": "中等偏绿" },
+        { "c": 4, "value": 10, "display": 5, "label_zh": "偏绿 G+2", "label_en": "Green G+2", "uxc": "0x021C603B", "gain_rgb": [124, 128, 125], "pred_rg_div_std": 0.969, "pred_bg_div_std": 0.977, "expected": "偏绿" },
+        { "c": 5, "value": 9, "display": 6, "label_zh": "偏绿 G+1", "label_en": "Green G+1", "uxc": "0x021C603C", "gain_rgb": [126, 128, 126], "pred_rg_div_std": 0.984, "pred_bg_div_std": 0.984, "expected": "轻偏绿" },
+        { "c": 6, "value": 8, "display": 7, "label_zh": "偏绿 G+0.5", "label_en": "Green G+0.5", "uxc": "0x021C603D", "gain_rgb": [127, 128, 127], "pred_rg_div_std": 0.992, "pred_bg_div_std": 0.992, "expected": "很轻偏绿" },
+        { "c": 7, "value": 7, "display": 8, "label_zh": "标准 (0)", "label_en": "Standard (0)", "uxc": "0x021C603E", "gain_rgb": [128, 128, 128], "pred_rg_div_std": 1.0, "pred_bg_div_std": 1.0, "expected": "基线（中性）", "is_standard": true },
+        { "c": 8, "value": 6, "display": 9, "label_zh": "偏品 M+0.5", "label_en": "Magenta M+0.5", "uxc": "0x021C603F", "gain_rgb": [128, 127, 128], "pred_rg_div_std": 1.008, "pred_bg_div_std": 1.008, "expected": "很轻偏品" },
+        { "c": 9, "value": 5, "display": 10, "label_zh": "偏品 M+1", "label_en": "Magenta M+1", "uxc": "0x021C6040", "gain_rgb": [128, 126, 128], "pred_rg_div_std": 1.016, "pred_bg_div_std": 1.016, "expected": "轻偏品" },
+        { "c": 10, "value": 4, "display": 11, "label_zh": "偏品 M+2", "label_en": "Magenta M+2", "uxc": "0x021C6041", "gain_rgb": [128, 124, 128], "pred_rg_div_std": 1.032, "pred_bg_div_std": 1.032, "expected": "偏品" },
+        { "c": 11, "value": 3, "display": 12, "label_zh": "偏品 M+3", "label_en": "Magenta M+3", "uxc": "0x021C6042", "gain_rgb": [128, 123, 127], "pred_rg_div_std": 1.041, "pred_bg_div_std": 1.033, "expected": "明显偏品" },
+        { "c": 12, "value": 2, "display": 13, "label_zh": "偏品 M+4", "label_en": "Magenta M+4", "uxc": "0x021C6043", "gain_rgb": [128, 121, 127], "pred_rg_div_std": 1.058, "pred_bg_div_std": 1.05, "expected": "偏品" },
+        { "c": 13, "value": 1, "display": 14, "label_zh": "偏品 M+5", "label_en": "Magenta M+5", "uxc": "0x021C6044", "gain_rgb": [128, 119, 127], "pred_rg_div_std": 1.076, "pred_bg_div_std": 1.067, "expected": "偏品" },
+        { "c": 14, "value": 0, "display": 15, "label_zh": "偏品 M+6", "label_en": "Magenta M+6", "uxc": "0x021C6045", "gain_rgb": [128, 118, 127], "pred_rg_div_std": 1.085, "pred_bg_div_std": 1.076, "expected": "最品（G 明显降）" }
+      ]
+    }
+  ],
+  "spare_option": {
+    "uxc": "0x021C6046",
+    "label_zh": "原厂直通",
+    "label_en": "Stock Neutral",
+    "note": "备用，默认 15 档菜单不引用；候选 16 档（--variant 16）第 16 项 value 15 → display 0。"
+  },
+  "switches": {
+    "S1": { "op": "关 + 标准 + 标准", "expect": "后屏中性（原厂观感）" },
+    "S2": { "op": "保持关，色调设为偏品 M+6（或色温暖+4）", "expect": "屏幕仍中性（关时 helper 覆盖发 4/15，验证开关真的门控）" },
+    "S3": { "op": "把屏幕校色切到开", "expect": "屏幕出现明显偏品（M+6）+ 所选色温" },
+    "S4": { "op": "切回关", "expect": "屏幕立即恢复中性/原厂直通" },
+    "S5": { "op": "开 + 冷启（拔电 ≥60s）", "expect": "开关仍为开，屏幕仍按上次色温/色调显示（持久化）" },
+    "S6": { "op": "关 + 冷启", "expect": "开关仍为关，屏幕中性（持久化）" }
+  },
+  "sr_page": {
+    "path": "设置 → 可访问性 → 屏幕朗读（Setup → Accessibility → Screen Reader）",
+    "expect_items": 2,
+    "items": [
+      { "label_en": "Long Press to Switch", "label_zh": "长按切换（stock 文案，待真机记录原文）" },
+      { "label_en": "Screen Reader Language", "label_zh": "屏幕阅读器语言（stock 文案，待真机记录原文）" }
+    ],
+    "expect_group_title": "stock「屏幕朗读 / Screen Reader」（V4 不写 func_j，V3/R′ 的组标题重标被还原为 stock）",
+    "expect_no_color_rows": true,
+    "expect_no_voice": true,
+    "note": "speech gate 仍 lock；0x7d1=开 时观察读屏语音应无。"
+  },
+  "persistence": {
+    "0x7d1": { "stored_bk4": "0x02CF0475", "note": "开(0)/关(1) 冷启后保持（S5/S6 验证）" },
+    "0x7d2": { "note": "色温 value 冷启后保持" },
+    "0x7d3": { "note": "色调 value 冷启后保持" },
+    "default_stored": { "0x7d1": 1, "0x7d2": 4, "0x7d3": 7 },
+    "legacy_raw15_warning": "若 0x7d3 曾存 raw 15（V3 原厂直通），15 档列表无匹配项；先选「标准 (0)」即可归位。helper On 发 raw 15 → display 0 中性，不会花屏。"
+  },
+  "ui_type_note": "3 行 ui_type 保持 0x3f4（R′ 基线）；0xb81 为备选（apply_menu_edits.py --ui-type-b81，默认未启用）。Finder/Monitor 的 3 行呈现从未真机验证，是首要待验证项。"
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "a7cr-v4-appfw-build/v1",
+ "inputs": {
+  "rprime_sha256": "f7a1f6517535d053c14452bac414de0ad7758543fd888329d6e083c45784af26",
+  "stock_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+  "v3_appfw_sha256": "262977cd9ff7108452a9ffb9fb5724e7138b05b1315897134e527e447389c58c",
+  "v3_cp_sha256": "7e6b37639f009c4496f18b1724b8274adde11af570b492ecb8651e2010d9b9e7"
+ },
+ "candidate": {
+  "path": "work/screencolor-port/round7/v4/appfw/candidates/studio211/appFw-menu.so",
+  "sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+  "size": 99960744
+ },
+ "intermediates": {
+  "sa_sha256": "e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f",
+  "menu_only_sha256": "eff318cb23b94d509a548b65c3d8723bec63725da9a4a0e03b244993cd139706"
+ },
+ "diffs": {
+  "vs_rprime": {
+   "runs": 94,
+   "bytes": 451
+  },
+  "vs_stock_raw_runs": 105,
+  "vs_stock_raw_bytes": 527,
+  "vs_stock_coalesced": {
+   "runs": 64,
+   "bytes": 697
+  }
+ },
+ "windows": {
+  "install": {
+   "count": 64,
+   "before_bytes": 697,
+   "after_bytes": 697,
+   "changed_bytes": 697,
+   "flags": 0,
+   "request_bytes": 2546
+  },
+  "rollback": {
+   "count": 64,
+   "before_bytes": 697,
+   "after_bytes": 697,
+   "changed_bytes": 697,
+   "flags": 0,
+   "request_bytes": 2546
+  },
+  "zero_change": {
+   "count": 64,
+   "before_bytes": 697,
+   "after_bytes": 697,
+   "changed_bytes": 0,
+   "flags": 1,
+   "request_bytes": 2546
+  }
+ },
+ "edits": {
+  "sa": {
+   "helper_len": 272,
+   "helper_sha256": "7908a56f47dec318b674c045a03a693fdbd7f7614d8f7a0adeb98d17360a52ee",
+   "entry2_va": "0x17b0844",
+   "clamps_stock": true,
+   "gate_patched": true,
+   "hook_0x7d1": true,
+   "hook_0x7d2": true,
+   "hook_0x7d3": true,
+   "sequence_site": true
+  },
+  "menu": {
+   "fields": 72,
+   "changed_fields": 71,
+   "variant": 15,
+   "ui_type_b81": false,
+   "tint_display": "1..15 = G+6..G+0.5,Standard,M+0.5..M+6",
+   "row1_order": "关(value1),开(value0)",
+   "row3_count": 15
+  }
+ },
+ "semantics": {
+  "row0x7d1": {
+   "menu": "屏幕校色",
+   "options": "关(1)/开(0)",
+   "onoff_stored": "1=关（默认）；0=开"
+  },
+  "row0x7d2": {
+   "menu": "屏幕色温",
+   "options": "暖+4(A4)..冷-2(B2)",
+   "values": "0..6"
+  },
+  "row0x7d3": {
+   "menu": "屏幕色调",
+   "options": "偏绿G+6..偏品M+6",
+   "values": "14..0",
+   "display": "15-value = 1..15"
+  },
+  "off": {
+   "temp_raw": 4,
+   "profile_raw": 15,
+   "display": 0,
+   "note": "原厂直通"
+  },
+  "on": {
+   "temp": "getter",
+   "profile": "getter"
+  }
+ },
+ "uxc": {
+  "files": {
+   "en": {
+    "path": "v4/uxc/candidates/uxc_f_en.uxc",
+    "sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+    "size": 146472
+   },
+   "zh": {
+    "path": "v4/uxc/candidates/uxc_f_zh.uxc",
+    "sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+    "size": 126640
+   }
+  },
+  "note": "installed by stage2; not embedded in appFw; func_j stays stock"
+ },
+ "not_on_camera": true
+}

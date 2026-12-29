@@ -1,0 +1,5 @@
+helper: len=272 sha256=7908a56f47dec318b674c045a03a693fdbd7f7614d8f7a0adeb98d17360a52ee entry2_va=0x17b0844 cave_end=0x17b090c
+S-A candidate: sha256=e330ec146631a6743459268251740c6c9c5d7c73f1b6366711ab03f61f3d040f size=99960744 verify=True (35/35 checks)
+diff vs R-prime: 23 runs / 258 B; vs stock: 34 runs / 334 B; vs V3: 40 runs / 296 B
+edits: 7 -> ['restore_clamp_A', 'restore_clamp_B', 'restore_clamp_C', 'hook_0x7d1_notify_tail', 'helper_head', 'helper_tail_extension', 'sequence_site_retarget']
+patches replay == apply_switch: OK

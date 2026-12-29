@@ -1,0 +1,6 @@
+cd "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/ap-switch"
+/usr/local/bin/python3 run_tests.py      # build artifacts -> tests -> SHA256SUMS -> shasum -c
+/usr/local/bin/python3 build_switch.py    # artifacts only
+/usr/local/bin/python3 -m unittest -v test_ap_switch_logic test_ap_switch_unicorn
+python3 -c "import ap_switch as s; open(\"/tmp/sa.so\",\"wb\").write(s.apply_switch(s.load_rprime()))"
+shasum -a 256 -c SHA256SUMS

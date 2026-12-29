@@ -1,0 +1,2345 @@
+{
+  "schema": "a7cr-v4-uxc-f-labels/v1",
+  "task": "task-109 (V4-B)",
+  "builder": "build_uxc_f.py",
+  "resource": {
+    "format": "UXC-v7 string resource (group 227 = _f)",
+    "magic_hex": "7578630700000000",
+    "kind": 8,
+    "group": 227,
+    "count": 3799,
+    "data_base": 7616,
+    "index_table_offset": 16,
+    "index_table_bytes": 7598,
+    "index_pad_hex": "0000",
+    "rid_base": "0x021C6000",
+    "record_magic_or": "0x1E000000",
+    "record_layout": "[u32 LE (0x1E000000 | rid & 0xFFFFFF)][UTF-8 text][NUL][0-3 pad to 4-byte multiple relative to data_base]"
+  },
+  "counts": {
+    "total": 31,
+    "required": 30,
+    "spare": 1,
+    "switch": 2,
+    "row_titles_and_descs": 6,
+    "temp_options": 7,
+    "tint_options": 15
+  },
+  "labels": [
+    {
+      "id": "0x021C600E",
+      "id_int": 35414030,
+      "index": 14,
+      "role": "switch_off",
+      "required": true,
+      "en": "Off",
+      "zh": "关",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x643",
+        "option_key": "0x1589",
+        "value": 0,
+        "option_order": 0
+      },
+      "usage": "0x7d1 option 关; A7C2 option key 0x1589 (value 0=Off). A7CR native 0x7d1 value 0=On/1=Off, so V4 menu-edits pairs 关 with value 1 and 开 with value 0.",
+      "utf8_len": {
+        "en": 3,
+        "zh": 3
+      },
+      "records": {
+        "en": {
+          "pointer": 34511,
+          "offset": 145660,
+          "record_len": 8,
+          "record_sha256": "ec2e294baa839afc6c3929c970c1a632f5837e8aec7afb6c94f63e3d9f9fc2ee"
+        },
+        "zh": {
+          "pointer": 29574,
+          "offset": 125912,
+          "record_len": 8,
+          "record_sha256": "b0c5ea2e5f6db94f4c1b7d3baad606a6c5b8364314b48eefe4faa3002f6b13ae"
+        }
+      },
+      "combo_record_sha256": "b0c5ea2e5f6db94f4c1b7d3baad606a6c5b8364314b48eefe4faa3002f6b13ae",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C600F",
+      "id_int": 35414031,
+      "index": 15,
+      "role": "switch_on",
+      "required": true,
+      "en": "On",
+      "zh": "开",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x643",
+        "option_key": "0x158A",
+        "value": 1,
+        "option_order": 1
+      },
+      "usage": "0x7d1 option 开; A7C2 option key 0x158A (value 1=On). A7CR native 0x7d1 value 0=On/1=Off, so V4 menu-edits pairs 开 with value 0 and 关 with value 1.",
+      "utf8_len": {
+        "en": 2,
+        "zh": 3
+      },
+      "records": {
+        "en": {
+          "pointer": 34513,
+          "offset": 145668,
+          "record_len": 8,
+          "record_sha256": "b0dc646e1a9fdd1af3920fa02d171e5577fd40247a77f1b91b64158ffcd500e5"
+        },
+        "zh": {
+          "pointer": 29576,
+          "offset": 125920,
+          "record_len": 8,
+          "record_sha256": "b592781d6195d556892dfe466ecaf7e5aae2b9403343594731dc3eeb3d1d3bf3"
+        }
+      },
+      "combo_record_sha256": "b592781d6195d556892dfe466ecaf7e5aae2b9403343594731dc3eeb3d1d3bf3",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C602A",
+      "id_int": 35414058,
+      "index": 42,
+      "role": "row1_title",
+      "required": true,
+      "en": "Screen Color Calibration",
+      "zh": "屏幕校色",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x643",
+        "field": "title"
+      },
+      "usage": "0x7d1 title (Finder/Monitor row 1, 屏幕校色)",
+      "utf8_len": {
+        "en": 24,
+        "zh": 12
+      },
+      "records": {
+        "en": {
+          "pointer": 34515,
+          "offset": 145676,
+          "record_len": 32,
+          "record_sha256": "5f42216cc5b3192f26917d9536da36a3b7f8b3db348b982173103061c9a1d9ac"
+        },
+        "zh": {
+          "pointer": 29578,
+          "offset": 125928,
+          "record_len": 20,
+          "record_sha256": "af2bce1194340aeac526f401dadd2a89f531279a4be17a9a13794c96b68ee274"
+        }
+      },
+      "combo_record_sha256": "af2bce1194340aeac526f401dadd2a89f531279a4be17a9a13794c96b68ee274",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C602B",
+      "id_int": 35414059,
+      "index": 43,
+      "role": "row1_desc",
+      "required": true,
+      "en": "Enable real-time rear LCD color temperature and tint adjustment. Off restores stock pass-through.",
+      "zh": "开启后实时调整后背LCD色温与色调。关闭时恢复原厂直通。",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x643",
+        "field": "desc",
+        "also_option_desc": true
+      },
+      "usage": "0x7d1 description; A7C2 also uses it as the option description for 0x7d1",
+      "utf8_len": {
+        "en": 97,
+        "zh": 78
+      },
+      "records": {
+        "en": {
+          "pointer": 34523,
+          "offset": 145708,
+          "record_len": 104,
+          "record_sha256": "82f61c6199bd72d2483c3e3cef31818450c83321944e187e611bc4becfc5767a"
+        },
+        "zh": {
+          "pointer": 29583,
+          "offset": 125948,
+          "record_len": 84,
+          "record_sha256": "c1a2d4fe2fc56775688fff56d125dbf015701aa2e73bc3c8436d579b10c15943"
+        }
+      },
+      "combo_record_sha256": "c1a2d4fe2fc56775688fff56d125dbf015701aa2e73bc3c8436d579b10c15943",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C602C",
+      "id_int": 35414060,
+      "index": 44,
+      "role": "row2_title",
+      "required": true,
+      "en": "Screen Color Temp",
+      "zh": "屏幕色温",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "field": "title"
+      },
+      "usage": "0x7d2 title (Finder/Monitor row 2, 屏幕色温)",
+      "utf8_len": {
+        "en": 17,
+        "zh": 12
+      },
+      "records": {
+        "en": {
+          "pointer": 34549,
+          "offset": 145812,
+          "record_len": 24,
+          "record_sha256": "9b9ff76fd23c83d5c06e58297a0affe3ed800fb1e1edf5725e3e69fcac37803c"
+        },
+        "zh": {
+          "pointer": 29604,
+          "offset": 126032,
+          "record_len": 20,
+          "record_sha256": "6b7cbe62249ad5b45872ea771e7f310c1d7732951f4829b4f04aea1e0a6696ad"
+        }
+      },
+      "combo_record_sha256": "6b7cbe62249ad5b45872ea771e7f310c1d7732951f4829b4f04aea1e0a6696ad",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C602D",
+      "id_int": 35414061,
+      "index": 45,
+      "role": "row2_desc",
+      "required": true,
+      "en": "Adjust rear LCD color temperature along the warm-cool axis (Warm A4..A1 / Standard / Cool B1..B2).",
+      "zh": "沿冷暖轴实时调节后背LCD色温（暖 A4..A1 / 标准 / 冷 B1..B2）。",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "field": "desc",
+        "also_option_desc": true
+      },
+      "usage": "0x7d2 description; A7C2 also uses it as the option description for 0x7d2",
+      "utf8_len": {
+        "en": 98,
+        "zh": 80
+      },
+      "records": {
+        "en": {
+          "pointer": 34555,
+          "offset": 145836,
+          "record_len": 104,
+          "record_sha256": "3a66cded310c9f57fecec8d8d4cbbcda1f88584ddb726abba2a997e41b8ab5a7"
+        },
+        "zh": {
+          "pointer": 29609,
+          "offset": 126052,
+          "record_len": 88,
+          "record_sha256": "bd9244ba83a2f465a036813b4b95ae8d3cb2f9ccbba36bddcc474567da5faf96"
+        }
+      },
+      "combo_record_sha256": "bd9244ba83a2f465a036813b4b95ae8d3cb2f9ccbba36bddcc474567da5faf96",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C602E",
+      "id_int": 35414062,
+      "index": 46,
+      "role": "row3_title",
+      "required": true,
+      "en": "Screen Tint",
+      "zh": "屏幕色调",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "field": "title"
+      },
+      "usage": "0x7d3 title (Finder/Monitor row 3, 屏幕色调)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 12
+      },
+      "records": {
+        "en": {
+          "pointer": 34581,
+          "offset": 145940,
+          "record_len": 16,
+          "record_sha256": "6de8b06534187f83c781002afa5712247a41641d724d21b57fa6a54cdc1db223"
+        },
+        "zh": {
+          "pointer": 29631,
+          "offset": 126140,
+          "record_len": 20,
+          "record_sha256": "4764750b46b6cd0dbf992cc42e5bb251f7562fe17e7e19afb6a266e0dc0fc1fe"
+        }
+      },
+      "combo_record_sha256": "4764750b46b6cd0dbf992cc42e5bb251f7562fe17e7e19afb6a266e0dc0fc1fe",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C602F",
+      "id_int": 35414063,
+      "index": 47,
+      "role": "row3_desc",
+      "required": true,
+      "en": "Adjust rear LCD tint along the green-magenta axis (Green G+6..G+0.5 / Standard / Magenta M+0.5..M+6).",
+      "zh": "沿绿品轴实时调节后背LCD色调（偏绿 G+6..G+0.5 / 标准 / 偏品 M+0.5..M+6）。",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "field": "desc",
+        "also_option_desc": true
+      },
+      "usage": "0x7d3 description; A7C2 also uses it as the option description for 0x7d3",
+      "utf8_len": {
+        "en": 101,
+        "zh": 94
+      },
+      "records": {
+        "en": {
+          "pointer": 34585,
+          "offset": 145956,
+          "record_len": 108,
+          "record_sha256": "b21a40abe6c0f72f61bfc6c62078c88197ff6d26082d94d6b3b0349e31d38fba"
+        },
+        "zh": {
+          "pointer": 29636,
+          "offset": 126160,
+          "record_len": 100,
+          "record_sha256": "12c294e90a24875e8046abc770dcc865f0d59b624a56f476446142efbeb63978"
+        }
+      },
+      "combo_record_sha256": "12c294e90a24875e8046abc770dcc865f0d59b624a56f476446142efbeb63978",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6030",
+      "id_int": 35414064,
+      "index": 48,
+      "role": "temp_option_0",
+      "required": true,
+      "en": "Warm +4 (A4)",
+      "zh": "暖 +4 (A4)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 0,
+        "option_key": "0x158B",
+        "value": 0,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 0: 屏幕色温 value 0 (A7C2 option key 0x158B, value 0; A7CR tag 0xA0|0)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 11
+      },
+      "records": {
+        "en": {
+          "pointer": 34612,
+          "offset": 146064,
+          "record_len": 20,
+          "record_sha256": "957ff9f4109b3ce68a0071922b2ac3b387427405654e22dc6b305904c7338c4e"
+        },
+        "zh": {
+          "pointer": 29661,
+          "offset": 126260,
+          "record_len": 16,
+          "record_sha256": "d784a8729af4ca6b8978df19684cf6fc0720fdff69447f4d7373378340efda23"
+        }
+      },
+      "combo_record_sha256": "d784a8729af4ca6b8978df19684cf6fc0720fdff69447f4d7373378340efda23",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6031",
+      "id_int": 35414065,
+      "index": 49,
+      "role": "temp_option_1",
+      "required": true,
+      "en": "Warm +3 (A3)",
+      "zh": "暖 +3 (A3)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 1,
+        "option_key": "0x158C",
+        "value": 1,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 1: 屏幕色温 value 1 (A7C2 option key 0x158C, value 1; A7CR tag 0xA0|1)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 11
+      },
+      "records": {
+        "en": {
+          "pointer": 34617,
+          "offset": 146084,
+          "record_len": 20,
+          "record_sha256": "e3b41e67c0ab5c3e5f389821aa1ccd981960bbbe3c51f2ee5075444a38e47eb9"
+        },
+        "zh": {
+          "pointer": 29665,
+          "offset": 126276,
+          "record_len": 16,
+          "record_sha256": "3140798845b79e924de0cfbede380c84bcfbbc9be3fae73faabaa5da18a6a3f2"
+        }
+      },
+      "combo_record_sha256": "3140798845b79e924de0cfbede380c84bcfbbc9be3fae73faabaa5da18a6a3f2",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6032",
+      "id_int": 35414066,
+      "index": 50,
+      "role": "temp_option_2",
+      "required": true,
+      "en": "Warm +2 (A2)",
+      "zh": "暖 +2 (A2)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 2,
+        "option_key": "0x158D",
+        "value": 2,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 2: 屏幕色温 value 2 (A7C2 option key 0x158D, value 2; A7CR tag 0xA0|2)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 11
+      },
+      "records": {
+        "en": {
+          "pointer": 34622,
+          "offset": 146104,
+          "record_len": 20,
+          "record_sha256": "005f1473c8fb013551fa1abd038b2b76b6e0eb955262bba22920ccea9a1824a3"
+        },
+        "zh": {
+          "pointer": 29669,
+          "offset": 126292,
+          "record_len": 16,
+          "record_sha256": "ac6e01b3c54fad3ddfb323a373313b1bc34593d8c9117b76c589a296ace5b9b5"
+        }
+      },
+      "combo_record_sha256": "ac6e01b3c54fad3ddfb323a373313b1bc34593d8c9117b76c589a296ace5b9b5",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6033",
+      "id_int": 35414067,
+      "index": 51,
+      "role": "temp_option_3",
+      "required": true,
+      "en": "Warm +1 (A1)",
+      "zh": "暖 +1 (A1)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 3,
+        "option_key": "0x158E",
+        "value": 3,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 3: 屏幕色温 value 3 (A7C2 option key 0x158E, value 3; A7CR tag 0xA0|3)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 11
+      },
+      "records": {
+        "en": {
+          "pointer": 34627,
+          "offset": 146124,
+          "record_len": 20,
+          "record_sha256": "5384093900f9f8f6fe9a6202ffaff394128afcb2d348b6b6be424c0712356aa6"
+        },
+        "zh": {
+          "pointer": 29673,
+          "offset": 126308,
+          "record_len": 16,
+          "record_sha256": "0ab3754b82089eb998d241e603214f7dce5f8ef5256f4577f5f8917e35fcfe3b"
+        }
+      },
+      "combo_record_sha256": "0ab3754b82089eb998d241e603214f7dce5f8ef5256f4577f5f8917e35fcfe3b",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6034",
+      "id_int": 35414068,
+      "index": 52,
+      "role": "temp_option_4",
+      "required": true,
+      "en": "Standard (0)",
+      "zh": "标准 (0)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 4,
+        "option_key": "0x158F",
+        "value": 4,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 4: 屏幕色温 value 4 (A7C2 option key 0x158F, value 4; A7CR tag 0xA0|4)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34632,
+          "offset": 146144,
+          "record_len": 20,
+          "record_sha256": "52295369b8668351eeb100267c6ae59fd1f1ccd69543624e91504e852b271fec"
+        },
+        "zh": {
+          "pointer": 29677,
+          "offset": 126324,
+          "record_len": 16,
+          "record_sha256": "085dcb95de912162bb2b2e3790a0963207fe2565c68d0c2e6d788f4ffec4988a"
+        }
+      },
+      "combo_record_sha256": "085dcb95de912162bb2b2e3790a0963207fe2565c68d0c2e6d788f4ffec4988a",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6035",
+      "id_int": 35414069,
+      "index": 53,
+      "role": "temp_option_5",
+      "required": true,
+      "en": "Cool -1 (B1)",
+      "zh": "冷 -1 (B1)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 5,
+        "option_key": "0x1590",
+        "value": 5,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 5: 屏幕色温 value 5 (A7C2 option key 0x1590, value 5; A7CR tag 0xA0|5)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 11
+      },
+      "records": {
+        "en": {
+          "pointer": 34637,
+          "offset": 146164,
+          "record_len": 20,
+          "record_sha256": "6ac0cb87f4cc910668b797e64894ab583862543da762ba0074993699a72b504c"
+        },
+        "zh": {
+          "pointer": 29681,
+          "offset": 126340,
+          "record_len": 16,
+          "record_sha256": "6cb2c316c9ea82a8cf73016adf9d262ffbb9bef79a14387cadb9025d67d36a09"
+        }
+      },
+      "combo_record_sha256": "6cb2c316c9ea82a8cf73016adf9d262ffbb9bef79a14387cadb9025d67d36a09",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6036",
+      "id_int": 35414070,
+      "index": 54,
+      "role": "temp_option_6",
+      "required": true,
+      "en": "Cool -2 (B2)",
+      "zh": "冷 -2 (B2)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x644",
+        "option_index": 6,
+        "option_key": "0x1591",
+        "value": 6,
+        "option_desc": "0x021C602D"
+      },
+      "usage": "0x7d2 option 6: 屏幕色温 value 6 (A7C2 option key 0x1591, value 6; A7CR tag 0xA0|6)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 11
+      },
+      "records": {
+        "en": {
+          "pointer": 34642,
+          "offset": 146184,
+          "record_len": 20,
+          "record_sha256": "657c09b66373b50e64845825908c8460c5a9bc4b216e279577cbbb2f5627f6ca"
+        },
+        "zh": {
+          "pointer": 29685,
+          "offset": 126356,
+          "record_len": 16,
+          "record_sha256": "2703f438610426d6ae7b00f88ce1a3e9c51c538079282809ceaac0aef8909728"
+        }
+      },
+      "combo_record_sha256": "2703f438610426d6ae7b00f88ce1a3e9c51c538079282809ceaac0aef8909728",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6037",
+      "id_int": 35414071,
+      "index": 55,
+      "role": "tint_option_0",
+      "required": true,
+      "en": "Green G+6",
+      "zh": "偏绿 G+6",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 0,
+        "option_key": "0x1592",
+        "value": 0,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 0: 屏幕色调 = 偏绿 G+6 (A7C2 option key 0x1592, A7C2 value 0; V4 15-option plan value 14-0=14 -> A7CR display 1)",
+      "utf8_len": {
+        "en": 9,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34647,
+          "offset": 146204,
+          "record_len": 16,
+          "record_sha256": "0eab4d0f6603f07251bb3aba91404e1ed743dc7f1fe4f2dd95feac23673deb6f"
+        },
+        "zh": {
+          "pointer": 29689,
+          "offset": 126372,
+          "record_len": 16,
+          "record_sha256": "a0f491cb9bf735b8ef99072512969f026c8429b1740d5c2e2397aa27a64adf31"
+        }
+      },
+      "combo_record_sha256": "a0f491cb9bf735b8ef99072512969f026c8429b1740d5c2e2397aa27a64adf31",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6038",
+      "id_int": 35414072,
+      "index": 56,
+      "role": "tint_option_1",
+      "required": true,
+      "en": "Green G+5",
+      "zh": "偏绿 G+5",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 1,
+        "option_key": "0x1593",
+        "value": 1,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 1: 屏幕色调 = 偏绿 G+5 (A7C2 option key 0x1593, A7C2 value 1; V4 15-option plan value 14-1=13 -> A7CR display 2)",
+      "utf8_len": {
+        "en": 9,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34651,
+          "offset": 146220,
+          "record_len": 16,
+          "record_sha256": "02f26d844086799f381c5b6617a1ef930ebe68c50ef53b224a0ce600035d9fea"
+        },
+        "zh": {
+          "pointer": 29693,
+          "offset": 126388,
+          "record_len": 16,
+          "record_sha256": "21feb342ecd6e14f64adb2cb46eb2386aad12825f17451ba65d5e4b6c3139584"
+        }
+      },
+      "combo_record_sha256": "21feb342ecd6e14f64adb2cb46eb2386aad12825f17451ba65d5e4b6c3139584",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6039",
+      "id_int": 35414073,
+      "index": 57,
+      "role": "tint_option_2",
+      "required": true,
+      "en": "Green G+4",
+      "zh": "偏绿 G+4",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 2,
+        "option_key": "0x1594",
+        "value": 2,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 2: 屏幕色调 = 偏绿 G+4 (A7C2 option key 0x1594, A7C2 value 2; V4 15-option plan value 14-2=12 -> A7CR display 3)",
+      "utf8_len": {
+        "en": 9,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34655,
+          "offset": 146236,
+          "record_len": 16,
+          "record_sha256": "712ff45fd9f9ff56c03eac37c9ea0d68a2b54c3ee33456de39142b6c107220ea"
+        },
+        "zh": {
+          "pointer": 29697,
+          "offset": 126404,
+          "record_len": 16,
+          "record_sha256": "563b4ca9b6928eca23e4218dbf9aeb24d4fb5f512fae41e881fa86e0a7ff77fa"
+        }
+      },
+      "combo_record_sha256": "563b4ca9b6928eca23e4218dbf9aeb24d4fb5f512fae41e881fa86e0a7ff77fa",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C603A",
+      "id_int": 35414074,
+      "index": 58,
+      "role": "tint_option_3",
+      "required": true,
+      "en": "Green G+3",
+      "zh": "偏绿 G+3",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 3,
+        "option_key": "0x1595",
+        "value": 3,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 3: 屏幕色调 = 偏绿 G+3 (A7C2 option key 0x1595, A7C2 value 3; V4 15-option plan value 14-3=11 -> A7CR display 4)",
+      "utf8_len": {
+        "en": 9,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34659,
+          "offset": 146252,
+          "record_len": 16,
+          "record_sha256": "39b61e2a03716fe2cbae8aa59ed9fc55ea2bcc5a28a5b44f209237ea58aff37f"
+        },
+        "zh": {
+          "pointer": 29701,
+          "offset": 126420,
+          "record_len": 16,
+          "record_sha256": "8dac06899d52e3212c41bb6c91242d6fdb1e842ef0c7f9c8729759f3c97c04a5"
+        }
+      },
+      "combo_record_sha256": "8dac06899d52e3212c41bb6c91242d6fdb1e842ef0c7f9c8729759f3c97c04a5",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C603B",
+      "id_int": 35414075,
+      "index": 59,
+      "role": "tint_option_4",
+      "required": true,
+      "en": "Green G+2",
+      "zh": "偏绿 G+2",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 4,
+        "option_key": "0x1596",
+        "value": 4,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 4: 屏幕色调 = 偏绿 G+2 (A7C2 option key 0x1596, A7C2 value 4; V4 15-option plan value 14-4=10 -> A7CR display 5)",
+      "utf8_len": {
+        "en": 9,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34663,
+          "offset": 146268,
+          "record_len": 16,
+          "record_sha256": "cb4f98eab776e68323317dad6305a5b49b88e5ab505b9e78670c75279eb0d738"
+        },
+        "zh": {
+          "pointer": 29705,
+          "offset": 126436,
+          "record_len": 16,
+          "record_sha256": "6381a3e4b12ffe7f89a45efc517faf95e6fcf40016a968fd179c09e37ccf3a94"
+        }
+      },
+      "combo_record_sha256": "6381a3e4b12ffe7f89a45efc517faf95e6fcf40016a968fd179c09e37ccf3a94",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C603C",
+      "id_int": 35414076,
+      "index": 60,
+      "role": "tint_option_5",
+      "required": true,
+      "en": "Green G+1",
+      "zh": "偏绿 G+1",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 5,
+        "option_key": "0x1597",
+        "value": 5,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 5: 屏幕色调 = 偏绿 G+1 (A7C2 option key 0x1597, A7C2 value 5; V4 15-option plan value 14-5=9 -> A7CR display 6)",
+      "utf8_len": {
+        "en": 9,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34667,
+          "offset": 146284,
+          "record_len": 16,
+          "record_sha256": "77c21e9fa3ab660cd41133291c0e27b4e6287ff899dd3e1dc8340cc0c6ecf2b3"
+        },
+        "zh": {
+          "pointer": 29709,
+          "offset": 126452,
+          "record_len": 16,
+          "record_sha256": "c51c8b02b7867af48da40db1225e8a38deb7dd55b4427d23036d4fb2ec6c8790"
+        }
+      },
+      "combo_record_sha256": "c51c8b02b7867af48da40db1225e8a38deb7dd55b4427d23036d4fb2ec6c8790",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C603D",
+      "id_int": 35414077,
+      "index": 61,
+      "role": "tint_option_6",
+      "required": true,
+      "en": "Green G+0.5",
+      "zh": "偏绿 G+0.5",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 6,
+        "option_key": "0x1598",
+        "value": 6,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 6: 屏幕色调 = 偏绿 G+0.5 (A7C2 option key 0x1598, A7C2 value 6; V4 15-option plan value 14-6=8 -> A7CR display 7)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 12
+      },
+      "records": {
+        "en": {
+          "pointer": 34671,
+          "offset": 146300,
+          "record_len": 16,
+          "record_sha256": "9da3c68862fa5f4a1832a211158c8beaaf1c664e6af7f76f6376617d36199de6"
+        },
+        "zh": {
+          "pointer": 29713,
+          "offset": 126468,
+          "record_len": 20,
+          "record_sha256": "f801f19bbfa1381d85c42fe6c7ccac25d770f9e4120dfcf2a9fc53eeb469d83f"
+        }
+      },
+      "combo_record_sha256": "f801f19bbfa1381d85c42fe6c7ccac25d770f9e4120dfcf2a9fc53eeb469d83f",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C603E",
+      "id_int": 35414078,
+      "index": 62,
+      "role": "tint_option_7",
+      "required": true,
+      "en": "Standard (0)",
+      "zh": "标准 (0)",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 7,
+        "option_key": "0x1599",
+        "value": 7,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 7: 屏幕色调 = 标准 (0) (A7C2 option key 0x1599, A7C2 value 7; V4 15-option plan value 14-7=7 -> A7CR display 8)",
+      "utf8_len": {
+        "en": 12,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34675,
+          "offset": 146316,
+          "record_len": 20,
+          "record_sha256": "bdb82f5ce606d58766d81529b33693320e8d79482c9546d28126eeb057d5be8b"
+        },
+        "zh": {
+          "pointer": 29718,
+          "offset": 126488,
+          "record_len": 16,
+          "record_sha256": "b2b105c82448d715902c4ee3c555f2a8a7059455183a52269c2e9a0c9e4ca621"
+        }
+      },
+      "combo_record_sha256": "b2b105c82448d715902c4ee3c555f2a8a7059455183a52269c2e9a0c9e4ca621",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C603F",
+      "id_int": 35414079,
+      "index": 63,
+      "role": "tint_option_8",
+      "required": true,
+      "en": "Magenta M+0.5",
+      "zh": "偏品 M+0.5",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 8,
+        "option_key": "0x159A",
+        "value": 8,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 8: 屏幕色调 = 偏品 M+0.5 (A7C2 option key 0x159A, A7C2 value 8; V4 15-option plan value 14-8=6 -> A7CR display 9)",
+      "utf8_len": {
+        "en": 13,
+        "zh": 12
+      },
+      "records": {
+        "en": {
+          "pointer": 34680,
+          "offset": 146336,
+          "record_len": 20,
+          "record_sha256": "966c833e20e8698067f0739bfd7cc0a306e9b41e234a13ade591d9caf4f4b78a"
+        },
+        "zh": {
+          "pointer": 29722,
+          "offset": 126504,
+          "record_len": 20,
+          "record_sha256": "6769bbe202caf0629da6cb444aa77f49ca4188324ad14db801f7c4895f2f4a28"
+        }
+      },
+      "combo_record_sha256": "6769bbe202caf0629da6cb444aa77f49ca4188324ad14db801f7c4895f2f4a28",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6040",
+      "id_int": 35414080,
+      "index": 64,
+      "role": "tint_option_9",
+      "required": true,
+      "en": "Magenta M+1",
+      "zh": "偏品 M+1",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 9,
+        "option_key": "0x159B",
+        "value": 9,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 9: 屏幕色调 = 偏品 M+1 (A7C2 option key 0x159B, A7C2 value 9; V4 15-option plan value 14-9=5 -> A7CR display 10)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34685,
+          "offset": 146356,
+          "record_len": 16,
+          "record_sha256": "5f755799f554ec8e73b211ab641136757108ed50e0c301bd4d0ea9589f2c47ed"
+        },
+        "zh": {
+          "pointer": 29727,
+          "offset": 126524,
+          "record_len": 16,
+          "record_sha256": "4aefb2de697338bdef2be86c25f656d0311110a78cf933e22ed10fbc5da53f55"
+        }
+      },
+      "combo_record_sha256": "4aefb2de697338bdef2be86c25f656d0311110a78cf933e22ed10fbc5da53f55",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6041",
+      "id_int": 35414081,
+      "index": 65,
+      "role": "tint_option_10",
+      "required": true,
+      "en": "Magenta M+2",
+      "zh": "偏品 M+2",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 10,
+        "option_key": "0x159C",
+        "value": 10,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 10: 屏幕色调 = 偏品 M+2 (A7C2 option key 0x159C, A7C2 value 10; V4 15-option plan value 14-10=4 -> A7CR display 11)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34689,
+          "offset": 146372,
+          "record_len": 16,
+          "record_sha256": "5e62d936a33266678dbd7b0b88ced94964af7d29eff2af0b3ce7da501b02c5a6"
+        },
+        "zh": {
+          "pointer": 29731,
+          "offset": 126540,
+          "record_len": 16,
+          "record_sha256": "6ba78195e43bbcae0ce1a6dbb2388e16ceb854bfac2f52f1d0f07a53dd13cd40"
+        }
+      },
+      "combo_record_sha256": "6ba78195e43bbcae0ce1a6dbb2388e16ceb854bfac2f52f1d0f07a53dd13cd40",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6042",
+      "id_int": 35414082,
+      "index": 66,
+      "role": "tint_option_11",
+      "required": true,
+      "en": "Magenta M+3",
+      "zh": "偏品 M+3",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 11,
+        "option_key": "0x159D",
+        "value": 11,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 11: 屏幕色调 = 偏品 M+3 (A7C2 option key 0x159D, A7C2 value 11; V4 15-option plan value 14-11=3 -> A7CR display 12)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34693,
+          "offset": 146388,
+          "record_len": 16,
+          "record_sha256": "79fb8de43f694f648d19e491c0797ebed964394d747833d66c230c2ed352c9a9"
+        },
+        "zh": {
+          "pointer": 29735,
+          "offset": 126556,
+          "record_len": 16,
+          "record_sha256": "d07f76dbabae47059e2dc646beda49abd1efa31e20f22f16a5430f541d4f8a56"
+        }
+      },
+      "combo_record_sha256": "d07f76dbabae47059e2dc646beda49abd1efa31e20f22f16a5430f541d4f8a56",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6043",
+      "id_int": 35414083,
+      "index": 67,
+      "role": "tint_option_12",
+      "required": true,
+      "en": "Magenta M+4",
+      "zh": "偏品 M+4",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 12,
+        "option_key": "0x159E",
+        "value": 12,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 12: 屏幕色调 = 偏品 M+4 (A7C2 option key 0x159E, A7C2 value 12; V4 15-option plan value 14-12=2 -> A7CR display 13)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34697,
+          "offset": 146404,
+          "record_len": 16,
+          "record_sha256": "8ac61b0371cdba2296e89dcf414a053ddf442540eee67a4f475cc22210d7714c"
+        },
+        "zh": {
+          "pointer": 29739,
+          "offset": 126572,
+          "record_len": 16,
+          "record_sha256": "5225828acab2be2fdef710e4849d2980698a29de9e462f74bc06b48719cdbcac"
+        }
+      },
+      "combo_record_sha256": "5225828acab2be2fdef710e4849d2980698a29de9e462f74bc06b48719cdbcac",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6044",
+      "id_int": 35414084,
+      "index": 68,
+      "role": "tint_option_13",
+      "required": true,
+      "en": "Magenta M+5",
+      "zh": "偏品 M+5",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 13,
+        "option_key": "0x159F",
+        "value": 13,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 13: 屏幕色调 = 偏品 M+5 (A7C2 option key 0x159F, A7C2 value 13; V4 15-option plan value 14-13=1 -> A7CR display 14)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34701,
+          "offset": 146420,
+          "record_len": 16,
+          "record_sha256": "6559856f84bdc2b0935603a597e5c25f5bd06220463dbed6fc47a0355ed1efd3"
+        },
+        "zh": {
+          "pointer": 29743,
+          "offset": 126588,
+          "record_len": 16,
+          "record_sha256": "52b348b88629e906026d799165353b7e06682f00c460f3ff80ec4e4c499b71f5"
+        }
+      },
+      "combo_record_sha256": "52b348b88629e906026d799165353b7e06682f00c460f3ff80ec4e4c499b71f5",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6045",
+      "id_int": 35414085,
+      "index": 69,
+      "role": "tint_option_14",
+      "required": true,
+      "en": "Magenta M+6",
+      "zh": "偏品 M+6",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "en_matches_spec": true,
+      "zh_matches_combo": true,
+      "a7c2": {
+        "menu_key": "0x645",
+        "option_index": 14,
+        "option_key": "0x15A0",
+        "value": 14,
+        "option_desc": "0x021C602F"
+      },
+      "usage": "0x7d3 option 14: 屏幕色调 = 偏品 M+6 (A7C2 option key 0x15A0, A7C2 value 14; V4 15-option plan value 14-14=0 -> A7CR display 15)",
+      "utf8_len": {
+        "en": 11,
+        "zh": 10
+      },
+      "records": {
+        "en": {
+          "pointer": 34705,
+          "offset": 146436,
+          "record_len": 16,
+          "record_sha256": "cdb549cc50bbb72df100c73ba4fe9885c7b8f1968dd44bd571bdfa4330c234ef"
+        },
+        "zh": {
+          "pointer": 29747,
+          "offset": 126604,
+          "record_len": 16,
+          "record_sha256": "22b9555e4e38ffb5341453b74e36a30ce27008fb8ac3069eb3d888996988345f"
+        }
+      },
+      "combo_record_sha256": "22b9555e4e38ffb5341453b74e36a30ce27008fb8ac3069eb3d888996988345f",
+      "combo_record_bytes_equal": true
+    },
+    {
+      "id": "0x021C6046",
+      "id_int": 35414086,
+      "index": 70,
+      "role": "spare_stock_neutral",
+      "required": false,
+      "en": "Stock Neutral",
+      "zh": "原厂直通",
+      "en_source": "lead-spec (task-109)",
+      "zh_source": "lead-spec (task-109 spare; not present in A7C2 combo)",
+      "en_matches_spec": true,
+      "zh_matches_combo": false,
+      "a7c2": null,
+      "usage": "Spare only; not referenced by the default V4 15-option menu. Candidate for a 16th option (value 15 -> A7CR display 0 = stock neutral; matches V3 COLOR_PROFILES[0] 原厂直通 / Stock Neutral).",
+      "utf8_len": {
+        "en": 13,
+        "zh": 12
+      },
+      "records": {
+        "en": {
+          "pointer": 34709,
+          "offset": 146452,
+          "record_len": 20,
+          "record_sha256": "560cc549c89fbb83fcd73aba6926be6ade2b3ca39daf5b3f3138c23a08093827"
+        },
+        "zh": {
+          "pointer": 29751,
+          "offset": 126620,
+          "record_len": 20,
+          "record_sha256": "c5f61d88d6c2f6fe4f4c9920e534e32e300703b22b7d557543d97ef5891ee6f0"
+        }
+      }
+    }
+  ],
+  "by_id": {
+    "0x021C600E": 0,
+    "0x021C600F": 1,
+    "0x021C602A": 2,
+    "0x021C602B": 3,
+    "0x021C602C": 4,
+    "0x021C602D": 5,
+    "0x021C602E": 6,
+    "0x021C602F": 7,
+    "0x021C6030": 8,
+    "0x021C6031": 9,
+    "0x021C6032": 10,
+    "0x021C6033": 11,
+    "0x021C6034": 12,
+    "0x021C6035": 13,
+    "0x021C6036": 14,
+    "0x021C6037": 15,
+    "0x021C6038": 16,
+    "0x021C6039": 17,
+    "0x021C603A": 18,
+    "0x021C603B": 19,
+    "0x021C603C": 20,
+    "0x021C603D": 21,
+    "0x021C603E": 22,
+    "0x021C603F": 23,
+    "0x021C6040": 24,
+    "0x021C6041": 25,
+    "0x021C6042": 26,
+    "0x021C6043": 27,
+    "0x021C6044": 28,
+    "0x021C6045": 29,
+    "0x021C6046": 30
+  },
+  "combo": {
+    "zh_source_path": "work/screencolor-port/round7/a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+    "zh_source_sha256": "73a667778628b277317789aacf0d151ba442f0546dfd51948f217273cd27e1b8",
+    "zh_source_size": 127572,
+    "new_labels_total": 52,
+    "screen_color_labels": 28,
+    "other_labels": 24,
+    "other_reused_as_required": [
+      "0x021C600E",
+      "0x021C600F"
+    ],
+    "other_excluded_ids": [
+      "0x021C6001",
+      "0x021C6002",
+      "0x021C6003",
+      "0x021C6004",
+      "0x021C6005",
+      "0x021C6006",
+      "0x021C6007",
+      "0x021C6008",
+      "0x021C6009",
+      "0x021C600A",
+      "0x021C600B",
+      "0x021C600C",
+      "0x021C600D",
+      "0x021C6010",
+      "0x021C6011",
+      "0x021C6012",
+      "0x021C6013",
+      "0x021C6014",
+      "0x021C6015",
+      "0x021C6016",
+      "0x021C6017",
+      "0x021C6018"
+    ],
+    "other_excluded_count": 22,
+    "note": "Combo's 24 'other' labels include 0x021C600E(关)/0x021C600F(开), which task-109 explicitly requires as the 0x7d1 Off/On titles; those 2 are reused (verbatim), the remaining 22 are NOT added."
+  },
+  "candidates": {
+    "en": {
+      "file": "candidates/uxc_f_en.uxc",
+      "size": 146472,
+      "sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+      "stock_size": 145660,
+      "stock_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+      "growth_bytes": 812,
+      "labels_added": 31,
+      "nonempty_before": 2701,
+      "nonempty_after": 2732,
+      "stats": {
+        "window_count": 3,
+        "edit_windows": 2,
+        "append_windows": 1,
+        "before_bytes": 62,
+        "after_bytes": 874,
+        "changed_bytes": 62,
+        "appended_bytes": 812,
+        "truncated_bytes": 0,
+        "before_size": 145660,
+        "after_size": 146472,
+        "growth_bytes": 812
+      },
+      "windows": [
+        {
+          "index": 0,
+          "kind": "edit",
+          "offset": 44,
+          "offset_hex": "0x2c",
+          "before_len": 4,
+          "after_len": 4,
+          "before_hex": "ffffffff",
+          "after_hex": "cf86d186",
+          "before_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+          "after_sha256": "54dbbac5fc75244ce0ecd97f66a57eed8b17b52b7433040cb36372a9161a6afe"
+        },
+        {
+          "index": 1,
+          "kind": "edit",
+          "offset": 100,
+          "offset_hex": "0x64",
+          "before_len": 58,
+          "after_len": 58,
+          "before_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "after_hex": "d386db86f586fb8615871987348739873e87438748874d87528757875b875f87638767876b876f87738778877d878187858789878d8791879587",
+          "before_sha256": "ddc7f5bf59a86eba35b687edd8c1827fc74e97e8a0482fcb8d3c57b0a13d34d3",
+          "after_sha256": "c4e0de5ae5bef7b0d79edc4291f80bbb488622c315b1651564c348cfe24b00d4"
+        },
+        {
+          "index": 2,
+          "kind": "append",
+          "offset": 145660,
+          "offset_hex": "0x238fc",
+          "before_len": 0,
+          "after_len": 812,
+          "before_hex": "",
+          "after_hex": "0e601c1e4f6666000f601c1e4f6e00002a601c1e53637265656e20436f6c6f722043616c6962726174696f6e000000002b601c1e456e61626c65207265616c2d74696d652072656172204c434420636f6c6f722074656d706572617475726520616e642074696e742061646a7573746d656e742e204f666620726573746f7265732073746f636b20706173732d7468726f7567682e0000002c601c1e53637265656e20436f6c6f722054656d700000002d601c1e41646a7573742072656172204c434420636f6c6f722074656d706572617475726520616c6f6e6720746865207761726d2d636f6f6c206178697320285761726d2041342e2e4131202f205374616e64617264202f20436f6f6c2042312e2e4232292e00002e601c1e53637265656e2054696e74002f601c1e41646a7573742072656172204c43442074696e7420616c6f6e672074686520677265656e2d6d6167656e746120617869732028477265656e20472b362e2e472b302e35202f205374616e64617264202f204d6167656e7461204d2b302e352e2e4d2b36292e00000030601c1e5761726d202b3420284134290000000031601c1e5761726d202b3320284133290000000032601c1e5761726d202b3220284132290000000033601c1e5761726d202b3120284131290000000034601c1e5374616e64617264202830290000000035601c1e436f6f6c202d3120284231290000000036601c1e436f6f6c202d3220284232290000000037601c1e477265656e20472b3600000038601c1e477265656e20472b3500000039601c1e477265656e20472b340000003a601c1e477265656e20472b330000003b601c1e477265656e20472b320000003c601c1e477265656e20472b310000003d601c1e477265656e20472b302e35003e601c1e5374616e6461726420283029000000003f601c1e4d6167656e7461204d2b302e3500000040601c1e4d6167656e7461204d2b310041601c1e4d6167656e7461204d2b320042601c1e4d6167656e7461204d2b330043601c1e4d6167656e7461204d2b340044601c1e4d6167656e7461204d2b350045601c1e4d6167656e7461204d2b360046601c1e53746f636b204e65757472616c000000",
+          "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "after_sha256": "e1e1ef9bca013865a3e7d5cff044ce36f2fdb5cf58857b3020a5cdcce662ed00"
+        }
+      ],
+      "records": [
+        {
+          "id_hex": "0x021C600E",
+          "index": 14,
+          "index_offset": 44,
+          "before_pointer": 65535,
+          "after_pointer": 34511,
+          "record_offset": 145660,
+          "utf8_len": 3,
+          "payload_len": 8,
+          "pad_after": 0,
+          "record_len": 8,
+          "record_sha256": "ec2e294baa839afc6c3929c970c1a632f5837e8aec7afb6c94f63e3d9f9fc2ee"
+        },
+        {
+          "id_hex": "0x021C600F",
+          "index": 15,
+          "index_offset": 46,
+          "before_pointer": 65535,
+          "after_pointer": 34513,
+          "record_offset": 145668,
+          "utf8_len": 2,
+          "payload_len": 7,
+          "pad_after": 1,
+          "record_len": 8,
+          "record_sha256": "b0dc646e1a9fdd1af3920fa02d171e5577fd40247a77f1b91b64158ffcd500e5"
+        },
+        {
+          "id_hex": "0x021C602A",
+          "index": 42,
+          "index_offset": 100,
+          "before_pointer": 65535,
+          "after_pointer": 34515,
+          "record_offset": 145676,
+          "utf8_len": 24,
+          "payload_len": 29,
+          "pad_after": 3,
+          "record_len": 32,
+          "record_sha256": "5f42216cc5b3192f26917d9536da36a3b7f8b3db348b982173103061c9a1d9ac"
+        },
+        {
+          "id_hex": "0x021C602B",
+          "index": 43,
+          "index_offset": 102,
+          "before_pointer": 65535,
+          "after_pointer": 34523,
+          "record_offset": 145708,
+          "utf8_len": 97,
+          "payload_len": 102,
+          "pad_after": 2,
+          "record_len": 104,
+          "record_sha256": "82f61c6199bd72d2483c3e3cef31818450c83321944e187e611bc4becfc5767a"
+        },
+        {
+          "id_hex": "0x021C602C",
+          "index": 44,
+          "index_offset": 104,
+          "before_pointer": 65535,
+          "after_pointer": 34549,
+          "record_offset": 145812,
+          "utf8_len": 17,
+          "payload_len": 22,
+          "pad_after": 2,
+          "record_len": 24,
+          "record_sha256": "9b9ff76fd23c83d5c06e58297a0affe3ed800fb1e1edf5725e3e69fcac37803c"
+        },
+        {
+          "id_hex": "0x021C602D",
+          "index": 45,
+          "index_offset": 106,
+          "before_pointer": 65535,
+          "after_pointer": 34555,
+          "record_offset": 145836,
+          "utf8_len": 98,
+          "payload_len": 103,
+          "pad_after": 1,
+          "record_len": 104,
+          "record_sha256": "3a66cded310c9f57fecec8d8d4cbbcda1f88584ddb726abba2a997e41b8ab5a7"
+        },
+        {
+          "id_hex": "0x021C602E",
+          "index": 46,
+          "index_offset": 108,
+          "before_pointer": 65535,
+          "after_pointer": 34581,
+          "record_offset": 145940,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "6de8b06534187f83c781002afa5712247a41641d724d21b57fa6a54cdc1db223"
+        },
+        {
+          "id_hex": "0x021C602F",
+          "index": 47,
+          "index_offset": 110,
+          "before_pointer": 65535,
+          "after_pointer": 34585,
+          "record_offset": 145956,
+          "utf8_len": 101,
+          "payload_len": 106,
+          "pad_after": 2,
+          "record_len": 108,
+          "record_sha256": "b21a40abe6c0f72f61bfc6c62078c88197ff6d26082d94d6b3b0349e31d38fba"
+        },
+        {
+          "id_hex": "0x021C6030",
+          "index": 48,
+          "index_offset": 112,
+          "before_pointer": 65535,
+          "after_pointer": 34612,
+          "record_offset": 146064,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "957ff9f4109b3ce68a0071922b2ac3b387427405654e22dc6b305904c7338c4e"
+        },
+        {
+          "id_hex": "0x021C6031",
+          "index": 49,
+          "index_offset": 114,
+          "before_pointer": 65535,
+          "after_pointer": 34617,
+          "record_offset": 146084,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "e3b41e67c0ab5c3e5f389821aa1ccd981960bbbe3c51f2ee5075444a38e47eb9"
+        },
+        {
+          "id_hex": "0x021C6032",
+          "index": 50,
+          "index_offset": 116,
+          "before_pointer": 65535,
+          "after_pointer": 34622,
+          "record_offset": 146104,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "005f1473c8fb013551fa1abd038b2b76b6e0eb955262bba22920ccea9a1824a3"
+        },
+        {
+          "id_hex": "0x021C6033",
+          "index": 51,
+          "index_offset": 118,
+          "before_pointer": 65535,
+          "after_pointer": 34627,
+          "record_offset": 146124,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "5384093900f9f8f6fe9a6202ffaff394128afcb2d348b6b6be424c0712356aa6"
+        },
+        {
+          "id_hex": "0x021C6034",
+          "index": 52,
+          "index_offset": 120,
+          "before_pointer": 65535,
+          "after_pointer": 34632,
+          "record_offset": 146144,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "52295369b8668351eeb100267c6ae59fd1f1ccd69543624e91504e852b271fec"
+        },
+        {
+          "id_hex": "0x021C6035",
+          "index": 53,
+          "index_offset": 122,
+          "before_pointer": 65535,
+          "after_pointer": 34637,
+          "record_offset": 146164,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "6ac0cb87f4cc910668b797e64894ab583862543da762ba0074993699a72b504c"
+        },
+        {
+          "id_hex": "0x021C6036",
+          "index": 54,
+          "index_offset": 124,
+          "before_pointer": 65535,
+          "after_pointer": 34642,
+          "record_offset": 146184,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "657c09b66373b50e64845825908c8460c5a9bc4b216e279577cbbb2f5627f6ca"
+        },
+        {
+          "id_hex": "0x021C6037",
+          "index": 55,
+          "index_offset": 126,
+          "before_pointer": 65535,
+          "after_pointer": 34647,
+          "record_offset": 146204,
+          "utf8_len": 9,
+          "payload_len": 14,
+          "pad_after": 2,
+          "record_len": 16,
+          "record_sha256": "0eab4d0f6603f07251bb3aba91404e1ed743dc7f1fe4f2dd95feac23673deb6f"
+        },
+        {
+          "id_hex": "0x021C6038",
+          "index": 56,
+          "index_offset": 128,
+          "before_pointer": 65535,
+          "after_pointer": 34651,
+          "record_offset": 146220,
+          "utf8_len": 9,
+          "payload_len": 14,
+          "pad_after": 2,
+          "record_len": 16,
+          "record_sha256": "02f26d844086799f381c5b6617a1ef930ebe68c50ef53b224a0ce600035d9fea"
+        },
+        {
+          "id_hex": "0x021C6039",
+          "index": 57,
+          "index_offset": 130,
+          "before_pointer": 65535,
+          "after_pointer": 34655,
+          "record_offset": 146236,
+          "utf8_len": 9,
+          "payload_len": 14,
+          "pad_after": 2,
+          "record_len": 16,
+          "record_sha256": "712ff45fd9f9ff56c03eac37c9ea0d68a2b54c3ee33456de39142b6c107220ea"
+        },
+        {
+          "id_hex": "0x021C603A",
+          "index": 58,
+          "index_offset": 132,
+          "before_pointer": 65535,
+          "after_pointer": 34659,
+          "record_offset": 146252,
+          "utf8_len": 9,
+          "payload_len": 14,
+          "pad_after": 2,
+          "record_len": 16,
+          "record_sha256": "39b61e2a03716fe2cbae8aa59ed9fc55ea2bcc5a28a5b44f209237ea58aff37f"
+        },
+        {
+          "id_hex": "0x021C603B",
+          "index": 59,
+          "index_offset": 134,
+          "before_pointer": 65535,
+          "after_pointer": 34663,
+          "record_offset": 146268,
+          "utf8_len": 9,
+          "payload_len": 14,
+          "pad_after": 2,
+          "record_len": 16,
+          "record_sha256": "cb4f98eab776e68323317dad6305a5b49b88e5ab505b9e78670c75279eb0d738"
+        },
+        {
+          "id_hex": "0x021C603C",
+          "index": 60,
+          "index_offset": 136,
+          "before_pointer": 65535,
+          "after_pointer": 34667,
+          "record_offset": 146284,
+          "utf8_len": 9,
+          "payload_len": 14,
+          "pad_after": 2,
+          "record_len": 16,
+          "record_sha256": "77c21e9fa3ab660cd41133291c0e27b4e6287ff899dd3e1dc8340cc0c6ecf2b3"
+        },
+        {
+          "id_hex": "0x021C603D",
+          "index": 61,
+          "index_offset": 138,
+          "before_pointer": 65535,
+          "after_pointer": 34671,
+          "record_offset": 146300,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "9da3c68862fa5f4a1832a211158c8beaaf1c664e6af7f76f6376617d36199de6"
+        },
+        {
+          "id_hex": "0x021C603E",
+          "index": 62,
+          "index_offset": 140,
+          "before_pointer": 65535,
+          "after_pointer": 34675,
+          "record_offset": 146316,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "bdb82f5ce606d58766d81529b33693320e8d79482c9546d28126eeb057d5be8b"
+        },
+        {
+          "id_hex": "0x021C603F",
+          "index": 63,
+          "index_offset": 142,
+          "before_pointer": 65535,
+          "after_pointer": 34680,
+          "record_offset": 146336,
+          "utf8_len": 13,
+          "payload_len": 18,
+          "pad_after": 2,
+          "record_len": 20,
+          "record_sha256": "966c833e20e8698067f0739bfd7cc0a306e9b41e234a13ade591d9caf4f4b78a"
+        },
+        {
+          "id_hex": "0x021C6040",
+          "index": 64,
+          "index_offset": 144,
+          "before_pointer": 65535,
+          "after_pointer": 34685,
+          "record_offset": 146356,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "5f755799f554ec8e73b211ab641136757108ed50e0c301bd4d0ea9589f2c47ed"
+        },
+        {
+          "id_hex": "0x021C6041",
+          "index": 65,
+          "index_offset": 146,
+          "before_pointer": 65535,
+          "after_pointer": 34689,
+          "record_offset": 146372,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "5e62d936a33266678dbd7b0b88ced94964af7d29eff2af0b3ce7da501b02c5a6"
+        },
+        {
+          "id_hex": "0x021C6042",
+          "index": 66,
+          "index_offset": 148,
+          "before_pointer": 65535,
+          "after_pointer": 34693,
+          "record_offset": 146388,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "79fb8de43f694f648d19e491c0797ebed964394d747833d66c230c2ed352c9a9"
+        },
+        {
+          "id_hex": "0x021C6043",
+          "index": 67,
+          "index_offset": 150,
+          "before_pointer": 65535,
+          "after_pointer": 34697,
+          "record_offset": 146404,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "8ac61b0371cdba2296e89dcf414a053ddf442540eee67a4f475cc22210d7714c"
+        },
+        {
+          "id_hex": "0x021C6044",
+          "index": 68,
+          "index_offset": 152,
+          "before_pointer": 65535,
+          "after_pointer": 34701,
+          "record_offset": 146420,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "6559856f84bdc2b0935603a597e5c25f5bd06220463dbed6fc47a0355ed1efd3"
+        },
+        {
+          "id_hex": "0x021C6045",
+          "index": 69,
+          "index_offset": 154,
+          "before_pointer": 65535,
+          "after_pointer": 34705,
+          "record_offset": 146436,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "cdb549cc50bbb72df100c73ba4fe9885c7b8f1968dd44bd571bdfa4330c234ef"
+        },
+        {
+          "id_hex": "0x021C6046",
+          "index": 70,
+          "index_offset": 156,
+          "before_pointer": 65535,
+          "after_pointer": 34709,
+          "record_offset": 146452,
+          "utf8_len": 13,
+          "payload_len": 18,
+          "pad_after": 2,
+          "record_len": 20,
+          "record_sha256": "560cc549c89fbb83fcd73aba6926be6ade2b3ca39daf5b3f3138c23a08093827"
+        }
+      ]
+    },
+    "zh": {
+      "file": "candidates/uxc_f_zh.uxc",
+      "size": 126640,
+      "sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+      "stock_size": 125912,
+      "stock_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+      "growth_bytes": 728,
+      "labels_added": 31,
+      "nonempty_before": 2701,
+      "nonempty_after": 2732,
+      "stats": {
+        "window_count": 3,
+        "edit_windows": 2,
+        "append_windows": 1,
+        "before_bytes": 62,
+        "after_bytes": 790,
+        "changed_bytes": 62,
+        "appended_bytes": 728,
+        "truncated_bytes": 0,
+        "before_size": 125912,
+        "after_size": 126640,
+        "growth_bytes": 728
+      },
+      "windows": [
+        {
+          "index": 0,
+          "kind": "edit",
+          "offset": 44,
+          "offset_hex": "0x2c",
+          "before_len": 4,
+          "after_len": 4,
+          "before_hex": "ffffffff",
+          "after_hex": "86738873",
+          "before_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+          "after_sha256": "6c41078c7f0c0d7cd4a979a7a3a1c61c1c8eced02239accb4c41780c1c0f487b"
+        },
+        {
+          "index": 1,
+          "kind": "edit",
+          "offset": 100,
+          "offset_hex": "0x64",
+          "before_len": 58,
+          "after_len": 58,
+          "before_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "after_hex": "8a738f73a473a973bf73c473dd73e173e573e973ed73f173f573f973fd730174057409740d74117416741a741f74237427742b742f7433743774",
+          "before_sha256": "ddc7f5bf59a86eba35b687edd8c1827fc74e97e8a0482fcb8d3c57b0a13d34d3",
+          "after_sha256": "f2585f968d37d84c2ad4418c01591a45e1e3489df8563ec1265ff94daefb2bda"
+        },
+        {
+          "index": 2,
+          "kind": "append",
+          "offset": 125912,
+          "offset_hex": "0x1ebd8",
+          "before_len": 0,
+          "after_len": 728,
+          "before_hex": "",
+          "after_hex": "0e601c1ee585b3000f601c1ee5bc80002a601c1ee5b18fe5b995e6a0a1e889b2000000002b601c1ee5bc80e590afe5908ee5ae9ee697b6e8b083e695b4e5908ee8838c4c4344e889b2e6b8a9e4b88ee889b2e8b083e38082e585b3e997ade697b6e681a2e5a48de58e9fe58e82e79bb4e9809ae3808200002c601c1ee5b18fe5b995e889b2e6b8a9000000002d601c1ee6b2bfe586b7e69a96e8bdb4e5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e889b2e6b8a9efbc88e69a962041342e2e4131202f20e6a087e58786202f20e586b72042312e2e4232efbc89e38082000000002e601c1ee5b18fe5b995e889b2e8b083000000002f601c1ee6b2bfe7bbbfe59381e8bdb4e5ae9ee697b6e8b083e88a82e5908ee8838c4c4344e889b2e8b083efbc88e5818fe7bbbf20472b362e2e472b302e35202f20e6a087e58786202f20e5818fe59381204d2b302e352e2e4d2b36efbc89e38082000030601c1ee69a96202b3420284134290031601c1ee69a96202b3320284133290032601c1ee69a96202b3220284132290033601c1ee69a96202b3120284131290034601c1ee6a087e5878620283029000035601c1ee586b7202d3120284231290036601c1ee586b7202d3220284232290037601c1ee5818fe7bbbf20472b36000038601c1ee5818fe7bbbf20472b35000039601c1ee5818fe7bbbf20472b3400003a601c1ee5818fe7bbbf20472b3300003b601c1ee5818fe7bbbf20472b3200003c601c1ee5818fe7bbbf20472b3100003d601c1ee5818fe7bbbf20472b302e35000000003e601c1ee6a087e587862028302900003f601c1ee5818fe59381204d2b302e350000000040601c1ee5818fe59381204d2b31000041601c1ee5818fe59381204d2b32000042601c1ee5818fe59381204d2b33000043601c1ee5818fe59381204d2b34000044601c1ee5818fe59381204d2b35000045601c1ee5818fe59381204d2b36000046601c1ee58e9fe58e82e79bb4e9809a00000000",
+          "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "after_sha256": "a6e1274a3208bc7eddcf9f5a95b419d11ded5826035115fb0e544b4a2b696092"
+        }
+      ],
+      "records": [
+        {
+          "id_hex": "0x021C600E",
+          "index": 14,
+          "index_offset": 44,
+          "before_pointer": 65535,
+          "after_pointer": 29574,
+          "record_offset": 125912,
+          "utf8_len": 3,
+          "payload_len": 8,
+          "pad_after": 0,
+          "record_len": 8,
+          "record_sha256": "b0c5ea2e5f6db94f4c1b7d3baad606a6c5b8364314b48eefe4faa3002f6b13ae"
+        },
+        {
+          "id_hex": "0x021C600F",
+          "index": 15,
+          "index_offset": 46,
+          "before_pointer": 65535,
+          "after_pointer": 29576,
+          "record_offset": 125920,
+          "utf8_len": 3,
+          "payload_len": 8,
+          "pad_after": 0,
+          "record_len": 8,
+          "record_sha256": "b592781d6195d556892dfe466ecaf7e5aae2b9403343594731dc3eeb3d1d3bf3"
+        },
+        {
+          "id_hex": "0x021C602A",
+          "index": 42,
+          "index_offset": 100,
+          "before_pointer": 65535,
+          "after_pointer": 29578,
+          "record_offset": 125928,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "af2bce1194340aeac526f401dadd2a89f531279a4be17a9a13794c96b68ee274"
+        },
+        {
+          "id_hex": "0x021C602B",
+          "index": 43,
+          "index_offset": 102,
+          "before_pointer": 65535,
+          "after_pointer": 29583,
+          "record_offset": 125948,
+          "utf8_len": 78,
+          "payload_len": 83,
+          "pad_after": 1,
+          "record_len": 84,
+          "record_sha256": "c1a2d4fe2fc56775688fff56d125dbf015701aa2e73bc3c8436d579b10c15943"
+        },
+        {
+          "id_hex": "0x021C602C",
+          "index": 44,
+          "index_offset": 104,
+          "before_pointer": 65535,
+          "after_pointer": 29604,
+          "record_offset": 126032,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "6b7cbe62249ad5b45872ea771e7f310c1d7732951f4829b4f04aea1e0a6696ad"
+        },
+        {
+          "id_hex": "0x021C602D",
+          "index": 45,
+          "index_offset": 106,
+          "before_pointer": 65535,
+          "after_pointer": 29609,
+          "record_offset": 126052,
+          "utf8_len": 80,
+          "payload_len": 85,
+          "pad_after": 3,
+          "record_len": 88,
+          "record_sha256": "bd9244ba83a2f465a036813b4b95ae8d3cb2f9ccbba36bddcc474567da5faf96"
+        },
+        {
+          "id_hex": "0x021C602E",
+          "index": 46,
+          "index_offset": 108,
+          "before_pointer": 65535,
+          "after_pointer": 29631,
+          "record_offset": 126140,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "4764750b46b6cd0dbf992cc42e5bb251f7562fe17e7e19afb6a266e0dc0fc1fe"
+        },
+        {
+          "id_hex": "0x021C602F",
+          "index": 47,
+          "index_offset": 110,
+          "before_pointer": 65535,
+          "after_pointer": 29636,
+          "record_offset": 126160,
+          "utf8_len": 94,
+          "payload_len": 99,
+          "pad_after": 1,
+          "record_len": 100,
+          "record_sha256": "12c294e90a24875e8046abc770dcc865f0d59b624a56f476446142efbeb63978"
+        },
+        {
+          "id_hex": "0x021C6030",
+          "index": 48,
+          "index_offset": 112,
+          "before_pointer": 65535,
+          "after_pointer": 29661,
+          "record_offset": 126260,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "d784a8729af4ca6b8978df19684cf6fc0720fdff69447f4d7373378340efda23"
+        },
+        {
+          "id_hex": "0x021C6031",
+          "index": 49,
+          "index_offset": 114,
+          "before_pointer": 65535,
+          "after_pointer": 29665,
+          "record_offset": 126276,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "3140798845b79e924de0cfbede380c84bcfbbc9be3fae73faabaa5da18a6a3f2"
+        },
+        {
+          "id_hex": "0x021C6032",
+          "index": 50,
+          "index_offset": 116,
+          "before_pointer": 65535,
+          "after_pointer": 29669,
+          "record_offset": 126292,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "ac6e01b3c54fad3ddfb323a373313b1bc34593d8c9117b76c589a296ace5b9b5"
+        },
+        {
+          "id_hex": "0x021C6033",
+          "index": 51,
+          "index_offset": 118,
+          "before_pointer": 65535,
+          "after_pointer": 29673,
+          "record_offset": 126308,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "0ab3754b82089eb998d241e603214f7dce5f8ef5256f4577f5f8917e35fcfe3b"
+        },
+        {
+          "id_hex": "0x021C6034",
+          "index": 52,
+          "index_offset": 120,
+          "before_pointer": 65535,
+          "after_pointer": 29677,
+          "record_offset": 126324,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "085dcb95de912162bb2b2e3790a0963207fe2565c68d0c2e6d788f4ffec4988a"
+        },
+        {
+          "id_hex": "0x021C6035",
+          "index": 53,
+          "index_offset": 122,
+          "before_pointer": 65535,
+          "after_pointer": 29681,
+          "record_offset": 126340,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "6cb2c316c9ea82a8cf73016adf9d262ffbb9bef79a14387cadb9025d67d36a09"
+        },
+        {
+          "id_hex": "0x021C6036",
+          "index": 54,
+          "index_offset": 124,
+          "before_pointer": 65535,
+          "after_pointer": 29685,
+          "record_offset": 126356,
+          "utf8_len": 11,
+          "payload_len": 16,
+          "pad_after": 0,
+          "record_len": 16,
+          "record_sha256": "2703f438610426d6ae7b00f88ce1a3e9c51c538079282809ceaac0aef8909728"
+        },
+        {
+          "id_hex": "0x021C6037",
+          "index": 55,
+          "index_offset": 126,
+          "before_pointer": 65535,
+          "after_pointer": 29689,
+          "record_offset": 126372,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "a0f491cb9bf735b8ef99072512969f026c8429b1740d5c2e2397aa27a64adf31"
+        },
+        {
+          "id_hex": "0x021C6038",
+          "index": 56,
+          "index_offset": 128,
+          "before_pointer": 65535,
+          "after_pointer": 29693,
+          "record_offset": 126388,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "21feb342ecd6e14f64adb2cb46eb2386aad12825f17451ba65d5e4b6c3139584"
+        },
+        {
+          "id_hex": "0x021C6039",
+          "index": 57,
+          "index_offset": 130,
+          "before_pointer": 65535,
+          "after_pointer": 29697,
+          "record_offset": 126404,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "563b4ca9b6928eca23e4218dbf9aeb24d4fb5f512fae41e881fa86e0a7ff77fa"
+        },
+        {
+          "id_hex": "0x021C603A",
+          "index": 58,
+          "index_offset": 132,
+          "before_pointer": 65535,
+          "after_pointer": 29701,
+          "record_offset": 126420,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "8dac06899d52e3212c41bb6c91242d6fdb1e842ef0c7f9c8729759f3c97c04a5"
+        },
+        {
+          "id_hex": "0x021C603B",
+          "index": 59,
+          "index_offset": 134,
+          "before_pointer": 65535,
+          "after_pointer": 29705,
+          "record_offset": 126436,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "6381a3e4b12ffe7f89a45efc517faf95e6fcf40016a968fd179c09e37ccf3a94"
+        },
+        {
+          "id_hex": "0x021C603C",
+          "index": 60,
+          "index_offset": 136,
+          "before_pointer": 65535,
+          "after_pointer": 29709,
+          "record_offset": 126452,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "c51c8b02b7867af48da40db1225e8a38deb7dd55b4427d23036d4fb2ec6c8790"
+        },
+        {
+          "id_hex": "0x021C603D",
+          "index": 61,
+          "index_offset": 138,
+          "before_pointer": 65535,
+          "after_pointer": 29713,
+          "record_offset": 126468,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "f801f19bbfa1381d85c42fe6c7ccac25d770f9e4120dfcf2a9fc53eeb469d83f"
+        },
+        {
+          "id_hex": "0x021C603E",
+          "index": 62,
+          "index_offset": 140,
+          "before_pointer": 65535,
+          "after_pointer": 29718,
+          "record_offset": 126488,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "b2b105c82448d715902c4ee3c555f2a8a7059455183a52269c2e9a0c9e4ca621"
+        },
+        {
+          "id_hex": "0x021C603F",
+          "index": 63,
+          "index_offset": 142,
+          "before_pointer": 65535,
+          "after_pointer": 29722,
+          "record_offset": 126504,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "6769bbe202caf0629da6cb444aa77f49ca4188324ad14db801f7c4895f2f4a28"
+        },
+        {
+          "id_hex": "0x021C6040",
+          "index": 64,
+          "index_offset": 144,
+          "before_pointer": 65535,
+          "after_pointer": 29727,
+          "record_offset": 126524,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "4aefb2de697338bdef2be86c25f656d0311110a78cf933e22ed10fbc5da53f55"
+        },
+        {
+          "id_hex": "0x021C6041",
+          "index": 65,
+          "index_offset": 146,
+          "before_pointer": 65535,
+          "after_pointer": 29731,
+          "record_offset": 126540,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "6ba78195e43bbcae0ce1a6dbb2388e16ceb854bfac2f52f1d0f07a53dd13cd40"
+        },
+        {
+          "id_hex": "0x021C6042",
+          "index": 66,
+          "index_offset": 148,
+          "before_pointer": 65535,
+          "after_pointer": 29735,
+          "record_offset": 126556,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "d07f76dbabae47059e2dc646beda49abd1efa31e20f22f16a5430f541d4f8a56"
+        },
+        {
+          "id_hex": "0x021C6043",
+          "index": 67,
+          "index_offset": 150,
+          "before_pointer": 65535,
+          "after_pointer": 29739,
+          "record_offset": 126572,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "5225828acab2be2fdef710e4849d2980698a29de9e462f74bc06b48719cdbcac"
+        },
+        {
+          "id_hex": "0x021C6044",
+          "index": 68,
+          "index_offset": 152,
+          "before_pointer": 65535,
+          "after_pointer": 29743,
+          "record_offset": 126588,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "52b348b88629e906026d799165353b7e06682f00c460f3ff80ec4e4c499b71f5"
+        },
+        {
+          "id_hex": "0x021C6045",
+          "index": 69,
+          "index_offset": 154,
+          "before_pointer": 65535,
+          "after_pointer": 29747,
+          "record_offset": 126604,
+          "utf8_len": 10,
+          "payload_len": 15,
+          "pad_after": 1,
+          "record_len": 16,
+          "record_sha256": "22b9555e4e38ffb5341453b74e36a30ce27008fb8ac3069eb3d888996988345f"
+        },
+        {
+          "id_hex": "0x021C6046",
+          "index": 70,
+          "index_offset": 156,
+          "before_pointer": 65535,
+          "after_pointer": 29751,
+          "record_offset": 126620,
+          "utf8_len": 12,
+          "payload_len": 17,
+          "pad_after": 3,
+          "record_len": 20,
+          "record_sha256": "c5f61d88d6c2f6fe4f4c9920e534e32e300703b22b7d557543d97ef5891ee6f0"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "stock_targets_empty": {
+      "en": true,
+      "zh": true,
+      "count": 31
+    },
+    "nonempty": {
+      "stock": 2701,
+      "en_candidate": 2732,
+      "zh_candidate": 2732,
+      "added": 31
+    },
+    "unchanged_stock_entries": 2701,
+    "zh": {
+      "required_matched_to_combo": 30,
+      "required_total": 30,
+      "record_bytes_equal": 30,
+      "spare_not_in_combo": true,
+      "screen_color_28_block": {
+        "candidate_offset": 125928,
+        "candidate_len": 692,
+        "candidate_sha256": "248ac86b936f1ef4a90145a2ad076b443e37255d60001de93d65a7fbbfd99a56",
+        "combo_offset": 126880,
+        "combo_len": 692,
+        "equal": true
+      }
+    },
+    "en": {
+      "matched_to_lead_spec": 31,
+      "total": 31,
+      "differences": []
+    },
+    "combo_other_excluded_remain_empty": true,
+    "windows": {
+      "en": {
+        "window_count": 3,
+        "edit_windows": 2,
+        "append_windows": 1,
+        "before_bytes": 62,
+        "after_bytes": 874,
+        "changed_bytes": 62,
+        "appended_bytes": 812,
+        "truncated_bytes": 0,
+        "before_size": 145660,
+        "after_size": 146472,
+        "growth_bytes": 812
+      },
+      "zh": {
+        "window_count": 3,
+        "edit_windows": 2,
+        "append_windows": 1,
+        "before_bytes": 62,
+        "after_bytes": 790,
+        "changed_bytes": 62,
+        "appended_bytes": 728,
+        "truncated_bytes": 0,
+        "before_size": 125912,
+        "after_size": 126640,
+        "growth_bytes": 728
+      }
+    }
+  }
+}

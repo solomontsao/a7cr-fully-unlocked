@@ -1,0 +1,47 @@
+{
+  "schema": "a7cr-v4-uxc-f-inputs/v1",
+  "task": "task-109 (V4-B)",
+  "builder": "build_uxc_f.py",
+  "workspace": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev",
+  "inputs": {
+    "stock_en": {
+      "path": "deliveries/A7CR-全分区明文镜像-20261217/extracted/cnflasha15/root/share/app/string_english_f.uxc",
+      "size": 145660,
+      "sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd"
+    },
+    "stock_zh": {
+      "path": "deliveries/A7CR-全分区明文镜像-20261217/extracted/cnflasha15/root/share/app/string_simplifiedchinese_f.uxc",
+      "size": 125912,
+      "sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482"
+    },
+    "combo_zh": {
+      "path": "work/screencolor-port/round7/a7c2-combo-menu/_work/a7c2/string_simplifiedchinese_f.uxc",
+      "size": 127572,
+      "sha256": "73a667778628b277317789aacf0d151ba442f0546dfd51948f217273cd27e1b8"
+    },
+    "combo_en": {
+      "path": "work/screencolor-port/round7/a7c2-combo-menu/_work/a7c2/string_english_f.uxc",
+      "size": 145660,
+      "sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd"
+    }
+  },
+  "notes": [
+    "A7CR stock _f EN == A7C2 combo EN (byte-identical; 1474d39e…).",
+    "A7CR stock _f ZH == A7C2 stock ZH base (64530df8…); combo ZH = same base + 52 appended labels (73a66777…).",
+    "A7CR stock _f EN/ZH target slots 0x021C600E/0F and 0x021C602A..46 are all empty (0xFFFF)."
+  ],
+  "cross_checks": {
+    "stock_en_equals_combo_en": true,
+    "stock_en_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+    "stock_zh_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+    "combo_zh_sha256": "73a667778628b277317789aacf0d151ba442f0546dfd51948f217273cd27e1b8",
+    "combo_zh_new_label_count": 52,
+    "combo_zh_screen_color_count": 28,
+    "combo_zh_other_count": 24,
+    "combo_zh_other_reused_by_us": [
+      "0x021C600E",
+      "0x021C600F"
+    ],
+    "combo_zh_other_excluded_count": 22
+  }
+}

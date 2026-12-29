@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
-"""stage2_driver.py — round7 V3 stage2 AP writer driver (appFw + 2 UXC).
+"""stage2_driver.py — round7 R′ stage2 AP writer driver (appFw + 2 UXC).
 
 WHAT THIS IS
 ------------
-Host-side driver for the round7 Stage2 AP install, rebuilt for V3 (the
-stage2-remount `a7apwrite.so` + `a7remountprobe.so` are carried over
-unchanged; only the two UXC candidates / windows / manifest are re-derived
-from the V3 UXC).  The worker also works around the EROFS failure of
-G1-AP attempt #1: /usr is mounted ro at runtime.  It writes THREE files
+Host-side driver for the round7 Design R′ Stage2 AP install (R8-C re-pin of
+the V3 stage2 driver).  The stage2-remount `a7apwrite.so` +
+`a7remountprobe.so` are carried over unchanged; the appFw candidate is
+re-pinned from V3 (`262977cd…`, 14 windows / 255 B) to Design R′
+(`f7a1f651…`, 31 windows / 293 B = 14 V3 helper windows + 17 R′ windows);
+the two UXC candidates stay the V3 UXC (fdee59ba… / 39b84476…).  ONLY
+Studio 2.11 / variant `studio211` is supported; golden201 is intentionally
+absent (no R′ appFw candidate).  The worker also works around the EROFS
+failure of G1-AP attempt #1: /usr is mounted ro at runtime.  It writes THREE files
 inside the ext2 partition nflasha15
 (mounted at /usr on the camera) through the JIRITSU service session + the
 a7apwrite.so worker, which now remounts /usr rw before opening the target and
 remounts it back to ro afterwards (report A7S2M001 -> /tmp/jiritsu/a7cr.s2.remount):
 
-    target 0  /usr/lib/appFw.so                               (99,960,744 B)
-    target 1  /usr/share/app/string_english_func_j.uxc        (158,100 -> 158,972 B)
-    target 2  /usr/share/app/string_simplifiedchinese_func_j.uxc
+    target 0  /usr/lib/appFw.so                               (99,960,744 B; 31 windows / 293 B)
+    target 1  /usr/share/app/string_english_f.uxc        (158,100 -> 158,972 B)
+    target 2  /usr/share/app/string_simplifiedchinese_f.uxc
                                                               (138,300 -> 139,172 B)
 
-The two UXC resources CHANGE LENGTH: the worker rewrites the 46 changed
-pointer/index bytes, appends the new string records (872 / 872 B) at EOF and
-ftruncate()s to the new size (EN grows 155 -> 156 data blocks => 1 new block,
-i_blocks 312 -> 314; ZH stays at 136 data blocks, i_blocks 274 unchanged).
-Rollback is the exact inverse.  The appFw candidate is unchanged (262977cd…).
+The R′ appFw edit is size-unchanged (31 diff runs / 293 B = 14 V3 helper
+windows 255 B in .text + 17 R′ windows 38 B: 4 data windows in
+.data.rel.ro (27 B) + 5 .rela.dyn r_offset edits (11 B)); rollback is the
+exact inverse.  The two UXC resources CHANGE LENGTH: the worker rewrites the
+46 changed pointer/index bytes, appends the new string records (872 / 872 B)
+at EOF and ftruncate()s to the new size (EN grows 155 -> 156 data blocks =>
+1 new block, i_blocks 312 -> 314; ZH stays at 136 data blocks, i_blocks 274
+unchanged).  R′ makes no UXC text edit (V3 UXC reused byte-identically).
 
 SUBCOMMANDS (mirrors round3/g1/g1_driver.py + round4/fix/fix_driver.py)
 -----------------------------------------------------------------------
@@ -51,19 +58,19 @@ USAGE (canonical full absolute commands in RUNBOOK-STAGE2.md / REPORT.md)
 ------------------------------------------------------------------------
   # 0) offline preflight (non-root, no camera):
   /usr/local/bin/python3 <HERE>/stage2_driver.py check
-  # 1) V3 AP install (appFw 262977cd… + V3 UXC EN fdee59ba… / ZH 39b84476…):
+  # 1) R′ AP install (appFw f7a1f651… + V3 UXC EN fdee59ba… / ZH 39b84476…):
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py write --plan install --wbi-drop \
-      --out <HERE>/out/v3-ap-install-1
+      --out <HERE>/out/rprime-ap-install-1
   # 2) owner: power off, battery out >= 60 s, boot (back to 054C:0E86)
   # 3) verify --expect candidate (REQUIRED; never skip it):
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py verify --expect candidate \
-      --out <HERE>/out/v3-ap-install-1
+      --out <HERE>/out/rprime-ap-install-1
   # 4) rollback AP after the menu test (or on any abort):
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py rollback --wbi-drop \
-      --out <HERE>/out/v3-ap-install-1
+      --out <HERE>/out/rprime-ap-install-1
   # 5) owner: cold boot, then rollback-verify:
   sudo -E /usr/local/bin/python3 <HERE>/stage2_driver.py rollback-verify \
-      --out <HERE>/out/v3-ap-install-1
+      --out <HERE>/out/rprime-ap-install-1
 
   # The stage2-remount probe / zero-change drill are kept as subcommands:
   # remount-probe (writes no data) and write --plan zero-change.
@@ -112,7 +119,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# stage2 lives 4 levels below the workspace root (work/screencolor-port/round7/v3/stage2)
+# stage2 lives 4 levels below the workspace root (work/screencolor-port/round7/rprime/stage2)
 WS = HERE.parents[4]
 ORCH_DIR = WS / "work" / "live" / "orch"
 G0_DIR = WS / "work" / "screencolor-port" / "round2" / "g0"
@@ -144,13 +151,13 @@ OUT_ROOT = HERE / "out"
 #: audited a7apwrite.so sha256 (must match stage2_manifest.json worker.sha256)
 #: stage2-remount build (a7apwrite.c + a7apwrite_remount.h); the OLD stage2 sha
 #: was a0253719849e48548578cc6ff4294e89f9db6c48d1c7416d7e8a60ce77cb8da0.
-WORKER_SHA = "8ee1254f59cd547d90589deb39d9ad9ccfc9df7be9bd6e1c84f8ccc1546b6415"
+WORKER_SHA = "bc9a6ccb96bfc50724e3f7844c569b3b002bf5e480138ec13a9daa0b013910c8"
 #: a7remountprobe.so (standalone /usr remount capability probe)
 PROBE_WORKER_SHA = "92b5a6c4089bbe74cec2748a7a2a096fc6a413d242ac3246fe3e8d0bcf1fd63d"
 DUMP_WORKER_SHA = A.DUMP_WORKER_SHA
 WBI_WORKER_SHA = A.WBI_WORKER_SHA
 
-STAGE2_TOOL = "work/screencolor-port/round7/v3/stage2/stage2_driver.py"
+STAGE2_TOOL = "work/screencolor-port/round7/v4/stage2/stage2_driver.py"
 STEP_SCHEMA = "a7cr-s2-step/v1"
 RESULT_SCHEMA = "a7cr-s2-result/v2"
 
@@ -1706,7 +1713,7 @@ def refresh_result(out_dir: Path) -> dict:
     out = {
         "schema": RESULT_SCHEMA,
         "generated_utc": utcnow(),
-        "round": "round7-v3-stage2 (V3 UXC rebuild)",
+        "round": "round7-v4-stage2 (V4 appFw 64/697 + `_f` UXC EN/ZH; func_j stock)",
         "verdict": verdict,
         "stop_reason": stop_reason,
         "exit_code": exit_code,
@@ -1756,6 +1763,15 @@ def refresh_result(out_dir: Path) -> dict:
         },
         "facts": {
             "targets": ["appfw", "uxc_en", "uxc_zh"],
+            "supported_variants": ["studio211"],
+            "appfw_windows": {
+                "install": 31, "rollback": 31, "zero_change": 31,
+                "changed_bytes": 293, "before_bytes": 293, "after_bytes": 293,
+                "layout": "14 V3 helper windows (.text, 255 B) + 17 R′ windows "
+                          "(5 .rela.dyn r_offset 11 B + 4 .data.rel.ro 27 B, 38 B)",
+                "candidate_sha256": A.TARGETS["appfw"]["candidate_sha256"],
+                "request_bytes": 1210,
+            },
             "uxc_variable_length": {"uxc_en": "158100->158972",
                                     "uxc_zh": "138300->139172"},
             "wbi_drop_required_for_pass": True,
@@ -2006,6 +2022,21 @@ def run_check(args) -> int:
         mpath = Path(args.manifest).expanduser().resolve()
         m = load_manifest(mpath)
         ck("manifest readable + schema", True, str(mpath))
+        ck("manifest variants == ['studio211'] only (golden201 unsupported)",
+           list(m["variants"].keys()) == ["studio211"], list(m["variants"].keys()))
+        golden_files = sorted(p.name for p in (HERE / "windows").glob("golden201-*"))
+        ck("no golden201 window JSONs staged", not golden_files,
+           golden_files or "none")
+        if "studio211" in m["variants"]:
+            for t in A.TARGET_ORDER:
+                ti = m["variants"]["studio211"]["targets"].get(t) or {}
+                ck(f"manifest {t} stock/candidate pins == ABI pins",
+                   ti.get("stock_sha256") == A.TARGETS[t]["stock_sha256"]
+                   and ti.get("candidate_sha256") == A.TARGETS[t]["candidate_sha256"]
+                   and ti.get("stock_size") == A.TARGETS[t]["stock_size"]
+                   and ti.get("candidate_size") == A.TARGETS[t]["candidate_size"]
+                   and ti.get("inode") == A.TARGETS[t]["inode"],
+                   f"{str(ti.get('candidate_sha256'))[:12]}…")
         w = m.get("worker") or {}
         wpath = Path(args.worker).expanduser().resolve()
         if wpath.is_file():
@@ -2038,6 +2069,14 @@ def run_check(args) -> int:
             total_req = sum(len(r) for r in plan.requests.values())
             ck(f"plan {direction} valid ({plan.variant}, {plan.targets})", True,
                f"requests total {total_req} B")
+            expected_req = {
+                "install": {"appfw": 2546, "uxc_en": 1112, "uxc_zh": 1028},
+                "rollback": {"appfw": 2546, "uxc_en": 1112, "uxc_zh": 1028},
+                "zero-change": {"appfw": 2546, "uxc_en": 284, "uxc_zh": 284},
+            }[direction]
+            ck(f"{direction} request sizes == V4 pin {expected_req}",
+               {t: len(r) for t, r in plan.requests.items()} == expected_req,
+               {t: len(r) for t, r in plan.requests.items()})
             for t in plan.targets:
                 d = plan.docs[t]
                 r = plan.requests[t]
@@ -2048,15 +2087,62 @@ def run_check(args) -> int:
                     ck(f"{direction}/{t} after > before only for UXC",
                        (d["after_size"] > d["before_size"]) == (t != "appfw"),
                        f"{d['before_size']}->{d['after_size']}")
+                    ck(f"install/{t} after_sha == ABI candidate pin",
+                       d["after_sha256"] == A.TARGETS[t]["candidate_sha256"],
+                       d["after_sha256"])
+                    if t == "appfw":
+                        ck("install/appfw 64 windows / 697 B / size unchanged 99,960,744",
+                           d["window_count"] == 64 and d["changed_bytes"] == 697
+                           and d["before_bytes"] == d["after_bytes"] == 697
+                           and d["before_size"] == d["after_size"] == 99960744,
+                           (d["window_count"], d["changed_bytes"],
+                            d["before_size"], d["after_size"]))
+                        geo = tuple((int(w["offset"]), int(w["before_len"]))
+                                    for w in d["windows"])
+                        ck("install/appfw window geometry == V4 coalesced pin "
+                           "(105 raw runs/527 B -> 64 windows/697 B)",
+                           geo == A.APPFW_EXPECTED_WINDOWS == A.APPFW_V4_EXPECTED_WINDOWS
+                           and len(geo) == 64,
+                           f"{len(geo)} windows, {sum(l for _o, l in geo)} B")
+                    else:
+                        tail = 812 if t == "uxc_en" else 728
+                        stock_sz = 145660 if t == "uxc_en" else 125912
+                        ck(f"install/{t} 3 windows: 2 edits 62 B + append {tail} B @ stock EOF",
+                           d["window_count"] == 3 and d["changed_bytes"] == 62
+                           and d["appended_bytes"] == tail
+                           and d["windows"][-1]["before_len"] == 0
+                           and d["windows"][-1]["offset"] == stock_sz
+                           and d["windows"][-1]["after_len"] == tail,
+                           (d["window_count"], d["changed_bytes"],
+                            d["appended_bytes"]))
                 elif direction == "rollback":
                     ck(f"{direction}/{t} size shrink mirrors install",
                        d["after_size"] == plan.manifest["variants"][plan.variant][
                            "targets"][t]["stock_size"], f"{d['after_size']}")
+                    if t == "appfw":
+                        ck("rollback/appfw 64 windows / 697 B (reverse of install)",
+                           d["window_count"] == 64 and d["changed_bytes"] == 697,
+                           (d["window_count"], d["changed_bytes"]))
                 else:
                     ck(f"{direction}/{t} flags == ZERO_CHANGE",
                        d.get("flags") == A.FLAG_ZERO_CHANGE, d.get("flags"))
                     ck(f"{direction}/{t} sha before == after",
                        d["before_sha256"] == d["after_sha256"], d["before_sha256"][:12])
+                    if t == "appfw":
+                        ck("zero-change/appfw 64 windows / 697 B identity / changed 0 / flags 1",
+                           d["window_count"] == 64
+                           and d["before_bytes"] == d["after_bytes"] == 697
+                           and d["changed_bytes"] == 0 and d["flags"] == 1
+                           and all(w["before_hex"] == w["after_hex"]
+                                   for w in d["windows"]),
+                           (d["window_count"], d["before_bytes"],
+                            d["changed_bytes"]))
+                    else:
+                        ck(f"zero-change/{t} 2 windows / 62 B identity",
+                           d["window_count"] == 2
+                           and d["before_bytes"] == d["after_bytes"] == 62
+                           and d["changed_bytes"] == 0,
+                           (d["window_count"], d["before_bytes"]))
             # cross-direction consistency (install <-> rollback, stock <-> zero)
             if direction == "install":
                 inst = plan
@@ -2119,6 +2205,25 @@ def run_selftest(args=None) -> int:
     ck("cmd16 cap 65517", A.MAX_REQUEST_HOST == 65517)
     ck("3 target ids 0/1/2",
        [A.TARGETS[t]["target_id"] for t in A.TARGET_ORDER] == [0, 1, 2])
+    ck("V4 appFw candidate pin 26ca5183… (R′ f7a1f651… + S-A + menu)",
+       A.TARGETS["appfw"]["candidate_sha256"] ==
+       "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2"
+       and A.TARGETS["appfw"]["candidate_size"] == 99960744)
+    ck("V4 appFw window pin: 64 coalesced windows / 697 B (105 raw runs / 527 B)",
+       len(A.APPFW_EXPECTED_WINDOWS) == 64
+       and A.APPFW_V4_RAW_RUNS == 105 and A.APPFW_V4_RAW_BYTES == 527
+       and sum(l for _o, l in A.APPFW_EXPECTED_WINDOWS) == 697
+       and A.APPFW_V4_CHANGED_BYTES == 697)
+    ck("studio211-only ABI: no golden201/studio211 appFw candidate keys",
+       "golden201_candidate_sha256" not in A.TARGETS["appfw"]
+       and "studio211_candidate_sha256" not in A.TARGETS["appfw"])
+    ck("V4 _f UXC pins (EN 81887923… 146,472 / ZH 37e982c8… 126,640)",
+       A.TARGETS["uxc_en"]["candidate_sha256"] ==
+       "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7"
+       and A.TARGETS["uxc_en"]["candidate_size"] == 146472
+       and A.TARGETS["uxc_zh"]["candidate_sha256"] ==
+       "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4"
+       and A.TARGETS["uxc_zh"]["candidate_size"] == 126640)
 
     # --- manifest + windows ---
     mpath = Path(getattr(args, "manifest", None) or DEFAULT_MANIFEST).expanduser().resolve()
@@ -2128,21 +2233,35 @@ def run_selftest(args=None) -> int:
         ck("manifest worker sha == WORKER_SHA",
            (m.get("worker") or {}).get("sha256") == WORKER_SHA,
            (m.get("worker") or {}).get("sha256"))
+        ck("manifest variants == ['studio211'] only (golden201 unsupported)",
+           list(m["variants"].keys()) == ["studio211"], list(m["variants"].keys()))
+        ck("manifest default_variant == studio211",
+           m.get("default_variant") == "studio211", m.get("default_variant"))
         for variant in m["variants"]:
             for direction in ("install", "rollback", "zero-change"):
                 p = build_plan(argparse.Namespace(
                     manifest=str(mpath), variant=variant, targets="all",
                     expect_worker_sha256=None), direction=direction)
                 ck(f"manifest plan {variant}/{direction} builds",
-                   len(p.targets) == 3 and all(len(r) <= A.MAX_REQUEST_HOST
-                                               for r in p.requests.values()),
+                   p.variant == "studio211" and len(p.targets) == 3
+                   and all(len(r) <= A.MAX_REQUEST_HOST
+                           for r in p.requests.values()),
                    {t: len(r) for t, r in p.requests.items()})
+        try:
+            build_plan(argparse.Namespace(
+                manifest=str(mpath), variant="golden201", targets="all",
+                expect_worker_sha256=None), direction="install")
+            ck("golden201 variant rejected (unsupported)", False,
+               "build_plan accepted golden201")
+        except S2Stop as exc:
+            ck("golden201 variant rejected (unsupported)",
+               exc.reason == "unknown_variant", exc.reason)
     except Exception as exc:  # noqa: BLE001
         ck("manifest plan build exception", False, f"{type(exc).__name__}: {exc}")
 
     # --- windows exactness against embedded hex (no big files needed) ---
     try:
-        for variant in ("studio211", "golden201"):
+        for variant in ("studio211",):
             for t in A.TARGET_ORDER:
                 inst = json.loads((HERE / f"windows/{variant}-{t}-install.json").read_text())
                 rob = json.loads((HERE / f"windows/{variant}-{t}-rollback.json").read_text())
@@ -2160,19 +2279,82 @@ def run_selftest(args=None) -> int:
                    all(w["before_hex"] == w["after_hex"] for w in zero["windows"])
                    and zero["flags"] == A.FLAG_ZERO_CHANGE)
                 if t == "appfw":
-                    ck(f"{variant}/appfw install 14 windows / 255 B",
-                       inst["window_count"] == 14 and inst["changed_bytes"] == 255
+                    ck(f"{variant}/appfw install 64 windows / 697 B",
+                       inst["window_count"] == 64 and inst["changed_bytes"] == 697
+                       and inst["before_bytes"] == inst["after_bytes"] == 697
                        and inst["before_size"] == inst["after_size"] == 99960744,
                        (inst["window_count"], inst["changed_bytes"]))
+                    geo = tuple((int(w["offset"]), int(w["before_len"]))
+                                for w in inst["windows"])
+                    ck(f"{variant}/appfw window geometry == pinned V4 64 coalesced windows",
+                       geo == A.APPFW_EXPECTED_WINDOWS,
+                       f"{len(geo)} windows")
+                    ck(f"{variant}/appfw install after_sha == 26ca5183…",
+                       inst["after_sha256"] ==
+                       "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2"
+                       and inst["after_sha256"] ==
+                       A.TARGETS["appfw"]["candidate_sha256"])
+                    ck(f"{variant}/appfw zero-change 64 windows / 697 B identity "
+                       f"/ changed 0 / flags 1",
+                       zero["window_count"] == 64
+                       and zero["before_bytes"] == zero["after_bytes"] == 697
+                       and zero["changed_bytes"] == 0 and zero["flags"] == 1)
                 else:
+                    tail = 812 if t == "uxc_en" else 728
                     ck(f"{variant}/{t} append window present",
                        inst["appended_bytes"] == inst["after_size"] - inst["before_size"]
-                       > 0 and inst["windows"][-1]["before_len"] == 0)
+                       == tail and inst["windows"][-1]["before_len"] == 0)
+                    ck(f"{variant}/{t} 3 windows: 2 edits 62 B + append {tail} B",
+                       inst["window_count"] == 3 and inst["changed_bytes"] == 62
+                       and inst["appended_bytes"] == tail
+                       and inst["windows"][-1]["offset"] == inst["before_size"]
+                       and inst["windows"][-1]["after_len"] == tail,
+                       (inst["window_count"], inst["changed_bytes"],
+                        inst["appended_bytes"]))
+                    ck(f"{variant}/{t} zero-change 2 windows / 62 B",
+                       zero["window_count"] == 2
+                       and zero["before_bytes"] == zero["after_bytes"] == 62,
+                       (zero["window_count"], zero["before_bytes"]))
     except Exception as exc:  # noqa: BLE001
         ck("windows inspection exception", False, f"{type(exc).__name__}: {exc}")
 
     # --- request build/parse round-trip + invalid mutations ---
     try:
+        # R′ appFw: install (31 windows / 293 B) -> 1,210 B request
+        afp = HERE / "windows/studio211-appfw-install.json"
+        adoc = json.loads(afp.read_text())
+        awins = A.windows_from_json(adoc)
+        areq = A.build_request(target_id=adoc["target_id"], windows=awins,
+                               file_size_before=adoc["before_size"],
+                               file_size_after=adoc["after_size"],
+                               expect_before_sha=adoc["before_sha256"],
+                               expect_after_sha=adoc["after_sha256"],
+                               mode=A.MODE_WRITE, flags=adoc["flags"])
+        ap = A.parse_request(areq)
+        ck("appFw V4 build_request -> parse_request (64 windows / 697 B / 2,546 B)",
+           len(areq) == 2546 and ap["window_count"] == 64
+           and ap["total_before"] == 697 and ap["total_after"] == 697
+           and ap["file_size_before"] == ap["file_size_after"] == 99960744
+           and ap["expect_before_sha256"] == A.TARGETS["appfw"]["stock_sha256"]
+           and ap["expect_after_sha256"] == A.TARGETS["appfw"]["candidate_sha256"],
+           (len(areq), ap["window_count"], ap["total_before"], ap["total_after"]))
+        # R′ appFw zero-change: 31 identity windows, flags 1, also 1,210 B
+        azp = HERE / "windows/studio211-appfw-zero-change.json"
+        zdoc = json.loads(azp.read_text())
+        zreq = A.build_request(target_id=zdoc["target_id"],
+                               windows=A.windows_from_json(zdoc),
+                               file_size_before=zdoc["before_size"],
+                               file_size_after=zdoc["after_size"],
+                               expect_before_sha=zdoc["before_sha256"],
+                               expect_after_sha=zdoc["after_sha256"],
+                               mode=A.MODE_WRITE, flags=zdoc["flags"])
+        zp = A.parse_request(zreq)
+        ck("appFw V4 zero-change request (64 identity windows / flags 1 / 2,546 B)",
+           zdoc["flags"] == 1 and zp["window_count"] == 64 and zp["flags"] == 1
+           and zp["total_before"] == 697 and zp["total_after"] == 697
+           and len(zreq) == 2546,
+           (len(zreq), zp["window_count"], zp["flags"]))
+
         wp = HERE / "windows/studio211-uxc_en-install.json"
         doc = json.loads(wp.read_text())
         wins = A.windows_from_json(doc)
@@ -2183,9 +2365,9 @@ def run_selftest(args=None) -> int:
                               expect_after_sha=doc["after_sha256"],
                               mode=A.MODE_WRITE, flags=doc["flags"])
         p = A.parse_request(req)
-        ck("build_request -> parse_request round-trip",
-           p["window_count"] == 3 and p["total_before"] == 46
-           and p["total_after"] == 918 and p["file_size_after"] == 158972,
+        ck("V4 _f UXC EN build_request -> parse_request round-trip (3/62/874/146472)",
+           p["window_count"] == 3 and p["total_before"] == 62
+           and p["total_after"] == 874 and p["file_size_after"] == 146472,
            (p["window_count"], p["total_before"], p["total_after"]))
         for label, mut in (
             ("magic", lambda b: b[:8] + b"A7S2W999"[8:]),

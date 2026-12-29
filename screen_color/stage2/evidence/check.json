@@ -3,22 +3,47 @@
     {
       "id": "manifest readable + schema",
       "ok": true,
-      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/stage2/stage2_manifest.json"
+      "detail": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/stage2_manifest.json"
+    },
+    {
+      "id": "manifest variants == ['studio211'] only (golden201 unsupported)",
+      "ok": true,
+      "detail": "['studio211']"
+    },
+    {
+      "id": "no golden201 window JSONs staged",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "id": "manifest appfw stock/candidate pins == ABI pins",
+      "ok": true,
+      "detail": "26ca51834dea…"
+    },
+    {
+      "id": "manifest uxc_en stock/candidate pins == ABI pins",
+      "ok": true,
+      "detail": "818879236d93…"
+    },
+    {
+      "id": "manifest uxc_zh stock/candidate pins == ABI pins",
+      "ok": true,
+      "detail": "37e982c881ae…"
     },
     {
       "id": "worker file sha == manifest worker.sha256",
       "ok": true,
-      "detail": "8ee1254f59cd547d… vs 8ee1254f59cd547d…"
+      "detail": "bc9a6ccb96bfc507… vs bc9a6ccb96bfc507…"
     },
     {
       "id": "worker file == audited WORKER_SHA",
       "ok": true,
-      "detail": "8ee1254f59cd547d…"
+      "detail": "bc9a6ccb96bfc507…"
     },
     {
       "id": "worker size < cmd16 payload cap",
       "ok": true,
-      "detail": "17056"
+      "detail": "17048"
     },
     {
       "id": "probe worker file sha == PROBE_WORKER_SHA",
@@ -33,12 +58,17 @@
     {
       "id": "plan install valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
       "ok": true,
-      "detail": "requests total 3142 B"
+      "detail": "requests total 4686 B"
     },
     {
-      "id": "install/appfw request 862 B <= cmd16 data cap",
+      "id": "install request sizes == V4 pin {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}",
       "ok": true,
-      "detail": "862 B"
+      "detail": "{'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}"
+    },
+    {
+      "id": "install/appfw request 2546 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "2546 B"
     },
     {
       "id": "install/appfw flags == 0",
@@ -51,9 +81,24 @@
       "detail": "99960744->99960744"
     },
     {
-      "id": "install/uxc_en request 1140 B <= cmd16 data cap",
+      "id": "install/appfw after_sha == ABI candidate pin",
       "ok": true,
-      "detail": "1140 B"
+      "detail": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2"
+    },
+    {
+      "id": "install/appfw 64 windows / 697 B / size unchanged 99,960,744",
+      "ok": true,
+      "detail": "(64, 697, 99960744, 99960744)"
+    },
+    {
+      "id": "install/appfw window geometry == V4 coalesced pin (105 raw runs/527 B -> 64 windows/697 B)",
+      "ok": true,
+      "detail": "64 windows, 697 B"
+    },
+    {
+      "id": "install/uxc_en request 1112 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1112 B"
     },
     {
       "id": "install/uxc_en flags == 0",
@@ -63,12 +108,22 @@
     {
       "id": "install/uxc_en after > before only for UXC",
       "ok": true,
-      "detail": "158100->158972"
+      "detail": "145660->146472"
     },
     {
-      "id": "install/uxc_zh request 1140 B <= cmd16 data cap",
+      "id": "install/uxc_en after_sha == ABI candidate pin",
       "ok": true,
-      "detail": "1140 B"
+      "detail": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7"
+    },
+    {
+      "id": "install/uxc_en 3 windows: 2 edits 62 B + append 812 B @ stock EOF",
+      "ok": true,
+      "detail": "(3, 62, 812)"
+    },
+    {
+      "id": "install/uxc_zh request 1028 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1028 B"
     },
     {
       "id": "install/uxc_zh flags == 0",
@@ -78,17 +133,32 @@
     {
       "id": "install/uxc_zh after > before only for UXC",
       "ok": true,
-      "detail": "138300->139172"
+      "detail": "125912->126640"
+    },
+    {
+      "id": "install/uxc_zh after_sha == ABI candidate pin",
+      "ok": true,
+      "detail": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4"
+    },
+    {
+      "id": "install/uxc_zh 3 windows: 2 edits 62 B + append 728 B @ stock EOF",
+      "ok": true,
+      "detail": "(3, 62, 728)"
     },
     {
       "id": "plan rollback valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
       "ok": true,
-      "detail": "requests total 3142 B"
+      "detail": "requests total 4686 B"
     },
     {
-      "id": "rollback/appfw request 862 B <= cmd16 data cap",
+      "id": "rollback request sizes == V4 pin {'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}",
       "ok": true,
-      "detail": "862 B"
+      "detail": "{'appfw': 2546, 'uxc_en': 1112, 'uxc_zh': 1028}"
+    },
+    {
+      "id": "rollback/appfw request 2546 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "2546 B"
     },
     {
       "id": "rollback/appfw size shrink mirrors install",
@@ -96,24 +166,29 @@
       "detail": "99960744"
     },
     {
-      "id": "rollback/uxc_en request 1140 B <= cmd16 data cap",
+      "id": "rollback/appfw 64 windows / 697 B (reverse of install)",
       "ok": true,
-      "detail": "1140 B"
+      "detail": "(64, 697)"
+    },
+    {
+      "id": "rollback/uxc_en request 1112 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "1112 B"
     },
     {
       "id": "rollback/uxc_en size shrink mirrors install",
       "ok": true,
-      "detail": "158100"
+      "detail": "145660"
     },
     {
-      "id": "rollback/uxc_zh request 1140 B <= cmd16 data cap",
+      "id": "rollback/uxc_zh request 1028 B <= cmd16 data cap",
       "ok": true,
-      "detail": "1140 B"
+      "detail": "1028 B"
     },
     {
       "id": "rollback/uxc_zh size shrink mirrors install",
       "ok": true,
-      "detail": "138300"
+      "detail": "125912"
     },
     {
       "id": "rollback/appfw before == install after",
@@ -148,12 +223,17 @@
     {
       "id": "plan zero-change valid (studio211, ['appfw', 'uxc_en', 'uxc_zh'])",
       "ok": true,
-      "detail": "requests total 1366 B"
+      "detail": "requests total 3114 B"
     },
     {
-      "id": "zero-change/appfw request 862 B <= cmd16 data cap",
+      "id": "zero-change request sizes == V4 pin {'appfw': 2546, 'uxc_en': 284, 'uxc_zh': 284}",
       "ok": true,
-      "detail": "862 B"
+      "detail": "{'appfw': 2546, 'uxc_en': 284, 'uxc_zh': 284}"
+    },
+    {
+      "id": "zero-change/appfw request 2546 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "2546 B"
     },
     {
       "id": "zero-change/appfw flags == ZERO_CHANGE",
@@ -166,9 +246,14 @@
       "detail": "10eee311fd25"
     },
     {
-      "id": "zero-change/uxc_en request 252 B <= cmd16 data cap",
+      "id": "zero-change/appfw 64 windows / 697 B identity / changed 0 / flags 1",
       "ok": true,
-      "detail": "252 B"
+      "detail": "(64, 697, 0)"
+    },
+    {
+      "id": "zero-change/uxc_en request 284 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "284 B"
     },
     {
       "id": "zero-change/uxc_en flags == ZERO_CHANGE",
@@ -178,12 +263,17 @@
     {
       "id": "zero-change/uxc_en sha before == after",
       "ok": true,
-      "detail": "9609ba795f4c"
+      "detail": "1474d39e6190"
     },
     {
-      "id": "zero-change/uxc_zh request 252 B <= cmd16 data cap",
+      "id": "zero-change/uxc_en 2 windows / 62 B identity",
       "ok": true,
-      "detail": "252 B"
+      "detail": "(2, 62)"
+    },
+    {
+      "id": "zero-change/uxc_zh request 284 B <= cmd16 data cap",
+      "ok": true,
+      "detail": "284 B"
     },
     {
       "id": "zero-change/uxc_zh flags == ZERO_CHANGE",
@@ -193,7 +283,12 @@
     {
       "id": "zero-change/uxc_zh sha before == after",
       "ok": true,
-      "detail": "35f7f7eda7f2"
+      "detail": "64530df894a1"
+    },
+    {
+      "id": "zero-change/uxc_zh 2 windows / 62 B identity",
+      "ok": true,
+      "detail": "(2, 62)"
     },
     {
       "id": "zero-change/appfw sha == stock",
@@ -241,7 +336,7 @@
       "detail": "16"
     }
   ],
-  "passed": 48,
-  "total": 48,
+  "passed": 67,
+  "total": 67,
   "result": "PASS"
 }

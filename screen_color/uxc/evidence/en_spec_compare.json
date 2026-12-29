@@ -1,0 +1,196 @@
+{
+  "labels": {
+    "0x021C600E": {
+      "spec_en": "Off",
+      "candidate_en": "Off",
+      "equal": true,
+      "utf8_len": 3
+    },
+    "0x021C600F": {
+      "spec_en": "On",
+      "candidate_en": "On",
+      "equal": true,
+      "utf8_len": 2
+    },
+    "0x021C602A": {
+      "spec_en": "Screen Color Calibration",
+      "candidate_en": "Screen Color Calibration",
+      "equal": true,
+      "utf8_len": 24
+    },
+    "0x021C602B": {
+      "spec_en": "Enable real-time rear LCD color temperature and tint adjustment. Off restores stock pass-through.",
+      "candidate_en": "Enable real-time rear LCD color temperature and tint adjustment. Off restores stock pass-through.",
+      "equal": true,
+      "utf8_len": 97
+    },
+    "0x021C602C": {
+      "spec_en": "Screen Color Temp",
+      "candidate_en": "Screen Color Temp",
+      "equal": true,
+      "utf8_len": 17
+    },
+    "0x021C602D": {
+      "spec_en": "Adjust rear LCD color temperature along the warm-cool axis (Warm A4..A1 / Standard / Cool B1..B2).",
+      "candidate_en": "Adjust rear LCD color temperature along the warm-cool axis (Warm A4..A1 / Standard / Cool B1..B2).",
+      "equal": true,
+      "utf8_len": 98
+    },
+    "0x021C602E": {
+      "spec_en": "Screen Tint",
+      "candidate_en": "Screen Tint",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C602F": {
+      "spec_en": "Adjust rear LCD tint along the green-magenta axis (Green G+6..G+0.5 / Standard / Magenta M+0.5..M+6).",
+      "candidate_en": "Adjust rear LCD tint along the green-magenta axis (Green G+6..G+0.5 / Standard / Magenta M+0.5..M+6).",
+      "equal": true,
+      "utf8_len": 101
+    },
+    "0x021C6030": {
+      "spec_en": "Warm +4 (A4)",
+      "candidate_en": "Warm +4 (A4)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6031": {
+      "spec_en": "Warm +3 (A3)",
+      "candidate_en": "Warm +3 (A3)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6032": {
+      "spec_en": "Warm +2 (A2)",
+      "candidate_en": "Warm +2 (A2)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6033": {
+      "spec_en": "Warm +1 (A1)",
+      "candidate_en": "Warm +1 (A1)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6034": {
+      "spec_en": "Standard (0)",
+      "candidate_en": "Standard (0)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6035": {
+      "spec_en": "Cool -1 (B1)",
+      "candidate_en": "Cool -1 (B1)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6036": {
+      "spec_en": "Cool -2 (B2)",
+      "candidate_en": "Cool -2 (B2)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C6037": {
+      "spec_en": "Green G+6",
+      "candidate_en": "Green G+6",
+      "equal": true,
+      "utf8_len": 9
+    },
+    "0x021C6038": {
+      "spec_en": "Green G+5",
+      "candidate_en": "Green G+5",
+      "equal": true,
+      "utf8_len": 9
+    },
+    "0x021C6039": {
+      "spec_en": "Green G+4",
+      "candidate_en": "Green G+4",
+      "equal": true,
+      "utf8_len": 9
+    },
+    "0x021C603A": {
+      "spec_en": "Green G+3",
+      "candidate_en": "Green G+3",
+      "equal": true,
+      "utf8_len": 9
+    },
+    "0x021C603B": {
+      "spec_en": "Green G+2",
+      "candidate_en": "Green G+2",
+      "equal": true,
+      "utf8_len": 9
+    },
+    "0x021C603C": {
+      "spec_en": "Green G+1",
+      "candidate_en": "Green G+1",
+      "equal": true,
+      "utf8_len": 9
+    },
+    "0x021C603D": {
+      "spec_en": "Green G+0.5",
+      "candidate_en": "Green G+0.5",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C603E": {
+      "spec_en": "Standard (0)",
+      "candidate_en": "Standard (0)",
+      "equal": true,
+      "utf8_len": 12
+    },
+    "0x021C603F": {
+      "spec_en": "Magenta M+0.5",
+      "candidate_en": "Magenta M+0.5",
+      "equal": true,
+      "utf8_len": 13
+    },
+    "0x021C6040": {
+      "spec_en": "Magenta M+1",
+      "candidate_en": "Magenta M+1",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C6041": {
+      "spec_en": "Magenta M+2",
+      "candidate_en": "Magenta M+2",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C6042": {
+      "spec_en": "Magenta M+3",
+      "candidate_en": "Magenta M+3",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C6043": {
+      "spec_en": "Magenta M+4",
+      "candidate_en": "Magenta M+4",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C6044": {
+      "spec_en": "Magenta M+5",
+      "candidate_en": "Magenta M+5",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C6045": {
+      "spec_en": "Magenta M+6",
+      "candidate_en": "Magenta M+6",
+      "equal": true,
+      "utf8_len": 11
+    },
+    "0x021C6046": {
+      "spec_en": "Stock Neutral",
+      "candidate_en": "Stock Neutral",
+      "equal": true,
+      "utf8_len": 13
+    }
+  },
+  "summary": {
+    "matched": 31,
+    "total": 31,
+    "differences": [],
+    "wording_source": "lead-spec task-109 (verbatim)"
+  }
+}

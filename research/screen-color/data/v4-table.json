@@ -1,0 +1,312 @@
+{
+  "schema": "a7cr-v4-menu-table/v1",
+  "generated": "2026-12-29T18:00:00+08:00",
+  "variant": "studio211",
+  "rows": {
+    "0x7d1": "屏幕校色",
+    "0x7d2": "屏幕色温",
+    "0x7d3": "屏幕色调"
+  },
+  "switch": {
+    "0x7d1": {
+      "menu": "屏幕校色",
+      "options": "关(value1,默认)/开(value0)",
+      "off_sends": "0xA0|4 + 0xB0|15 -> display 0 = absolute {} 原厂直通(中性)",
+      "on_sends": "current temp/profile getter",
+      "persist": "BK4 0x02CF0475"
+    }
+  },
+  "temp": [
+    {
+      "value": 0,
+      "label_zh": "暖 +4 (A4)",
+      "label_en": "Warm +4 (A4)",
+      "temp_ab": 10.0,
+      "gain": [
+        128,
+        118,
+        104
+      ]
+    },
+    {
+      "value": 1,
+      "label_zh": "暖 +3 (A3)",
+      "label_en": "Warm +3 (A3)",
+      "temp_ab": 7.5,
+      "gain": [
+        128,
+        121,
+        110
+      ]
+    },
+    {
+      "value": 2,
+      "label_zh": "暖 +2 (A2)",
+      "label_en": "Warm +2 (A2)",
+      "temp_ab": 5.0,
+      "gain": [
+        128,
+        123,
+        116
+      ]
+    },
+    {
+      "value": 3,
+      "label_zh": "暖 +1 (A1)",
+      "label_en": "Warm +1 (A1)",
+      "temp_ab": 2.5,
+      "gain": [
+        128,
+        126,
+        122
+      ]
+    },
+    {
+      "value": 4,
+      "label_zh": "标准 (0)",
+      "label_en": "Standard (0)",
+      "temp_ab": 0.0,
+      "gain": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "value": 5,
+      "label_zh": "冷 −1 (B1)",
+      "label_en": "Cool −1 (B1)",
+      "temp_ab": -2.5,
+      "gain": [
+        122,
+        124,
+        128
+      ]
+    },
+    {
+      "value": 6,
+      "label_zh": "冷 −2 (B2)",
+      "label_en": "Cool −2 (B2)",
+      "temp_ab": -5.0,
+      "gain": [
+        116,
+        121,
+        128
+      ]
+    }
+  ],
+  "tint": [
+    {
+      "menu_value": 14,
+      "display": 1,
+      "label_zh": "偏绿 G+6",
+      "label_en": "Tint Green G+6",
+      "cfg": "tint_gm:-6.0",
+      "gain": [
+        117,
+        128,
+        119
+      ],
+      "rg": 0.9141,
+      "bg": 0.9297
+    },
+    {
+      "menu_value": 13,
+      "display": 2,
+      "label_zh": "偏绿 G+5",
+      "label_en": "Tint Green G+5",
+      "cfg": "tint_gm:-5.0",
+      "gain": [
+        119,
+        128,
+        120
+      ],
+      "rg": 0.9297,
+      "bg": 0.9375
+    },
+    {
+      "menu_value": 12,
+      "display": 3,
+      "label_zh": "偏绿 G+4",
+      "label_en": "Tint Green G+4",
+      "cfg": "tint_gm:-4.0",
+      "gain": [
+        121,
+        128,
+        122
+      ],
+      "rg": 0.9453,
+      "bg": 0.9531
+    },
+    {
+      "menu_value": 11,
+      "display": 4,
+      "label_zh": "偏绿 G+3",
+      "label_en": "Tint Green G+3",
+      "cfg": "tint_gm:-3.0",
+      "gain": [
+        123,
+        128,
+        123
+      ],
+      "rg": 0.9609,
+      "bg": 0.9609
+    },
+    {
+      "menu_value": 10,
+      "display": 5,
+      "label_zh": "偏绿 G+2",
+      "label_en": "Tint Green G+2",
+      "cfg": "tint_gm:-2.0",
+      "gain": [
+        124,
+        128,
+        125
+      ],
+      "rg": 0.9688,
+      "bg": 0.9766
+    },
+    {
+      "menu_value": 9,
+      "display": 6,
+      "label_zh": "偏绿 G+1",
+      "label_en": "Tint Green G+1",
+      "cfg": "tint_gm:-1.0",
+      "gain": [
+        126,
+        128,
+        126
+      ],
+      "rg": 0.9844,
+      "bg": 0.9844
+    },
+    {
+      "menu_value": 8,
+      "display": 7,
+      "label_zh": "偏绿 G+0.5",
+      "label_en": "Tint Green G+0.5",
+      "cfg": "tint_gm:-0.5",
+      "gain": [
+        127,
+        128,
+        127
+      ],
+      "rg": 0.9922,
+      "bg": 0.9922
+    },
+    {
+      "menu_value": 7,
+      "display": 8,
+      "label_zh": "标准 (0)",
+      "label_en": "Standard (0)",
+      "cfg": "BOOT_DEFAULT",
+      "gain": [
+        128,
+        128,
+        128
+      ],
+      "rg": 1.0,
+      "bg": 1.0
+    },
+    {
+      "menu_value": 6,
+      "display": 9,
+      "label_zh": "偏品 M+0.5",
+      "label_en": "Tint Magenta M+0.5",
+      "cfg": "tint_gm:+0.5",
+      "gain": [
+        128,
+        127,
+        128
+      ],
+      "rg": 1.0079,
+      "bg": 1.0079
+    },
+    {
+      "menu_value": 5,
+      "display": 10,
+      "label_zh": "偏品 M+1",
+      "label_en": "Tint Magenta M+1",
+      "cfg": "tint_gm:+1.0",
+      "gain": [
+        128,
+        126,
+        128
+      ],
+      "rg": 1.0159,
+      "bg": 1.0159
+    },
+    {
+      "menu_value": 4,
+      "display": 11,
+      "label_zh": "偏品 M+2",
+      "label_en": "Tint Magenta M+2",
+      "cfg": "tint_gm:+2.0",
+      "gain": [
+        128,
+        124,
+        128
+      ],
+      "rg": 1.0323,
+      "bg": 1.0323
+    },
+    {
+      "menu_value": 3,
+      "display": 12,
+      "label_zh": "偏品 M+3",
+      "label_en": "Tint Magenta M+3",
+      "cfg": "tint_gm:+3.0",
+      "gain": [
+        128,
+        123,
+        127
+      ],
+      "rg": 1.0407,
+      "bg": 1.0325
+    },
+    {
+      "menu_value": 2,
+      "display": 13,
+      "label_zh": "偏品 M+4",
+      "label_en": "Tint Magenta M+4",
+      "cfg": "tint_gm:+4.0",
+      "gain": [
+        128,
+        121,
+        127
+      ],
+      "rg": 1.0579,
+      "bg": 1.0496
+    },
+    {
+      "menu_value": 1,
+      "display": 14,
+      "label_zh": "偏品 M+5",
+      "label_en": "Tint Magenta M+5",
+      "cfg": "tint_gm:+5.0",
+      "gain": [
+        128,
+        119,
+        127
+      ],
+      "rg": 1.0756,
+      "bg": 1.0672
+    },
+    {
+      "menu_value": 0,
+      "display": 15,
+      "label_zh": "偏品 M+6",
+      "label_en": "Tint Magenta M+6",
+      "cfg": "tint_gm:+6.0",
+      "gain": [
+        128,
+        118,
+        127
+      ],
+      "rg": 1.0847,
+      "bg": 1.0763
+    }
+  ],
+  "display_of": "15 - menu_value (tint)",
+  "note": "tint display 1..15 gains 与 v3-table.json 的 display 1..15 逐项相同；display 0（原厂直通）在 V4 不再是可选菜单项，而是开关=关的状态。"
+}

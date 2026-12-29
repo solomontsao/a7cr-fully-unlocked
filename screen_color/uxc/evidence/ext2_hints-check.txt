@@ -1,0 +1,3 @@
+uxc_en: inode 83666 (group 41, index 25, table block 335875); size 145,660 -> 146,472 B; data blocks 143 -> 144 (+1); i_blocks 288 -> 290 sectors; last block 345823 used 252 + fill 772 then 40 B in new block (indirect slot 131); sha256 818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+uxc_zh: inode 83657 (group 41, index 16, table block 335875); size 125,912 -> 126,640 B; data blocks 123 -> 124 (+1); i_blocks 248 -> 250 sectors; last block 344979 used 984 + fill 40 then 688 B in new block (indirect slot 111); sha256 37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+CHECK OK: 2 ext2 hint artifacts match fresh recomputation

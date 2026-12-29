@@ -1,0 +1,31 @@
+[PASS] H1     nflasha15.bin size 807,403,520 and sha256 f421588d… :: f421588de46a26ee…
+[PASS] H2     superblock facts match independent parse (1,024 B blocks / 256 B inodes / 92 groups) :: inodes 187680 blocks 752024 free 59908/186512
+[PASS] H3     /share/app entries: EN _f 83666, ZH _f 83657, EN func_j 83866, ZH func_j 83647 :: directory inodes confirmed
+[PASS] H4-uxc_en uxc_en: inode 83666 at group 41 index 25 table 335875 raw 0x14802500 :: group 41 index 25 table 335875 off 343942400
+[PASS] H5-uxc_en uxc_en: regular 100644, flags 0, size 145,660, i_blocks 288 :: mode 0o100644 size 145660 i_blocks 288
+[PASS] H6-uxc_en uxc_en: direct 12 blocks + single indirect 345692 (131 nonzero) = 143 data blocks :: direct 345680..345691; ind @345692; data 345693..345823
+[PASS] H7-uxc_en uxc_en: reconstructed ext2 content sha == 1474d39e6190b2c1… == extracted stock file :: sha 1474d39e6190b2c1… size 145660
+[PASS] H8-uxc_en uxc_en: i_blocks 288 == 2*(143 data + 1 indirect metadata); indirect has free slot :: 2*(143+1) = 288
+[PASS] H9-uxc_en uxc_en: candidate 146,472 B, sha 818879236d9388a5…; data 143->144; i_blocks 288->290 :: data 143->144 (+1), blocks 144->145, i_blocks 288->290
+[PASS] H10-uxc_en uxc_en: last block 345823 used 252 B + append 812 B = fill 772 B + new block 40 B (slot 131) :: 252+772+40=1064 B; slot 131
+[PASS] H11-uxc_en uxc_en: 3 windows [edit@44(4) + edit@100(58) + append@145660(812)]; request 1112 B :: before 62, after 874, request 1112 B
+[PASS] H12-uxc_en uxc_en: runtime/partition paths and target file map to the `_f` file :: uxc_en/uxc_zh target keys -> _f files (not func_j)
+[PASS] H4-uxc_zh uxc_zh: inode 83657 at group 41 index 16 table 335875 raw 0x14801c00 :: group 41 index 16 table 335875 off 343940096
+[PASS] H5-uxc_zh uxc_zh: regular 100644, flags 0, size 125,912, i_blocks 248 :: mode 0o100644 size 125912 i_blocks 248
+[PASS] H6-uxc_zh uxc_zh: direct 12 blocks + single indirect 344868 (111 nonzero) = 123 data blocks :: direct 344856..344867; ind @344868; data 344869..344979
+[PASS] H7-uxc_zh uxc_zh: reconstructed ext2 content sha == 64530df894a14221… == extracted stock file :: sha 64530df894a14221… size 125912
+[PASS] H8-uxc_zh uxc_zh: i_blocks 248 == 2*(123 data + 1 indirect metadata); indirect has free slot :: 2*(123+1) = 248
+[PASS] H9-uxc_zh uxc_zh: candidate 126,640 B, sha 37e982c881ae0550…; data 123->124; i_blocks 248->250 :: data 123->124 (+1), blocks 124->125, i_blocks 248->250
+[PASS] H10-uxc_zh uxc_zh: last block 344979 used 984 B + append 728 B = fill 40 B + new block 688 B (slot 111) :: 984+40+688=1712 B; slot 111
+[PASS] H11-uxc_zh uxc_zh: 3 windows [edit@44(4) + edit@100(58) + append@125912(728)]; request 1028 B :: before 62, after 790, request 1028 B
+[PASS] H12-uxc_zh uxc_zh: runtime/partition paths and target file map to the `_f` file :: uxc_en/uxc_zh target keys -> _f files (not func_j)
+[PASS] H13    free space: total 59,908 blocks / 186,512 inodes; group 41 (inode group) 6,144 free blocks; data group 42 has 0 free blocks :: free groups [33, 34, 35, 36, 37, 38, 39, 40, 41]; sum 59908; g41=6144 g42=0
+[PASS] H14    group 41 first free data block = 336,385 (6,144 free data blocks; new block allocation possible) :: first free data block 336385
+[PASS] H15    func_j do_not_write references: EN 83866 9609ba79…/158,100, ZH 83647 35f7f7ed…/138,300 (reconstructed from dump) :: func_j stock references confirmed; NOT V4 targets
+[PASS] H16    note check: the `_f` data blocks live in group 42 (0 free) while inode group 41 has 6,144 free — hints state both :: inode group 41 / data group 42
+[PASS] N1     Hint tamper detected: en_i_blocks :: errors=['en i_blocks_after']
+[PASS] N2     Hint tamper detected: zh_new_block_bytes :: errors=['zh new block bytes']
+[PASS] N3     Hint tamper detected: group42_free :: errors=['group42 free']
+[PASS] N4     Hint tamper detected: func_j_inode :: errors=['func_j inode']
+[PASS] N5     Negative controls: 4/4 hint tamperings detected :: 4/4
+SUMMARY: 30 PASS, 0 FAIL, 0 SKIP

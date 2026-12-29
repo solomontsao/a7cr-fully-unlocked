@@ -10,8 +10,8 @@
  *
  * <root> must contain:
  *   usr/lib/appFw.so
- *   usr/share/app/string_english_func_j.uxc
- *   usr/share/app/string_simplifiedchinese_func_j.uxc
+ *   usr/share/app/string_english_f.uxc
+ *   usr/share/app/string_simplifiedchinese_f.uxc
  *   tmp/jiritsu/a7cr.s2.request
  * and optionally tmp/jiritsu/libJit.so (dummy, to exercise self-unlink).
  * The result is written to <root>/tmp/jiritsu/a7cr.s2.result.

@@ -1,0 +1,66 @@
+{
+  "schema": "a7cr-s2-plan/v1",
+  "step": "write",
+  "direction": "install",
+  "variant": "studio211",
+  "targets": [
+    "appfw",
+    "uxc_en",
+    "uxc_zh"
+  ],
+  "plan": {
+    "appfw": {
+      "target_id": 0,
+      "runtime_path": "/usr/lib/appFw.so",
+      "direction": "install",
+      "before_sha256": "10eee311fd2561c81a8bd484d8aee10adedbf3188b85273fcf726f1d3a6dbc1a",
+      "after_sha256": "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+      "before_size": 99960744,
+      "after_size": 99960744,
+      "window_count": 64,
+      "before_bytes": 697,
+      "after_bytes": 697,
+      "changed_bytes": 697,
+      "appended_bytes": 0,
+      "request_bytes": 2546,
+      "request_sha256": "cc37e95dc26c9f2ba1f0dc345c2b069b2cb31192d4ba2e95a97ac41805343e59",
+      "flags": 0
+    },
+    "uxc_en": {
+      "target_id": 1,
+      "runtime_path": "/usr/share/app/string_english_f.uxc",
+      "direction": "install",
+      "before_sha256": "1474d39e6190b2c1117fc38ada8516ce47794e41f4f9d123e61a03cc422852cd",
+      "after_sha256": "818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7",
+      "before_size": 145660,
+      "after_size": 146472,
+      "window_count": 3,
+      "before_bytes": 62,
+      "after_bytes": 874,
+      "changed_bytes": 62,
+      "appended_bytes": 812,
+      "request_bytes": 1112,
+      "request_sha256": "b59cd0564abc43b4f7d049298cbab05ab34899c3fb5997f09ed5e3f30c21e4fe",
+      "flags": 0
+    },
+    "uxc_zh": {
+      "target_id": 2,
+      "runtime_path": "/usr/share/app/string_simplifiedchinese_f.uxc",
+      "direction": "install",
+      "before_sha256": "64530df894a14221e37ec8bb5917c2241801b492a703a976a16144789621e482",
+      "after_sha256": "37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4",
+      "before_size": 125912,
+      "after_size": 126640,
+      "window_count": 3,
+      "before_bytes": 62,
+      "after_bytes": 790,
+      "changed_bytes": 62,
+      "appended_bytes": 728,
+      "request_bytes": 1028,
+      "request_sha256": "7ce33937f73859062ad34b680c21d0e527e7550b10272c8b70b4ecf2028b8836",
+      "flags": 0
+    }
+  },
+  "manifest": "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/stage2_manifest.json",
+  "manifest_sha256": "b79b2151ee5ccb926dc8a37ace920c33097a51c70e355f04f730acdce650a7cd"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_driver_mock.py — end-to-end stage2_driver.py tests against a mock camera.
+"""test_driver_mock.py — end-to-end V4 stage2_driver.py tests against a mock camera.
 
 The driver runs as a real subprocess (exact CLI a human would use) with
 `--test-mock-root <dir>`; the in-process mock JIRITSU session (tests/mock_camera.py)
@@ -11,9 +11,10 @@ Scenarios:
       --expect stock -> verdict PASS (stock_after_zero_change), all shas unchanged
   S2  Stage2 AP install: write --plan install --wbi-drop -> verify -> rollback
       --wbi-drop -> rollback-verify -> verdict ROLLED_BACK, stock restored
-      (also asserts the intermediate per-target shas / UXC sizes)
-  S3  before mismatch: corrupt one appFw byte -> worker BEFORE_SHA, no write,
-      driver exit 4, file untouched
+      (also asserts the intermediate per-target shas / R′ appFw 31 windows /
+      UXC sizes)
+  S3  before mismatch: corrupt one appFw byte inside an R′ window -> worker
+      BEFORE_SHA, no write, driver exit 4, file untouched
   S4  worker pwrite failure -> worker auto-rollback -> file restored to stock,
       driver FAIL (exit 4) with the auto_rollback_ok check recorded
   S5  readback mismatch: image not synced after a successful worker write ->
@@ -63,7 +64,7 @@ STOCK_UXC_ZH = STAGE2 / "stock" / "uxc_zh.bin"
 
 SHAS = {
     "appfw_stock": A.TARGETS["appfw"]["stock_sha256"],
-    "appfw_cand": A.TARGETS["appfw"]["studio211_candidate_sha256"],
+    "appfw_cand": A.TARGETS["appfw"]["candidate_sha256"],
     "uxc_en_stock": A.TARGETS["uxc_en"]["stock_sha256"],
     "uxc_en_cand": A.TARGETS["uxc_en"]["candidate_sha256"],
     "uxc_zh_stock": A.TARGETS["uxc_zh"]["stock_sha256"],
@@ -71,8 +72,8 @@ SHAS = {
 }
 FILES = {
     "appfw": "usr/lib/appFw.so",
-    "uxc_en": "usr/share/app/string_english_func_j.uxc",
-    "uxc_zh": "usr/share/app/string_simplifiedchinese_func_j.uxc",
+    "uxc_en": "usr/share/app/string_english_f.uxc",
+    "uxc_zh": "usr/share/app/string_simplifiedchinese_f.uxc",
 }
 
 
@@ -168,6 +169,14 @@ def main() -> int:
         ck("S1 worker result after_sha == stock for all 3",
            all(r["after_sha256"] == r["expected_after_sha256"]
                for r in w1["results"].values()))
+        ck("S1 appFw zero-change 64 windows / 697 B, writes=64 readback=64/697",
+           w1["results"]["appfw"]["window_count"] == 64
+           and w1["results"]["appfw"]["writes"] == 64
+           and w1["results"]["appfw"]["readback_windows_ok"] == 64
+           and w1["results"]["appfw"]["readback_bytes"] == 697,
+           (w1["results"]["appfw"]["window_count"],
+            w1["results"]["appfw"]["writes"],
+            w1["results"]["appfw"]["readback_bytes"]))
         ck("S1 readback candidate? -> stock expected, all_ok",
            w1.get("readback", {}).get("all_ok") is True
            and w1["readback"]["expected_state"] == "stock")
@@ -218,9 +227,9 @@ def main() -> int:
         ck("S2 root shas == candidates after write",
            sh2 == {"appfw": SHAS["appfw_cand"], "uxc_en": SHAS["uxc_en_cand"],
                    "uxc_zh": SHAS["uxc_zh_cand"]}, sh2)
-        ck("S2 UXC sizes grew: 158,100->158,972 / 138,300->139,172 (V3)",
-           (root2 / FILES["uxc_en"]).stat().st_size == 158972
-           and (root2 / FILES["uxc_zh"]).stat().st_size == 139172,
+        ck("S2 UXC sizes grew: 145,660->146,472 / 125,912->126,640 (V4 _f)",
+           (root2 / FILES["uxc_en"]).stat().st_size == 146472
+           and (root2 / FILES["uxc_zh"]).stat().st_size == 126640,
            ((root2 / FILES["uxc_en"]).stat().st_size,
             (root2 / FILES["uxc_zh"]).stat().st_size))
         w2 = json.loads((out2 / "s2-write.json").read_text())
@@ -228,19 +237,29 @@ def main() -> int:
            w2["status"] == "PASS"
            and w2["readback"]["all_ok"] is True
            and w2["readback"]["expected_state"] == "candidate")
-        ck("S2 uxc_en install: writes=3 readback_bytes=918 (46 edit + 872 append)",
+        ck("S2 uxc_en install: writes=3 readback_bytes=874 (62 edit + 812 append)",
            w2["results"]["uxc_en"]["writes"] == 3
-           and w2["results"]["uxc_en"]["readback_bytes"] == 918,
+           and w2["results"]["uxc_en"]["readback_bytes"] == 874,
            (w2["results"]["uxc_en"]["writes"],
             w2["results"]["uxc_en"]["readback_bytes"]))
-        ck("S2 appfw install: 14 windows / 255 B",
-           w2["results"]["appfw"]["writes"] == 14
-           and w2["results"]["appfw"]["readback_bytes"] == 255)
-        ck("S2 uxc_en readback i_blocks 314 (312+2 = 1 new block allocated)",
-           w2["readback"]["targets"]["uxc_en"]["i_blocks_sectors"] == 314,
+        ck("S2 appfw install: 64 windows / 697 B, writes=64 readback=64/697",
+           w2["results"]["appfw"]["window_count"] == 64
+           and w2["results"]["appfw"]["writes"] == 64
+           and w2["results"]["appfw"]["readback_windows_ok"] == 64
+           and w2["results"]["appfw"]["readback_bytes"] == 697,
+           (w2["results"]["appfw"]["window_count"],
+            w2["results"]["appfw"]["writes"],
+            w2["results"]["appfw"]["readback_bytes"]))
+        ck("S2 appFw after_sha == V4 26ca5183… (R′ + S-A + menu)",
+           w2["results"]["appfw"]["after_sha256"] == SHAS["appfw_cand"]
+           and SHAS["appfw_cand"] ==
+           "26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2",
+           w2["results"]["appfw"]["after_sha256"])
+        ck("S2 uxc_en readback i_blocks 290 (288+2 = 1 new block allocated)",
+           w2["readback"]["targets"]["uxc_en"]["i_blocks_sectors"] == 290,
            w2["readback"]["targets"]["uxc_en"]["i_blocks_sectors"])
-        ck("S2 uxc_zh readback i_blocks 274 (no allocation)",
-           w2["readback"]["targets"]["uxc_zh"]["i_blocks_sectors"] == 274,
+        ck("S2 uxc_zh readback i_blocks 250 (248+2 = 1 new block allocated)",
+           w2["readback"]["targets"]["uxc_zh"]["i_blocks_sectors"] == 250,
            w2["readback"]["targets"]["uxc_zh"]["i_blocks_sectors"])
         rmr2 = w2.get("remount") or {}
         ck("S2 install remount reports OK for all 3 (grow windows written while rw)",
@@ -270,9 +289,9 @@ def main() -> int:
         ck("S2 root shas == stock after rollback",
            sh2r == {"appfw": SHAS["appfw_stock"], "uxc_en": SHAS["uxc_en_stock"],
                     "uxc_zh": SHAS["uxc_zh_stock"]}, sh2r)
-        ck("S2 UXC sizes back to 158,100 / 138,300",
-           (root2 / FILES["uxc_en"]).stat().st_size == 158100
-           and (root2 / FILES["uxc_zh"]).stat().st_size == 138300)
+        ck("S2 UXC sizes back to 145,660 / 125,912",
+           (root2 / FILES["uxc_en"]).stat().st_size == 145660
+           and (root2 / FILES["uxc_zh"]).stat().st_size == 125912)
         rb2 = json.loads((out2 / "s2-rollback.json").read_text())
         ck("S2 rollback PASS + readback stock all_ok",
            rb2["status"] == "PASS" and rb2["readback"]["all_ok"] is True
@@ -280,8 +299,8 @@ def main() -> int:
         ck("S2 rollback uxc_en writes=2 (truncate window not pwritten)",
            rb2["results"]["uxc_en"]["writes"] == 2,
            rb2["results"]["uxc_en"]["writes"])
-        ck("S2 rollback readback i_blocks uxc_en back to 312",
-           rb2["readback"]["targets"]["uxc_en"]["i_blocks_sectors"] == 312,
+        ck("S2 rollback readback i_blocks uxc_en back to 288",
+           rb2["readback"]["targets"]["uxc_en"]["i_blocks_sectors"] == 288,
            rb2["readback"]["targets"]["uxc_en"]["i_blocks_sectors"])
 
         p = run_driver(["rollback-verify", "--out", str(out2),
@@ -307,7 +326,7 @@ def main() -> int:
         out3 = b3 / "out"
         af3 = root3 / FILES["appfw"]
         data = bytearray(af3.read_bytes())
-        data[0x17B07FC] ^= 0xFF  # inside a helper window
+        data[0x51E3878] ^= 0xFF  # inside an R′ window (page-0x36 count)
         af3.write_bytes(bytes(data))
         corrupted_sha = sha_file(af3)
         p = run_driver(["write", "--plan", "install", "--out", str(out3),
@@ -574,9 +593,9 @@ def main() -> int:
            w11["status"] == "FAIL" and w11["stop_reason"] == "remount_ro_failed",
            (w11["status"], w11["stop_reason"]))
         r11 = w11["results"]["appfw"]
-        ck("S11 appfw status 23 REMOUNT_RO, errno 1, writes=14 (data written)",
+        ck("S11 appfw status 23 REMOUNT_RO, errno 1, writes=64 (data written)",
            r11["status"] == 23 and r11["status_name"] == "REMOUNT_RO"
-           and r11["errno_value"] == 1 and r11["writes"] == 14,
+           and r11["errno_value"] == 1 and r11["writes"] == 64,
            (r11["status_name"], r11["errno_value"], r11["writes"]))
         ck("S11 report RO_FAILED ro_errno=1 ro_verified=0",
            w11["remount"]["appfw"]["status"] == A.RM_ST_RO_FAILED

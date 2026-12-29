@@ -1,0 +1,110 @@
+[04-ap-verify] ===== start 2026-12-29 18:07:23 CST  user=root  euid=0 =====
+[04-ap-verify] sha-ok stage2_driver.py 15eda93455bfe0a7…
+[04-ap-verify] AP write evidence present: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+[04-ap-verify] >>> run: ap verify --expect candidate --out /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+[s2] PASS euid_root: euid=0
+[s2] PASS expectation_valid: candidate
+[s2] PASS write_evidence_pass: s2-write.json status=PASS
+[s2] PASS dump_worker_sha256: a7cr-partdump.so 8576 B sha256=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f expected=593c89e56215c1f5ddeea2a8082d98d607f5745ea812d60f77b7f90fa158042f
+[s2] PASS dump_worker_elf: magic=b'\x7fELF' e_machine=183
+[s2] PASS usb_mode_0e86_before: PIDs=['0e86'] (expect 0e86)
+[s2] PASS no_0336_or_brick_state: no 0336/0D68/096F before auth
+[s2] PASS camera_identity: exactly one ILCE-7CR 054c:0e86 SN=D1327034D646 bus=3 ports=[1]
+正常卸载已核实的相机磁盘：disk5
+正常卸载已核实的相机磁盘：disk6
+开始切换服务模式：等待期间请先不要操作相机上的 USB／MSC 选择；Mac 若询问允许配件连接，可点允许。
+只有终端明确显示“读取已结束”后，再按提示选择 MSC。
+[s2] PASS mount: cmd2 mount returned
+[s2] PASS no_leftover_tmp_jiritsu: leftover /tmp/jiritsu paths: none
+[s2] readback: enumerate -> /dev/cnflasha15 -> ext2 extract ['appfw', 'uxc_en', 'uxc_zh'] (expect candidate)
+[s2] PASS readback_cnflasha15_enumerated: /dev/cnflasha15 size=807403520 enum_seconds=0.07
+[g0] nflasha15 读 /dev/cnflasha15 @0x0 +8388608 B (1.55s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2A000000 +8388608 B (1.54s, 5.2 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2B000000 +8388608 B (1.44s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2B800000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2C800000 +8388608 B (1.45s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2D800000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x800000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x1800000 +8388608 B (1.48s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x1000000 +8388608 B (1.45s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2000000 +8388608 B (1.47s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x2800000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x3000000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x3800000 +8388608 B (1.47s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x4000000 +8388608 B (1.48s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x4800000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x5000000 +8388608 B (1.42s, 5.6 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x5800000 +8388608 B (1.41s, 5.7 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x6000000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x6800000 +8388608 B (1.50s, 5.3 MiB/s)
+[s2] PASS readback_appfw_sha256: sha256=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2 expected=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+[s2] PASS readback_appfw_size: size=99960744 expected=99960744
+[s2] PASS readback_appfw_windows: 64 windows / 697 B; mismatches=0
+[s2] PASS readback_appfw_inode: inode=171602 expected=171602
+[g0] nflasha15 读 /dev/cnflasha15 @0x15000000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x19800000 +8388608 B (1.47s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xD800000 +8388608 B (1.48s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xE000000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xF000000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0xF800000 +8388608 B (1.46s, 5.5 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x10800000 +8388608 B (1.49s, 5.4 MiB/s)
+[g0] nflasha15 读 /dev/cnflasha15 @0x14800000 +8388608 B (1.49s, 5.4 MiB/s)
+[s2] PASS readback_uxc_en_sha256: sha256=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7 expected=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+[s2] PASS readback_uxc_en_size: size=146472 expected=146472
+[s2] PASS readback_uxc_en_windows: 3 windows / 874 B; mismatches=0
+[s2] PASS readback_uxc_en_inode: inode=83666 expected=83666
+[s2] PASS readback_uxc_zh_sha256: sha256=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4 expected=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+[s2] PASS readback_uxc_zh_size: size=126640 expected=126640
+[s2] PASS readback_uxc_zh_windows: 3 windows / 790 B; mismatches=0
+[s2] PASS readback_uxc_zh_inode: inode=83657 expected=83657
+[s2] PASS cleanup_camera_temp: cmd18 cleanup: 11/11 ok
+[s2] PASS umount: cmd2 umount returned
+[s2] PASS camera_returned_0e86_after: after session PIDs=['0e86']
+[s2] verdict=PASS stop_reason=OK exit_code=0
+[s2] plan=install variant=studio211 targets=['appfw', 'uxc_en', 'uxc_zh'] final_state=candidate
+[s2]   appfw: expected_after=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2 write_after=26ca51834dea961cc028ca42ce289dc228463d76fde7df565fb1fe5a11d8c7b2
+[s2]   uxc_en: expected_after=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7 write_after=818879236d9388a51640ac121fc4a88320f42ea9c949a7e7772306486215e2f7
+[s2]   uxc_zh: expected_after=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4 write_after=37e982c881ae0550776750c57ee7073846c404bb2af6b9f30f1321233c175cb4
+[s2]   remount[write/appfw]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[write/uxc_en]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[s2]   remount[write/uxc_zh]: status=0 (OK) rw_errno=0 ro_errno=0 rw_verified=1 ro_verified=1
+[04-ap-verify] >>> ap verify exit 0
+[04-ap-verify] >>> summary:
+V4 live-ops status — 2026-12-29 18:08:36 
+CP out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v3/cp-driver/out/v3-cponly-v4-run1
+AP out: /Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/stage2/out/v4-ap-install-1
+==============================================================================
+CP V3 (cpapp 7e6b3763… -> 7ae3e710…)
+==============================================================================
+  write                PASS   sha=7e6b37639f009c44…
+  wbi_drop             PASS  
+  verify               PASS   sha=7e6b37639f009c44…
+  rollback               -   
+  rollback_wbi_drop      -   
+  rollback_verify        -   
+  >>> result.json verdict=PASS final_state=candidate
+      step_status={"write": "PASS", "wbi_drop": "PASS", "verify": "PASS", "rollback": null, "rollback_wbi_drop": null, "rollback_verify": null}
+  current /cp readback: 7e6b37639f009c44…  (candidate)
+==============================================================================
+AP V4 (appFw 26ca5183… + _f EN/ZH)
+==============================================================================
+  write                PASS  
+  wbi_drop             PASS  
+  verify               PASS  
+  rollback               -   
+  rollback_wbi_drop      -   
+  rollback_verify        -   
+  >>> result.json verdict=PASS final_state=candidate
+      step_status={"write": "PASS", "wbi_drop": "PASS", "verify": "PASS", "rollback": null, "rollback_wbi_drop": null, "rollback_verify": null}
+  appFw   readback: 26ca51834dea961c…  (candidate)
+  _f EN   readback: 818879236d9388a5…  (candidate)
+  _f ZH   readback: 37e982c881ae0550…  (candidate)
+==============================================================================
+关键 sha 期望：
+  CP   stock 7ae3e7105cd6c641…  candidate 7e6b37639f009c44…
+  appFw stock 10eee311fd2561c8…  candidate 26ca51834dea961c…
+  _f EN stock 1474d39e6190b2c1…  candidate 818879236d9388a5…
+  _f ZH stock 64530df894a14221…  candidate 37e982c881ae0550…
+------------------------------------------------------------------------------
+NEXT: menu test (manual; see LIVE-OPS.md §menu), then run 05-ap-rollback.sh
+[04-ap-verify] >>> NEXT: menu test (manual; see LIVE-OPS.md §menu). Then: sudo -E /bin/bash "/Users/solomoncao/Documents/deepseek-harness/A7CR firmware dev/work/screencolor-port/round7/v4/out/live-ops/05-ap-rollback.sh"

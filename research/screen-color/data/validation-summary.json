@@ -1,29 +1,26 @@
 {
-  "schema": "screen-color-public-summary/1",
-  "model": "ILCE-7CR",
-  "project": "Screen Color V3",
-  "scope": "designated Studio 2.11 configuration only",
-  "record_date": "2026-12-24",
-  "controls": {
-    "temperature_steps": 7,
-    "colour_modes": 16,
-    "comparison_mode": 8,
-    "stock_mode": 0
+  "schema": "a7cr-screen-color-validation-summary/v1",
+  "variant": "studio211",
+  "version": "V4",
+  "generated": "2026-12-29T18:00:00+08:00",
+  "offline_independent_audit": "81/81 PASS (0 FAIL / 0 WARN)",
+  "offline_subdir": "appFw 158/158; S-A logic 26/26 + unicorn 19/19; menu-edits 503/503; UXC 15/15 + audit 67/67 + hints 30/30; stage2 check 67/67 + selftest 91/91 + tests 10/10 + roundtrip 39/39",
+  "on_camera": {
+    "cp_write_verify": "PASS (readback 7e6b3763…)",
+    "ap_write_verify": "PASS (appFw 26ca5183…; _f EN 81887923… / ZH 37e982c8…; func_j stock)",
+    "menu_photo": "NOT PROVIDED (owner-reported acceptance only)",
+    "measurement": "NOT DONE",
+    "rollback": "NOT EXECUTED (rollback=null, no 05-08 logs)",
+    "device_state_at_record": "V4 candidate"
   },
-  "offline": {
-    "prediction_rows": 112,
-    "independent_checks_passed": 206,
-    "independent_checks_total": 206
-  },
-  "historical_observations": {
-    "readback_after_restart": "matched",
-    "menu_photographs": "skipped_by_owner",
-    "instrument_measurements": null,
-    "other_outputs_verified": false,
-    "rollback_performed": false
-  },
-  "current_documentation_update": {
-    "new_camera_test": false,
-    "measurements_added": false
-  }
+  "not_verified": [
+    "菜单 3 行呈现/可点",
+    "真开关生效",
+    "持久化(冷启)",
+    "S-A 非语音读屏副作用",
+    "_f 长描述换行",
+    "EVF/录制/HDMI",
+    "G2 恢复(仅纸面)"
+  ],
+  "supersedes": "V3 (Screen Reader 两行 16 档无真开关) 与 V2-B 均已废，仅历史。"
 }

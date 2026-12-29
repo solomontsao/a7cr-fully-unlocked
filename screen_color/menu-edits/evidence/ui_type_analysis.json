@@ -1,0 +1,270 @@
+{
+ "schema": "a7cr-v4-menu-edits-ui-type/v1",
+ "summary": {
+  "pages_found": 64,
+  "page_rows_total": 397,
+  "page_rows_ui_0xb81": 394,
+  "page_rows_not_0xb81": [
+   {
+    "page": "0x36",
+    "key": "0x403",
+    "row": "0x5a313a0",
+    "ui_type": "0x3f4",
+    "attr": "0x7d2"
+   },
+   {
+    "page": "0x36",
+    "key": "0x404",
+    "row": "0x5a3c3f8",
+    "ui_type": "0x3f4",
+    "attr": "0x7d3"
+   },
+   {
+    "page": "0x36",
+    "key": "0x402",
+    "row": "0x5a45248",
+    "ui_type": "0x3f4",
+    "attr": "0x7d1"
+   }
+  ],
+  "groups_valid": 51,
+  "group_children_total": 269,
+  "groups_with_mixed_ui": [],
+  "rows_with_ui_0x3f4_all": [
+   {
+    "row": "0x5a3c3f8",
+    "attr": "0x7d3",
+    "title": "0x200878f",
+    "count": 16,
+    "in_page": "0x36",
+    "in_group": []
+   },
+   {
+    "row": "0x5a45248",
+    "attr": "0x7d1",
+    "title": "0x2008776",
+    "count": 2,
+    "in_page": "0x36",
+    "in_group": []
+   },
+   {
+    "row": "0x5a45308",
+    "attr": "0x7d4",
+    "title": "0x200878b",
+    "count": 2,
+    "in_page": null,
+    "in_group": [
+     "0x5a5a0c8"
+    ]
+   },
+   {
+    "row": "0x5a313a0",
+    "attr": "0x7d2",
+    "title": "0x2008789",
+    "count": 7,
+    "in_page": "0x36",
+    "in_group": []
+   },
+   {
+    "row": "0x5a53970",
+    "attr": "0x379e",
+    "title": "0x2008ec7",
+    "count": 0,
+    "in_page": null,
+    "in_group": [
+     "0x5a5a0c8"
+    ]
+   }
+  ],
+  "rows_with_ui_0x3f4_count": 5
+ },
+ "row_fields_by_type": {
+  "page_rows_excluding_Rprime_rows": {
+   "n": 394,
+   "ui_types": {
+    "0xb81": 394
+   },
+   "callbacks": {
+    "0x88": {
+     "nonzero": 259,
+     "reloc": 259,
+     "total": 394
+    },
+    "0x90": {
+     "nonzero": 17,
+     "reloc": 0,
+     "total": 394
+    },
+    "0x98": {
+     "nonzero": 32,
+     "reloc": 32,
+     "total": 394
+    },
+    "0xa0": {
+     "nonzero": 4,
+     "reloc": 4,
+     "total": 394
+    },
+    "0xa8": {
+     "nonzero": 349,
+     "reloc": 349,
+     "total": 394
+    }
+   }
+  },
+  "0x7d1_0x7d2_0x7d3": {
+   "n": 3,
+   "ui_types": {
+    "0x3f4": 1
+   },
+   "callbacks": {
+    "0x88": {
+     "nonzero": 1,
+     "reloc": 1,
+     "total": 3
+    },
+    "0x90": {
+     "nonzero": 2,
+     "reloc": 0,
+     "total": 3
+    },
+    "0x98": {
+     "nonzero": 0,
+     "reloc": 0,
+     "total": 3
+    },
+    "0xa0": {
+     "nonzero": 0,
+     "reloc": 0,
+     "total": 3
+    },
+    "0xa8": {
+     "nonzero": 3,
+     "reloc": 3,
+     "total": 3
+    }
+   }
+  },
+  "all_rows_ui_0x3f4": {
+   "n": 5,
+   "callbacks": {
+    "0x88": {
+     "nonzero": 2,
+     "reloc": 2,
+     "total": 5
+    },
+    "0x90": {
+     "nonzero": 2,
+     "reloc": 0,
+     "total": 5
+    },
+    "0x98": {
+     "nonzero": 1,
+     "reloc": 1,
+     "total": 5
+    },
+    "0xa0": {
+     "nonzero": 0,
+     "reloc": 0,
+     "total": 5
+    },
+    "0xa8": {
+     "nonzero": 4,
+     "reloc": 4,
+     "total": 5
+    }
+   }
+  }
+ },
+ "page_0x36_stock_rows": {
+  "keys": [
+   "0x40e",
+   "0x40f",
+   "0x411",
+   "0x413",
+   "0x414",
+   "0x415",
+   "0x416",
+   "0x417",
+   "0x418"
+  ],
+  "ui_types": [
+   "0xb81",
+   "0xb81",
+   "0xb81",
+   "0xb81",
+   "0xb81",
+   "0xb81",
+   "0xb81",
+   "0xb81",
+   "0xb81"
+  ],
+  "callbacks": {
+   "0x88": {
+    "nonzero": 6,
+    "reloc": 6,
+    "total": 7
+   },
+   "0x90": {
+    "nonzero": 0,
+    "reloc": 0,
+    "total": 7
+   },
+   "0x98": {
+    "nonzero": 2,
+    "reloc": 2,
+    "total": 7
+   },
+   "0xa0": {
+    "nonzero": 0,
+    "reloc": 0,
+    "total": 7
+   },
+   "0xa8": {
+    "nonzero": 7,
+    "reloc": 7,
+    "total": 7
+   }
+  }
+ },
+ "engine_findings": {
+  "registry_map_consumers": {
+   "0x1b75074": "B-option registry map lookup (GOT 0x5b92e90 +0xe90): calls node fields +0x48/+0x50",
+   "0x1b75188": "OPT option registry map lookup (GOT 0x5b4d4b8 +0x4b8): x22=option row; calls [x22+0x58] (visibility), 0x1b76a20(x22), [x22+0x98], [x22+0x70]",
+   "0x1b75334": "T4 map (GOT 0x5b7e068) then A registry map (GOT 0x5b97080 +0x80) at 0x1b75470: x21=row; calls [x21+0x70] (visibility), 0x1b76600(x21), [x21+0xa8] (getter2), [x21+0x78] (getter)",
+   "0x1b754e8": "walks A registry: row fields read +0x80/+0xa8/+0xb0/+0x78/+0x98/+0x70 (null-checked callbacks)",
+   "0x1b6eb6c": "iterate row optlist (+0x54 count, +0x58 ptr, +0xb8 stride); match option+0x04 key; return option+0x60 value",
+   "0x1b6ec3c": "iterate row optlist; match option+0x04 key; load row+0x80 setter; w0 = option+0x60 value; br x1 -> setter receives option VALUE",
+   "0x1b76820": "iterate row optlist: +0x54 count, +0x58 ptr; option+0x04 key; calls 0x1b6b364",
+   "0x1b76a0c": "ldr w0,[x0,#0xbc]; cmp w0,#0xb81; ccmp; cset eq -> 0xb81 is compared on row+0xbc (record kind), not +0x14"
+  },
+  "row_0x14_reads_in_engine_region_0x1b6c000_0x1b77000": [
+   {
+    "site": "0x1b6d950",
+    "insn": "ldrb w19,[x0,#0x14]",
+    "object": "global state object from 0x2869d6c (not a static row)"
+   },
+   {
+    "site": "0x1b6f6d4",
+    "insn": "ldrb w0,[x22,#0x14]",
+    "object": "menu screen/list object (count +0x60, items +0x78 stride 0x10), not a static row"
+   },
+   {
+    "site": "0x1b74a2c",
+    "insn": "ldr w19,[x2,#0x14]",
+    "object": "key/event descriptor (other object)"
+   },
+   {
+    "site": "0x1b74dcc",
+    "insn": "ldr w0,[x0,#0x14]",
+    "object": "tiny getter on a 0x20-ish descriptor (not row)"
+   },
+   {
+    "site": "0x1b76560",
+    "insn": "ldrb w0,[x0,#0x14]",
+    "object": "UI node/object wrapper (function ptr at +0x20, base ptrs at +8/+0x10), not the static row"
+   }
+  ],
+  "conclusion": "No static row handler in the identified menu-engine region reads row+0x14. Stock page rows all share 0xb81 and SR-group rows share 0x3f4, so +0x14 is a template/group UI-type identifier. Nothing in the appFw menu-engine code proves that 0xb81 is required for a row to be rendered on page 0x36, nor that 0x3f4 is harmless outside the SR group (UI drawing code beyond appFw was not exhaustively analysed). Default: keep 0x3f4 (R-prime behaviour); --ui-type-b81 is an optional edit and the first thing to try if the 3 rows fail to render."
+ }
+}
