@@ -11,9 +11,18 @@ import struct
 
 SIZE = 25_100_288
 FACTORY_SHA = "273817df8362f94add8606b1cbc84afa8dcd46ad4ad7eb5b82ca027b54548b01"
+# Early-batch Sony A7CR factory updater (version.txt 700.100.047, built 2023-06-07).
+# Functionally identical to 700.110.048 (2024-04-22); differs only in build paths,
+# timestamps, GNU build-ids, and FAT12 volume serial / directory mtimes.
+FACTORY_2023_SHA = "6a2463ff10e8dc1fec999ff32b70be659ea3a423adc408b79098abd1a97a47d5"
 PIN_SHA = "266479f94a470ba9875982e373db241964c3bff7eda2a52e26068f19d4b9fdb3"
 LEGACY_SHA = "93ccb9950cffef2da396f0a79802d6f13e702389bacfe97efd91b9db25fa936a"
-KNOWN_IMAGES = {FACTORY_SHA: "factory", PIN_SHA: "pin", LEGACY_SHA: "legacy-stub"}
+KNOWN_IMAGES = {
+    FACTORY_SHA: "factory",
+    FACTORY_2023_SHA: "factory",
+    PIN_SHA: "pin",
+    LEGACY_SHA: "legacy-stub",
+}
 TIME_POLICY = "a7cr-dat2-dat3-fat-times/1"
 REFERENCE_TIME = b"\x45\x00"
 TIME_FIELDS = (
